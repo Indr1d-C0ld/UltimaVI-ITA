@@ -1,0 +1,1396 @@
+{
+  "fonti_lette": [
+    "src/converse/A051_Arvin.u6s",
+    "src/converse/A052_Martin.u6s",
+    "src/converse/A053_Peer.u6s",
+    "src/converse/A054_Ben.u6s",
+    "src/converse/A055_Le_nard.u6s",
+    "mod/converse/A056_Andrea.u6s",
+    "src/converse/A056_Andrea.u6s (confrontato con la versione mod)",
+    "src/converse/A057_Utomo.u6s",
+    "src/converse/A058_Nicodemus.u6s",
+    "src/converse/A059_Lenora.u6s",
+    "src/converse/A060_Boskin.u6s",
+    "src/converse/A061_Pridgarm.u6s",
+    "src/converse/A062_Jaana.u6s",
+    "src/converse/A063_Isabella.u6s",
+    "src/converse/A064_Selganor.u6s",
+    "src/converse/A065_Tara.u6s",
+    "src/converse/A066_Gwenno.u6s",
+    "src/converse/A067_Julia.u6s",
+    "src/converse/A068_Michelle.u6s",
+    "src/converse/A069_Aaron.u6s",
+    "src/converse/A070_Dale.u6s",
+    "src/converse/A071_James.u6s",
+    "src/converse/A072_Trebor.u6s",
+    "src/converse/A073_Troy.u6s",
+    "src/converse/A074_Doris.u6s",
+    "mod/converse/A075_Sandy.u6s",
+    "src/converse/A075_Sandy.u6s (confrontato con la versione mod)",
+    "src/converse/A076_Whitsaber.u6s",
+    "src/converse/A077_Lawrence.u6s",
+    "src/converse/A078_Harold.u6s",
+    "src/converse/A079_Brandon.u6s",
+    "src/converse/A080_Immanuelle.u6s",
+    "src/converse/A081_Tobatha.u6s",
+    "src/converse/A082_Trenton.u6s",
+    "src/converse/A083_Gideon.u6s",
+    "src/converse/A084_Stivius.u6s",
+    "src/converse/A085_Marta.u6s",
+    "src/converse/A086_Yorl.u6s",
+    "src/converse/A087_Dezana.u6s",
+    "src/converse/A088_Horance.u6s",
+    "src/converse/A089_Marney.u6s",
+    "mod/converse/A090_Michael.u6s",
+    "src/converse/A090_Michael.u6s (confrontato con la versione mod)",
+    "mod/converse/A091_Quenton.u6s",
+    "src/converse/A091_Quenton.u6s (confrontato con la versione mod)",
+    "src/converse/A092_Antonio.u6s",
+    "src/converse/A093_William.u6s",
+    "src/converse/A094_Conor.u6s",
+    "src/converse/A095_Charlotte.u6s",
+    "src/converse/A096_Dunbar.u6s",
+    "src/converse/A097_Katrina.u6s",
+    "src/converse/A098_Aurendir.u6s"
+  ],
+  "quest": [
+    {
+      "id": "runa_giustizia",
+      "titolo": "La Runa della Giustizia",
+      "tipo": "principale",
+      "luogo": "Yew",
+      "png": [
+        59,
+        61,
+        60
+      ],
+      "sintesi": "La Runa della Giustizia, affidata a Yew, è stata rubata dalla tomba del vecchio Lord Mayor. Il ladro Boskin è in cella d'isolamento: per parlargli serve la chiave del carceriere Pridgarm, che la consegna solo con una lettera di permesso di Lenora, la Lady Mayor.",
+      "passi": [
+        {
+          "id": "lenora",
+          "testo": "Avete fatto visita a Lenora, Lady Mayor di Yew, nella Sala della Giustizia.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 59,
+            "bit": 0
+          },
+          "fonte": "src/converse/A059_Lenora.u6s:19",
+          "certezza": "media",
+          "nota": "Il bit 0 si accende al primo saluto, prima ancora di parlare della runa (che Lenora racconta alla parola 'rune', riga 46). Vale come inizio riconoscibile, non come prova di aver chiesto della runa."
+        },
+        {
+          "id": "lettera",
+          "testo": "Lenora vi ha scritto una lettera di permesso per il carceriere.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 121
+          },
+          "fonte": "src/converse/A059_Lenora.u6s:128",
+          "certezza": "alta",
+          "nota": "Pergamena (oggetto 152) di qualità 121. Pridgarm la ritira quando consegna la chiave (A061_Pridgarm.u6s:115): il cronista deve ricordare il passo alla prima comparsa."
+        },
+        {
+          "id": "chiave_cella",
+          "testo": "Pridgarm vi ha prestato la chiave della cella d'isolamento.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 61,
+            "bit": 2
+          },
+          "fonte": "src/converse/A061_Pridgarm.u6s:117",
+          "certezza": "alta",
+          "nota": "Insieme: GIVE della chiave (oggetto 64, qualità 11) alla riga 116 e SUBKARMA 5 alla riga 118. Il bit 2 si spegne quando si rende la chiave."
+        },
+        {
+          "id": "ladro",
+          "testo": "Avete parlato con Boskin, il ladro della runa.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 60,
+            "bit": 0
+          },
+          "fonte": "src/converse/A060_Boskin.u6s:37",
+          "certezza": "alta",
+          "nota": "Si accende al primo colloquio, dopo la prima risposta, qualunque essa sia. Boskin rivela il nascondiglio se promettete di portare via la runa (via onesta, righe 68-121) oppure se gli promettete la libertà (bugia, righe 123-145: -5 karma, e Iolo se ne lamenta)."
+        },
+        {
+          "id": "runa",
+          "testo": "Avete recuperato la Runa della Giustizia.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 245
+          },
+          "fonte": "src/converse/A060_Boskin.u6s:118 (la runa è un oggetto del mondo: sotto la pianta in vaso all'Agnello Sgozzato, mappa/web/dati/oggetti_0.json, 237,156,0)",
+          "certezza": "alta"
+        },
+        {
+          "id": "chiave_resa",
+          "testo": "Avete restituito la chiave a Pridgarm.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "Bit 2 di Pridgarm (PNG 61) che torna spento dopo essere stato visto acceso: GIVE della chiave 64/11 al carceriere e CLEARF alle righe 26-28 (+7 karma). Serve che il cronista ricordi lo stato precedente del bit."
+          },
+          "fonte": "src/converse/A061_Pridgarm.u6s:28",
+          "certezza": "alta",
+          "nota": "Il karma torna in attivo di 2 punti (-5 al prestito, +7 alla restituzione)."
+        }
+      ]
+    },
+    {
+      "id": "runa_sacrificio",
+      "titolo": "La Runa del Sacrificio",
+      "tipo": "principale",
+      "luogo": "Minoc",
+      "png": [
+        63,
+        64,
+        67,
+        66,
+        54,
+        69,
+        65
+      ],
+      "sintesi": "Lady Isabella ha affidato la Runa del Sacrificio a Selganor, maestro della gilda degli artigiani, che la presta solo ai membri della gilda. Per entrare bisogna costruire un flauto di Pan con l'aiuto di Julia e imparare a memoria la melodia 'Pietre' da Gwenno.",
+      "passi": [
+        {
+          "id": "domanda_alchimia",
+          "testo": "Avete risposto alla domanda di alchimia per il nipote di Selganor.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 64,
+            "bit": 5
+          },
+          "fonte": "src/converse/A064_Selganor.u6s:256",
+          "certezza": "alta",
+          "nota": "Domanda anticopia dal Compendio (una a caso fra quattro, righe 174-257): finché il bit 5 è spento Selganor non parla d'altro."
+        },
+        {
+          "id": "requisiti",
+          "testo": "Selganor vi ha spiegato come entrare nella gilda degli artigiani.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 64,
+            "bit": 7
+          },
+          "fonte": "src/converse/A064_Selganor.u6s:69",
+          "certezza": "alta",
+          "nota": "Si spegne all'ammissione (riga 167): il passo va ricordato."
+        },
+        {
+          "id": "tronco",
+          "testo": "Avete comprato un tronco di tasso appena tagliato da Ben il taglialegna.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 274
+          },
+          "fonte": "src/converse/A054_Ben.u6s:184",
+          "certezza": "alta",
+          "nota": "Oggetto 274 (tronco di tasso), 5 monete. Julia spiega la trafila in A067_Julia.u6s:216-222."
+        },
+        {
+          "id": "asse",
+          "testo": "Alla segheria di Aaron il tronco è diventato un'asse di tasso.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 277
+          },
+          "fonte": "src/converse/A069_Aaron.u6s:78",
+          "certezza": "alta",
+          "nota": "Aaron consuma il tronco (riga 73) e 5 monete (riga 74)."
+        },
+        {
+          "id": "flauto",
+          "testo": "Julia ha costruito per voi un flauto di Pan.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 153
+          },
+          "fonte": "src/converse/A067_Julia.u6s:237",
+          "certezza": "alta",
+          "nota": "Julia consuma l'asse (riga 236)."
+        },
+        {
+          "id": "gilda",
+          "testo": "Siete entrati nella gilda degli artigiani di Minoc.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 64,
+            "bit": 6
+          },
+          "fonte": "src/converse/A064_Selganor.u6s:166",
+          "certezza": "alta",
+          "nota": "Selganor controlla il flauto (riga 143) e chiede le note di 'Pietre' (Gwenno le recita in A066_Gwenno.u6s:90: 678987 8767653)."
+        },
+        {
+          "id": "runa",
+          "testo": "Selganor vi ha prestato la Runa del Sacrificio.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 246
+          },
+          "fonte": "src/converse/A064_Selganor.u6s:165",
+          "certezza": "alta",
+          "nota": "Il mantra del Sacrificio, 'cah', lo dice Tara (A065_Tara.u6s:58), senza flag."
+        }
+      ]
+    },
+    {
+      "id": "runa_onore",
+      "titolo": "La Runa dell'Onore",
+      "tipo": "principale",
+      "luogo": "Trinsic",
+      "png": [
+        76
+      ],
+      "sintesi": "A Trinsic, la città dell'Onore, la runa riposa su un piedistallo al centro del paese, senza guardie: nessuno, dice Lord Whitsaber, sarebbe tanto disonorevole da rubarla.",
+      "passi": [
+        {
+          "id": "runa",
+          "testo": "Avete preso la Runa dell'Onore dal piedistallo di Trinsic.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 247
+          },
+          "fonte": "src/converse/A076_Whitsaber.u6s:63 (oggetto del mondo: mappa/web/dati/oggetti_0.json, 411,739,0)",
+          "certezza": "alta",
+          "nota": "Nessun flag nei dialoghi. Whitsaber dà anche il mantra, 'summ' (riga 73). Dice che chi prende la runa la riporterebbe, ma nessun dialogo del gruppo lo controlla."
+        }
+      ]
+    },
+    {
+      "id": "runa_umilta",
+      "titolo": "La Runa dell'Umiltà",
+      "tipo": "principale",
+      "luogo": "New Magincia",
+      "png": [
+        92,
+        94,
+        95,
+        93,
+        96,
+        97,
+        98
+      ],
+      "sintesi": "Lord Antonio, che governa New Magincia, darà la Runa dell'Umiltà a chi saprà dirgli il nome della persona più umile del paese. Meglio non fidarsi di chi si vanta di esserlo.",
+      "passi": [
+        {
+          "id": "runa",
+          "testo": "Avete indicato ad Antonio la persona più umile e avete ricevuto la Runa dell'Umiltà.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 249
+          },
+          "fonte": "src/converse/A092_Antonio.u6s:107",
+          "certezza": "alta",
+          "nota": "La risposta giusta è Conor (Starfalcon). Un nome sbagliato (per esempio Charlotte, che si dichiara la più umile) costa 5 punti di karma e chiude il colloquio (riga 112). Il mantra 'lum' lo danno Conor (A094_Conor.u6s:61) e Aurendir (A098_Aurendir.u6s:88)."
+        }
+      ]
+    },
+    {
+      "id": "runa_spiritualita",
+      "titolo": "La Runa della Spiritualità",
+      "tipo": "principale",
+      "luogo": "Skara Brae",
+      "png": [
+        89,
+        82,
+        91
+      ],
+      "sintesi": "Quenton, custode della Runa della Spiritualità a Skara Brae, è morto senza dire dove l'avesse messa. Sua figlia Marney porta al collo un medaglione con una poesia scritta dalla madre.",
+      "passi": [
+        {
+          "id": "marney",
+          "testo": "Avete conosciuto Marney, la figlia di Quenton.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 89,
+            "bit": 0
+          },
+          "fonte": "src/converse/A089_Marney.u6s:13",
+          "certezza": "media",
+          "nota": "Il bit 0 si accende al primo saluto. La poesia (parola 'poem', righe 53-65) parla di un 'cesto fatto di promesse'; Marney dice di avere un cesto nella cassapanca (riga 69)."
+        },
+        {
+          "id": "runa",
+          "testo": "Avete trovato la Runa della Spiritualità.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 248
+          },
+          "fonte": "src/converse/A089_Marney.u6s:69 (oggetto del mondo: nel forziere di casa di Marney, mappa/web/dati/oggetti_0.json, 81,493,0)",
+          "certezza": "alta",
+          "nota": "Nei dati della mappa il forziere contiene libro, runa e cesto allo stesso livello. Con la mod, anche il fantasma di Quenton rimanda alla poesia (mod/converse/A091_Quenton.u6s:139)."
+        }
+      ]
+    },
+    {
+      "id": "fantasma_quenton",
+      "titolo": "Il fantasma della vigna",
+      "tipo": "secondaria",
+      "luogo": "Skara Brae",
+      "png": [
+        91,
+        90,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89
+      ],
+      "sintesi": "A Skara Brae si dice che Quenton, trovato morto accanto al pozzo e attribuito ai gargoyle, infesti il paese. Il suo spettro muove le labbra ma non ha voce: Dezana dice che gli spiriti rispondono solo muovendo le cose intorno.",
+      "passi": [
+        {
+          "id": "fantasma",
+          "testo": "Avete incontrato lo spettro di Quenton.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 91,
+            "bit": 0
+          },
+          "fonte": "mod/converse/A091_Quenton.u6s:22",
+          "certezza": "alta"
+        },
+        {
+          "id": "seduta",
+          "testo": "Avete lanciato Seduta spiritica davanti allo spettro.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 91,
+            "bit": 7
+          },
+          "fonte": "mod/converse/A091_Quenton.u6s:90",
+          "certezza": "alta",
+          "nota": "Dal dialogo servono l'incantesimo (oggetto 58, qualità 72) e i cinque reagenti (righe 74-86). Secondo il commento in testa al file il bit lo imposta anche ScummVM quando si lancia Seance sul fantasma."
+        },
+        {
+          "id": "verita",
+          "testo": "Il fantasma di Quenton vi ha rivelato chi lo ha ucciso.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 91,
+            "bit": 6
+          },
+          "fonte": "mod/converse/A091_Quenton.u6s:107",
+          "certezza": "alta"
+        },
+        {
+          "id": "confronto",
+          "testo": "Avete affrontato l'assassino di Quenton.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 90,
+            "bit": 5
+          },
+          "fonte": "mod/converse/A090_Michael.u6s:133",
+          "certezza": "alta",
+          "nota": "Michael confessa e diventa ostile (WORKTYPE 153, riga 134). Si raggiunge con le parole ghost/quen/murd/kill/accu... solo se il bit 6 di Quenton è acceso."
+        },
+        {
+          "id": "pace",
+          "testo": "Lo spirito di Quenton ha trovato pace.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 91,
+            "bit": 5
+          },
+          "fonte": "mod/converse/A091_Quenton.u6s:125",
+          "certezza": "alta",
+          "nota": "Bisogna tornare a parlare col fantasma dopo il confronto; +10 karma (riga 126), una volta sola."
+        }
+      ]
+    },
+    {
+      "id": "torta_sandy",
+      "titolo": "La torta di Sandy",
+      "tipo": "secondaria",
+      "luogo": "Trinsic",
+      "png": [
+        75
+      ],
+      "sintesi": "Sandy, il cuoco di Lord Whitsaber, vuole preparare la torta maginciana e promette un favore in cambio: gli serve un uovo di drago, che si trova nella tana di Destard.",
+      "passi": [
+        {
+          "id": "uovo",
+          "testo": "Avete preso un uovo di drago.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 417
+          },
+          "fonte": "mod/converse/A075_Sandy.u6s:12 (controllo di Sandy; le uova sono oggetti del mondo nella tana dei draghi di Destard, mappa/web/dati/oggetti_4.json, 41-46,41-46,4)",
+          "certezza": "alta",
+          "nota": "Sandy indica Destard alla riga 113 (parola 'dragon')."
+        },
+        {
+          "id": "consegna",
+          "testo": "Avete consegnato l'uovo di drago a Sandy.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 75,
+            "bit": 2
+          },
+          "fonte": "mod/converse/A075_Sandy.u6s:28",
+          "certezza": "alta",
+          "nota": "GIVE dell'uovo alla riga 27."
+        }
+      ]
+    },
+    {
+      "id": "passato_whitsaber",
+      "titolo": "Il passato del sindaco",
+      "tipo": "secondaria",
+      "luogo": "Trinsic",
+      "png": [
+        75,
+        76
+      ],
+      "sintesi": "Il cuoco Sandy, per sdebitarsi, parla di pirati e di pezzi di una mappa sparsi per Britannia, e lascia intendere che anche il sindaco di Trinsic ne sappia qualcosa.",
+      "passi": [
+        {
+          "id": "indizio_sandy",
+          "testo": "Sandy vi ha parlato dei pezzi della mappa e dei pirati.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 75,
+            "bit": 2
+          },
+          "fonte": "mod/converse/A075_Sandy.u6s:28",
+          "certezza": "media",
+          "nota": "Il bit 2 indica l'uovo consegnato; il racconto (righe 41-47 e 72-74) segue se si risponde sì alla domanda sui pirati o si chiede 'fourth'. Nessun flag dedicato."
+        },
+        {
+          "id": "smascherato",
+          "testo": "Lord Whitsaber ha ammesso il suo passato.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 76,
+            "bit": 2
+          },
+          "fonte": "src/converse/A076_Whitsaber.u6s:94",
+          "certezza": "alta",
+          "nota": "La parola chiave (sand/alas/gord/firs/mate, riga 55) è sempre disponibile: si può fare anche senza l'indizio di Sandy."
+        },
+        {
+          "id": "pezzo_mappa",
+          "testo": "Whitsaber vi ha consegnato il suo pezzo di mappa.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 76,
+            "bit": 3
+          },
+          "fonte": "src/converse/A076_Whitsaber.u6s:129",
+          "certezza": "alta",
+          "nota": "Il pezzo è l'oggetto 401 (GIVE alla riga 128). La mappa completa (oggetti 400-408) prosegue fuori dal gruppo: vedi dubbi."
+        }
+      ]
+    },
+    {
+      "id": "mongolfiera",
+      "titolo": "Il sogno dell'aeronauta",
+      "tipo": "secondaria",
+      "luogo": "Minoc, New Magincia, Paws",
+      "png": [
+        63,
+        64,
+        68,
+        95,
+        55
+      ],
+      "sintesi": "L'inventore della mongolfiera è partito per il castello di Sutek e non è più tornato. Con i suoi progetti si può ricostruire il pallone: Michelle di Minoc intreccia il cesto, Charlotte di New Magincia tesse la seta e Marissa di Paws la cuce in un involucro.",
+      "passi": [
+        {
+          "id": "progetti",
+          "testo": "Avete trovato i progetti della mongolfiera.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 270
+          },
+          "fonte": "src/converse/A068_Michelle.u6s:68 (controllo; i progetti sono un oggetto del mondo, su un cadavere: mappa/web/dati/oggetti_4.json, 179,221,4)",
+          "certezza": "alta",
+          "nota": "Selganor (A064_Selganor.u6s:109) e Isabella (A063_Isabella.u6s:108) raccontano dell'aeronauta; Le'nard rimanda a Marissa (A055_Le_nard.u6s:215)."
+        },
+        {
+          "id": "filo_seta",
+          "testo": "Avete del filo di seta da far tessere.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 226
+          },
+          "fonte": "src/converse/A095_Charlotte.u6s:104 (controllo di Charlotte; il filo lo dà Arbeth, PNG 103, fuori dal gruppo)",
+          "certezza": "media",
+          "nota": "Charlotte rimanda ad Arbeth (riga 273)."
+        },
+        {
+          "id": "stoffa_seta",
+          "testo": "Charlotte ha tessuto la seta in un fine panno.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 241
+          },
+          "fonte": "src/converse/A095_Charlotte.u6s:125",
+          "certezza": "alta",
+          "nota": "10 monete; consuma il filo (riga 121)."
+        },
+        {
+          "id": "cesto",
+          "testo": "Michelle ha intrecciato il grande cesto della mongolfiera.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 422
+          },
+          "fonte": "src/converse/A068_Michelle.u6s:351",
+          "certezza": "alta",
+          "nota": "Servono i progetti nella compagnia (riga 68) e 300 monete in anticipo."
+        }
+      ]
+    },
+    {
+      "id": "braccio_andrea",
+      "titolo": "Sfida all'Agnello Sgozzato",
+      "tipo": "secondaria",
+      "luogo": "Yew",
+      "png": [
+        56
+      ],
+      "sintesi": "Andrea, l'ostessa dell'Agnello Sgozzato, sfida gli avventori a braccio di ferro. Si può provare una volta sola.",
+      "passi": [
+        {
+          "id": "sfida",
+          "testo": "Avete sfidato Andrea a braccio di ferro.",
+          "condizione": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 56,
+                "bit": 2
+              },
+              {
+                "tipo": "flag",
+                "npc": 56,
+                "bit": 3
+              }
+            ]
+          },
+          "fonte": "mod/converse/A056_Andrea.u6s:157 / mod/converse/A056_Andrea.u6s:161",
+          "certezza": "alta",
+          "nota": "Bit 2 = vittoria (forza dell'Avatar maggiore di 20, righe 154-155), bit 3 = sconfitta. Dopo il primo incontro la rivincita non è più offerta."
+        }
+      ]
+    }
+  ],
+  "incontri": [
+    {
+      "npc": 51,
+      "nome": "Arvin",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A051_Arvin.u6s:34",
+      "nota": "Bit 0 alla parola 'name'. Oste della Spada e Barile (Jhelom); parla solo quando è al banco, altrimenti rimanda."
+    },
+    {
+      "npc": 52,
+      "nome": "Martin",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A052_Martin.u6s:11",
+      "nota": "Bit 0 al primo saluto. Locandiere della Varrior's Stead (Jhelom); vende alloggio."
+    },
+    {
+      "npc": 53,
+      "nome": "Peer",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A053_Peer.u6s:13",
+      "nota": "Bit 0 al primo saluto. Cantiere navale di Jhelom: atti di proprietà (oggetto 149) qualità 3 e 4 (navi, 200 monete), 130 e 131 (scialuppe, 30 monete), GIVE alla riga 177."
+    },
+    {
+      "npc": 54,
+      "nome": "Ben",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "1": "diffidente/ostile: vi crede mandati dal re (acceso righe 15, 28, 116; spento righe 121 e 188, cioè se negate o se comprate un tronco)"
+      },
+      "fonte": "src/converse/A054_Ben.u6s:27",
+      "nota": "Bit 0 e bit 1 si accendono insieme al primo incontro nella foresta. Vende tronchi di tasso (oggetto 274, riga 184)."
+    },
+    {
+      "npc": 55,
+      "nome": "Le'nard",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A055_Le_nard.u6s:19",
+      "nota": "Bit 0 alla parola 'name'. Sarto di Yew: pantaloni, tuniche, vesti (si può trattare il prezzo), compra filo; ai progetti della mongolfiera rimanda a Marissa di Paws (riga 215)."
+    },
+    {
+      "npc": 56,
+      "nome": "Andrea",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "ha vinto a braccio di ferro (mod/converse/A056_Andrea.u6s:157)",
+        "3": "ha perso a braccio di ferro (mod/converse/A056_Andrea.u6s:161)"
+      },
+      "fonte": "mod/converse/A056_Andrea.u6s:50",
+      "nota": "Bit 0 alla parola 'name'. Mod F3: la battuta su Lenora risponde anche a leno/lady/mayo."
+    },
+    {
+      "npc": 57,
+      "nome": "Utomo",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A057_Utomo.u6s:128",
+      "nota": "Bit 0 solo al congedo ('bye'): da allora saluta con 'Ombogo sano' (amico)."
+    },
+    {
+      "npc": 58,
+      "nome": "Nicodemus",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A058_Nicodemus.u6s:27",
+      "nota": "Bit 0 alla parola 'name'. Incantatore fra i due fiumi vicino a Yew: reagenti, incantesimi, libri, bastoni di tasso."
+    },
+    {
+      "npc": 59,
+      "nome": "Lenora",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "1": "offesa: non avete risposto sul mantra o avete detto di non aver bisogno della lettera (acceso righe 110, 135; spento righe 119, 127)"
+      },
+      "fonte": "src/converse/A059_Lenora.u6s:19",
+      "nota": "Bit 0 al primo saluto. Dà il mantra della Giustizia, 'beh', e la lettera di permesso (riga 128)."
+    },
+    {
+      "npc": 60,
+      "nome": "Boskin",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "1": "si è rifiutato di parlare (riga 112); spento alla riga 21 quando, in una visita successiva, cede (50% di probabilità)"
+      },
+      "fonte": "src/converse/A060_Boskin.u6s:37",
+      "nota": "Bit 0 dopo la prima risposta al primo colloquio."
+    },
+    {
+      "npc": 61,
+      "nome": "Pridgarm",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "vi ha prestato la chiave della cella (acceso riga 117, spento alla restituzione riga 28)"
+      },
+      "fonte": "src/converse/A061_Pridgarm.u6s:66",
+      "nota": "Bit 0 alla parola 'name'."
+    },
+    {
+      "npc": 62,
+      "nome": "Jaana",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "si è unita alla compagnia almeno una volta (riga 83)"
+      },
+      "fonte": "src/converse/A062_Jaana.u6s:37",
+      "nota": "Bit 0 al primo saluto. Compagna: JOIN riga 80."
+    },
+    {
+      "npc": 63,
+      "nome": "Isabella",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A063_Isabella.u6s:15",
+      "nota": "Bit 0 al primo saluto. Sindaco di Minoc."
+    },
+    {
+      "npc": 64,
+      "nome": "Selganor",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "5": "avete risposto alla domanda di alchimia (src/converse/A064_Selganor.u6s:256)",
+        "6": "membro della gilda, runa prestata (src/converse/A064_Selganor.u6s:166)",
+        "7": "vi ha spiegato i requisiti della gilda (src/converse/A064_Selganor.u6s:69; spento alla riga 167)"
+      },
+      "fonte": "src/converse/A064_Selganor.u6s:27",
+      "nota": "Bit 0 alla parola 'name'."
+    },
+    {
+      "npc": 65,
+      "nome": "Tara",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A065_Tara.u6s:13",
+      "nota": "Bit 0 al primo saluto. Guaritrice di Minoc; mantra del Sacrificio 'cah' (riga 58)."
+    },
+    {
+      "npc": 66,
+      "nome": "Gwenno",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A066_Gwenno.u6s:5",
+      "nota": "Bit 0 a ogni inizio di conversazione. Compagna: JOIN riga 115. Moglie di Iolo."
+    },
+    {
+      "npc": 67,
+      "nome": "Julia",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "1": "offesa dopo essere stata congedata dalla compagnia; non si riunirà più (riga 164)"
+      },
+      "fonte": "src/converse/A067_Julia.u6s:183",
+      "nota": "Bit 0 al congedo (riga 183) o all'ingresso in compagnia (riga 115). JOIN riga 112."
+    },
+    {
+      "npc": 68,
+      "nome": "Michelle",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A068_Michelle.u6s:15",
+      "nota": "Bit 0 al primo saluto. Cestaia di Minoc; con i progetti della mongolfiera intreccia il cesto (riga 351)."
+    },
+    {
+      "npc": 69,
+      "nome": "Aaron",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A069_Aaron.u6s:23",
+      "nota": "Bit 0 alla parola 'name' o al congedo (riga 56). Segheria: tronco di tasso -> asse (riga 78)."
+    },
+    {
+      "npc": 70,
+      "nome": "Dale",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A070_Dale.u6s:17",
+      "nota": "Bit 0 alla parola 'name'. Vetraio: con 5 gemme forgia una spada di vetro (riga 115)."
+    },
+    {
+      "npc": 71,
+      "nome": "James",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A071_James.u6s:74",
+      "nota": "Bit 0 alla parola 'name'. Apprendista armaiolo di Minoc."
+    },
+    {
+      "npc": 72,
+      "nome": "Trebor",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A072_Trebor.u6s:13",
+      "nota": "Bit 0 al primo saluto. Cantiere navale di Minoc: atti qualità 5 e 6 (navi, 250 monete), 132 e 133 (scialuppe, 20), GIVE riga 180."
+    },
+    {
+      "npc": 73,
+      "nome": "Troy",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A073_Troy.u6s:11",
+      "nota": "Bit 0 alla parola 'name'. Orologiaio; ha progettato gli ingranaggi del modello di Ephemerides (PNG 35)."
+    },
+    {
+      "npc": 74,
+      "nome": "Doris",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A074_Doris.u6s:12",
+      "nota": "Bit 0 al primo saluto. Locanda del Calderaio (Minoc)."
+    },
+    {
+      "npc": 75,
+      "nome": "Sandy",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "ha ricevuto l'uovo di drago (mod/converse/A075_Sandy.u6s:28)"
+      },
+      "fonte": "mod/converse/A075_Sandy.u6s:57",
+      "nota": "Bit 0 alla parola 'name'. Mod F3: 'map' non è più fra le parole evasive."
+    },
+    {
+      "npc": 76,
+      "nome": "Whitsaber",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "smascherato come ex pirata (src/converse/A076_Whitsaber.u6s:94)",
+        "3": "vi ha dato il suo pezzo di mappa (src/converse/A076_Whitsaber.u6s:129)"
+      },
+      "fonte": "src/converse/A076_Whitsaber.u6s:24",
+      "nota": "Bit 0 alla parola 'name'. Mantra dell'Onore 'summ' (riga 73)."
+    },
+    {
+      "npc": 77,
+      "nome": "Lawrence",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A077_Lawrence.u6s:19",
+      "nota": "Bit 0 alla parola 'name'. Taverna del Paradadi degli Stolti (Trinsic)."
+    },
+    {
+      "npc": 78,
+      "nome": "Harold",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A078_Harold.u6s:16",
+      "nota": "Bit 0 alla parola 'name'. Maniscalco di Trinsic."
+    },
+    {
+      "npc": 79,
+      "nome": "Brandon",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A079_Brandon.u6s:14",
+      "nota": "Bit 0 al primo saluto. Armaiolo di Trinsic: vende anche armatura magica (350) ed elmo magico (200)."
+    },
+    {
+      "npc": 80,
+      "nome": "Immanuelle",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A080_Immanuelle.u6s:13",
+      "nota": "Bit 0 al primo saluto. Vende cavalli (60 monete, opcode HORSE)."
+    },
+    {
+      "npc": 81,
+      "nome": "Tobatha",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A081_Tobatha.u6s:42",
+      "nota": "Bit 0 alla parola 'name'. Guaritrice sorda di Trinsic."
+    },
+    {
+      "npc": 82,
+      "nome": "Trenton",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A082_Trenton.u6s:167",
+      "nota": "Bit 0 solo al congedo. Sindaco di Skara Brae."
+    },
+    {
+      "npc": 83,
+      "nome": "Gideon",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A083_Gideon.u6s:17",
+      "nota": "Bit 0 al primo saluto. Locanda Infestata (Skara Brae)."
+    },
+    {
+      "npc": 84,
+      "nome": "Stivius",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A084_Stivius.u6s:16",
+      "nota": "Bit 0 al primo saluto. Vinaio; unico 'testimone' dell'assassinio di Quenton."
+    },
+    {
+      "npc": 85,
+      "nome": "Marta",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A085_Marta.u6s:27",
+      "nota": "Bit 0 alla parola 'name'."
+    },
+    {
+      "npc": 86,
+      "nome": "Yorl",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A086_Yorl.u6s:13",
+      "nota": "Bit 0 al primo saluto."
+    },
+    {
+      "npc": 87,
+      "nome": "Dezana",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A087_Dezana.u6s:16",
+      "nota": "Bit 0 al primo saluto. Guaritrice di Skara Brae."
+    },
+    {
+      "npc": 88,
+      "nome": "Horance",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "già visitato: si accende al primo colloquio (src/converse/A088_Horance.u6s:22)"
+      },
+      "fonte": "src/converse/A088_Horance.u6s:75",
+      "nota": "Bit 0 NON alla parola 'name' (risponde con una rima) ma solo pronunciando il suo nome, 'Horance' (hora/tubl)."
+    },
+    {
+      "npc": 89,
+      "nome": "Marney",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A089_Marney.u6s:13",
+      "nota": "Bit 0 al primo saluto."
+    },
+    {
+      "npc": 90,
+      "nome": "Michael",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "5": "affrontato dopo la rivelazione del fantasma, diventa ostile (mod/converse/A090_Michael.u6s:133)"
+      },
+      "fonte": "mod/converse/A090_Michael.u6s:25",
+      "nota": "Bit 0 solo pronunciando il suo nome ('mich'): a 'name' non risponde."
+    },
+    {
+      "npc": 91,
+      "nome": "Quenton",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "5": "pace trovata, karma assegnato (mod/converse/A091_Quenton.u6s:125)",
+        "6": "verità rivelata (mod/converse/A091_Quenton.u6s:107)",
+        "7": "Seduta spiritica lanciata (mod/converse/A091_Quenton.u6s:90; anche da ScummVM secondo il commento della mod)"
+      },
+      "fonte": "mod/converse/A091_Quenton.u6s:22",
+      "nota": "Bit 0 al primo incontro. Bit 5-7 esistono solo nella mod F3."
+    },
+    {
+      "npc": 92,
+      "nome": "Antonio",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A092_Antonio.u6s:21",
+      "nota": "Bit 0 solo se alla sua domanda iniziale scrivete il vostro vero nome (confronto con la variabile nome del giocatore)."
+    },
+    {
+      "npc": 93,
+      "nome": "William",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A093_William.u6s:12",
+      "nota": "Bit 0 alla parola 'name'."
+    },
+    {
+      "npc": 94,
+      "nome": "Conor",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A094_Conor.u6s:23",
+      "nota": "Bit 0 solo se, chiesto il nome, gli dite il vostro vero nome."
+    },
+    {
+      "npc": 95,
+      "nome": "Charlotte",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A095_Charlotte.u6s:18",
+      "nota": "Bit 0 alla parola 'name'."
+    },
+    {
+      "npc": 96,
+      "nome": "Dunbar",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A096_Dunbar.u6s:19",
+      "nota": "Bit 0 alla parola 'name'. Taverna del Palato Umile (New Magincia)."
+    },
+    {
+      "npc": 97,
+      "nome": "Katrina",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "si è unita alla compagnia almeno una volta (riga 86)"
+      },
+      "fonte": "src/converse/A097_Katrina.u6s:40",
+      "nota": "Bit 0 al primo saluto. Compagna: JOIN riga 81."
+    },
+    {
+      "npc": 98,
+      "nome": "Aurendir",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A098_Aurendir.u6s:18",
+      "nota": "Bit 0 alla parola 'name'. Mantra 'lum' (riga 88)."
+    }
+  ],
+  "traguardi": [
+    {
+      "id": "braccio_vinto",
+      "titolo": "Più forte di Miss Barlap",
+      "descrizione": "Battere Andrea a braccio di ferro all'Agnello Sgozzato.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 56,
+        "bit": 2
+      },
+      "fonte": "mod/converse/A056_Andrea.u6s:157",
+      "certezza": "alta",
+      "nota": "Serve forza dell'Avatar maggiore di 20; un solo tentativo."
+    },
+    {
+      "id": "braccio_perso",
+      "titolo": "Tanti perdono con Andrea",
+      "descrizione": "Perdere a braccio di ferro contro Andrea.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 56,
+        "bit": 3
+      },
+      "fonte": "mod/converse/A056_Andrea.u6s:161",
+      "certezza": "alta"
+    },
+    {
+      "id": "omdu_yaf",
+      "titolo": "Omdu Yaf",
+      "descrizione": "Congedarsi da Utomo il fabbro: da allora vi chiamerà 'sano', amico.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 57,
+        "bit": 0
+      },
+      "fonte": "src/converse/A057_Utomo.u6s:128",
+      "certezza": "alta"
+    },
+    {
+      "id": "lady_mayor_offesa",
+      "titolo": "Sgarbo a Sua Signoria",
+      "descrizione": "Irritare Lenora, la Lady Mayor di Yew, al punto da farsi congedare.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 59,
+        "bit": 1
+      },
+      "fonte": "src/converse/A059_Lenora.u6s:110 / src/converse/A059_Lenora.u6s:135",
+      "certezza": "alta",
+      "nota": "Il bit si spegne se poi Lenora vi dà il mantra o la lettera: il cronista deve ricordarlo anche dopo."
+    },
+    {
+      "id": "chiavi_celle",
+      "titolo": "Il carceriere distratto",
+      "descrizione": "Farsi lanciare da Pridgarm le chiavi delle celle della prigione di Yew.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 64,
+        "qual": 7
+      },
+      "fonte": "src/converse/A061_Pridgarm.u6s:150",
+      "certezza": "media",
+      "nota": "Pridgarm consegna le chiavi di qualità 7, 8, 9, 10 (righe 150-159) se alla domanda sulle celle si risponde sì. Nella scrivania del carcere (235,183,0) ci sono quattro chiavi che potrebbero essere le stesse: da verificare."
+    },
+    {
+      "id": "compendio",
+      "titolo": "Il nipote alchimista",
+      "descrizione": "Rispondere alla domanda di alchimia di Selganor.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 64,
+        "bit": 5
+      },
+      "fonte": "src/converse/A064_Selganor.u6s:256",
+      "certezza": "alta"
+    },
+    {
+      "id": "gilda_artigiani",
+      "titolo": "Artigiano di Minoc",
+      "descrizione": "Entrare nella gilda degli artigiani di Minoc.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 64,
+        "bit": 6
+      },
+      "fonte": "src/converse/A064_Selganor.u6s:166",
+      "certezza": "alta"
+    },
+    {
+      "id": "flauto_pan",
+      "titolo": "Un flauto degno di un bardo",
+      "descrizione": "Farsi costruire da Julia un flauto di Pan.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 153
+      },
+      "fonte": "src/converse/A067_Julia.u6s:237",
+      "certezza": "alta"
+    },
+    {
+      "id": "iolo_gwenno",
+      "titolo": "Di nuovo insieme",
+      "descrizione": "Avere in compagnia Iolo e sua moglie Gwenno.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "compagnia",
+            "npc": 4
+          },
+          {
+            "tipo": "compagnia",
+            "npc": 66
+          }
+        ]
+      },
+      "fonte": "src/converse/A066_Gwenno.u6s:128",
+      "certezza": "alta",
+      "nota": "Righe 128-130: se Iolo è in compagnia quando Gwenno si unisce, i due ballano insieme. JOIN riga 115."
+    },
+    {
+      "id": "jaana_compagna",
+      "titolo": "La druida di Yew",
+      "descrizione": "Avere Jaana nella compagnia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 62
+      },
+      "fonte": "src/converse/A062_Jaana.u6s:80",
+      "certezza": "alta"
+    },
+    {
+      "id": "katrina_compagna",
+      "titolo": "Un'umile contadina",
+      "descrizione": "Avere Katrina nella compagnia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 97
+      },
+      "fonte": "src/converse/A097_Katrina.u6s:81",
+      "certezza": "alta"
+    },
+    {
+      "id": "julia_compagna",
+      "titolo": "Mani callose",
+      "descrizione": "Avere Julia, la liutaia di Minoc, nella compagnia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 67
+      },
+      "fonte": "src/converse/A067_Julia.u6s:112",
+      "certezza": "alta"
+    },
+    {
+      "id": "julia_offesa",
+      "titolo": "Non abbastanza guerriera",
+      "descrizione": "Congedare Julia dalla compagnia: non vi seguirà mai più.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 67,
+        "bit": 1
+      },
+      "fonte": "src/converse/A067_Julia.u6s:164",
+      "certezza": "alta"
+    },
+    {
+      "id": "spada_vetro",
+      "titolo": "Bellezza fragile",
+      "descrizione": "Possedere una spada di vetro, come quelle che Dale forgia con cinque gemme.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 48
+      },
+      "fonte": "src/converse/A070_Dale.u6s:115",
+      "certezza": "media",
+      "nota": "Nel mondo ci sono anche altre spade di vetro (oggetti_0..4.json): il traguardo non prova l'acquisto da Dale."
+    },
+    {
+      "id": "atto_navale",
+      "titolo": "Armatore",
+      "descrizione": "Comprare l'atto di proprietà di una nave o di una scialuppa.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 149
+      },
+      "fonte": "src/converse/A053_Peer.u6s:177 / src/converse/A072_Trebor.u6s:180",
+      "certezza": "media",
+      "nota": "Atti anche da altri cantieri fuori dal gruppo; l'oggetto 149 vale per tutti."
+    },
+    {
+      "id": "armatura_magica",
+      "titolo": "Corazza incantata",
+      "descrizione": "Possedere un'armatura magica, come quella che Brandon vende a Trinsic per 350 monete.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 23
+      },
+      "fonte": "src/converse/A079_Brandon.u6s:341",
+      "certezza": "media",
+      "nota": "Brandon: oggetto 23 nella tabella L021 (prezzo 350); ne esistono anche nel mondo."
+    },
+    {
+      "id": "uovo_drago",
+      "titolo": "Ladro di uova",
+      "descrizione": "Portare via un uovo dalla tana dei draghi di Destard.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 417
+      },
+      "fonte": "mod/converse/A075_Sandy.u6s:12 (uova nel mondo: oggetti_4.json)",
+      "certezza": "alta"
+    },
+    {
+      "id": "torta_umilta",
+      "titolo": "Torta dell'Umiltà",
+      "descrizione": "Dare a Sandy l'uovo di drago per la sua torta maginciana.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 75,
+        "bit": 2
+      },
+      "fonte": "mod/converse/A075_Sandy.u6s:28",
+      "certezza": "alta"
+    },
+    {
+      "id": "alastor_gordon",
+      "titolo": "Il primo ufficiale",
+      "descrizione": "Scoprire chi era davvero Lord Whitsaber prima di diventare sindaco.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 76,
+        "bit": 2
+      },
+      "fonte": "src/converse/A076_Whitsaber.u6s:94",
+      "certezza": "alta"
+    },
+    {
+      "id": "cesto_otto",
+      "titolo": "Un cesto per otto",
+      "descrizione": "Farsi intrecciare da Michelle il cesto della mongolfiera.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 422
+      },
+      "fonte": "src/converse/A068_Michelle.u6s:351",
+      "certezza": "alta"
+    },
+    {
+      "id": "spiffero_gelido",
+      "titolo": "Uno spiffero gelido",
+      "descrizione": "Incontrare lo spettro che infesta Skara Brae.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 91,
+        "bit": 0
+      },
+      "fonte": "mod/converse/A091_Quenton.u6s:22",
+      "certezza": "alta"
+    },
+    {
+      "id": "kal_mani_corp",
+      "titolo": "Kal Mani Corp",
+      "descrizione": "Ridare la voce a un fantasma con la Seduta spiritica.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 91,
+        "bit": 7
+      },
+      "fonte": "mod/converse/A091_Quenton.u6s:90",
+      "certezza": "alta"
+    },
+    {
+      "id": "coltello_michael",
+      "titolo": "Il coltello di Michael",
+      "descrizione": "Affrontare l'assassino di Quenton con la verità.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 90,
+        "bit": 5
+      },
+      "fonte": "mod/converse/A090_Michael.u6s:133",
+      "certezza": "alta"
+    },
+    {
+      "id": "pace_quenton",
+      "titolo": "Riposa in pace",
+      "descrizione": "Dare pace allo spirito di Quenton.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 91,
+        "bit": 5
+      },
+      "fonte": "mod/converse/A091_Quenton.u6s:125",
+      "certezza": "alta"
+    },
+    {
+      "id": "rime_isola",
+      "titolo": "Rime sull'isola",
+      "descrizione": "Far visita a Horance, l'alchimista poeta di Iver's Rounding.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 88,
+        "bit": 7
+      },
+      "fonte": "src/converse/A088_Horance.u6s:22",
+      "certezza": "alta",
+      "nota": "Serve una scialuppa: Marney presta quella del molo."
+    },
+    {
+      "id": "nome_horance",
+      "titolo": "Un nome per il poeta",
+      "descrizione": "Far rispondere Horance quando lo si chiama per nome.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 88,
+        "bit": 0
+      },
+      "fonte": "src/converse/A088_Horance.u6s:75",
+      "certezza": "alta"
+    },
+    {
+      "id": "nome_vero",
+      "titolo": "Presentazioni sincere",
+      "descrizione": "Dire il proprio vero nome sia a Lord Antonio sia a Conor Starfalcon.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 92,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 94,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A092_Antonio.u6s:21 / src/converse/A094_Conor.u6s:23",
+      "certezza": "alta"
+    }
+  ],
+  "dubbi": [
+    "Runa della Giustizia: nessun dialogo accende un flag quando Boskin rivela il nascondiglio; il passo verificabile è solo il possesso della runa (oggetto 245). La via della bugia (Boskin:123-145) toglie 5 karma, quella onesta (Boskin:68-121) no, ma il cronista non può distinguerle se non dal karma.",
+    "Pridgarm: al prestito della chiave SUBKARMA 5 (Pridgarm:118), alla restituzione ADDKARMA 7 (Pridgarm:29). Sembra voluto (penalità annullata + premio), ma va confermato. Il passo 'chiave resa' è di tipo 'altro' (bit 2 che si spegne dopo essere stato acceso).",
+    "Pridgarm, domanda sulle celle (L004, righe 141-161): ASKC 'yn' gestisce solo 'n'; con 's'/'y' il flusso cade oltre ENDANSWER e consegna le chiavi 64/7-10. Nella scrivania (235,183,0) ci sono 4 chiavi di qualità ignota nei dati della mappa: se sono le stesse, il traguardo 'chiavi_celle' si ottiene anche senza Pridgarm.",
+    "Boskin: con il bit 1 acceso (rifiuto) ogni visita successiva ha il 50% di probabilità che confessi il nascondiglio e spenga il bit (Boskin:10-22).",
+    "Selganor: le note di 'Pietre' sono KEYWORDS '678987,8767653', ma contano solo 4 caratteri, quindi basta '6789' o '8767'. Da controllare nella versione italiana.",
+    "Selganor, domanda del flauto (righe 135-147): la risposta 'y' con il flauto cade oltre ENDANSWER nella parte di induzione; funziona ma è fragile.",
+    "Mappa del tesoro (Sandy/Whitsaber): i pezzi sono gli oggetti 400-408 (Homer, PNG 116, li controlla tutti in B017_Homer.u6s:8). Dai dati: 401 Whitsaber (76), 402 Arturos (138), 404 Ybarra (185), 405 Morchella (156), 408 Homer (116); 400 su un cadavere (248,40,4), 403 in una borsa (237,53,1), 406 (149,5,3), 407 sulla nave del relitto (426,933,0). Gli indizi di Sandy (una donna a Serpent's Hold, un eremita sull'Isola del Pugnale, il pirata Nathaniel Moorehead presso Empath Abbey) vanno abbinati dal gruppo B.",
+    "Mongolfiera: il filo di seta (226) lo dà Arbeth (PNG 103, B004 modificato), l'involucro lo cuce Marissa (PNG 102, B003), l'aeronauta era diretto da Sutek (PNG 129, B030). L'assemblaggio del pallone e il veicolo mongolfiera non sono nei miei file.",
+    "Numeri oggetto non presenti in u6_objects.h, dedotti dai testi: 226 filo di seta, 241 stoffa di seta, 274 tronco di tasso, 277 asse di tasso, 401 pezzo di mappa (confermato da personaggi.json).",
+    "Runa della Spiritualità: nei dati della mappa il forziere di Marney (81,493,0; qualità 10, forse chiuso) contiene libro 126, runa e cesto allo stesso livello; la poesia parla di un cesto. Controllare se la runa è dentro il cesto nel gioco originale.",
+    "Fantasma di Quenton (mod F3): il bit 7 dovrebbe accendersi anche lanciando Seance da ScummVM; verificare lato motore. Dopo il confronto Michael resta ostile: la sua morte non è tracciata.",
+    "Antonio: la parola 'cono'/'star' nel menu principale (Antonio:62-64) salta la domanda sul più umile e consegna subito la runa: scorciatoia (forse voluta) che rende inutile il test.",
+    "Collette di gruppo: Peer (riga 222), Trebor (riga 225) e Michelle (riga 287) reimpostano il totale a 400 monete (codice copiato dai guaritori), quindi se paga la compagnia si pagano 400 monete invece di 200/250/30/20/300. Possibile bug originale da segnalare in traduzione/bug_originali.md.",
+    "Tobatha: la voce 'cure' controlla WOUNDED invece di POISONED (righe 218, 230, 271). Tara: il testo inglese 'Sasha approaches' (riga 188) è un refuso originale, già corretto in italiano.",
+    "Charlotte: l'acquisto della lana (L004, righe 139-146) guarda solo il primo membro della compagnia, senza ciclo. Charlotte compra lana a 10 e Aurendir la vende a 5: guadagno facile, non tracciabile.",
+    "Ben: il bit 1 (diffidenza) si accende insieme al bit 0 al primo incontro nella foresta; il testo dell'intrusione in casa dice che si prepara a difendersi, ma non cambia WORKTYPE.",
+    "Mantra senza flag: Giustizia 'beh' (Lenora:118), Sacrificio 'cah' (Tara:58), Onore 'summ' (Whitsaber:73), Umiltà 'lum' (Conor:61, Aurendir:88). Non verificabili sullo stato.",
+    "Cavallo di Immanuelle (opcode HORSE) e resurrezioni di Tara/Tobatha/Dezana non sono visibili al cronista: niente traguardi.",
+    "Runa dell'Onore: Whitsaber dice che chi la prende la restituirebbe per onore; nessun dialogo del gruppo controlla un'eventuale restituzione.",
+    "Utomo parla dell''uomo malvagio' che bruciava la sua isola e voleva uccidere Lord British; possibile aggancio con altre quest, non tracciato."
+  ]
+}

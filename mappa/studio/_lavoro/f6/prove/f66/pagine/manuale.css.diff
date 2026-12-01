@@ -1,0 +1,94 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/css/pagine/manuale.css	2026-09-29 21:55:22.626635465 +0200
++++ web/assets/css/pagine/manuale.css	2026-10-09 21:53:12.310451056 +0200
+@@ -49,10 +49,12 @@
+ .dorso[data-pelle="verde"] { --pelle: #045900; --luce-pelle: #088600; --buio-pelle: #044100; }           /* 6e 6c 6f */
+ .dorso[data-pelle="blu"] { --pelle: #003c71; --luce-pelle: #0059b6; --buio-pelle: #002441; }             /* 7d 7a 7f */
+ .dorso[data-pelle="grigio"] { --pelle: var(--c1b); --luce-pelle: var(--c19); --buio-pelle: #202020; }    /* 1b 19 1d */
++.dorso[data-pelle="viola"] { --pelle: #590059; --luce-pelle: #860086; --buio-pelle: #410041; }           /* 9e 9c 9f: il libro dei conti */
+ .dorso:nth-child(2) { --corto: calc(10 * var(--px)); }
+ .dorso:nth-child(3) { --corto: calc(4 * var(--px)); }
+ .dorso:nth-child(4) { --corto: calc(2 * var(--px)); }
+ .dorso:nth-child(5) { --corto: calc(7 * var(--px)); }
++.dorso:nth-child(6) { --corto: calc(12 * var(--px)); }
+ /* overflow-wrap: con la scala 3x sul telefono una parola («Differenze») e' piu' larga del dorso: va a capo invece di uscire */
+ .dorso .titolo-dorso { display: block; padding: var(--px) 0; text-wrap: balance; overflow-wrap: anywhere; }
+ /* l'etichetta di pergamena 31 col filo nero, sempre chiara (anche a lume di candela): la tessera ci si legge su ogni pelle */
+@@ -189,6 +191,78 @@
+   .tabella-motori .bollo { max-width: 100%; white-space: normal; }
+ }
+ 
++/* ------------------------------------------------ le botteghe (F6.6) ------------------------------------------------
++   Il sesto libro (manuale.js, «le botteghe»): la testata coi filtri, per citta' un titolo e un cartiglio per bottega con
++   l'insegna sull'etichetta di pergamena (come i dorsi), le ore e «adesso» in Lettura, il listino come la tabella della
++   scheda del personaggio (la voce in Pergamena, sotto le sue note in Lettura in un blocco suo; il prezzo a destra e
++   «compra a» in una colonna sua). Stretto, il listino diventa una riga per voce col prezzo sotto. */
++/* le insegne che icone.png non ha vengono dal foglio degli sprite della Mappa (U6.Botteghe.tesseraHtml) */
++.tessera.dal-foglio-sprite { background-image: var(--img-sprite, url(../../u6/sprite.png));
++  background-size: calc(var(--largo-foglio, 256) * var(--pt)) auto; }
++.testata-botteghe .livello-botteghe { margin-top: calc(3 * var(--px)); }
++.testata-botteghe p + p { margin-top: calc(3 * var(--px)); }
++.filtri-botteghe { display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)) calc(10 * var(--px)); max-width: 48rem;
++  margin: 0 0 calc(8 * var(--px)); }
++.campo-bottega { display: flex; flex-direction: column; gap: var(--px); min-width: 0; flex: 0 1 calc(120 * var(--px)); }
++.campo-bottega > span { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
++.campo-bottega select { width: 100%; }
++.titolo-citta { max-width: 48rem; margin: calc(10 * var(--px)) 0 calc(4 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
++.bottega, .dove-si-trova, .giri-botteghe { max-width: 48rem; margin: 0 0 calc(8 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
++.bottega p, .dove-si-trova p, .giri-botteghe p { margin: 0 0 calc(3 * var(--px)); }
++.giri-botteghe > h2 { margin-top: 0; }
++/* la testa: l'insegna sull'etichetta di pergamena col filo nero (chiara anche a lume di candela), il nome e il mestiere */
++.testa-bottega { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(6 * var(--px)); align-items: start;
++  margin: 0 0 calc(4 * var(--px)); }
++.insegna-bottega { display: block; line-height: 0; padding: var(--px); margin: var(--px) 0 0 var(--px); background: var(--c31);
++  box-shadow: 0 0 0 var(--px) var(--c00); }
++.nome-bottega h3 { margin: calc(2 * var(--px)) 0 var(--px); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
++.nome-bottega .dove-bottega { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
++.adesso-bottega { color: var(--inchiostro-scena); }
++.collegamenti-bottega { font-size: .9375rem; line-height: 1.5rem; }
++/* il listino: largo quanto il cartiglio (100cqi), la voce si prende cio' che i prezzi lasciano. Il contenitore ha il
++   corpo dei caratteri del gioco (8 pixel di gioco): la misura della domanda qui sotto, in em, segue la scala dei pixel
++   (34em sono 272 pixel di gioco a ogni scala: la voce, e i due prezzi di 64 col loro stacco) */
++.foglio-listino { container-type: inline-size; font-size: var(--corpo); }
++.listino, .tabella-dove, .tabella-giri { width: 100%; }
++.listino th.numero, .listino td.numero { width: calc(64 * var(--px)); white-space: nowrap; }
++.cosa-voce { display: block; overflow-wrap: anywhere; }
++/* le note: Lettura piccola, un blocco suo sotto la voce in Pergamena (che cosi' parte sempre da un pixel intero) */
++.note-voce { display: block; margin: var(--px) 0 0; font: .875rem/1.375rem var(--f-lettura); color: var(--spento); overflow-wrap: anywhere; }
++.listino tr.solo-nome .cosa-voce, .listino tr.solo-nome td.numero { color: var(--spento); }
++.tabella-dove { margin: 0 0 calc(6 * var(--px)); }
++.tabella-dove caption { font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
++.tabella-dove td:first-child { width: round(down, 45cqi, var(--px)); }
++.dove-si-trova { container-type: inline-size; font-size: var(--corpo); }
++.dove-si-trova > table { font-size: var(--corpo); }
++.chi-dove { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
++.tabella-giri a { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
++.tabella-giri .note-voce + a { margin-top: calc(2 * var(--px)); }
++.nome-bottega .luogo-bottega { margin: var(--px) 0 0; font-size: .9375rem; line-height: 1.375rem; color: var(--spento); }
++.elenco-botteghe { margin: 0; padding-left: calc(10 * var(--px)); }
++.elenco-botteghe li { margin: 0 0 calc(2 * var(--px)); }
++/* stretto (il telefono, la scala 3x): una voce per riga, il prezzo e «compra a» sotto col loro nome */
++@container (max-width: 34em) {
++  .listino, .listino tbody, .listino tr, .listino td, .listino td.numero { display: block; width: auto; }
++  .listino thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
++  .listino tr { padding: calc(2 * var(--px)) 0 calc(3 * var(--px)); }
++  .listino tbody tr + tr > * { background: none; }
++  .listino tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
++  .listino td { padding: 0; }
++  .listino td.numero { text-align: left; }
++  .listino td.numero:empty { display: none; }
++  .listino td.numero::before { content: attr(data-colonna) ": "; font-family: var(--f-narrativa); color: var(--spento); }
++  .tabella-dove td:first-child { width: auto; }
++  .tabella-giri, .tabella-giri tbody, .tabella-giri tr, .tabella-giri td { display: block; width: auto; }
++  .tabella-giri thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
++  .tabella-giri tr { padding: calc(2 * var(--px)) 0 calc(3 * var(--px)); }
++  .tabella-giri tbody tr + tr > * { background: none; }
++  .tabella-giri tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
++  .tabella-giri td { padding: 0 0 var(--px); }
++  .tabella-giri td.numero { text-align: left; }
++  .tabella-giri td[data-colonna]::before { content: attr(data-colonna) ": "; display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
++  .tabella-giri td.numero::before { display: inline; }
++}
++
+ /* --------------------------------- il telefono e le finestre strette: una colonna --------------------------------- */
+ /* l'indice sta sopra il testo e scorre con la pagina (non piu' due riquadri che scorrono ognuno per conto suo);
+    le voci si aprono col pulsante «Indice» */

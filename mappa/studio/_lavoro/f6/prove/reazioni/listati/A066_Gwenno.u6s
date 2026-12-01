@@ -1,0 +1,160 @@
+; Gwenno - CONVERSE.A elemento 66, NPC 66
+    SIDENT 66 "Gwenno"
+    SLOOK "a plainly dressed bard.\n*"
+    SCONVERSE
+    SETF d3:235 EVAL 0 EVAL
+    IF d3:235 INPARTY EVAL
+    TEXT "\"Is there something you needed to know?\""
+    ELSE
+    TEXT "\"Hello, $P.\""
+    ENDIF
+    IF d3:64 d3:6 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"Selganor tells me you're a full member of the guild now! So you learned 'Stones' after all. Iolo will be unbearable about it.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"It's me, Gwenno. You have been away from our realm a long time, haven't you...\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Iolo's @apprentice has taken over my job at @Iolo's Bows.\"\n*\n\"These days I've been transcribing the folk @songs of Britannia into numerical @notation for the artisan's @guild.\"\n*\n"
+    IF d3:235 INPARTY EVAL
+    TEXT "\"Of course, helping you on your quest is more important than that right now.\""
+    ELSE
+    TEXT "\"Of course, if you need my help, I could leave the guild for a time and @join you.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "arti,guil"
+    ANSWER
+    TEXT "\"@Selganor can tell you more about the guild than I could.\""
+    JUMP L000
+    KEYWORDS "selg"
+    ANSWER
+    TEXT "\"He's the guildmaster.\""
+    JUMP L000
+    KEYWORDS "join,help,ques"
+    ANSWER
+    JUMP L001
+    KEYWORDS "leav"
+    ANSWER
+    JUMP L003
+    KEYWORDS "folk,song"
+    ANSWER
+    TEXT "\"The songs of a people are an important part of their heritage.\"\n*\n\"Putting them down on paper helps preserve our @traditions for future generations.\""
+    JUMP L000
+    KEYWORDS "heri,pape,trad,futu,gene"
+    ANSWER
+    TEXT "\"I'm so glad you appreciate the value of tradition.\""
+    JUMP L000
+    KEYWORDS "iolo"
+    ANSWER
+    TEXT "\"A bit scruffy, but he's the sweetest husband I could ever ask for.\""
+    IF d3:4 NPCNEARBY EVAL
+    WAIT
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\nIolo says \"You're only saying that because it's true.\" He gives her a kiss."
+    WAIT
+    PORTRAIT d3:235 EVAL
+    ENDIF
+    JUMP L000
+    KEYWORDS "appr,bow"
+    ANSWER
+    TEXT "\"If you need a good crossbow, the shop is in Britain, over by the Blue @Boar.\""
+    JUMP L000
+    KEYWORDS "blue,boar"
+    ANSWER
+    TEXT "\"It's a lively place.\""
+    JUMP L000
+    KEYWORDS "nume,nota,tran"
+    ANSWER
+    TEXT "\"A number for every @note, and a note for every @number.\""
+    JUMP L000
+    KEYWORDS "note"
+    ANSWER
+    TEXT "\"Each note is represented by one @number.\""
+    JUMP L000
+    KEYWORDS "numb"
+    ANSWER
+    TEXT "\"Each number @represents one @note.\""
+    JUMP L000
+    KEYWORDS "repr"
+    ANSWER
+    TEXT "\"I knew you'd catch on!\""
+    JUMP L000
+    KEYWORDS "play,tune"
+    ANSWER
+    TEXT "\"Oh, Selganor sent you, did he? I bet you want to learn '@Stones.'\""
+    JUMP L000
+    KEYWORDS "lear,ston"
+    ANSWER
+    TEXT "\"In the standard numerical notation, it reads '678987 8767653'.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Nice talking with you.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Sorry, can't help you there.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    IF d3:235 INPARTY EVAL
+L002:
+    TEXT "\"I have joined you already!\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Do you want me to come with you?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Okay. Let me know if you need my help later.\""
+    JUMP L000
+    ENDANSWER
+    DECL 0 VAR
+    ASSIGN d3:235 JOIN EVAL
+    IF 0 VAR d3:1 EQ EVAL
+    TEXT "\n\"Not while you're in that thing!\""
+    JUMP L000
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    TEXT "\n\"You have enough travelling with you already.\"\n*\n\"If you ask one of them to @leave first, I'd be happy to join you.\""
+    JUMP L000
+    ENDIF
+    IF 0 VAR d3:3 EQ EVAL
+    JUMP L002
+    ENDIF
+    TEXT "\n\"Okay! It will be nice to spend some time on the road again.\""
+    IF d3:4 INPARTY EVAL
+    WAIT
+    TEXT "\n\nShe runs over and hooks arms with @Iolo, and they dance around and around.\n*\nThey're obviously very happy to see each other again."
+    ENDIF
+    TEXT "\n"
+    BYE
+L003:
+    IF d3:235 INPARTY d3:0 EQ EVAL
+L004:
+    TEXT "\"I'd have to @join you before I could leave, silly!\""
+    JUMP L000
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:235 LEAVE EVAL
+    IF 0 VAR d3:1 EQ EVAL
+    TEXT "\"Let's get our feet back on solid ground first, okay?\""
+    JUMP L000
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    JUMP L004
+    ENDIF
+    TEXT "\"All right. I'll head back home to Minoc. Come let me know if you need me to join you again later.\"\n*\n\"I'll leave all my things here - some of them might come in handy for you.\""
+    IF d3:4 INPARTY EVAL
+    WAIT
+    TEXT "\n\nShe gives Iolo a big hug before she leaves.\n*\n\"Remember to keep your socks dry,\" she says, \"and I'll see you when the quest is done.\""
+    ENDIF
+    TEXT "\n"
+    BYE

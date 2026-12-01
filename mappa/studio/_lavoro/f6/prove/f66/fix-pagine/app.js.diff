@@ -1,0 +1,31 @@
+--- /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/fix-pagine/prima_fix/app.js	2026-10-09 22:56:48.572841580 +0200
++++ web/assets/app.js	2026-10-09 23:01:25.886523460 +0200
+@@ -554,14 +554,18 @@
+       (seguoGioco() ? ' (l\'ora del gioco)' : '') + ': ' + t + '.';
+   }
+   // il popup: chi, l'insegna e la citta', aperta o chiusa e quando cambia, le ore al banco, le prime voci del listino,
+-  // il listino completo nel Manuale e la scheda nell'album
++  // il listino completo nel Manuale e la scheda nell'album. Chi ha l'agenda col giorno e viaggia (gli zingari, Mandrake)
++  // ha la citta' in cui sta l'insegna (U6.Botteghe.luogoDi, la zona delle dodici citta' come l'album), non quella della
++  // bottega, e il giro della settimana
+   var VOCI_POPUP = 4;
+   function popupBottega(b) {
+     var q = quandoCarta(oraCorrente()), l = livelloSpoiler(), vista = U6.Botteghe.vista(b, l, bott.ctx.noto, bott.ctx.fatto);
+     var p = perNumero[b.png] || null, a = U6.Botteghe.adesso(b, p, q, trovaPersonaggio, stato), ins = U6.Botteghe.insegna(b, bott.dati);
+     var d = a && a.dove || U6.Botteghe.posto(b, p, null) || { x: 0, y: 0, z: livello };
++    var colGiorno = !!(p && U6.Agenda.conGiorno(p.agenda)), qui = colGiorno ? U6.Botteghe.luogoDi(d, dati.luoghi, true) : null;
++    var giro = colGiorno ? U6.Botteghe.giro(b, p, q.regola, trovaPersonaggio, dati.luoghi, a && a.settimana) : [];
+     var h = '<h3>' + esc(vista === 'anonima' ? '???' : b.nome) + '</h3><div>' +
+-      esc((vista !== 'anonima' && b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + ' · ' + b.citta) + '</div>';
++      esc((vista !== 'anonima' && b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + ' · ' + (qui ? qui.nome : b.citta)) + '</div>';
+     if (vista === 'anonima') {
+       return h + '<div>' + esc(testoBottega(b, a, q, l)) + '</div><div><small>Non l\'hai ancora incontrato: il listino si vede quando lo conosci ' +
+         '(livello di spoiler «Nessuno»).</small></div>' + rigaPosizione(d.x, d.y, d.z);
+@@ -569,6 +573,7 @@
+     h += '<div>' + esc(testoBottega(b, a, q, l)) + '</div>';
+     if (a && a.nonArriva) h += '<div><small>' + esc(maiuscola(U6.Agenda.testoNonArriva(b.nome, 'a ' + a.nonArriva.x + ', ' + a.nonArriva.y))) + '.</small></div>';
+     if (a) h += '<div><small>Al banco ' + esc(U6.Botteghe.testoOre(a.settimana)) + '.</small></div>';
++    if (U6.Botteghe.viaggia(giro)) h += '<div><small>Viaggia ' + esc(U6.Botteghe.testoGiro(giro)) + '.</small></div>';
+     if (a && p && U6.Agenda.conGiorno(p.agenda)) h += '<div><small>' + esc(U6.Agenda.spiega(q)) + '</small></div>';
+     var v = U6.Botteghe.voci(b, l, bott.ctx.fatto), prime = v.voci.slice(0, VOCI_POPUP), altre = v.voci.length - prime.length + v.nascoste;
+     if (prime.length) {

@@ -1,0 +1,28 @@
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75) - modificato, 2032 byte di listato
+mondi provati (9, 0.3 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 10 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 10 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 10 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 10 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 8 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 10 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 75:2, karma 75, lavoro 144 (lavora); 10 stati
+
+Oggetti e oro tolti
+  riga   40  uovo di drago (417) x 1 da Avatar, Dupre
+             tutti i mondi tranne base, solo; es. --risposte y
+
+Oggetti e oro dati
+  riga   45  uovo di drago (417) x 1 a Sandy (il PNG)
+             tutti i mondi tranne base, solo; es. --risposte y
+
+Bit di dialogo
+  riga   46  SETF Sandy (75) bit 2
+             tutti i mondi tranne base, solo; es. --risposte y
+  riga   75  SETF Sandy (75) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 42-43  "I guess I cannot help you much, then."

@@ -1,0 +1,76 @@
+{
+ "descrizione": "Quenton a Skara Brae alle 10, bit 0; un libro degli incantesimi nello zaino dell'Avatar con l'incantesimo 58/1/72, e i cinque reagenti di Seance",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY 58/72, Seance (mod/converse/A091_Quenton.u6s:73-90)"
+ ],
+ "note": "Il libro degli incantesimi e' nuovo (57), gli incantesimi dentro. Reagenti: 66, 69, 70, 71, 72, tre ciascuno.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   76,
+   531,
+   0
+  ]
+ },
+ "bit": {
+  "Quenton": [
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Quenton"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 57,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 58,
+   "qualita": 1,
+   "a": "Avatar",
+   "dove": "borsa",
+   "contenitore": 57
+  },
+  {
+   "obj": 58,
+   "qualita": 72,
+   "a": "Avatar",
+   "dove": "borsa",
+   "contenitore": 57
+  },
+  {
+   "obj": 66,
+   "quantita": 3,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 69,
+   "quantita": 3,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 70,
+   "quantita": 3,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 71,
+   "quantita": 3,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 72,
+   "quantita": 3,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

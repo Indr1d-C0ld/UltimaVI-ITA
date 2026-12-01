@@ -1,0 +1,97 @@
+75 Sandy
+   bit 0 <- src/converse/A075_Sandy.u6s:54 SETF; mod/converse/A075_Sandy.u6s:75 SETF
+   bit 2 <- src/converse/A075_Sandy.u6s:25 SETF; src/converse/A075_Sandy.u6s:68 FLAG; src/converse/A075_Sandy.u6s:81 FLAG; src/converse/A075_Sandy.u6s:88 FLAG; src/converse/A075_Sandy.u6s:95 FLAG; mod/converse/A075_Sandy.u6s:46 SETF; mod/converse/A075_Sandy.u6s:89 FLAG; mod/converse/A075_Sandy.u6s:102 FLAG; mod/converse/A075_Sandy.u6s:109 FLAG; mod/converse/A075_Sandy.u6s:116 FLAG
+35 Ephemerides
+   bit 0 <- src/converse/A035_Ephemerides.u6s:35 SETF; mod/converse/A035_Ephemerides.u6s:49 SETF
+   bit 6 <- src/converse/A035_Ephemerides.u6s:20 FLAG; src/converse/A035_Ephemerides.u6s:104 FLAG; src/converse/A035_Ephemerides.u6s:134 FLAG; src/converse/A035_Ephemerides.u6s:172 SETF; mod/converse/A035_Ephemerides.u6s:34 FLAG; mod/converse/A035_Ephemerides.u6s:132 FLAG; mod/converse/A035_Ephemerides.u6s:169 FLAG; mod/converse/A035_Ephemerides.u6s:207 SETF
+   bit 7 <- src/converse/A035_Ephemerides.u6s:20 FLAG; src/converse/A035_Ephemerides.u6s:108 FLAG; src/converse/A035_Ephemerides.u6s:128 SETF; src/converse/A035_Ephemerides.u6s:134 FLAG; mod/converse/A035_Ephemerides.u6s:34 FLAG; mod/converse/A035_Ephemerides.u6s:136 FLAG; mod/converse/A035_Ephemerides.u6s:164 SETF; mod/converse/A035_Ephemerides.u6s:169 FLAG
+61 Pridgarm
+   bit 0 <- src/converse/A061_Pridgarm.u6s:66 SETF; mod/converse/A061_Pridgarm.u6s:87 SETF
+   bit 2 <- src/converse/A061_Pridgarm.u6s:7 FLAG; src/converse/A061_Pridgarm.u6s:28 CLEARF; src/converse/A061_Pridgarm.u6s:117 SETF; mod/converse/A061_Pridgarm.u6s:24 FLAG; mod/converse/A061_Pridgarm.u6s:42 CLEARF; mod/converse/A061_Pridgarm.u6s:138 SETF
+116 Homer
+   bit 0 <- src/converse/B017_Homer.u6s:42 SETF; mod/converse/B017_Homer.u6s:55 SETF
+   bit 1 <- src/converse/B017_Homer.u6s:22 FLAG; src/converse/B017_Homer.u6s:23 CLEARF; src/converse/B017_Homer.u6s:242 SETF; mod/converse/B017_Homer.u6s:35 FLAG; mod/converse/B017_Homer.u6s:36 CLEARF; mod/converse/B017_Homer.u6s:262 SETF
+   bit 2 <- src/converse/B017_Homer.u6s:17 FLAG; src/converse/B017_Homer.u6s:18 CLEARF; src/converse/B017_Homer.u6s:219 SETF; mod/converse/B017_Homer.u6s:30 FLAG; mod/converse/B017_Homer.u6s:31 CLEARF; mod/converse/B017_Homer.u6s:239 SETF
+   bit 4 <- src/converse/B017_Homer.u6s:11 FLAG; src/converse/B017_Homer.u6s:187 SETF; mod/converse/B017_Homer.u6s:24 FLAG; mod/converse/B017_Homer.u6s:207 SETF; mod/converse/B048_Sylaina.u6s:102 FLAG; mod/converse/B048_Sylaina.u6s:112 FLAG
+   bit 5 <- src/converse/B017_Homer.u6s:27 FLAG; src/converse/B017_Homer.u6s:246 SETF; mod/converse/B017_Homer.u6s:40 FLAG; mod/converse/B017_Homer.u6s:266 SETF
+   bit 6 <- src/converse/B017_Homer.u6s:30 FLAG; src/converse/B017_Homer.u6s:151 SETF; mod/converse/B017_Homer.u6s:43 FLAG; mod/converse/B017_Homer.u6s:164 SETF
+   bit 7 <- src/converse/B017_Homer.u6s:7 CLEARF; src/converse/B017_Homer.u6s:9 SETF; src/converse/B017_Homer.u6s:200 FLAG; mod/converse/B017_Homer.u6s:20 CLEARF; mod/converse/B017_Homer.u6s:22 SETF; mod/converse/B017_Homer.u6s:220 FLAG
+156 Morchella
+   bit 0 <- src/converse/B057_Morchella.u6s:14 SETF; mod/converse/B057_Morchella.u6s:28 SETF
+   bit 7 <- src/converse/B057_Morchella.u6s:71 FLAG; src/converse/B057_Morchella.u6s:91 SETF; mod/converse/B057_Morchella.u6s:85 FLAG; mod/converse/B057_Morchella.u6s:114 SETF
+95 Charlotte
+   bit 0 <- src/converse/A095_Charlotte.u6s:7 FLAG; src/converse/A095_Charlotte.u6s:18 SETF; mod/converse/A095_Charlotte.u6s:16 FLAG; mod/converse/A095_Charlotte.u6s:27 SETF
+101 Mortude
+   bit 0 <- src/converse/B002_Mortude.u6s:7 FLAG; mod/converse/B002_Mortude.u6s:12 FLAG; mod/converse/B002_Mortude.u6s:22 SETF
+accessi con il PNG in una variabile:
+   src/converse/A004_Iolo.u6s:201 CLEARF 0 VAR EVAL 3 VAR EVAL
+   src/converse/A004_Iolo.u6s:203 SETF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:224 CLEARF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:226 SETF 0 VAR EVAL 3 VAR EVAL
+catalogo.json:
+   Ephemerides bit 0 <- catalogo.json:traguardi/studiosi_lycaeum/di
+   Ephemerides bit 6 <- catalogo.json:quest/lenti/lente_britannia
+   Ephemerides bit 7 <- catalogo.json:quest/lenti/ephemerides; catalogo.json:quest/lenti/spada
+   Pridgarm bit 2 <- catalogo.json:quest/runa_giustizia/chiave
+   Sandy bit 2 <- catalogo.json:quest/torta/sandy
+   Homer bit 4 <- catalogo.json:quest/carta_di_nathaniel/tesoro; catalogo.json:quest/mappa_strappata/mantello; catalogo.json:traguardi/parola_di_pirata
+   Homer bit 5 <- catalogo.json:quest/mappa_strappata/promessa
+   Homer bit 6 <- catalogo.json:quest/mappa_strappata/homer
+   Morchella bit 7 <- catalogo.json:quest/mappa_strappata/pezzo_405
+traguardi_nuovi.json:
+   Pridgarm bit 0 <- traguardi_nuovi.json:gente_di_yew/di
+   Sandy bit 0 <- traguardi_nuovi.json:gente_di_trinsic/di
+   Charlotte bit 0 <- traguardi_nuovi.json:gente_di_magincia/di
+   Homer bit 0 <- traguardi_nuovi.json:gente_del_covo/di
+   Homer bit 1 <- traguardi_nuovi.json:parola_non_data
+   Homer bit 2 <- traguardi_nuovi.json:niente_accordo
+   Morchella bit 0 <- traguardi_nuovi.json:gente_di_serpents_hold/di
+traguardi_generali.json:
+indizi.json:
+reazioni.json:
+album.json: {'Ephemerides': [0, 6, 7], 'Pridgarm': [0, 2], 'Sandy': [0, 2], 'Charlotte': [0], 'Mortude': [], 'Homer': [0, 1, 2, 4, 5, 6, 7], 'Morchella': [0, 7]}
+motore:
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:251 function altcode_242_set_actor_talk_flag()
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:260 local value = Actor.get_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:273 Actor.set_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:275 Actor.clear_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:367 [242]=altcode_242_set_actor_talk_flag,
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2543 --if (objlist_talk_flags[5] & 0x80) == 0 then
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:7 Actor.set_talk_flag(obj, 7)
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:64 talk_flags(0), obj_flags(0), body_armor_class(0), readied_armor_class(0),
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1380 uint8 Actor::get_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1384 return (talk_flags >> bitflag) & 1;
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1389 void Actor::set_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1392 talk_flags = talk_flags | (1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1398 void Actor::clear_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1401 talk_flags = talk_flags & ~(1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1803 print_b(LEVEL_INFORMATIONAL, actor->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:286 actors[i]->talk_flags = objlist->read1();
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:488 objlist->write1(actors[i]->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:780 actor->talk_flags = 0;
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:597 cnpc->set_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:604 cnpc->clear_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1015 if (cnpc && (cnpc->get_talk_flags() & (1 << v[1])))
+   C++ scummvm-it/engines/ultima/nuvie/misc/live_state.cpp:310 json += Common::String::format("%02x", a ? a->get_talk_flags() : 0);
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1784 actor->set_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1801 lua_pushboolean(L, actor->get_flag((uint8)lua_tointeger(L, 2)));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1818 actor->clear_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1196 if ((lord_british->get_talk_flags() & U6_LORD_BRITISH_ORB_CHECK_FLAG) == 0) {
+
+=== i bit scritti da questo lavoro: chi altro li usa (fuori dai listati A075_Sandy, A035_Ephemerides, A061_Pridgarm, B017_Homer, B057_Morchella, A095_Charlotte, B002_Mortude)
+  Sandy                        bit 2: USATO json: [('catalogo.json', 75, 2)] album   (nei listati di questo lavoro: 10 accessi: src/converse/A075_Sandy.u6s:25 SETF; src/converse/A075_Sandy.u6s:68 FLAG; src/converse/A075_Sandy.u6s:81 FLAG; src/converse/A075_Sandy.u6s:88 FLAG; src/converse/A075_Sandy.u6s:95 FLAG; mod/converse/A075_Sandy.u6s:46 SETF; mod/converse/A075_Sandy.u6s:89 FLAG; mod/converse/A075_Sandy.u6s:102 FLAG; mod/converse/A075_Sandy.u6s:109 FLAG; mod/converse/A075_Sandy.u6s:116 FLAG)
+  Ephemerides                  bit 7: USATO json: [('catalogo.json', 35, 7), ('catalogo.json', 35, 7)] album   (nei listati di questo lavoro: 8 accessi: src/converse/A035_Ephemerides.u6s:20 FLAG; src/converse/A035_Ephemerides.u6s:108 FLAG; src/converse/A035_Ephemerides.u6s:128 SETF; src/converse/A035_Ephemerides.u6s:134 FLAG; mod/converse/A035_Ephemerides.u6s:34 FLAG; mod/converse/A035_Ephemerides.u6s:136 FLAG; mod/converse/A035_Ephemerides.u6s:164 SETF; mod/converse/A035_Ephemerides.u6s:169 FLAG)
+  Pridgarm                     bit 2: USATO json: [('catalogo.json', 61, 2)] album   (nei listati di questo lavoro: 6 accessi: src/converse/A061_Pridgarm.u6s:7 FLAG; src/converse/A061_Pridgarm.u6s:28 CLEARF; src/converse/A061_Pridgarm.u6s:117 SETF; mod/converse/A061_Pridgarm.u6s:24 FLAG; mod/converse/A061_Pridgarm.u6s:42 CLEARF; mod/converse/A061_Pridgarm.u6s:138 SETF)
+  Homer                        bit 4: USATO listati: mod/converse/B048_Sylaina.u6s:102 FLAG; mod/converse/B048_Sylaina.u6s:112 FLAG json: [('catalogo.json', 116, 4), ('catalogo.json', 116, 4), ('catalogo.json', 116, 4)] album   (nei listati di questo lavoro: 4 accessi: src/converse/B017_Homer.u6s:11 FLAG; src/converse/B017_Homer.u6s:187 SETF; mod/converse/B017_Homer.u6s:24 FLAG; mod/converse/B017_Homer.u6s:207 SETF)
+  Morchella                    bit 7: USATO json: [('catalogo.json', 156, 7)] album   (nei listati di questo lavoro: 4 accessi: src/converse/B057_Morchella.u6s:71 FLAG; src/converse/B057_Morchella.u6s:91 SETF; mod/converse/B057_Morchella.u6s:85 FLAG; mod/converse/B057_Morchella.u6s:114 SETF)
+  Mortude                      bit 0: LIBERO   (nei listati di questo lavoro: 3 accessi: src/converse/B002_Mortude.u6s:7 FLAG; mod/converse/B002_Mortude.u6s:12 FLAG; mod/converse/B002_Mortude.u6s:22 SETF)
+Lua/C++ che toccano talk flag (vanno letti a mano): 26 righe
+
+=== le scritture dei bit, src/ contro mod/ (stessi bit, stesso verso)
+  Sandy        bit 2: src ['SETF'], mod ['SETF']
+  Ephemerides  bit 7: src ['SETF'], mod ['SETF']
+  Pridgarm     bit 2: src ['CLEARF', 'SETF'], mod ['CLEARF', 'SETF']
+  Homer        bit 4: src ['SETF'], mod ['SETF']
+  Morchella    bit 7: src ['SETF'], mod ['SETF']
+  Mortude      bit 0: src [], mod ['SETF']   <- nuovo (D34)
+ESITO: i bit dell'originale (Sandy 2, Ephemerides 7, Pridgarm 2, Homer 4, Morchella 7) li leggono anche altri (il catalogo e l'album del sito, Sylaina il 4 di Homer): il loro significato non cambia se mod/ li scrive come src/ (sopra); il bit 0 di Mortude: LIBERO fuori da B002_Mortude

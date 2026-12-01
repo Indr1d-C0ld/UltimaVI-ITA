@@ -1,0 +1,142 @@
+
+### YO1 Yorl: Michael affrontato (primo incontro): R21, poi «tale», «stiv», «mich» nelle varianti, «they» originale
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Good morning, friend." He extends a huge hand which resembles a slab of meat.
+   21    SETF Yorl (86) bit 0
+   33  He clenches his fists until his knuckles go white.*
+       
+       "Michael. I never liked how he looked at the girl. I said we needed a better witness... turns out Quen was the best one."
+   34    SETF Yorl (86) bit 1
+   36  "What do ya need?"
+
+> tale
+  103  "You know, 'bout @Marn's pa haunting the @vineyard."*
+       
+       "I laughed at it, I did. Blamed it on @Stivius' wine."*
+       
+       "I'll not laugh again."
+
+> stiv
+  134  He removes a large hook from his pocket and begins to clean it as he talks.*
+       
+       "He's a strange little guy. He swore it was Gargoyles, and the whole town took his word."*
+       
+       "Never again." He flips the hook over and over examining it.
+
+> mich
+  299  "Michael." He spits on the ground.*
+       
+       "Once one of Mondain's henchmen, always one. I should have thrown him off the pier years ago."
+
+> they
+  157  "@Gideon and @Stivius."
+       
+       "They came to my house before dawn and told me that Quen had been killed by @gargoyles."
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0; bit Yorl (86) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/fix-dialoghi/mondi/yo1.json
+
+### YO2 la visita dopo (ritorno): niente
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 86:0+1,90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Ah!" He rumbles up to you with a large, bloody hook.
+       
+       You feel like bolting, but then he drops it in a pocket on his apron and extends a bloody hand.
+       
+       He smells strongly of fish.
+       
+       "What do ya need?"
+
+> stiv
+  134  He removes a large hook from his pocket and begins to clean it as he talks.*
+       
+       "He's a strange little guy. He swore it was Gargoyles, and the whole town took his word."*
+       
+       "Never again." He flips the hook over and over examining it.
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0
+
+### YO3 senza Michael affrontato: originale
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 86:0, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Ah!" He rumbles up to you with a large, bloody hook.
+       
+       You feel like bolting, but then he drops it in a pocket on his apron and extends a bloody hand.
+       
+       He smells strongly of fish.
+       
+       "What do ya need?"
+
+> tale
+  106  "You know, 'bout @Marn's pa haunting the @vineyard."
+       
+       He leans closer wiping his hands on his apron.
+       
+       "I think @Stivius has been drinkin' his profits."
+
+> stiv
+  137  He removes a large hook from his pocket and begins to clean it as he talks.
+       
+       "He's a strange little guy. They say he's the only one who saw Quen murdered."
+       
+       "I wish we'd had a better witness." He flips the hook over and over examining it.
+       
+       "Still, those Gargoyles would frighten any man."
+       
+       "'Specially one as small as him."
+
+> mich
+  302  "I don't much care for that one. He used to be one of Mondain's henchmen."
+       
+       "I'd plot a course 'round him if I were you."
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0
+
+### YO4 il ritorno (Yorl gia' conosciuto, bit 0) con Michael affrontato: il saluto del gancio, poi R21; «stiv» nella variante
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 86:0,90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Ah!" He rumbles up to you with a large, bloody hook.
+       
+       You feel like bolting, but then he drops it in a pocket on his apron and extends a bloody hand.
+       
+       He smells strongly of fish.
+       
+       He clenches his fists until his knuckles go white.*
+       
+       "Michael. I never liked how he looked at the girl. I said we needed a better witness... turns out Quen was the best one."
+   34    SETF Yorl (86) bit 1
+   36  "What do ya need?"
+
+> stiv
+  134  He removes a large hook from his pocket and begins to clean it as he talks.*
+       
+       "He's a strange little guy. He swore it was Gargoyles, and the whole town took his word."*
+       
+       "Never again." He flips the hook over and over examining it.
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0; bit Yorl (86) 0+1

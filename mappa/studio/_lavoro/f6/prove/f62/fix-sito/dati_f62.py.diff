@@ -1,0 +1,17 @@
+--- prima/dati_f62.py	2026-10-09 00:49:01.753943905 +0200
++++ /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py	2026-10-09 03:47:46.290361532 +0200
+@@ -170,6 +170,14 @@
+       'Chuckles vuole sapere com\'è finita la caccia al suo indizio.'),
+ ]
+ PER_ID = {r['id']: r for r in PIANO}
++# L'argomento segue «ti ha parlato» negli Annali («Lord British ti ha parlato della lingua dei gargoyle», statistiche.js)
++# e, senza la preposizione, il titolo «Ti ha parlato di…» nella scheda («La lingua dei gargoyle», personaggi.js,
++# temaDi): deve cominciare con «di» o con una sua forma articolata (correzione del collaudo del sito, 9/10)
++DI_ARTICOLATA = re.compile(r"^(dell'|della |delle |dello |degli |dei |del |di |d')")
++for _r in PIANO:
++    if not DI_ARTICOLATA.match(_r['argomento']):
++        sys.exit("%s: l'argomento «%s» non comincia con «di» o con una sua forma articolata (personaggi.js, temaDi)"
++                 % (_r['id'], _r['argomento']))
+ # le soglie del karma (D14 a): 40 per Lord British e i compagni, 20 per Geoffrey e Chuckles; il bit si rispegne dieci
+ # punti sopra (§3.3, rilievo M6 della revisione)
+ SOGLIA = {'R03': 40, 'R27': 40, 'R28': 40, 'R29': 40, 'R06': 20, 'R30': 20}

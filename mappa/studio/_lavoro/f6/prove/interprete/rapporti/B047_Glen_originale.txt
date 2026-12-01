@@ -1,0 +1,52 @@
+src/converse/B047_Glen.u6s: Glen (PNG 146), 3708 byte di listato
+mondi provati (23, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 15 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  ricco_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 15 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  colletta_senza_corpo compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 1 stati
+  compagno_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354 solo a 2, karma 75, lavoro 144 (lavora); 15 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  povero_senza_corpo compagnia 1,2, oro 0, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_propri_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit propri ff, karma 75, lavoro 144 (lavora); 8 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit altri ff, karma 75, lavoro 144 (lavora); 15 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 146:2, karma 75, lavoro 144 (lavora); 1 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 146:3, karma 75, lavoro 144 (lavora); 1 stati
+  bit_4          compagnia 1,2, oro 5000, tutti gli oggetti, bit 146:4, karma 75, lavoro 144 (lavora); 1 stati
+  bit_5          compagnia 1,2, oro 5000, tutti gli oggetti, bit 146:5, karma 75, lavoro 144 (lavora); 1 stati
+  bit_6          compagnia 1,2, oro 5000, tutti gli oggetti, bit 146:6, karma 75, lavoro 144 (lavora); 1 stati
+  bit_178_2      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 178:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_178_3      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 178:3, karma 75, lavoro 144 (lavora); 0 stati
+  bit_178_4      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 178:4, karma 75, lavoro 144 (lavora); 0 stati
+  bit_178_5      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 178:5, karma 75, lavoro 144 (lavora); 15 stati
+
+Oggetti e oro tolti
+  riga  119  moneta d'oro (88) x 15 da Avatar
+             ricco, compagno, bit_propri, bit_altri, bit_2, bit_3, bit_4, bit_5, bit_6; es. --risposte y
+  riga  120  cadavere (339) x 1 da Avatar, Dupre
+             ricco, compagno, bit_propri, bit_altri, bit_2, bit_3, bit_4, bit_5, bit_6; es. --risposte y
+
+Oggetti e oro dati
+  riga  121  Urna delle Ceneri (170) x 1 a Avatar, Dupre
+             ricco, compagno, bit_propri, bit_altri, bit_2, bit_3, bit_4, bit_5, bit_6; es. --risposte y
+
+Bit di dialogo
+  riga   13  SETF Glen (146) bit 6
+             bit_altri_senza_corpo, bit_178_5; es. --risposte (subito)
+  riga   19  SETF Glen (146) bit 5
+             bit_178_4; es. --risposte (subito)
+  riga   24  SETF Glen (146) bit 4
+             bit_178_3; es. --risposte (subito)
+  riga   29  SETF Glen (146) bit 3
+             bit_178_2; es. --risposte (subito)
+  riga   39  SETF Glen (146) bit 0
+             base, ricco_senza_corpo, solo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_178_5; es. --risposte name
+  riga   75  SETF Glen (146) bit 2
+             base, ricco_senza_corpo, solo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_altri_senza_corpo, bit_178_5; es. --risposte inco
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

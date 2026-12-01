@@ -1,0 +1,15 @@
+Prove del lavoro «registri» (F6.0), 8 ottobre 2026. Materiale privato, come il resto di prove/.
+
+1. Le domande di servizio nella nostra ScummVM (copia del binario di scummvm-it del mattino dell'8/10,
+   config e salvataggi in scratch, --extrapath scummvm-it/dati), Xvfb :73:
+   - S apre la finestra «Salva gioco» di ScummVM (svm_s.png);
+   - Q apre «Volete uscire?» con i pulsanti No e Sì (svm2_q.png); premendo S il programma esce
+     (provato: il processo termina). Il codice: scummvm-it/engines/ultima/nuvie/gui/
+     gui_yes_no_dialog.cpp, KeyDown (con la traduzione la S vale sì, come la Y).
+
+2. incantesimi.py: le tabelle dei quattro maghi che vendono incantesimi (Xiao, Nicodemus, Horance,
+   Rudyom). Su 80 incantesimi ne vendono 78; mancano solo il 7 (Aiuto, Kal Lor) e il 112
+   (Armageddon), che regala il fuoco fatuo (src/converse/B102_Wisp.u6s:56). Serve al testo del
+   traguardo kal_lor (web/dati/traguardi_nuovi.json e studio/traguardi_verificati.md).
+
+Uso: python3 mappa/studio/_lavoro/f6/prove/registri/incantesimi.py (dalla radice del progetto).

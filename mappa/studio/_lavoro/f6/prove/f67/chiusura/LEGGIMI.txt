@@ -1,0 +1,26 @@
+F6.7, chiusura (14/10/2026). Materiale privato come il resto di prove/.
+
+Che cosa c'e'
+  righe_motori_f67.py     le righe della F6.7 di mappa/manuale/motori.json (riscritte agende-giorno, agende-arrivo,
+                          strumenti; nuove canto, finestra-testo, carta, vento-sotterraneo; in porte, portali e
+                          diario-gioco solo le righe dei sorgenti). Le righe di scummvm-it si cercano con un'ancora sul
+                          contenuto; le righe riscritte partono da motori_prima.json, quindi si puo' rilanciare:
+                            python3 righe_motori_f67.py            che cosa cambierebbe
+                            python3 righe_motori_f67.py --scrivi   poi python3 mappa/strumenti/genera_manuale.py
+  motori_prima.json, manuale_prima.json   motori.json e web/dati/manuale.json all'inizio della chiusura
+  prima/                  COMODITA.md, TELEMETRIA.md, PROGETTO_F6.md, mappa/LEGGIMI.md, tools/README.md e
+                          traduzione/bug_originali.md all'inizio della chiusura
+  confronta_manuale.py    che cosa cambierebbe genera_manuale.py in web/dati/manuale.json e incantesimi.json, senza
+                          scrivere (prima della rigenerazione: tutto uguale; dopo motori.json: solo «motori»)
+  progetto_f67.py, progetto_f67_b.py   le sostituzioni fatte in PROGETTO_F6.md (parti della F6.7), ognuna unica
+  esiti/
+    md5_giocatore_prima.txt / _dopo.txt   SAVEGAME (70 file) e CONFIG.U6 di build/ul6 prima e dopo la build vera: uguali
+    md5_build_prima.txt / _dopo.txt       tutta build/ul6: cambiano solo u6it_gui.tab e u6it_msg.tab
+    u6it_check.txt, qa.txt, roundtrip.txt, test_build.txt   gli strumenti della traduzione dopo la build vera
+    righe_motori_f65.txt, righe_motori_f67.txt               «gia' cosi'»
+    banco_intero.txt      il banco del cronista: tutti i gruppi verdi, 2262 controlli, rc 0
+
+Controlli senza file
+  git diff v2.9.0 = tools/scummvm-it.patch (md5 abb2b1bf85e8, 101 file); git apply --cached --check su un indice di
+  v2.9.0: ok; make -n: niente da ricompilare; binario sha1 8f9d19113ad2; ultima.dat md5 9a0dfb4b0ea6, piu' recente dei
+  Lua, 114 script uguali ai sorgenti; msgfmt --check-format su scummvm_extra.po e scummvm.po: ok.

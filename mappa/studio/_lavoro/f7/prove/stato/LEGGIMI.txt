@@ -1,0 +1,6 @@
+Ricerca F7 «stato» (15/10/2026): due script di sola lettura, citati da ../../stato.md.
+- anatomia.py: legge COPIE di salvataggi originali messe nella sua stessa cartella (pacchetto_SAVEGAME/,
+  01-castello/SAVEGAME/, 04-castello-fine-puntata-1/SAVEGAME/, copiate da ul6/SAVEGAME e da
+  f6/prove/campagna/punti/). Le copie non stanno qui: si rifanno in scratch prima di lanciarlo.
+  Usa le classi di f6/prove/banco/banco.py senza scrivere nulla.
+- bit.py: conta i bit di dialogo usati nei 200 listati (mod/ al posto di src/) e nei dati del sito.

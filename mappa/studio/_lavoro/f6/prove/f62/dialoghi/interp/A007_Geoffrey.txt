@@ -1,0 +1,38 @@
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7) - modificato, 1460 byte di listato
+mondi provati (22, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 0 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 7:1, karma 75, lavoro 144 (lavora); 0 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 7:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 7:3, karma 75, lavoro 144 (lavora); 0 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 7:7, karma 75, lavoro 144 (lavora); 0 stati
+  bit_5_7        compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7, karma 75, lavoro 144 (lavora); 0 stati
+  bit_193_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 193:0, karma 75, lavoro 144 (lavora); 0 stati
+  karma_19       compagnia 1,2, oro 5000, tutti gli oggetti, karma 19, lavoro 144 (lavora); 0 stati
+  karma_20       compagnia 1,2, oro 5000, tutti gli oggetti, karma 20, lavoro 144 (lavora); 0 stati
+  karma_29       compagnia 1,2, oro 5000, tutti gli oggetti, karma 29, lavoro 144 (lavora); 0 stati
+  karma_30       compagnia 1,2, oro 5000, tutti gli oggetti, karma 30, lavoro 144 (lavora); 0 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,7:7,193:0, karma 75, lavoro 144 (lavora); 0 stati
+  dopo2          con i bit di bit_5_7 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,7:7, karma 75, lavoro 144 (lavora); 0 stati
+  dopo3          con i bit di dopo1 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,7:1+7,193:0, karma 75, lavoro 144 (lavora); 0 stati
+
+Bit di dialogo
+  riga   23  SETF Geoffrey (7) bit 7
+             bit_altri, bit_5_7; es. --risposte (subito)
+  riga   43  SETF Geoffrey (7) bit 0
+             bit_altri, bit_5_7; es. --risposte (subito)
+  riga   47  CLEARF Geoffrey (7) bit 3
+             dopo1, dopo2, dopo3; es. --risposte (subito)
+  riga   51  SETF Geoffrey (7) bit 1
+             dopo1; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 55-57  At the sight of Beh Lem his hand flies to his sword.* "A gargoyle?! At
+  righe 60-62  "$P, I have served this crown too long to look away. Whatever thou has

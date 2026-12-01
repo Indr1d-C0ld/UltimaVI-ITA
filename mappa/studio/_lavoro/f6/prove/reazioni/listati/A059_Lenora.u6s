@@ -1,0 +1,142 @@
+; Lenora - CONVERSE.A elemento 59, NPC 59
+    SIDENT 59 "Lenora"
+    SLOOK "a tall, stern woman, with graying red hair and a perpetual scowl."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 1 FLAG EVAL
+    TEXT "\"Well, Avatar. I graciously grant thee another interview.\""
+    WAIT
+    TEXT "\n\n\"I certainly hope thou wilt be more respectful this time.\""
+    JUMP L000
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Welcome again, worthy Avatar, to my hall.\""
+    ELSE
+    TEXT "\"Welcome, worthy Avatar, to the Hall of Justice.\""
+    WAIT
+    TEXT "\n\n\"How may we assist thee in thy quest?\""
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    IF d3:245 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"I see the Rune of Justice is found at last. I shall not ask how thou didst find it, Avatar. Some things the Hall of Justice is better off not knowing.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Lenora, Lady Mayor of Yew.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"It is my honor to preside over this town and its @courts.\"\n*\n\"We also provide the finest @wood in the realm.\""
+    JUMP L000
+    KEYWORDS "wood,log"
+    ANSWER
+    TEXT "\"Go ask Ben the logger.\"\n*\n\"Head west from here into the forest until you can go no further.\"\n*\n\"Then look for a way through the trees to the north.\""
+    JUMP L000
+    KEYWORDS "cour"
+    ANSWER
+    TEXT "\"In Yew we take pride in our system of @justice.\""
+    JUMP L000
+    KEYWORDS "just"
+    ANSWER
+    TEXT "\"Indeed, the @Rune of Justice itself was sent here for safekeeping.\""
+    JUMP L000
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"A thief stole the rune from the grave of our most respected resident, the former Lord Mayor.\""
+    WAIT
+    TEXT "\n\n\"Even though the @thief was caught, we have not yet found the rune.\""
+    JUMP L000
+    KEYWORDS "thie,caug,wher"
+    ANSWER
+    TEXT "\"The thief is in the jail, awaiting the carriage of justice.\""
+    JUMP L000
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"'Tis most strange, Avatar, that thou knowest not the Mantra of Justice.\""
+    WAIT
+    TEXT "\n\n\"How can that be?\"\n"
+    JUMP L001
+    KEYWORDS "lett,perm"
+    ANSWER
+    TEXT "\"A letter of permission?\""
+    WAIT
+    TEXT "\n\n\"Dost thou truly need to speak with that reprehensible thief?\" "
+    JUMP L002
+    KEYWORDS "rele,deal,let,free,trad,swap,allo,go,out"
+    ANSWER
+    TEXT "\"What, free the thief in return for the rune? Never!\""
+    WAIT
+    TEXT "\n\n\"To do so would betray everything the rune itself stands for!\""
+    WAIT
+    TEXT "\n\n\"Better to leave it lost.\""
+    JUMP L000
+    KEYWORDS "kid,chil,fami,feed"
+    ANSWER
+    TEXT "\"What? What stories has that thief been telling you?\""
+    WAIT
+    TEXT "\n\n\"He has no family--he's just a drifter!\""
+    WAIT
+    TEXT "\n\n\"Don't be taken in by his @lies.\""
+    JUMP L000
+    KEYWORDS "lie"
+    ANSWER
+    TEXT "\"Tell him he's not fooling anyone.\""
+    JUMP L000
+    KEYWORDS "ench,nico"
+    ANSWER
+    TEXT "\"Nicodemus the enchanter lives near here. His house lies between two rivers.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"May you find that which thou deservest on thy quest.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:0 d3:1 RAND EVAL
+    TEXT "\"Noble Avatar, the affairs of state weigh heavily upon my time. Pray be precise in thy questioning.\""
+    ELSE
+    TEXT "\"Noble Avatar, we hardly have time to chat about $Z in view of the perils facing our land!\""
+    ENDIF
+    JUMP L000
+    ENDANSWER
+L001:
+    ASK
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Hmpf! Well, mayhap 'twould be best for you to seek such wisdom elsewhere!\""
+    WAIT
+    TEXT "\n\n\"Thou may return when thou seest fit to answer my question!\"\n"
+    SETF d3:235 EVAL 1 EVAL
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Hmmm...well, no matter,\" she says suspiciously."
+    WAIT
+    TEXT "\n\n\"I suppose 'twould be improper to deny anything the Avatar requires.\""
+    WAIT
+    TEXT "\n\n\"The Mantra of Justice is 'beh.'\""
+    CLEARF d3:235 EVAL 1 EVAL
+    JUMP L000
+    ENDANSWER
+L002:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Very well then.\" Putting quill to parchment, she drafts a quick letter.*\n\n\"The jailer will now let you in, or verily shall he answer to me!\""
+    CLEARF d3:235 EVAL 1 EVAL
+    NEW d3:1 EVAL d3:152 EVAL d3:121 EVAL d3:1 EVAL
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then why dost thou waste my time with frivolous requests?!\""
+    WAIT
+    TEXT "\n\n\"Begone, Avatar, and return when thou hast more serious business on thy mind!\"\n"
+    SETF d3:235 EVAL 1 EVAL
+    BYE
+    ENDANSWER

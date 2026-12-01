@@ -1,0 +1,75 @@
+; Nystul - CONVERSE.A elemento 6, NPC 6
+; F6.2, il mondo si accorge di te: lotto R1, le imprese (mappa/studio/PROGETTO_F6.md par. 3.3; D12-D19 tutte (a)).
+;   R07 al posto del sollecito di L001 ("Hast thou gone to the Lycaeum..."), superato quando Mariah ha esaminato il
+;   libro (bit 7 di Mariah, src/converse/A033_Mariah.u6s:85): da allora la dice a ogni visita (D13 a, l'eccezione),
+;   con la frase finale dell'originale, e chiude con BYE. Il bit 1 di Nystul si accende per il sito.
+    SIDENT 6 "Nystul"
+    SLOOK "a concerned looking mage."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L001
+    ENDIF
+    SETF d3:235 EVAL d3:7 EVAL
+    TEXT "\"Hail to thee $G, and well met.\""
+    WAIT
+    TEXT "\n\n\"'Twas I who learned of thy peril through my mystic arts, so that aid might be sent unto thee.\""
+    WAIT
+    TEXT "\n\n\"Iolo, I saw that thou didst find a book.\""
+    WAIT
+    TEXT "\n\n\"Might I examine it?\""
+    WAIT
+    PORTRAIT d3:4 EVAL
+    IF d3:4 d3:60 d3:0 HASOBJ d3:0 EQ EVAL
+    TEXT "\n\n\"I no longer have the book, milord.\" replies Iolo."
+    WAIT
+    PORTRAIT d3:235 EVAL
+    TEXT "\n\n\"That is too bad. I had hoped thou might take it to Mariah and have her translate it.\""
+    JUMP L000
+    ENDIF
+    TEXT "\n\n\"Certainly, milord. Perhaps thou canst make better sense of it than I.\" says Iolo."
+    WAIT
+    PORTRAIT d3:235 EVAL
+    TEXT "\n\n\"Strange...\""
+    WAIT
+    TEXT "\n\n\"This has a picture on its cover of a gargoyle standing with one foot on the chest of a slain human.\""
+    WAIT
+    TEXT "\n\n\"This is interesting.\""
+    WAIT
+    TEXT "\n\n\"It's written in a language I know not.\""
+    WAIT
+    TEXT "\n\n\"Take it to Mariah at the Lycaeum, the finest scribe on the great Council of Wizards.\""
+    WAIT
+    TEXT "\n\n\" She has studied many languages, and perhaps she can decipher this book for thee.\""
+L000:
+    TEXT "\n\n\"One more thing, Avatar...\""
+    WAIT
+    TEXT "\n\n\"I noticed that thou didst arrive through a red gateway.\""
+    WAIT
+    TEXT "\n\n\"Dost thou have the stone that opened the gate?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"From whence could it have come? The gargoyles, perhaps?\""
+    WAIT
+    TEXT "\n\n\"Best ask Lord British about it.\""
+    WAIT
+    TEXT "\n\n\"I believe he has some knowledge of such items.\""
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Such items are quite rare.\""
+    WAIT
+    TEXT "\n\n\"Indeed, the only one I have ever seen is that which Lord British himself possesses.\""
+    ENDANSWER
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "\n"
+    BYE
+L001:
+    IF d3:33 d3:7 FLAG EVAL
+    TEXT "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    BYE
+    ENDIF
+    TEXT "\"Hast thou gone to the Lycaeum and shown Mariah the book? 'Tis most important.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+    BYE

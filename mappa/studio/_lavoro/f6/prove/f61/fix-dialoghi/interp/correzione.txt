@@ -1,0 +1,194 @@
+### Correzione del collaudo: Tiberius e Kenneth dopo la scena (bit 1 di Matt) -> L110, nessun bit
+mod/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2, oro 5000, bit 13:0+1,14:0+1,15:0+1+2+3+4+5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a rotund man in monk's robes.]
+   20  "Greetings, my children. What can I do for thee today?"
+
+> deaf
+  445  "So Matt hath felt his daughter's music at last." Tiberius smiles. "No spell in all the Compendium could have done that. The bards knew better than I."
+
+> hear
+  445  "So Matt hath felt his daughter's music at last." Tiberius smiles. "No spell in all the Compendium could have done that. The bards knew better than I."
+
+> matt
+  445  "So Matt hath felt his daughter's music at last." Tiberius smiles. "No spell in all the Compendium could have done that. The bards knew better than I."
+
+> bye
+   74  "Go in peace, my children."
+   79    [BYE]
+
+In tutto: karma +0
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11)
+compagnia 1,2, oro 5000, bit 13:0+1,14:0+1,15:0+1+2+3+4+5, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a lively bard with laughter in his eyes.]
+   16  "Welcome, milord! I am Sir Kenneth, and I'd gladly play a @song for thee."
+   17    SETF Kenneth (11) bit 0
+
+> matt
+  117  "So Ariana played for her father, and he felt every note!" Kenneth's eyes shine. "The bard's secret hath stood the test. I always said that child had a gift."
+
+> deaf
+  117  "So Ariana played for her father, and he felt every note!" Kenneth's eyes shine. "The bard's secret hath stood the test. I always said that child had a gift."
+
+> hear
+  117  "So Ariana played for her father, and he felt every note!" Kenneth's eyes shine. "The bard's secret hath stood the test. I always said that child had a gift."
+
+> bye
+   84  "Until we meet again."
+   85    [BYE]
+
+In tutto: karma +0; bit Kenneth (11) 0
+### Prima della scena restano L100 (con i bit di Anya) e la riga generica
+mod/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2, oro 5000, bit 15:0+1, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a rotund man in monk's robes.]
+   20  "Greetings, my children. What can I do for thee today?"
+
+> deaf
+  435  "So Anya hath asked thee too." Tiberius sighs.
+       
+       "I have tried every spell I know upon him. I can mend wounds, purge poison, even raise the dead; but no spell in all the Compendium giveth back what was lost in childhood."
+       
+       "And yet..." He rubs his chin. "One evening at the tavern, when a troubadour beat his drum, I saw Matt tap his foot in time. What the ear cannot hear, the bones may yet feel."
+       
+       "I am no musician. Ask the bards at the Conservatory: Kenneth knoweth more of music than any man in Britain."
+  442    SETF Anya (15) bit 2
+
+> bye
+   74  "Go in peace, my children."
+   79    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1+2
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11)
+compagnia 1,2, oro 5000, bit 15:0+1+2, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a lively bard with laughter in his eyes.]
+   16  "Welcome, milord! I am Sir Kenneth, and I'd gladly play a @song for thee."
+   17    SETF Kenneth (11) bit 0
+
+> matt
+  107  "Tiberius sent thee? Then here is a bard's secret: music is not only for the ears."
+       
+       "Every note is a trembling: of the string, of the wood, of the very air. Lay thy hand upon a harpsichord while it plays, and thou wilt feel each one."
+       
+       "Let Matt rest his hands upon the case, and the music will run through his fingers."
+       
+       "But mark me: 'tis not my playing he longs for. It must be @Ariana who plays for him."
+  114    SETF Anya (15) bit 3
+
+> bye
+   84  "Until we meet again."
+   85    [BYE]
+
+In tutto: karma +0; bit Kenneth (11) 0, Anya (15) 0+1+2+3
+mod/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a rotund man in monk's robes.]
+   20  "Greetings, my children. What can I do for thee today?"
+
+> matt
+   42  "Matt, Anya's husband? A good man, and a patient one. He lost his hearing as a child."
+
+> bye
+   74  "Go in peace, my children."
+   79    [BYE]
+
+In tutto: karma +0
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11)
+compagnia 1,2, oro 5000, bit 15:0+1, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a lively bard with laughter in his eyes.]
+   16  "Welcome, milord! I am Sir Kenneth, and I'd gladly play a @song for thee."
+   17    SETF Kenneth (11) bit 0
+
+> matt
+   29  "Matt, Ariana's father? He comes to every concert she gives, and watches her hands as though he could hear them."
+
+> bye
+   84  "Until we meet again."
+   85    [BYE]
+
+In tutto: karma +0; bit Kenneth (11) 0
+### Ariana: l'invito senza domanda (fuori dalla taverna), il ricordo della promessa dopo la scena, il riprestito
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 13:0,15:0+1+2+3, karma 75, lavoro 146
+
+   31    [Vedete: a cute little girl with short hair.]
+   45  "Oh, hello again."
+       
+       Ariana tugs at your sleeve. "Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music."
+       *
+       "But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?"
+       *
+       "Do you really think I can do it?" 
+
+> y
+  192  She takes a deep breath and nods, very seriously. "All right. I'll do it."
+  193    SETF Ariana (13) bit 1
+  199  *
+       "Tonight, when I go to help Mama at the tavern, I'll play for Papa. Please come and listen!"
+
+> papa
+  180  "Don't forget: tonight at the tavern I'm going to play for Papa!"
+
+> bye
+   95  "See you later."
+   96    [BYE]
+
+In tutto: karma +0; bit Ariana (13) 0+1
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 13:0+1+4,15:0+1+2+3, karma 75, lavoro 144 (lavora)
+
+   31    [Vedete: a cute little girl with short hair.]
+   45  "Oh, hello again."
+       
+       "You came! Papa's here. I'm going to play for him now."
+       
+       Ariana takes her father by the hand and leads him to the old harpsichord in the corner. She lays his palms flat upon its wooden case, and sits down to play.
+       
+       She plays 'Stones', the first song every bard learns: slowly at first, then sure and bright.
+       
+       For a long moment Matt's face does not change. Then his fingers tremble against the wood, and his lips part.
+       
+       He closes his eyes. His foot begins to tap, out of time at first, then with every note.
+       
+       When the last note fades, Matt kneels and folds his daughter in his arms. Behind the bar, Anya stands with a tray forgotten in her hands, weeping.
+       
+       Matt looks up at you. He touches his heart, then the harpsichord, then raises his open hand to you: a sign even you can understand.
+  216    SETF Matt (14) bit 1
+  217    SETF Matt (14) bit 0
+  218    karma +5
+  220  Ariana wipes her eyes and grins at you. "He felt it! He felt my music!" "And you heard me too, like you promised, now that I'm a little older."
+
+> papa
+  227  "Papa taps my songs on the tables now. Mama says it drives the customers mad, but she's smiling when she says it."
+
+> bye
+   95  "See you later."
+   96    [BYE]
+
+In tutto: karma +5; bit Matt (14) 0+1
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, oggetti 13:243, bit 13:0+2+6, karma 75, lavoro 146
+
+   31    [Vedete: a cute little girl with short hair.]
+   45  "Oh, hello again."
+
+> rune
+  260  "I'm looking after the Rune of Compassion again. Do you need it?" 
+
+> y
+  273    GIVE Runa della Compassione (243) da Ariana a Avatar
+  273    - Ariana perde 1 Runa della Compassione (243)
+  274  "Here. Don't forget to bring it back when you're done!"
+
+> bye
+   95  "See you later."
+   96    [BYE]
+
+In tutto: karma +0
+inventari: Avatar +1 Runa della Compassione (243); Ariana -1 Runa della Compassione (243)

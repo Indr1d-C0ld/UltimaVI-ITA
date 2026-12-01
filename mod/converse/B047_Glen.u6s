@@ -1,0 +1,130 @@
+; Glen - CONVERSE.B elemento 47, NPC 146
+; F5.7: il premio di Glen (PROGETTO_F5.md 6.2, proposta 14). Con B079_Mole che non accende piu'
+;   il bit 6 di Glen regalando la pala, il ramo della ricompensa (bit 5 di Mole, bit 6 di Glen
+;   spento) si sente anche dopo la pala; se la pala c'e' stata (bit 7 di Mole) Glen prima ringrazia
+;   per quella. La ricompensa resta a parole. Catalogo: passo becchini/ricompensa.
+    SIDENT 146 "Glen"
+    SLOOK "a quiet, pale, almost motionless gentleman.\n*"
+    SCONVERSE
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE EVAL
+    JUMP L002
+    ENDIF
+    IF d3:178 d3:7 FLAG d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"So you're the one who gave Mole a shovel. My thanks - he's digging again at last.\"\n*\n"
+    ENDIF
+    IF d3:178 d3:5 FLAG d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Ohhh! Silly me, spending so much time with my clients.\" He gestures at the corpses.\n*\n\"I forget little details like paying Mole...\"\n*\n\"I'll have to take care of it right away.\"\n"
+    WAIT
+    SETF d3:235 EVAL d3:6 EVAL
+    TEXT "\n\"You deserve a reward for helping me straighten this out.\"\n*\n\"That mage over on the table was found just outside of town.\"\n*\n\"He was carrying a couple of enchanted items and some money when the gargoyles got him.\"\n*\"Nobody has been able to find any relatives of his, so you might as well take it all.\""
+    JUMP L000
+    ENDIF
+    IF d3:178 d3:4 FLAG d3:235 d3:5 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"That addle-brained, lower class, miserable excuse for a common laborer...\"\n*\n\"I agreed to give him an equipment allowance with his pay.\"\n*\n\"No doubt it's all been squandered at some tavern, along with the rest of his pay.\"\n*\n\"See what he has to say about that!\"\n"
+    SETF d3:235 EVAL d3:5 EVAL
+    BYE
+    ENDIF
+    IF d3:178 d3:3 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"So, his shovel broke? That's no excuse.\"\n*\n\"Tell him he should have bought another one and kept working.\"\n"
+    SETF d3:235 EVAL d3:4 EVAL
+    BYE
+    ENDIF
+    IF d3:178 d3:2 FLAG d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "You pass along Mole's message. \"Needs a shovel, does he? Tell him to use the one I gave him when I hired him!\"\n*\n\"No doubt he's forgotten he has it by now, or lost it somewhere...\"\n"
+    SETF d3:235 EVAL d3:3 EVAL
+    BYE
+    ENDIF
+    TEXT "\"Good evening.\" he says, in a voice that sends shivers down your spine.\n*\n\"It is evening, I hope. That's my favorite time.\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Glen D'Arc, of the @Trinsic D'Arcs.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "trin,darc,d'ar"
+    ANSWER
+    TEXT "\"I had to move away... Too @sunny.\""
+    JUMP L000
+    KEYWORDS "sun"
+    ANSWER
+    TEXT "\"I much prefer moonlight. It's more natural and healthy.\""
+    JUMP L000
+    KEYWORDS "prep,bod,depa"
+    ANSWER
+    TEXT "\"For most clients, I prefer to use Frigid @Solvol.\"\n*\n\"It's the finest enbalming fluid on the market.\""
+    JUMP L000
+    KEYWORDS "frig,solv,enba"
+    ANSWER
+    TEXT "\"It gives the departed a nice, healthy glow...\""
+    JUMP L000
+    KEYWORDS "eter,rest"
+    ANSWER
+    TEXT "\"Yes, those who cannot afford resurrection know the cool comfort of good, honest soil.\"\n*\nHe sighs longingly. \"How I envy them, for only the @dead know true peace.\""
+    JUMP L000
+    KEYWORDS "dead,ress"
+    ANSWER
+    TEXT "\"He smiles. \"I see you're not much of a believer in death.\"\n*\n\"But next time you're dead you should try staying that way. You might like it...\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    JUMP L001
+    KEYWORDS "inco,grav,mole"
+    ANSWER
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"You can't get good help these days...\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Mole was supposed to have two more graves finished yesterday.\"\n*\n\"I can't stand to talk to him any more - if you see him, tell him I need those graves dug immediately!\""
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye for now - I'm sure I'll see you again. Every body ends up here sooner or later...\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Don't concern yourself with that. Life is too hectic as it is.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"I prepare the @bodies of the departed for their eternal @rest.\" He pauses to pop a grape into his mouth.\n*\nHe chews it delicately, but you can still hear a soft, squishy sound. \"Would you like a few grapes?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Help yourself.\"\n*\n"
+    KEYWORDS "n"
+    ANSWER
+    DECL 1 VAR
+    ASSIGN 1 VAR EVAL
+    ENDANSWER
+    TEXT "\"It's very relaxing work. At least it would be, if I didn't have to put up with that incompetent @gravedigger.\""
+    JUMP L000
+L002:
+    TEXT "His eyes gleam fiendishly when he notices the body you're carrying.\n*\n\"Ah, you've brought me a client. Tell the truth, doesn't your friend look more peaceful this way?\"\n*\n\"For such a heroic client, I have something special to offer.\"\n*\n\"It's a new process I've invented called 'cremation.'\"\n*\n\"For a mere fifteen gold, the remains of the dearly departed are purified with flame.\"\n*\n\"Would you like me to do this for you?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Too bad.\"\n"
+    BYE
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:15 LT EVAL
+    TEXT "\n\"You're a bit short on gold.\" he says, disappointedly.\n"
+    BYE
+    ENDIF
+    TEXT "\n\"Excellent!\" He takes the body, and recites a brief incantation.\n*\nAn eerie green flame engulfs the corpse, consuming it in seconds.\n*\nNothing but ashes remain. The mortician sweeps them up, puts them in an urn, and hands it to "
+    SETNAME 0 VAR EVAL
+    IF 0 VAR d3:1 NE EVAL
+    TEXT "$Y"
+    ELSE
+    TEXT "you"
+    ENDIF
+    TEXT ".\n*\n"
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:15 EVAL
+    DELETE 0 VAR EVAL d4:339 EVAL d3:0 EVAL d3:1 EVAL
+    NEW 0 VAR EVAL d3:170 EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "\"Please come again if any more of your friends need my services.\"\n"
+    BYE

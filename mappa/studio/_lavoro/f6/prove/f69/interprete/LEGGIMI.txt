@@ -1,0 +1,21 @@
+F6.9, NEW di 0 nell'interprete (15/10/2026)
+==========================================
+
+Che cosa: tools/u6interp.py, ramo NEW (Esecuzione.op, «elif name == 'NEW'»), toglie la condizione del solo originale:
+NEW di 0 pezzi di un oggetto che si impila (IMPILABILI) non crea nulla e non scrive l'evento, coi due motori, come la
+nostra ScummVM dalla F6.8 (scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:526-530, «fan fix (F6.8)»).
+Un oggetto che non si impila, con 0, ne crea ancora uno nei due motori (actors/actor.cpp:835-840; nell'originale non provato).
+Le due prove di verifica() («NEW di 0 monete» e «Fentrissa, la colletta che non basta») chiedono lo stesso esito ai due
+motori. Ritoccati il docstring di u6interp.py e di test_u6interp.py, tools/README.md («L'interprete dei listati», il
+limite noto) e la riga di traduzione/bug_originali.md («In ScummVM NEW di 0 monete ne crea una»).
+
+File qui:
+  modifiche.diff          le modifiche rispetto a mappa/studio/_lavoro/f6/prima_f69/ (README: solo il punto «NEW di 0»
+                          e' di questo lavoro; le altre differenze sono di altri lavori della F6.9, fatte in parallelo)
+  test_u6interp.log       cd tools; python3 test_u6interp.py: 86 prove, 0 fallite
+  prove_interprete.py     copia di f68/fentrissa/prove_interprete.py (solo il docstring aggiornato)
+  prove_interprete.log    python3 prove_interprete.py -v: mod dos 165 ok, mod scummvm 165 ok (alla F6.8: 138 ok e
+                          27 «ok salvo +1»), originale dos e scummvm 83 ok e 82 NO (alla F6.8 scummvm: 68, 15 «+1», 82
+                          NO); esiti diversi dall'atteso 0; «ESITO: la mod passa tutte le prove»
+  controlla_prima.log     genera_botteghe.py --controlla prima del ritocco (cache in scratch): tutto torna
+  controlla_dopo.log      lo stesso dopo: «tutto torna (83 botteghe, 450 voci)», il listino non cambia

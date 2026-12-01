@@ -1,0 +1,6 @@
+{
+ "descrizione": "F6.7, il vento sotto terra: la compagnia nel sotterraneo a 83,90,1 (come lo scenario sotterraneo_caduto del banco, senza caduti), alle 9; dopo la generazione vento.sh riscrive il byte del vento (OBJLIST 0x1bfa) a 0, nord, come in un salvataggio che non viene dal banco",
+ "per": ["F6.7, lavoro motore 1: Weather::load calma il vento sotto terra"],
+ "ora": "09:00",
+ "compagnia": {"pos": [83, 90, 1]}
+}

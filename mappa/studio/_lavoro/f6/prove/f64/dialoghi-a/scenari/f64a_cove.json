@@ -1,0 +1,12 @@
+{
+ "descrizione": "La colomba di Cove, prima parte: alle 10 nell'infermeria di Cove, la compagnia sotto il letto di Artegal (570,364), Sasha al lavoro accanto (agenda delle 7: 571,363); Artegal sconosciuto (0x00)",
+ "per": [
+  "F6.4 (PROGETTO_F6.md par. 3.4), dialoghi prima meta': Sasha alle parole nuove arte/laze; Artegal a laze/colo, la prima volta la lucidita' (bit 0 e 1), poi il mormorio"
+ ],
+ "note": "Nessun bit acceso: Artegal 0x00 come nel pacchetto (nessun listato originale gli accende bit). La compagnia a 570,365, sotto il letto; Sasha e Gertan al posto dell'agenda. Dal SAVEGAME riscritto dall'originale dopo questa prova parte f64a_lazeena.",
+ "ora": "10:00",
+ "compagnia": {"pos": [570, 365, 0]},
+ "flag": {"Artegal": "0x00", "Lazeena": "0x00"},
+ "png": [{"attore": "Sasha"}],
+ "prova": {"schermate": []}
+}

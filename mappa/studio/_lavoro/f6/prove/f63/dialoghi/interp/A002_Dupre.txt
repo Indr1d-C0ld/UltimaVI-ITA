@@ -1,0 +1,29 @@
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2) - modificato, 1559 byte di listato
+mondi provati (15, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 1 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 1 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 2:1, karma 75, lavoro 144 (lavora); 1 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 2:2, karma 75, lavoro 144 (lavora); 1 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 1 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 1 stati
+  karma_49       compagnia 1,2, oro 5000, tutti gli oggetti, karma 49, lavoro 144 (lavora); 1 stati
+  karma_50       compagnia 1,2, oro 5000, tutti gli oggetti, karma 50, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   14  SETF Dupre (2) bit 0
+             tutti i mondi; es. --risposte (subito)
+  riga   17  CLEARF Dupre (2) bit 2
+             tutti i mondi tranne karma_basso, karma_39, karma_40, karma_49; es. --risposte (subito)
+  riga   28  SETF Dupre (2) bit 2
+             karma_basso, karma_39; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 20-23  "Just so you know, I sleep with one eye open while our gargoyle friend
+  righe 81-85  "Ask Iolo about that."

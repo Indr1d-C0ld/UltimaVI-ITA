@@ -1,0 +1,4475 @@
+{
+ "prima": {
+  "partite": [
+   [
+    1,
+    null
+   ]
+  ],
+  "eventi": [
+   [
+    1,
+    1,
+    "partita",
+    "Comincia il diario di Collaudo.",
+    null,
+    "7-05-0161 09:00"
+   ],
+   [
+    2,
+    1,
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null,
+    "7-05-0161 09:00"
+   ],
+   [
+    3,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Un portale tutto tuo (già compiuto prima del diario).",
+    "portale_personale",
+    "7-05-0161 09:00"
+   ],
+   [
+    4,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi",
+    "7-05-0161 09:00"
+   ],
+   [
+    5,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Le tre del mattino (già compiuto prima del diario).",
+    "le_tre_del_mattino",
+    "7-05-0161 09:00"
+   ],
+   [
+    6,
+    1,
+    "incontro",
+    "Conosci Nystul a Britain.",
+    "6",
+    "7-05-0161 09:30"
+   ],
+   [
+    7,
+    1,
+    "incontro",
+    "Conosci Geoffrey a Britain.",
+    "7",
+    "7-05-0161 09:30"
+   ],
+   [
+    8,
+    1,
+    "incontro",
+    "Conosci Ariana a Britain.",
+    "13",
+    "7-05-0161 09:30"
+   ],
+   [
+    9,
+    1,
+    "incontro",
+    "Conosci Anya a Britain.",
+    "15",
+    "7-05-0161 09:30"
+   ],
+   [
+    10,
+    1,
+    "incontro",
+    "Conosci Mariah a Britain.",
+    "33",
+    "7-05-0161 09:30"
+   ],
+   [
+    11,
+    1,
+    "oggetto",
+    "Ottieni: Runa dell'Onestà.",
+    "242",
+    "7-05-0161 10:00"
+   ],
+   [
+    12,
+    1,
+    "quest",
+    "La Runa dell'Onestà: Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin.",
+    "runa_onesta/runa",
+    "7-05-0161 10:00"
+   ],
+   [
+    13,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: La prima runa.",
+    "g_runa_1",
+    "7-05-0161 10:00"
+   ],
+   [
+    14,
+    1,
+    "gargoyle",
+    "Ora comprendi la lingua dei gargoyle.",
+    null,
+    "7-05-0161 10:30"
+   ],
+   [
+    15,
+    1,
+    "quest",
+    "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle.",
+    "terra_gargoyle/lingua",
+    "7-05-0161 10:30"
+   ],
+   [
+    16,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Parlare con il nemico.",
+    "g_lingua",
+    "7-05-0161 10:30"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "runa_onesta",
+    "runa"
+   ],
+   [
+    1,
+    "terra_gargoyle",
+    "lingua"
+   ]
+  ],
+  "traguardi": [
+   [
+    0,
+    "le_tre_del_mattino"
+   ],
+   [
+    1,
+    "g_lingua"
+   ],
+   [
+    1,
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "g_runa_1"
+   ],
+   [
+    1,
+    "portale_personale"
+   ]
+  ],
+  "memoria": {
+   "1/valutati": {
+    "traguardi": [
+     "accampamento",
+     "acqua_di_pozzo",
+     "affari_xorinia",
+     "al_ladro",
+     "ali_sui_gargoyle",
+     "alito_da_non_morto",
+     "alla_gogna",
+     "alligatore",
+     "an_ort",
+     "anatroccolo",
+     "arco_incantato",
+     "arcobaleno",
+     "armatore",
+     "armatura_magica",
+     "arsenale",
+     "attesa_sentri",
+     "aura_onore",
+     "balestra_tripla",
+     "banchine_di_jhelom",
+     "barca_a_remi",
+     "bestiario_completo",
+     "biblioteca_fondo",
+     "bisaccia_del_mago",
+     "blaine_compagnia",
+     "boomerang",
+     "bordo_del_mondo",
+     "braccio_perso",
+     "braccio_vinto",
+     "bucanieri_fondo",
+     "buco_eroi",
+     "bugia_ariana",
+     "buona_forchetta",
+     "buona_pesca",
+     "buongustaio",
+     "burro_fatto_in_casa",
+     "cacciatore",
+     "calamaro",
+     "cammino_incerto",
+     "campione_gratuito",
+     "cane_filosofo",
+     "capitana_thechu",
+     "carne_misteriosa",
+     "cartografo",
+     "catacombe_sutek",
+     "cavaliere_ashtalarea",
+     "cavalli_da_tavola",
+     "cavallo_parlante",
+     "censimento",
+     "cerchio_1",
+     "cerchio_2",
+     "cerchio_3",
+     "cerchio_4",
+     "cerchio_5",
+     "cerchio_6",
+     "cerchio_7",
+     "cerchio_8",
+     "chi_cerca_trova",
+     "ciclope",
+     "ciclopi_fondo",
+     "cinque_strumenti",
+     "codex_restituito",
+     "codici_dei_gargoyle",
+     "col_botto",
+     "collega_di_gilda",
+     "collezionista",
+     "compagna_minuscola",
+     "compagnia_tutta_nuova",
+     "conservatorio",
+     "corno_argento",
+     "corpser",
+     "corte_lord_british",
+     "covetous_1",
+     "covetous_4",
+     "credito_gwenneth",
+     "cremazione",
+     "cripte_fondo",
+     "cronache_di_britannia",
+     "dall_ingiustizia_alla_cupidigia",
+     "danza_fatui",
+     "danza_karina",
+     "deceit_1",
+     "deceit_4",
+     "demone",
+     "desiderio_esaudito",
+     "despise_1",
+     "despise_3",
+     "destard_1",
+     "destard_4",
+     "di_casa_a_origin",
+     "di_casa_a_paws",
+     "dietro_le_sbarre",
+     "din_don",
+     "dolce_come_il_miele",
+     "draghetti_5",
+     "draghi_10",
+     "drago_1",
+     "due_carovane",
+     "due_contadini",
+     "due_gocce",
+     "due_mondi_un_avatar",
+     "eclissi",
+     "eeek",
+     "elad_bugia",
+     "equipaggio_cerva",
+     "esempio_per_tutti",
+     "esperienza_6400",
+     "famiglia_ciclopi",
+     "favola_della_buonanotte",
+     "febbre_dell_oro",
+     "figlio_della_strada",
+     "finto_re",
+     "firmato_iolo",
+     "fogne_fondo",
+     "formicaio_fondo",
+     "formiche_25",
+     "frittata_di_drago",
+     "fulmini_e_fiamme",
+     "fuoco_alle_polveri",
+     "fuoco_fatuo",
+     "g_camminatore",
+     "g_citta_3",
+     "g_citta_tutte",
+     "g_codex",
+     "g_compagnia_6",
+     "g_compagnia_8",
+     "g_dungeon_1",
+     "g_dungeon_tutti",
+     "g_gargoyle",
+     "g_giorni_28",
+     "g_giorni_7",
+     "g_karma_basso",
+     "g_libro_magia",
+     "g_lingua",
+     "g_livello_4",
+     "g_livello_8",
+     "g_mongolfiera",
+     "g_morte",
+     "g_morte_5",
+     "g_nave",
+     "g_pellegrino",
+     "g_png_10",
+     "g_png_100",
+     "g_png_50",
+     "g_primi_passi",
+     "g_profondo",
+     "g_runa_1",
+     "g_rune_4",
+     "g_rune_8",
+     "g_zattera",
+     "gargoyle_20",
+     "gargoyle_in_britannia",
+     "gente_del_covo",
+     "gente_dell_abbazia",
+     "gente_di_magincia",
+     "gente_di_minoc",
+     "gente_di_moonglow",
+     "gente_di_serpents_hold",
+     "gente_di_skara_brae",
+     "gente_di_trinsic",
+     "gente_di_yew",
+     "giornale_di_bordo",
+     "giu_il_ponte",
+     "gorn_compagnia",
+     "gremlin",
+     "guardaroba",
+     "guardiano_della_notte",
+     "guerrieri_del_destino",
+     "hic",
+     "hythloth_1",
+     "hythloth_4",
+     "i_tre_moschettieri",
+     "idra",
+     "il_cammino_solitario",
+     "il_cliente_migliore",
+     "il_codex_dei_traguardi",
+     "il_custode",
+     "il_punto_nave",
+     "il_topo_che_salvo",
+     "il_topo_guerriero",
+     "il_ventaglio_dei_venti",
+     "in_buone_mani",
+     "in_sacra_missione",
+     "in_sella",
+     "incantesimi_100",
+     "incantesimi_500",
+     "iolo_gwenno",
+     "isola_sutek",
+     "jaana_compagna",
+     "jhelom",
+     "julia_compagna",
+     "julia_offesa",
+     "kal_lor",
+     "kal_xen_corp",
+     "karma_99",
+     "katrina_compagna",
+     "l_ambasciatore",
+     "l_autore_e_il_suo_libro",
+     "la_cavalleria",
+     "la_fine_del_mondo",
+     "la_guida_del_ranger",
+     "la_meridiana_tace",
+     "lady_mayor_offesa",
+     "latte_appena_munto",
+     "le_ere_delle_tenebre",
+     "le_vie_del_disprezzo",
+     "lezione_scherma",
+     "libro_dei_cerchi",
+     "linda",
+     "livello_6",
+     "lumaca_acida",
+     "lunga_vita_al_re",
+     "lupo_di_mare",
+     "macchia_sull_anima",
+     "maghi_3",
+     "mai_piu",
+     "maledizione_zingara",
+     "mandrake",
+     "mani_di_velluto",
+     "mani_lunghe",
+     "mantello_di_tempesta",
+     "mantra_perduti",
+     "mecenate_zingari",
+     "melme_20",
+     "menestrello",
+     "menu_dei_bari",
+     "mietitore",
+     "mille_monete",
+     "mimic",
+     "mongbat",
+     "musica_nelle_mani",
+     "naufragio",
+     "naufrago_del_sottosuolo",
+     "nessun_sonno_eterno",
+     "nessuna_ombra",
+     "niente_accordo",
+     "niente_patti",
+     "nim_posta_alta",
+     "nim_spericolato",
+     "nim_vittoria",
+     "nome_horance",
+     "non_ancora",
+     "non_morti_10",
+     "notti_all_addiaccio",
+     "nove_pezzi",
+     "occhi_sul_cielo",
+     "occhio_lungo",
+     "ogni_angolo",
+     "oltre_l_arcobaleno",
+     "omdu_yaf",
+     "onesto_fino_in_fondo",
+     "orchestra_da_viaggio",
+     "oro_nella_roccia",
+     "ospitalita_zingara",
+     "ospite_sgradito",
+     "osservatore",
+     "ottanta_parole",
+     "ottavo_cerchio",
+     "otto_compagni",
+     "otto_lune",
+     "otto_parole",
+     "otto_reagenti",
+     "pace_quenton",
+     "pace_tra_i_popoli",
+     "pala_nuova",
+     "panini_caldi",
+     "panoplia_incantata",
+     "parola_d_onore",
+     "parola_di_pirata",
+     "parola_non_data",
+     "passi_100000",
+     "passi_50000",
+     "passo_falso",
+     "pellegrino",
+     "pendolare_lunare",
+     "per_un_soffio",
+     "permesso_onesto",
+     "pescatore",
+     "piccolo_amico",
+     "pietre",
+     "pirati_10",
+     "por_ort_wis",
+     "portale_lunare",
+     "portale_personale",
+     "portale_rosso",
+     "prima_meditazione",
+     "primo_incantesimo",
+     "primo_nemico",
+     "principi_gargoyle",
+     "profezia_lampo",
+     "promessa_ariana",
+     "promessa_mantenuta",
+     "quas_lor",
+     "ragni_10",
+     "ragni_fondo",
+     "ratti_20",
+     "re_dei_venti",
+     "re_dell_osteria",
+     "redenzione",
+     "relitto",
+     "remi_nel_buio",
+     "resa_onorevole",
+     "respinto",
+     "resurrezione_appresa",
+     "rime_isola",
+     "rosa_dei_portali",
+     "rudyom",
+     "santuario_spiritualita",
+     "scaffale_di_casa_origin",
+     "scialuppa",
+     "scommessa_iolo",
+     "scorpione",
+     "scrigno_di_gemme",
+     "sentiero_luminoso",
+     "senza_magia",
+     "senza_nome",
+     "senza_scarpe",
+     "senzatesta",
+     "serpente_argento",
+     "serpente_marino",
+     "sette_anni",
+     "sguardo_dall_alto",
+     "shame_1",
+     "shame_4",
+     "sopra_le_montagne",
+     "spada_di_vetro",
+     "spada_e_barile",
+     "specchio_specchio",
+     "spiritwood",
+     "squit",
+     "stonegate",
+     "stonegate_fondo",
+     "strana_coppia",
+     "studente_modello",
+     "studiosi_lycaeum",
+     "sutek_il_pazzo",
+     "tacche_100",
+     "tacche_500",
+     "talpa",
+     "tavola_ricomposta",
+     "tavolo_capitani",
+     "tempio_dei_re",
+     "tempo_fermo",
+     "terza_pozione",
+     "tira_e_molla",
+     "tomba_dei_re",
+     "topo_dal_gatto",
+     "topo_di_biblioteca",
+     "topo_parlante",
+     "topo_tra_i_gargoyle",
+     "torta_dorin",
+     "tre_anelli",
+     "tre_fiamme",
+     "troll_3",
+     "trucchi_kador",
+     "tutti_per_uno",
+     "ultima_saggezza",
+     "un_anno_in_britannia",
+     "un_cavaliere_della_leggenda",
+     "un_fine_settimana",
+     "un_nome_onesto",
+     "una_flotta",
+     "una_stagione_in_britannia",
+     "uno_zaino_d_oro",
+     "uovo_drago",
+     "uva_senza_semi",
+     "vas_lor",
+     "vecchi_nemici",
+     "vecchia_compagnia",
+     "vecchie_conoscenze",
+     "veggente_zingara",
+     "veleno_d_argento",
+     "vero_avatar",
+     "veterani",
+     "viaggio_nel_portale",
+     "visioni_dolorose",
+     "voce_aldila",
+     "volti_di_britain",
+     "wrong_1",
+     "wrong_4",
+     "zio_arturo",
+     "zu_ylem"
+    ],
+    "passi": [
+     "becchini/glen_1",
+     "becchini/glen_2",
+     "becchini/glen_3",
+     "becchini/glen_4",
+     "becchini/inizio",
+     "becchini/mole_1",
+     "becchini/mole_2",
+     "becchini/mole_3",
+     "becchini/mole_4",
+     "becchini/pala",
+     "becchini/ricompensa",
+     "caccia_chuckles/pergamena_leone",
+     "caccia_chuckles/pergamena_magincia",
+     "caccia_chuckles/pergamena_minoc",
+     "caccia_chuckles/pergamena_moonglow",
+     "caccia_chuckles/pergamena_primo",
+     "caccia_chuckles/pergamena_serpent",
+     "caccia_chuckles/pergamena_yew",
+     "caccia_chuckles/smith",
+     "cubo_ciclopi/chiave",
+     "cubo_ciclopi/cubo",
+     "cubo_ciclopi/papa",
+     "cubo_ciclopi/pesce",
+     "fantasma_quenton/confronto",
+     "fantasma_quenton/fantasma",
+     "fantasma_quenton/pace",
+     "fantasma_quenton/seduta",
+     "fantasma_quenton/verita",
+     "fuochi_fatui/campione",
+     "fuochi_fatui/incantesimo_ottavo",
+     "fuochi_fatui/libro",
+     "fuochi_fatui/pagamento",
+     "fuochi_fatui/scambio",
+     "gilda_ladri/cintura",
+     "gilda_ladri/membro",
+     "lenti/ephemerides",
+     "lenti/lente_britannia",
+     "lenti/lente_riparata",
+     "lenti/lente_rotta",
+     "lenti/naxatilor",
+     "lenti/sala",
+     "lenti/spada",
+     "libro_profezie/esame",
+     "libro_profezie/frammento",
+     "libro_profezie/prima_lettura",
+     "libro_profezie/sin_vraal",
+     "libro_profezie/traduzione",
+     "libro_snilwit/libro",
+     "libro_snilwit/venduto",
+     "mago_di_oz/consegna",
+     "mago_di_oz/libro",
+     "mantra_elad/mantra_vero",
+     "mantra_elad/risposta",
+     "mappa_strappata/homer",
+     "mappa_strappata/mantello",
+     "mappa_strappata/nono_pezzo",
+     "mappa_strappata/otto_pezzi",
+     "mappa_strappata/pezzo_400",
+     "mappa_strappata/pezzo_401",
+     "mappa_strappata/pezzo_402",
+     "mappa_strappata/pezzo_403",
+     "mappa_strappata/pezzo_404",
+     "mappa_strappata/pezzo_405",
+     "mappa_strappata/pezzo_406",
+     "mappa_strappata/pezzo_407",
+     "mappa_strappata/promessa",
+     "mappa_strappata/scavo",
+     "mappa_strappata/tesoro",
+     "mappa_strappata/tomba",
+     "mappa_strappata/whitsaber",
+     "missione_avatar/camera_codex",
+     "missione_avatar/finale",
+     "missione_avatar/otto_rune",
+     "missione_avatar/pietre_lunari",
+     "missione_avatar/sacra_missione",
+     "missione_avatar/strumenti",
+     "missione_avatar/tra_i_gargoyle",
+     "missione_avatar/udienza",
+     "mongolfiera/calderone_corda",
+     "mongolfiera/filo",
+     "mongolfiera/in_volo",
+     "mongolfiera/involucro",
+     "mongolfiera/montata",
+     "mongolfiera/navicella",
+     "mongolfiera/progetti",
+     "mongolfiera/stoffa",
+     "pietre_lunari/pietra_0",
+     "pietre_lunari/pietra_1",
+     "pietre_lunari/pietra_2",
+     "pietre_lunari/pietra_3",
+     "pietre_lunari/pietra_4",
+     "pietre_lunari/pietra_5",
+     "pietre_lunari/pietra_6",
+     "pietre_lunari/pietra_7",
+     "prime_piste/cove",
+     "prime_piste/feriti",
+     "prime_piste/geoffrey",
+     "prime_piste/nystul",
+     "prime_piste/pietra_nera",
+     "runa_compassione/chiede_runa",
+     "runa_compassione/permesso",
+     "runa_compassione/runa",
+     "runa_giustizia/chiave",
+     "runa_giustizia/chiave_resa",
+     "runa_giustizia/ladro",
+     "runa_giustizia/lenora",
+     "runa_giustizia/lettera",
+     "runa_giustizia/runa",
+     "runa_onesta/chiave_cripta",
+     "runa_onesta/cripta",
+     "runa_onesta/runa",
+     "runa_onore/piedistallo",
+     "runa_onore/runa",
+     "runa_sacrificio/asse",
+     "runa_sacrificio/domanda",
+     "runa_sacrificio/flauto",
+     "runa_sacrificio/gilda",
+     "runa_sacrificio/requisiti",
+     "runa_sacrificio/runa",
+     "runa_sacrificio/tronco",
+     "runa_spiritualita/marney",
+     "runa_spiritualita/runa",
+     "runa_umilta/magincia",
+     "runa_umilta/runa",
+     "runa_valore/nomaan",
+     "runa_valore/runa",
+     "runa_valore/sherry",
+     "rune_restituite/compassione",
+     "rune_restituite/onore",
+     "sacra_missione/bolesh",
+     "sacra_missione/catacombe",
+     "sacra_missione/controllo",
+     "sacra_missione/diligenza",
+     "sacra_missione/mantra",
+     "sacra_missione/passione",
+     "sacra_missione/tempio",
+     "santuari/santuario_0",
+     "santuari/santuario_1",
+     "santuari/santuario_2",
+     "santuari/santuario_3",
+     "santuari/santuario_4",
+     "santuari/santuario_5",
+     "santuari/santuario_6",
+     "santuari/santuario_7",
+     "scudo_serpente/materiali",
+     "scudo_serpente/ordine",
+     "scudo_serpente/scudo",
+     "sherry/chiede_formaggio",
+     "sherry/formaggio",
+     "sherry/si_unisce",
+     "silenzio_matt/coraggio",
+     "silenzio_matt/grazie",
+     "silenzio_matt/kenneth",
+     "silenzio_matt/musica",
+     "silenzio_matt/promessa",
+     "silenzio_matt/tiberius",
+     "terra_gargoyle/amuleto",
+     "terra_gargoyle/beh_lem",
+     "terra_gargoyle/capitano_john",
+     "terra_gargoyle/draxinusom",
+     "terra_gargoyle/lingua",
+     "terra_gargoyle/terra",
+     "terra_gargoyle/valkadesh",
+     "terra_gargoyle/vocabolario",
+     "torta/sandy",
+     "torta/shubin",
+     "torta/uovo"
+    ]
+   },
+   "0/valutati": {
+    "traguardi": [
+     "ancora_un_turno",
+     "cento_ore",
+     "cinquanta_ore",
+     "cittadino_onorario",
+     "di_nuovo_a_casa",
+     "dieci_ore",
+     "due_volte_avatar",
+     "il_cronista_di_due_mondi",
+     "il_cronista_instancabile",
+     "il_ritorno_del_ritorno",
+     "le_tre_del_mattino",
+     "mappe_a_mano",
+     "quaderno_dell_avatar"
+    ]
+   },
+   "1/luoghi": [],
+   "1/liv": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
+   },
+   "1/esp": {
+    "1": 370,
+    "2": 300,
+    "3": 300,
+    "4": 300
+   },
+   "1/caduti": [],
+   "1/senza_riga": [],
+   "1/profondita": {},
+   "1/traversate": [],
+   "1/punti": {},
+   "1/incantesimi": [],
+   "1/uccisioni_stimate": {},
+   "1/compagni": [
+    2,
+    3,
+    4
+   ],
+   "1/meditati": [],
+   "1/rossi": [],
+   "1/lunari": [],
+   "1/discese_shamino": [],
+   "1/tempo_non_visto": [
+    {
+     "da": null,
+     "a": "7-05-0161 09:00",
+     "reale": "2026-10-09T01:43:02Z",
+     "perche": "inizio"
+    }
+   ],
+   "1/discesa": null,
+   "1/giorni_iniziali": 1,
+   "1/libro": [],
+   "1/registro": {
+    "sessioni": [],
+    "senza": 1
+   },
+   "1/notte_reale": "2026-10-09",
+   "1/conosciuti": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    13,
+    15,
+    33
+   ],
+   "1/oggetti": [
+    242
+   ],
+   "1/posseduti": {
+    "obj": [
+     242
+    ],
+    "coppie": []
+   },
+   "0/avanzamento": {
+    "di_nuovo_a_casa": [
+     1,
+     10
+    ],
+    "cittadino_onorario": [
+     1,
+     50
+    ],
+    "dieci_ore": [
+     0,
+     10
+    ],
+    "cinquanta_ore": [
+     0,
+     50
+    ],
+    "cento_ore": [
+     0,
+     100
+    ],
+    "ancora_un_turno": [
+     1,
+     14400
+    ],
+    "il_ritorno_del_ritorno": [
+     1,
+     2
+    ],
+    "quaderno_dell_avatar": [
+     0,
+     10
+    ],
+    "mappe_a_mano": [
+     0,
+     5
+    ],
+    "il_cronista_instancabile": [
+     16,
+     1000
+    ],
+    "due_volte_avatar": [
+     0,
+     2
+    ],
+    "il_cronista_di_due_mondi": [
+     0,
+     2
+    ]
+   },
+   "1/avanzamento": {
+    "tavola_ricomposta": [
+     0,
+     2
+    ],
+    "nove_pezzi": [
+     0,
+     9
+    ],
+    "vecchi_nemici": [
+     0,
+     3
+    ],
+    "corte_lord_british": [
+     2,
+     6
+    ],
+    "conservatorio": [
+     1,
+     3
+    ],
+    "volti_di_britain": [
+     1,
+     18
+    ],
+    "studiosi_lycaeum": [
+     1,
+     5
+    ],
+    "gente_di_moonglow": [
+     0,
+     5
+    ],
+    "jhelom": [
+     0,
+     3
+    ],
+    "spada_e_barile": [
+     0,
+     5
+    ],
+    "tavolo_capitani": [
+     0,
+     4
+    ],
+    "di_casa_a_paws": [
+     0,
+     10
+    ],
+    "famiglia_ciclopi": [
+     0,
+     3
+    ],
+    "senza_nome": [
+     0,
+     6
+    ],
+    "due_contadini": [
+     0,
+     2
+    ],
+    "un_nome_onesto": [
+     0,
+     5
+    ],
+    "bugia_ariana": [
+     0,
+     2
+    ],
+    "promessa_mantenuta": [
+     0,
+     2
+    ],
+    "livello_6": [
+     3,
+     6
+    ],
+    "studente_modello": [
+     0,
+     3
+    ],
+    "occhi_sul_cielo": [
+     0,
+     3
+    ],
+    "esperienza_6400": [
+     0,
+     6400
+    ],
+    "g_camminatore": [
+     0,
+     1000
+    ],
+    "g_pellegrino": [
+     0,
+     10000
+    ],
+    "g_citta_3": [
+     0,
+     3
+    ],
+    "g_citta_tutte": [
+     0,
+     12
+    ],
+    "g_dungeon_tutti": [
+     0,
+     7
+    ],
+    "g_png_10": [
+     9,
+     10
+    ],
+    "g_png_50": [
+     9,
+     50
+    ],
+    "g_png_100": [
+     9,
+     100
+    ],
+    "g_compagnia_6": [
+     4,
+     6
+    ],
+    "g_compagnia_8": [
+     4,
+     8
+    ],
+    "g_livello_4": [
+     3,
+     4
+    ],
+    "g_livello_8": [
+     3,
+     8
+    ],
+    "g_morte_5": [
+     0,
+     5
+    ],
+    "g_giorni_7": [
+     1,
+     7
+    ],
+    "g_giorni_28": [
+     1,
+     28
+    ],
+    "g_rune_4": [
+     1,
+     4
+    ],
+    "g_rune_8": [
+     1,
+     8
+    ],
+    "deceit_4": [
+     0,
+     4
+    ],
+    "despise_3": [
+     0,
+     3
+    ],
+    "destard_4": [
+     0,
+     4
+    ],
+    "wrong_4": [
+     0,
+     4
+    ],
+    "covetous_4": [
+     0,
+     4
+    ],
+    "shame_4": [
+     0,
+     4
+    ],
+    "hythloth_4": [
+     0,
+     4
+    ],
+    "formicaio_fondo": [
+     0,
+     4
+    ],
+    "ciclopi_fondo": [
+     0,
+     3
+    ],
+    "ragni_fondo": [
+     0,
+     2
+    ],
+    "bucanieri_fondo": [
+     0,
+     4
+    ],
+    "fogne_fondo": [
+     0,
+     2
+    ],
+    "cripte_fondo": [
+     0,
+     4
+    ],
+    "biblioteca_fondo": [
+     0,
+     4
+    ],
+    "stonegate_fondo": [
+     0,
+     4
+    ],
+    "catacombe_sutek": [
+     0,
+     2
+    ],
+    "tre_fiamme": [
+     0,
+     3
+    ],
+    "principi_gargoyle": [
+     0,
+     3
+    ],
+    "cartografo": [
+     0,
+     25
+    ],
+    "ogni_angolo": [
+     0,
+     50
+    ],
+    "passi_50000": [
+     0,
+     50000
+    ],
+    "passi_100000": [
+     0,
+     100000
+    ],
+    "lupo_di_mare": [
+     0,
+     1000
+    ],
+    "re_dei_venti": [
+     0,
+     300
+    ],
+    "talpa": [
+     0,
+     1440
+    ],
+    "rosa_dei_portali": [
+     0,
+     12
+    ],
+    "otto_lune": [
+     0,
+     7
+    ],
+    "pendolare_lunare": [
+     0,
+     10
+    ],
+    "draghi_10": [
+     0,
+     10
+    ],
+    "draghetti_5": [
+     0,
+     5
+    ],
+    "troll_3": [
+     0,
+     3
+    ],
+    "non_morti_10": [
+     0,
+     10
+    ],
+    "gargoyle_20": [
+     0,
+     20
+    ],
+    "melme_20": [
+     0,
+     20
+    ],
+    "ragni_10": [
+     0,
+     10
+    ],
+    "formiche_25": [
+     0,
+     25
+    ],
+    "ratti_20": [
+     0,
+     20
+    ],
+    "pirati_10": [
+     0,
+     10
+    ],
+    "maghi_3": [
+     0,
+     3
+    ],
+    "cacciatore": [
+     0,
+     5
+    ],
+    "tacche_100": [
+     0,
+     100
+    ],
+    "tacche_500": [
+     0,
+     500
+    ],
+    "bestiario_completo": [
+     0,
+     25
+    ],
+    "cerchio_1": [
+     0,
+     9
+    ],
+    "cerchio_2": [
+     0,
+     10
+    ],
+    "cerchio_3": [
+     0,
+     10
+    ],
+    "cerchio_4": [
+     0,
+     10
+    ],
+    "cerchio_5": [
+     0,
+     10
+    ],
+    "cerchio_6": [
+     0,
+     10
+    ],
+    "cerchio_7": [
+     0,
+     10
+    ],
+    "cerchio_8": [
+     0,
+     10
+    ],
+    "ottanta_parole": [
+     0,
+     80
+    ],
+    "otto_reagenti": [
+     0,
+     8
+    ],
+    "bisaccia_del_mago": [
+     0,
+     8
+    ],
+    "fulmini_e_fiamme": [
+     0,
+     2
+    ],
+    "incantesimi_100": [
+     0,
+     100
+    ],
+    "incantesimi_500": [
+     0,
+     500
+    ],
+    "arcobaleno": [
+     0,
+     8
+    ],
+    "gente_di_minoc": [
+     0,
+     12
+    ],
+    "gente_di_trinsic": [
+     0,
+     7
+    ],
+    "gente_di_skara_brae": [
+     0,
+     7
+    ],
+    "gente_di_magincia": [
+     0,
+     7
+    ],
+    "gente_di_yew": [
+     0,
+     9
+    ],
+    "gente_del_covo": [
+     0,
+     7
+    ],
+    "gente_di_serpents_hold": [
+     0,
+     12
+    ],
+    "gente_dell_abbazia": [
+     0,
+     8
+    ],
+    "banchine_di_jhelom": [
+     0,
+     3
+    ],
+    "due_carovane": [
+     0,
+     7
+    ],
+    "otto_compagni": [
+     2,
+     5
+    ],
+    "tutti_per_uno": [
+     3,
+     15
+    ],
+    "di_casa_a_origin": [
+     0,
+     3
+    ],
+    "censimento": [
+     9,
+     150
+    ],
+    "macchia_sull_anima": [
+     0,
+     10
+    ],
+    "sentiero_luminoso": [
+     0,
+     4
+    ],
+    "otto_parole": [
+     0,
+     8
+    ],
+    "mille_monete": [
+     0,
+     1000
+    ],
+    "uno_zaino_d_oro": [
+     0,
+     5000
+    ],
+    "febbre_dell_oro": [
+     0,
+     50
+    ],
+    "scrigno_di_gemme": [
+     0,
+     20
+    ],
+    "una_flotta": [
+     0,
+     2
+    ],
+    "il_cliente_migliore": [
+     0,
+     5000
+    ],
+    "arsenale": [
+     0,
+     15
+    ],
+    "guardaroba": [
+     0,
+     18
+    ],
+    "panoplia_incantata": [
+     0,
+     3
+    ],
+    "tre_anelli": [
+     0,
+     3
+    ],
+    "pescatore": [
+     0,
+     2
+    ],
+    "buona_pesca": [
+     0,
+     10
+    ],
+    "buongustaio": [
+     0,
+     16
+    ],
+    "buona_forchetta": [
+     0,
+     50
+    ],
+    "notti_all_addiaccio": [
+     0,
+     10
+    ],
+    "figlio_della_strada": [
+     0,
+     50
+    ],
+    "orchestra_da_viaggio": [
+     0,
+     3
+    ],
+    "la_cavalleria": [
+     0,
+     4
+    ],
+    "guardiano_della_notte": [
+     0,
+     600
+    ],
+    "cinque_strumenti": [
+     0,
+     5
+    ],
+    "la_guida_del_ranger": [
+     0,
+     7
+    ],
+    "le_ere_delle_tenebre": [
+     0,
+     3
+    ],
+    "cronache_di_britannia": [
+     0,
+     5
+    ],
+    "scaffale_di_casa_origin": [
+     0,
+     4
+    ],
+    "oltre_l_arcobaleno": [
+     0,
+     2
+    ],
+    "codici_dei_gargoyle": [
+     0,
+     5
+    ],
+    "topo_di_biblioteca": [
+     0,
+     12
+    ],
+    "veterani": [
+     0,
+     20000
+    ],
+    "i_tre_moschettieri": [
+     0,
+     3
+    ],
+    "il_topo_guerriero": [
+     0,
+     3
+    ],
+    "una_stagione_in_britannia": [
+     1,
+     84
+    ],
+    "un_anno_in_britannia": [
+     1,
+     336
+    ],
+    "collezionista": [
+     4,
+     50
+    ],
+    "il_codex_dei_traguardi": [
+     4,
+     200
+    ]
+   },
+   "1/prec": {
+    "motore": "ScummVM",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "ora": "10:30",
+    "data": "7-05-0161",
+    "karma": 81,
+    "nome": "Collaudo",
+    "quest": 0,
+    "gargoyle": 1,
+    "veicolo": 0,
+    "alcol": 0,
+    "riposo": 0,
+    "finale": 0,
+    "ritratto": 6,
+    "compagnia": [
+     {
+      "n": 1,
+      "nome": "Collaudo",
+      "x": 307,
+      "y": 352,
+      "z": 0,
+      "liv": 3,
+      "pf": 90,
+      "pfmax": 90,
+      "esp": 370,
+      "for": 23,
+      "des": 17,
+      "int": 16,
+      "pm": 32,
+      "pmmax": 32,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 2,
+      "nome": "Dupre",
+      "x": 307,
+      "y": 352,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 3,
+      "nome": "Shamino",
+      "x": 307,
+      "y": 352,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 4,
+      "nome": "Iolo",
+      "x": 307,
+      "y": 352,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     }
+    ],
+    "caduti": [],
+    "timer": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pietre": [
+     [
+      935,
+      262,
+      0
+     ],
+     [
+      503,
+      358,
+      0
+     ],
+     [
+      159,
+      942,
+      0
+     ],
+     [
+      295,
+      38,
+      0
+     ],
+     [
+      831,
+      166,
+      0
+     ],
+     [
+      327,
+      822,
+      0
+     ],
+     [
+      175,
+      488,
+      0
+     ],
+     [
+      649,
+      594,
+      0
+     ]
+    ],
+    "inventario": [
+     [
+      242,
+      0
+     ]
+    ],
+    "morti_sessione": 0,
+    "caricamenti": 1,
+    "nuova": 0,
+    "libro": [],
+    "_flag": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     5,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "_membri": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_dentro": []
+   },
+   "1/sessione": {
+    "inizio": 1791510182.5645268,
+    "ultimo": 1791510183.8833554,
+    "id": 1
+   },
+   "1/stat": {
+    "secondi_totali": 1,
+    "quasi_morto": 0,
+    "secondi_di_gioco": 0,
+    "minuti_sotto": 0,
+    "miglia_mare": 0,
+    "riposi": 0,
+    "naufragi": 0,
+    "notti_reali": 1,
+    "esperienza_guadagnata": 0,
+    "portali_lunari": 0,
+    "migrazioni": 0,
+    "portali_rossi": 0,
+    "compagni_caduti": 0,
+    "miglia_cielo": 0,
+    "karma_perso": 0,
+    "giro_mondo": 0,
+    "morti": 0,
+    "sessioni": 1,
+    "karma_calo_max": 0,
+    "sessione_max": 1,
+    "passi": 0.0,
+    "resurrezioni": 0,
+    "minuti_notte": 0,
+    "bordo_mondo": 0,
+    "livello_max": 3,
+    "compagni_max": 4,
+    "caricamenti": 1,
+    "png_conosciuti": 9,
+    "giorni": 1,
+    "karma_max": 81,
+    "luoghi_visitati": 0,
+    "citta_visitate": 0,
+    "dungeon_visitati": 0,
+    "livelli_0": 1,
+    "livelli_visti": 1,
+    "compagni_diversi": 3,
+    "meditazioni": 0,
+    "portali_rossi_distinti": 0,
+    "portali_blu_distinti": 0,
+    "discese_con_shamino": 0,
+    "uccisioni_stimate": 0,
+    "specie_abbattute": 0
+   },
+   "1/telemetria": {
+    "ultimi": {
+     "karma": 81,
+     "alcol": 0,
+     "compagnia": 4,
+     "livello/1": 3,
+     "esperienza/1": 370,
+     "livello/2": 3,
+     "esperienza/2": 300,
+     "livello/3": 3,
+     "esperienza/3": 300,
+     "livello/4": 3,
+     "esperienza/4": 300,
+     "oro": 0,
+     "libro": 0,
+     "obj/1": 410,
+     "stato/1": 0,
+     "obj/2": 410,
+     "stato/2": 0,
+     "obj/3": 410,
+     "stato/3": 0,
+     "obj/4": 410,
+     "stato/4": 0
+    },
+    "sess": {
+     "id": 1,
+     "passi": 0,
+     "luoghi": 0,
+     "minuti": 90,
+     "sempre0": {},
+     "annunciati": [],
+     "giorno": null,
+     "oro": 0,
+     "karma": 81
+    },
+    "luce": null,
+    "ombra": null,
+    "incontri": {
+     "giorno": 54268,
+     "n": 5
+    }
+   },
+   "1/visto_fino": 78146550
+  }
+ },
+ "dopo": {
+  "partite": [
+   [
+    1,
+    null
+   ]
+  ],
+  "eventi": [
+   [
+    1,
+    1,
+    "partita",
+    "Comincia il diario di Collaudo.",
+    null,
+    "7-05-0161 09:00"
+   ],
+   [
+    2,
+    1,
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null,
+    "7-05-0161 09:00"
+   ],
+   [
+    3,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Un portale tutto tuo (già compiuto prima del diario).",
+    "portale_personale",
+    "7-05-0161 09:00"
+   ],
+   [
+    4,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi",
+    "7-05-0161 09:00"
+   ],
+   [
+    5,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Le tre del mattino (già compiuto prima del diario).",
+    "le_tre_del_mattino",
+    "7-05-0161 09:00"
+   ],
+   [
+    6,
+    1,
+    "incontro",
+    "Conosci Nystul a Britain.",
+    "6",
+    "7-05-0161 09:30"
+   ],
+   [
+    7,
+    1,
+    "incontro",
+    "Conosci Geoffrey a Britain.",
+    "7",
+    "7-05-0161 09:30"
+   ],
+   [
+    8,
+    1,
+    "incontro",
+    "Conosci Ariana a Britain.",
+    "13",
+    "7-05-0161 09:30"
+   ],
+   [
+    9,
+    1,
+    "incontro",
+    "Conosci Anya a Britain.",
+    "15",
+    "7-05-0161 09:30"
+   ],
+   [
+    10,
+    1,
+    "incontro",
+    "Conosci Mariah a Britain.",
+    "33",
+    "7-05-0161 09:30"
+   ],
+   [
+    11,
+    1,
+    "oggetto",
+    "Ottieni: Runa dell'Onestà.",
+    "242",
+    "7-05-0161 10:00"
+   ],
+   [
+    12,
+    1,
+    "quest",
+    "La Runa dell'Onestà: Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin.",
+    "runa_onesta/runa",
+    "7-05-0161 10:00"
+   ],
+   [
+    13,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: La prima runa.",
+    "g_runa_1",
+    "7-05-0161 10:00"
+   ],
+   [
+    14,
+    1,
+    "gargoyle",
+    "Ora comprendi la lingua dei gargoyle.",
+    null,
+    "7-05-0161 10:30"
+   ],
+   [
+    15,
+    1,
+    "quest",
+    "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle.",
+    "terra_gargoyle/lingua",
+    "7-05-0161 10:30"
+   ],
+   [
+    16,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Parlare con il nemico.",
+    "g_lingua",
+    "7-05-0161 10:30"
+   ],
+   [
+    17,
+    1,
+    "reazione",
+    "Geoffrey sa che hai meditato all'altare della Compassione.",
+    "R04",
+    "7-05-0161 11:00"
+   ],
+   [
+    18,
+    1,
+    "quest",
+    "Gli otto santuari: Hai meditato al Santuario della Compassione.",
+    "santuari/santuario_1",
+    "7-05-0161 11:00"
+   ],
+   [
+    19,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Il primo mantra.",
+    "prima_meditazione",
+    "7-05-0161 11:00"
+   ],
+   [
+    20,
+    1,
+    "reazione",
+    "Nystul sa che hai portato il libro a Mariah.",
+    "R07",
+    "7-05-0161 11:30"
+   ],
+   [
+    21,
+    1,
+    "quest",
+    "Un libro in una lingua sconosciuta: Mariah ha riconosciuto la scrittura: è il Libro delle Profezie.",
+    "libro_profezie/prima_lettura",
+    "7-05-0161 11:30"
+   ],
+   [
+    22,
+    1,
+    "karma",
+    "Il tuo karma scende: Via dell'ombra.",
+    null,
+    "7-05-0161 12:00"
+   ],
+   [
+    23,
+    1,
+    "reazione",
+    "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+    "R06",
+    "7-05-0161 12:00"
+   ],
+   [
+    24,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Le malelingue.",
+    "le_malelingue",
+    "7-05-0161 12:00"
+   ],
+   [
+    25,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Sulla via dell'ombra.",
+    "g_karma_basso",
+    "7-05-0161 12:00"
+   ],
+   [
+    26,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Un passo falso.",
+    "passo_falso",
+    "7-05-0161 12:00"
+   ],
+   [
+    27,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Cammino incerto.",
+    "cammino_incerto",
+    "7-05-0161 12:00"
+   ],
+   [
+    28,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Una macchia sull'anima.",
+    "macchia_sull_anima",
+    "7-05-0161 12:00"
+   ],
+   [
+    29,
+    1,
+    "karma",
+    "Il tuo karma sale: Cammino incerto.",
+    null,
+    "7-05-0161 12:30"
+   ],
+   [
+    30,
+    1,
+    "karma",
+    "Il tuo karma scende: Via dell'ombra.",
+    null,
+    "7-05-0161 13:00"
+   ],
+   [
+    31,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Volti nuovi (già compiuto prima del diario).",
+    "g_png_10",
+    "7-05-0161 14:00"
+   ],
+   [
+    32,
+    1,
+    "reazione",
+    "Anya sa che Ariana ti ha prestato la sua runa.",
+    "R09",
+    "7-05-0161 15:00"
+   ],
+   [
+    33,
+    1,
+    "oggetto",
+    "Ottieni: Runa della Compassione.",
+    "243",
+    "7-05-0161 15:00"
+   ],
+   [
+    34,
+    1,
+    "quest",
+    "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione.",
+    "runa_compassione/runa",
+    "7-05-0161 15:00"
+   ],
+   [
+    35,
+    1,
+    "traguardo",
+    "Traguardo sbloccato: Con il permesso della mamma.",
+    "permesso_onesto",
+    "7-05-0161 15:00"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "libro_profezie",
+    "prima_lettura"
+   ],
+   [
+    1,
+    "runa_compassione",
+    "runa"
+   ],
+   [
+    1,
+    "runa_onesta",
+    "runa"
+   ],
+   [
+    1,
+    "santuari",
+    "santuario_1"
+   ],
+   [
+    1,
+    "terra_gargoyle",
+    "lingua"
+   ]
+  ],
+  "traguardi": [
+   [
+    0,
+    "le_tre_del_mattino"
+   ],
+   [
+    1,
+    "cammino_incerto"
+   ],
+   [
+    1,
+    "g_karma_basso"
+   ],
+   [
+    1,
+    "g_lingua"
+   ],
+   [
+    1,
+    "g_png_10"
+   ],
+   [
+    1,
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "g_runa_1"
+   ],
+   [
+    1,
+    "le_malelingue"
+   ],
+   [
+    1,
+    "macchia_sull_anima"
+   ],
+   [
+    1,
+    "passo_falso"
+   ],
+   [
+    1,
+    "permesso_onesto"
+   ],
+   [
+    1,
+    "portale_personale"
+   ],
+   [
+    1,
+    "prima_meditazione"
+   ]
+  ],
+  "memoria": {
+   "0/valutati": {
+    "traguardi": [
+     "ancora_un_turno",
+     "cento_ore",
+     "cinquanta_ore",
+     "cittadino_onorario",
+     "di_nuovo_a_casa",
+     "dieci_ore",
+     "due_volte_avatar",
+     "il_cronista_di_due_mondi",
+     "il_cronista_instancabile",
+     "il_ritorno_del_ritorno",
+     "le_tre_del_mattino",
+     "mappe_a_mano",
+     "quaderno_dell_avatar"
+    ]
+   },
+   "1/liv": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
+   },
+   "1/esp": {
+    "1": 370,
+    "2": 300,
+    "3": 300,
+    "4": 300
+   },
+   "1/caduti": [],
+   "1/profondita": {},
+   "1/traversate": [],
+   "1/punti": {},
+   "1/incantesimi": [],
+   "1/uccisioni_stimate": {},
+   "1/compagni": [
+    2,
+    3,
+    4
+   ],
+   "1/rossi": [],
+   "1/lunari": [],
+   "1/discese_shamino": [],
+   "1/tempo_non_visto": [
+    {
+     "da": null,
+     "a": "7-05-0161 09:00",
+     "reale": "2026-10-09T01:43:02Z",
+     "perche": "inizio"
+    }
+   ],
+   "1/discesa": null,
+   "1/giorni_iniziali": 1,
+   "1/libro": [],
+   "1/registro": {
+    "sessioni": [],
+    "senza": 1
+   },
+   "1/notte_reale": "2026-10-09",
+   "1/valutati": {
+    "traguardi": [
+     "accampamento",
+     "acqua_di_pozzo",
+     "affari_xorinia",
+     "al_ladro",
+     "ali_sui_gargoyle",
+     "alito_da_non_morto",
+     "alla_gogna",
+     "alligatore",
+     "an_ort",
+     "anatroccolo",
+     "arco_incantato",
+     "arcobaleno",
+     "armatore",
+     "armatura_magica",
+     "arsenale",
+     "attesa_sentri",
+     "aura_onore",
+     "balestra_tripla",
+     "banchine_di_jhelom",
+     "barca_a_remi",
+     "bestiario_completo",
+     "biblioteca_fondo",
+     "bisaccia_del_mago",
+     "blaine_compagnia",
+     "boomerang",
+     "bordo_del_mondo",
+     "braccio_perso",
+     "braccio_vinto",
+     "bucanieri_fondo",
+     "buco_eroi",
+     "bugia_ariana",
+     "buona_forchetta",
+     "buona_pesca",
+     "buongustaio",
+     "burro_fatto_in_casa",
+     "cacciatore",
+     "calamaro",
+     "cammino_incerto",
+     "campione_gratuito",
+     "cane_filosofo",
+     "capitana_thechu",
+     "carne_misteriosa",
+     "cartografo",
+     "catacombe_sutek",
+     "cavaliere_ashtalarea",
+     "cavalli_da_tavola",
+     "cavallo_parlante",
+     "censimento",
+     "cerchio_1",
+     "cerchio_2",
+     "cerchio_3",
+     "cerchio_4",
+     "cerchio_5",
+     "cerchio_6",
+     "cerchio_7",
+     "cerchio_8",
+     "chi_cerca_trova",
+     "ciclope",
+     "ciclopi_fondo",
+     "cinque_strumenti",
+     "codex_restituito",
+     "codici_dei_gargoyle",
+     "col_botto",
+     "collega_di_gilda",
+     "collezionista",
+     "compagna_minuscola",
+     "compagnia_tutta_nuova",
+     "conservatorio",
+     "corno_argento",
+     "corpser",
+     "corte_lord_british",
+     "covetous_1",
+     "covetous_4",
+     "credito_gwenneth",
+     "cremazione",
+     "cripte_fondo",
+     "cronache_di_britannia",
+     "dall_ingiustizia_alla_cupidigia",
+     "danza_fatui",
+     "danza_karina",
+     "deceit_1",
+     "deceit_4",
+     "demone",
+     "desiderio_esaudito",
+     "despise_1",
+     "despise_3",
+     "destard_1",
+     "destard_4",
+     "di_casa_a_origin",
+     "di_casa_a_paws",
+     "dietro_le_sbarre",
+     "din_don",
+     "dolce_come_il_miele",
+     "draghetti_5",
+     "draghi_10",
+     "drago_1",
+     "due_carovane",
+     "due_contadini",
+     "due_gocce",
+     "due_mondi_un_avatar",
+     "eclissi",
+     "eeek",
+     "elad_bugia",
+     "equipaggio_cerva",
+     "esempio_per_tutti",
+     "esperienza_6400",
+     "famiglia_ciclopi",
+     "favola_della_buonanotte",
+     "febbre_dell_oro",
+     "figlio_della_strada",
+     "finto_re",
+     "firmato_iolo",
+     "fogne_fondo",
+     "formicaio_fondo",
+     "formiche_25",
+     "frittata_di_drago",
+     "fulmini_e_fiamme",
+     "fuoco_alle_polveri",
+     "fuoco_fatuo",
+     "g_camminatore",
+     "g_citta_3",
+     "g_citta_tutte",
+     "g_codex",
+     "g_compagnia_6",
+     "g_compagnia_8",
+     "g_dungeon_1",
+     "g_dungeon_tutti",
+     "g_gargoyle",
+     "g_giorni_28",
+     "g_giorni_7",
+     "g_karma_basso",
+     "g_libro_magia",
+     "g_lingua",
+     "g_livello_4",
+     "g_livello_8",
+     "g_mongolfiera",
+     "g_morte",
+     "g_morte_5",
+     "g_nave",
+     "g_pellegrino",
+     "g_png_10",
+     "g_png_100",
+     "g_png_50",
+     "g_primi_passi",
+     "g_profondo",
+     "g_runa_1",
+     "g_rune_4",
+     "g_rune_8",
+     "g_zattera",
+     "gargoyle_20",
+     "gargoyle_in_britannia",
+     "gente_del_covo",
+     "gente_dell_abbazia",
+     "gente_di_magincia",
+     "gente_di_minoc",
+     "gente_di_moonglow",
+     "gente_di_serpents_hold",
+     "gente_di_skara_brae",
+     "gente_di_trinsic",
+     "gente_di_yew",
+     "giornale_di_bordo",
+     "giu_il_ponte",
+     "gorn_compagnia",
+     "gremlin",
+     "guardaroba",
+     "guardiano_della_notte",
+     "guerrieri_del_destino",
+     "hic",
+     "hythloth_1",
+     "hythloth_4",
+     "i_tre_moschettieri",
+     "idra",
+     "il_cammino_solitario",
+     "il_cliente_migliore",
+     "il_codex_dei_traguardi",
+     "il_custode",
+     "il_punto_nave",
+     "il_topo_che_salvo",
+     "il_topo_guerriero",
+     "il_ventaglio_dei_venti",
+     "in_buone_mani",
+     "in_sacra_missione",
+     "in_sella",
+     "incantesimi_100",
+     "incantesimi_500",
+     "iolo_gwenno",
+     "isola_sutek",
+     "jaana_compagna",
+     "jhelom",
+     "julia_compagna",
+     "julia_offesa",
+     "kal_lor",
+     "kal_xen_corp",
+     "karma_99",
+     "katrina_compagna",
+     "l_ambasciatore",
+     "l_autore_e_il_suo_libro",
+     "la_cavalleria",
+     "la_fine_del_mondo",
+     "la_guida_del_ranger",
+     "la_meridiana_tace",
+     "lady_mayor_offesa",
+     "latte_appena_munto",
+     "le_ere_delle_tenebre",
+     "le_malelingue",
+     "le_vie_del_disprezzo",
+     "lezione_scherma",
+     "libro_dei_cerchi",
+     "linda",
+     "livello_6",
+     "lumaca_acida",
+     "lunga_vita_al_re",
+     "lupo_di_mare",
+     "macchia_sull_anima",
+     "maghi_3",
+     "mai_piu",
+     "maledizione_zingara",
+     "mandrake",
+     "mani_di_velluto",
+     "mani_lunghe",
+     "mantello_di_tempesta",
+     "mantra_perduti",
+     "mecenate_zingari",
+     "melme_20",
+     "menestrello",
+     "menu_dei_bari",
+     "mietitore",
+     "mille_monete",
+     "mimic",
+     "mongbat",
+     "musica_nelle_mani",
+     "naufragio",
+     "naufrago_del_sottosuolo",
+     "nessun_sonno_eterno",
+     "nessuna_ombra",
+     "niente_accordo",
+     "niente_patti",
+     "nim_posta_alta",
+     "nim_spericolato",
+     "nim_vittoria",
+     "nome_horance",
+     "non_ancora",
+     "non_morti_10",
+     "notti_all_addiaccio",
+     "nove_pezzi",
+     "occhi_sul_cielo",
+     "occhio_lungo",
+     "ogni_angolo",
+     "oltre_l_arcobaleno",
+     "omdu_yaf",
+     "onesto_fino_in_fondo",
+     "orchestra_da_viaggio",
+     "oro_nella_roccia",
+     "ospitalita_zingara",
+     "ospite_sgradito",
+     "osservatore",
+     "ottanta_parole",
+     "ottavo_cerchio",
+     "otto_compagni",
+     "otto_lune",
+     "otto_parole",
+     "otto_reagenti",
+     "pace_quenton",
+     "pace_tra_i_popoli",
+     "pala_nuova",
+     "panini_caldi",
+     "panoplia_incantata",
+     "parola_d_onore",
+     "parola_di_pirata",
+     "parola_non_data",
+     "passi_100000",
+     "passi_50000",
+     "passo_falso",
+     "pellegrino",
+     "pendolare_lunare",
+     "per_un_soffio",
+     "permesso_onesto",
+     "pescatore",
+     "piccolo_amico",
+     "pietre",
+     "pirati_10",
+     "por_ort_wis",
+     "portale_lunare",
+     "portale_personale",
+     "portale_rosso",
+     "prima_meditazione",
+     "primo_incantesimo",
+     "primo_nemico",
+     "principi_gargoyle",
+     "profezia_lampo",
+     "promessa_ariana",
+     "promessa_mantenuta",
+     "quas_lor",
+     "ragni_10",
+     "ragni_fondo",
+     "ratti_20",
+     "re_dei_venti",
+     "re_dell_osteria",
+     "redenzione",
+     "relitto",
+     "remi_nel_buio",
+     "resa_onorevole",
+     "respinto",
+     "resurrezione_appresa",
+     "rime_isola",
+     "rosa_dei_portali",
+     "rudyom",
+     "santuario_spiritualita",
+     "scaffale_di_casa_origin",
+     "scialuppa",
+     "scommessa_iolo",
+     "scorpione",
+     "scrigno_di_gemme",
+     "sentiero_luminoso",
+     "senza_magia",
+     "senza_nome",
+     "senza_scarpe",
+     "senzatesta",
+     "serpente_argento",
+     "serpente_marino",
+     "sette_anni",
+     "sguardo_dall_alto",
+     "shame_1",
+     "shame_4",
+     "sopra_le_montagne",
+     "spada_di_vetro",
+     "spada_e_barile",
+     "specchio_specchio",
+     "spiritwood",
+     "squit",
+     "stonegate",
+     "stonegate_fondo",
+     "strana_coppia",
+     "studente_modello",
+     "studiosi_lycaeum",
+     "sulla_bocca_di_tutti",
+     "sutek_il_pazzo",
+     "tacche_100",
+     "tacche_500",
+     "talpa",
+     "tavola_ricomposta",
+     "tavolo_capitani",
+     "tempio_dei_re",
+     "tempo_fermo",
+     "terza_pozione",
+     "tira_e_molla",
+     "tomba_dei_re",
+     "topo_dal_gatto",
+     "topo_di_biblioteca",
+     "topo_parlante",
+     "topo_tra_i_gargoyle",
+     "torta_dorin",
+     "tre_anelli",
+     "tre_fiamme",
+     "troll_3",
+     "trucchi_kador",
+     "tutti_per_uno",
+     "ultima_saggezza",
+     "un_anno_in_britannia",
+     "un_cavaliere_della_leggenda",
+     "un_fine_settimana",
+     "un_gargoyle_a_corte",
+     "un_nome_onesto",
+     "una_flotta",
+     "una_stagione_in_britannia",
+     "uno_zaino_d_oro",
+     "uovo_drago",
+     "uva_senza_semi",
+     "vas_lor",
+     "vecchi_nemici",
+     "vecchia_compagnia",
+     "vecchie_conoscenze",
+     "veggente_zingara",
+     "veleno_d_argento",
+     "vero_avatar",
+     "veterani",
+     "viaggio_nel_portale",
+     "visioni_dolorose",
+     "voce_aldila",
+     "volti_di_britain",
+     "wrong_1",
+     "wrong_4",
+     "zio_arturo",
+     "zu_ylem"
+    ],
+    "passi": [
+     "becchini/glen_1",
+     "becchini/glen_2",
+     "becchini/glen_3",
+     "becchini/glen_4",
+     "becchini/inizio",
+     "becchini/mole_1",
+     "becchini/mole_2",
+     "becchini/mole_3",
+     "becchini/mole_4",
+     "becchini/pala",
+     "becchini/ricompensa",
+     "caccia_chuckles/pergamena_leone",
+     "caccia_chuckles/pergamena_magincia",
+     "caccia_chuckles/pergamena_minoc",
+     "caccia_chuckles/pergamena_moonglow",
+     "caccia_chuckles/pergamena_primo",
+     "caccia_chuckles/pergamena_serpent",
+     "caccia_chuckles/pergamena_yew",
+     "caccia_chuckles/smith",
+     "cubo_ciclopi/chiave",
+     "cubo_ciclopi/cubo",
+     "cubo_ciclopi/papa",
+     "cubo_ciclopi/pesce",
+     "fantasma_quenton/confronto",
+     "fantasma_quenton/fantasma",
+     "fantasma_quenton/pace",
+     "fantasma_quenton/seduta",
+     "fantasma_quenton/verita",
+     "fuochi_fatui/campione",
+     "fuochi_fatui/incantesimo_ottavo",
+     "fuochi_fatui/libro",
+     "fuochi_fatui/pagamento",
+     "fuochi_fatui/scambio",
+     "gilda_ladri/cintura",
+     "gilda_ladri/membro",
+     "lenti/ephemerides",
+     "lenti/lente_britannia",
+     "lenti/lente_riparata",
+     "lenti/lente_rotta",
+     "lenti/naxatilor",
+     "lenti/sala",
+     "lenti/spada",
+     "libro_profezie/esame",
+     "libro_profezie/frammento",
+     "libro_profezie/prima_lettura",
+     "libro_profezie/sin_vraal",
+     "libro_profezie/traduzione",
+     "libro_snilwit/libro",
+     "libro_snilwit/venduto",
+     "mago_di_oz/consegna",
+     "mago_di_oz/libro",
+     "mantra_elad/mantra_vero",
+     "mantra_elad/risposta",
+     "mappa_strappata/homer",
+     "mappa_strappata/mantello",
+     "mappa_strappata/nono_pezzo",
+     "mappa_strappata/otto_pezzi",
+     "mappa_strappata/pezzo_400",
+     "mappa_strappata/pezzo_401",
+     "mappa_strappata/pezzo_402",
+     "mappa_strappata/pezzo_403",
+     "mappa_strappata/pezzo_404",
+     "mappa_strappata/pezzo_405",
+     "mappa_strappata/pezzo_406",
+     "mappa_strappata/pezzo_407",
+     "mappa_strappata/promessa",
+     "mappa_strappata/scavo",
+     "mappa_strappata/tesoro",
+     "mappa_strappata/tomba",
+     "mappa_strappata/whitsaber",
+     "missione_avatar/camera_codex",
+     "missione_avatar/finale",
+     "missione_avatar/otto_rune",
+     "missione_avatar/pietre_lunari",
+     "missione_avatar/sacra_missione",
+     "missione_avatar/strumenti",
+     "missione_avatar/tra_i_gargoyle",
+     "missione_avatar/udienza",
+     "mongolfiera/calderone_corda",
+     "mongolfiera/filo",
+     "mongolfiera/in_volo",
+     "mongolfiera/involucro",
+     "mongolfiera/montata",
+     "mongolfiera/navicella",
+     "mongolfiera/progetti",
+     "mongolfiera/stoffa",
+     "pietre_lunari/pietra_0",
+     "pietre_lunari/pietra_1",
+     "pietre_lunari/pietra_2",
+     "pietre_lunari/pietra_3",
+     "pietre_lunari/pietra_4",
+     "pietre_lunari/pietra_5",
+     "pietre_lunari/pietra_6",
+     "pietre_lunari/pietra_7",
+     "prime_piste/cove",
+     "prime_piste/feriti",
+     "prime_piste/geoffrey",
+     "prime_piste/nystul",
+     "prime_piste/pietra_nera",
+     "runa_compassione/chiede_runa",
+     "runa_compassione/permesso",
+     "runa_compassione/runa",
+     "runa_giustizia/chiave",
+     "runa_giustizia/chiave_resa",
+     "runa_giustizia/ladro",
+     "runa_giustizia/lenora",
+     "runa_giustizia/lettera",
+     "runa_giustizia/runa",
+     "runa_onesta/chiave_cripta",
+     "runa_onesta/cripta",
+     "runa_onesta/runa",
+     "runa_onore/piedistallo",
+     "runa_onore/runa",
+     "runa_sacrificio/asse",
+     "runa_sacrificio/domanda",
+     "runa_sacrificio/flauto",
+     "runa_sacrificio/gilda",
+     "runa_sacrificio/requisiti",
+     "runa_sacrificio/runa",
+     "runa_sacrificio/tronco",
+     "runa_spiritualita/marney",
+     "runa_spiritualita/runa",
+     "runa_umilta/magincia",
+     "runa_umilta/runa",
+     "runa_valore/nomaan",
+     "runa_valore/runa",
+     "runa_valore/sherry",
+     "rune_restituite/compassione",
+     "rune_restituite/onore",
+     "sacra_missione/bolesh",
+     "sacra_missione/catacombe",
+     "sacra_missione/controllo",
+     "sacra_missione/diligenza",
+     "sacra_missione/mantra",
+     "sacra_missione/passione",
+     "sacra_missione/tempio",
+     "santuari/santuario_0",
+     "santuari/santuario_1",
+     "santuari/santuario_2",
+     "santuari/santuario_3",
+     "santuari/santuario_4",
+     "santuari/santuario_5",
+     "santuari/santuario_6",
+     "santuari/santuario_7",
+     "scudo_serpente/materiali",
+     "scudo_serpente/ordine",
+     "scudo_serpente/scudo",
+     "sherry/chiede_formaggio",
+     "sherry/formaggio",
+     "sherry/si_unisce",
+     "silenzio_matt/coraggio",
+     "silenzio_matt/grazie",
+     "silenzio_matt/kenneth",
+     "silenzio_matt/musica",
+     "silenzio_matt/promessa",
+     "silenzio_matt/tiberius",
+     "terra_gargoyle/amuleto",
+     "terra_gargoyle/beh_lem",
+     "terra_gargoyle/capitano_john",
+     "terra_gargoyle/draxinusom",
+     "terra_gargoyle/lingua",
+     "terra_gargoyle/terra",
+     "terra_gargoyle/valkadesh",
+     "terra_gargoyle/vocabolario",
+     "torta/sandy",
+     "torta/shubin",
+     "torta/uovo"
+    ]
+   },
+   "1/meditati": [
+    193
+   ],
+   "1/conosciuti": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    13,
+    15,
+    33,
+    39
+   ],
+   "1/luoghi": [
+    "Honesty"
+   ],
+   "1/senza_riga": [
+    [
+     "incontro",
+     39,
+     30
+    ],
+    [
+     "reazione",
+     "R31",
+     30
+    ]
+   ],
+   "1/stat": {
+    "secondi_totali": 3,
+    "quasi_morto": 0,
+    "secondi_di_gioco": 0,
+    "minuti_sotto": 0,
+    "miglia_mare": 0,
+    "riposi": 0,
+    "naufragi": 0,
+    "notti_reali": 1,
+    "esperienza_guadagnata": 0,
+    "portali_lunari": 0,
+    "migrazioni": 0,
+    "portali_rossi": 0,
+    "compagni_caduti": 0,
+    "miglia_cielo": 0,
+    "karma_perso": 86,
+    "giro_mondo": 0,
+    "morti": 0,
+    "sessioni": 1,
+    "karma_calo_max": 66,
+    "sessione_max": 3,
+    "passi": 0.0,
+    "resurrezioni": 0,
+    "minuti_notte": 0,
+    "bordo_mondo": 0,
+    "livello_max": 3,
+    "compagni_max": 4,
+    "caricamenti": 2,
+    "png_conosciuti": 10,
+    "giorni": 1,
+    "karma_max": 81,
+    "luoghi_visitati": 1,
+    "citta_visitate": 0,
+    "dungeon_visitati": 0,
+    "livelli_0": 1,
+    "livelli_visti": 1,
+    "compagni_diversi": 3,
+    "meditazioni": 1,
+    "portali_rossi_distinti": 0,
+    "portali_blu_distinti": 0,
+    "discese_con_shamino": 0,
+    "uccisioni_stimate": 0,
+    "specie_abbattute": 0
+   },
+   "0/avanzamento": {
+    "di_nuovo_a_casa": [
+     1,
+     10
+    ],
+    "cittadino_onorario": [
+     1,
+     50
+    ],
+    "dieci_ore": [
+     0,
+     10
+    ],
+    "cinquanta_ore": [
+     0,
+     50
+    ],
+    "cento_ore": [
+     0,
+     100
+    ],
+    "ancora_un_turno": [
+     3,
+     14400
+    ],
+    "il_ritorno_del_ritorno": [
+     1,
+     2
+    ],
+    "quaderno_dell_avatar": [
+     0,
+     10
+    ],
+    "mappe_a_mano": [
+     0,
+     5
+    ],
+    "il_cronista_instancabile": [
+     35,
+     1000
+    ],
+    "due_volte_avatar": [
+     0,
+     2
+    ],
+    "il_cronista_di_due_mondi": [
+     0,
+     2
+    ]
+   },
+   "1/avanzamento": {
+    "tavola_ricomposta": [
+     0,
+     2
+    ],
+    "nove_pezzi": [
+     0,
+     9
+    ],
+    "vecchi_nemici": [
+     0,
+     3
+    ],
+    "corte_lord_british": [
+     2,
+     6
+    ],
+    "conservatorio": [
+     1,
+     3
+    ],
+    "volti_di_britain": [
+     1,
+     18
+    ],
+    "studiosi_lycaeum": [
+     1,
+     5
+    ],
+    "gente_di_moonglow": [
+     1,
+     5
+    ],
+    "jhelom": [
+     0,
+     3
+    ],
+    "spada_e_barile": [
+     0,
+     5
+    ],
+    "tavolo_capitani": [
+     0,
+     4
+    ],
+    "di_casa_a_paws": [
+     0,
+     10
+    ],
+    "famiglia_ciclopi": [
+     0,
+     3
+    ],
+    "senza_nome": [
+     0,
+     6
+    ],
+    "due_contadini": [
+     0,
+     2
+    ],
+    "un_nome_onesto": [
+     0,
+     5
+    ],
+    "bugia_ariana": [
+     1,
+     2
+    ],
+    "promessa_mantenuta": [
+     0,
+     2
+    ],
+    "sulla_bocca_di_tutti": [
+     5,
+     15
+    ],
+    "livello_6": [
+     3,
+     6
+    ],
+    "studente_modello": [
+     0,
+     3
+    ],
+    "occhi_sul_cielo": [
+     0,
+     3
+    ],
+    "esperienza_6400": [
+     0,
+     6400
+    ],
+    "g_camminatore": [
+     0,
+     1000
+    ],
+    "g_pellegrino": [
+     0,
+     10000
+    ],
+    "g_citta_3": [
+     0,
+     3
+    ],
+    "g_citta_tutte": [
+     0,
+     12
+    ],
+    "g_dungeon_tutti": [
+     0,
+     7
+    ],
+    "g_png_50": [
+     10,
+     50
+    ],
+    "g_png_100": [
+     10,
+     100
+    ],
+    "g_compagnia_6": [
+     4,
+     6
+    ],
+    "g_compagnia_8": [
+     4,
+     8
+    ],
+    "g_livello_4": [
+     3,
+     4
+    ],
+    "g_livello_8": [
+     3,
+     8
+    ],
+    "g_morte_5": [
+     0,
+     5
+    ],
+    "g_giorni_7": [
+     1,
+     7
+    ],
+    "g_giorni_28": [
+     1,
+     28
+    ],
+    "g_rune_4": [
+     2,
+     4
+    ],
+    "g_rune_8": [
+     2,
+     8
+    ],
+    "deceit_4": [
+     0,
+     4
+    ],
+    "despise_3": [
+     0,
+     3
+    ],
+    "destard_4": [
+     0,
+     4
+    ],
+    "wrong_4": [
+     0,
+     4
+    ],
+    "covetous_4": [
+     0,
+     4
+    ],
+    "shame_4": [
+     0,
+     4
+    ],
+    "hythloth_4": [
+     0,
+     4
+    ],
+    "formicaio_fondo": [
+     0,
+     4
+    ],
+    "ciclopi_fondo": [
+     0,
+     3
+    ],
+    "ragni_fondo": [
+     0,
+     2
+    ],
+    "bucanieri_fondo": [
+     0,
+     4
+    ],
+    "fogne_fondo": [
+     0,
+     2
+    ],
+    "cripte_fondo": [
+     0,
+     4
+    ],
+    "biblioteca_fondo": [
+     0,
+     4
+    ],
+    "stonegate_fondo": [
+     0,
+     4
+    ],
+    "catacombe_sutek": [
+     0,
+     2
+    ],
+    "tre_fiamme": [
+     0,
+     3
+    ],
+    "principi_gargoyle": [
+     0,
+     3
+    ],
+    "cartografo": [
+     1,
+     25
+    ],
+    "ogni_angolo": [
+     1,
+     50
+    ],
+    "passi_50000": [
+     0,
+     50000
+    ],
+    "passi_100000": [
+     0,
+     100000
+    ],
+    "lupo_di_mare": [
+     0,
+     1000
+    ],
+    "re_dei_venti": [
+     0,
+     300
+    ],
+    "talpa": [
+     0,
+     1440
+    ],
+    "rosa_dei_portali": [
+     0,
+     12
+    ],
+    "otto_lune": [
+     0,
+     7
+    ],
+    "pendolare_lunare": [
+     0,
+     10
+    ],
+    "draghi_10": [
+     0,
+     10
+    ],
+    "draghetti_5": [
+     0,
+     5
+    ],
+    "troll_3": [
+     0,
+     3
+    ],
+    "non_morti_10": [
+     0,
+     10
+    ],
+    "gargoyle_20": [
+     0,
+     20
+    ],
+    "melme_20": [
+     0,
+     20
+    ],
+    "ragni_10": [
+     0,
+     10
+    ],
+    "formiche_25": [
+     0,
+     25
+    ],
+    "ratti_20": [
+     0,
+     20
+    ],
+    "pirati_10": [
+     0,
+     10
+    ],
+    "maghi_3": [
+     0,
+     3
+    ],
+    "cacciatore": [
+     0,
+     5
+    ],
+    "tacche_100": [
+     0,
+     100
+    ],
+    "tacche_500": [
+     0,
+     500
+    ],
+    "bestiario_completo": [
+     0,
+     25
+    ],
+    "cerchio_1": [
+     0,
+     9
+    ],
+    "cerchio_2": [
+     0,
+     10
+    ],
+    "cerchio_3": [
+     0,
+     10
+    ],
+    "cerchio_4": [
+     0,
+     10
+    ],
+    "cerchio_5": [
+     0,
+     10
+    ],
+    "cerchio_6": [
+     0,
+     10
+    ],
+    "cerchio_7": [
+     0,
+     10
+    ],
+    "cerchio_8": [
+     0,
+     10
+    ],
+    "ottanta_parole": [
+     0,
+     80
+    ],
+    "otto_reagenti": [
+     0,
+     8
+    ],
+    "bisaccia_del_mago": [
+     0,
+     8
+    ],
+    "fulmini_e_fiamme": [
+     0,
+     2
+    ],
+    "incantesimi_100": [
+     0,
+     100
+    ],
+    "incantesimi_500": [
+     0,
+     500
+    ],
+    "arcobaleno": [
+     0,
+     8
+    ],
+    "gente_di_minoc": [
+     0,
+     12
+    ],
+    "gente_di_trinsic": [
+     0,
+     7
+    ],
+    "gente_di_skara_brae": [
+     0,
+     7
+    ],
+    "gente_di_magincia": [
+     0,
+     7
+    ],
+    "gente_di_yew": [
+     0,
+     9
+    ],
+    "gente_del_covo": [
+     0,
+     7
+    ],
+    "gente_di_serpents_hold": [
+     0,
+     12
+    ],
+    "gente_dell_abbazia": [
+     0,
+     8
+    ],
+    "banchine_di_jhelom": [
+     0,
+     3
+    ],
+    "due_carovane": [
+     0,
+     7
+    ],
+    "otto_compagni": [
+     2,
+     5
+    ],
+    "tutti_per_uno": [
+     3,
+     15
+    ],
+    "di_casa_a_origin": [
+     0,
+     3
+    ],
+    "censimento": [
+     10,
+     150
+    ],
+    "sentiero_luminoso": [
+     1,
+     4
+    ],
+    "otto_parole": [
+     0,
+     8
+    ],
+    "mille_monete": [
+     0,
+     1000
+    ],
+    "uno_zaino_d_oro": [
+     0,
+     5000
+    ],
+    "febbre_dell_oro": [
+     0,
+     50
+    ],
+    "scrigno_di_gemme": [
+     0,
+     20
+    ],
+    "una_flotta": [
+     0,
+     2
+    ],
+    "il_cliente_migliore": [
+     0,
+     5000
+    ],
+    "arsenale": [
+     0,
+     15
+    ],
+    "guardaroba": [
+     0,
+     18
+    ],
+    "panoplia_incantata": [
+     0,
+     3
+    ],
+    "tre_anelli": [
+     0,
+     3
+    ],
+    "pescatore": [
+     0,
+     2
+    ],
+    "buona_pesca": [
+     0,
+     10
+    ],
+    "buongustaio": [
+     0,
+     16
+    ],
+    "buona_forchetta": [
+     0,
+     50
+    ],
+    "notti_all_addiaccio": [
+     0,
+     10
+    ],
+    "figlio_della_strada": [
+     0,
+     50
+    ],
+    "orchestra_da_viaggio": [
+     0,
+     3
+    ],
+    "la_cavalleria": [
+     0,
+     4
+    ],
+    "guardiano_della_notte": [
+     0,
+     600
+    ],
+    "cinque_strumenti": [
+     0,
+     5
+    ],
+    "la_guida_del_ranger": [
+     0,
+     7
+    ],
+    "le_ere_delle_tenebre": [
+     0,
+     3
+    ],
+    "cronache_di_britannia": [
+     0,
+     5
+    ],
+    "scaffale_di_casa_origin": [
+     0,
+     4
+    ],
+    "oltre_l_arcobaleno": [
+     0,
+     2
+    ],
+    "codici_dei_gargoyle": [
+     0,
+     5
+    ],
+    "topo_di_biblioteca": [
+     0,
+     12
+    ],
+    "veterani": [
+     0,
+     20000
+    ],
+    "i_tre_moschettieri": [
+     0,
+     3
+    ],
+    "il_topo_guerriero": [
+     0,
+     3
+    ],
+    "una_stagione_in_britannia": [
+     1,
+     84
+    ],
+    "un_anno_in_britannia": [
+     1,
+     336
+    ],
+    "collezionista": [
+     12,
+     50
+    ],
+    "il_codex_dei_traguardi": [
+     12,
+     200
+    ]
+   },
+   "1/oggetti": [
+    242,
+    243
+   ],
+   "1/posseduti": {
+    "obj": [
+     242,
+     243
+    ],
+    "coppie": []
+   },
+   "1/prec": {
+    "motore": "ScummVM",
+    "x": 379,
+    "y": 407,
+    "z": 0,
+    "ora": "15:00",
+    "data": "7-05-0161",
+    "karma": 15,
+    "nome": "Collaudo",
+    "quest": 0,
+    "gargoyle": 1,
+    "veicolo": 0,
+    "alcol": 0,
+    "riposo": 0,
+    "finale": 0,
+    "ritratto": 6,
+    "compagnia": [
+     {
+      "n": 1,
+      "nome": "Collaudo",
+      "x": 379,
+      "y": 407,
+      "z": 0,
+      "liv": 3,
+      "pf": 90,
+      "pfmax": 90,
+      "esp": 370,
+      "for": 23,
+      "des": 17,
+      "int": 16,
+      "pm": 32,
+      "pmmax": 32,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 2,
+      "nome": "Dupre",
+      "x": 379,
+      "y": 407,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 3,
+      "nome": "Shamino",
+      "x": 379,
+      "y": 407,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     },
+     {
+      "n": 4,
+      "nome": "Iolo",
+      "x": 379,
+      "y": 407,
+      "z": 0,
+      "liv": 3,
+      "pf": 80,
+      "pfmax": 80,
+      "esp": 300,
+      "for": 20,
+      "des": 20,
+      "int": 15,
+      "pm": 0,
+      "pmmax": 0,
+      "stato": 0,
+      "obj": 410
+     }
+    ],
+    "caduti": [],
+    "timer": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pietre": [
+     [
+      935,
+      262,
+      0
+     ],
+     [
+      503,
+      358,
+      0
+     ],
+     [
+      159,
+      942,
+      0
+     ],
+     [
+      295,
+      38,
+      0
+     ],
+     [
+      831,
+      166,
+      0
+     ],
+     [
+      327,
+      822,
+      0
+     ],
+     [
+      175,
+      488,
+      0
+     ],
+     [
+      649,
+      594,
+      0
+     ]
+    ],
+    "inventario": [
+     [
+      242,
+      0
+     ],
+     [
+      243,
+      0
+     ]
+    ],
+    "morti_sessione": 0,
+    "caricamenti": 2,
+    "nuova": 0,
+    "libro": [],
+    "_flag": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     5,
+     3,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     65,
+     0,
+     65,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     129,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "_membri": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_dentro": []
+   },
+   "1/reazioni": [
+    "R02",
+    "R04",
+    "R07",
+    "R06",
+    "R31",
+    "R09"
+   ],
+   "1/sessione": {
+    "inizio": 1791510182.5645268,
+    "ultimo": 1791510186.3864794,
+    "id": 1
+   },
+   "1/telemetria": {
+    "ultimi": {
+     "karma": 15,
+     "alcol": 0,
+     "compagnia": 4,
+     "livello/1": 3,
+     "esperienza/1": 370,
+     "livello/2": 3,
+     "esperienza/2": 300,
+     "livello/3": 3,
+     "esperienza/3": 300,
+     "livello/4": 3,
+     "esperienza/4": 300,
+     "oro": 0,
+     "libro": 0,
+     "obj/1": 410,
+     "stato/1": 0,
+     "obj/2": 410,
+     "stato/2": 0,
+     "obj/3": 410,
+     "stato/3": 0,
+     "obj/4": 410,
+     "stato/4": 0
+    },
+    "sess": {
+     "id": 1,
+     "passi": 0,
+     "luoghi": 0,
+     "minuti": 300,
+     "sempre0": {},
+     "annunciati": [],
+     "giorno": null,
+     "oro": 0,
+     "karma": 81
+    },
+    "luce": null,
+    "ombra": 78146820,
+    "incontri": {
+     "giorno": 54268,
+     "n": 5
+    }
+   },
+   "1/visto_fino": 78146820
+  }
+ },
+ "diario_gioco": "Diario di\nCollaudo\n\nCRONACA\n5 luglio 161\n9:00 Traguardo\nsbloccato: Il\nritorno.\n9:30 Conosci\nNystul a Britain.\n9:30 Conosci\nGeoffrey a\nBritain.\n9:30 Conosci\nAriana a Britain.\n9:30 Conosci Anya\na Britain.\n9:30 Conosci\nMariah a Britain.\n10:00 Ottieni:\nRuna dell'Onestà.\n10:00 La Runa\ndell'Onestà: Hai\nrecuperato la\nRuna dell'Onestà\ndalla tomba di\nBeyvin.\n10:00 Traguardo\nsbloccato: La\nprima runa.\n10:30 Ora\ncomprendi la\nlingua dei\ngargoyle.\n10:30 Il mondo\ndei gargoyle: Hai\nstudiato il\nvocabolario: ora\ncapisci la lingua\ndei gargoyle.\n10:30 Traguardo\nsbloccato:\nParlare con il\nnemico.\n11:00 Geoffrey sa\nche hai meditato\nall'altare della\nCompassione.\n11:00 Gli otto\nsantuari: Hai\nmeditato al\nSantuario della\nCompassione.\n11:00 Traguardo\nsbloccato: Il\nprimo mantra.\n11:30 Nystul sa\nche hai portato\nil libro a\nMariah.\n11:30 Un libro in\nuna lingua\nsconosciuta:\nMariah ha\nriconosciuto la\nscrittura: è il\nLibro delle\nProfezie.\n12:00 Il tuo\nkarma scende: Via\ndell'ombra.\n12:00 Geoffrey\nnon finge di non\nvedere: ti chiede\ndi rimediare alle\ntue azioni.\n12:00 Traguardo\nsbloccato: Le\nmalelingue.\n12:00 Traguardo\nsbloccato: Sulla\nvia dell'ombra.\n12:00 Traguardo\nsbloccato: Un\npasso falso.\n12:00 Traguardo\nsbloccato:\nCammino incerto.\n12:00 Traguardo\nsbloccato: Una\nmacchia\nsull'anima.\n12:30 Il tuo\nkarma sale:\nCammino incerto.\n13:00 Il tuo\nkarma scende: Via\ndell'ombra.\n15:00 Anya sa che\nAriana ti ha\nprestato la sua\nruna.\n15:00 Ottieni:\nRuna della\nCompassione.\n15:00 La Runa\ndella\nCompassione:\nAriana ti ha\nconsegnato la\nRuna della\nCompassione.\n15:00 Traguardo\nsbloccato: Con il\npermesso della\nmamma.\n\nMISSIONI APERTE\nLa missione\ndell'Avatar\n(da cominciare)\nIl sovrano vuole\nessere certo che\nsiate davvero\nvoi: parlategli e\npreparatevi a\nrispondere su ciò\nche conteneva il\nlibro che vi\nmandò.\n\nUn libro in una\nlingua\nsconosciuta\n(1 passo su 5)\nLa studiosa del\nLycaeum aiuta\nsolo chi conosce\nle arti magiche:\nvi metterà alla\nprova.\n\nLa Runa\ndell'Onestà\n(1 passo su 3)\nChi custodiva la\nruna riposa in\nuna tomba chiusa:\nun suo parente ne\nha la chiave.\n\nLa Runa della\nCompassione\n(1 passo su 3)\nLa runa della\ncittà è stata\naffidata a una\ngiovanissima\nallieva di\nmusica:\nchiedetele di\nmostrarvela.\n\nGli otto santuari\n(1 passo su 8)\nAl santuario\nservono la runa\ndella sua virtù e\nla parola giusta:\nprima per aprirvi\nil passaggio, poi\nper meditare.\n\nIl mondo dei\ngargoyle\n(1 passo su 8)\nIn fondo a un\nsotterraneo vive\nda anni un umano\nche studia gli\ninvasori.\n",
+ "api_reazioni": {
+  "partita": 1,
+  "reazioni": [
+   {
+    "id": "R04",
+    "evento": 17,
+    "reale": "2026-10-09T01:43:04Z",
+    "gioco": "7-05-0161 11:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R07",
+    "evento": 20,
+    "reale": "2026-10-09T01:43:04Z",
+    "gioco": "7-05-0161 11:30",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R06",
+    "evento": 23,
+    "reale": "2026-10-09T01:43:04Z",
+    "gioco": "7-05-0161 12:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R09",
+    "evento": 32,
+    "reale": "2026-10-09T01:43:06Z",
+    "gioco": "7-05-0161 15:00",
+    "x": 379,
+    "y": 407,
+    "z": 0
+   },
+   {
+    "id": "R02",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R31",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   }
+  ]
+ },
+ "livello_0": {
+  "diario": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "annali": {
+   "pronta": true,
+   "console": [],
+   "rivelate": [],
+   "voci": "Voci su di te6/18"
+  },
+  "traguardi": {
+   "pronta": true,
+   "console": [],
+   "rivelate": [],
+   "nuovi": [
+    "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 03:43 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Virtù segreto",
+    "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 5/15 Incontri"
+   ]
+  },
+  "mappa": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "personaggi": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Lord British\nLord British\n\nCastello di Lord British\n\nVedete il nobile sovrano di Britannia.\n\n\"Grazie a voi, siedo di nuovo sul trono di Britannia.\" \"Benché sia un fardello gravoso, in tempi tanto difficili.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nSta seduto nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nSta seduto nel Castello di Lord British · sulla Mappa\n21:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già quando il diario ha cominciato questa partita.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Geoffrey\nGeoffrey\n\nCastello di Lord British\n\nVedete un uomo alto e di bell'aspetto.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n16:00\nSta seduto a Britain · sulla Mappa\n17:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nmotore\nNessuna conversazione con Geoffrey nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Nystul\nNystul\n\nCastello di Lord British\n\nVedete un mago dall'aria preoccupata.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n20:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Anya\nAnya\n\nBritain\n\nVedete una donna formosa, dall'aria laboriosa ma serena.\n\n\"Gestisco questa taverna per mantenere la mia famiglia. Le ore sono lunghe, ma mio marito mi aiuta come può.\" \"Guadagniamo abbastanza da pagare gli studi di mia figlia, perciò ne vale la pena.\"\n\nRitratto personale…\n\nDove e quando\n01:00\nSta seduto a Britain · sulla Mappa\n02:00\nDorme a Britain · sulla Mappa\n08:00\nLavora a Britain (adesso) · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Anya nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Aganar\nAganar\n\nMoonglow\n\nVedete un gentiluomo dall'aria di chi è avvezzo al comando.\n\n\"Faccio in modo che qui tutto fili liscio. Non è difficile, in una città di tanta onestà.\"\n\nRitratto personale…\n\nDove e quando\n12:00\nMangia a Moonglow · sulla Mappa\n14:00\nSta seduto a Moonglow (adesso) · sulla Mappa\n16:00\nGironzola a Moonglow · sulla Mappa\n21:00\nDorme a Moonglow · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già nel salvataggio che hai caricato (il diario l'ha visto il 5 luglio 161).\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nNessuna missione del diario passa da questo personaggio.\n\nChe cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Aganar nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": null,
+    "tutto": "Mariah\nMariah\n\nBiblioteca\n\nVedete una giovane dama lentigginosa dal sorriso incantevole.\n\n\"Sono il membro più recente del Consiglio dei Maghi. Qualcuno dovrà pur far andare le cose per il verso giusto.\" \"Nel tempo libero frequento la biblioteca per dedicarmi ai miei studi.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto alla Biblioteca · sulla Mappa\n15:00\nGironzola al Lycaeum (adesso) · sulla Mappa\n19:00\nSta seduto a 914, 413 · sulla Mappa\n21:00\nDorme a 914, 410 · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nUn libro in una lingua sconosciuta 1/5\n☥\nCompiuto:\nMariah ha riconosciuto la scrittura: è il Libro delle Profezie.\n09/10/2026, 03:43\n\nAltri suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nConversazioni\n\nmotore\nNessuna conversazione con Mariah nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "13": {
+    "nome": "Ariana",
+    "parlato": null,
+    "tutto": "Ariana\nAriana\n\nBritain\n\nVedete una graziosa bambina dai capelli corti.\n\n\"Sto imparando a fare la barda. Mi piace soprattutto suonare il clavicembalo.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto a Britain (adesso) · sulla Mappa\n19:00\nLavora a Britain · sulla Mappa\n21:00\nDorme a Britain · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLa Runa della Compassione 1/3\n☥\nCompiuto:\nAriana ti ha consegnato la Runa della Compassione.\n09/10/2026, 03:43\n\nAltri suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Ariana\n2/7\n\n2 cose scoperte su 7: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "25": {
+    "errore": "scheda non aperta",
+    "console": []
+   }
+  }
+ },
+ "livello_1": {
+  "diario": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "annali": {
+   "pronta": true,
+   "console": [],
+   "rivelate": [],
+   "voci": "Voci su di te6/18"
+  },
+  "traguardi": {
+   "pronta": true,
+   "console": [],
+   "rivelate": [],
+   "nuovi": [
+    "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 03:43 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Virtù segreto",
+    "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 5/15 Incontri"
+   ]
+  },
+  "mappa": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "personaggi": {
+   "pronta": true,
+   "console": [],
+   "rivelate": []
+  },
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Lord British\nLord British\n\nCastello di Lord British\n\nVedete il nobile sovrano di Britannia.\n\n\"Grazie a voi, siedo di nuovo sul trono di Britannia.\" \"Benché sia un fardello gravoso, in tempi tanto difficili.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nSta seduto nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nSta seduto nel Castello di Lord British · sulla Mappa\n21:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già quando il diario ha cominciato questa partita.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Geoffrey\nGeoffrey\n\nCastello di Lord British\n\nVedete un uomo alto e di bell'aspetto.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n16:00\nSta seduto a Britain · sulla Mappa\n17:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nmotore\nNessuna conversazione con Geoffrey nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Nystul\nNystul\n\nCastello di Lord British\n\nVedete un mago dall'aria preoccupata.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n20:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Nystul nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Anya\nAnya\n\nBritain\n\nVedete una donna formosa, dall'aria laboriosa ma serena.\n\n\"Gestisco questa taverna per mantenere la mia famiglia. Le ore sono lunghe, ma mio marito mi aiuta come può.\" \"Guadagniamo abbastanza da pagare gli studi di mia figlia, perciò ne vale la pena.\"\n\nRitratto personale…\n\nDove e quando\n01:00\nSta seduto a Britain · sulla Mappa\n02:00\nDorme a Britain · sulla Mappa\n08:00\nLavora a Britain (adesso) · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nI suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Aganar\nAganar\n\nMoonglow\n\nVedete un gentiluomo dall'aria di chi è avvezzo al comando.\n\n\"Faccio in modo che qui tutto fili liscio. Non è difficile, in una città di tanta onestà.\"\n\nRitratto personale…\n\nDove e quando\n12:00\nMangia a Moonglow · sulla Mappa\n14:00\nSta seduto a Moonglow (adesso) · sulla Mappa\n16:00\nGironzola a Moonglow · sulla Mappa\n21:00\nDorme a Moonglow · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già nel salvataggio che hai caricato (il diario l'ha visto il 5 luglio 161).\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nNessuna missione del diario passa da questo personaggio.\n\nChe cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Aganar nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": null,
+    "tutto": "Mariah\nMariah\n\nBiblioteca\n\nVedete una giovane dama lentigginosa dal sorriso incantevole.\n\n\"Sono il membro più recente del Consiglio dei Maghi. Qualcuno dovrà pur far andare le cose per il verso giusto.\" \"Nel tempo libero frequento la biblioteca per dedicarmi ai miei studi.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto alla Biblioteca · sulla Mappa\n15:00\nGironzola al Lycaeum (adesso) · sulla Mappa\n19:00\nSta seduto a 914, 413 · sulla Mappa\n21:00\nDorme a 914, 410 · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nUn libro in una lingua sconosciuta 1/5\n☥\nCompiuto:\nMariah ha riconosciuto la scrittura: è il Libro delle Profezie.\n09/10/2026, 03:43\n\nAltri suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nConversazioni\n\nmotore\nNessuna conversazione con Mariah nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "13": {
+    "nome": "Ariana",
+    "parlato": null,
+    "tutto": "Ariana\nAriana\n\nBritain\n\nVedete una graziosa bambina dai capelli corti.\n\n\"Sto imparando a fare la barda. Mi piace soprattutto suonare il clavicembalo.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto a Britain (adesso) · sulla Mappa\n19:00\nLavora a Britain · sulla Mappa\n21:00\nDorme a Britain · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLa Runa della Compassione 1/3\n☥\nCompiuto:\nAriana ti ha consegnato la Runa della Compassione.\n09/10/2026, 03:43\n\nAltri suoi passi si vedono quando li compi, o con lo spoiler «Tutto».\n\nChe cosa sai di Ariana\n2/7\n\n2 cose scoperte su 7: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nConversazioni\n\nmotore\nNessuna conversazione con Ariana nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "25": {
+    "errore": "scheda non aperta",
+    "console": []
+   }
+  }
+ },
+ "livello_2": {
+  "diario": {
+   "pronta": true,
+   "console": []
+  },
+  "annali": {
+   "pronta": true,
+   "console": [],
+   "voci": "Voci su di te6/18"
+  },
+  "traguardi": {
+   "pronta": true,
+   "console": [],
+   "nuovi": [
+    "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 03:43 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Virtù segreto",
+    "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 5/15 Incontri",
+    "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "mappa": {
+   "pronta": true,
+   "console": []
+  },
+  "personaggi": {
+   "pronta": true,
+   "console": []
+  },
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Lord British\nLord British\n\nCastello di Lord British\n\nVedete il nobile sovrano di Britannia.\n\n\"Grazie a voi, siedo di nuovo sul trono di Britannia.\" \"Benché sia un fardello gravoso, in tempi tanto difficili.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nSta seduto nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nSta seduto nel Castello di Lord British · sulla Mappa\n21:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già quando il diario ha cominciato questa partita.\n\nMissioni\nLa missione dell'Avatar 0/8\nDa fare:\nLord British ti ha riconosciuto dalle risposte sul Compendio e ti ha raccontato dell'invasione dei gargoyle.\nLe prime piste 0/5\nDa fare:\nLord British ti ha spiegato che la pietra nera, la Sfera delle Lune, apre portali verso molte destinazioni.\nChe cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella lingua dei gargoyle\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "tutto": "Geoffrey\nGeoffrey\n\nCastello di Lord British\n\nVedete un uomo alto e di bell'aspetto.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n16:00\nSta seduto a Britain · sulla Mappa\n17:00\nMangia nel Castello di Lord British · sulla Mappa\n19:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLe prime piste 0/5\nDa fare:\nSir Geoffrey ti ha consigliato di andare a Cove, dove si curano i superstiti della spedizione al Santuario della Compassione.\nChe cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella tua meditazione all'altare della Compassione · il 5 luglio 161, ore 11:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDelle tue azioni, da rimediare · il 5 luglio 161, ore 12:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Nystul\nNystul\n\nCastello di Lord British\n\nVedete un mago dall'aria preoccupata.\n\nRitratto personale…\n\nDove e quando\n08:00\nSta in piedi nel Castello di Lord British · sulla Mappa\n12:00\nMangia nel Castello di Lord British · sulla Mappa\n14:00\nGironzola nel Castello di Lord British (adesso) · sulla Mappa\n18:00\nMangia nel Castello di Lord British · sulla Mappa\n20:00\nDorme nel Castello di Lord British · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLe prime piste 0/5\nDa fare:\nNystul ti ha chiesto di portare a Mariah, al Lycaeum, il libro in una lingua sconosciuta che Iolo ha trovato.\nChe cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDel libro che hai portato a Mariah · il 5 luglio 161, ore 11:30\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Nystul nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Anya\nAnya\n\nBritain\n\nVedete una donna formosa, dall'aria laboriosa ma serena.\n\n\"Gestisco questa taverna per mantenere la mia famiglia. Le ore sono lunghe, ma mio marito mi aiuta come può.\" \"Guadagniamo abbastanza da pagare gli studi di mia figlia, perciò ne vale la pena.\"\n\nRitratto personale…\n\nDove e quando\n01:00\nSta seduto a Britain · sulla Mappa\n02:00\nDorme a Britain · sulla Mappa\n08:00\nLavora a Britain (adesso) · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLa Runa della Compassione 1/3\nDa fare:\nAnya, la madre di Ariana, ti ha dato il permesso di prendere in prestito la runa.\nIl silenzio di Matt 0/6\nDa fare:\nHai promesso ad Anya di cercare un modo per ridare l'udito a Matt.\nDa fare:\nTiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma una sera alla taverna ha visto Matt battere il piede al tamburo di un trovatore, e ti ha mandato dai bardi.\nDa fare:\nKenneth ti ha svelato un segreto da bardo: con le mani sul legno del clavicembalo si sente ogni nota. Ma per Matt deve suonare Ariana.\nDa fare:\nAnya ti ha detto grazie con le lacrime agli occhi, e ti ha preparato una torta.\nChe cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella runa che Ariana ti ha prestato · il 5 luglio 161, ore 15:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Aganar\nAganar\n\nMoonglow\n\nVedete un gentiluomo dall'aria di chi è avvezzo al comando.\n\n\"Faccio in modo che qui tutto fili liscio. Non è difficile, in una città di tanta onestà.\"\n\nRitratto personale…\n\nDove e quando\n12:00\nMangia a Moonglow · sulla Mappa\n14:00\nSta seduto a Moonglow (adesso) · sulla Mappa\n16:00\nGironzola a Moonglow · sulla Mappa\n21:00\nDorme a Moonglow · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi conoscevate già nel salvataggio che hai caricato (il diario l'ha visto il 5 luglio 161).\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\n\nNessuna missione del diario passa da questo personaggio.\n\nChe cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nmotore\nNessuna conversazione con Aganar nel registro di questa partita. Nell'originale i dialoghi non si leggono.\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Mariah\nMariah\n\nBiblioteca\n\nVedete una giovane dama lentigginosa dal sorriso incantevole.\n\n\"Sono il membro più recente del Consiglio dei Maghi. Qualcuno dovrà pur far andare le cose per il verso giusto.\" \"Nel tempo libero frequento la biblioteca per dedicarmi ai miei studi.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto alla Biblioteca · sulla Mappa\n15:00\nGironzola al Lycaeum (adesso) · sulla Mappa\n19:00\nSta seduto a 914, 413 · sulla Mappa\n21:00\nDorme a 914, 410 · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nUn libro in una lingua sconosciuta 1/5\nDa fare:\nHai superato la prova di magia di Mariah.\n☥\nCompiuto:\nMariah ha riconosciuto la scrittura: è il Libro delle Profezie.\n09/10/2026, 03:43\nChe cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "13": {
+    "nome": "Ariana",
+    "parlato": null,
+    "tutto": "Ariana\nAriana\n\nBritain\n\nVedete una graziosa bambina dai capelli corti.\n\n\"Sto imparando a fare la barda. Mi piace soprattutto suonare il clavicembalo.\"\n\nRitratto personale…\n\nDove e quando\n08:00\nSta seduto a Britain (adesso) · sulla Mappa\n19:00\nLavora a Britain · sulla Mappa\n21:00\nDorme a Britain · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nVi siete conosciuti nel Castello di Lord British il 5 luglio 161, ore 9:30.\n\nNella vita reale: 09/10/2026, 03:43.\n\nMissioni\nLa Runa della Compassione 1/3\nDa fare:\nAriana ti ha mandato a chiedere il permesso ai suoi genitori, alla Taverna del Cinghiale Blu.\nDa fare:\nAnya, la madre di Ariana, ti ha dato il permesso di prendere in prestito la runa.\n☥\nCompiuto:\nAriana ti ha consegnato la Runa della Compassione.\n09/10/2026, 03:43\nIl silenzio di Matt 0/6\nDa fare:\nHai fatto coraggio ad Ariana: suonerà per suo padre alla taverna, la sera.\nDa fare:\nAlla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.\nLe rune restituite 0/2\nDa fare:\nHai restituito la Runa della Compassione ad Ariana.\nChe cosa sai di Ariana\n2/7\n\n2 cose scoperte su 7: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   },
+   "25": {
+    "nome": "Cullen",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nCullen il fornaio si accorge della topolina che viaggia con te.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "tutto": "Cullen\nCullen\n\nBritain · non ancora incontrato\n\nVedete un uomo basso e scuro, coperto di farina bianca.\n\n\"Credevo fosse ovvio! Sono un fornaio!\" Mentre ride di gusto, altre nuvole di farina si levano dai suoi vestiti. \"Da me potete comprare prodotti da forno, o forse avete della farina da vendere, eh?\"\n\nRitratto personale…\n\nDove e quando\n07:00\nLavora a Britain (adesso) · sulla Mappa\n19:00\nGironzola a 387, 339 · sulla Mappa\n21:00\nDorme a 385, 338 · sulla Mappa\n\n«Adesso» è l'ora dell'ultimo stato che il diario ha visto: le 15.\n\nIl primo incontro\n\nNon vi siete ancora incontrati.\n\nMissioni\n\nNessuna missione del diario passa da questo personaggio.\n\nChe cosa sai di Cullen\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.\n\nTi ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nCullen il fornaio si accorge della topolina che viaggia con te.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.\n\nConversazioni\n\nUn momento…\n\nAppunti\n\nNessuna pagina del Quaderno ne parla: un tag col suo nome ne collega una.\n\nSchermate\n\nNessuna schermata dove, secondo la sua agenda, stava davanti all'Avatar.",
+    "console": []
+   }
+  }
+ },
+ "php": []
+}

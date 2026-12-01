@@ -1,0 +1,23 @@
+; Matt - CONVERSE.A elemento 14, NPC 14
+; F6, il silenzio di Matt (studio in mappa/studio/_lavoro/f6/missioni.md): dopo la scena nel
+;   dialogo di Ariana (bit 1 di Matt, A013 L211) Matt ringrazia a gesti. Il bit 0 lo accende
+;   anche la scena (prima solo Dupre, qui sotto). Bit 2-7 di Matt liberi.
+    SIDENT 14 "Matt"
+    SLOOK "a gaunt fellow, with eyes that take in everything and reveal nothing.\n"
+    WAIT
+    SCONVERSE
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L100
+    ENDIF
+    TEXT "When you address him, the man replies with gestures that appear to be some kind of sign language.\n*\nWhen he sees that you can't understand him, he shrugs his shoulders and returns to his duties."
+    IF d3:2 INPARTY EVAL
+    WAIT
+    PORTRAIT d3:2 EVAL
+    TEXT "\n\nDupre puts his hand on your shoulder and whispers\n*\n\"Matt here had a most unfortunate accident as a child, and it left him deaf and dumb.\n*\nI'd suggest you ask his wife instead, $P.\""
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    TEXT "\n"
+    BYE
+L100:
+    TEXT "Matt's face lights up when he sees you. He drums a few notes of Ariana's song on the table, lays his hand over his heart, and bows his head to you.\n"
+    BYE

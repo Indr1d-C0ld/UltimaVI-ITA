@@ -1,0 +1,63 @@
+OBJLIST: 7539 e 7283 byte; confronto i primi 7283 (0x1c73, quanti ne scrive l'originale)
+  0x0000-0x00ff bit degli oggetti-attore               [mondo]: 3 byte
+  0x0100-0x03ff posizioni attori (3 byte)              [mondo/compagnia]: 75 byte attori spostati: 37
+  0x0400-0x05ff oggetto e fotogramma attori            [mondo]: 7 byte
+  0x0600-0x07ff (non letto da Nuvie)                   [?]: 3 byte
+  0x0800-0x08ff stato attori (compagnia, morto...)     [mondo/compagnia]: 4 byte
+  0x0900-0x0bff FOR DES INT                            [compagnia]: 64 byte
+  0x0c00-0x0dff esperienza (2 byte)                    [compagnia]: 6 byte
+  0x0e00-0x0eff punti ferita                           [mondo/compagnia]: 2 byte
+  0x0f00-0x0fdf nomi della compagnia                   [giocatore]: 8 byte
+  0x0ff1-0x10f0 livello                                [compagnia]: 3 byte
+  0x10f1-0x11f0 (0x10f1: altro degli attori)           [?]: 29 byte
+  0x11f1-0x12f0 lavoro (worktype)                      [mondo]: 80 byte attori: 80
+  0x12f1-0x13f0 modo di combattimento                  [compagnia]: 3 byte
+  0x13f1-0x14f0 punti magia                            [compagnia]: 1 byte
+  0x14f1-0x15f0 punti di movimento                     [mondo]: 58 byte
+  0x15f1-0x17f0 oggetto di base                        [mondo]: 6 byte
+  0x17f1-0x18f0 flag di dialogo (256 PNG)              [mondo+giocatore]: 1 byte PNG: 5
+  0x18f1-0x19f0 (0x18f1, rifatto dall'originale salvando)     [?]: 7 byte
+  0x19f1-0x1af0 flag di movimento                      [mondo]: 7 byte
+  0x1bf3-0x1bf8 ora e data                             [mondo?]: 2 byte
+  0x1bf9-0x1bf9 karma                                  [giocatore]: 1 byte
+  0x1bfa-0x1bfa vento                                  [mondo]: 1 byte
+  0x1bfb-0x1c02 (coda)                                 [?]: 4 byte
+  0x1c17-0x1c1a alcol e altro                          [giocatore]: 1 byte
+  0x1c69-0x1c72 combattimento, solo, barra, sesso      [giocatore]: 7 byte
+  totale byte cambiati in OBJLIST: 383
+OBJBLK: 4 su 69 cambiati: OBJBLKBC OBJBLKBD OBJBLKCC OBJBLKCD
+    OBJBLKBC: oggetti 44 -> 44
+    OBJBLKBD: oggetti 74 -> 74
+    OBJBLKCC: oggetti 864 -> 864
+    OBJBLKCD: oggetti 944 -> 944
+
+OBJLIST: 7283 e 7283 byte; confronto i primi 7283 (0x1c73, quanti ne scrive l'originale)
+  0x0000-0x00ff bit degli oggetti-attore               [mondo]: 6 byte
+  0x0100-0x03ff posizioni attori (3 byte)              [mondo/compagnia]: 194 byte attori spostati: 95
+  0x0400-0x05ff oggetto e fotogramma attori            [mondo]: 34 byte
+  0x0600-0x07ff (non letto da Nuvie)                   [?]: 6 byte
+  0x0800-0x08ff stato attori (compagnia, morto...)     [mondo/compagnia]: 8 byte
+  0x0900-0x0bff FOR DES INT                            [compagnia]: 27 byte
+  0x0c00-0x0dff esperienza (2 byte)                    [compagnia]: 7 byte
+  0x0e00-0x0eff punti ferita                           [mondo/compagnia]: 10 byte
+  0x0ff1-0x10f0 livello                                [compagnia]: 7 byte
+  0x10f1-0x11f0 (0x10f1: altro degli attori)           [?]: 94 byte
+  0x11f1-0x12f0 lavoro (worktype)                      [mondo]: 59 byte attori: 59
+  0x12f1-0x13f0 modo di combattimento                  [compagnia]: 8 byte
+  0x14f1-0x15f0 punti di movimento                     [mondo]: 10 byte
+  0x15f1-0x17f0 oggetto di base                        [mondo]: 15 byte
+  0x17f1-0x18f0 flag di dialogo (256 PNG)              [mondo+giocatore]: 3 byte PNG: 18,21,163
+  0x18f1-0x19f0 (0x18f1, rifatto dall'originale salvando)     [?]: 8 byte
+  0x19f1-0x1af0 flag di movimento                      [mondo]: 39 byte
+  0x1bf3-0x1bf8 ora e data                             [mondo?]: 2 byte
+  0x1bfa-0x1bfa vento                                  [mondo]: 1 byte
+  0x1bfb-0x1c02 (coda)                                 [?]: 2 byte
+  0x1c69-0x1c72 combattimento, solo, barra, sesso      [giocatore]: 2 byte
+  totale byte cambiati in OBJLIST: 542
+OBJBLK: 6 su 69 cambiati: OBJBLKAI OBJBLKBD OBJBLKCC OBJBLKCD OBJBLKDC OBJBLKDD
+    OBJBLKAI: oggetti 1787 -> 1787
+    OBJBLKBD: oggetti 74 -> 74
+    OBJBLKCC: oggetti 864 -> 864
+    OBJBLKCD: oggetti 944 -> 970
+    OBJBLKDC: oggetti 60 -> 60
+    OBJBLKDD: oggetti 63 -> 63

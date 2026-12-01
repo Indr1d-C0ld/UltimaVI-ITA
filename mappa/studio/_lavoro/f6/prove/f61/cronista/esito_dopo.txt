@@ -1,0 +1,32 @@
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 12 eventi, 4 passi e 4 traguardi.
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 13 in poi è la partita 2 (10 eventi, 5 passi e 1 traguardo).
+cronista: richiesta 1 (nuova) fatta: Dalla partita 1 di Banco nasce la partita 2: gli stati da adesso vanno lì (ultimo stato visto: 7-05-0161 10:20).
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/fix-sito/banco_cronista_dldczw74
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.1 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.0 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.1 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.0 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.5 s)
+F6.1      passi_che_chiedono_posseduti   OK  (4 controlli, 0.0 s)
+F6.1      rune_in_momenti_diversi        OK  (8 controlli, 0.0 s)
+F6.1      partita_di_prima               OK  (7 controlli, 0.0 s)
+F6.1      rune_nel_dos                   OK  (3 controlli, 0.0 s)
+F6.1      rune_riportate_fra_due_salvataggi OK  (10 controlli, 0.0 s)
+F6.1      runa_onore_senza_salvataggio   OK  (11 controlli, 0.1 s)
+F6.1      rune_nelle_partite_unite       OK  (3 controlli, 0.0 s)
+F6.1      rune_dopo_la_divisione         OK  (3 controlli, 0.0 s)
+F6.1      il_silenzio_di_matt            OK  (12 controlli, 0.1 s)
+F6.1      le_rune_restituite             OK  (8 controlli, 0.0 s)
+F6.1      dati_del_catalogo              OK  (34 controlli, 0.0 s)
+F6.1      dati_degli_indizi              OK  (101 controlli, 0.0 s)
+F6.1      bit_accesi_dai_listati         OK  (26 controlli, 0.0 s)
+F6.1      fonti_che_esistono             OK  (115 controlli, 0.0 s)
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      14 prove su 14, 345 controlli su 345

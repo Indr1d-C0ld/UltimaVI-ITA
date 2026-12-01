@@ -1,0 +1,46 @@
+{
+ "descrizione": "Un pesce nella borsa di Iolo, da Papa' alle 10, bit 0; Papa' porta la chiave 64/14 e poi la sua 64/13",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): HASOBJ e GIVE 64/13 da Papa' (mod/converse/B044_Papa.u6s:115-145)"
+ ],
+ "note": "Come scenari/pesce_borsa_papa.json del banco, piu' la 64/14 messa a Papa' prima della sua 64/13.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   613,
+   296,
+   0
+  ]
+ },
+ "bit": {
+  "Papà": [
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Papà"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 265,
+   "a": "Iolo",
+   "dove": "borsa"
+  },
+  {
+   "obj": 64,
+   "qualita": 14,
+   "unico": true,
+   "a": "Papà",
+   "dove": "zaino"
+  },
+  {
+   "obj": 64,
+   "qualita": 13,
+   "unico": true,
+   "a": "Papà",
+   "dove": "zaino"
+  }
+ ]
+}

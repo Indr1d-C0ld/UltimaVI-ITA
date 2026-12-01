@@ -1,0 +1,53 @@
+mod/converse/A041_Penumbra.u6s: Penumbra (PNG 41)
+compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a small, inscrutable woman, cloaked in shadows.]
+   14  "Ah, hello Avatar. I was wondering when you would get here."
+   18    SETF Penumbra (41) bit 0
+
+> aura
+  242  "For five gold coins I shall read the aura of your spirit. Shall I do this?" 
+
+> y
+  255    - Avatar perde 5 moneta d'oro (88)
+  256    + Penumbra riceve 5 moneta d'oro (88)
+  257  She gazes at you through her crystal ball, and the shadows about her seem to deepen.
+       
+       "Your aura shines bright and clear. You walk the Path of Virtue."
+  319    CLEARF Penumbra (41) bit 1
+  320    CLEARF Penumbra (41) bit 2
+  321    CLEARF Penumbra (41) bit 3
+  329    SETF Penumbra (41) bit 3
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Penumbra (41) 0+3
+inventari: Avatar -5 moneta d'oro (88); Penumbra +5 moneta d'oro (88)
+
+mod/converse/A041_Penumbra.u6s: Penumbra (PNG 41)
+compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:3, karma 10, lavoro 144 (lavora)
+
+   12    [Vedete: a small, inscrutable woman, cloaked in shadows.]
+   14  "Ah, hello Avatar. I was wondering when you would get here."
+   18    SETF Penumbra (41) bit 0
+
+> aura
+  242  "For five gold coins I shall read the aura of your spirit. Shall I do this?" 
+
+> y
+  255    - Avatar perde 5 moneta d'oro (88)
+  256    + Penumbra riceve 5 moneta d'oro (88)
+  257  She gazes at you through her crystal ball, and the shadows about her seem to deepen.
+       
+       "Your aura is dark as a moonless night. You walk the Path of Shadow."
+       
+       "Its light has waned since last I read it."
+  319    CLEARF Penumbra (41) bit 1
+  320    CLEARF Penumbra (41) bit 2
+  321    CLEARF Penumbra (41) bit 3
+  323    SETF Penumbra (41) bit 1
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Penumbra (41) 0+1
+inventari: Avatar -5 moneta d'oro (88); Penumbra +5 moneta d'oro (88)

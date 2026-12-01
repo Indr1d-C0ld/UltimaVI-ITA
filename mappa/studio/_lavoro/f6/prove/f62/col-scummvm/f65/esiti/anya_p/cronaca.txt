@@ -1,0 +1,13 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'reazione', 'Anya sa che Ariana ti ha prestato la sua runa.', 'R09']
+  diario [1, '7-04-0161 10:00', 'incontro', 'Conosci Anya a Britain.', '15']
+  diario [1, '7-04-0161 10:08', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:08', 'resoconto', 'Resoconto della sessione: 1 min, 8 minuti in Britannia, 1 traguardo.', 'sessione:1']
+  passi:
+    [1, 'runa_compassione', 'runa', '7-04-0161 10:00']
+  traguardi: ['g_primi_passi', 'g_runa_1', 'permesso_onesto']
+  memoria: [[1, 'oggetti', '[74, 87, 243]'], [1, 'reazioni', '["R09"]'], [1, 'senza_riga', '[]']]
+  conteggi:

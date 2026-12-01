@@ -1,0 +1,21 @@
+scroll set_input_mode 0 allowed=(null) page_break=0 hold=0!
+gui type=20 key=0 ascii=0 rep=0 custom=-1805437634 locked=(nil) focused=(nil) block=0 km=1 status=3 mode=3!
+events type=20 key=0 custom=-1805437634 paused=0 mode=3 get_text=0!
+gui type=21 key=0 ascii=0 rep=0 custom=-1805437634 locked=(nil) focused=(nil) block=0 km=1 status=3 mode=14!
+gui type=20 key=0 ascii=0 rep=0 custom=-622896273 locked=(nil) focused=(nil) block=0 km=1 status=3 mode=14!
+events type=20 key=0 custom=-622896273 paused=0 mode=14 get_text=0!
+gui type=21 key=0 ascii=0 rep=0 custom=-622896273 locked=(nil) focused=(nil) block=0 km=1 status=3 mode=14!
+gui type=20 key=0 ascii=0 rep=0 custom=-410161767 locked=(nil) focused=(nil) block=0 km=1 status=3 mode=14!
+events type=20 key=0 custom=-410161767 paused=0 mode=14 get_text=0!
+events doAction mode=14 last_mode=5 get_text=0 get_direction=0 callback=(nil) paused=0!
+events doAction mode=5 last_mode=5 get_text=0 get_direction=0 callback=(nil) paused=0!
+scroll set_page_break input_mode=0 hold=0!
+gui type=2 key=13 ascii=13 rep=0 custom=0 locked=0x564b9066ac60 focused=(nil) block=0 km=0 status=2 mode=3!
+scroll KeyDown key=97 page_break=1 input_mode=0 permit=(null) buf=[] talking=1 jfpb=0 hold=1!
+scroll process_page_break input_mode=0 hold=1!
+gui type=1 key=97 ascii=97 rep=0 custom=0 locked=(nil) focused=(nil) block=0 km=1 status=2 mode=3!
+scroll set_input_mode 1 allowed=(null) page_break=0 hold=0!
+gui type=2 key=97 ascii=97 rep=0 custom=0 locked=0x564b9066ac60 focused=(nil) block=0 km=0 status=2 mode=3!
+scroll KeyDown key=98 page_break=0 input_mode=1 permit=(null) buf=[] talking=1 jfpb=0 hold=0!
+gui type=1 key=98 ascii=98 rep=0 custom=0 locked=0x564b9066ac60 focused=(nil) block=0 km=0 status=2 mode=3!
+gui type=2 key=98 ascii=98 rep=0 custom=0 locked=0x564b9066ac60 focused=(nil) block=0 km=0 status=2 mode=3!

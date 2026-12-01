@@ -1,0 +1,264 @@
+; Healer - CONVERSE.B elemento 74, NPC 173
+; F6.4, "Troppo tardi?", il contorno facoltativo (mappa/studio/PROGETTO_F6.md par. 3.4, D20 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.2). Quando il Fabbricante e' tornato al lavoro (bit 1 di 172, acceso in
+;   mod/converse/B073_Goodscrafter.u6s), alla sua parola "good" (it. "arti,good") il Guaritore lo dice con una riga
+;   nuova, e a "fami" non dice piu' di avere "sempre meno pazienza per la sua autocommiserazione" (salta la seconda
+;   riga, nessuna voce nuova). Legge soltanto: nessun bit acceso, niente karma od oggetti, niente IF annidati.
+    SIDENT 173 "Healer"
+    SLOOK "a somber and calm gargoyle."
+    WAIT
+    SCONVERSE
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+    TEXT "\n"
+    IF 21 VAR EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"An in mani u"
+    IF 23 VAR EVAL
+    TEXT "lem"
+    ENDIF
+    TEXT ", An-bal-sil-fer.\""
+    WAIT
+    TEXT "\n\nThe gargoyle says nothing else.\n"
+    BYE
+L000:
+    IF d3:76 d3:0 OBJINPARTY d3:1 EQ EVAL
+    JUMP L001
+    ENDIF
+    TEXT "\"To be unwilling to help you, False Prophet.\""
+    WAIT
+    TEXT "\n\n\"To be a healer, a being of peace.\""
+    WAIT
+    TEXT "\n\n\"Elsewise, to summon the guards to slay you!\""
+    WAIT
+    TEXT "\n\nThe gargoyle says nothing else.\n"
+    BYE
+L001:
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"To be happy to see you again, noble one.\""
+    WAIT
+    TEXT "\n\n\"But to be sad that you seek my services.\""
+    WAIT
+    ELSE
+    TEXT "\"To see the amulet, the symbol of your courage and nobility.\""
+    WAIT
+    TEXT "\n\n\"To wish to help you however I can.\""
+    WAIT
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+L002:
+    TEXT "\n"
+    ASK
+    KEYWORDS "heal,cure"
+    ANSWER
+    JUMP L003
+    KEYWORDS "resu,dead"
+    ANSWER
+    TEXT "\"To ask me to raise the dead?\""
+    WAIT
+    TEXT "\n\n\"To apologize, but that is beyond my power.\""
+    WAIT
+    TEXT "\n\n\"To doubt that anyone can do that!\""
+    JUMP L002
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"May fortune prevent the need for your return!\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To be nameless, being only a healer.\""
+    JUMP L002
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"To be entrusted with the tasks of @healing those wounded and @curing those sick.\""
+    WAIT
+    TEXT "\n\n\"To do this for all, as a service to society.\""
+    JUMP L002
+    KEYWORDS "good"
+    ANSWER
+; F6.4: il Fabbricante e' tornato al lavoro
+    IF d3:172 d3:1 FLAG EVAL
+    TEXT "\"The goodscrafter? To see him at work again, and to be glad of it.\""
+    JUMP L002
+    ENDIF
+    TEXT "\"The goodscrafter? To regret his condition.\""
+    WAIT
+    TEXT "\n\n\"To know that he is in great pain after the loss of his @family.\""
+    JUMP L002
+    KEYWORDS "fami"
+    ANSWER
+    TEXT "\"To know that his family was lost when the edges of the world @fell off.\""
+; F6.4: dopo la chiusura senza la seconda riga
+    IF d3:172 d3:1 FLAG EVAL
+    JUMP L002
+    ENDIF
+    WAIT
+    TEXT "\n\n\"But to have less and less patience for his dispassionate self-pity.\""
+    JUMP L002
+    KEYWORDS "fell,off"
+    ANSWER
+    TEXT "\"Yes, during the cataclysms.\""
+    WAIT
+    TEXT "\n\n\"To have lost friends myself during that bad time.\""
+    WAIT
+    TEXT "\n\n\"But to maintain the struggle for life diligently!\""
+    JUMP L002
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"To be a healer, dedicated only to my @job. To know nothing about $Z.\""
+    JUMP L002
+    ENDANSWER
+L003:
+    IF 32 VAR d3:143 NE EVAL
+    TEXT "\"To ask that you see me at my shop.\""
+    JUMP L002
+    ENDIF
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L004
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR WOUNDED 3 VAR POISONED LOR EVAL
+    JUMP L008
+    ELSE
+    TEXT "\"To be unfamiliar with human anatomy...\""
+    WAIT
+    TEXT "\n\n\"But to be certain that you are well!\""
+    JUMP L013
+    ENDIF
+L004:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L006
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED 3 VAR POISONED LOR d3:0 EQ EVAL
+    JUMP L005
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L005
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L005:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L004
+L006:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"To be unfamiliar with human anatomy...\""
+    WAIT
+    TEXT "\n\n\"But to be certain that all of you are well!\""
+    JUMP L013
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L008
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L013
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L007:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED 3 VAR POISONED LOR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L007
+    ENDIF
+L008:
+    SETNAME 3 VAR EVAL
+    TEXT "The gargoyle mixes strange powders into a foul-smelling brew."
+    WAIT
+    TEXT "\n\n"
+L009:
+    IF d3:235 d3:2 FLAG d3:0 EQ EVAL
+    JUMP L010
+    ENDIF
+    HEAL 3 VAR EVAL
+    CURE 3 VAR EVAL
+    IF 3 VAR d3:1 EQ EVAL
+    TEXT "You drink the potion and feel restored!"
+    ELSE
+    TEXT "$Y drinks the potion and feels restored!"
+    ENDIF
+    JUMP L013
+L010:
+    TEXT "\"To drink this and be healthy.\""
+L011:
+    WAIT
+    TEXT "\n\nDo"
+    IF 3 VAR d3:1 EQ EVAL
+    TEXT " you"
+    ELSE
+    TEXT "es $Y"
+    ENDIF
+    TEXT " drink it? "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 9 VAR d3:2 LT EVAL
+    JUMP L012
+    ELSE
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L009
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    TEXT "The gargoyle shrugs.\n\n\"To assure you that it is safe and invigorating.\""
+    WAIT
+    TEXT "\n\n\"But not to force anyone to act against their will.\""
+    WAIT
+    JUMP L002
+    ENDANSWER
+L012:
+    IF 3 VAR d3:1 EQ EVAL
+    TEXT "You drink the potion and feel "
+    ELSE
+    TEXT "$Y drinks the potion and feels "
+    ENDIF
+    IF 9 VAR EVAL
+    TEXT "deathly ill!"
+    ELSE
+    TEXT "slightly dizzy."
+    ENDIF
+    WAIT
+    TEXT "\n\n\"To apologize for the error! But to know exactly what I did wrong.\""
+    WAIT
+    TEXT "\n\nThe gargoyle mixes a different drink that somehow smells worse than the last."
+    DECL 9 VAR
+    ASSIGN 9 VAR d3:1 ADD EVAL
+    JUMP L011
+L013:
+    WAIT
+    TEXT "\n\n\"To ask if there is aught else I can do for you?\""
+    JUMP L002

@@ -1,0 +1,100 @@
+{
+ "descrizione": "Il karma che scende di nuovo dopo un caricamento: alle 9 nella sala del trono, karma 55, Lord British gia' incontrato (0x81) con la chiave all'Avatar, l'Avatar a 306,353 e tre specchi (123) alla sua sinistra, sul pavimento senza tappeto, da rompere (-10 l'uno, u6/actor.lua:1238-1241)",
+ "per": [
+  "F6.2, collaudo ScummVM (P-R5): R03 sentita, il salvataggio di prima ricaricato, R03 risentita: il cronista scrive una riga sola (memoria 'reazioni')"
+ ],
+ "note": "Gli specchi con quantita' 1 (i punti: si rompono al primo colpo, u6/actor.lua:1218-1222). Karma 55: due specchi rotti lo portano a 35, sotto la soglia di R03 (40).",
+ "ora": "09:00",
+ "karma": 55,
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "flag": {
+  "Lord British": "0x81",
+  "Geoffrey": "0x81"
+ },
+ "png": [
+  {
+   "attore": "Lord British"
+  },
+  {
+   "attore": "Geoffrey"
+  },
+  {
+   "attore": "Nystul"
+  },
+  {
+   "attore": "Chuckles"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 1,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 123,
+   "pos": [
+    305,
+    352,
+    0
+   ],
+   "quantita": 1
+  },
+  {
+   "obj": 123,
+   "pos": [
+    305,
+    353,
+    0
+   ],
+   "quantita": 1
+  },
+  {
+   "obj": 123,
+   "pos": [
+    305,
+    354,
+    0
+   ],
+   "quantita": 1
+  }
+ ],
+ "prova": {
+  "schermate": []
+ },
+ "compagnia": {
+  "pos": [
+   306,
+   353,
+   0
+  ],
+  "formazione": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ }
+}

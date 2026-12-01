@@ -1,0 +1,98 @@
+176a177,184
+> Reazioni (F6.2; PROGETTO_F6.md §3.3, D13 e D19 a). Il mondo si accorge di te: un personaggio che dice una reazione accende
+> il suo bit «già detto», e confronta() la riconosce dai flag dello stato (ScummVM o ponte DOS), con l'elenco di
+> web/dati/reazioni.json (leggi_reazioni(); il file puo' mancare). La riga di diario e' di tipo 'reazione', con rif l'id
+> («R02») e il testo del file, al «tu»; la memoria 'reazioni' ricorda quelle sentite, cosi' un bit del karma che il dialogo
+> spegne e riaccende non scrive una seconda riga, e di due reazioni sullo stesso bit (R09 e R10 di Anya, distinte dal bit 5
+> di Ariana: 'solo_se') vale la prima. Dopo un caricamento entrano in memoria senza riga (annota_senza_riga()), come gli
+> abitanti; unisci e dividi le portano come gli incontri. I traguardi delle reazioni sono nel catalogo, di tipo 'flag'.
+> 
+244a253,277
+> 
+> 
+> # F6.2: le reazioni (il mondo si accorge di te, PROGETTO_F6.md §3.3), da web/dati/reazioni.json (leggi_reazioni()). Una
+> # reazione e' sentita quando il bit «già detto» del personaggio che parla si accende; due reazioni sullo stesso bit
+> # (R09 e R10 di Anya: il permesso o la bugia, col bit 5 di Ariana) si distinguono con 'solo_se'
+> def flag_di(s):
+>     """I byte dei flag di dialogo dello stato (la lista '_flag' gia' elaborata, o il testo esadecimale 'flag'); [] se lo
+>     stato non li ha."""
+>     flag = s.get('_flag') if s else None
+>     if isinstance(flag, list):
+>         return flag
+>     try:
+>         return list(bytes.fromhex(s['flag'])) if s and isinstance(s.get('flag'), str) else []
+>     except ValueError:
+>         return []
+> 
+> 
+> def bit_acceso(flag, n, b):
+>     return 0 <= n < len(flag) and bool(flag[n] & (1 << b))
+> 
+> 
+> def reazioni_di(reazioni, flag):
+>     """Le reazioni che i flag danno per sentite: il bit «già detto» acceso, e i bit di 'solo_se' come li vuole ciascuna."""
+>     return [r for r in reazioni if bit_acceso(flag, r['npc'], r['bit'])
+>             and all(bit_acceso(flag, x['npc'], x['bit']) == x['acceso'] for x in r['solo_se'])]
+738c771
+<               'rossi', 'lunari', 'discese_shamino') + (('libro',) if 'libro' in ma or 'libro' in mb else ()):
+---
+>               'rossi', 'lunari', 'discese_shamino', 'reazioni') + (('libro',) if 'libro' in ma or 'libro' in mb else ()):
+888a922,923
+>         # F6.2: le reazioni (il mondo si accorge di te): il file puo' mancare
+>         self.reazioni = leggi_reazioni(os.path.join(dati, 'reazioni.json'))
+1596a1632
+>                'reazioni': [r['id'] for r in reazioni_di(self.reazioni, flag_di(s))],     # F6.2
+1907a1944,1945
+>         # F6.2: le reazioni sentite da E in poi (righe 'reazione', rif l'id), e quelle che un caricamento ha portato
+>         reazioni = set(rif('reazione')) | {r for t, r, _ in silenti_dopo if t == 'reazione'}
+1916a1955
+>         mb['reazioni'] = unione(mb['reazioni'], [r for r in unione(ma.get('reazioni'), sorted(reazioni)) if r in reazioni])
+1967a2007
+>         ma['reazioni'] = [r for r in ma.get('reazioni') or [] if r not in reazioni]
+2783a2824,2843
+>         # F6.2: le reazioni (il mondo si accorge di te, dati/reazioni.json; PROGETTO_F6.md §3.3). Il bit «già detto» di
+>         # chi parla, acceso adesso, dice una reazione sentita: la riga di diario e' quella del file, al «tu», col posto
+>         # dell'Avatar. Una riga sola per reazione (la memoria 'reazioni'), anche quando il bit si spegne e si riaccende
+>         # (il karma basso, che il dialogo rispegne a 50 e a 30) e quando un'altra reazione sullo stesso bit e' gia' stata
+>         # sentita (R09 e R10). Dopo un caricamento, o con il bit gia' acceso nello stato precedente (un cronista di prima
+>         # della F6.2), entra in memoria senza riga, come gli abitanti
+>         if self.reazioni:
+>             sentite = set(self.mem['reazioni'])
+>             sul_bit = {(r['npc'], r['bit']) for r in self.reazioni if r['id'] in sentite}
+>             for r in reazioni_di(self.reazioni, flag):
+>                 if r['id'] in sentite or (r['npc'], r['bit']) in sul_bit:
+>                     continue
+>                 self.mem['reazioni'].append(r['id'])
+>                 sentite.add(r['id'])
+>                 sul_bit.add((r['npc'], r['bit']))
+>                 if caricato:
+>                     if p:
+>                         self.annota_senza_riga('reazione', r['id'])
+>                 elif r['npc'] < len(flag_p) and not bit_acceso(flag_p, r['npc'], r['bit']):
+>                     self.evento(s, 'reazione', r['diario'], r['id'])
+3680a3741,3760
+> def leggi_reazioni(percorso):
+>     """F6.2: le reazioni di web/dati/reazioni.json (PROGETTO_F6.md §3.3; lo scrive dati_f62.py dai listati), ciascuna
+>     {id, npc, bit, diario, solo_se}: [] se il file manca (un sito di prima della F6.2) o non si legge; le voci senza un id,
+>     un PNG, un bit o una riga di diario si saltano."""
+>     fuori, ids = [], set()
+>     for r in leggi_lista(percorso, 'reazioni'):
+>         if not isinstance(r, dict) or not isinstance(r.get('id'), str) or r['id'] in ids \
+>                 or intero(r.get('npc')) is None or not 0 < r['npc'] < 256 or intero(r.get('bit')) is None \
+>                 or not 0 <= r['bit'] < 8 or not isinstance(r.get('diario'), str) or not r['diario'].strip():
+>             continue
+>         solo = r.get('solo_se') if isinstance(r.get('solo_se'), list) else []
+>         solo = [{'npc': x['npc'], 'bit': x['bit'], 'acceso': x['acceso']} for x in solo if isinstance(x, dict)
+>                 and intero(x.get('npc')) is not None and 0 < x['npc'] < 256 and intero(x.get('bit')) is not None
+>                 and 0 <= x['bit'] < 8 and isinstance(x.get('acceso'), bool)]
+>         ids.add(r['id'])
+>         fuori.append({'id': r['id'], 'npc': r['npc'], 'bit': r['bit'], 'diario': tronca_voce(r['diario'].strip()),
+>                       'solo_se': solo})
+>     return fuori
+> 
+> 
+3690c3770,3771
+<                     ('discese_shamino', list), ('avanzamento', dict), ('telemetria', dict), ('tempo_non_visto', list)):
+---
+>                     ('discese_shamino', list), ('avanzamento', dict), ('telemetria', dict), ('tempo_non_visto', list),
+>                     ('reazioni', list)):

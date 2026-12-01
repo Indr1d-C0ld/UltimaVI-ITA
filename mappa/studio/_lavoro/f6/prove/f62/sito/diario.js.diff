@@ -1,0 +1,39 @@
+9c9,12
+<    cielo.js), e le carte dei resoconti di sessione con i bollettini delle battaglie (api.php?azione=resoconto). */
+---
+>    cielo.js), e le carte dei resoconti di sessione con i bollettini delle battaglie (api.php?azione=resoconto).
+>    F6.2: le righe 'reazione' (il mondo si accorge di te, PROGETTO_F6.md §3.3): il cronista le scrive quando un
+>    personaggio ti dice una reazione (rif l'id di dati/reazioni.json); qui hanno il loro filtro «Voci», il nome di chi
+>    parla come parola chiave e, sotto, la sua battuta. */
+30c33,36
+<     resoconto: ['Resoconti', 690, 'blu']
+---
+>     resoconto: ['Resoconti', 690, 'blu'],
+>     // F6.2: una reazione (rif l'id di dati/reazioni.json): il mondo si accorge di te. «Guarda», l'occhio della barra dei
+>     // comandi (403, gia' nel foglio ridotto con i pulsanti): un verbo del gioco, come «Parla» per gli incontri
+>     reazione: ['Voci', 403, 'salmone']
+48a55,56
+>   // F6.2: le reazioni di dati/reazioni.json per id ('rif' delle righe 'reazione'): chi parla e la battuta
+>   var reazioni = {};
+269a278,279
+>     // F6.2: la reazione dice chi parla in dati/reazioni.json (la riga comincia col suo nome)
+>     if (e.tipo === 'reazione' && e.rif != null && reazioni[e.rif] && typeof reazioni[e.rif].npc === 'number') chi = reazioni[e.rif].npc;
+347c357,364
+<         '<div class="testo-evento messaggi">' + testoEvento(e) + '</div>') + date + '</div></li>';
+---
+>         '<div class="testo-evento messaggi">' + testoEvento(e) + '</div>' + battutaReazione(e)) + date + '</div></li>';
+>   }
+>   // F6.2: sotto la riga di una reazione, cio' che il personaggio ha detto (la battuta di dati/reazioni.json: la riga
+>   // c'e' solo se l'hai sentita, quindi non anticipa nulla)
+>   function battutaReazione(e) {
+>     var r = e.tipo === 'reazione' && e.rif != null ? reazioni[e.rif] : null;
+>     if (!r || typeof r.battuta !== 'string' || !r.battuta) return '';
+>     return '<blockquote class="battuta-reazione">' + esc(r.battuta) + '</blockquote>';
+1413c1430,1431
+<     return Promise.all([U6.dati('luoghi'), U6.dati('personaggi')]).then(function (r) {
+---
+>     // reazioni.json c'e' dalla F6.2: se manca, le righe 'reazione' (che non ci sarebbero) restano senza battuta
+>     return Promise.all([U6.dati('luoghi'), U6.dati('personaggi'), U6.dati('reazioni').catch(function () { return null; })]).then(function (r) {
+1418a1437,1438
+>       reazioni = {};
+>       ((r[2] && Array.isArray(r[2].reazioni)) ? r[2].reazioni : []).forEach(function (x) { if (x && x.id) reazioni[x.id] = x; });

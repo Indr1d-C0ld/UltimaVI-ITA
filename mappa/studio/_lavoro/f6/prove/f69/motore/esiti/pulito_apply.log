@@ -1,0 +1,6 @@
+/data/claude/ultima6/tools/scummvm-it.patch:209: space before tab in indent.
+         	print(string.format(translate("`%s poisoned!\n"), defender.name))
+/data/claude/ultima6/tools/scummvm-it.patch:442: space before tab in indent.
+      	if telemetria then telemetria("uso", {cosa = "arma_perduta", obj = weapon_obj_n, a = attacker.actor_num}) end
+warning: 2 righe aggiungono errori di spazi bianchi.
+apply rc=0

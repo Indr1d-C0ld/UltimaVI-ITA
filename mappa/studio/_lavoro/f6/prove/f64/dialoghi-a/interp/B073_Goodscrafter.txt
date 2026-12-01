@@ -1,0 +1,33 @@
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172) - modificato, 2185 byte di listato
+mondi provati (14, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1, karma 75, lavoro 144 (lavora); 0 stati
+  bit_189_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 189:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_190_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 190:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_191_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 191:0, karma 75, lavoro 144 (lavora); 0 stati
+  gargoyle       compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   53  SETF Goodscrafter (172) bit 0
+             gargoyle; es. --risposte (subito)
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  166  ADDKARMA +5: mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 29-31  "Oh, the False Prophet," the gargoyle says calmly.
+  righe 41-42  "To be crafting again, as you see, noble one."
+  righe 45-45  "To ask why you disturb me again, False Prophet."
+  righe 75-76  "To have thought it too late for me. To have been wrong."
+  righe 84-85  "To grieve still for my family. But to blame you no longer."
+  righe 118-119  "And to have a reason to make @goods again."
+  righe 139-140  "To wish you a safe journey, noble one."
+  righe 144-172  "To not care about $Z."

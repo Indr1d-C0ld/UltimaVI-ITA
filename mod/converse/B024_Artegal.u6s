@@ -1,0 +1,49 @@
+; Artegal - CONVERSE.B elemento 24, NPC 123
+; F6.4, la colomba di Cove (mappa/studio/PROGETTO_F6.md par. 3.4, D20 e D23 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.1, con la correzione della revisione, PROGETTO_F6.md par. 8.1, rilievo
+;   M2: niente febbre, il febbricitante e' Gilron, src/converse/B023_Gilron.u6s:3). Artegal e' l'"Artagel" della
+;   canzone di Lazeena (src/converse/A019_Lazeena.u6s:33; traduzione/bug_originali.md:73), ferito in un letto di
+;   Cove: nell'originale dice solo lamenti (righe 5 e L001) e nessun listato gli accende il bit 0, quindi sullo
+;   schermo resta "persona che dorme". Nell'originale si parla con lui (prova P-F1, fili.md par. 3).
+;   Alle parole nuove "laze,dove" (il nome di lei e la sua Colomba; L100) ha un attimo di lucidita': dice il
+;   proprio nome e manda a dire a Lazeena che e' vivo. Accende il bit 0 (conosciuto: da qui il nome compare) e il
+;   bit 1 (il messaggio, che legge Lazeena in mod/converse/A019_Lazeena.u6s). Le volte dopo, con il bit 1, solo un
+;   mormorio. Il nome lo dice lui ("Tell her Artegal lives"; la bozza diceva "I live") perche' il bit 0 abbia una
+;   ragione nel testo. Non guarisce: per Sasha serve il tempo (B027_Sasha.u6s:22, :54). Niente karma, oggetti o IF
+;   annidati. Bit 2-7 liberi (f6/prove/f64/dialoghi-a/bit_prima.txt).
+    SIDENT 123 "Artegal"
+    SLOOK "a heavily scarred man with a look of agony on his face.\n*"
+    SCONVERSE
+    TEXT "\"The pain, the pain... Will it never stop?\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "laze,dove"
+    ANSWER
+    JUMP L100
+    KEYWORDS "bye"
+    ANSWER
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    DPRINT d2@L001 d3:0 d3:2 RAND EVAL
+    JUMP L000
+    ENDANSWER
+; F6.4: il nome di Lazeena; la prima volta la lucidita' (bit 0 e 1), poi un mormorio
+L100:
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Tell my Dove...\" he murmurs."
+    JUMP L000
+    ENDIF
+    TEXT "His eyes clear for a moment."
+    WAIT
+    TEXT "\n\n\"Lazeena... my Dove... She waits for me in Britain.\""
+    WAIT
+    TEXT "\n\n\"Tell her Artegal lives. Tell her I will come home...\""
+    WAIT
+    TEXT "\n\nThen the pain takes him again."
+    SETF d3:235 EVAL 0 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+L001:
+    DATA "\"Too many... There were too many of them...\"\x00\"My head is pounding like a drum...\"\x00\"Oh, the pain!\"\x00"

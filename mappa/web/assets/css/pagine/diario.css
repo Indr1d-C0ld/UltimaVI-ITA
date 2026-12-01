@@ -1,0 +1,362 @@
+/* Diario (diario.php, assets/diario.js): la finestra dei messaggi e il libro (PROGETTO_F5.md 5.5).
+   La cronaca sta nel rotolo, una riga per evento nel carattere dei messaggi con la tessera del suo tipo; sotto, la
+   data reale e quella di Britannia in U6 Pergamena grigia; in alto, accanto agli eventi piu' recenti, il prompt con
+   l'ankh che gira, che e' la ricerca. Le missioni stanno nei cartigli, con l'ankh sui passi fatti, la casella vuota
+   su quelli da fare e la barra di fiamma. I filtri sono pulsanti del gioco. Solo ruoli e token di base.css (colori
+   della tavolozza con l'indice), misure in pixel di gioco.
+   Pixel interi: il testo nei font del gioco sfuma se parte da una x frazionaria. Per questo niente colonne in fr e
+   niente margini automatici: le larghezze sono multipli di --px (round()), e le colonne delle statistiche le
+   misura diario.js (colonneStat).
+   F5.6: nella colonna di destra «Cosa fare adesso» (proposta 18) nel vellum, sopra le missioni; nella cronaca le carte
+   dei resoconti di sessione con i bollettini delle battaglie. */
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Titolo, scelta della partita, statistiche
+   --------------------------------------------------------------------------------------------------------------- */
+/* le righe di cronaca in U6 Pergamena chiedono larghezza: il Diario arriva ai 1280 px del progetto (40 tessere,
+   estetica.md 6.2) invece dei 1100 di serie (base.css centra la colonna con un margine arrotondato al pixel di gioco) */
+.sezione-diario .pagina-interna { --largo-pagina: 1280px; }
+/* titolo e tendina allineati in basso, non sulla linea di base: la linea di base della tendina e' quella del carattere
+   di lettura, frazionaria, e con la scala 1x metteva la riga (e tutto quel che segue) a mezzo pixel */
+.riga-titolo { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  gap: calc(2 * var(--px)) calc(8 * var(--px)); }
+.riga-titolo h1 { margin-bottom: calc(2 * var(--px)); }
+.scelta-partita { display: flex; align-items: center; gap: calc(4 * var(--px)); min-width: 0; max-width: 100%; }
+.scelta-partita .etichetta-campo { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+/* l'interlinea della tendina: almeno 1,5em (come i campi di base.css) e un numero dispari di pixel di gioco. Con i 3
+   del padding la tendina e' alta un numero pari di pixel di gioco, e l'etichetta (10) centrata accanto cade su un
+   pixel intero a ogni scala (con la scala 1x i 26 px dei campi la lascerebbero a 9,5) */
+.scelta-partita select { min-width: 0; max-width: 100%;
+  line-height: calc(round(up, 1.5em - var(--px), 2 * var(--px)) + var(--px)); }
+.sottotitolo { margin: 0 0 calc(6 * var(--px)); }
+
+/* le statistiche come la scheda del personaggio: etichetta e valore sulla stessa riga, righe punteggiate a pixel.
+   Le colonne le misura diario.js (colonneStat, in --griglia-stat): quante ne entrano larghe almeno --colonna-stat
+   pixel di gioco, ognuna di un numero intero di pixel di gioco. La griglia in fr vale finche' non ha misurato, e in
+   stampa. L'etichetta parte da larghezza 0 e cresce (flex 1 1 0): il valore resta sulla sua riga finche' accanto
+   entra la parola piu' lunga dell'etichetta, allineato alla sua ultima riga; se non entra nemmeno quella (scala 3x
+   sul telefono) il valore va a capo, allineato a destra, invece di coprire l'etichetta */
+.statistiche { --colonna-stat: 176; display: grid;
+  grid-template-columns: var(--griglia-stat, repeat(auto-fill, minmax(min(100%, calc(var(--colonna-stat) * var(--px))), 1fr)));
+  column-gap: calc(12 * var(--px)); margin: 0 0 calc(8 * var(--px)); }
+.statistiche:empty { display: none; }
+.stat { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; column-gap: calc(4 * var(--px));
+  min-width: 0; padding: calc(2 * var(--px)) 0;
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.stat dt { flex: 1 1 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.stat dd { margin: 0 0 0 auto; color: var(--inchiostro); text-align: right; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Pannello delle partite: una scheda che si apre, con il pulsante "salva" del gioco (409) e le frecce del font
+   --------------------------------------------------------------------------------------------------------------- */
+.pannello-partite { margin: 0 0 calc(8 * var(--px)); }
+.pannello-partite > summary { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--px)) calc(4 * var(--px));
+  list-style: none; padding: var(--px) 0; }
+.pannello-partite > summary::-webkit-details-marker { display: none; }
+.pannello-partite > summary::before { content: "\2192"; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.pannello-partite[open] > summary::before { content: "\2193"; }
+/* un pixel di margine anche sopra: alto 22 con l'ombra, il pulsante lascia alle scritte accanto (10) un avanzo pari, e
+   centrate cadono su un pixel intero */
+.pannello-partite > summary > .pulsante { margin: var(--px); }
+.pannello-partite > summary:hover > .pulsante { --faccia: var(--luce); }
+.pannello-partite > summary:active > .pulsante { transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.riassunto-partite { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.pannello-partite[open] > summary { margin-bottom: calc(2 * var(--px)); }
+
+.elenco-partite, .richieste-partite { list-style: none; margin: calc(2 * var(--px)) 0 0; padding: 0; }
+/* ogni partita: il ritratto dell'Avatar a pixel interi (56x64 pixel di gioco) e i suoi dati */
+.voce-partita { display: grid; grid-template-columns: calc(56 * var(--px)) minmax(0, 1fr); gap: calc(8 * var(--px));
+  padding: calc(6 * var(--px)) calc(2 * var(--px));
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.voce-partita.mostrata { background-color: var(--carta-2); }
+.voce-partita h3 { margin: 0 0 calc(2 * var(--px)); }
+.voce-partita.mostrata h3 { color: var(--inchiostro-scena); }
+.numero-partita { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
+.voce-partita p { margin: 0; }
+.ritratto-partita { display: block; width: calc(56 * var(--px)); height: calc(64 * var(--px)); max-width: none;
+  image-rendering: pixelated; box-shadow: 0 0 0 var(--px) var(--orlo); }
+.ritratto-partita.senza { display: grid; place-items: center; background: var(--carta-2); box-shadow: none;
+  outline: var(--px) dashed var(--spento); outline-offset: calc(-1 * var(--px));
+  font: var(--corpo-2)/calc(20 * var(--px)) var(--f-narrativa); color: var(--spento); }
+.azioni-partita { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--px)) calc(6 * var(--px));
+  margin-top: calc(4 * var(--px)) !important; }
+/* a capo (scala 3x) le righe del pulsante restano allineate a sinistra: centrate cadrebbero a mezzo pixel */
+.azioni-partita button { margin: 0 0 var(--px) var(--px); text-align: left; }
+/* la frase e' nel carattere di lettura, di larghezza frazionaria: sta su una riga sua, cosi' i pulsanti che seguono
+   (scritti in U6 Narrativa) cominciano a una x intera */
+.qui-sotto { font-style: italic; flex-basis: 100%; }
+
+.titolo-richieste { margin-top: calc(8 * var(--px)); color: var(--inchiostro-scena); }
+.richiesta { padding: calc(3 * var(--px)) 0;
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.richiesta p { margin: 0; }
+.richiesta .cosa { font-size: var(--corpo-lettura); line-height: 1.5rem; }
+/* l'esito come bollo: il segno (ankh fatta, croce rifiutata, ankh che gira in attesa) oltre al colore. Se non entra
+   nella riga (scala 3x sul telefono: "x rifiutata" sono 11 caratteri) va a capo dopo il segno invece di uscire dalla
+   pagina */
+.richiesta .esito { color: var(--inchiostro-scena); white-space: normal; max-width: 100%; }
+.esito-fatta .esito { color: var(--inchiostro); }
+.esito-fatta .esito::before { content: "\2625\0020"; }
+.esito-rifiutata .esito { color: var(--parola-chiave); }
+.esito-rifiutata .esito::before { content: "\00d7\0020"; }
+.esito .ankh-gira { margin-left: calc(2 * var(--px)); }
+.pannello-partite .vuoto { padding: calc(3 * var(--px)) 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Colonne: la cronaca e le missioni
+   --------------------------------------------------------------------------------------------------------------- */
+/* due terzi e un terzo, ciascuno di un numero intero di pixel di gioco (con 2fr/1fr le missioni partivano a
+   x 845,33 e il testo del gioco sfumava); l'avanzo, meno di due pixel di gioco, resta a destra */
+.colonne-diario { display: grid; gap: calc(12 * var(--px)); align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: round(down, calc((100% - 12 * var(--px)) * 2 / 3), var(--px))
+    round(down, calc((100% - 12 * var(--px)) / 3), var(--px)); }
+.colonne-diario > section > h2:first-child, .colonna-destra > section:first-child > h2:first-child { margin-top: calc(4 * var(--px)); }
+.colonna-destra { min-width: 0; }
+/* una colonna sola: la colonna di destra si scioglie e «Cosa fare adesso» va in cima, prima della cronaca (sul telefono
+   e' la prima cosa che serve); le missioni restano in fondo */
+@media (max-width: 860px) {
+  .colonne-diario { grid-template-columns: minmax(0, 1fr); grid-template-columns: round(down, 100%, var(--px)); }
+  .colonna-destra { display: contents; }
+  .sezione-adesso { order: -1; }
+}
+
+/* i filtri sopra la finestra, come i comandi del gioco: acceso (il tipo si vede) ha la riga blu sotto, spento ha la
+   faccia grigia e l'etichetta spenta */
+.filtri { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(2 * var(--px)) calc(6 * var(--px));
+  margin-bottom: calc(6 * var(--px)); }
+.filtri:empty { display: none; }
+.filtro .conta { font-family: var(--f-pergamena); color: var(--spento); }
+.filtro[aria-pressed="true"] > .pulsante::after { content: ""; position: absolute; left: 0; top: calc(22 * var(--px));
+  width: calc(20 * var(--px)); height: var(--px); background: var(--c09); }                          /* 09 */
+.filtro[aria-pressed="true"]:active > .pulsante::after { top: calc(21 * var(--px)); left: var(--px); }
+.filtro[aria-pressed="false"] > .pulsante { --faccia: var(--c14); --luce: var(--c0f); --buio: var(--c16); --ombra: var(--c19); }   /* 14 0f 16 19 */
+.filtro[aria-pressed="false"]:hover > .pulsante { --faccia: var(--c13); }                           /* 13 */
+.filtro[aria-pressed="false"] .etichetta { color: var(--spento); }
+/* i segni che non sono tessere, dentro il pulsante: il sigillo d'oro (12x12) e il glifo gargoyle */
+.pulsante > .sigillo-ankh { position: absolute; left: calc(4 * var(--px)); top: calc(4 * var(--px)); }
+.pulsante > .glifo-gargoyle, .pulsante > .con-sigillo { position: absolute; left: calc(2 * var(--px)); top: calc(2 * var(--px)); }
+/* il record: la tessera con un piccolo sigillo d'oro (36) e l'ankh in inchiostro (48) nell'angolo in basso a destra */
+.con-sigillo { position: relative; display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); }
+.con-sigillo::after { content: "\2625"; position: absolute; right: 0; bottom: 0; width: calc(8 * var(--px)); height: calc(8 * var(--px));
+  background: var(--c36); color: var(--c48); font: var(--corpo)/var(--corpo) var(--f-pergamena); text-align: center; }   /* 36 48 */
+
+/* la finestra dei messaggi */
+.cronaca { list-style: none; margin: 0; padding: 0; }
+.giorno-reale { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena);
+  margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); padding-bottom: var(--px);
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.giorno-reale:first-child { margin-top: 0; }
+.giorno-reale::first-letter { text-transform: uppercase; }
+.evento { display: grid; grid-template-columns: calc(16 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; padding: calc(3 * var(--px)) 0; }
+.evento + .evento { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+/* la tessera dell'evento a scala 1 (16x16 pixel di gioco); il sigillo e il glifo stanno al centro dello stesso posto */
+.icona-evento { display: grid; place-items: center; width: calc(16 * var(--px)); height: calc(16 * var(--px)); position: relative; }
+.glifo-gargoyle { display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); overflow: hidden; text-align: center;
+  font: var(--corpo-2)/calc(16 * var(--px)) var(--f-rune); color: var(--inchiostro); }
+.testo-evento { color: var(--inchiostro); overflow-wrap: anywhere; }
+.evento-sessione .testo-evento, .evento-partita .testo-evento { color: var(--spento); }
+.date-evento { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(8 * var(--px)); margin-top: var(--px);
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+/* date e comandi vanno a capo interi; solo se uno da solo non entra nella riga (scala 3x sul telefono: 10 caratteri
+   per riga) si spezza al suo interno, invece di uscire dal rotolo e far scorrere la pagina di lato */
+.data-reale, .data-gioco, .azioni-evento a { display: inline-block; max-width: 100%; }
+/* i due blocchi sono elementi della fila flex: senza min-width 0 sarebbero larghi almeno quanto il comando piu' lungo
+   («nell'archivio», 13 caratteri: 312 px con la scala 3x), e la pagina scorreva di lato; cosi' il comando si spezza */
+.quando-evento, .azioni-evento { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* la riga di un traguardo di carriera: «per tutte le partite» e' un blocco fra le date e i comandi (diario.js,
+   carrieraEvento), senza il punto che resterebbe appeso in fondo alla riga delle date quando va a capo */
+.di-carriera { max-width: 100%; }
+/* con "testo leggibile" (preferenza del 5.6) la riga intera passa al carattere di lettura, date e comandi compresi */
+:root[data-leggibile] .date-evento { font: .9375rem/1.5rem var(--f-lettura); }
+/* i comandi della riga, un gradino sotto il testo: grigi e sottolineati, rossi al passaggio */
+.azioni-evento a, .azioni-evento .come-link { max-width: 100%; color: var(--spento); text-align: left;
+  text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
+.azioni-evento a:hover, .azioni-evento .come-link:hover, .azioni-evento a:focus-visible, .azioni-evento .come-link:focus-visible {
+  color: var(--parola-chiave); }
+/* nomi di luoghi e persone: parole chiave in 04 (0c a lume di candela), sottolineate a puntini di un pixel */
+.testo-evento a.parola-chiave { text-decoration: none;
+  background: linear-gradient(90deg, currentColor 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.testo-evento a.parola-chiave:hover { background-size: calc(2 * var(--px)) calc(2 * var(--px)); }
+.cronaca > .vuoto, .cronaca > .caricamento { margin: 0; }
+
+/* la carta del resoconto di una sessione (F5.6, riga 'resoconto'): una scheda dentro la finestra dei messaggi, col
+   titolo in Narrativa e la riga del cronista nel carattere dei messaggi; aperta, il resoconto in Lettura (testi di piu'
+   righe) e i bollettini delle battaglie, ognuno con la tessera «Attacca» (400) a sinistra come le righe della cronaca.
+   Le date e i comandi della riga restano sotto la carta, come per le altre righe */
+.carta-resoconto { margin: 0 0 calc(2 * var(--px)); padding: calc(4 * var(--px)) calc(6 * var(--px)) calc(5 * var(--px)); }
+.carta-resoconto .titolo-resoconto { margin: 0 0 calc(2 * var(--px)); color: var(--inchiostro-scena); }
+.apri-resoconto-riga { margin: calc(3 * var(--px)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.apri-resoconto { max-width: 100%; text-align: left; text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
+.apri-resoconto:hover, .apri-resoconto:focus-visible { color: var(--inchiostro-scena); }
+/* il resoconto aperto: un filo punteggiato a pixel lo separa dalla riga del cronista */
+.dentro-resoconto { margin-top: calc(4 * var(--px)); padding-top: calc(4 * var(--px));
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.dentro-resoconto > .caricamento, .dentro-resoconto > .vuoto { margin: 0; }
+.racconto-resoconto p, .testo-bollettino p { margin: 0 0 calc(3 * var(--px)); font-size: .9375rem;
+  line-height: round(1.5rem, var(--pixel-schermo)); }
+.racconto-resoconto > :last-child { margin-bottom: 0; }
+.titolo-bollettini { margin: calc(6 * var(--px)) 0 calc(3 * var(--px)); color: var(--inchiostro-scena); }
+.bollettini { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(4 * var(--px)); }
+.bollettino { display: grid; grid-template-columns: calc(16 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px)); align-items: start; }
+.testo-bollettino { min-width: 0; }
+.testo-bollettino > :last-child { margin-bottom: 0; }
+.dentro-resoconto .altre-battaglie { margin: calc(3 * var(--px)) 0 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Cosa fare adesso (F5.6, proposta 18): nel vellum, «Adesso» dallo stato dal vivo, poi il prossimo passo di ogni
+   missione aperta. Ogni voce come una riga della cronaca: la tessera a sinistra (Parla 402 per chi e' al suo posto, il
+   sestante 614 per i luoghi vicini, la pergamena 691 delle missioni) e accanto il titolo della missione in Narrativa;
+   il resto e' in Lettura, perche' sono testi di piu' righe. Le righe separate dal filo punteggiato a pixel
+   --------------------------------------------------------------------------------------------------------------- */
+.pannello-adesso { margin: 0 0 calc(4 * var(--px)); }
+.pannello-adesso > .caricamento, .pannello-adesso > .vuoto { margin: 0; }
+.titolo-adesso { margin: calc(8 * var(--px)) 0 calc(2 * var(--px)); padding-bottom: var(--px); color: var(--inchiostro-scena);
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.pannello-adesso > .titolo-adesso:first-child { margin-top: 0; }
+.pannello-adesso > p, .corpo-cosa p { margin: 0 0 calc(2 * var(--px)); font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.pannello-adesso > p:last-child, .corpo-cosa > :last-child { margin-bottom: 0; }
+.cose-adesso { list-style: none; margin: 0; padding: 0; }
+.voce-adesso { display: grid; grid-template-columns: calc(16 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; padding: calc(3 * var(--px)) 0; }
+.voce-adesso + .voce-adesso { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.icona-cosa { display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); }
+/* la tessera e' un blocco: in linea starebbe sulla riga di lettura, a mezza altezza, e con la scala 1x a frazioni di pixel */
+.icona-cosa > .tessera { display: block; }
+.corpo-cosa { min-width: 0; overflow-wrap: anywhere; }
+.titolo-cosa { margin: 0 0 var(--px); color: var(--inchiostro-scena); }
+.titolo-cosa:focus { outline: none; }
+.titolo-cosa:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: var(--px); }
+.titolo-cosa a { text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
+.conto-cosa, .dove-cosa, .fonte-cosa { color: var(--spento); }
+.passo-cosa .etichetta-passo { font-style: italic; color: var(--spento); }
+/* gli indizi uno dopo l'altro, dal vago all'esplicito, numerati nel carattere di lettura */
+.indizi { margin: 0 0 calc(2 * var(--px)); padding: 0 0 0 1.5em; font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.indizi > li + li { margin-top: var(--px); }
+.corpo-cosa .indizio.vuoto { color: var(--spento); }
+.azioni-cosa .chiarisci { text-align: left; }
+/* le missioni non cominciate (con «Tutto»): una scheda che si apre, con la freccia del font come il pannello delle
+   partite e il conto accanto */
+.non-cominciate > summary { display: block; list-style: none; margin-bottom: calc(2 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.non-cominciate > summary::-webkit-details-marker { display: none; }
+.non-cominciate > summary::before { content: "\2192\0020"; font-family: var(--f-pergamena); color: var(--inchiostro); }
+.non-cominciate[open] > summary::before { content: "\2193\0020"; }
+.non-cominciate .conto-nuove { font-family: var(--f-pergamena); color: var(--spento); }
+
+/* il prompt del gioco in cima al rotolo, sopra gli eventi piu' recenti: ">" e l'ankh che gira, ed e' la ricerca della
+   cronaca. Il campo non ha riquadro: si scrive dopo il ">" nel carattere dei messaggi, e il campo e' largo quanto il
+   testo (field-sizing), cosi' l'ankh lo segue come il cursore del gioco; a campo vuoto l'ankh sta subito dopo il ">",
+   prima del suggerimento. Il fuoco da tastiera si vede su tutta la riga. Il suggerimento che non entra (telefono)
+   finisce con i puntini invece di un carattere tagliato a meta' */
+.prompt-cerca { display: flex; align-items: flex-start; margin: 0 0 calc(4 * var(--px));
+  font: var(--corpo)/var(--interlinea-messaggi) var(--f-messaggi); cursor: text; }
+.prompt-cerca:focus-within { outline: var(--px) dashed var(--fuoco); outline-offset: calc(2 * var(--px)); }
+/* ">" e l'ankh sono sempre nel carattere del gioco, anche con "testo leggibile": larghi 8 pixel di gioco, cominciano a
+   una x intera */
+.prompt-cerca > .segno-prompt { flex: none; font-family: var(--f-pergamena); }
+.prompt-cerca > input { order: 2; flex: 0 1 auto; min-width: var(--corpo); field-sizing: content;
+  appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font: inherit; color: var(--inchiostro); caret-color: var(--inchiostro); cursor: text; text-overflow: ellipsis; }
+.prompt-cerca > input:focus-visible { outline: none; }
+.prompt-cerca > input::-webkit-search-cancel-button, .prompt-cerca > input::-webkit-search-decoration { appearance: none; display: none; }
+.prompt-cerca > .ankh-gira { order: 3; flex: none; }
+.prompt-cerca > input:placeholder-shown + .ankh-gira { order: 1; }
+/* con "testo leggibile" il campo scrive nel carattere di lettura, largo a frazioni di pixel: l'ankh, che dopo il testo
+   sfumerebbe, resta fermo subito dopo il ">" e il campo prende la riga. Lo stesso senza field-sizing */
+:root[data-leggibile] .prompt-cerca > .ankh-gira { order: 1; }
+:root[data-leggibile] .prompt-cerca > input { flex: 1 1 auto; }
+@supports not (field-sizing: content) {
+  .prompt-cerca > .ankh-gira { order: 1; }
+  .prompt-cerca > input { flex: 1 1 auto; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Missioni nei cartigli
+   --------------------------------------------------------------------------------------------------------------- */
+/* il livello di spoiler globale (D19) sopra le missioni, con il pulsante che apre le Preferenze */
+.livello-spoiler { margin: 0 0 calc(4 * var(--px)); }
+.livello-spoiler strong { font-weight: normal; color: var(--inchiostro); }
+/* una colonna sola, che non si allarga oltre la sezione: con la traccia implicita (auto) la larghezza minima di un
+   cartiglio la spingeva fuori dalla pagina (a 360 px con la scala 3x e tutti i passi, «Buccaneer's» nella riga del
+   tipo: 294 px in una colonna di 282, e la pagina scorreva di lato di 4 px) */
+.missioni { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(6 * var(--px)); }
+.missione h3 { display: flex; align-items: center; justify-content: space-between; gap: calc(4 * var(--px));
+  margin: 0 0 var(--px); color: var(--inchiostro-scena); }
+.tipo-missione { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); margin: 0 0 calc(2 * var(--px));
+  overflow-wrap: anywhere; }
+.missione .sintesi { margin: 0 0 calc(2 * var(--px)); }
+.avanzamento { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: calc(4 * var(--px)) 0; }
+.avanzamento .barra-fiamma { flex: 1 1 auto; }
+/* il riempimento a pixel di gioco interi (diario.js scrive --pieno, la percentuale): una larghezza in % cadrebbe a
+   mezzo pixel e il bordo fra fiamma e vuoto sfumerebbe in colori fuori tavolozza */
+.avanzamento .barra-fiamma > span { width: calc(var(--pieno, 0) * 1%); width: round(down, calc(var(--pieno, 0) * 1%), var(--px)); }
+.avanzamento .numero { color: var(--inchiostro); }
+.passi { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--px); }
+.passi > li { display: grid; grid-template-columns: calc(10 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; font-size: .9375rem; line-height: 1.5rem; }
+.passi > li.da-fare { color: var(--spento); }
+.passi .segno { display: grid; place-items: center; min-height: 1.5rem; }
+.segno-fatto { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+/* il passo da fare: la casella vuota del gioco, scavata come la casella di spunta di base.css (fondo 32, 3e in alto e
+   a destra, 39 in basso e a sinistra: da 3,15 a 11,8:1). Non la tessera 410: dalla F5.1 il suo fondo e' trasparente,
+   ma l'anello (34 e 37) sulla pergamena 31 resta a 1,22:1 e 1,58:1 e non si vede; e ridotta a meta' scala, con --px 1,
+   perderebbe meta' dei pixel */
+.casella-vuota { display: block; width: calc(10 * var(--px)); height: calc(10 * var(--px)); background: var(--carta-2);
+  box-shadow: inset 0 var(--px) 0 var(--linea-campo), inset calc(-1 * var(--px)) 0 0 var(--linea-campo),
+    inset 0 calc(-1 * var(--px)) 0 var(--filo), inset var(--px) 0 0 var(--filo); }
+.passi .quando { display: block; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento);
+  overflow-wrap: anywhere; }
+/* i passi da spuntare a mano: la casella del gioco (vuota, o con l'ankh) nella stessa colonna dei segni */
+.passi > li.manuale > .interruttore { grid-column: 1 / -1; align-items: flex-start; margin: 0; }
+.passi > li.manuale > .interruttore > input { margin: var(--px) calc(4 * var(--px)) 0 0; }
+.passi > li.manuale > .quando { grid-column: 2; }
+.passi .rivela { text-align: left; }
+.missione > .nota-grigia:last-child { margin: calc(2 * var(--px)) 0 0; }
+
+/* il modulo delle richieste: i testi sono lunghi, il rotolo un po' piu' largo */
+#modulo-partita { width: min(560px, calc(100vw - 24px)); }
+.spiega-modulo p { margin: 0 0 calc(4 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Telefono
+   --------------------------------------------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  /* la riga di cronaca prende tutta la larghezza che c'e': margini della pagina e del rotolo al minimo (il rotolo
+     non scende sotto le sue fette, 9 a sinistra e 11 a destra), la tessera a sinistra con il testo che le gira
+     intorno */
+  .sezione-diario .pagina-interna { padding-left: calc(2 * var(--px)); padding-right: calc(2 * var(--px)); }
+  .finestra-messaggi { padding-left: calc(10 * var(--px)); padding-right: calc(12 * var(--px)); }
+  .evento { display: flow-root; }
+  .icona-evento { float: left; margin: 0 calc(3 * var(--px)) 0 0; }
+  /* lo stesso per le voci di «Cosa fare adesso» e per i bollettini dei resoconti */
+  .voce-adesso, .bollettino { display: flow-root; }
+  .icona-cosa, .bollettino > .tessera { float: left; margin: 0 calc(3 * var(--px)) 0 0; }
+  .carta-resoconto { padding-left: calc(4 * var(--px)); padding-right: calc(4 * var(--px)); }
+  /* i filtri come la barra del telefono: solo i pulsanti, con sotto il conteggio; il nome del tipo resta nel
+     suggerimento e per i lettori di schermo (le stesse tessere segnano le righe della cronaca) */
+  .filtri { gap: 0 calc(3 * var(--px)); }
+  .filtro .nome-filtro { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; }
+  /* il conteggio, da solo, centrato sotto la faccia del pulsante (20 pixel di gioco dopo il pixel dell'ombra): le
+     cifre sono larghe 8, l'avanzo e' pari e il numero cade su un pixel intero. Centrato su tutta la voce (21, come fa
+     .comando in base.css) cadrebbe a mezzo pixel */
+  .filtro .etichetta { align-self: stretch; padding-left: var(--px); text-align: center; }
+  .scelta-partita { flex: 1 1 100%; }
+  .scelta-partita select { flex: 1 1 auto; }
+  /* il ritratto a sinistra con i dati che gli girano intorno */
+  .voce-partita { display: flow-root; }
+  .voce-partita > .ritratto-partita { float: left; margin: var(--px) calc(6 * var(--px)) calc(2 * var(--px)) var(--px); }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Stampa (il resto lo fa base.css): via i comandi delle righe e il prompt; le statistiche nelle colonne in fr (quelle
+   misurate per lo schermo uscirebbero dal foglio)
+   --------------------------------------------------------------------------------------------------------------- */
+@media print {
+  .statistiche { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--colonna-stat) * var(--px))), 1fr)); }
+  .azioni-evento, .finestra-messaggi .prompt, .filtri, .livello-spoiler, .azioni-partita, .scelta-partita,
+  .pannello-partite:not([open]), .azioni-cosa, .apri-resoconto-riga { display: none !important; }
+  .voce-partita.mostrata { background-color: transparent; }
+}

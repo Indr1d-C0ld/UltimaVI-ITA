@@ -1,0 +1,15 @@
+{
+ "descrizione": "I compagni, Chuckles e la corte col karma a 15: Beh Lem nella compagnia, la lingua gargoyle, il fuoco fatuo (bit 0 di 201) e Smith (bit 0 di 132) gia' incontrati; alle 9 nella sala del trono con Chuckles fermo accanto",
+ "per": [
+  "collaudo ScummVM della F6.3: prima domanda Dupre R24, Shamino R26, Iolo R25, Chuckles R33; seconda R27, R29, R28, R30; e la regressione F6.2 della corte (Lord British R02 poi R03, Geoffrey R05 poi R06), col cronista; salvataggio e caricamento nello slot 2"
+ ],
+ "note": "Da f63/dialoghi/scenari/f63_compagni_chuckles.json, col karma a 15 (sotto 40 e sotto 20) e Chuckles col lavoro 0.",
+ "ora": "09:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "png": [{"attore": "Chuckles", "vicino": [2, 0], "lavoro": 0}],
+ "gargoyle": 1,
+ "karma": 15,
+ "bit": {"201": [0], "132": [0]},
+ "unisci": ["Beh Lem"],
+ "prova": {"schermate": []}
+}

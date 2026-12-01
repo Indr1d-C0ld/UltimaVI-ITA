@@ -1,0 +1,138 @@
+cronista: /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/prima/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/prima/album.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/prima/catalogo.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/prima/indizi.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/prima/traguardi_generali.json
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/fix-sito/banco_cronista_iojxsm1z
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.1 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.1 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.2 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.1 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.7 s)
+F6.1      passi_che_chiedono_posseduti   NON TORNA  (4 controlli, 0.1 s)
+    NO  gli oggetti del passo sono fra quelli da ricordare
+    NO  e le coppie
+    NO  il passo scatta con i due oggetti avuti in momenti diversi
+    NO  e quello delle coppie
+F6.1      rune_in_momenti_diversi        NON TORNA  (8 controlli, 0.1 s)
+    NO  la barra di g_rune_8 a mani vuote: [0, 8] (atteso [4, 8])
+    NO  otto_rune con le rune mai tutte insieme
+    NO  g_rune_8 con le rune mai tutte insieme
+    NO  la riga del passo, senza segno: []
+    NO  la barra sparisce a traguardo sbloccato
+F6.1      partita_di_prima               NON TORNA  (7 controlli, 0.1 s)
+    NO  posseduti_n delle rune: (0, 8) (atteso (8, 8))
+    NO  otto_rune dalla memoria oggetti
+    NO  g_rune_8 dalla memoria oggetti
+    NO  un oggetto chiave (87) conta anche per un'altra condizione posseduti: (0, 2) (atteso (1, 2))
+F6.1      rune_nel_dos                   NON TORNA  (3 controlli, 0.1 s)
+    NO  otto_rune al secondo salvataggio
+    NO  g_rune_8 al secondo salvataggio
+F6.1      rune_riportate_fra_due_salvataggi NON TORNA  (10 controlli, 0.1 s)
+    NO  dal vivo, la Compassione data (13/6) entra nella memoria oggetti
+    NO  la barra di g_rune_8 sale a 7: [0, 8] (atteso [7, 8])
+    NO  dal vivo, l'Onore riportato (76/4) entra nella memoria oggetti
+    NO  il passo runa_onore/runa, «Hai preso la Runa dell'Onore»
+    NO  otto_rune senza che sei e due rune siano mai state insieme
+    NO  g_rune_8
+    NO  In buone mani e Parola d'onore
+    NO  una riga «Ottieni» per le due rune avute dal vivo (le sei del primo salvataggio in memoria senza riga): ['243'] (atteso ['243', '247'])
+    NO  posseduti_n delle rune: (0, 8) (atteso (8, 8))
+F6.1      runa_onore_senza_salvataggio   NON TORNA  (10 controlli, 0.1 s)
+    NO  il passo runa_onore/runa dal bit 4 di Whitsaber
+    NO  la barra di g_rune_4 a 1/4: [0, 4] (atteso [1, 4])
+    NO  La prima runa, come la barra di Metà del cammino
+    NO  la memoria oggetti (la fila delle rune dei Traguardi): [] (atteso [247])
+    NO  la partita nuova nasce con la 247 in memoria: [] (atteso [247])
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1027, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 644, in runa_onore_senza_salvataggio
+            e.uguale(sorted(C.oggetti_chiave_di(s)), [242, 243], 'oggetti_chiave_di() anche senza _flag (dal campo flag)')
+                            ^^^^^^^^^^^^^^^^^^^
+        AttributeError: module 'cronista' has no attribute 'oggetti_chiave_di'
+        
+F6.1      rune_nelle_partite_unite       NON TORNA  (3 controlli, 0.0 s)
+    NO  otto_rune nella partita unita
+    NO  g_rune_8 nella partita unita
+F6.1      rune_dopo_la_divisione         NON TORNA  (3 controlli, 0.0 s)
+    NO  la barra di g_rune_8 di A: [0, 8] (atteso [4, 8])
+    NO  g_rune_8 ad A'
+F6.1      il_silenzio_di_matt            NON TORNA  (12 controlli, 0.1 s)
+    NO  passo promessa (flag 15/1): None
+    NO  diario in gioco: la missione aperta dal primo passo
+    NO  diario in gioco: l'indizio vago di «tiberius»
+    NO  passo tiberius (flag 15/2): None
+    NO  passo kenneth (flag 15/3): None
+    NO  passo coraggio (flag 13/1): None
+    NO  passo musica (flag 14/1): None
+    NO  Musica nelle mani e Promessa mantenuta alla scena
+    NO  passo grazie (flag 15/4): None
+    NO  i sei passi: set() (atteso {'silenzio_matt/kenneth', 'silenzio_matt/grazie', 'silenzio_matt/promessa', 'silenzio_matt/tiberius', 'silenzio_matt/coraggio', 'silenzio_matt/musica'})
+F6.1      le_rune_restituite             NON TORNA  (8 controlli, 0.1 s)
+    NO  passo compassione (flag 13/2), per primo
+    NO  In buone mani
+    NO  diario in gioco: la missione si apre
+    NO  diario in gioco: suggerisce l'altra runa (indizio vago di «onore»)
+    NO  passo onore (flag 76/4)
+    NO  Parola d'onore
+F6.1      dati_del_catalogo              NON TORNA  (16 controlli, 0.0 s)
+    NO  missione silenzio_matt nel catalogo
+    NO  missione rune_restituite nel catalogo
+    NO  dopo fuochi_fatui, in ordine
+    NO  otto_rune posseduti almeno una volta: {'tipo': 'oggetti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 8} (atteso {'tipo': 'posseduti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 8})
+    NO  runa_onore/runa posseduta almeno una volta (niente flag: personaggi.js la legherebbe a Whitsaber): {'tipo': 'oggetto', 'obj': 247} (atteso {'tipo': 'posseduti', 'obj': [247], 'min': 1})
+    NO  traguardo musica_nelle_mani nel catalogo
+    NO  traguardo promessa_mantenuta nel catalogo
+    NO  traguardo parola_d_onore nel catalogo
+    NO  traguardo in_buone_mani nel catalogo
+    NO  i quattro dopo bugia_ariana: ['parola_di_pirata', 'elad_bugia', 'pace_quenton', 'aura_onore'] (atteso ['musica_nelle_mani', 'promessa_mantenuta', 'parola_d_onore', 'in_buone_mani'])
+    NO  g_rune_4 in traguardi_generali.json: posseduti: {'tipo': 'oggetti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 4} (atteso {'tipo': 'posseduti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 4})
+    NO  g_rune_8 in traguardi_generali.json: posseduti: {'tipo': 'oggetti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 8} (atteso {'tipo': 'posseduti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 8})
+    NO  g_runa_1 posseduta almeno una volta anche lei (collaudo dell'8/10: nell'originale l'Onore riportata fra due salvataggi): {'tipo': 'oggetti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 1} (atteso {'tipo': 'posseduti', 'obj': [242, 243, 244, 245, 246, 247, 248, 249], 'min': 1})
+F6.1      dati_degli_indizi              NON TORNA  (21 controlli, 0.0 s)
+    NO  in coda, nell'ordine dei passi: ['scudo_serpente/ordine', 'scudo_serpente/materiali', 'scudo_serpente/scudo', 'fuochi_fatui/pagamento', 'fuochi_fatui/campione', 'fuochi_fatui/libro', 'fuochi_fatui/scambio', 'fuochi_fatui/incantesimo_ottavo'] (atteso ['silenzio_matt/promessa', 'silenzio_matt/tiberius', 'silenzio_matt/kenneth', 'silenzio_matt/coraggio', 'silenzio_matt/musica', 'silenzio_matt/grazie', 'rune_restituite/onore', 'rune_restituite/compassione'])
+    NO  indizio silenzio_matt/promessa
+    NO  indizio silenzio_matt/tiberius
+    NO  indizio silenzio_matt/kenneth
+    NO  indizio silenzio_matt/coraggio
+    NO  indizio silenzio_matt/musica
+    NO  indizio silenzio_matt/grazie
+    NO  indizio rune_restituite/onore
+    NO  indizio rune_restituite/compassione
+    NO  silenzio_matt/musica: «None» sono le ore in cui None lavora: [] (atteso [19, 20])
+    NO  silenzio_matt/musica: e l'agenda la mette al lavoro ([])
+    NO  silenzio_matt/promessa: e l'agenda la mette al lavoro ([])
+    NO  silenzio_matt/grazie: e l'agenda la mette al lavoro ([])
+    NO  otto_rune: il terzo indizio dice «almeno una volta»
+    NO  runa_onore/runa: il terzo indizio dice di riportarla
+    NO  runa_onore/runa: la fonte cita il listato nuovo
+    NO  l'indizio vago dei grazie, con il verbo che concorda (par. 3.1): '' (atteso 'Una moglie e madre vorrà ringraziarvi.')
+F6.1      bit_accesi_dai_listati         NON TORNA  (26 controlli, 0.1 s)
+    NO  silenzio_matt/promessa: la fonte cita la riga del SETF 15/1 ([('mod/converse/A015_Anya.u6s', 186)])
+    NO  silenzio_matt/tiberius: la fonte cita la riga del SETF 15/2 ([('mod/converse/A026_Tiberius.u6s', 442)])
+    NO  silenzio_matt/kenneth: la fonte cita la riga del SETF 15/3 ([('mod/converse/A011_Kenneth.u6s', 114)])
+    NO  silenzio_matt/coraggio: la fonte cita la riga del SETF 13/1 ([('mod/converse/A013_Ariana.u6s', 193)])
+    NO  silenzio_matt/musica: la fonte cita la riga del SETF 14/1 ([('mod/converse/A013_Ariana.u6s', 216)])
+    NO  silenzio_matt/grazie: la fonte cita la riga del SETF 15/4 ([('mod/converse/A015_Anya.u6s', 479)])
+    NO  rune_restituite/onore: la fonte cita la riga del SETF 76/4 ([('mod/converse/A076_Whitsaber.u6s', 196)])
+    NO  rune_restituite/compassione: la fonte cita la riga del SETF 13/2 ([('mod/converse/A013_Ariana.u6s', 256)])
+    NO  musica_nelle_mani: la fonte cita la riga del SETF 14/1 ([('mod/converse/A013_Ariana.u6s', 216)])
+    NO  promessa_mantenuta: la fonte cita la riga del SETF 13/4 ([('src/converse/A013_Ariana.u6s', 77), ('mod/converse/A013_Ariana.u6s', 115)])
+    NO  promessa_mantenuta: la fonte cita la riga del SETF 14/1 ([('mod/converse/A013_Ariana.u6s', 216)])
+    NO  parola_d_onore: la fonte cita la riga del SETF 76/4 ([('mod/converse/A076_Whitsaber.u6s', 196)])
+    NO  in_buone_mani: la fonte cita la riga del SETF 13/2 ([('mod/converse/A013_Ariana.u6s', 256)])
+    NO  conservatorio: la fonte cita il SETF 11/0 della build ([('mod/converse/A011_Kenneth.u6s', 17)])
+    NO  conservatorio: la fonte cita il SETF 13/0 della build ([('mod/converse/A013_Ariana.u6s', 42)])
+F6.1      fonti_che_esistono             NON TORNA  (27 controlli, 0.0 s)
+    NO  3 fonti da controllare
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      0 prove su 14, 62 controlli su 158

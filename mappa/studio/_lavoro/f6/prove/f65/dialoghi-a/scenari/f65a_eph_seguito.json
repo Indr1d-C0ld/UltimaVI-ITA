@@ -1,0 +1,37 @@
+{
+ "descrizione": "Ephemerides (35), la Lente gargoyle (396); Lycaeum alle 16: il seguito, bit 7, la lente a Ephemerides, una spada di vetro all'Avatar",
+ "per": [
+  "F6.5 (mappa/studio/PROGETTO_F6.md par. 3.7; D31, D33, D34): consegne, Charlotte, Mortude"
+ ],
+ "ora": "16:00",
+ "compagnia": {
+  "pos": [
+   954,
+   404,
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Ephemerides"
+  }
+ ],
+ "bit": {
+  "Ephemerides": [
+   7
+  ]
+ },
+ "oggetti": [
+  {
+   "obj": 396,
+   "unico": true,
+   "a": "Ephemerides",
+   "dove": "zaino"
+  },
+  {
+   "obj": 48,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

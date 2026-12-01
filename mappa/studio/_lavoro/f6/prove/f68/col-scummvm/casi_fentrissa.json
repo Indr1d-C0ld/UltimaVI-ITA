@@ -1,0 +1,56 @@
+[
+ {
+  "nome": "sv_poco",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_poco.json",
+  "build": "/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/ul6",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "mod: nave da 350, Avatar 40, Dupre 30, Shamino 20, Iolo 60 (150, non basta); attesi tutti come prima"
+ },
+ {
+  "nome": "sv_f66",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_f66.json",
+  "build": "/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/ul6",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "mod: lo scenario della F6.6 (Avatar 100, Dupre 100, Shamino 0, Iolo 50); attesi Iolo 50 e, del motore, Shamino 1"
+ },
+ {
+  "nome": "sv_borse",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_borse.json",
+  "build": "/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/ul6",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "mod: Avatar 60, Dupre 40 nella borsa, Shamino 30, Iolo 25 e 50 nella borsa (205, non basta); attesi 60, 40, 30, 75 sciolte"
+ },
+ {
+  "nome": "sv_basta",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_basta.json",
+  "build": "/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/ul6",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "mod: 100 a testa, la colletta basta; attesi Avatar, Dupre, Shamino 0, Iolo 50, l'atto 149/1 all'Avatar"
+ },
+ {
+  "nome": "sv_poco_orig",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_poco.json",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "controllo, build/ul6 (la colletta dell'originale): come sv_poco; atteso Iolo a 0"
+ }
+]

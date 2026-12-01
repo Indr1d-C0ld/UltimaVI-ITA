@@ -1,0 +1,24 @@
+mod/converse/A085_Marta.u6s: Marta (PNG 85) - modificato, 1488 byte di listato
+mondi provati (13, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 85:0, karma 75, lavoro 144 (lavora); 2 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 85:1, karma 75, lavoro 144 (lavora); 2 stati
+  bit_91_5       compagnia 1,2, oro 5000, tutti gli oggetti, bit 91:5, karma 75, lavoro 144 (lavora); 2 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 85:1,91:5, karma 75, lavoro 144 (lavora); 2 stati
+  dopo2          con i bit di bit_altri dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 85:0+1,91:5, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga   29  SETF Marta (85) bit 1
+             bit_altri, bit_91_5; es. --risposte (subito)
+  riga   39  SETF Marta (85) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 109-113  "You will have to ask another that."

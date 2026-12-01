@@ -1,0 +1,29 @@
+{
+ "descrizione": "Dr Cat al banco alle 13; nello zaino dell'Avatar il libro 151/75",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY e DELETE 151/70, il libro di Snilwit (src/converse/B011_Dr__Cat.u6s:583-623)"
+ ],
+ "note": "Libri tolti dal mondo. Dr Cat al posto dell'agenda delle 12 (410,587, lavoro 144).",
+ "ora": "13:00",
+ "compagnia": {
+  "pos": [
+   409,
+   587,
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Dr Cat"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 151,
+   "qualita": 75,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "descrizione": "F6.2, le citta' delle rune (2): alle 9 nella sala del trono, accanto alla compagnia Marney, Gertan, Cullen e Mariah; la Runa della Spiritualita' nello zaino dell'Avatar, l'altare della Compassione meditato, Sherry nella compagnia, la lingua gargoyle",
+ "per": ["F6.2: R17 di Marney, R32 di Gertan al primo incontro, R11 di Cullen con Sherry, R08 di Mariah prima del saluto"],
+ "note": "Marney e Cullen gia' conosciuti (0x01), Gertan sconosciuto (chiede il nome), Mariah 0x21 (conosciuta, prova di magia superata). Bit 0 di 193. Sherry unita come in behlem_sherry.",
+ "ora": "09:00",
+ "gargoyle": 1,
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Marney": "0x01", "Gertan": "0x00", "Cullen": "0x01", "Mariah": "0x21"},
+ "bit": {"193": [0]},
+ "png": [
+  {"attore": "Lord British"}, {"attore": "Geoffrey"}, {"attore": "Nystul"}, {"attore": "Chuckles"},
+  {"attore": "Marney", "vicino": [-2, 0]}, {"attore": "Gertan", "vicino": [2, 0]},
+  {"attore": "Cullen", "vicino": [-2, 2]}, {"attore": "Mariah", "vicino": [2, 2]}
+ ],
+ "unisci": ["Sherry"],
+ "rune": {"a": "Avatar", "dove": "zaino", "uniche": true, "quali": [248]},
+ "prova": {"schermate": []}
+}

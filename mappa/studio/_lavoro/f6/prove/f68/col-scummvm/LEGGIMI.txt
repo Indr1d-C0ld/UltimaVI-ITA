@@ -1,0 +1,54 @@
+F6.8, COLLAUDO SCUMMVM (15/10/2026, display :82)
+================================================
+Binario provato: copia di scummvm-it/scummvm, sha1 a9b258e800a7 (lavori motore A e motore B), contro la chiusura della
+F6.7 (8f9d19113ad2) dove serve il confronto. Gioco: python3 tools/u6it.py build --out SCRATCH/ul6 (CONVERSE.B
+d0a2b80189c5, la colletta corretta; u6it_gui.tab con «Original Save	Salvataggio Originale»). SCRATCH = /tmp/claude-1000/-data-
+claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm (si svuota al riavvio). Tutto su copie: niente
+build/ul6/SAVEGAME, niente campagna/gioco/SAVEGAME, niente ~/.config/scummvm o ~/.local/share/scummvm. Processi chiusi
+per PID. Ripresa: il tentativo di ieri aveva lasciato solo schermate senza note; rifatto tutto da capo.
+
+Strumenti
+  svm.sh             ScummVM in SCRATCH (copia di ../motore-b/svm.sh, display :82; in piu' «prepara_sc» da uno scenario)
+  slot_col.sh        lo slot 1 «Salvataggio Originale»: casi nuvie, salva2, carica, griglia, rapidi, auto (uso in testa)
+  punti_col.sh       i punti 01-04 caricati dallo slot 1 e confrontati con ../motore-b/confronta.py
+  stile_col.sh       stile nuovo, stile originale, libro e cartello in finestra di testo, Maiuscole, aiuto (due binari)
+  fentrissa_svm.py   copia di ../fentrissa/svm.py (casi in casi_fentrissa.json) col binario nuovo
+  f67/               copie di f67/col-scummvm/{svm,carta,canto,comodita,collaudo}.sh, sette_giorni.py, traccia.py,
+                     dat_traccia.py con scratch e display miei: le regressioni F6.1-F6.7
+  esiti/             registri, esiti/punti/conf_*.txt, esiti/fentrissa/, esiti/schermate/
+
+Esiti
+1. Fentrissa (fentrissa_svm.py tutti, esiti/fentrissa_svm.log, esiti/fentrissa/): poco 40/30/20/60 -> resi tutti,
+   «a corto di 200»; scenario F6.6 100/100/0/50 -> resi 100, 100, 50, Shamino NESSUNA moneta e nessun evento
+   «nuovo» per lui (prima, col binario F6.7, ne riceveva una); borse -> resi 60, 40, 30, 75 sciolti, «a corto di 145»;
+   basta -> tolti 100, 100, 100, 50, atto 149/1 all'Avatar; controllo con build/ul6 (listato originale): Iolo 60 -> 0.
+2. Slot «Salvataggio Originale» (slot_col.sh, esiti/slot_col*.log, schermate salva_slot1_tutte_le_strade.png):
+   tasto «s» di Nuvie, menu di Esc «Salva partita», Ctrl+F5 «Salva» di ScummVM: sullo slot 1 Salva ed Elimina spenti;
+   clic su Salva, Invio + nome + Invio, doppio clic, Canc, Backspace: nessun file, SAVEGAME della copia invariato
+   (375d3b390497). Griglia: clic sulil Salvataggio Originale non fa nulla; «Nuovo salvataggio» chiede la posizione 2 e scrive
+   ultima6.002. Slot 2: salvato dopo tre passi (306,353), ricaricato (306,353); slot 1 ricarica la partita originale (306,350);
+   Canc/Backspace sullo slot 1 in Carica: nulla; Elimina dello slot 2: cancellato. Autosalvataggio (autosave_period=5):
+   solo ultima6.000. Scorciatoie (patchkeys.txt nella copia, ultima6/patch_keys=patchkeys.txt): F11 quick_save 1 non
+   scrive nulla (ma non dice nulla: difetto sotto), F12 quick_load 1 ricarica la partita originale; una quick_save 3 scrive
+   ultima6.003 e Ctrl+L la ricarica. F9/F10 non arrivano a Nuvie: la mappa dei tasti di ScummVM le da' a inventario 9 e
+   compagnia.
+3. Punti 01-04 (punti_col.sh, esiti/punti/): vivo.json di ScummVM uguale in ogni campo comune al vivo.json dell'originale vero
+   (quello preso dal ponte nel lavoro motore B) in tutti e cinque i punti; oggetti 15211-15241 tutti, stesse
+   differenze di Nuvie gia' descritte da motore B (bit 0x01 negli inventari, 0x02 sulle uova, i due cavalli, agende al
+   caricamento). La SAVEGAME della copia non cambia.
+4. Stile nuovo (stile_col.sh, schermate stile_nuovo_nuovo_e_f67.png): «Cessate la lotta!», «Leggi la carta»,
+   «Usa-sfera di cristallo», «Scegliete il punto sulla carta.», «Lat. 1 N, long. 1 O», «Fatto», «Guarda-cosa?»,
+   «Parla-cosa?», «Prendi-cosa?», «Sposta-cosa?», «Posa-cosa?» (col binario F6.7: Done, Look-what?, Talk-what?...).
+   Stile originale: pergamena identica pixel per pixel nei due binari (0 pixel in 6 schermate). Libro lungo e cartello in
+   finestra di testo, Maiuscole da sola, aiuto (H): uguali ai pixel delle animazioni; l'aiuto 0 pixel.
+5. Regressioni F6.1-F6.7 (f67/regressioni.log, f67/comodita.log, f67/sette_giorni_f68.txt): carta (sup, nuovo, tasti,
+   menu) come nella F6.7; canto (d51b, nuovo, menu, cron: la Cronaca con il canto e i traguardi); comodita' a-e
+   (purista spenta, J «cosa?»; accesa, «Leggi il diario»); collaudo F6.7 (d51pre, strum2, carta_j, ripeti_pergamena);
+   agende col giorno della settimana: 35 PNG-casi su 35 come la regola dell'originale; registro: gli scambi di Fentrissa, la
+   Cronaca del canto.
+
+Difetto trovato (basso): quick_save sullo slot 1 rifiutato in silenzio. N:nuvie.cpp:424-425 scarta l'errore di
+saveGameState; la pergamena resta con «creazione salvataggio rapido 1» e nient'altro (esiti/schermate/
+rapido_slot1_rifiuto_muto.png). Correzione proposta: nel ramo del salvataggio di NuvieEngine::quickSave, se
+saveGameState non da' kNoError, scrivere nella pergamena la descrizione dell'errore («Autorizzazione di scrittura
+negata (Salvataggio Originale)») o almeno «\nfailed!\n\n» come fa il ramo del caricamento (:420), e restituire false.

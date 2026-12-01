@@ -1,0 +1,35 @@
+{
+ "descrizione": "Kador: un gioco («seduto»), «ciao», la ciotola, «no»: karma da 81 a 76?",
+ "note": "src/converse/B036_Kador.u6s:22-25 (bit 7), 70-76 e 84-92 (SUBKARMA 5). Il listino dice solo «si dà quanto si vuole».",
+ "ora": "13:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.6, collaudo del listino (col-listino): una voce di web/dati/botteghe.json confrontata col gioco"
+ ],
+ "png": [
+  {
+   "attore": "Kador",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "descrizione": "F6.5 R3 (Tiberius): l'oro dentro il corpo. Il corpo nello zaino di Dupre con le 65 monete di Shamino e 335 aggiunte (400); Dupre con le sue 30 nella borsa",
+ "per": [
+  "F6.5: la prova B5 di P-B5 con la correzione: OBJCOUNT conta anche l'oro del corpo (430), DELETE toglie 400"
+ ],
+ "note": "Monete esatte di Dupre: 30 nella borsa; poi 335 monete in piu' dentro il corpo (contenitore 339, esatte false). La borsa viene prima del corpo: atteso che DELETE prenda le 30 della borsa e 370 dal corpo, e che Shamino torni con 30.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Tiberius",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "morto": {
+  "attore": "Shamino",
+  "portatore": "Dupre",
+  "dove": "zaino"
+ },
+ "monete": [
+  {
+   "a": "Dupre",
+   "quantita": 30,
+   "dove": "borsa"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 335,
+   "dove": "borsa",
+   "contenitore": 339,
+   "esatte": false
+  }
+ ]
+}

@@ -1,0 +1,1830 @@
+{
+ "corte": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "cammino_incerto",
+    "g_karma_basso",
+    "g_lingua",
+    "g_primi_passi",
+    "g_runa_1",
+    "g_rune_4",
+    "g_rune_8",
+    "gargoyle_in_britannia",
+    "l_ambasciatore",
+    "le_malelingue",
+    "passo_falso",
+    "piccolo_amico",
+    "prima_meditazione",
+    "un_gargoyle_a_corte",
+    "vero_avatar"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "La missione dell'Avatar: Lord British ti ha riconosciuto dalle risposte sul Compendio e ti ha raccontato dell'invasione dei gargoyle. (già compiuto prima del diario)",
+     "missione_avatar/udienza"
+    ],
+    [
+     "quest",
+     "La missione dell'Avatar: Hai avuto fra le mani tutte le otto rune delle virtù. (già compiuto prima del diario)",
+     "missione_avatar/otto_rune"
+    ],
+    [
+     "quest",
+     "Le prime piste: Nystul ti ha chiesto di portare a Mariah, al Lycaeum, il libro in una lingua sconosciuta che Iolo ha trovato. (già compiuto prima del diario)",
+     "prime_piste/nystul"
+    ],
+    [
+     "quest",
+     "Le prime piste: Sir Geoffrey ti ha consigliato di andare a Cove, dove si curano i superstiti della spedizione al Santuario della Compassione. (già compiuto prima del diario)",
+     "prime_piste/geoffrey"
+    ],
+    [
+     "quest",
+     "La Runa dell'Onestà: Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin. (già compiuto prima del diario)",
+     "runa_onesta/runa"
+    ],
+    [
+     "quest",
+     "La Runa del Valore: Hai recuperato la Runa del Valore dalla tana del ratto. (già compiuto prima del diario)",
+     "runa_valore/runa"
+    ],
+    [
+     "quest",
+     "La Runa della Giustizia: Hai recuperato la Runa della Giustizia dal nascondiglio di Boskin. (già compiuto prima del diario)",
+     "runa_giustizia/runa"
+    ],
+    [
+     "quest",
+     "La Runa del Sacrificio: Selganor ti ha prestato la Runa del Sacrificio. (già compiuto prima del diario)",
+     "runa_sacrificio/runa"
+    ],
+    [
+     "quest",
+     "La Runa dell'Onore: Hai preso la Runa dell'Onore dal piedistallo. (già compiuto prima del diario)",
+     "runa_onore/runa"
+    ],
+    [
+     "quest",
+     "La Runa della Spiritualità: Hai trovato la Runa della Spiritualità. (già compiuto prima del diario)",
+     "runa_spiritualita/runa"
+    ],
+    [
+     "quest",
+     "La Runa dell'Umiltà: Hai indicato ad Antonio la persona più umile e hai ricevuto la Runa dell'Umiltà. (già compiuto prima del diario)",
+     "runa_umilta/runa"
+    ],
+    [
+     "quest",
+     "Gli otto santuari: Hai meditato al Santuario della Compassione. (già compiuto prima del diario)",
+     "santuari/santuario_1"
+    ],
+    [
+     "quest",
+     "Un libro in una lingua sconosciuta: Mariah ha riconosciuto la scrittura: è il Libro delle Profezie. (già compiuto prima del diario)",
+     "libro_profezie/prima_lettura"
+    ],
+    [
+     "quest",
+     "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle. (già compiuto prima del diario)",
+     "terra_gargoyle/lingua"
+    ],
+    [
+     "quest",
+     "Il mondo dei gargoyle: Beh Lem si è unito alla compagnia per farti da guida. (già compiuto prima del diario)",
+     "terra_gargoyle/beh_lem"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il vero Avatar (già compiuto prima del diario).",
+     "vero_avatar"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Un piccolo amico (già compiuto prima del diario).",
+     "piccolo_amico"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il primo mantra (già compiuto prima del diario).",
+     "prima_meditazione"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Parlare con il nemico (già compiuto prima del diario).",
+     "g_lingua"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Sulla via dell'ombra (già compiuto prima del diario).",
+     "g_karma_basso"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+     "g_runa_1"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Metà del cammino (già compiuto prima del diario).",
+     "g_rune_4"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Le otto rune (già compiuto prima del diario).",
+     "g_rune_8"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Un gargoyle in Britannia (già compiuto prima del diario).",
+     "gargoyle_in_britannia"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: L'ambasciatore (già compiuto prima del diario).",
+     "l_ambasciatore"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Un passo falso (già compiuto prima del diario).",
+     "passo_falso"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Cammino incerto (già compiuto prima del diario).",
+     "cammino_incerto"
+    ],
+    [
+     "reazione",
+     "Lord British saluta le otto rune ritrovate.",
+     "R01"
+    ],
+    [
+     "reazione",
+     "Lord British sa che parli la lingua dei gargoyle.",
+     "R02"
+    ],
+    [
+     "reazione",
+     "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+     "R03"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Le malelingue.",
+     "le_malelingue"
+    ],
+    [
+     "reazione",
+     "Geoffrey sa che hai meditato all'altare della Compassione.",
+     "R04"
+    ],
+    [
+     "reazione",
+     "Geoffrey vede Beh Lem nella tua compagnia.",
+     "R05"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Un gargoyle a corte.",
+     "un_gargoyle_a_corte"
+    ],
+    [
+     "reazione",
+     "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+     "R06"
+    ],
+    [
+     "reazione",
+     "Nystul sa che hai portato il libro a Mariah.",
+     "R07"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 9 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 9 min, 3 traguardi.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R01",
+     "evento": 31,
+     "reale": "2026-10-08T23:43:28Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R02",
+     "evento": 32,
+     "reale": "2026-10-08T23:44:30Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R03",
+     "evento": 33,
+     "reale": "2026-10-08T23:44:56Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R04",
+     "evento": 35,
+     "reale": "2026-10-08T23:45:52Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R05",
+     "evento": 36,
+     "reale": "2026-10-08T23:46:27Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R06",
+     "evento": 38,
+     "reale": "2026-10-08T23:46:39Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R07",
+     "evento": 39,
+     "reale": "2026-10-08T23:48:00Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Nystul sa che hai portato il libro a Mariah.",
+      "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
+      "chiave": [
+       "Nystul index.php?png=6#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+      "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+      "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey sa che hai meditato all'altare della Compassione.",
+      "battuta": "\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+      "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British sa che parli la lingua dei gargoyle.",
+      "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British saluta le otto rune ritrovate.",
+      "battuta": "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 15",
+     "traguardo:Traguardi 15",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 7"
+    ]
+   },
+   "schede": {
+    "5": {
+     "nome": "Lord British",
+     "parlato": "Ti ha parlato di…\nDelle otto rune ritrovate · il 4 luglio 161, ore 9:00\n\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 4 luglio 161, ore 9:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Lord British\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "6": {
+     "nome": "Nystul",
+     "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 4 luglio 161, ore 9:00\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nystul\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "7": {
+     "nome": "Geoffrey",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDi Beh Lem, il gargoyle che viaggia con te · il 4 luglio 161, ore 9:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\nDelle tue azioni, da rimediare · il 4 luglio 161, ore 9:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Geoffrey\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n10\n2 min a parlare\nDomande\n4\nParole chieste\n4\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n7/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nLord British\n4 volte · 4 parole\nGeoffrey\n4 volte\nNystul\n2 volte\nLe voci su di te\nLord British ti ha parlato delle otto rune ritrovate.\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato della tua meditazione all'altare della Compassione.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nGeoffrey ti ha parlato delle tue azioni, da rimediare.\nNystul ti ha parlato del libro che hai portato a Mariah.\n\nAltre 11 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 183 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo sbloccato cartiglio ultimo | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 01:46 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Incontri segreto",
+    "traguardo sbloccato cartiglio | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 01:44 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Virtù segreto",
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Nystul sa che hai portato il libro a Mariah.",
+      "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
+      "chiave": [
+       "Nystul index.php?png=6#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+      "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+      "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey sa che hai meditato all'altare della Compassione.",
+      "battuta": "\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+      "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British sa che parli la lingua dei gargoyle.",
+      "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British saluta le otto rune ritrovate.",
+      "battuta": "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 15",
+     "traguardo:Traguardi 15",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 7"
+    ]
+   },
+   "schede": {
+    "5": {
+     "nome": "Lord British",
+     "parlato": "Ti ha parlato di…\nDelle otto rune ritrovate · il 4 luglio 161, ore 9:00\n\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 4 luglio 161, ore 9:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Lord British\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "6": {
+     "nome": "Nystul",
+     "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 4 luglio 161, ore 9:00\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nystul\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "7": {
+     "nome": "Geoffrey",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDi Beh Lem, il gargoyle che viaggia con te · il 4 luglio 161, ore 9:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\nDelle tue azioni, da rimediare · il 4 luglio 161, ore 9:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Geoffrey\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n10\n2 min a parlare\nDomande\n4\nParole chieste\n4\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n7/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nLord British\n4 volte · 4 parole\nGeoffrey\n4 volte\nNystul\n2 volte\nLe voci su di te\nLord British ti ha parlato delle otto rune ritrovate.\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato della tua meditazione all'altare della Compassione.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nGeoffrey ti ha parlato delle tue azioni, da rimediare.\nNystul ti ha parlato del libro che hai portato a Mariah.\n\nAltre 11 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 183 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo sbloccato cartiglio ultimo | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 01:46 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Incontri segreto",
+    "traguardo sbloccato cartiglio | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 01:44 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Virtù segreto",
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Nystul sa che hai portato il libro a Mariah.",
+      "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
+      "chiave": [
+       "Nystul index.php?png=6#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+      "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+      "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Geoffrey sa che hai meditato all'altare della Compassione.",
+      "battuta": "\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"",
+      "chiave": [
+       "Geoffrey index.php?png=7#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+      "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British sa che parli la lingua dei gargoyle.",
+      "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lord British saluta le otto rune ritrovate.",
+      "battuta": "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"",
+      "chiave": [
+       "Lord British index.php?png=5#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 15",
+     "traguardo:Traguardi 15",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 7"
+    ]
+   },
+   "schede": {
+    "5": {
+     "nome": "Lord British",
+     "parlato": "Ti ha parlato di…\nDelle otto rune ritrovate · il 4 luglio 161, ore 9:00\n\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 4 luglio 161, ore 9:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Lord British\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "6": {
+     "nome": "Nystul",
+     "parlato": "Ti ha parlato di…\nDel libro che hai portato a Mariah · il 4 luglio 161, ore 9:00\n\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nystul\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "7": {
+     "nome": "Geoffrey",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\n\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"\nDi Beh Lem, il gargoyle che viaggia con te · il 4 luglio 161, ore 9:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\nDelle tue azioni, da rimediare · il 4 luglio 161, ore 9:00\n\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+     "sapere": "Che cosa sai di Geoffrey\n2/2\n\n2 cose scoperte su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n10\n2 min a parlare\nDomande\n4\nParole chieste\n4\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n7/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nLord British\n4 volte · 4 parole\nGeoffrey\n4 volte\nNystul\n2 volte\nLe voci su di te\nLord British ti ha parlato delle otto rune ritrovate.\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato della tua meditazione all'altare della Compassione.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nGeoffrey ti ha parlato delle tue azioni, da rimediare.\nNystul ti ha parlato del libro che hai portato a Mariah.\n\nAncora da sentire:\n\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia.\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nIl muro dei ritratti\n\nSpenti, i 183 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo sbloccato cartiglio ultimo | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 01:46 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Incontri segreto",
+    "traguardo sbloccato cartiglio | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 01:44 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Virtù segreto",
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri"
+   ]
+  },
+  "php": []
+ },
+ "citta_a": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "g_primi_passi",
+    "g_runa_1",
+    "g_rune_4"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "La Runa dell'Onestà: Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin. (già compiuto prima del diario)",
+     "runa_onesta/runa"
+    ],
+    [
+     "quest",
+     "La Runa del Valore: Hai recuperato la Runa del Valore dalla tana del ratto. (già compiuto prima del diario)",
+     "runa_valore/runa"
+    ],
+    [
+     "quest",
+     "La Runa della Giustizia: Hai incontrato Lenora, Sindaco di Yew. (già compiuto prima del diario)",
+     "runa_giustizia/lenora"
+    ],
+    [
+     "quest",
+     "La Runa della Giustizia: Hai parlato con Boskin, il ladro della runa. (già compiuto prima del diario)",
+     "runa_giustizia/ladro"
+    ],
+    [
+     "quest",
+     "La Runa della Giustizia: Hai recuperato la Runa della Giustizia dal nascondiglio di Boskin. (già compiuto prima del diario)",
+     "runa_giustizia/runa"
+    ],
+    [
+     "quest",
+     "La Runa del Sacrificio: Hai suonato «Pietre» a Selganor e la gilda degli artigiani ti ha accolto. (già compiuto prima del diario)",
+     "runa_sacrificio/gilda"
+    ],
+    [
+     "quest",
+     "La Runa della Spiritualità: Hai trovato la Runa della Spiritualità. (già compiuto prima del diario)",
+     "runa_spiritualita/runa"
+    ],
+    [
+     "quest",
+     "La Runa dell'Umiltà: Hai indicato ad Antonio la persona più umile e hai ricevuto la Runa dell'Umiltà. (già compiuto prima del diario)",
+     "runa_umilta/runa"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+     "g_runa_1"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Metà del cammino (già compiuto prima del diario).",
+     "g_rune_4"
+    ],
+    [
+     "reazione",
+     "Aganar apprende da te la morte di Beyvin.",
+     "R31"
+    ],
+    [
+     "incontro",
+     "Conosci Nomaan a Britain.",
+     "44"
+    ],
+    [
+     "quest",
+     "La Runa del Valore: Hai conosciuto Nomaan, l'armaiolo che vinse la runa al torneo.",
+     "runa_valore/nomaan"
+    ],
+    [
+     "reazione",
+     "Nomaan riconosce la Runa del Valore che il ratto gli aveva portato via.",
+     "R12"
+    ],
+    [
+     "reazione",
+     "Lenora sa che la Runa della Giustizia è stata ritrovata.",
+     "R13"
+    ],
+    [
+     "reazione",
+     "Boskin sa che hai trovato la runa sotto la pianta.",
+     "R14"
+    ],
+    [
+     "incontro",
+     "Conosci Gwenno a Britain.",
+     "66"
+    ],
+    [
+     "reazione",
+     "Gwenno sa che ora fai parte della gilda di Selganor.",
+     "R15"
+    ],
+    [
+     "reazione",
+     "Conor sa che l'hai indicato a Lord Antonio come l'uomo più umile del paese.",
+     "R16"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 11 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 11 min, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R31",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R31",
+     "evento": 14,
+     "reale": "2026-10-08T23:57:35Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R12",
+     "evento": 17,
+     "reale": "2026-10-09T00:01:35Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R13",
+     "evento": 18,
+     "reale": "2026-10-09T00:02:43Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R14",
+     "evento": 19,
+     "reale": "2026-10-09T00:03:29Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R15",
+     "evento": 21,
+     "reale": "2026-10-09T00:05:20Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R16",
+     "evento": 22,
+     "reale": "2026-10-09T00:06:36Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Conor sa che l'hai indicato a Lord Antonio come l'uomo più umile del paese.",
+      "battuta": "Sembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"",
+      "chiave": [
+       "Conor index.php?png=94#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gwenno sa che ora fai parte della gilda di Selganor.",
+      "battuta": "\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"",
+      "chiave": [
+       "Gwenno index.php?png=66#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Boskin sa che hai trovato la runa sotto la pianta.",
+      "battuta": "Sogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"",
+      "chiave": [
+       "Boskin index.php?png=60#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lenora sa che la Runa della Giustizia è stata ritrovata.",
+      "battuta": "\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"",
+      "chiave": [
+       "Lenora index.php?png=59#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Nomaan riconosce la Runa del Valore che il ratto gli aveva portato via.",
+      "battuta": "Gli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"",
+      "chiave": [
+       "Nomaan index.php?png=44#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Aganar apprende da te la morte di Beyvin.",
+      "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+      "chiave": [
+       "Aganar index.php?png=39#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 2",
+     "quest:Missioni 9",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 6"
+    ]
+   },
+   "schede": {
+    "39": {
+     "nome": "Aganar",
+     "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 4 luglio 161, ore 9:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "44": {
+     "nome": "Nomaan",
+     "parlato": "Ti ha parlato di…\nDella Runa del Valore · il 4 luglio 161, ore 9:00\nGli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nomaan\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "59": {
+     "nome": "Lenora",
+     "parlato": "Ti ha parlato di…\nDella Runa della Giustizia · il 4 luglio 161, ore 9:00\n\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Lenora\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "60": {
+     "nome": "Boskin",
+     "parlato": "Ti ha parlato di…\nDella runa trovata sotto la pianta · il 4 luglio 161, ore 9:00\nSogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Boskin\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "66": {
+     "nome": "Gwenno",
+     "parlato": "Ti ha parlato di…\nDella gilda degli artigiani · il 4 luglio 161, ore 9:00\n\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gwenno\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "94": {
+     "nome": "Conor",
+     "parlato": "Ti ha parlato di…\nDi ciò che hai detto di lui a Lord Antonio · il 4 luglio 161, ore 9:00\nSembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Conor\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n6/186\nConversazioni\n8\n7 min a parlare\nDomande\n13\nParole chieste\n11\n9 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n6/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAganar\n2 volte · 5 parole\nNomaan\n2 volte · 2 parole\nLenora\n1 volta · 1 parola\nBoskin\n1 volta · 1 parola\nGwenno\n1 volta · 1 parola\nConor\n1 volta · 1 parola\nLe voci su di te\nNomaan ti ha parlato della Runa del Valore.\nLenora ti ha parlato della Runa della Giustizia.\nBoskin ti ha parlato della runa trovata sotto la pianta.\nGwenno ti ha parlato della gilda degli artigiani.\nConor ti ha parlato di ciò che hai detto di lui a Lord Antonio.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAltre 12 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 180 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 6/15 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Conor sa che l'hai indicato a Lord Antonio come l'uomo più umile del paese.",
+      "battuta": "Sembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"",
+      "chiave": [
+       "Conor index.php?png=94#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gwenno sa che ora fai parte della gilda di Selganor.",
+      "battuta": "\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"",
+      "chiave": [
+       "Gwenno index.php?png=66#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Boskin sa che hai trovato la runa sotto la pianta.",
+      "battuta": "Sogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"",
+      "chiave": [
+       "Boskin index.php?png=60#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lenora sa che la Runa della Giustizia è stata ritrovata.",
+      "battuta": "\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"",
+      "chiave": [
+       "Lenora index.php?png=59#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Nomaan riconosce la Runa del Valore che il ratto gli aveva portato via.",
+      "battuta": "Gli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"",
+      "chiave": [
+       "Nomaan index.php?png=44#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Aganar apprende da te la morte di Beyvin.",
+      "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+      "chiave": [
+       "Aganar index.php?png=39#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 2",
+     "quest:Missioni 9",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 6"
+    ]
+   },
+   "schede": {
+    "39": {
+     "nome": "Aganar",
+     "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 4 luglio 161, ore 9:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "44": {
+     "nome": "Nomaan",
+     "parlato": "Ti ha parlato di…\nDella Runa del Valore · il 4 luglio 161, ore 9:00\nGli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nomaan\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "59": {
+     "nome": "Lenora",
+     "parlato": "Ti ha parlato di…\nDella Runa della Giustizia · il 4 luglio 161, ore 9:00\n\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Lenora\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "60": {
+     "nome": "Boskin",
+     "parlato": "Ti ha parlato di…\nDella runa trovata sotto la pianta · il 4 luglio 161, ore 9:00\nSogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Boskin\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "66": {
+     "nome": "Gwenno",
+     "parlato": "Ti ha parlato di…\nDella gilda degli artigiani · il 4 luglio 161, ore 9:00\n\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gwenno\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "94": {
+     "nome": "Conor",
+     "parlato": "Ti ha parlato di…\nDi ciò che hai detto di lui a Lord Antonio · il 4 luglio 161, ore 9:00\nSembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Conor\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n6/186\nConversazioni\n8\n7 min a parlare\nDomande\n13\nParole chieste\n11\n9 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n6/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAganar\n2 volte · 5 parole\nNomaan\n2 volte · 2 parole\nLenora\n1 volta · 1 parola\nBoskin\n1 volta · 1 parola\nGwenno\n1 volta · 1 parola\nConor\n1 volta · 1 parola\nLe voci su di te\nNomaan ti ha parlato della Runa del Valore.\nLenora ti ha parlato della Runa della Giustizia.\nBoskin ti ha parlato della runa trovata sotto la pianta.\nGwenno ti ha parlato della gilda degli artigiani.\nConor ti ha parlato di ciò che hai detto di lui a Lord Antonio.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAltre 12 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 180 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 6/15 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Conor sa che l'hai indicato a Lord Antonio come l'uomo più umile del paese.",
+      "battuta": "Sembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"",
+      "chiave": [
+       "Conor index.php?png=94#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gwenno sa che ora fai parte della gilda di Selganor.",
+      "battuta": "\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"",
+      "chiave": [
+       "Gwenno index.php?png=66#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Boskin sa che hai trovato la runa sotto la pianta.",
+      "battuta": "Sogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"",
+      "chiave": [
+       "Boskin index.php?png=60#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Lenora sa che la Runa della Giustizia è stata ritrovata.",
+      "battuta": "\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"",
+      "chiave": [
+       "Lenora index.php?png=59#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Nomaan riconosce la Runa del Valore che il ratto gli aveva portato via.",
+      "battuta": "Gli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"",
+      "chiave": [
+       "Nomaan index.php?png=44#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Aganar apprende da te la morte di Beyvin.",
+      "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+      "chiave": [
+       "Aganar index.php?png=39#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 2",
+     "quest:Missioni 9",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 6"
+    ]
+   },
+   "schede": {
+    "39": {
+     "nome": "Aganar",
+     "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 4 luglio 161, ore 9:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "44": {
+     "nome": "Nomaan",
+     "parlato": "Ti ha parlato di…\nDella Runa del Valore · il 4 luglio 161, ore 9:00\nGli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\" \"Come avete fatto... no, non ve lo chiedo. Tenetela: è in mani più degne delle mie.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Nomaan\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "59": {
+     "nome": "Lenora",
+     "parlato": "Ti ha parlato di…\nDella Runa della Giustizia · il 4 luglio 161, ore 9:00\n\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Lenora\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "60": {
+     "nome": "Boskin",
+     "parlato": "Ti ha parlato di…\nDella runa trovata sotto la pianta · il 4 luglio 161, ore 9:00\nSogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Boskin\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "66": {
+     "nome": "Gwenno",
+     "parlato": "Ti ha parlato di…\nDella gilda degli artigiani · il 4 luglio 161, ore 9:00\n\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gwenno\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "94": {
+     "nome": "Conor",
+     "parlato": "Ti ha parlato di…\nDi ciò che hai detto di lui a Lord Antonio · il 4 luglio 161, ore 9:00\nSembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Conor\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n6/186\nConversazioni\n8\n7 min a parlare\nDomande\n13\nParole chieste\n11\n9 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n6/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAganar\n2 volte · 5 parole\nNomaan\n2 volte · 2 parole\nLenora\n1 volta · 1 parola\nBoskin\n1 volta · 1 parola\nGwenno\n1 volta · 1 parola\nConor\n1 volta · 1 parola\nLe voci su di te\nNomaan ti ha parlato della Runa del Valore.\nLenora ti ha parlato della Runa della Giustizia.\nBoskin ti ha parlato della runa trovata sotto la pianta.\nGwenno ti ha parlato della gilda degli artigiani.\nConor ti ha parlato di ciò che hai detto di lui a Lord Antonio.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia.\nCullen il fornaio si accorge della topolina che viaggia con te.\nMarney vede la runa che suo padre aveva nascosto.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nIl muro dei ritratti\n\nSpenti, i 180 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 6/15 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ },
+ "citta_b": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "compagna_minuscola",
+    "g_lingua",
+    "g_primi_passi",
+    "g_runa_1",
+    "prima_meditazione"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "La Runa della Spiritualità: Hai conosciuto Marney, la figlia di Quenton. (già compiuto prima del diario)",
+     "runa_spiritualita/marney"
+    ],
+    [
+     "quest",
+     "La Runa della Spiritualità: Hai trovato la Runa della Spiritualità. (già compiuto prima del diario)",
+     "runa_spiritualita/runa"
+    ],
+    [
+     "quest",
+     "Gli otto santuari: Hai meditato al Santuario della Compassione. (già compiuto prima del diario)",
+     "santuari/santuario_1"
+    ],
+    [
+     "quest",
+     "Un libro in una lingua sconosciuta: Hai superato la prova di magia di Mariah. (già compiuto prima del diario)",
+     "libro_profezie/esame"
+    ],
+    [
+     "quest",
+     "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle. (già compiuto prima del diario)",
+     "terra_gargoyle/lingua"
+    ],
+    [
+     "quest",
+     "L'amica di Lord British: Sherry si è unita alla compagnia. (già compiuto prima del diario)",
+     "sherry/si_unisce"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La compagna più piccola (già compiuto prima del diario).",
+     "compagna_minuscola"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il primo mantra (già compiuto prima del diario).",
+     "prima_meditazione"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Parlare con il nemico (già compiuto prima del diario).",
+     "g_lingua"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+     "g_runa_1"
+    ],
+    [
+     "reazione",
+     "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+     "R17"
+    ],
+    [
+     "reazione",
+     "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
+     "R32"
+    ],
+    [
+     "reazione",
+     "Cullen scopre Sherry nel suo forno, e per stavolta chiude un occhio.",
+     "R11"
+    ],
+    [
+     "reazione",
+     "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
+     "R08"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 8 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 8 min, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R17",
+    "R32",
+    "R11",
+    "R08"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R17",
+     "evento": 14,
+     "reale": "2026-10-09T00:10:49Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R32",
+     "evento": 15,
+     "reale": "2026-10-09T00:12:03Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R11",
+     "evento": 16,
+     "reale": "2026-10-09T00:13:47Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    },
+    {
+     "id": "R08",
+     "evento": 17,
+     "reale": "2026-10-09T00:14:20Z",
+     "gioco": "7-04-0161 09:00",
+     "x": 307,
+     "y": 352,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
+      "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
+      "chiave": [
+       "Mariah index.php?png=33#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Cullen scopre Sherry nel suo forno, e per stavolta chiude un occhio.",
+      "battuta": "Vede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"",
+      "chiave": [
+       "Cullen index.php?png=25#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
+      "battuta": "Si solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
+      "chiave": [
+       "Gertan index.php?png=124#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+      "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+      "chiave": [
+       "Marney index.php?png=89#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 6",
+     "traguardo:Traguardi 5",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 4"
+    ]
+   },
+   "schede": {
+    "25": {
+     "nome": "Cullen",
+     "parlato": "Ti ha parlato di…\nDi Sherry, la topolina che viaggia con te · il 4 luglio 161, ore 9:00\nVede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Cullen\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "33": {
+     "nome": "Mariah",
+     "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\nAlza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "89": {
+     "nome": "Marney",
+     "parlato": "Ti ha parlato di…\nDella runa nascosta da suo padre · il 4 luglio 161, ore 9:00\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "124": {
+     "nome": "Gertan",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\nSi solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gertan\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n8\n5 min a parlare\nDomande\n10\nParole chieste\n8\n4 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n4/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nGertan\n2 volte · 2 parole\nCullen\n2 volte · 2 parole\nMariah\n2 volte · 2 parole\nMarney\n2 volte · 2 parole\nLe voci su di te\nMariah ti ha parlato della lingua dei gargoyle.\nCullen ti ha parlato di Sherry, la topolina che viaggia con te.\nMarney ti ha parlato della runa nascosta da suo padre.\nGertan ti ha parlato della tua meditazione all'altare della Compassione.\n\nAltre 14 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 183 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
+      "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
+      "chiave": [
+       "Mariah index.php?png=33#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Cullen scopre Sherry nel suo forno, e per stavolta chiude un occhio.",
+      "battuta": "Vede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"",
+      "chiave": [
+       "Cullen index.php?png=25#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
+      "battuta": "Si solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
+      "chiave": [
+       "Gertan index.php?png=124#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+      "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+      "chiave": [
+       "Marney index.php?png=89#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 6",
+     "traguardo:Traguardi 5",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 4"
+    ]
+   },
+   "schede": {
+    "25": {
+     "nome": "Cullen",
+     "parlato": "Ti ha parlato di…\nDi Sherry, la topolina che viaggia con te · il 4 luglio 161, ore 9:00\nVede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Cullen\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "33": {
+     "nome": "Mariah",
+     "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\nAlza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "89": {
+     "nome": "Marney",
+     "parlato": "Ti ha parlato di…\nDella runa nascosta da suo padre · il 4 luglio 161, ore 9:00\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "124": {
+     "nome": "Gertan",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\nSi solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gertan\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n8\n5 min a parlare\nDomande\n10\nParole chieste\n8\n4 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n4/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nGertan\n2 volte · 2 parole\nCullen\n2 volte · 2 parole\nMariah\n2 volte · 2 parole\nMarney\n2 volte · 2 parole\nLe voci su di te\nMariah ti ha parlato della lingua dei gargoyle.\nCullen ti ha parlato di Sherry, la topolina che viaggia con te.\nMarney ti ha parlato della runa nascosta da suo padre.\nGertan ti ha parlato della tua meditazione all'altare della Compassione.\n\nAltre 14 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 183 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
+      "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
+      "chiave": [
+       "Mariah index.php?png=33#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Cullen scopre Sherry nel suo forno, e per stavolta chiude un occhio.",
+      "battuta": "Vede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"",
+      "chiave": [
+       "Cullen index.php?png=25#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
+      "battuta": "Si solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
+      "chiave": [
+       "Gertan index.php?png=124#0/6/307/352"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+      "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+      "chiave": [
+       "Marney index.php?png=89#0/6/307/352"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "quest:Missioni 6",
+     "traguardo:Traguardi 5",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 4"
+    ]
+   },
+   "schede": {
+    "25": {
+     "nome": "Cullen",
+     "parlato": "Ti ha parlato di…\nDi Sherry, la topolina che viaggia con te · il 4 luglio 161, ore 9:00\nVede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Cullen\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "33": {
+     "nome": "Mariah",
+     "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\nAlza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Mariah\n2/3\n\n2 cose scoperte su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "89": {
+     "nome": "Marney",
+     "parlato": "Ti ha parlato di…\nDella runa nascosta da suo padre · il 4 luglio 161, ore 9:00\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "124": {
+     "nome": "Gertan",
+     "parlato": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione · il 4 luglio 161, ore 9:00\nSi solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Gertan\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n3/186\nConversazioni\n8\n5 min a parlare\nDomande\n10\nParole chieste\n8\n4 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n1\nLa lingua gargoyle\nla parlate\nVoci su di te\n4/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nGertan\n2 volte · 2 parole\nCullen\n2 volte · 2 parole\nMariah\n2 volte · 2 parole\nMarney\n2 volte · 2 parole\nLe voci su di te\nMariah ti ha parlato della lingua dei gargoyle.\nCullen ti ha parlato di Sherry, la topolina che viaggia con te.\nMarney ti ha parlato della runa nascosta da suo padre.\nGertan ti ha parlato della tua meditazione all'altare della Compassione.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nIl muro dei ritratti\n\nSpenti, i 183 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 4/15 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ },
+ "anya_p": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "g_primi_passi",
+    "g_runa_1",
+    "permesso_onesto"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)",
+     "runa_compassione/runa"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Con il permesso della mamma (già compiuto prima del diario).",
+     "permesso_onesto"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+     "g_runa_1"
+    ],
+    [
+     "reazione",
+     "Anya sa che Ariana ti ha prestato la sua runa.",
+     "R09"
+    ],
+    [
+     "incontro",
+     "Conosci Anya a Britain.",
+     "15"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 2 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 2 min, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R09"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R09",
+     "evento": 7,
+     "reale": "2026-10-09T00:18:39Z",
+     "gioco": "7-04-0161 10:00",
+     "x": 381,
+     "y": 406,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa che Ariana ti ha prestato la sua runa.",
+      "battuta": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 4 luglio 161, ore 10:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n1 min a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della runa che Ariana ti ha prestato.\n\nAltre 17 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 184 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa che Ariana ti ha prestato la sua runa.",
+      "battuta": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 4 luglio 161, ore 10:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n1 min a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della runa che Ariana ti ha prestato.\n\nAltre 17 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 184 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa che Ariana ti ha prestato la sua runa.",
+      "battuta": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato · il 4 luglio 161, ore 10:00\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n1 min a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della runa che Ariana ti ha prestato.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nIl muro dei ritratti\n\nSpenti, i 184 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ },
+ "anya_m": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "bugia_ariana",
+    "g_primi_passi",
+    "g_runa_1"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)",
+     "runa_compassione/runa"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Una bugia a fin di bene? (già compiuto prima del diario).",
+     "bugia_ariana"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+     "g_runa_1"
+    ],
+    [
+     "reazione",
+     "Anya sa della bugia che hai detto ad Ariana.",
+     "R10"
+    ],
+    [
+     "incontro",
+     "Conosci Anya a Britain.",
+     "15"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 3 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 3 min, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R10"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R10",
+     "evento": 7,
+     "reale": "2026-10-09T00:21:12Z",
+     "gioco": "7-04-0161 10:00",
+     "x": 381,
+     "y": 406,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa della bugia che hai detto ad Ariana.",
+      "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 4 luglio 161, ore 10:00\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n46 s a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della bugia che hai detto ad Ariana.\n\nAltre 17 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 184 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa della bugia che hai detto ad Ariana.",
+      "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 4 luglio 161, ore 10:00\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n46 s a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della bugia che hai detto ad Ariana.\n\nAltre 17 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 184 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Anya sa della bugia che hai detto ad Ariana.",
+      "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+      "chiave": [
+       "Anya index.php?png=15#0/6/381/406"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 1",
+     "quest:Missioni 1",
+     "traguardo:Traguardi 3",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "15": {
+     "nome": "Anya",
+     "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 4 luglio 161, ore 10:00\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n2/186\nConversazioni\n2\n46 s a parlare\nDomande\n2\nParole chieste\n2\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nAnya\n2 volte · 2 parole\nLe voci su di te\nAnya ti ha parlato della bugia che hai detto ad Ariana.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nIl muro dei ritratti\n\nSpenti, i 184 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ }
+}

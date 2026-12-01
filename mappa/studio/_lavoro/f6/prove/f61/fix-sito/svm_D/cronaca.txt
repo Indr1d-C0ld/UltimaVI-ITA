@@ -1,0 +1,15 @@
+== partita 1
+   ('7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.')
+   ('7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).')
+   ('7-04-0161 10:00', 'quest', "La Runa dell'Onore: Hai visto il piedistallo al centro di Trinsic su cui riposa la runa. (già compiuto prima del diario)")
+   ('7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.')
+   ('7-04-0161 10:00', 'oggetto', "Ottieni: Runa dell'Onore.")
+   ('7-04-0161 10:00', 'quest', "La Runa dell'Onore: Hai preso la Runa dell'Onore dal piedistallo.")
+   ('7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: La prima runa.')
+   ('7-04-0161 10:00', 'quest', "Le rune restituite: Hai riportato la Runa dell'Onore a Lord Whitsaber, che la custodisce in casa sua.")
+   ('7-04-0161 10:00', 'traguardo', "Traguardo sbloccato: Parola d'onore.")
+   ('7-04-0161 10:00', 'sessione', 'Chiudi il gioco dopo 4 min.')
+   ('7-04-0161 10:00', 'resoconto', 'Resoconto della sessione: 4 min, 3 traguardi.')
+  passi: ['runa_onore/piedistallo', 'runa_onore/runa', 'rune_restituite/onore']
+  traguardi: ['g_primi_passi', 'g_runa_1', 'parola_d_onore']
+  memoria: oggetti [74, 87, 247] | posseduti {'obj': [1, 2, 3, 12, 18, 21, 22, 33, 35, 42, 43, 95, 115, 116, 117, 128, 129, 131, 158, 184, 247], 'coppie': []} | avanzamento {'g_rune_4': [1, 4], 'g_rune_8': [1, 8]}

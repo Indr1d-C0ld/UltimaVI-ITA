@@ -1,0 +1,72 @@
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35) - modificato, 4760 byte di listato
+mondi provati (30, 23.6 s):
+  base/138       compagnia 1,2, oro 5000, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  ricco/138      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  solo/138       compagnia 1, oro 5000, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  colletta/138   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  compagno/138   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  povero/138     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  bit_propri/138 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  bit_altri/138  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 138 (guarda a ovest); 0 stati
+  poco_peso/138  compagnia 1,2, oro 5000, karma 75, lavoro 138 (guarda a ovest), portata 10; 0 stati
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 167 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 358 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 8 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 503 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 357 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 181 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 167 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 358 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 132 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 167 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 358 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 8 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 503 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 357 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 181 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 167 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 358 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 132 stati
+  bit_6/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 35:6, karma 75, lavoro 144 (lavora); 167 stati
+  bit_7/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 35:7, karma 75, lavoro 144 (lavora); 151 stati
+  donna/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 358 stati
+
+Oggetti e oro tolti
+  riga  158  Lente gargoyle (396) x 1 da Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, donna/144; es. --risposte vort
+  riga  208  spada di vetro (48) x 1 da Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, bit_7/144, donna/144; es. --risposte (subito)
+  riga  275  moneta d'oro (88) x 30/40/50 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne base/138, ricco/138, solo/138, colletta/138, compagno/138, povero/138, bit_propri/138, bit_altri/138, poco_peso/138, solo/144, povero/144, solo/0, povero/0; es. --risposte sex,1,y
+
+Oggetti e oro dati
+  riga  163  Lente gargoyle (396) x 1 a Ephemerides (il PNG)
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, donna/144; es. --risposte vort
+  riga  210  Lente di Britannia (394) x 1 a Avatar
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, bit_7/144, donna/144; es. --risposte (subito)
+  riga  276  sestante (93) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne base/138, ricco/138, solo/138, colletta/138, compagno/138, povero/138, bit_propri/138, bit_altri/138, poco_peso/138, solo/144, povero/144, solo/0, povero/0; es. --risposte sex,1,y
+  riga  276  telescopio (154) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne base/138, ricco/138, solo/138, colletta/138, compagno/138, povero/138, bit_propri/138, bit_altri/138, poco_peso/138, solo/144, povero/144, solo/0, povero/0; es. --risposte tele,1,y
+  riga  276  sfera di cristallo (155) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, base/0, ricco/0, colletta/0, compagno/0, bit_propri/0, bit_altri/0, bit_6/144, bit_7/144, donna/144; es. --risposte crys,1,y
+
+GIVE (da chi a chi)
+  riga  209  Lente gargoyle (396): Ephemerides -> Avatar (tolti 0, creati 1); Ephemerides -> Avatar
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, bit_7/144, donna/144; es. --risposte (subito)
+
+Bit di dialogo
+  riga   49  SETF Ephemerides (35) bit 0
+             tutti i mondi tranne base/138, ricco/138, solo/138, colletta/138, compagno/138, povero/138, bit_propri/138, bit_altri/138, poco_peso/138; es. --risposte name
+  riga  164  SETF Ephemerides (35) bit 7
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, donna/144; es. --risposte vort
+  riga  207  SETF Ephemerides (35) bit 6
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, bit_7/144, donna/144; es. --risposte (subito)
+
+Avvisi
+  riga  209  GIVE: Ephemerides non ha Lente gargoyle (396), e ScummVM lo crea lo stesso per Avatar
+             bit_7/144; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 143-144  "When you bring me a glass @sword, I should be able to duplicate your 
+  righe 160-161  "When you bring me a glass @sword, I should be able to duplicate your 

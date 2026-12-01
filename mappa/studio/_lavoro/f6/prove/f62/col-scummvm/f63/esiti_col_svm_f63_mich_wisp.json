@@ -1,0 +1,474 @@
+{
+ "mich": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "g_primi_passi"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "quest",
+     "Uno spettro senza voce: Hai incontrato lo spettro di Quenton. (già compiuto prima del diario)",
+     "fantasma_quenton/fantasma"
+    ],
+    [
+     "quest",
+     "Uno spettro senza voce: Hai messo l'assassino di Quenton davanti alla verità. (già compiuto prima del diario)",
+     "fantasma_quenton/confronto"
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "incontro",
+     "Conosci Marney a Skara Brae.",
+     "89"
+    ],
+    [
+     "quest",
+     "La Runa della Spiritualità: Hai conosciuto Marney, la figlia di Quenton.",
+     "runa_spiritualita/marney"
+    ],
+    [
+     "incontro",
+     "Conosci Gideon a Skara Brae.",
+     "83"
+    ],
+    [
+     "incontro",
+     "Conosci Yorl a Skara Brae.",
+     "86"
+    ],
+    [
+     "reazione",
+     "Yorl sa chi era l'assassino di Quenton.",
+     "R21"
+    ],
+    [
+     "reazione",
+     "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+     "R22"
+    ],
+    [
+     "incontro",
+     "Conosci Trenton a Skara Brae.",
+     "82"
+    ],
+    [
+     "incontro",
+     "Conosci Stivius a Skara Brae.",
+     "84"
+    ],
+    [
+     "reazione",
+     "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+     "R23"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 5 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 5 min, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R21",
+    "R22",
+    "R23"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R21",
+     "evento": 10,
+     "reale": "2026-10-09T05:53:56Z",
+     "gioco": "7-04-0161 10:00",
+     "x": 85,
+     "y": 513,
+     "z": 0
+    },
+    {
+     "id": "R22",
+     "evento": 11,
+     "reale": "2026-10-09T05:54:31Z",
+     "gioco": "7-04-0161 10:00",
+     "x": 85,
+     "y": 513,
+     "z": 0
+    },
+    {
+     "id": "R23",
+     "evento": 14,
+     "reale": "2026-10-09T05:55:15Z",
+     "gioco": "7-04-0161 10:00",
+     "x": 85,
+     "y": 513,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+      "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+      "chiave": [
+       "Stivius index.php?png=84#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+      "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+      "chiave": [
+       "Trenton index.php?png=82#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Yorl sa chi era l'assassino di Quenton.",
+      "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+      "chiave": [
+       "Yorl index.php?png=86#0/6/85/513"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 5",
+     "quest:Missioni 3",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 3"
+    ]
+   },
+   "schede": {
+    "82": {
+     "nome": "Trenton",
+     "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 4 luglio 161, ore 10:00\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "84": {
+     "nome": "Stivius",
+     "parlato": "Ti ha parlato di…\nQuella notte · il 4 luglio 161, ore 10:00\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "86": {
+     "nome": "Yorl",
+     "parlato": "Ti ha parlato di…\nMichael · il 4 luglio 161, ore 10:00\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n7/186\nConversazioni\n6\n3 min a parlare\nDomande\n7\nParole chieste\n7\n7 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n3/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nTrenton\n1 volta · 1 parola\nGideon\n1 volta · 1 parola\nStivius\n1 volta · 1 parola\nMarta\n1 volta · 1 parola\nYorl\n1 volta · 1 parola\nMarney\n1 volta · 2 parole\nLe voci su di te\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\n\nAltre 29 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 179 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 3/6 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+      "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+      "chiave": [
+       "Stivius index.php?png=84#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+      "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+      "chiave": [
+       "Trenton index.php?png=82#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Yorl sa chi era l'assassino di Quenton.",
+      "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+      "chiave": [
+       "Yorl index.php?png=86#0/6/85/513"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 5",
+     "quest:Missioni 3",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 3"
+    ]
+   },
+   "schede": {
+    "82": {
+     "nome": "Trenton",
+     "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 4 luglio 161, ore 10:00\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "84": {
+     "nome": "Stivius",
+     "parlato": "Ti ha parlato di…\nQuella notte · il 4 luglio 161, ore 10:00\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "86": {
+     "nome": "Yorl",
+     "parlato": "Ti ha parlato di…\nMichael · il 4 luglio 161, ore 10:00\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n7/186\nConversazioni\n6\n3 min a parlare\nDomande\n7\nParole chieste\n7\n7 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n3/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nTrenton\n1 volta · 1 parola\nGideon\n1 volta · 1 parola\nStivius\n1 volta · 1 parola\nMarta\n1 volta · 1 parola\nYorl\n1 volta · 1 parola\nMarney\n1 volta · 2 parole\nLe voci su di te\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\n\nAltre 29 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 179 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 3/6 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+      "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+      "chiave": [
+       "Stivius index.php?png=84#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+      "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+      "chiave": [
+       "Trenton index.php?png=82#0/6/85/513"
+      ],
+      "icona": "Voci"
+     },
+     {
+      "testo": "Yorl sa chi era l'assassino di Quenton.",
+      "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+      "chiave": [
+       "Yorl index.php?png=86#0/6/85/513"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "incontro:Incontri 5",
+     "quest:Missioni 3",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 3"
+    ]
+   },
+   "schede": {
+    "82": {
+     "nome": "Trenton",
+     "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 4 luglio 161, ore 10:00\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "84": {
+     "nome": "Stivius",
+     "parlato": "Ti ha parlato di…\nQuella notte · il 4 luglio 161, ore 10:00\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    },
+    "86": {
+     "nome": "Yorl",
+     "parlato": "Ti ha parlato di…\nMichael · il 4 luglio 161, ore 10:00\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n7/186\nConversazioni\n6\n3 min a parlare\nDomande\n7\nParole chieste\n7\n7 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n3/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nTrenton\n1 volta · 1 parola\nGideon\n1 volta · 1 parola\nStivius\n1 volta · 1 parola\nMarta\n1 volta · 1 parola\nYorl\n1 volta · 1 parola\nMarney\n1 volta · 2 parole\nLe voci su di te\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia. (in alternativa alla voce sopra: ne sentirai una sola)\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nMarney ascolta da te le ultime parole di suo padre.\nMarta si accorge che il fantasma non si fa più vedere.\nGideon capisce chi era il fantasma che Marta aveva visto.\nDupre dice la sua sul gargoyle che viaggia con la compagnia.\nQuando il tuo karma scende sotto 40, Dupre se ne accorge.\nShamino si stupisce che i fuochi fatui parlino.\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\nIolo si interessa alla lingua dei gargoyle che hai imparato.\nQuando il tuo karma scende sotto 40, Iolo ne sente cantare.\nChuckles vuole sapere com'è finita la caccia al suo indizio.\nQuando il tuo karma scende sotto 20, Chuckles ne fa una filastrocca.\nIl muro dei ritratti\n\nSpenti, i 179 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 3/6 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ },
+ "wisp": {
+  "cronaca": {
+   "partita": 1,
+   "traguardi": [
+    "g_primi_passi"
+   ],
+   "righe": [
+    [
+     "partita",
+     "Comincia il diario di Sir Thomas.",
+     null
+    ],
+    [
+     "sessione",
+     "Riprendi il viaggio (ScummVM).",
+     null
+    ],
+    [
+     "traguardo",
+     "Traguardo sbloccato: Il ritorno.",
+     "g_primi_passi"
+    ],
+    [
+     "reazione",
+     "Shamino sa che hai parlato con un fuoco fatuo.",
+     "R26"
+    ],
+    [
+     "sessione",
+     "Chiudi il gioco dopo 5 min.",
+     null
+    ],
+    [
+     "resoconto",
+     "Resoconto della sessione: 5 min, 1 minuto in Britannia, 1 traguardo.",
+     "sessione:1"
+    ]
+   ],
+   "reazioni": [
+    "R26"
+   ]
+  },
+  "api_reazioni": {
+   "partita": 1,
+   "reazioni": [
+    {
+     "id": "R26",
+     "evento": 4,
+     "reale": "2026-10-09T06:01:09Z",
+     "gioco": "7-04-0161 21:01",
+     "x": 175,
+     "y": 534,
+     "z": 0
+    }
+   ]
+  },
+  "livello_0": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+      "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+      "chiave": [
+       "Shamino index.php?png=3#0/6/175/534"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "3": {
+     "nome": "Shamino",
+     "parlato": "Ti ha parlato di…\nI fuochi fatui · il 4 luglio 161, ore 21:01\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Shamino\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n0/186\nConversazioni\n2\n2 min a parlare\nDomande\n3\nParole chieste\n2\n2 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\npersonaggio n. 204\n1 volta · 1 parola\nShamino\n1 volta · 1 parola\nLe voci su di te\nShamino ti ha parlato dei fuochi fatui.\n\nAltre 31 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nNessun abitante conosciuto, per ora.\n\nE altri 186 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 0/6 Incontri"
+   ]
+  },
+  "livello_1": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+      "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+      "chiave": [
+       "Shamino index.php?png=3#0/6/175/534"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "3": {
+     "nome": "Shamino",
+     "parlato": "Ti ha parlato di…\nI fuochi fatui · il 4 luglio 161, ore 21:01\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+     "sapere": "Che cosa sai di Shamino\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n0/186\nConversazioni\n2\n2 min a parlare\nDomande\n3\nParole chieste\n2\n2 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\npersonaggio n. 204\n1 volta · 1 parola\nShamino\n1 volta · 1 parola\nLe voci su di te\nShamino ti ha parlato dei fuochi fatui.\n\nAltre 31 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nNessun abitante conosciuto, per ora.\n\nE altri 186 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 0/6 Incontri"
+   ]
+  },
+  "livello_2": {
+   "diario": {
+    "reazioni": [
+     {
+      "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+      "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+      "chiave": [
+       "Shamino index.php?png=3#0/6/175/534"
+      ],
+      "icona": "Voci"
+     }
+    ],
+    "filtri": [
+     "sessione:Sessioni 2",
+     "traguardo:Traguardi 1",
+     "partita:Partita 1",
+     "resoconto:Resoconti 1",
+     "reazione:Voci 1"
+    ]
+   },
+   "schede": {
+    "3": {
+     "nome": "Shamino",
+     "parlato": "Ti ha parlato di…\nI fuochi fatui · il 4 luglio 161, ore 21:01\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+     "sapere": "Che cosa sai di Shamino\n0/1\n\n0 cose scoperte su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto."
+    }
+   },
+   "annali": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n0/186\nConversazioni\n2\n2 min a parlare\nDomande\n3\nParole chieste\n2\n2 parole diverse\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n1/32\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\npersonaggio n. 204\n1 volta · 1 parola\nShamino\n1 volta · 1 parola\nLe voci su di te\nShamino ti ha parlato dei fuochi fatui.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia. (in alternativa alla voce sopra: ne sentirai una sola)\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nMarney ascolta da te le ultime parole di suo padre.\nMarta si accorge che il fantasma non si fa più vedere.\nGideon capisce chi era il fantasma che Marta aveva visto.\nYorl viene a sapere chi aveva ucciso Quenton.\nTrenton scopre di aver cercato i colpevoli sbagliati.\nStivius, il testimone di quella notte, torna su ciò che aveva detto.\nDupre dice la sua sul gargoyle che viaggia con la compagnia.\nQuando il tuo karma scende sotto 40, Dupre se ne accorge.\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\nIolo si interessa alla lingua dei gargoyle che hai imparato.\nQuando il tuo karma scende sotto 40, Iolo ne sente cantare.\nChuckles vuole sapere com'è finita la caccia al suo indizio.\nQuando il tuo karma scende sotto 20, Chuckles ne fa una filastrocca.\nIl muro dei ritratti\n\nSpenti, i 186 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+   "traguardi": [
+    "traguardo da-sbloccare | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 0/15 Incontri",
+    "traguardo da-sbloccare | Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. 0/6 Incontri",
+    "traguardo da-sbloccare segreto | Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Virtù segreto",
+    "traguardo da-sbloccare segreto | Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Incontri segreto"
+   ]
+  },
+  "php": []
+ }
+}

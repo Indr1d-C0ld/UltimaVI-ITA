@@ -1,0 +1,73 @@
+## peer_scialuppa: Peer: compro una scialuppa (GIVE 149 con la qualita' L011[2] = 130) mentre Peer porta 149/3, 149/4, 149/130, 149/131; poi di nuovo «skif» e no
+   scenario scenari/peer_scialuppa.json
+### peer_scialuppa_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un uomo alto e muscoloso, con un largo sorriso.
+   | png: "Salve", dice, avvicinandosi con passo pesante e tendendovi una mano enorme.
+   | png: "Cosa posso fare per voi?"
+   | avatar: skif
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Peer si volta verso Sir Thomas. "L'atto di proprietà vi costa 30 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "Eccellente!" Intascato l'oro, Peer consegna a Sir Thomas l'atto di proprietà.
+   | png: "Buon vento, e tenete dritta la rotta."
+   | avatar: skif
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 
+   | png: "Un'imbarcazione migliore non la troverete mai."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: -30, 149/130 di 1: +1
+   nel salvataggio, attore 1: 149/130 88/1 x270; flag 0x00
+   nel salvataggio, attore 53: 149/3 149/4 149/131; flag 0x01
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 53, "a": 1, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "passato", "png": 53, "a": 1, "obj": 149, "q": 130, "qta": 1, "da": 53}
+
+## peer_tre_scialuppe: Peer: «skif» tre volte (le prime due si compra, la terza no); Peer porta 149/3, 149/4, 149/130, 149/131
+   scenario scenari/peer_scialuppa.json
+### peer_tre_scialuppe_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un uomo alto e muscoloso, con un largo sorriso.
+   | png: "Salve", dice, avvicinandosi con passo pesante e tendendovi una mano enorme.
+   | png: "Cosa posso fare per voi?"
+   | avatar: skif
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Peer si volta verso Sir Thomas. "L'atto di proprietà vi costa 30 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "Eccellente!" Intascato l'oro, Peer consegna a Sir Thomas l'atto di proprietà.
+   | png: "Buon vento, e tenete dritta la rotta."
+   | avatar: skif
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Peer si volta verso Sir Thomas. "L'atto di proprietà vi costa 30 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "Eccellente!" Intascato l'oro, Peer consegna a Sir Thomas l'atto di proprietà.
+   | png: "Buon vento, e tenete dritta la rotta."
+   | avatar: skif
+   | png: "Mi spiace, vi ho venduto la mia ultima scialuppa."
+   | avatar: bye
+   | png: "Alla prossima, amico." Torna al suo lavoro con passo pesante.
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: -60, 149/130 di 1: +1, 149/131 di 1: +1
+   nel salvataggio, attore 1: 149/131 149/130 88/0 x240; flag 0x00
+   nel salvataggio, attore 53: 149/3 149/4; flag 0x01
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 53, "a": 1, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "passato", "png": 53, "a": 1, "obj": 149, "q": 130, "qta": 1, "da": 53}
+   evento {"t": "scambio", "op": "tolto", "png": 53, "a": 1, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "passato", "png": 53, "a": 1, "obj": 149, "q": 131, "qta": 1, "da": 53}
+

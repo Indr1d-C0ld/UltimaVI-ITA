@@ -1,0 +1,597 @@
+{
+ "caso": "anya",
+ "descrizione": "Anya: la domanda delle razioni col nome prima",
+ "scenario": "f65/dialoghi-a/scenari/f65a_anya.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 77,
+ "pid_scummvm": 59777,
+ "pid_cronista": 59769,
+ "secondi_tasti": 32.4,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 381,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 382,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 382,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 381,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 381,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 381,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 382,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 382,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "15": "01"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    88,
+    0,
+    1
+   ],
+   -48
+  ],
+  [
+   [
+    129,
+    0,
+    1
+   ],
+   12
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "15": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    129,
+    0,
+    12,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    52,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "15": []
+ },
+ "tasti": [
+  "t",
+  "Left",
+  "Left",
+  "Return",
+  "sleep:2",
+  "avanti:3",
+  "type:razioni",
+  "Return",
+  "sleep:3",
+  "1",
+  "sleep:3",
+  "shot:domanda",
+  "type:12",
+  "sleep:1",
+  "shot:risposta",
+  "Return",
+  "sleep:2",
+  "avanti:3",
+  "type:ciao",
+  "Return",
+  "sleep:2",
+  "avanti:3",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 15
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 15,
+     "pos": 2809
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 15,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 48
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 15,
+     "a": 1,
+     "obj": 129,
+     "q": 0,
+     "qta": 12
+    },
+    1
+   ],
+   [
+    6,
+    "parola",
+    {
+     "png": 15,
+     "pos": 2825
+    },
+    1
+   ],
+   [
+    7,
+    "dialogo_fine",
+    {
+     "png": 15,
+     "domande": 2,
+     "parole": 2,
+     "sec": 27
+    },
+    1
+   ],
+   [
+    8,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 15,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una donna formosa, dall'aria laboriosa ma serena."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute a voi, milord: vi do il benvenuto alla Taverna del Cinghiale Blu. Siete qui per affari o per piacere?\"",
+      "evidenziate": [
+       "affari",
+       "piacere"
+      ]
+     },
+     {
+      "chi": "avatar",
+      "testo": "razioni",
+      "parola": "razioni",
+      "risposta": 1,
+      "chiavi": "razi,rati"
+     },
+     {
+      "chi": "narratore",
+      "testo": "1. Sir Thomas"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2. Dupre"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3. Shamino"
+     },
+     {
+      "chi": "narratore",
+      "testo": "4. Iolo"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chi di voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "1"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chiedo 4 monete d'oro per razione, Sir Thomas. Quante ne volete?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "12"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Anya consegna le razioni a Sir Thomas."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Posso fare altro per voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "ciao",
+      "parola": "ciao",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Beh, è ora che torni al lavoro. Piatti da lavare, cibo da cucinare, bevande da servire...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Grazie di avermi rallegrato la giornata con la vostra conversazione. Tornate a trovarmi.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "incontro",
+    "Conosci Anya a Britain.",
+    "15"
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "acquisti",
+    "15",
+    "129",
+    1,
+    48.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "15",
+    "129",
+    1,
+    12.0
+   ],
+   [
+    1,
+    "oro_speso",
+    "15",
+    "1",
+    1,
+    48.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

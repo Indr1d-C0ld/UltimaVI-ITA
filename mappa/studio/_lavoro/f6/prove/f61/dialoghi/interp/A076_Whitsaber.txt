@@ -1,0 +1,45 @@
+mod/converse/A076_Whitsaber.u6s: Whitsaber (PNG 76) - modificato, 3046 byte di listato
+mondi provati (21, 0.5 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 18 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 18 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 37 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 21 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 37 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 18 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0, karma 75, lavoro 144 (lavora); 31 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:2, karma 75, lavoro 144 (lavora); 43 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:3, karma 75, lavoro 144 (lavora); 31 stati
+  bit_4          compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:4, karma 75, lavoro 144 (lavora); 37 stati
+  dopo1          con i bit di ricco dopo --risposte name,sand,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0+2, karma 75, lavoro 144 (lavora); 32 stati
+  dopo2          con i bit di ricco dopo --risposte sand,y,map,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:2+3, karma 75, lavoro 144 (lavora); 27 stati
+  dopo3          con i bit di ricco dopo --risposte name,sand,y,map,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0+2+3, karma 75, lavoro 144 (lavora); 21 stati
+  dopo4          con i bit di bit_3 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0+3, karma 75, lavoro 144 (lavora); 27 stati
+  dopo5          con i bit di bit_4 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0+4, karma 75, lavoro 144 (lavora); 31 stati
+  dopo6          con i bit di bit_4 dopo --risposte sand,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:2+4, karma 75, lavoro 144 (lavora); 43 stati
+  dopo7          con i bit di bit_4 dopo --risposte name,sand,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:0+2+4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo8          con i bit di bit_4 dopo --risposte sand,y,map,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:2+3+4, karma 75, lavoro 144 (lavora); 27 stati
+
+Oggetti e oro tolti
+  riga  186  Runa dell'Onore (247) x 1 da Avatar, Dupre
+             tutti i mondi tranne base, solo, poco_peso; es. --risposte rune,y
+
+GIVE (da chi a chi)
+  riga  146  pezzo di mappa (401): Whitsaber -> Avatar
+             tutti i mondi tranne bit_propri, bit_3, dopo2, dopo3, dopo4, dopo8; es. --risposte map,y
+
+Bit di dialogo
+  riga   44  SETF Whitsaber (76) bit 0
+             tutti i mondi; es. --risposte name
+  riga  112  SETF Whitsaber (76) bit 2
+             tutti i mondi; es. --risposte sand,y
+  riga  147  SETF Whitsaber (76) bit 3
+             tutti i mondi tranne bit_propri, bit_3, dopo2, dopo3, dopo4, dopo8; es. --risposte map,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  195  ADDKARMA +5: mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 189-215  He takes the rune with a little bow. "Thou hast done the honorable thi

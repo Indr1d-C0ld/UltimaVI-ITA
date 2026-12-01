@@ -1,0 +1,13 @@
+{
+ "descrizione": "Skara Brae dopo Quenton (come skara_brae_quenton), alle 10 nella piazza, con Marney accanto alla compagnia e la Runa della Spiritualita' (248) all'Avatar",
+ "per": [
+  "F6.3, sito e cronista: Marney dice R17 (la runa) alla prima visita e R18 (le ultime parole del padre) alla seconda, nella ScummVM col cronista vero; due voci di Marney nella scheda (f6/prove/f63/sito/LEGGIMI.txt)"
+ ],
+ "note": "Da banco/scenari/skara_brae_quenton.json (bit 0 e 5 di Quenton e di Michael); Marney a due caselle, la runa 248 unica nello zaino dell'Avatar.",
+ "ora": "10:00",
+ "compagnia": {"pos": [85, 513, 0]},
+ "bit": {"Quenton": [0, 5], "Michael": [0, 5]},
+ "png": [{"attore": "Marney", "vicino": [0, 2], "lavoro": 0}],
+ "oggetti": [{"obj": 248, "a": "Avatar", "dove": "zaino", "unico": true}],
+ "prova": {"schermate": []}
+}

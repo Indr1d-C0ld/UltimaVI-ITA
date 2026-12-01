@@ -1,0 +1,50 @@
+Messaggi di caricamento in italiano (aperto dello slot della F6.0b, PROGETTO_F6.md §3.10) - prove dell'8/10/2026
+
+La correzione: scummvm-it/engines/engine.cpp usa getTranslatedDesc() al posto di getDesc() in
+openMainMenuDialog (il «Carica» del menu di ScummVM, Ctrl+F5; :752-763), loadGameDialog (il «Carica
+partita» del menu di Nuvie; :967-973) e, per simmetria, saveGameDialog (:1000-1006). E' quello che fa
+gia' la finestra d'errore del launcher (gui/error.cpp:36). Nessuna stringa nuova: le traduzioni sono
+quelle di ScummVM (po/it_IT.po:3112-3113 «Il percorso non esiste», in gui/themes/translations.dat),
+quindi scummvm_extra.po e le tabelle u6it_*.tab non cambiano.
+Gli altri motori: con l'interfaccia in inglese _() restituisce il testo com'e', quindi il messaggio e'
+identico a prima; in un'altra lingua si traduce il nome dell'errore e, se coincide con una voce, il
+dettaglio (common/error.cpp:96-102). Nessun avviso nuovo (engine.cpp compilato con le opzioni di make,
+prima e dopo: zero avvisi).
+
+Strumenti:
+  ../../slot/avvia.sh con SCRATCH=<cartella in scratch> e SVM=<copia del binario in scratch>
+  t.sh        tasti e clic alla finestra visibile su :76 (Ctrl+F5 arriva solo con keydown/keyup veri,
+              senza --window: xdotool windowfocus, keydown ctrl+F5, keyup ctrl+F5)
+  prima.sh SCRATCH   SCRATCH/scummvm_prima: lo stesso binario con engine.cpp di v2.9.0, per il confronto.
+              ATTENZIONE: la regola del link di ScummVM comincia con «+» (Makefile.common:132) e make la
+              esegue anche con -n: «make -n -W engines/engine.cpp» rilinka scummvm-it/scummvm. prima.sh
+              passa LD="echo g++" e non lo tocca. (In questa prova due «make -n» l'hanno rilinkato dagli
+              stessi oggetti: binario identico, e' cambiata solo la data del file.)
+
+Partita di prova: banco.py genera karma_50 (scenario del banco), in due copie di build/ul6; in
+gioco_cli_* senza OBJLIST, in gioco_menu_* completa, poi OBJLIST spostato via a partita aperta.
+
+Esiti (schermate in schermate/; «dopo» = scummvm-it/scummvm, «prima» = prima.sh):
+  A_cli_manca_objlist   dopo, --save-slot=1 senza OBJLIST: «Il percorso non esiste (Salvataggio
+                        Originale: SAVEGAME/OBJLIST)»; OK, uscita 0. Senza mondo il motore si chiude,
+                        non cade (come nella F6.0b, loadWithMessage in nuvie.cpp)
+  Z_prima_cli           prima, stessa prova: identica (quella strada era gia' italiana dalla F6.0b)
+  D_scelta              Esc > Carica partita: la scelta con «1. Salvataggio Originale»
+  E_carica_errore       dopo, slot 1 senza OBJLIST: «Il percorso non esiste (Salvataggio Originale:
+                        SAVEGAME/OBJLIST)»
+  Z_prima_carica_errore prima, stessa prova: «Path does not exist (Salvataggio Originale: ...)»
+  G_gioco_continua      dopo OK il mondo e' com'era e la compagnia si muove (tre passi a sud)
+  H_gmm, J_gmm_errore   Ctrl+F5 > Carica > slot 1: «Caricamento salvataggio non riuscito (Il percorso
+                        non esiste (Salvataggio Originale: SAVEGAME/OBJLIST)). Consultare il file README...»
+  Z_prima_gmm_errore    prima: «Caricamento salvataggio non riuscito (Path does not exist (...)). ...»
+  K_dopo_gmm            dopo OK il gioco continua (un passo a nord)
+  L_ricarica_ok         OBJLIST rimesso, Esc > Carica partita > slot 1: «Partita caricata», compagnia
+                        tornata al posto del salvataggio
+
+saveGameDialog non si puo' provare con Nuvie: SaveGame::save restituisce sempre true
+(save/save_game.cpp:429-467), e se openForSaving fallisse NuvieIOFileWrite::open si fermerebbe su
+assert(_saveFile) (files/nuvie_io_file.cpp:169-170; letto nel codice, non provato).
+
+La patch: tools/scummvm-it.patch = git diff v2.9.0 (cmp identici); su un albero pulito (git archive v2.9.0
+engines devtools/create_ultima) git apply --check passa e, applicata, i 90 file sono uguali a scummvm-it
+(i due avvisi di spazi bianchi sono di due righe Lua di prima).

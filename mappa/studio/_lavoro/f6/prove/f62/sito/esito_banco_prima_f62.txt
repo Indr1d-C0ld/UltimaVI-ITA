@@ -1,0 +1,104 @@
+cronista: /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/prima/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/prima/album.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/prima/catalogo.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/prima/indizi.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/prima/traguardi_generali.json
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/sito/banco_cronista_78v3qhiy
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.1 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.0 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.1 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.0 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.6 s)
+F6.1      passi_che_chiedono_posseduti   OK  (4 controlli, 0.0 s)
+F6.1      rune_in_momenti_diversi        OK  (8 controlli, 0.0 s)
+F6.1      partita_di_prima               OK  (7 controlli, 0.0 s)
+F6.1      rune_nel_dos                   OK  (3 controlli, 0.1 s)
+F6.1      rune_riportate_fra_due_salvataggi OK  (10 controlli, 0.0 s)
+F6.1      runa_onore_senza_salvataggio   OK  (11 controlli, 0.1 s)
+F6.1      rune_nelle_partite_unite       OK  (3 controlli, 0.0 s)
+F6.1      rune_dopo_la_divisione         OK  (3 controlli, 0.0 s)
+F6.1      il_silenzio_di_matt            OK  (12 controlli, 0.1 s)
+F6.1      le_rune_restituite             OK  (8 controlli, 0.0 s)
+F6.1      dati_del_catalogo              OK  (34 controlli, 0.0 s)
+F6.1      dati_degli_indizi              OK  (101 controlli, 0.0 s)
+F6.1      bit_accesi_dai_listati         NON TORNA  (26 controlli, 0.0 s)
+    NO  silenzio_matt/promessa: la fonte cita la riga del SETF 15/1 ([('mod/converse/A015_Anya.u6s', 201)])
+    NO  silenzio_matt/grazie: la fonte cita la riga del SETF 15/4 ([('mod/converse/A015_Anya.u6s', 494)])
+F6.1      fonti_che_esistono             OK  (117 controlli, 0.0 s)
+F6.2      reazione_una_volta             NON TORNA  (5 controlli, 0.0 s)
+    NO  la riga di R02: [] (atteso [('reazione', 'Lord British sa che parli la lingua dei gargoyle.', 'R02')])
+    NO  col posto dell'Avatar: None (atteso (310, 350, 0))
+    NO  memoria 'reazioni': None (atteso ['R02'])
+    NO  col bit ancora acceso, nessuna seconda riga: 0 (atteso 1)
+F6.2      reazione_nel_dos               NON TORNA  (2 controlli, 0.0 s)
+    NO  la riga di R12 dal ponte originale: [] (atteso [('reazione', 'Nomaan riconosce la Runa del Valore che il ratto gli aveva portato via.', 'R12')])
+F6.2      reazioni_senza_riga            NON TORNA  (3 controlli, 0.0 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1434, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1092, in reazioni_senza_riga
+            e.uguale(c.mem['reazioni'], ['R01'], 'primo stato: la memoria la ricorda')
+                     ~~~~~^^^^^^^^^^^^
+        KeyError: 'reazioni'
+        
+F6.2      karma_che_si_riaccende         NON TORNA  (5 controlli, 0.1 s)
+    NO  una riga sola per R03: [] (atteso [('reazione', 'Lord British ti rimprovera: a corte giungono voci sulle tue azioni.', 'R03')])
+    NO  Le malelingue
+    NO  una riga di Le malelingue, senza «già compiuto»: []
+F6.2      anya_permesso_o_bugia          NON TORNA  (3 controlli, 0.0 s)
+    NO  la bugia: R10: [] (atteso [('reazione', 'Anya sa della bugia che hai detto ad Ariana.', 'R10')])
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1434, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1143, in anya_permesso_o_bugia
+            e.uguale(c.mem['reazioni'], ['R10'], 'col bit 5 di Ariana spento a mano R09 non arriva')
+                     ~~~~~^^^^^^^^^^^^
+        KeyError: 'reazioni'
+        
+F6.2      traguardi_delle_reazioni       NON TORNA  (1 controlli, 0.0 s)
+    NO  Sulla bocca di tutti e Un gargoyle a corte nel catalogo
+F6.2      reazioni_divise_e_unite        NON TORNA  (2 controlli, 1.2 s)
+    NO  la riga di R08
+F6.2      reazione_nel_diario_in_gioco   NON TORNA  (2 controlli, 0.0 s)
+    NO  nel diario in gioco: 'Aganar apprende da te la morte di Beyvin.'
+F6.2      sito_senza_reazioni            NON TORNA  (1 controlli, 0.0 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1434, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1256, in sito_senza_reazioni
+            e.uguale(c.reazioni, [], 'nessuna reazione caricata')
+                     ^^^^^^^^^^
+        AttributeError: 'Cronista' object has no attribute 'reazioni'
+        
+F6.2      dati_delle_reazioni            OK  (159 controlli, 0.0 s)
+F6.2      dati_dei_traguardi_e_dell_indizio NON TORNA  (6 controlli, 0.0 s)
+    NO  sulla_bocca_di_tutti nel catalogo
+    NO  le_malelingue nel catalogo
+    NO  un_gargoyle_a_corte nel catalogo
+    NO  dopo in_buone_mani, in ordine: ['parola_di_pirata', 'elad_bugia', 'pace_quenton'] (atteso ['sulla_bocca_di_tutti', 'le_malelingue', 'un_gargoyle_a_corte'])
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1434, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 1363, in dati_dei_traguardi_e_dell_indizio
+            e.uguale(titoli.count(t[tid]['titolo'].lower()), 1, '%s: titolo unico' % tid)
+                                  ~^^^^^
+        KeyError: 'sulla_bocca_di_tutti'
+        
+F6.2      album_senza_i_bit_delle_reazioni OK  (19 controlli, 0.0 s)
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      13 prove su 14, 345 controlli su 347
+F6.2      2 prove su 12, 188 controlli su 208

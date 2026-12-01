@@ -1,0 +1,23 @@
+F6.6, chiusura (14/10/2026). Materiale privato come il resto di prove/. Niente commit; non toccati i listati,
+build/ul6, i salvataggi veri, il sito pubblicato (/data/html/u6mappa, solo confrontato in sola lettura), la
+configurazione di ScummVM e i file della F6.7.
+
+prima/                         i file di questa chiusura com'erano prima (botteghe.json, botteghe_correzioni.json e i
+                               quattro documenti: PROGETTO_F6.md, mappa/LEGGIMI.md, tools/README.md, bug_originali.md)
+rigenera_senza_cache.log       genera_botteghe.py --senza-cache --uscita (scratch): 161 s, identico al byte al file del sito
+esito_controlla.txt            genera_botteghe.py --controlla: tutto torna (83 botteghe, 450 voci), uscita 0
+esito_controlla_traguardi.txt  controlla_traguardi.py: tutto torna (257, 57 segreti)
+test_u6interp.log              tools/test_u6interp.py: 84 prove su 84, i 270 listati girano
+esito_banco_cronista.txt       banco_cronista.py --radice (scratch): tutto verde tranne F6.5 righe_motori_allineate
+                               (motori.json e le righe di scummvm-it: F6.7); F6.6 4 prove su 4, 131 controlli
+esito_col_reale.txt / .json    ../pagine/col_pagine.py --dati reale: 59 su 59 (php 8897, CDP 9497)
+esito_col_spoiler.txt / .json  ../pagine/col_pagine.py --dati spoiler: 71 su 71
+esito_node.txt                 ../pagine/botteghe_node.js sui dati veri: 18 su 18
+prova_sito.py, prova_sito.txt  gli strumenti dei collaudi tali e quali (../col-pagine/cv.py, spoiler_libro.py, popup.py;
+                               ../fix-generatore/verifica_pagine.py) su una copia del sito (php 127.0.0.1:8993, CDP 9593):
+                               verifica_pagine tutto torna; popup di Anya e Dr Cat giusti, console pulita; spoiler_libro
+                               segnala solo «Armageddon» (la frase breve «Nessun mago vende Aiuto né Armageddon») e «Nim»
+                               (il gioco delle perle, che Dr Cat chiama cosi' alla prima «sfida»): non sono difetti
+esiti_pagine.json              gli esiti di verifica_pagine.py
+
+Le copie del sito, php e chromium stavano nello scratch della sessione; tutti i processi sono chiusi per PID.

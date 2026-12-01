@@ -1,0 +1,38 @@
+{
+ "descrizione": "Tiberius: l'Avatar ferito con 29 monete (meno delle 30 della cura), karma 81: cura gratis?",
+ "note": "mod/converse/A026_Tiberius.u6s:186-218: OBJCOUNT del ferito < 30 -> L007, karma >= 40 -> cura senza pagare. Il listino dice «gratis a chi non ha monete».",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.6, collaudo del listino (col-listino): una voce di web/dati/botteghe.json confrontata col gioco"
+ ],
+ "png": [
+  {
+   "attore": "Tiberius",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "pf": {
+  "Avatar": 10
+ },
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 29,
+   "dove": "zaino"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "descrizione": "Collaudo ScummVM F6.4, i passi «conosciuto» di Lazeena e Karina: alle 12 nella sala del trono, accanto alla compagnia Lazeena (mai incontrata, 0x00) e Karina (mai incontrata, 0x00); Artegal ha gia' mandato il messaggio (0x03), Penumbra ha gia' affidato il saluto (0x11)",
+ "per": [
+  "F6.4: chiudere «La Colomba di Cove» e «Le due sorelle» senza chiedere il nome a Lazeena e a Karina (i loro bit 0 si accendono solo alla parola «nome»: src/converse/A019_Lazeena.u6s, mod :30; mod/converse/B035_Karina.u6s:89), e guardare missioni, passi e traguardi nel cronista e nel Diario"
+ ],
+ "note": "Come f64b_a_runa (f6/prove/f64/dialoghi-b/scenari/), con i bit di Artegal e di Penumbra gia' accesi: le battute di chiusura di Lazeena (arte) e di Karina (penumbra, si') vengono dal vivo.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Lazeena": "0x00", "Artegal": "0x03", "Karina": "0x00", "Penumbra": "0x11"},
+ "png": [{"attore": "Lazeena", "vicino": [-2, 0]}, {"attore": "Karina", "vicino": [2, 0]}],
+ "prova": {"schermate": []}
+}

@@ -1,0 +1,57 @@
+F6.6, CORREZIONE «TRAGUARDI» DOPO IL COLLAUDO (9/10/2026, sera)
+I tre difetti del collaudo dei traguardi delle botteghe (f6/prove/f66/col-traguardi/), verificati e trattati.
+
+1. «Lo sconto dei soci» scattava senza sconto, e insieme a «Collega di gilda» (VERO, corretto)
+   Prima: tutte[flag 115/7, acquisti/115], solo ScummVM, gruppo 5. 'tutte' non guarda l'ordine e 'acquisti' non
+   distingue il prezzo: una torcia a 5 monete (prezzo pieno, L013) comprata prima della gilda, poi il bit, e il
+   traguardo scattava insieme a collega_di_gilda del catalogo, con un titolo che prometteva uno sconto mai avuto.
+   Riprodotto col banco del cronista (botteghe_in_scummvm, prima della correzione) e con la stessa partita del
+   verificatore. Scelta: la strada (1) del verificatore, cioe' la D41 (a) come decisa (PROGETTO_F6.md:1785: «ripete il
+   passo gilda_ladri/membro del catalogo: va bene»): il solo bit 7 di Budo, DOS+SVM, gruppo 1, spoiler 1, descrizione
+   «Entra nella gilda dei ladri: da socio, Budo ti fa lo sconto su tutte le sue merci.». La ripetizione di
+   collega_di_gilda resta, ed e' quella che la D41 (a) accetta; la strada (2) (tenere l'acquisto e cambiare titolo) e'
+   l'alternativa da proporre all'utente se la ripetizione non gli va.
+   File: traguardi_f66.py (poi --scrivi), traguardi_nuovi.json (cambia solo quella voce), controlla_traguardi.py
+   (MOTORI DOS+SVM 123 e SVM 75, GRUPPI 1:97 e 5:84), traguardi_verificati.md (nota d'apertura, §7.1 elenco e riga,
+   §12.1, §12.3, §12.4), banco_cronista.py (TRAGUARDI_F66, l'unico doppione ammesso, Budo e lo sconto nel listato, le
+   due partite), f66/traguardi/col_traguardi_f66.py e LEGGIMI.txt, esito_verifica.txt rifatto.
+
+2. Il 248 in tre testi (VERO, corretto dove e' dell'area)
+   mappa/LEGGIMI.md:118 ora dice «i 248 traguardi nuovi (257 dalla F6.6, con i nove delle botteghe)». Restano, perche'
+   non sono file di quest'area: mappa/web/assets/traguardi.js:2 e mappa/strumenti/estrai_grafica.py:963 (commenti).
+
+3. Banco non del tutto verde: F6.5 righe_motori_allineate (VERO, non della F6.6)
+   actor.cpp della F6.7 cambiato alle 22:26: inventory_del_object a :845 e Actor::resurrect a :1593, motori.json cita
+   ancora :841 e :1550. Nessun file toccato: lo allinea la F6.7 con righe_motori_f65.py --scrivi, genera_manuale.py.
+
+Strumenti ed esiti (qui)
+  prova_sconto.py                 Budo (src/converse/B016_Budo.u6s) con tools/u6interp.py, senza e col bit 7: prezzi
+                                  pagati per le otto merci. Esito esito_sconto.txt: senza bit 5,5,7,15,10,5,20,40 (L013),
+                                  col bit 3,3,5,9,6,3,12,24 (L014). Il titolo dice il vero.
+  col_pagina_fix.py               copia di col-traguardi/col_pagina.py del verificatore, con porte sue (php 8977 e 8978,
+                                  CDP 9577) e le attese nuove (ScummVM: socio con collega; originale: socio scatta). Uso:
+                                  python3 col_pagina_fix.py SCRATCH. Esito esito_pagina_fix.txt: 706 su 706.
+  esito_pagina_originale.txt      lo script del verificatore cosi' com'e': 703 su 704, l'unico NO e' «originale: nessuno dei
+                                  nove sbloccato ['socio_della_gilda']», che ora e' voluto.
+  esito_controllo.txt             controlla_traguardi.py: «tutto torna».
+  esito_verifica.txt              verifica_condizioni.py -v: 32 su 32 (Budo non ha piu' una metrica).
+  esito_banco_f66.txt             gruppo F6.6 del banco: 4 prove su 4, 131 controlli su 131.
+  esito_banco_f66_json_vecchio.txt  lo stesso gruppo col traguardi_nuovi.json di prima (--sovrapponi): 124 su 128, i
+                                  NO sono quelli di socio_della_gilda.
+  esito_banco.txt                 banco completo: tutto verde tranne F6.5 righe_motori_allineate (difetto 3).
+  prima/                          i file come erano prima di questa correzione.
+
+RIPRESA (14/10/2026): il tentativo del 9/10 si era fermato dopo aver scritto tutti i file (nessuna modifica a meta').
+Rifatte le verifiche sui file di oggi, nessun file del progetto toccato di nuovo; esiti in ripresa_14ott/:
+  esito_controllo.txt                controlla_traguardi.py: «tutto torna» (257, 57 segreti; 1:97 5:84; DOS+SVM 123, SVM 75).
+  esito_banco.txt                    banco completo: tutto verde tranne F6.5 righe_motori_allineate (difetto 3, della F6.7);
+                                     F6.6 4 prove su 4, 131 controlli su 131.
+  esito_banco_f66_json_vecchio.txt   gruppo F6.6 col JSON di prima della correzione: 125 su 129, i NO su socio_della_gilda.
+  esito_pagina_originale.txt         col-traguardi/col_pagina.py cosi' com'e': 703 su 704, solo «originale: nessuno dei nove
+                                     sbloccato ['socio_della_gilda']», ora voluto.
+  esito_pagina_fix.txt               col_pagina_fix.py: 706 su 706.
+  esito_col_traguardi_f66.txt        f66/traguardi/col_traguardi_f66.py: 140 su 140.
+  esito_sconto.txt                   prova_sconto.py: L013 senza il bit, L014 col bit, per le otto merci.
+  esito_verifica.txt                 verifica_condizioni.py -v: uguale a quello del 9/10 (32 su 32).
+  motori_righe_f65_su_copia.diff     righe_motori_f65.py --scrivi su una COPIA di motori.json: cambiano solo
+                                     actor.cpp:841->845 (due righe) e :1550->1593. motori.json vero non toccato.

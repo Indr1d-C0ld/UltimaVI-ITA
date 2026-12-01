@@ -1,0 +1,32 @@
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84) - modificato, 4271 byte di listato
+mondi provati (13, 3.5 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 101 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 101 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 105 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 161 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 101 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 59 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 101 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 101 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 73 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 84:0, karma 75, lavoro 144 (lavora); 101 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 84:1, karma 75, lavoro 144 (lavora); 101 stati
+  bit_90_5       compagnia 1,2, oro 5000, tutti gli oggetti, bit 90:5, karma 75, lavoro 144 (lavora); 101 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 84:0+1,90:5, karma 75, lavoro 144 (lavora); 101 stati
+
+Oggetti e oro tolti
+  riga  279  moneta d'oro (88) x 10/20/30/40/100 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero; es. --risposte buy,1,y
+
+Oggetti e oro dati
+  riga  280  vino (115) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero; es. --risposte buy,1,y
+
+Bit di dialogo
+  riga   25  SETF Stivius (84) bit 0
+             tutti i mondi tranne bit_propri, bit_0, dopo1; es. --risposte (subito)
+  riga   36  SETF Stivius (84) bit 1
+             bit_altri, bit_90_5; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

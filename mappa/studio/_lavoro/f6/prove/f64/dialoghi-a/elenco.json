@@ -1,0 +1,678 @@
+{
+ "descrizione": "F6.4, dialoghi prima meta': i tre fili scritti nei listati di mod/converse e in traduzione/dialoghi.po (la colomba di Cove, 'Troppo tardi?', l'obolo a Heftimus), per l'agente SITO: missioni e passi del catalogo, indizi, traguardi ('Fili ricuciti', 'Un cuore grande'), righe del cronista. Le righe dei listati e del .po sono quelle di oggi: si rifa' con f6/prove/f64/dialoghi-a/elenco_f64a.py.",
+ "regole": "Karma nuovo una volta sola, dietro un bit che non si spegne (PROGETTO_F6.md par. 2.2, regola 4); nessun karma tolto; oro dall'Avatar; nessun oggetto preso; parole chiave nuove di 4 lettere; niente IF annidati; nessuno spoiler: le battute nuove escono solo a impresa fatta. In tutto questi tre fili danno 12 punti (+5 Lazeena, +5 Fabbricante, +2 Heftimus).",
+ "misure_nota": "byte di listato decompresso, prima e dopo, con f6/prove/builder/misura.py su una build --out (limite DOS 10239, avviso 9700); totale dei 200 dialoghi 557899 -> 560224 con i soli listati di questo lavoro",
+ "fili": [
+  {
+   "id": "colomba_cove",
+   "titolo": "La colomba di Cove",
+   "progetto": "mappa/studio/PROGETTO_F6.md par. 3.4 (riga della tabella e precisazione \"Artegal parla, nell'originale\"); D20 (a), D23 (a); scheda in mappa/studio/_lavoro/f6/fili.md par. 4.1; correzione M2 della revisione (par. 8.1; f6/critica_fedelta.md \"M2\" e par. 5)",
+   "in_breve": "Lazeena, la cantastorie di Britain, canta del suo Artagel partito per il Santuario della Compassione e mai tornato; lui e' Artegal, ferito e senza nome in un letto di Cove. Sentito il nome di Lazeena, Artegal ha un attimo di lucidita' e manda a dire che e' vivo; l'Avatar lo racconta a Lazeena, che canta una strofa di sollievo. Sasha, l'infermiera, indica il letto.",
+   "listati": [
+    "mod/converse/B024_Artegal.u6s",
+    "mod/converse/A019_Lazeena.u6s",
+    "mod/converse/B027_Sasha.u6s"
+   ],
+   "png": {
+    "19": "Lazeena (Britain, Taverna del Cinghiale Blu dalle 10 alle 22)",
+    "123": "Artegal (Cove, letto a 570,364; tipo \"persona che dorme\" finche' non si sa il nome)",
+    "126": "Sasha (Cove, infermeria, dalle 7 alle 20)"
+   },
+   "bit": [
+    {
+     "npc": 123,
+     "png": "Artegal",
+     "bit": 0,
+     "significato": "conosciuto: da qui il nome compare sullo schermo (\"Parla-Artegal\" invece di \"persona che dorme\")",
+     "stato_di": "giocatore",
+     "acceso": "mod/converse/B024_Artegal.u6s:45"
+    },
+    {
+     "npc": 123,
+     "png": "Artegal",
+     "bit": 1,
+     "significato": "ha mandato il messaggio a Lazeena (attimo di lucidita')",
+     "stato_di": "mondo",
+     "acceso": "mod/converse/B024_Artegal.u6s:46"
+    },
+    {
+     "npc": 19,
+     "png": "Lazeena",
+     "bit": 1,
+     "significato": "ha saputo che Artegal e' vivo e ha cantato la strofa di sollievo; il karma e' dato",
+     "stato_di": "mondo (Lazeena sa che Artegal vive) e giocatore (karma)",
+     "acceso": "mod/converse/A019_Lazeena.u6s:121"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 123,
+     "bit": 1,
+     "da": "mod/converse/A019_Lazeena.u6s:62"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 5,
+     "una_volta": "dietro il bit 1 di Lazeena",
+     "dove": "mod/converse/A019_Lazeena.u6s:120",
+     "quando": "la strofa di sollievo (Lazeena, a \"arte\"/\"arta\", con il bit 1 di Artegal)"
+    }
+   ],
+   "chiavi": [
+    {
+     "listato": "B024_Artegal",
+     "en": "laze,dove",
+     "it": "laze,colo,dove",
+     "nuove": true,
+     "nota": "il nome di lei e la sua Colomba; nessuna chiave di Artegal prima (solo bye e *)"
+    },
+    {
+     "listato": "A019_Lazeena",
+     "en": "arta",
+     "it": "arte,arta",
+     "nuove": false,
+     "nota": "la chiave originale di Lazeena; nella canzone inglese @Artagel, in quella italiana @Artegal"
+    },
+    {
+     "listato": "B027_Sasha",
+     "en": "arta,arte,laze",
+     "it": "arte,arta,laze",
+     "nuove": true,
+     "nota": "facoltativa"
+    }
+   ],
+   "condizioni": [
+    "Artegal, a laze/colo/dove: la prima volta (proprio bit 1 spento) la lucidita' e i bit 0 e 1; poi un mormorio. Non guarisce: per Sasha servira' il tempo.",
+    "Lazeena, a arte/arta: con il proprio bit 1 la riga dopo; altrimenti, con il bit 1 di Artegal, il racconto, la strofa, +5 e il bit 1; altrimenti la risposta originale (\"Egli e' un guaritore, sapete\").",
+    "Sasha, a arte/arta/laze: sempre la stessa riga, non legge ne' accende bit."
+   ],
+   "condizioni_listato": [
+    "A019_Lazeena: IF d3:235 d3:1 FLAG EVAL -> riga dopo, poi IF d3:123 d3:1 FLAG EVAL -> L100 (la strofa)",
+    "B024_Artegal: IF d3:235 d3:1 FLAG EVAL -> mormorio; altrimenti SETF 0, SETF 1"
+   ],
+   "battute": [
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:21",
+     "quando": "parole chiave nuove di Artegal",
+     "en": "laze,dove",
+     "it": "laze,colo,dove",
+     "po": "traduzione/dialoghi.po:35076"
+    },
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:38",
+     "quando": "Artegal, la prima volta",
+     "en": "His eyes clear for a moment.",
+     "it": "Per un istante gli occhi gli si schiariscono.",
+     "po": "traduzione/dialoghi.po:35096"
+    },
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:40",
+     "quando": "Artegal, la prima volta",
+     "en": "\n\n\"Lazeena... my Dove... She waits for me in Britain.\"",
+     "it": "\n\n\"Lazeena... la mia Colomba... Mi aspetta a Britain.\"",
+     "po": "traduzione/dialoghi.po:35101"
+    },
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:42",
+     "quando": "Artegal, la prima volta",
+     "en": "\n\n\"Tell her Artegal lives. Tell her I will come home...\"",
+     "it": "\n\n\"Ditele che Artegal è vivo. Ditele che tornerò a casa...\"",
+     "po": "traduzione/dialoghi.po:35106"
+    },
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:44",
+     "quando": "Artegal, la prima volta",
+     "en": "\n\nThen the pain takes him again.",
+     "it": "\n\nPoi il dolore se lo riprende.",
+     "po": "traduzione/dialoghi.po:35111"
+    },
+    {
+     "listato": "mod/converse/B024_Artegal.u6s:35",
+     "quando": "Artegal, le volte dopo",
+     "en": "\"Tell my Dove...\" he murmurs.",
+     "it": "\"Dite alla mia Colomba...\" mormora.",
+     "po": "traduzione/dialoghi.po:35091"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:113",
+     "quando": "Lazeena, la strofa",
+     "en": "You tell her of the scarred man in Cove who spoke her name.",
+     "it": "Le raccontate dell'uomo coperto di cicatrici che a Cove ha pronunciato il suo nome.",
+     "po": "traduzione/dialoghi.po:4783"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:115",
+     "quando": "Lazeena, la strofa",
+     "en": "\n\nShe sings.\n\n\"He lives! In Cove he lies, by his wounds laid low, ",
+     "it": "\n\nCanta.\n\n\"Vive! A Cove giace, dal dolore piegato, ",
+     "po": "traduzione/dialoghi.po:4788"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:117",
+     "quando": "Lazeena, la strofa",
+     "en": "yet home to his Dove he'll come, this I know.\"",
+     "it": "ma un mattino alla sua Colomba sarà ridato.\"",
+     "po": "traduzione/dialoghi.po:4793"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:119",
+     "quando": "Lazeena, la strofa (poi +5)",
+     "en": "\n\n\"Thou hast given me back my song.\"",
+     "it": "\n\n\"Mi avete ridato la mia canzone.\"",
+     "po": "traduzione/dialoghi.po:4798"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:125",
+     "quando": "Lazeena, le volte dopo",
+     "en": "She smiles. \"When his wounds have healed he'll come home to me, ",
+     "it": "Sorride. \"Guarite le ferite, a casa tornerà, ",
+     "po": "traduzione/dialoghi.po:4803"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:127",
+     "quando": "Lazeena, le volte dopo",
+     "en": "and together again we shall sing, thou'lt see.\"",
+     "it": "e insieme a me di nuovo canterà.\"",
+     "po": "traduzione/dialoghi.po:4808"
+    },
+    {
+     "listato": "mod/converse/A019_Lazeena.u6s:65",
+     "quando": "Lazeena, prima del messaggio (originale)",
+     "en": "\"He is a healer, you see.\"",
+     "it": "\"Egli è un guaritore, sapete.\"",
+     "po": "traduzione/dialoghi.po:4673",
+     "originale": true
+    },
+    {
+     "listato": "mod/converse/B027_Sasha.u6s:72",
+     "quando": "parole chiave nuove di Sasha",
+     "en": "arta,arte,laze",
+     "it": "arte,arta,laze",
+     "po": "traduzione/dialoghi.po:35443"
+    },
+    {
+     "listato": "mod/converse/B027_Sasha.u6s:74",
+     "quando": "Sasha",
+     "en": "Sasha nods toward the scarred man.",
+     "it": "Sasha indica con un cenno l'uomo coperto di cicatrici.",
+     "po": "traduzione/dialoghi.po:35448"
+    },
+    {
+     "listato": "mod/converse/B027_Sasha.u6s:76",
+     "quando": "Sasha",
+     "en": "\n\n\"In his pain he calls a woman's name... Lazeena, I think.\"",
+     "it": "\n\n\"Nel dolore chiama il nome di una donna... Lazeena, mi pare.\"",
+     "po": "traduzione/dialoghi.po:35453"
+    }
+   ],
+   "passi_proposti": [
+    {
+     "id": "lazeena",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 19,
+      "bit": 0
+     },
+     "nota": "conoscere Lazeena (chiederle il nome); oppure nessun passo d'apertura: la canzone (rima) non accende bit"
+    },
+    {
+     "id": "artegal",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 123,
+      "bit": 1
+     },
+     "nota": "Artegal manda il messaggio (accende anche il bit 0)"
+    },
+    {
+     "id": "sollievo",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 19,
+      "bit": 1
+     },
+     "nota": "la strofa di Lazeena, +5 di karma (chiude il filo)"
+    }
+   ],
+   "note_indizi": [
+    "Senza spoiler: Lazeena, a Britain, canta di un Artagel partito per il Santuario della Compassione; dei superstiti di quella spedizione giacciono feriti a Cove (lo dicono Geoffrey e Sasha nell'originale).",
+    "A meta': a Cove i feriti non hanno nome; l'infermiera Sasha sa chi chiama Lazeena; il ferito risponde al nome di Lazeena (o della sua Colomba).",
+    "Tutto: tornare da Lazeena e chiederle di Artegal (arte/arta).",
+    "Il bit 0 di Lazeena c'e' gia' nel traguardo 'Volti di Britain' del catalogo (bit_f64a.py, bit_prima.txt)."
+   ],
+   "fonti": [
+    "src/converse/A019_Lazeena.u6s:33-47 (la canzone, \"arta\")",
+    "src/converse/B024_Artegal.u6s:1-18",
+    "src/converse/B023_Gilron.u6s:3 (il febbricitante e' Gilron)",
+    "src/converse/B027_Sasha.u6s:22, 54, 58",
+    "src/converse/A007_Geoffrey.u6s:19-27 (la spedizione)",
+    "traduzione/bug_originali.md:73 (Artagel/Artegal)",
+    "mappa/studio/_lavoro/f6/fili.md:62-69 (prova P-F1), 75-95",
+    "mappa/studio/PROGETTO_F6.md:494, 503",
+    "mappa/web/dati/personaggi.json, voci 19, 123, 126"
+   ],
+   "misure": {
+    "B024_Artegal": [
+     245,
+     524
+    ],
+    "A019_Lazeena": [
+     2052,
+     2394
+    ],
+    "B027_Sasha": [
+     3547,
+     3686
+    ]
+   }
+  },
+  {
+   "id": "troppo_tardi",
+   "titolo": "Troppo tardi?",
+   "progetto": "mappa/studio/PROGETTO_F6.md par. 3.4; D20 (a), D23 (a); scheda in mappa/studio/_lavoro/f6/fili.md par. 4.2",
+   "in_breve": "Il Fabbricante gargoyle (in italiano l'Artigiano) ha perso la famiglia nei cataclismi e non crede che l'Avatar farebbe nulla per aiutare; il Guaritore, il Cuoco e l'Armaiolo dicono che soffre, e l'Armaiolo che gli serve un viaggio alle catacombe dei tre principi. Dopo le tre statue (Mondain, Minax, Exodus) l'Avatar gli racconta che cosa hanno insegnato, e lui torna al lavoro. Gli altri tre lo notano, una riga ciascuno.",
+   "listati": [
+    "mod/converse/B073_Goodscrafter.u6s",
+    "mod/converse/B074_Healer.u6s",
+    "mod/converse/B075_Weaponsmith.u6s",
+    "mod/converse/B076_Foodmaker.u6s"
+   ],
+   "png": {
+    "172": "Fabbricante / Artigiano (Goodscrafter; bottega a 112,132,5 dalle 10 alle 18)",
+    "173": "Guaritore (Healer)",
+    "174": "Armaiolo (Weaponsmith)",
+    "175": "Cuoco (Foodmaker)",
+    "189-191": "le statue di Mondain, Minax ed Exodus nelle catacombe (solo lette)"
+   },
+   "requisiti": "per parlare con i gargoyle servono la lingua gargoyle e l'Amuleto della Sottomissione nella compagnia (come nell'originale: src/converse/B073_Goodscrafter.u6s:7-19)",
+   "bit": [
+    {
+     "npc": 172,
+     "png": "Fabbricante (Artigiano)",
+     "bit": 1,
+     "significato": "torna al lavoro; il karma e' dato",
+     "stato_di": "mondo",
+     "acceso": "mod/converse/B073_Goodscrafter.u6s:167"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 189,
+     "bit": 0,
+     "da": "mod/converse/B073_Goodscrafter.u6s:64",
+     "nota": "si accende al congedo della statua (src/converse/B090_Mondain.u6s:114)"
+    },
+    {
+     "npc": 190,
+     "bit": 0,
+     "da": "mod/converse/B073_Goodscrafter.u6s:64",
+     "nota": "si accende al congedo della statua (src/converse/B091_Minax.u6s:113)"
+    },
+    {
+     "npc": 191,
+     "bit": 0,
+     "da": "mod/converse/B073_Goodscrafter.u6s:64",
+     "nota": "si accende al congedo della statua (src/converse/B092_Exodus.u6s:111)"
+    },
+    {
+     "npc": 172,
+     "bit": 1,
+     "da": "mod/converse/B074_Healer.u6s:82"
+    },
+    {
+     "npc": 172,
+     "bit": 1,
+     "da": "mod/converse/B075_Weaponsmith.u6s:79"
+    },
+    {
+     "npc": 172,
+     "bit": 1,
+     "da": "mod/converse/B076_Foodmaker.u6s:66"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 5,
+     "una_volta": "dietro il bit 1 del Fabbricante",
+     "dove": "mod/converse/B073_Goodscrafter.u6s:166",
+     "quando": "il racconto delle tre statue (parole nuove cont/pass/dili/prin, o soff/aiut/non), con i bit 0 di 189, 190 e 191"
+    }
+   ],
+   "chiavi": [
+    {
+     "listato": "B073_Goodscrafter",
+     "en": "cont,pass,dili,prin",
+     "it": "cont,pass,dili,prin",
+     "nuove": true,
+     "nota": "controllo, passione, diligenza, principi (uguali in italiano e in inglese); senza le tre statue rispondono come \"*\" (stesse voci del .po)"
+    },
+    {
+     "listato": "B073_Goodscrafter",
+     "en": "suff,no,help",
+     "it": "soff,aiut,non,suff,help",
+     "nuove": false,
+     "nota": "la chiave originale; con le statue fa la chiusura"
+    },
+    {
+     "listato": "B074_Healer, B075_Weaponsmith, B076_Foodmaker",
+     "en": "good",
+     "it": "arti,good",
+     "nuove": false,
+     "nota": "le chiavi originali del contorno"
+    }
+   ],
+   "condizioni": [
+    "Fabbricante, a cont/pass/dili/prin o soff/aiut/non: con il proprio bit 1 la riga dopo; altrimenti, con i bit 0 delle tre statue, il racconto, +5 e il bit 1; altrimenti la risposta di \"*\" (le parole nuove) o quella originale (soff/aiut/non). Con due statue su tre niente (provato nell'originale).",
+    "Con il bit 1 il Fabbricante saluta \"Essere tornato a fabbricare, come vedete, nobile creatura.\" e le risposte che smentirebbero la chiusura hanno una variante (sotto, varianti).",
+    "Guaritore, Armaiolo, Cuoco: alla parola \"arti\"/\"good\", con il bit 1 del Fabbricante, una riga nuova; leggono soltanto."
+   ],
+   "condizioni_listato": [
+    "B073_Goodscrafter: IF d3:189 0 FLAG d3:190 0 FLAG LAND d3:191 0 FLAG LAND EVAL -> L101 (la chiusura); IF d3:235 d3:1 FLAG EVAL -> L102 (dopo)",
+    "B074_Healer, B075_Weaponsmith, B076_Foodmaker: IF d3:172 d3:1 FLAG EVAL"
+   ],
+   "battute": [
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:59",
+     "quando": "parole chiave nuove del Fabbricante",
+     "en": "cont,pass,dili,prin",
+     "it": "cont,pass,dili,prin",
+     "po": "traduzione/dialoghi.po:47497"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:157",
+     "quando": "la chiusura",
+     "en": "You tell him what the three statues taught you: that control begins with oneself, that passion must be directed, that diligence needs a goal.",
+     "it": "Gli raccontate che cosa vi hanno insegnato le tre statue: che il Controllo comincia da se stessi, che la Passione va diretta, che la Diligenza ha bisogno di una meta.",
+     "po": "traduzione/dialoghi.po:47642"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:159",
+     "quando": "la chiusura",
+     "en": "\n\nThe gargoyle is silent for a long while.",
+     "it": "\n\nIl gargoyle resta a lungo in silenzio.",
+     "po": "traduzione/dialoghi.po:47647"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:161",
+     "quando": "la chiusura",
+     "en": "\n\n\"To have heard such words from the weaponsmith, and to have scorned them.\"",
+     "it": "\n\n\"Avere udito parole simili dall'armaiolo, e averle disprezzate.\"",
+     "po": "traduzione/dialoghi.po:47652"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:163",
+     "quando": "la chiusura",
+     "en": "\n\n\"To hear them now from the one I blamed...\"",
+     "it": "\n\n\"Udirle ora proprio dall'essere che incolpavo...\"",
+     "po": "traduzione/dialoghi.po:47657"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:165",
+     "quando": "la chiusura (poi +5)",
+     "en": "\n\nHe looks at his idle claws. \"To feel them remember their craft.\"",
+     "it": "\n\nSi guarda gli artigli inerti. \"Sentirli ricordare il loro mestiere.\"",
+     "po": "traduzione/dialoghi.po:47662"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:171",
+     "quando": "dopo, alle stesse parole (cont/pass/dili/prin, soff/aiut/non)",
+     "en": "\"To have my craft again, noble one. To keep your words close.\"",
+     "it": "\"Avere di nuovo il mio mestiere, nobile creatura. Custodire le vostre parole.\"",
+     "po": "traduzione/dialoghi.po:47667"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:41",
+     "quando": "il saluto dopo la chiusura",
+     "en": "\"To be crafting again, as you see, noble one.\"",
+     "it": "\"Essere tornato a fabbricare, come vedete, nobile creatura.\"",
+     "po": "traduzione/dialoghi.po:47476"
+    },
+    {
+     "listato": "mod/converse/B074_Healer.u6s:83",
+     "quando": "il Guaritore, \"arti\"/\"good\", dopo",
+     "en": "\"The goodscrafter? To see him at work again, and to be glad of it.\"",
+     "it": "\"L'artigiano? Vederlo di nuovo al lavoro, ed esserne lieto.\"",
+     "po": "traduzione/dialoghi.po:47795"
+    },
+    {
+     "listato": "mod/converse/B075_Weaponsmith.u6s:80",
+     "quando": "l'Armaiolo, \"arti\"/\"good\", dopo",
+     "en": "\"The goodscrafter? To admit that he honors my late master's memory now.\"",
+     "it": "\"L'artigiano? Ammettere che ora onora la memoria del mio defunto maestro.\"",
+     "po": "traduzione/dialoghi.po:48107"
+    },
+    {
+     "listato": "mod/converse/B076_Foodmaker.u6s:67",
+     "quando": "il Cuoco, \"arti\"/\"good\", dopo",
+     "en": "\"The goodscrafter? To have cooked his first meal in a month!\" the huge gargoyle laughs.",
+     "it": "\"L'artigiano? Avergli cucinato il primo pasto da un mese a questa parte!\" ride l'enorme gargoyle.",
+     "po": "traduzione/dialoghi.po:48594"
+    }
+   ],
+   "varianti": [
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:75",
+     "quando": "Fabbricante, \"tard,trop\" dopo",
+     "en": "\"To have thought it too late for me. To have been wrong.\"",
+     "it": "\"Avere creduto che per me fosse troppo tardi. Essermi sbagliato.\"",
+     "po": "traduzione/dialoghi.po:47517"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:84",
+     "quando": "Fabbricante, \"dolo,lutt,pena\" dopo",
+     "en": "\"To grieve still for my family. But to blame you no longer.\"",
+     "it": "\"Piangere ancora la mia famiglia. Ma non incolparvi più.\"",
+     "po": "traduzione/dialoghi.po:47532"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:118",
+     "quando": "Fabbricante, \"lavo,mest\" dopo (dopo \"Essere un artigiano.\")",
+     "en": "\n\n\"And to have a reason to make @goods again.\"",
+     "it": "\n\n\"E avere di nuovo un motivo per fabbricare @manufatti.\"",
+     "po": "traduzione/dialoghi.po:47582"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:139",
+     "quando": "Fabbricante, il congedo dopo",
+     "en": "\"To wish you a safe journey, noble one.\"\n",
+     "it": "\"Augurarvi buon viaggio, nobile creatura.\"\n",
+     "po": "traduzione/dialoghi.po:47627"
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:104",
+     "quando": "Fabbricante, \"nome\" dopo: salta \"Non avere piu' niente, ormai...\"",
+     "senza_voci_nuove": true
+    },
+    {
+     "listato": "mod/converse/B073_Goodscrafter.u6s:144",
+     "quando": "Fabbricante, \"*\" dopo: salta \"Non importarmi piu' di niente, ormai.\"",
+     "senza_voci_nuove": true
+    },
+    {
+     "listato": "mod/converse/B075_Weaponsmith.u6s:91",
+     "quando": "Armaiolo, \"diso,dish\" dopo",
+     "en": "\"To have called him a dishonor. To call him so no longer.\"",
+     "it": "\"Averlo chiamato un disonore. Non chiamarlo più così.\"",
+     "po": "traduzione/dialoghi.po:48127"
+    },
+    {
+     "listato": "mod/converse/B075_Weaponsmith.u6s:174",
+     "quando": "Armaiolo, \"appr\" dopo: salta \"come quell'inetto dell'artigiano\"",
+     "senza_voci_nuove": true
+    },
+    {
+     "listato": "mod/converse/B074_Healer.u6s:90",
+     "quando": "Guaritore, \"fami\" dopo: salta \"sempre meno pazienza per la sua apatica autocommiserazione\"",
+     "senza_voci_nuove": true
+    }
+   ],
+   "nota_varianti": "Le varianti dopo la chiusura non erano nell'elenco deciso (come le 8 della F6.2 e le 15 della F6.3, approvate dall'utente): senza, il Fabbricante e gli altri si contraddirebbero da una battuta all'altra. Da far approvare.",
+   "passi_proposti": [
+    {
+     "id": "fabbricante",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 0
+     },
+     "nota": "conoscere il Fabbricante (il bit 0 si accende al primo saluto, con lingua e amuleto)"
+    },
+    {
+     "id": "statue",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 189,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 190,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 191,
+        "bit": 0
+       }
+      ]
+     },
+     "nota": "le tre statue (le stesse condizioni di 'Vecchi nemici' e dei passi della sacra missione)"
+    },
+    {
+     "id": "al_lavoro",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 1
+     },
+     "nota": "torna al lavoro, +5 di karma (chiude il filo)"
+    }
+   ],
+   "note_indizi": [
+    "Senza spoiler: il Fabbricante non crede che possiate aiutarlo; il Guaritore, il Cuoco e l'Armaiolo parlano di lui (chiave 'arti'), l'Armaiolo dice che gli servirebbe un viaggio alle catacombe.",
+    "A meta': ciò che insegnano i santuari delle catacombe e' cio' che gli manca; tornate da lui quando li avrete ascoltati tutti e tre.",
+    "Tutto: parlategli dei tre principi (controllo, passione, diligenza) o di aiuto.",
+    "Le statue sono un passo della missione principale (sacra_missione/controllo, passione, diligenza): l'indizio non deve nominarle prima che il giocatore le abbia trovate."
+   ],
+   "fonti": [
+    "src/converse/B073_Goodscrafter.u6s:7-19, 21-30, 45-47, 65-71, 73-75",
+    "src/converse/B074_Healer.u6s:74-92",
+    "src/converse/B076_Foodmaker.u6s:58-65",
+    "src/converse/B075_Weaponsmith.u6s:69-99, 157-164",
+    "src/converse/B090_Mondain.u6s:45-47, 98-114",
+    "src/converse/B091_Minax.u6s:44-46, 113",
+    "src/converse/B092_Exodus.u6s:42, 111",
+    "mappa/studio/_lavoro/f6/fili.md:97-122",
+    "mappa/studio/PROGETTO_F6.md:495",
+    "mappa/web/dati/catalogo.json, traguardo vecchi_nemici",
+    "traduzione/glossario.md (Controllo, Passione, Diligenza; Falso Profeta)"
+   ],
+   "misure": {
+    "B073_Goodscrafter": [
+     1329,
+     2354
+    ],
+    "B074_Healer": [
+     2899,
+     2985
+    ],
+    "B075_Weaponsmith": [
+     4985,
+     5152
+    ],
+    "B076_Foodmaker": [
+     2744,
+     2854
+    ]
+   }
+  },
+  {
+   "id": "obolo",
+   "titolo": "L'obolo (il gesto della virtu')",
+   "progetto": "mappa/studio/PROGETTO_F6.md par. 3.5; D28 (a); scheda in mappa/studio/_lavoro/f6/motore.md par. 3.2, forma A; correzione M3 della revisione (par. 8.1: niente notizia della mappa in regalo)",
+   "in_breve": "La prima volta che si danno a Heftimus almeno 10 monete, dopo il suo grazie, una battuta nuova e +2 di karma; poi l'obolo resta un gesto senza karma, come nell'originale. Niente in cambio: la notizia del pezzo di mappa costa sempre 20 monete, o 10 contrattando.",
+   "listati": [
+    "mod/converse/A047_Heftimus.u6s"
+   ],
+   "png": {
+    "47": "Heftimus (Jhelom; dalle 7 alle 18 vicino a 153,857)"
+   },
+   "bit": [
+    {
+     "npc": 47,
+     "png": "Heftimus",
+     "bit": 1,
+     "significato": "prima elemosina di almeno 10 monete; il karma e' dato",
+     "stato_di": "giocatore",
+     "acceso": "mod/converse/A047_Heftimus.u6s:45"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 2,
+     "una_volta": "dietro il bit 1 di Heftimus",
+     "dove": "mod/converse/A047_Heftimus.u6s:44",
+     "quando": "subito dopo il grazie, se la somma data (variabile 0, INPUT) e' almeno 10"
+    }
+   ],
+   "oro": "lo paga l'Avatar: DELETE dall'attore 1, NEW a Heftimus, come nell'originale (righe 25-26 di src)",
+   "chiavi": [
+    {
+     "listato": "A047_Heftimus",
+     "nuove": false,
+     "nota": "nessuna parola chiave nuova: la domanda e' quella originale (\"Gli date del denaro?\", \"Quanto gli date?\")"
+    }
+   ],
+   "condizioni": [
+    "Heftimus: IF somma >= 10 e bit 1 spento -> la battuta, +2, bit 1. Con meno di 10, o le volte dopo, solo il grazie dell'originale."
+   ],
+   "condizioni_listato": [
+    "A047_Heftimus: IF 0 VAR d3:10 GE d3:235 d3:1 FLAG d3:0 EQ LAND EVAL"
+   ],
+   "battute": [
+    {
+     "listato": "mod/converse/A047_Heftimus.u6s:41",
+     "quando": "la prima elemosina di almeno 10",
+     "en": "\n\nHe bites one of the coins, then looks at you a long while.",
+     "it": "\n\nMorde una delle monete, poi vi guarda a lungo.",
+     "po": "traduzione/dialoghi.po:12283"
+    },
+    {
+     "listato": "mod/converse/A047_Heftimus.u6s:43",
+     "quando": "la prima elemosina di almeno 10 (poi +2)",
+     "en": "\n\n\"Most folk toss old Heftimus a coin an' hurry on. Ye've a big heart, matey.\"",
+     "it": "\n\n\"I più gettano una moneta al vecchio Heftimus e tirano dritto. Voi avete un gran cuore, compare.\"",
+     "po": "traduzione/dialoghi.po:12288"
+    }
+   ],
+   "traguardo_proposto": {
+    "titolo": "Un cuore grande",
+    "condizione": {
+     "tipo": "flag",
+     "npc": 47,
+     "bit": 1
+    },
+    "fonte": "mappa/studio/PROGETTO_F6.md:543; f6/motore.md:425-427"
+   },
+   "note_indizi": [
+    "L'indizio del pezzo di mappa di Heftimus e il listino non cambiano (PROGETTO_F6.md par. 3.5): la notizia costa sempre 20 monete, o 10."
+   ],
+   "fonti": [
+    "src/converse/A047_Heftimus.u6s:3-28, 61-63, 94-130",
+    "mappa/studio/_lavoro/f6/motore.md:409-427",
+    "mappa/studio/_lavoro/f6/critica_fedelta.md \"M3\"",
+    "mappa/studio/PROGETTO_F6.md:531-545, 1446-1451"
+   ],
+   "misure": {
+    "A047_Heftimus": [
+     2165,
+     2342
+    ]
+   }
+  }
+ ]
+}

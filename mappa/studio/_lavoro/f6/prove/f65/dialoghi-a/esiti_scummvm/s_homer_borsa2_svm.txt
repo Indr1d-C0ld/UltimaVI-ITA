@@ -1,0 +1,19 @@
+prova: s_homer_borsa2
+scenario: f65a_homer_borsa2
+binario_sha1: f23e99d4b769
+tasti: ['t', 'Right', 'Return', 'sleep:2', 'avanti:2', 's', 'sleep:2', 'avanti:2', 's', 'sleep:2', 'avanti:3']
+karma: [81, 91]
+flag_vivo: {1: '00', 2: '00', 116: '31'}
+karma_salvato: 91
+flag_salvati: {1: '0x00', 2: '0x00', 116: '0x31'}
+compagnia_cambia: [[[81, 0, 2], -1]]
+inventari_salvati: {1: [(43, 0, 0, 0), (87, 0, 0, 0), (74, 0, 0, 0)], 2: [(188, 0, 0, 0), (89, 0, 12, 1), (88, 0, 30, 1), (188, 0, 0, 1), (117, 0, 1, 0), (129, 0, 6, 0), (120, 0, 0, 0), (43, 0, 0, 0), (27, 0, 0, 0), (22, 0, 0, 0), (12, 0, 0, 0), (3, 0, 0, 0)], 116: [(81, 0, 0, 0), (408, 0, 0, 0)]}
+autosalvataggio: ultima6.000
+battute:
+  narratore: Vedete un tipo dallo sguardo sfuggente. Si appoggia a un bastone e zoppica leggermente.
+  png: "Avete già trovato il mantello di tempesta?"
+  avatar: S
+  png: "Allora datelo a me e siamo pari." Gli occhi gli brillano di avida attesa.
+  narratore: Gli date il mantello?
+  avatar: S
+  narratore: Prende il mantello. "Grazie per aver mantenuto la parola. Non sono in molti a farlo, di questi tempi..."

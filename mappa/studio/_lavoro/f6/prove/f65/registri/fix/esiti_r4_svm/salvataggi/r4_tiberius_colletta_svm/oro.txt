@@ -1,0 +1,10 @@
+prima: ora 10:00 karma 81 compagnia [1, 2, 4], caduti [3], corpi ['3 (portato da 2)']; oro in tutto 495
+     1  pile 100/q0                         =  100
+     2  pile 65/q0 30/q0                    =   95
+     4  pile 300/q1                         =  300
+dopo : ora 10:00 karma 81 compagnia [1, 2, 4, 3], caduti [], corpi nessuno; oro in tutto 95
+     1  pile -                              =    0
+     2  pile -                              =    0
+     4  pile 95/q1                          =   95
+     3  pile -                              =    0
+differenza: -400 monete

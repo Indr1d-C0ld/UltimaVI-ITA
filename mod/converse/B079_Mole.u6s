@@ -1,0 +1,139 @@
+; Mole - CONVERSE.B elemento 79, NPC 178
+; F5.7: il premio di Glen (PROGETTO_F5.md 6.2, proposta 14). Regalando la pala, Mole accendeva
+;   anche il bit 6 di Glen, e il discorso della ricompensa (B047_Glen, bit 5 di Mole e bit 6 di
+;   Glen spento) non si sentiva piu'. Tolto SETF 146/6: dopo la pala Glen ringrazia e lascia gli
+;   averi del mago morto (a parole: si potevano gia' prendere). revisione.md, voce 22.
+    SIDENT 178 "Mole"
+    SLOOK "a coarse looking individual"
+    IF d3:235 d3:7 FLAG d3:0 EQ EVAL
+    TEXT ", digging in the dirt with his bare hands"
+    ENDIF
+    TEXT ".\n*"
+    SCONVERSE
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE EVAL
+    TEXT "\"Now, now. You can't be bringing bodies out here without no reservations.\"\n*\n\"Go see me master Glen about having a funeral first.\"\n"
+    BYE
+    ENDIF
+    IF d3:146 d3:6 FLAG d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Old penny pincher says he's going to pay me?\"\n*\n\"I'll believe it when I have the coins in me hand.\""
+    SETF d3:235 EVAL d3:6 EVAL
+    JUMP L000
+    ENDIF
+    IF d3:146 d3:5 FLAG d3:235 d3:5 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Aye, maybe there'd 'ave been extra for shovel and such in my pay, if the old skinflint had ever remembered to pay me!\"\n"
+    SETF d3:235 EVAL d3:5 EVAL
+    BYE
+    ENDIF
+    IF d3:146 d3:4 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"I'd have been glad to get a new shovel! Believe me, I knows how to pick out a good one, too.\"\n*\n\"But how'm I supposed to pay for it, you just ask him that!\"\n"
+    SETF d3:235 EVAL d3:4 EVAL
+    BYE
+    ENDIF
+    IF d3:146 d3:3 FLAG d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "Mole listens, a bit impatiently.\n\n*\"He gave me a shovel, all right - cheapest shovel I ever saw in all my years in the business!\"*\n\n\"Tell 'im it broke the third day I tried usin' it.\"\n"
+    SETF d3:235 EVAL d3:3 EVAL
+    BYE
+    ENDIF
+    IF d3:146 d3:2 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    TEXT "You tell him what Glen said.\n\n*\"Wants 'is graves dug, does he? Well, you can tell old zombie-face I'd do a lot better if I had a shovel!\"\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    BYE
+    ENDIF
+    TEXT "\"Hello. If I be speaking with ye, I'd best not be digging at the same time.\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I be Mole.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "dig,fath"
+    ANSWER
+    TEXT "\"Digging's been in me family for generations.\""
+    JUMP L000
+    KEYWORDS "grav"
+    ANSWER
+    TEXT "\"If you take away enough dirt, a grave's what's left.\"\n*\n\"After they has a @funeral, I puts all the dirt back again.\""
+    JUMP L000
+    KEYWORDS "fune"
+    ANSWER
+    TEXT "\"Funerals aren't me trade. I know plenty about @dirt, though.\""
+    JUMP L000
+    KEYWORDS "dirt"
+    ANSWER
+    TEXT "\"I knows all the different @kinds of dirt by heart.\""
+    JUMP L000
+    KEYWORDS "diff,kind,hear"
+    ANSWER
+    TEXT "\"Learned 'em from me father.\""
+    JUMP L000
+    KEYWORDS "trad,job"
+    ANSWER
+    TEXT "\"I @dig @graves for me master, @Glen.\""
+    JUMP L000
+    KEYWORDS "give"
+    ANSWER
+    IF d3:104 d3:0 OBJINPARTY d4:32769 NE EVAL
+    JUMP L001
+    ELSE
+    TEXT "\"What 'ave you got I could want? All I needs in me life is a good @shovel.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "shov"
+    ANSWER
+    IF d3:104 d3:0 OBJINPARTY d4:32769 NE EVAL
+    JUMP L001
+    ELSE
+    TEXT "\"'Tis the @tool of me trade.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "tool"
+    ANSWER
+    TEXT "\"Me father said a good shovel is more important than a good @wife.\""
+    JUMP L000
+    KEYWORDS "wife"
+    ANSWER
+    TEXT "\"That's what you look for after you've got a good @shovel.\""
+    JUMP L000
+    KEYWORDS "mast,glen"
+    ANSWER
+    IF d3:146 d3:2 FLAG d3:0 EQ EVAL
+    TEXT "\"I'll not speak with 'im, the way he treats me.\"\n*\n\"But if you sees him, tell him I could dig these graves better if I had a @shovel!\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ELSE
+    TEXT "\"He's a strange one... Nobody knows what he keeps in that back room of 'is.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Oh, going away, are ye? Let me know when ye return, so I'll know 'tis time to speak with ye again.\"*\n\nHe returns to his digging.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I think ye'd best ask someone smarter than me.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"Oh, ye've brought a shovel with ye! Is it for me?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Too bad. I really need one.\""
+    JUMP L000
+    ENDANSWER
+    DELETE d3:104 d3:0 OBJINPARTY EVAL d3:104 EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "\n\"Thank ye very much! And 'tis not even my birthday!\"\n*\n\"Let me tell you this - keep an eye on old Glen.\"\n*\n\"They say not all of the bodies end up where they're supposed to...\"\n*\n\"You know, 'e was supposed to have paid me for a new shovel, and then you wouldn't have 'ad to go to so much trouble.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    SETF d3:235 EVAL d3:3 EVAL
+    SETF d3:235 EVAL d3:4 EVAL
+    SETF d3:235 EVAL d3:5 EVAL
+    SETF d3:235 EVAL d3:6 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    SETF d3:146 EVAL d3:2 EVAL
+    SETF d3:146 EVAL d3:3 EVAL
+    SETF d3:146 EVAL d3:4 EVAL
+    SETF d3:146 EVAL d3:5 EVAL
+    JUMP L000

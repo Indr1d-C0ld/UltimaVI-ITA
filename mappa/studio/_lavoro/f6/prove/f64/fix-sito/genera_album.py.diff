@@ -1,0 +1,52 @@
+--- /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/fix-sito/genera_album.py.prima	2026-10-09 14:27:23.736476246 +0200
++++ mappa/strumenti/genera_album.py	2026-10-09 14:00:10.165046624 +0200
+@@ -2,7 +2,7 @@
+ """Dati dell'Album dei personaggi (web/dati/album.json), dai dialoghi tradotti.
+ 
+ Per ogni PNG con un dialogo: nome e aspetto italiani, come si presenta (la risposta alla
+-parola chiave "job", in italiano), il luogo dove vive (con la stessa regola delle zone del
++parola chiave "job", in italiano, come nella partita nuova), il luogo dove vive (con la stessa regola delle zone del
+ cronista, sotto), il ritratto originale, se puo' unirsi alla compagnia (opcode JOIN), la
+ tessera del suo sprite rivolto in basso e i bit di dialogo che i listati gli accendono.
+ I dialoghi modificati in mod/converse/ prevalgono su src/converse/, come nella build.
+@@ -64,6 +64,9 @@
+ # SETF <attore> EVAL <bit> EVAL, con numeri scritti "d3:N" o "N"; d3:235 (0xeb) e' il PNG del dialogo
+ SETF = re.compile(r'^\s*SETF (?:d3:)?(\d+) EVAL (?:d3:)?(\d+) EVAL\s*$')
+ SE_STESSO = 235
++# un IF che prova soltanto un bit del PNG del dialogo: «IF d3:235 d3:1 FLAG EVAL» (non quelli con altre condizioni,
++# ne' «... FLAG d3:0 EQ», il bit spento, che nella partita nuova e' vero)
++SE_STESSO_IF = re.compile(r'^\s*IF (?:d3:)?235 (?:d3:)?\d+ FLAG EVAL\s*$')
+ # i listati di chi parla da attore temporaneo (core/converse.cpp, get_script_num: fuoco fatuo e guardia)
+ ATTORI_TEMPORANEI = {201, 202}
+ # bit che non sono scoperte ma un numero: Penumbra tiene nei bit 1-3 la fascia di karma dell'ultima lettura + 1
+@@ -105,13 +108,29 @@
+ 
+ 
+ def presentazione(righe, ctx, po):
+-    """Il primo blocco di risposta alla parola chiave "job", tradotto."""
++    """Il primo blocco di risposta alla parola chiave "job", tradotto, come nella partita nuova: un IF che prova solo un
++    bit del PNG stesso (IF d3:235 N FLAG EVAL: le varianti di dopo un filo o una reazione, F6.2-F6.4) nella partita
++    nuova e' falso, e il suo ramo si salta fino al suo ELSE o al suo ENDIF. Cosi' la scheda dei Personaggi non anticipa
++    come finisce una missione (il Fabbricante gargoyle della F6.4, mod/converse/B073_Goodscrafter.u6s, risposta «job»:
++    collaudo del 9/10/2026)."""
+     for i, r in enumerate(righe):
+         m = re.match(r'\s*KEYWORDS "(.*)"', r)
+         if not m or 'job' not in m.group(1).split(','):
+             continue
+         pezzi = []
++        salta = 0           # dentro il ramo di un IF sul bit del PNG stesso: la profondita' degli IF annidati
+         for r2 in righe[i + 1:]:
++            if salta:
++                if re.match(r'\s*IF\b', r2):
++                    salta += 1
++                elif re.match(r'\s*ENDIF\b', r2):
++                    salta -= 1
++                elif salta == 1 and re.match(r'\s*ELSE\b', r2):
++                    salta = 0           # il ramo ELSE, che nella partita nuova vale
++                continue
++            if SE_STESSO_IF.match(r2):
++                salta = 1
++                continue
+             # si prende il primo ramo: ci si ferma all'ELSE di una condizione o alla risposta successiva
+             if re.match(r'\s*(KEYWORDS|JUMP|BYE|ENDANSWER|ASK|ELSE|L\d+:)', r2):
+                 break

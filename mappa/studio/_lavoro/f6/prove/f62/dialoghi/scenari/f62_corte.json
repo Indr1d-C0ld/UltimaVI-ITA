@@ -1,0 +1,16 @@
+{
+ "descrizione": "F6.2, la corte: alle 9 nella sala del trono, Lord British, Geoffrey e Nystul gia' conosciuti; le otto rune nello zaino (senza i bit di Ariana e Selganor), la chiave del castello, la lingua gargoyle, karma 15, l'altare della Compassione meditato, Mariah che ha esaminato il libro, Beh Lem nella compagnia",
+ "per": ["F6.2 (PROGETTO_F6.md par. 3.3): R01, R02, R03 di Lord British (una per visita, in quest'ordine), R04, R05, R06 di Geoffrey, R07 di Nystul (a ogni visita); i rami di Lord British nell'originale (D15 a)"],
+ "note": "Come lb_otto_rune e behlem_sherry del banco. Lord British 0x81 (conosciuto e chiave data), Geoffrey 0x81, Nystul 0x81, Mariah 0x80 (bit 7: il libro esaminato), bit 0 di 193 (l'altare della Compassione). La chiave 64/1 all'Avatar, come la da' Lord British. Le rune 243 e 246 nello zaino senza i bit 6 di Ariana e Selganor: prova il ramo 'possedute' di R01.",
+ "ora": "09:00",
+ "karma": 15,
+ "gargoyle": 1,
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Lord British": "0x81", "Geoffrey": "0x81", "Nystul": "0x81", "Mariah": "0x80"},
+ "bit": {"193": [0]},
+ "png": [{"attore": "Lord British"}, {"attore": "Geoffrey"}, {"attore": "Nystul"}, {"attore": "Chuckles"}],
+ "unisci": ["Beh Lem"],
+ "rune": {"a": "Avatar", "dove": "zaino", "uniche": true},
+ "oggetti": [{"obj": 64, "qualita": 1, "a": "Avatar", "dove": "zaino"}],
+ "prova": {"schermate": [{"nome": "zaino_avatar", "tasti": ["F1", "sleep:1.5"]}]}
+}

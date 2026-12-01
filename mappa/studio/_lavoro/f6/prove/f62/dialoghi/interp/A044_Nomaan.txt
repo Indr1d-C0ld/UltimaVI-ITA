@@ -1,0 +1,84 @@
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44) - modificato, 4472 byte di listato
+mondi provati (29, 5.3 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 117 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 167 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 172 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 307 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 192 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 167 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 457 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 167 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 117 stati
+  base/153       compagnia 1,2, oro 5000, karma 75, lavoro 153; 0 stati
+  ricco/153      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 153; 0 stati
+  solo/153       compagnia 1, oro 5000, karma 75, lavoro 153; 0 stati
+  colletta/153   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 153; 0 stati
+  compagno/153   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 153; 0 stati
+  povero/153     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 153; 0 stati
+  bit_propri/153 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 153; 0 stati
+  bit_altri/153  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 153; 0 stati
+  poco_peso/153  compagnia 1,2, oro 5000, karma 75, lavoro 153, portata 10; 0 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 2 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 2 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 2 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 1 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 2 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 2 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 44:0, karma 75, lavoro 144 (lavora); 457 stati
+  bit_1/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 44:1, karma 75, lavoro 144 (lavora); 167 stati
+
+Oggetti e oro tolti
+  riga  277  arco (41) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,1,y
+  riga  277  clava (34) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,2,y
+  riga  277  balestra (42) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,3,y
+  riga  277  pugnale (38) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,4,y
+  riga  277  fiasca d'olio (83) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,5,y
+  riga  277  lancia (36) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,6,y
+  riga  277  scudo chiodato (13) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,7,y
+  riga  377  moneta d'oro (88) x 2/10/15/25/30/40 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte arm,1,1,y
+  riga  462  moneta d'oro (88) x 3/4 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,amm,1,1
+
+Oggetti e oro dati
+  riga  278  moneta d'oro (88) x 1/5/7/12/15/20 a Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,sell,1,y
+  riga  378  arco (41) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte arm,1,1,y
+  riga  378  clava (34) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte arm,1,2,y
+  riga  378  balestra (42) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte arm,1,3,y
+  riga  378  pugnale (38) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte arm,1,4,y
+  riga  378  fiasca d'olio (83) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte arm,1,5,y
+  riga  378  lancia (36) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte arm,1,6,y
+  riga  378  scudo chiodato (13) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte arm,1,7,y
+  riga  463  freccia (55) x 12 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,amm,1,1
+  riga  463  dardo (56) x 12 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,amm,2,1
+
+Bit di dialogo
+  riga   24  SETF Nomaan (44) bit 0
+             tutti i mondi tranne bit_propri/144, base/153, ricco/153, solo/153, colletta/153, compagno/153, povero/153, bit_propri/153, bit_altri/153, poco_peso/153, bit_propri/0, bit_0/144; es. --risposte buy
+  riga   31  SETF Nomaan (44) bit 1
+             ricco/144, colletta/144, compagno/144, povero/144, bit_altri/144, ricco/0, colletta/0, compagno/0, povero/0, bit_altri/0, bit_0/144; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 227-229  DECL
+  righe 263-266  "Perhaps some other time, then."
+  righe 280-281  *

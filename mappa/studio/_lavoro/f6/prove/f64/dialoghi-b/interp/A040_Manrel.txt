@@ -1,0 +1,35 @@
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40) - modificato, 2191 byte di listato
+mondi provati (12, 0.8 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 8 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 8 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 8 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 8 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 8 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 8 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 8 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 8 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 40:1, karma 75, lavoro 144 (lavora); 8 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 40:7, karma 75, lavoro 144 (lavora); 2 stati
+  donna          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 8 stati
+
+Oggetti e oro dati
+  riga  124  fiori (139) x 1 a Avatar
+             tutti i mondi tranne bit_propri, bit_7; es. --risposte beyv,y,y
+
+GIVE (da chi a chi)
+  riga  125  chiave (64): Manrel -> Avatar
+             tutti i mondi tranne bit_propri, bit_7; es. --risposte beyv,y,y
+
+Bit di dialogo
+  riga   24  SETF Manrel (40) bit 0
+             tutti i mondi; es. --risposte name
+  riga  126  SETF Manrel (40) bit 7
+             tutti i mondi tranne bit_propri, bit_7; es. --risposte beyv,y,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  154  ADDKARMA +2: mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 118-119  "You're carrying too much right now. Come back for it later."
+  righe 137-158  "I hope you got a chance to deliver the @flowers."

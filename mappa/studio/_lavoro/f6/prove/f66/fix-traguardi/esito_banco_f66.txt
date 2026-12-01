@@ -1,0 +1,149 @@
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f66/fix-traguardi/banco/banco_cronista_kc4yp0zj
+
+F6.6      dati_traguardi_botteghe        OK  (96 controlli, 0.0 s)
+    ok  le voci con la fonte traguardi_verificati.md §7.1: ['flotta_di_britannia', 'mecenate', 'mercante_di_lana', 'mercato_di_britain', 'ogni_armaiolo', 'ogni_locanda', 'ogni_taverna', 'quattro_maestri', 'socio_della_gilda']
+    ok  ogni_armaiolo in traguardi_nuovi.json
+    ok  ogni_armaiolo: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 0, 'economia', False, False)
+    ok  ogni_armaiolo: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 18, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 44, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 57, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 71, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 79, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 120, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 152, 'min': 1}]}
+    ok  ogni_armaiolo: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  ogni_taverna in traguardi_nuovi.json
+    ok  ogni_taverna: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 0, 'economia', False, False)
+    ok  ogni_taverna: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 15, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 38, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 51, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 56, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 77, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 96, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 110, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 118, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 154, 'min': 1}]}
+    ok  ogni_taverna: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  quattro_maestri in traguardi_nuovi.json
+    ok  quattro_maestri: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 0, 'economia', False, False)
+    ok  quattro_maestri: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 36, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 58, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 88, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 128, 'min': 1}]}
+    ok  quattro_maestri: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  ogni_locanda in traguardi_nuovi.json
+    ok  ogni_locanda: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 0, 'economia', False, False)
+    ok  ogni_locanda: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'conteggio', 'metrica': 'locande', 'k1': 17, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'locande', 'k1': 52, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'locande', 'k1': 74, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'locande', 'k1': 83, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'locande', 'k1': 109, 'min': 1}, {'tipo': 'conteggio', 'metrica': 'locande', 'k1': 119, 'min': 1}]}
+    ok  ogni_locanda: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  mecenate in traguardi_nuovi.json
+    ok  mecenate: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 0, 'economia', False, False)
+    ok  mecenate: la condizione: {'tipo': 'conteggio', 'metrica': 'oro_speso', 'k1': [180, 163, 135], 'min': 100}
+    ok  mecenate: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  mercante_di_lana in traguardi_nuovi.json
+    ok  mercante_di_lana: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, True, 2, 'economia', False, False)
+    ok  mercante_di_lana: la condizione: {'tipo': 'conteggio', 'metrica': 'vendite', 'k1': [20, 95, 103], 'min': 10}
+    ok  mercante_di_lana: «solo ScummVM» se e solo se conta eventi del registro: True
+    ok  socio_della_gilda in traguardi_nuovi.json
+    ok  socio_della_gilda: motore, gruppo, segreto, spoiler, categoria: ('DOS+SVM', 1, False, 1, 'economia', False, False)
+    ok  socio_della_gilda: la condizione: {'tipo': 'flag', 'npc': 115, 'bit': 7}
+    ok  socio_della_gilda: «solo ScummVM» se e solo se conta eventi del registro: False
+    ok  mercato_di_britain in traguardi_nuovi.json
+    ok  mercato_di_britain: motore, gruppo, segreto, spoiler, categoria: ('DOS+SVM', 1, False, 0, 'economia', False, False)
+    ok  mercato_di_britain: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'flag', 'npc': 15, 'bit': 0}, {'tipo': 'flag', 'npc': 16, 'bit': 0}, {'tipo': 'flag', 'npc': 17, 'bit': 0}, {'tipo': 'flag', 'npc': 18, 'bit': 0}, {'tipo': 'flag', 'npc': 20, 'bit': 0}, {'tipo': 'flag', 'npc': 22, 'bit': 0}, {'tipo': 'flag', 'npc': 23, 'bit': 0}, {'tipo': 'flag', 'npc': 25, 'bit': 0}, {'tipo': 'flag', 'npc': 26, 'bit': 0}, {'tipo': 'flag', 'npc': 27, 'bit': 0}, {'tipo': 'flag', 'npc': 28, 'bit': 0}, {'tipo': 'flag', 'npc': 29, 'bit': 0}, {'tipo': 'flag', 'npc': 30, 'bit': 0}]}
+    ok  mercato_di_britain: «solo ScummVM» se e solo se conta eventi del registro: False
+    ok  flotta_di_britannia in traguardi_nuovi.json
+    ok  flotta_di_britannia: motore, gruppo, segreto, spoiler, categoria: ('DOS1+SVM', 2, False, 0, 'economia', False, False)
+    ok  flotta_di_britannia: la condizione: {'tipo': 'quantita', 'obj': 149, 'min': 4}
+    ok  flotta_di_britannia: «solo ScummVM» se e solo se conta eventi del registro: False
+    ok  dopo mantello_di_tempesta (§7), in ordine: ['ogni_armaiolo', 'ogni_taverna', 'quattro_maestri', 'ogni_locanda', 'mecenate', 'mercante_di_lana', 'socio_della_gilda', 'mercato_di_britain', 'flotta_di_britannia']
+    ok  ogni_armaiolo: gli altri traguardi con la stessa condizione: []
+    ok  ogni_taverna: gli altri traguardi con la stessa condizione: []
+    ok  quattro_maestri: gli altri traguardi con la stessa condizione: []
+    ok  ogni_locanda: gli altri traguardi con la stessa condizione: []
+    ok  mecenate: gli altri traguardi con la stessa condizione: []
+    ok  mercante_di_lana: gli altri traguardi con la stessa condizione: []
+    ok  socio_della_gilda: gli altri traguardi con la stessa condizione: ['collega_di_gilda']
+    ok  mercato_di_britain: gli altri traguardi con la stessa condizione: []
+    ok  flotta_di_britannia: gli altri traguardi con la stessa condizione: []
+    ok  titoli unici fra catalogo, missioni, generali e nuovi: 451
+    ok  id unici: 451
+    ok  acquisti 18: src/converse/A018_Max.u6s fa cio' che la metrica conta
+    ok  acquisti 44: mod/converse/A044_Nomaan.u6s fa cio' che la metrica conta
+    ok  acquisti 57: src/converse/A057_Utomo.u6s fa cio' che la metrica conta
+    ok  acquisti 71: src/converse/A071_James.u6s fa cio' che la metrica conta
+    ok  acquisti 79: src/converse/A079_Brandon.u6s fa cio' che la metrica conta
+    ok  acquisti 120: src/converse/B021_Enrik.u6s fa cio' che la metrica conta
+    ok  acquisti 152: src/converse/B053_Gherick.u6s fa cio' che la metrica conta
+    ok  acquisti 15: mod/converse/A015_Anya.u6s fa cio' che la metrica conta
+    ok  acquisti 38: src/converse/A038_Rob.u6s fa cio' che la metrica conta
+    ok  acquisti 51: src/converse/A051_Arvin.u6s fa cio' che la metrica conta
+    ok  acquisti 56: mod/converse/A056_Andrea.u6s fa cio' che la metrica conta
+    ok  acquisti 77: src/converse/A077_Lawrence.u6s fa cio' che la metrica conta
+    ok  acquisti 96: src/converse/A096_Dunbar.u6s fa cio' che la metrica conta
+    ok  acquisti 110: src/converse/B011_Dr__Cat.u6s fa cio' che la metrica conta
+    ok  acquisti 118: src/converse/B019_Shawn.u6s fa cio' che la metrica conta
+    ok  acquisti 154: mod/converse/B055_Amanda.u6s fa cio' che la metrica conta
+    ok  acquisti 36: src/converse/A036_Xiao.u6s fa cio' che la metrica conta
+    ok  acquisti 58: src/converse/A058_Nicodemus.u6s fa cio' che la metrica conta
+    ok  acquisti 88: src/converse/A088_Horance.u6s fa cio' che la metrica conta
+    ok  acquisti 128: src/converse/B029_Rudyom.u6s fa cio' che la metrica conta
+    ok  locande 17: src/converse/A017_Peyton.u6s fa cio' che la metrica conta
+    ok  locande 52: src/converse/A052_Martin.u6s fa cio' che la metrica conta
+    ok  locande 74: src/converse/A074_Doris.u6s fa cio' che la metrica conta
+    ok  locande 83: mod/converse/A083_Gideon.u6s fa cio' che la metrica conta
+    ok  locande 109: src/converse/B010_Timothy.u6s fa cio' che la metrica conta
+    ok  locande 119: src/converse/B020_Petroph.u6s fa cio' che la metrica conta
+    ok  vendite 20: src/converse/A020_Fyodor.u6s fa cio' che la metrica conta
+    ok  vendite 95: mod/converse/A095_Charlotte.u6s fa cio' che la metrica conta
+    ok  vendite 103: mod/converse/B004_Arbeth.u6s fa cio' che la metrica conta
+    ok  oro_speso 180: src/converse/B081_Mandrake.u6s fa cio' che la metrica conta
+    ok  oro_speso 163: src/converse/B064_Finn.u6s fa cio' che la metrica conta
+    ok  oro_speso 135: src/converse/B036_Kador.u6s fa cio' che la metrica conta
+    ok  mercato_di_britain: mod/converse/A015_Anya.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A016_Gwenneth.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A017_Peyton.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A018_Max.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A020_Fyodor.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A022_Efram.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A023_Rufus.u6s accende il bit 0
+    ok  mercato_di_britain: mod/converse/A025_Cullen.u6s accende il bit 0
+    ok  mercato_di_britain: mod/converse/A026_Tiberius.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A027_Wilbur.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A028_Arty.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A029_Lynn.u6s accende il bit 0
+    ok  mercato_di_britain: src/converse/A030_Terri.u6s accende il bit 0
+    ok  socio_della_gilda: src/converse/B016_Budo.u6s accende il bit 7
+    ok  socio_della_gilda: con il bit 7 src/converse/B016_Budo.u6s copia i prezzi scontati di L014 per le otto merci: [0, 1, 2, 3, 4, 5, 6, 7]
+F6.6      controllore_dei_traguardi      OK  (3 controlli, 0.3 s)
+    ok  uscita di controlla_traguardi.py: 0
+    ok  controlla_traguardi.py: «tutto torna»
+    ok  257 traguardi, 57 segreti
+F6.6      botteghe_in_scummvm            OK  (24 controlli, 0.1 s)
+    ok  gli eventi del segmento sono nel registro: 73
+    ok  nessuno dei nove ancora sbloccato: []
+    ok  ogni_armaiolo: la barra: [6, 7]
+    ok  ogni_taverna: la barra: [8, 9]
+    ok  quattro_maestri: la barra: [3, 4]
+    ok  ogni_locanda: la barra: [5, 6]
+    ok  mecenate: la barra: [99, 100]
+    ok  mercante_di_lana: la barra: [9, 10]
+    ok  ogni_armaiolo sbloccato
+    ok  ogni_armaiolo: una riga, senza «già compiuto»: ['Traguardo sbloccato: Cliente di ogni armaiolo.']
+    ok  ogni_taverna sbloccato
+    ok  ogni_taverna: una riga, senza «già compiuto»: ['Traguardo sbloccato: Un boccale in ogni taverna.']
+    ok  quattro_maestri sbloccato
+    ok  quattro_maestri: una riga, senza «già compiuto»: ['Traguardo sbloccato: Quattro maestri di magia.']
+    ok  ogni_locanda sbloccato
+    ok  ogni_locanda: una riga, senza «già compiuto»: ['Traguardo sbloccato: Un letto in ogni locanda.']
+    ok  mecenate sbloccato
+    ok  mecenate: una riga, senza «già compiuto»: ['Traguardo sbloccato: Mecenate di strada.']
+    ok  mercante_di_lana sbloccato
+    ok  mercante_di_lana: una riga, senza «già compiuto»: ['Traguardo sbloccato: Mercante di lana.']
+    ok  il bit 7 di Budo sblocca «Lo sconto dei soci», una riga: ['Traguardo sbloccato: Lo sconto dei soci.']
+    ok  lo stesso bit sblocca anche «Collega di gilda» del catalogo (D41 a)
+    ok  mercato e flotta non ancora
+    ok  mercato_di_britain e flotta_di_britannia sbloccati
+F6.6      botteghe_nel_dos               OK  (8 controlli, 0.0 s)
+    ok  dodici bit e tre atti, senza il bit della gilda: nessuno dei tre: []
+    ok  mercato_di_britain: la barra: [12, 13]
+    ok  flotta_di_britannia: la barra: [3, 4]
+    ok  socio_della_gilda sbloccato nell'originale, una riga: ['Traguardo sbloccato: Lo sconto dei soci.']
+    ok  mercato_di_britain sbloccato nell'originale, una riga: ['Traguardo sbloccato: Il mercato di Britain.']
+    ok  flotta_di_britannia sbloccato nell'originale, una riga: ['Traguardo sbloccato: La flotta di Britannia.']
+    ok  il bit 7 di Budo sblocca anche «Collega di gilda» del catalogo (D41 a)
+    ok  nessuno dei sei «solo ScummVM» nell'originale: []
+
+storiche  0 prove su 0, 0 controlli su 0
+F6.1      0 prove su 0, 0 controlli su 0
+F6.2      0 prove su 0, 0 controlli su 0
+F6.3      0 prove su 0, 0 controlli su 0
+F6.3dos   0 prove su 0, 0 controlli su 0
+F6.4      0 prove su 0, 0 controlli su 0
+F6.5      0 prove su 0, 0 controlli su 0
+F6.6      4 prove su 4, 131 controlli su 131
+F6.7      0 prove su 0, 0 controlli su 0

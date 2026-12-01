@@ -1,0 +1,140 @@
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 12 eventi, 4 passi e 4 traguardi.
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 13 in poi è la partita 2 (10 eventi, 5 passi e 1 traguardo).
+cronista: richiesta 1 (nuova) fatta: Dalla partita 1 di Banco nasce la partita 2: gli stati da adesso vanno lì (ultimo stato visto: 7-05-0161 10:20).
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 6 in poi è la partita 2 (1 evento, 0 passi e 0 traguardi).
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 5 eventi, 0 passi e 1 traguardo.
+salvataggi: i nomi dei sotterranei non si sanno ([Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/sito/banco_cronista_20_uvaz0/salvataggi/gioco_sotto/MAP')
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f64/sito/prima/album.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f64/sito/prima/catalogo.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f64/sito/prima/indizi.json
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f64/sito/prima/traguardi_generali.json
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/sito/banco_cronista_20_uvaz0
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.1 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.1 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.1 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.0 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.7 s)
+F6.1      passi_che_chiedono_posseduti   OK  (4 controlli, 0.1 s)
+F6.1      rune_in_momenti_diversi        OK  (8 controlli, 0.1 s)
+F6.1      partita_di_prima               OK  (7 controlli, 0.1 s)
+F6.1      rune_nel_dos                   OK  (3 controlli, 0.1 s)
+F6.1      rune_riportate_fra_due_salvataggi OK  (10 controlli, 0.1 s)
+F6.1      runa_onore_senza_salvataggio   OK  (11 controlli, 0.1 s)
+F6.1      rune_nelle_partite_unite       OK  (3 controlli, 0.0 s)
+F6.1      rune_dopo_la_divisione         OK  (3 controlli, 0.0 s)
+F6.1      il_silenzio_di_matt            OK  (12 controlli, 0.1 s)
+F6.1      le_rune_restituite             OK  (8 controlli, 0.1 s)
+F6.1      dati_del_catalogo              OK  (34 controlli, 0.0 s)
+F6.1      dati_degli_indizi              OK  (101 controlli, 0.0 s)
+F6.1      bit_accesi_dai_listati         OK  (26 controlli, 0.1 s)
+F6.1      fonti_che_esistono             OK  (119 controlli, 0.0 s)
+F6.2      reazione_una_volta             OK  (5 controlli, 0.1 s)
+F6.2      reazione_nel_dos               OK  (2 controlli, 0.1 s)
+F6.2      reazioni_senza_riga            OK  (6 controlli, 0.0 s)
+F6.2      karma_che_si_riaccende         OK  (5 controlli, 0.1 s)
+F6.2      anya_permesso_o_bugia          OK  (4 controlli, 0.1 s)
+F6.2      traguardi_delle_reazioni       OK  (6 controlli, 0.0 s)
+F6.2      reazioni_divise_e_unite        OK  (6 controlli, 1.2 s)
+F6.2      reazione_nel_diario_in_gioco   OK  (2 controlli, 0.0 s)
+F6.2      sito_senza_reazioni            OK  (3 controlli, 0.0 s)
+F6.2      dati_delle_reazioni            OK  (265 controlli, 0.0 s)
+F6.2      dati_dei_traguardi_e_dell_indizio NON TORNA  (52 controlli, 1.8 s)
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 59/2 ([('mod/converse/A059_Lenora.u6s', 29)])
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 60/2 ([('mod/converse/A060_Boskin.u6s', 48)])
+F6.2      album_senza_i_bit_delle_reazioni OK  (33 controlli, 0.0 s)
+F6.3      dati_delle_reazioni_r2_r3      OK  (153 controlli, 0.0 s)
+F6.3      dati_dei_traguardi_r2_r3       OK  (13 controlli, 0.0 s)
+F6.3      skara_brae_ricorda_dal_vivo    OK  (7 controlli, 0.1 s)
+F6.3      compagni_e_karma               OK  (8 controlli, 0.2 s)
+F6.3      r2_r3_dopo_un_caricamento      OK  (3 controlli, 0.0 s)
+F6.3      dati_allineati_ai_listati      OK  (1 controlli, 0.0 s)
+F6.3dos   comincia_il_viaggio_dos        OK  (4 controlli, 0.1 s)
+F6.3dos   riprendi_il_viaggio_dos        OK  (2 controlli, 0.1 s)
+F6.3dos   comincia_il_viaggio_scummvm    OK  (2 controlli, 0.1 s)
+F6.3dos   creata_non_sceglie_la_partita  OK  (6 controlli, 0.3 s)
+F6.3dos   comincia_conta_come_sessione   OK  (3 controlli, 0.1 s)
+F6.3dos   ponte_riconosce_la_creazione   OK  (7 controlli, 0.0 s)
+F6.3dos   due_creazioni_di_fila          OK  (7 controlli, 0.2 s)
+F6.3dos   salvataggi_nei_sotterranei     OK  (5 controlli, 0.3 s)
+F6.3dos   sotterranei_come_ingressi      OK  (28 controlli, 2.4 s)
+F6.4      dati_delle_sei_missioni        NON TORNA  (10 controlli, 0.3 s)
+    NO  missione colomba_di_cove nel catalogo
+    NO  missione troppo_tardi nel catalogo
+    NO  missione fiori_per_beyvin nel catalogo
+    NO  missione carta_di_nathaniel nel catalogo
+    NO  missione demone_del_deserto nel catalogo
+    NO  missione due_sorelle nel catalogo
+    NO  dopo rune_restituite, in ordine: [] (atteso ['colomba_di_cove', 'troppo_tardi', 'fiori_per_beyvin', 'carta_di_nathaniel', 'demone_del_deserto', 'due_sorelle'])
+F6.4      setf_delle_sei_missioni        NON TORNA  (11 controlli, 0.1 s)
+    NO  0 voci da controllare (17 passi e 2 traguardi)
+F6.4      traguardi_dei_fili             NON TORNA  (3 controlli, 0.0 s)
+    NO  traguardo fili_ricuciti nel catalogo
+    NO  traguardo un_cuore_grande nel catalogo
+    NO  dopo l'ultimo traguardo delle reazioni: ['parola_di_pirata', 'elad_bugia'] (atteso ['fili_ricuciti', 'un_cuore_grande'])
+F6.4      indizi_delle_sei_missioni      NON TORNA  (4 controlli, 0.3 s)
+    NO  diciassette passi: 0 (atteso 17)
+    NO  fiori_per_beyvin/grazie: l'esplicito dice la runa
+F6.4      karina_coi_giorni              NON TORNA  (16 controlli, 0.7 s)
+    NO  due_sorelle/karina: l'esplicito dice la settimana degli zingari
+    NO  due_sorelle/karina: il posto e' Karina, dove la mette l'agenda: None (atteso {'luogo': None, 'x': None, 'y': None, 'z': None, 'png': 134, 'ore': None})
+    NO  due_sorelle/saluto: l'esplicito dice la settimana degli zingari
+    NO  due_sorelle/saluto: il posto e' Karina, dove la mette l'agenda: None (atteso {'luogo': None, 'x': None, 'y': None, 'z': None, 'png': 134, 'ore': None})
+F6.4      fili_dal_vivo                  NON TORNA  (3 controlli, 0.0 s)
+    NO  passo colomba_di_cove/lazeena: None
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 2600, in main
+            f(e)
+            ~^^^
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/cronista/banco_cronista.py", line 2398, in fili_dal_vivo
+            q = next(x for x in cat['quest'] if x['id'] == mid)
+        StopIteration
+        
+F6.4      fili_gia_compiuti_e_dos        NON TORNA  (22 controlli, 0.1 s)
+    NO  colomba_di_cove/lazeena: «già compiuto»
+    NO  colomba_di_cove/artegal: «già compiuto»
+    NO  colomba_di_cove/sollievo: «già compiuto»
+    NO  troppo_tardi/artigiano: «già compiuto»
+    NO  troppo_tardi/statue: «già compiuto»
+    NO  troppo_tardi/al_lavoro: «già compiuto»
+    NO  fiori_per_beyvin/fiori: «già compiuto»
+    NO  fiori_per_beyvin/grazie: «già compiuto»
+    NO  carta_di_nathaniel/sylaina: «già compiuto»
+    NO  carta_di_nathaniel/tesoro: «già compiuto»
+    NO  carta_di_nathaniel/verita: «già compiuto»
+    NO  demone_del_deserto/de_hugh: «già compiuto»
+    NO  demone_del_deserto/sin_vraal: «già compiuto»
+    NO  demone_del_deserto/rinuncia: «già compiuto»
+    NO  due_sorelle/karina: «già compiuto»
+    NO  due_sorelle/penumbra: «già compiuto»
+    NO  due_sorelle/saluto: «già compiuto»
+    NO  fili_ricuciti: «già compiuto»
+    NO  un_cuore_grande: «già compiuto»
+    NO  originale: le due sorelle dai flag dal vivo: set() (atteso {'due_sorelle/karina', 'due_sorelle/saluto', 'due_sorelle/penumbra'})
+    NO  originale: «Un cuore grande»
+F6.4      ricette_degli_indizi           OK  (100 controlli, 4.9 s)
+F6.4      album_coi_fili                 NON TORNA  (11 controlli, 0.0 s)
+    NO  album: 19/1 (A019_Lazeena)
+    NO  album: 123/0 (B024_Artegal)
+    NO  album: 123/1 (B024_Artegal)
+    NO  album: 172/1 (B073_Goodscrafter)
+    NO  album: 40/1 (A040_Manrel)
+    NO  album: 147/1 (B048_Sylaina)
+    NO  album: 157/1 (B058_de_Hugh)
+    NO  album: 41/4 (A041_Penumbra)
+    NO  album: 134/1 (B035_Karina)
+    NO  album: 47/1 (A047_Heftimus)
+F6.4      generatori_in_qualunque_ordine OK  (11 controlli, 2.4 s)
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      14 prove su 14, 349 controlli su 349
+F6.2      11 prove su 12, 387 controlli su 389
+F6.3      6 prove su 6, 185 controlli su 185
+F6.3dos   9 prove su 9, 64 controlli su 64
+F6.4      2 prove su 10, 141 controlli su 191

@@ -1,0 +1,158 @@
+mod/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1, oro 65, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a short, dark man, covered in white flour.]
+   19  "Hello there
+   24    SETF Cullen (25) bit 0
+   26  , my friend!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+
+> buy
+  121  1) Bread
+       2) Cake
+       3) Rolls
+       "Which item?" 
+
+> 1
+  144  "Those cost 3 gold each."
+       
+       "How many do you want, Avatar?" 
+
+> 25
+  166    - Avatar perde 3 moneta d'oro (88)
+  167    + Avatar riceve 1 pagnotta (128)
+       (le righe sopra 21 volte di seguito)
+  189  "Thou hast not enough gold for that many!"
+       
+       "I will sell thee just 21 Breads."
+       
+       "Here's thy Bread
+  202    + Avatar riceve 1 pagnotta (128)
+  203  , plus one for luck!"
+       
+       "How about something else, Avatar?" 
+
+> n
+  217  "Perhaps some other time, then."
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Cullen (25) 0
+inventari: Avatar -63 moneta d'oro (88); Avatar +22 pagnotta (128)
+
+src/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1, oro 65, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a short, dark man, covered in white flour.]
+    6  "Hello there
+   11    SETF Cullen (25) bit 0
+   13  , my friend!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+
+> buy
+  107  1) Bread
+       2) Cake
+       3) Rolls
+       "Which item?" 
+
+> 1
+  130  "Those cost 3 gold each."
+       
+       "How many do you want, Avatar?" 
+
+> 25
+  152    - Avatar perde 3 moneta d'oro (88)
+  153    + Avatar riceve 1 pagnotta (128)
+       (le righe sopra 11 volte di seguito)
+  175  "Thou hast not enough gold for that many!"
+       
+       "I will sell thee just 11 Breads."
+       
+       "Here's thy Bread, Avatar."
+       
+       "How about something else, Avatar?" 
+
+> n
+  203  "Perhaps some other time, then."
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Cullen (25) 0
+inventari: Avatar -33 moneta d'oro (88); Avatar +11 pagnotta (128)
+
+src/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1,2,3, oro 5000, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a short, dark man, covered in white flour.]
+    6  "Hello there
+   11    SETF Cullen (25) bit 0
+   13  , my friends!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+
+> buy
+   77  1) Avatar
+       2) Dupre
+       3) Shamino
+       "Which of you?" 
+
+> 2
+  107  1) Bread
+       2) Cake
+       3) Rolls
+       "Which item?" 
+
+> 1
+  130  "Those cost 3 gold each."
+       
+       "How many do you want, Dupre?" 
+
+> 1
+  152    - Dupre perde 3 moneta d'oro (88)
+  153    + Dupre riceve 1 pagnotta (128)
+       (le righe sopra 44 volte di seguito)
+  163  "Thou canst not carry that many!"
+       
+       "I will sell thee just 44 Breads."
+       
+       "Here's thy Bread, Dupre."
+       
+       "How about something else, Dupre?" 
+
+> y
+  107  1) Bread
+       2) Cake
+       3) Rolls
+       "Which item?" 
+
+> 1
+  130  "Those cost 3 gold each."
+       
+       "How many do you want, Shamino?" 
+
+> 1
+  152    - Shamino perde 3 moneta d'oro (88)
+  153    + Shamino riceve 1 pagnotta (128)
+       (le righe sopra 44 volte di seguito)
+  163  "Thou canst not carry that many!"
+       
+       "I will sell thee just 44 Breads."
+       
+       "Here's thy Bread, Shamino."
+       
+       "How about something else, Shamino?" 
+
+> n
+  207  "Perhaps one of thy friends, then?"
+       
+       1) Avatar
+       2) Dupre
+       3) Shamino
+       "Which of you?" 
+
+(in attesa di una cifra)
+
+In tutto: karma +0; bit Cullen (25) 0
+inventari: Dupre -132 moneta d'oro (88); Dupre +44 pagnotta (128); Shamino -132 moneta d'oro (88); Shamino +44 pagnotta (128)

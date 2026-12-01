@@ -1,0 +1,54 @@
+Collaudo ScummVM della F6.4 (i sei fili e l'obolo), 9/10/2026, primo pomeriggio.
+Materiale privato come il resto di prove/ (schermate, conversazioni e diari con testo tradotto da Origin).
+
+Ambiente: copia del binario scummvm-it/scummvm (sha1 4d4fd3d31c1a), build di prova «tools/u6it.py build --out» in scratch
+dai listati di mod/converse (ultimi alle 10:23) e da traduzione/dialoghi.po delle 10:25 (CONVERSE.A/B con gli stessi md5
+della build di prova di dialoghi-b); copie della build col SAVEGAME del banco caricato dallo slot «Salvataggio
+Originale», Xvfb :82, configurazione/salvataggi/XDG e un sito di prova INTERO per ogni partita, il cronista vero con
+--sito sulla copia. Processi chiusi per PID, scratch cancellato. Nessun file del progetto toccato.
+
+Strumenti (si rilanciano da qui; le copie vanno in .../scratchpad/f64/col-scummvm/svm)
+  svm.sh, svm_chiedi.py, freccia.png, conv.py, cronaca.py   da ../f63/ con la cartella e il display della F6.4
+  archivia.sh NOME     a partita chiusa: in esiti/ gli eventi (dalla tabella telemetria del cronista: la copia continua
+                       dei SEG ne perde), le conversazioni (conv.py, tabella del cronista), testi_f64.py, la cronaca coi
+                       passi e i conteggi di karma e oro, il diario in gioco, il vivo.json
+  testi_f64.py         le battute NUOVE dei 16 listati (TEXT che non c'erano in f6/prima_f64 o in src), tradotte col .po,
+                       cercate nelle conversazioni; --elenco le stampa (62)
+  confronta_converse.py PRIMA DOPO   CONVERSE.A/B voce per voce
+  col_svm_f64.py SCRATCH NOME...      i siti delle partite nel browser senza testa (php 8894, CDP 9494), ai tre livelli:
+                       Missioni (k/N e «completa» dai passi del cronista), «Cosa fare adesso», Traguardi («Fili ricuciti»
+                       k/6 o sbloccato, «Un cuore grande»), schede dei PNG dei fili, Annali e Mappa, console, PHP
+  prova_scheda_artigiano.py, prova_diario_snome.py   le prove dei due difetti del sito (sotto)
+  prova_presentazione.py   la correzione proposta per presentazione() di genera_album.py, provata senza toccare nulla
+  scenari/             f64col_fili4 (quattro fili chiusi, poi Manrel, Penumbra e Karina dal vivo, Heftimus, salvataggio e
+                       caricamento), f64col_originali (i rami dell'originale dei listati toccati), f64col_senza_nome
+                       (Lazeena e Karina mai incontrate: i fili chiusi senza chiedere il nome)
+
+Partite (scenari di f64/dialoghi-a e dialoghi-b, piu' i tre qui sopra; esiti/*_NOME.*, schermate/gioco/)
+  heft  obolo: 5 (niente), 10 (battuta, +2, 47=0x02, «Un cuore grande»), mappa ancora a 10, 10 (niente); 100 -> 65
+  cove  Sasha (arte, lazeena, artagel), Artegal (nome, lazeena: lucidita' 123=0x03, colomba: mormorio), poi «Parla-Artegal»
+  laz   (dal salvataggio originale di dialoghi-a) Lazeena: strofa +5 una volta, poi la riga dopo; missione 3/3
+  garg  contorno prima e dopo, Fabbricante: chiusura +5 (172=0x03), saluto e varianti; g2: due statue, niente chiusura
+  ra/rb/rc/rc2/rd   Manrel (runa in borsa +2; fiori in borsa: nessuna domanda), Penumbra (sorella), Karina (+2; due bugie
+        -2 -2; poi la risposta di sempre), Sylaina (+5, dono 30 e 20 dall'Avatar, 50 rifiutato), de Hugh (+2), Koranada,
+        Manrel «Lo spero.», Lenora e Boskin con R13/R14 e le varianti
+  fili  4/6 al caricamento, Manrel (5/6), Penumbra e Karina: «Fili ricuciti» dal vivo, una volta; Heftimus 50: «Un cuore
+        grande»; salvataggio slot 2, 10 monete in piu', caricamento: oro tornato, niente karma ne' righe doppie
+  orig  Manrel chiave e fiori (L001 cambiato) e poi «fiori», Lazeena arte, Sylaina pirata/tesoro, de Hugh, Boskin bugia col
+        patto, Lenora liberare, Penumbra aura per cinque monete e sorella: come l'originale
+  snome Lazeena e Karina chiuse senza chiedere il nome: DIFETTO (sotto)
+Tutte le 62 battute nuove compaiono nei registri, uguali al .po. Karma ed oro: esiti/eventi_*.txt e cronaca_*.txt.
+Build: solo le 16 voci dei listati F6.4 diverse da build/ul6, ogni altro file identico (esiti/confronta_converse.txt).
+Banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 9/9, F6.4 10/10.
+Browser: tutti i siti (esiti/col_svm_f64_*.json), 0 controlli falliti dopo aver tolto le schede dei mai incontrati sotto «Tutto».
+
+Difetti (prove in esiti/ e schermate/sito/)
+  1. «La Colomba di Cove» e «Le due sorelle» restano 2/3 e aperte (Diario, «Cosa fare adesso», diario in gioco J) se il
+     giocatore chiude il filo senza aver chiesto il nome a Lazeena o a Karina: i passi «lazeena» e «karina» vogliono il
+     bit 0, che si accende solo alla parola «nome». Proposta: in f6/prove/f64/sito/dati_f64.py (righe 365 e 420) la
+     condizione «una» fra il bit 0 e il bit 1 (provata su una copia: esiti/diario_snomefix.json, 3/3 e compiute).
+  2. La scheda dei Personaggi dell'artigiano dice, a ogni livello, la riga dopo la chiusura («E avere di nuovo un motivo
+     per fabbricare manufatti.»): presentazione() di genera_album.py prende il primo ramo di «job», ora la variante.
+     Proposta: saltare i rami IF sui bit del PNG stesso (prova_presentazione.py: cambia solo B073, che torna all'originale).
+  3. (bassa) In ScummVM la somma del dono a Sylaina si spezza su due righe («Quanto le date? 3» / «0»): il prompt italiano
+     ha 16 caratteri su 17. Stessa traduzione di Penumbra (dialoghi.po:10645).

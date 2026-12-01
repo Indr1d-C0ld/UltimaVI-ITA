@@ -1,0 +1,184 @@
+; Trenton - CONVERSE.A elemento 82, NPC 82
+    SIDENT 82 "Trenton"
+    SLOOK "a tall, rather well dressed man with a wilted smile."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Yes?\" he asks, reaching over and removing something invisible from your shoulder.\n"
+    JUMP L900
+L000:
+    TEXT "Recognizing you, his smile flickers a moment. \"You have come back. Well?\"\n"
+L900:
+    IF d3:90 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\"I hear it was never gargoyles at all.\" His smile wilts further.*\n\n\"I had half the town searching for them, while the murderer walked our streets. Skara Brae is in your debt.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L001:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"You've forgotten? Well, 'Your @honor' will do.\"\n"
+    JUMP L001
+    ENDIF
+    TEXT "He sniffs the air as if smelling something bad."
+    WAIT
+    TEXT "\n\n\"I am, of course, @Trenton @Bell, the mayor.\""
+    WAIT
+    TEXT "\n\n\"You may call me 'Your Honor'.\"\n"
+    JUMP L001
+    KEYWORDS "tren,bell"
+    ANSWER
+    TEXT "\"I would appreciate if you would use my @title, 'Your @Honor'.\"\n"
+    JUMP L001
+    KEYWORDS "titl"
+    ANSWER
+    TEXT "\"Yes, I am mayor.\"\n"
+    JUMP L001
+    KEYWORDS "your,hono,mayo"
+    ANSWER
+    TEXT "\"Yes?\"\n"
+    JUMP L001
+    KEYWORDS "humb,floc,alar,pier,cave"
+    ANSWER
+    TEXT "\"Yes.\"\n"
+    JUMP L001
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"Well, surely thou canst @read, yes?\"\n"
+    JUMP L001
+    KEYWORDS "read"
+    ANSWER
+    TEXT "\"Yes, reading books is good for your spiritual side.\"\n"
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Job? I do not @labor like others.\"\n"
+    JUMP L001
+    KEYWORDS "labo,othe,sail"
+    ANSWER
+    TEXT "\"You know: @rigging the masts or swabbing the decks.\"\n"
+    JUMP L001
+    KEYWORDS "mast,rig,swab,deck"
+    ANSWER
+    TEXT "\"You aren't much of a sailor are you?\""
+    WAIT
+    TEXT "\n\n\"@Yorl and that young @Delancy girl can tell you about that.\"\n"
+    JUMP L001
+    KEYWORDS "yorl"
+    ANSWER
+    TEXT "\"He works at the pier with the @Delancy girl.\"\n"
+    JUMP L001
+    KEYWORDS "dela,marn"
+    ANSWER
+    TEXT "\"She has run the pier ever since her father, @Quenton, was attacked by a @gargoyle.\""
+    WAIT
+    TEXT "\n\nHe coughs then clears his throat.\n"
+    JUMP L001
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"@Quenton, not I, was in charge of its safe keeping.\""
+    WAIT
+    TEXT "\n\n\"Just as I suspected, when he died, so too did our chances of finding the rune.\""
+    WAIT
+    TEXT "\n\n\"You see, he never told anyone where it was located.\"\n"
+    JUMP L001
+    KEYWORDS "shri,moon,gate"
+    ANSWER
+    TEXT "\"Speak to @Horance of that.\""
+    WAIT
+    TEXT "\n\n\"He may be mad, but he is still quick and astute in the ways of magic.\"\n"
+    JUMP L001
+    KEYWORDS "quen,atta"
+    ANSWER
+    TEXT "\"We were not friends...not good friends, that is. He resented my @position.\"\n"
+    JUMP L001
+    KEYWORDS "posi,rese"
+    ANSWER
+    TEXT "\"Yes, well, as mayor, I am the shepherd of the @spiritual people of this hamlet.\"\n"
+    JUMP L001
+    KEYWORDS "shep,spir,peop,haml"
+    ANSWER
+    TEXT "\"We do not believe in violence as a solution to our problems.\""
+    WAIT
+    TEXT "\n\n\"My flock would not fight against anyone.\""
+    WAIT
+    TEXT "\n\n\"Therefore, I'm alarmed at the recent @gargoyle sightings.\"\n"
+    JUMP L001
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"Huge fierce creatures, they are.\""
+    WAIT
+    TEXT "\n\n\"Quenton didn't even have time to @scream before one of those beasts had killed him.\"\n"
+    JUMP L001
+    KEYWORDS "scre"
+    ANSWER
+    TEXT "\"Many believe if he had screamed, someone in the @inn would have heard him.\"\n"
+    JUMP L001
+    KEYWORDS "inn,some,hear"
+    ANSWER
+    TEXT "\"A couple of @travelers were staying there that night, but they said they heard nothing.\""
+    WAIT
+    TEXT "\n\n\"Still, I find this @strange.\"\n"
+    JUMP L001
+    KEYWORDS "coup,trav"
+    ANSWER
+    TEXT "\"I do not know their names.\""
+    WAIT
+    TEXT "\n\n\"'Twas @Gideon questioned them, not I.\"\n"
+    JUMP L001
+    KEYWORDS "gide"
+    ANSWER
+    TEXT "\"He runs the @Haunting Inn.\"\n"
+    JUMP L001
+    KEYWORDS "haun"
+    ANSWER
+    TEXT "\"The one the @travelers were at. It's across the way.\" He frowns at you.\n"
+    JUMP L001
+    KEYWORDS "stra"
+    ANSWER
+    TEXT "\"Yes, you see, my brother is a guard for Lord British.\""
+    WAIT
+    TEXT "\n\n\"A few months ago, a gargoyle attempted to enter the castle proper.\""
+    WAIT
+    TEXT "\n\n\"He said that although they killed the beast, it's horrifying noises still give him @nightmares.\"\n"
+    JUMP L001
+    KEYWORDS "nigh,nois,beas"
+    ANSWER
+    TEXT "\"He keeps hearing its deep growl.\""
+    WAIT
+    TEXT "\n\n\"I'm sure that even if Quenton couldn't scream, someone would have heard that growl.\"\n"
+    JUMP L001
+    KEYWORDS "deza"
+    ANSWER
+    TEXT "\"She is a peaceful woman. Very pleasant to talk to.\"\n"
+    JUMP L001
+    KEYWORDS "hora"
+    ANSWER
+    TEXT "\"For the life of me I've never understood a word he's ever said.\""
+    WAIT
+    TEXT "\n\n\"They say he drank one too many potions.\"\n"
+    JUMP L001
+    KEYWORDS "mich"
+    ANSWER
+    TEXT "\"He is a very private sort. I've never been to his abode.\"\n*\n\"He lives east of here, along the road to Britain.\"\n"
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:0 d3:1 RAND EVAL
+    TEXT "\"I fail to see how that relates to the matter at hand...\"\n"
+    ELSE
+    TEXT "\"You will have to ask another of that.\"\n"
+    ENDIF
+    JUMP L001
+    ENDANSWER
+    JUMP L001

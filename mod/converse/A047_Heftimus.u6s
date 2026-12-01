@@ -1,0 +1,153 @@
+; Heftimus - CONVERSE.A elemento 47, NPC 47
+; F6.4, l'obolo (mappa/studio/PROGETTO_F6.md par. 3.5, decisione D28 (a); scheda in
+;   mappa/studio/_lavoro/f6/motore.md par. 3.2, forma A, con la correzione della revisione, PROGETTO_F6.md par. 8.1,
+;   rilievo M3). Heftimus, l'unico mendicante del gioco, prende dall'Avatar la somma che gli si da' ma
+;   nell'originale non da' karma (righe 15-27). Ora la prima volta che gli si danno almeno 10 monete, dopo il suo
+;   grazie, una battuta nuova e +2 di karma; accende il bit 1 (libero: f6/prove/f64/dialoghi-a/bit_prima.txt), e da
+;   li' in poi l'obolo resta un gesto senza karma, come nell'originale. Niente in cambio: la notizia del pezzo di
+;   mappa costa sempre 20 monete, o 10 contrattando (righe 63 e 101), altrimenti l'elemosina diventerebbe uno sconto.
+;   L'oro lo paga l'Avatar, come gia' faceva il listato (DELETE dall'attore 1). La variabile 0 e' la somma appena
+;   scritta (INPUT), letta prima di ogni altra domanda. Nessuna parola chiave nuova, niente IF annidati. Bit 2-7
+;   liberi.
+    SIDENT 47 "Heftimus"
+    SLOOK "a beggar, clad in the rags of a sailor, with a hook for a right hand."
+    SCONVERSE
+    WAIT
+    TEXT "\n\"Spare a doubloon fer an old seahand?\" He holds out his hand."
+    WAIT
+    TEXT "\n\nDo you give him any money? "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    JUMP L006
+    KEYWORDS "y"
+    ANSWER
+L000:
+    TEXT "\nHow much do you give? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You do not have that much.\n"
+    JUMP L000
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L006
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"Thank, ye kindly, matey.\""
+; F6.4: la prima elemosina di almeno 10 monete, +2 di karma una volta sola
+    IF 0 VAR d3:10 GE d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHe bites one of the coins, then looks at you a long while."
+    WAIT
+    TEXT "\n\n\"Most folk toss old Heftimus a coin an' hurry on. Ye've a big heart, matey.\""
+    ADDKARMA d3:2 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+    ENDANSWER
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I be Heftimus McPry, matey.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Once Buccaneer's @Den quaked at the mention o' me name.\""
+    WAIT
+    TEXT "\n\n\"I was the greatest sabre fighter on all the high seas.\""
+    WAIT
+    TEXT "\n\n\"Then one day...\""
+    WAIT
+    TEXT "\n\"I fought Captain @Hawkins, that scurvy dog, an' he struck off me @hand with his sword.\""
+    JUMP L001
+    KEYWORDS "hook,foug,stru,hand,swor"
+    ANSWER
+    TEXT "\"'Twas a bitter fight; I almost died o' the wound.\""
+    WAIT
+    TEXT "\n\n\"Hawkins threw me hand to the sharks.\""
+    JUMP L001
+    KEYWORDS "capt,hawk"
+    ANSWER
+    TEXT "\"He be long gone now, he an' his ship the Empire. A pox on his memory!\""
+    JUMP L001
+    KEYWORDS "bucc,den"
+    ANSWER
+    TEXT "\"That be an island, matey, and no place fer a decent soul like yerself.\""
+    JUMP L001
+    KEYWORDS "map"
+    ANSWER
+    TEXT "\"That bit o' news will cost ye twenty coins. What say ye, matey? Aye or nay?\" "
+    JUMP L002
+    KEYWORDS "dung"
+    ANSWER
+    TEXT "\"I've been into the dungeon @Wrong.\""
+    WAIT
+    TEXT "\n\n\"There's a @cave on this island that looks a lot safer.\""
+    JUMP L001
+    KEYWORDS "cave"
+    ANSWER
+    TEXT "\"I sleep in front of it every night.\""
+    WAIT
+    TEXT "\n\n\"Soon as I've saved up a stake, I'm going in there to dig for gold.\""
+    JUMP L001
+    KEYWORDS "wron"
+    ANSWER
+    TEXT "\"'Twas certainly the wrong place for an old seadog to be!\""
+    WAIT
+    TEXT "\n\nHe laughs, chokes, and coughs for a while."
+    WAIT
+    TEXT "\n\n\"I'll be allright, matey.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Good journey.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Sorry, don't really know that.\""
+    ENDANSWER
+    JUMP L001
+L002:
+    ASKC "ayn"
+    KEYWORDS "a,y"
+    ANSWER
+    JUMP L004
+    ENDANSWER
+L003:
+    TEXT "\n\"Then maybe ten? Aye or nay?\" "
+    ASKC "ayn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"So be it, matey.\""
+    JUMP L001
+    ENDANSWER
+    TEXT "\n"
+    IF d3:1 d3:88 OBJCOUNT d3:10 LT EVAL
+    TEXT "\"I can't help ye, matey.\""
+    JUMP L001
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:10 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:10 EVAL
+    JUMP L005
+L004:
+    IF d3:1 d3:88 OBJCOUNT d3:20 LT EVAL
+    TEXT "\"Hmm.\""
+    JUMP L003
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:20 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:20 EVAL
+L005:
+    TEXT "\"I thank ye kindly, matey. The last I saw o' that bit o' parchment...\""
+    WAIT
+    TEXT "\n\n\"I needed it to start a fire in a @dungeon.\""
+    WAIT
+    TEXT "\n\n\"But afore I could apply sparks to the tinder, a huge swarm o' rats drove me away.\""
+    WAIT
+    TEXT "\n\n\"The scrap o' map lies in the dungeon @Wrong, matey.\""
+    JUMP L001
+L006:
+    TEXT "\"Pah!\" He spits on the ground.\n"
+    BYE

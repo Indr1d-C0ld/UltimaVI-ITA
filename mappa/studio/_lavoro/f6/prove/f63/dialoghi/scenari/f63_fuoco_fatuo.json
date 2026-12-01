@@ -1,0 +1,14 @@
+{
+ "descrizione": "Di notte, alle 21, la compagnia del pacchetto (Avatar, Dupre, Shamino, Iolo) a 9 caselle a ovest dell'uovo dei fuochi fatui di 181,533,0 (uovo con quantita' 100, qualita' 21: di notte, neutrali; dentro 4 fuochi fatui, oggetto 373)",
+ "per": [
+  "F6.3, la prova DOS di R26 (PROGETTO_F6.md par. 4.2): un incontro vero col fuoco fatuo, il bit 0 dello slot 201 dopo il colloquio, dopo che l'attore temporaneo se ne va, dopo un salvataggio e un caricamento"
+ ],
+ "note": "Lo slot 201 (OBJLIST 0x17f1+201) parte da 0x00 come nel pacchetto. L'uovo si schiude quando la compagnia e' entro 20 caselle e oltre 8 (regola di Nuvie, core/egg_manager.cpp:131-148, da vedere nell'originale); di notte dalle 19 alle 6 (:46-53, :166-171).",
+ "ora": "21:00",
+ "compagnia": {
+  "pos": [172, 534, 0]
+ },
+ "prova": {
+  "schermate": []
+ }
+}

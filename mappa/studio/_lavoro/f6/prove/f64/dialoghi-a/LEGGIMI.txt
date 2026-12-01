@@ -1,0 +1,96 @@
+F6.4, dialoghi prima meta': la colomba di Cove, "Troppo tardi?" e l'obolo a Heftimus. 9 ottobre 2026, mattina.
+Materiale privato come il resto di prove/ (listati, schermate e salvataggi con testo di Origin tradotto).
+Progetto: mappa/studio/PROGETTO_F6.md par. 3.4 (fili), 3.5 (obolo), 8.1 (correzioni M2 e M3), D20, D23, D28 (a).
+
+Che cosa e' stato fatto
+  Otto listati nuovi in mod/converse (nessuno c'era prima; base src/converse; ciascuno con il commento F6.4 in testa):
+    B024_Artegal   alle parole nuove "laze,dove" (it. "laze,colo,dove") un attimo di lucidita': "Tell her Artegal
+                   lives..."; accende il bit 0 (da qui "Parla-Artegal" invece di "persona che dorme") e il bit 1 (il
+                   messaggio); poi un mormorio. Il dolore, non la febbre (M2).
+    A019_Lazeena   alla sua chiave "arta" (it. "arte,arta"), con il bit 1 di Artegal: l'Avatar racconta, la strofa di
+                   sollievo della revisione in rima ("Vive! A Cove giace, dal dolore piegato, / ma un mattino alla sua
+                   Colomba sara' ridato."), "Mi avete ridato la mia canzone.", +5 di karma e il bit 1, una volta sola;
+                   poi una riga dopo, in rima. Senza il bit di Artegal la risposta originale.
+    B027_Sasha     facoltativa: alle parole nuove "arta,arte,laze" indica l'uomo coperto di cicatrici, che nel dolore
+                   chiama Lazeena. Nessun bit.
+    B073_Goodscrafter  il Fabbricante (l'Artigiano): con i bit 0 delle tre statue (189, 190, 191) e senza il proprio
+                   bit 1, alle parole nuove "cont,pass,dili,prin" o a "suff,no,help" l'Avatar gli racconta che cosa
+                   hanno insegnato; lui torna al lavoro: bit 1 e +5, una volta sola. Senza le statue le parole nuove
+                   rispondono come "*". Con il bit 1: il saluto nuovo, una riga dopo, e varianti a "too,late", "grie",
+                   "job", "bye" (riga nuova) e "name", "*" (saltano la seconda riga).
+    B074_Healer, B075_Weaponsmith, B076_Foodmaker  il contorno facoltativo: alla parola "good" (it. "arti,good"), con
+                   il bit 1 del Fabbricante, una riga ciascuno; l'Armaiolo anche a "dish" (riga nuova) e "appr" (salta
+                   "quell'inetto dell'artigiano"), il Guaritore a "fami" (salta "sempre meno pazienza"). Leggono soltanto.
+    A047_Heftimus  la prima volta che si danno almeno 10 monete, dopo il grazie: "He bites one of the coins..." e
+                   "Ye've a big heart, matey.", +2 di karma e il bit 1; poi solo il grazie, come nell'originale.
+                   Niente notizia della mappa in regalo (M3): costa sempre 20, o 10.
+  traduzione/dialoghi.po: 33 voci nuove (tutte di questi otto listati), nessuna tolta o ritradotta; due voci del
+  Fabbricante ("Non importarmi di $Z.", "Non importarmi piu' di niente, ormai.") hanno solo il commento "risposta a"
+  cambiato, perche' ora le dice prima la parola nuova. Scritte da po_f64a.py sotto flock alle 10:23 (con la copia dei listati nello stesso lucchetto); l'altro agente
+  ha aggiunto le sue 35 voci alle 10:25, e il controllo finale (po_f64a.py in un file a parte, sotto flock) riscrive
+  il catalogo di oggi byte per byte: le mie voci ci sono tutte e le sue sono intatte.
+  Bit nuovi (tutti liberi prima: bit_prima.txt, "ESITO: tutti liberi"): Lazeena 1 (A019_Lazeena.u6s:121), Artegal 0
+  e 1 (B024_Artegal.u6s:45-46), Fabbricante 1 (B073_Goodscrafter.u6s:167), Heftimus 1 (A047_Heftimus.u6s:45). Dopo
+  (bit_dopo.txt) li usano solo questi listati, le missioni e i traguardi che il SITO ha messo in catalogo.json
+  (colomba_di_cove, troppo_tardi, fili_ricuciti, un_cuore_grande) e album.json. Nessun bit 7.
+  Karma: +5 Lazeena, +5 Fabbricante, +2 Heftimus, ciascuno una volta (12 dei 23 punti dei fili e dell'obolo).
+
+Strumenti (si rilanciano da qui)
+  po_f64a.py        le voci di questo lavoro in dialoghi.po, sotto "flock traduzione/.dialoghi.lock": come po_f63.py,
+                    ma le voci dei listati di altri lavori si ricopiano tali e quali dal catalogo di oggi (due agenti
+                    sullo stesso .po); --progetto scrive solo se il confronto e' pulito; --radice DIR per una copia di
+                    prova del progetto (tools/, mod/, traduzione/ propri)
+  bit_f64a.py       i bit dei tre fili su tutti i listati, i JSON del sito, il Lua e il C++ (bit_prima.txt, bit_dopo.txt)
+  interp_f64a.sh    i percorsi con tools/u6interp.py (interp/percorsi.txt) e i rapporti completi (interp/*.txt)
+  elenco_f64a.py    scrive elenco.json per l'agente SITO (per ogni filo listati, bit, karma, chiavi, battute EN/IT con
+                    percorso:riga del listato e del .po, condizioni, varianti, passi proposti, note per gli indizi,
+                    fonti); --controlla dice se e' gia' cosi'. Va rifatto se le righe si spostano
+  svm.sh, svm_chiedi.py, vai.py, freccia.png   da f6/prove/f63/dialoghi/, con la cartella di scratch e il
+                    display :71 di questo lavoro
+  scenari/          f64a_cove (Cove, Artegal e Sasha), f64a_lazeena (dopo f64a_cove), f64a_gargoyle (le tre statue, lingua, amuleto, i quattro gargoyle accanto),
+                    f64a_gargoyle_due (due statue sole), f64a_heftimus (100 monete all'Avatar)
+  listati/          gli otto listati come sono stati copiati in mod/converse (uguali)
+
+Prove (esiti reali)
+  Interprete (interp/percorsi.txt, rapporti in interp/): Artegal bit 0 e 1 la prima volta, poi il mormorio; Lazeena
+  originale senza il bit di Artegal, poi la strofa +5 e bit 1, poi la riga dopo e +0; il Fabbricante senza statue e con
+  due: originale e "*"; con tre: la chiusura +5 e bit 1 (anche --motore dos), poi saluto, riga dopo e varianti; il
+  contorno senza e con il bit 1; Heftimus 9 monete +0, 10 monete +2 e bit 1 (la mappa costa 10 dopo il no ai 20), 50
+  monete +0. "Karma una volta sola": Lazeena, Heftimus "con i bit ... non si raggiunge piu'". Nessun avviso; righe mai
+  eseguite nei rapporti automatici solo dove serve un mondo con lingua, amuleto e bit insieme (coperte dai percorsi).
+  Strumenti: qa.py 0 errori, i 13 avvisi di prima; build --out senza avvisi, nessun dialogo oltre 9700 byte; roundtrip.py
+  200/0; reloc_test.py 400/0; test_build.py TUTTO OK; test_u6interp.py 69/69, i 256 listati girano (nella copia di
+  prova). Build --out dal progetto vero (con i listati dell'altro agente): i miei otto dialoghi identici byte per byte a
+  quelli della build delle prove; differiscono solo A40, A41, A59, A60, B35, B48, B58, B60 (dell'altro agente).
+  ScummVM (copia del binario, sha1 4d4fd3d31c1a, slot "Salvataggio Originale", gli stessi scenari; schermate in
+  schermate/scummvm/; flag dal vivo.json): Sasha e Artegal ("lazeena", "colomba", "dove"; 123 = 0x03, poi
+  "Parla-Artegal"); Lazeena ("arte" strofa, karma 86, 19 = 0x02; "artegal" riga dopo);
+  gargoyle (Guaritore originale, Fabbricante "principi" chiusura, karma 86, 172 = 0x03, poi saluto, "tardi", "lutto",
+  "nome", "mestiere", "zebra", "diligenza"; il contorno dopo); Heftimus (5 senza karma, 10 +2 e bit 1, la mappa costa,
+  12 senza karma; Avatar 73 monete).
+  Album: genera_album.py --uscita in scratch: 310 coppie, identico a mappa/web/dati/album.json (gia' rifatto dal SITO
+  alle 10:37); dei 10 bit in piu' rispetto a f6/prima_f64, 5 sono di questo lavoro (19/1, 47/1, 123/0, 123/1, 172/1).
+  Banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.4 10/10
+  (700 controlli, del SITO), misure/banco_cronista.txt.
+
+Misure (misure/; byte di listato decompresso, prima la build vera di oggi, dopo la build --out)
+  Armaiolo 4985 -> 5152 (il piu' lungo toccato), Sasha 3547 -> 3686, Guaritore 2899 -> 2985, Cuoco 2744 -> 2854,
+  Lazeena 2052 -> 2394, Fabbricante 1329 -> 2354, Heftimus 2165 -> 2342, Artegal 245 -> 524. Con i soli listati di
+  questo lavoro il totale dei 200 dialoghi va da 557899 a 560224 (+2325); con anche quelli dell'altro agente 563051.
+  Il piu' lungo resta Gideon (8648).
+
+Scelte da sapere (e da far approvare)
+  - Artegal dice il proprio nome ("Tell her Artegal lives"; la bozza diceva "Tell her I live"), perche' il bit 0, il
+    nome sullo schermo, abbia una ragione nel testo.
+  - Sasha risponde anche ad "arta": nella canzone inglese di Lazeena il nome e' Artagel (la bozza diceva "arte,laze").
+  - La riga di Lazeena dopo la strofa e' in rima, come tutto cio' che dice ("Guarite le ferite, a casa tornera', / e
+    insieme a me di nuovo cantera'.").
+  - Le varianti dopo la chiusura del Fabbricante e del contorno (sei del Fabbricante, due dell'Armaiolo, una del
+    Guaritore) non erano nell'elenco deciso: senza, si contraddirebbero da una battuta all'altra (come le 8 della F6.2 e
+    le 15 della F6.3, approvate).
+  - Le battute nuove di Heftimus e la riga "dopo" del Fabbricante sono testo nostro (la ricerca dava solo "He bites a
+    coin and looks at you a long while..." e nessuna riga "dopo").
+  - Il Fabbricante "ha udito queste parole dall'armaiolo" (fili.md:114): un'inferenza della bozza, tenuta.
+
+Processi: Xvfb e ScummVM solo miei, chiusi per PID; copie del gioco, configurazioni e build in scratch
+cancellate alla fine. Nessun SAVEGAME vero, nessuna configurazione di ScummVM, nessun file del sito toccato.

@@ -1,0 +1,61 @@
+{
+ "descrizione": "F6.5 R1 (Tobatha): Shamino caduto, il corpo (con le sue 65 monete) nella borsa di Dupre; Dupre con 400 monete esatte sciolte nello zaino, dopo la borsa; Tobatha accanto",
+ "per": [
+  "F6.5, D32 a e D53 a: chi porta il corpo e ha le monete paga il prezzo prima di RESURRECT"
+ ],
+ "note": "Le 30 monete della borsa di Dupre sono tolte (monete esatte). Il corpo sta nella borsa, che viene prima delle monete sciolte: DELETE prende prima le 65 del corpo (paga il morto, D53 a, prove d1 e sd1), poi il resto dallo zaino. Atteso dopo: Dupre 65 sciolte, Shamino vivo senza monete, 400 monete in meno nella compagnia.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Tobatha",
+   "vicino": [
+    1,
+    0
+   ]
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5"
+    ]
+   },
+   {
+    "nome": "borsa_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5",
+     "Tab",
+     "sleep:0.6",
+     "Return",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "morto": {
+  "attore": "Shamino",
+  "portatore": "Dupre",
+  "dove": "borsa"
+ },
+ "monete": [
+  {
+   "a": "Dupre",
+   "quantita": 400,
+   "dove": "zaino"
+  }
+ ]
+}

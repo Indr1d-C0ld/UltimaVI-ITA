@@ -1,0 +1,215 @@
+--- a/engines/ultima/nuvie/core/converse_interpret.cpp
++++ b/engines/ultima/nuvie/core/converse_interpret.cpp
+@@ -499,6 +499,15 @@
+ }
+ #endif
+ 
++// fan fix (F6.8): an object number of the scripts that stacks (the frame is obj_n / 1024, as in
++// Actor::inventory_new_object)
++static bool stacks(ObjManager *objects, converse_value obj_n) {
++	Obj obj;
++	obj.obj_n = (uint16)(obj_n % 1024);
++	obj.frame_n = (uint8)(obj_n / 1024);
++	return objects->is_stackable(&obj);
++}
++
+ bool ConverseInterpret::op_create_new(Common::Stack<converse_typed_value> &i) {
+ 	converse_value v[4];
+ 	Actor *cnpc = nullptr;
+@@ -514,6 +523,11 @@
+ 			Obj *cnpc_obj = cnpc->inventory_new_object(76, 1, 0);
+ 			cnpc->add_readied_object(cnpc_obj);
+ 			tel_exchange("nuovo", converse->npc_num, cnpc->get_actor_num(), 76, 0, 1);
++		} else if (Game::get_game()->get_game_type() == NUVIE_GAME_U6 && v[3] == 0 && stacks(converse->objects, v[1])) {
++			/* fan fix (F6.8): none of something that stacks, as DOS, which creates nothing; Nuvie created one
++			 * (Actor::inventory_new_object gives a stack at least 1). Fentrissa gives back with NEW what the
++			 * members put for a deed, also to who put nothing (src/converse/B022_Fentrissa.u6s:216), and a
++			 * member without coins found one (traduzione/bug_originali.md, "Le botteghe (F6.6)") */
+ 		} else {
+ 			cnpc->inventory_new_object(v[1], v[3], v[2]);
+ 			tel_exchange("nuovo", converse->npc_num, cnpc->get_actor_num(), v[1], v[2], v[3] > 1 ? v[3] : 1);
+--- a/engines/ultima/nuvie/gui/widgets/msg_scroll.cpp
++++ b/engines/ultima/nuvie/gui/widgets/msg_scroll.cpp
+@@ -391,8 +391,11 @@
+ }
+ 
+ void MsgScroll::display_string(const Std::string &str, Font *f, uint8 color, bool include_on_map_window) {
++	display_translated_string(translate(str), f, color);
++}
++
++void MsgScroll::display_translated_string(const Std::string &s, Font *f, uint8 color) {
+ 	MsgText *msg_text;
+-	const Std::string s = translate(str);
+ 
+ 	if (s.empty())
+ 		return;
+--- a/engines/ultima/nuvie/gui/widgets/msg_scroll.h
++++ b/engines/ultima/nuvie/gui/widgets/msg_scroll.h
+@@ -306,6 +306,9 @@
+ 	virtual uint8 get_input_font_color() const {
+ 		return font_color;
+ 	}
++	// fan fix (F6.8): display_string() without the translation, for a string translated whole already
++	// (MsgScrollNewUI::display_string)
++	void display_translated_string(const Std::string &s, Font *f, uint8 color);
+ 
+ private:
+ 	int print_internal(const Std::string *format, ...);
+--- a/engines/ultima/nuvie/gui/widgets/msg_scroll_new_ui.cpp
++++ b/engines/ultima/nuvie/gui/widgets/msg_scroll_new_ui.cpp
+@@ -34,6 +34,7 @@
+ #include "ultima/nuvie/gui/widgets/msg_scroll_new_ui.h"
+ #include "ultima/nuvie/actors/actor_manager.h"
+ #include "ultima/nuvie/core/timed_event.h"
++#include "ultima/nuvie/misc/translation.h"
+ 
+ namespace Ultima {
+ namespace Nuvie {
+@@ -99,9 +100,14 @@
+ 	return true;
+ }
+ 
+-void MsgScrollNewUI::display_string(const Std::string &str, Font *f, bool include_on_map_window) {
+-	if (str.empty())
++void MsgScrollNewUI::display_string(const Std::string &original, Font *f, bool include_on_map_window) {
++	if (original.empty())
+ 		return;
++	/* fan fix (F6.8): the translation of the game (misc/translation.h) knows the strings as they are given to
++	 * the scroll, as the original style shows them; here the newlines at the end of one go at the start of the
++	 * next one before MsgScroll::display_string, so "Use-" became "\nUse-", and nothing matched: translate the
++	 * string whole, before the newlines move, and show it as it is (display_translated_string) */
++	const Std::string str = translate(original);
+ 	bool has_trailing_whitespace = (!trailing_whitespace.empty());
+ 	string s = trailing_whitespace + str;
+ 	trailing_whitespace.clear();
+@@ -129,7 +135,7 @@
+ 		}
+ 		timer = new TimedCallback(this, nullptr, 2000);
+ 
+-		MsgScroll::display_string(s, f, include_on_map_window);
++		display_translated_string(s, f, font_color); // MsgScroll::display_string(s, f, include_on_map_window)
+ 	}
+ }
+ 
+--- a/engines/ultima/nuvie/keybinding/keys.cpp
++++ b/engines/ultima/nuvie/keybinding/keys.cpp
+@@ -430,8 +430,10 @@
+ 		return DoAction((*sdlkey_index)._value);
+ 
+ 	// fan fix (F6.7): no modifier alone, not only Alt and Ctrl, is a wrong key: Shift said "what?", and broke off
+-	// a command waiting for a direction or a target (Look, Talk...), where DOS has no key for it
+-	if (!is_modifier_key(ev->kbd.keycode)) {
++	// a command waiting for a direction or a target (Look, Talk...), where DOS has no key for it (Ultima VI only)
++	if (Game::get_game()->get_game_type() == NUVIE_GAME_U6 ? !is_modifier_key(ev->kbd.keycode)
++	        : ev->kbd.keycode != Common::KEYCODE_LALT && ev->kbd.keycode != Common::KEYCODE_RALT
++	        && ev->kbd.keycode != Common::KEYCODE_LCTRL && ev->kbd.keycode != Common::KEYCODE_RCTRL) {
+ 		handle_wrong_key_pressed();
+ 	}
+ 
+@@ -534,6 +536,9 @@
+ 		keyActionMap.setVal(action.kId, &action);
+ 	}
+ 
++	// fan fix (F6.7, D47a): every key with its Italian name, and the translated description, in Ultima VI only;
++	// Martian Dreams and Savage Empire keep the help of Nuvie
++	const bool u6 = Game::get_game()->get_game_type() == NUVIE_GAME_U6;
+ 	Common::Keymapper *keymapper = g_system->getEventManager()->getKeymapper();
+ 	for (const Common::Keymap *map : keymapper->getKeymaps()) {
+ 		if (!map->isEnabled() || map->getType() != Common::Keymap::kKeymapTypeGame)
+@@ -545,7 +550,16 @@
+ 				continue;
+ 
+ 			Common::Array<Common::HardwareInput> inputs = map->getActionMapping(action);
+-			if (inputs.size() > 0) {
++			if (inputs.size() > 0 && !u6) {
++				Common::U32String desc;
++				// The * can't be bolded easily in markdown..
++				if (inputs[0].description == "*")
++					desc = "*";
++				else
++					desc = Common::U32String("**") + inputs[0].description + Common::U32String("**");
++				desc += Common::U32String(" - ") + action->description;
++				keyHelp.push_back(desc);
++			} else if (inputs.size() > 0) {
+ 				Common::U32String desc;
+ 				// fan fix (F6.7, D47a): every key of the command, not only the first one (the arrows and the
+ 				// keypad both walk)
+--- a/engines/ultima/nuvie/misc/comforts.cpp
++++ b/engines/ultima/nuvie/misc/comforts.cpp
+@@ -68,8 +68,8 @@
+ 	// the W key and the crystal ball open WORLDMAP.BMP, the map of Britannia that Origin drew and the DOS
+ 	// game never shows (gui/widgets/world_map.cpp); off, W is unknown and the ball asks for degrees, as in DOS
+ 	{ "mappa_mondo",           "Map of Britannia (W key):", true, 0 },
+-	// at the camp, before the sleep, the bard of the party sings the verse that the chronicler of the web map
+-	// wrote about the last deeds (misc/bard_song.cpp); off, the bard only plays a tune, as in DOS
++	// at the camp, when the party lies down to sleep, the bard of the party sings the verse that the chronicler
++	// of the web map wrote about the last deeds (misc/bard_song.cpp); off, the bard only plays a tune, as in DOS
+ 	{ "canto_bardo",           "Bard sings our deeds:",     true, 0 }
+ };
+ 
+--- a/engines/ultima/nuvie/views/scroll_view_gump.cpp
++++ b/engines/ultima/nuvie/views/scroll_view_gump.cpp
+@@ -123,7 +123,8 @@
+  * scroll repeat here, as on the map of Britannia (WorldMap::HandleEvent); a modifier alone does nothing, as in
+  * DOS, where the BIOS gives no key for it. */
+ GUI_status ScrollViewGump::HandleEvent(const Common::Event *event) {
+-	if (event->type == Common::EVENT_KEYDOWN) {
++	// Ultima VI only, as the lock of ViewManager::open_scroll_gump that makes it needed
++	if (event->type == Common::EVENT_KEYDOWN && Game::get_game()->get_game_type() == NUVIE_GAME_U6) {
+ 		if (is_modifier_key(event->kbd.keycode))
+ 			return GUI_YUM;
+ 		if (event->kbdRepeat) {
+--- a/engines/ultima/nuvie/views/scroll_widget_gump.cpp
++++ b/engines/ultima/nuvie/views/scroll_widget_gump.cpp
+@@ -174,9 +174,10 @@
+ 	case END_KEY:
+ 		event = SCROLL_TO_END;
+ 		break;
+-	case DO_ACTION_KEY: // fan fix (F6.7, D47a): Return turns the page, as in the books of the original
+-		// style; on the last page it closes (ScrollViewGump::KeyDown)
+-		if (position + scroll_height < (int)msg_buf.size() || page_break)
++	case DO_ACTION_KEY: // fan fix (F6.7, D47a), Ultima VI only: Return turns the page, as in the books of the
++		// original style; on the last page it closes (ScrollViewGump::KeyDown)
++		if (Game::get_game()->get_game_type() == NUVIE_GAME_U6
++		        && (position + scroll_height < (int)msg_buf.size() || page_break))
+ 			event = SCROLL_PAGE_DOWN;
+ 		break;
+ 	default :
+--- a/engines/ultima/nuvie/views/sign_view_gump.cpp
++++ b/engines/ultima/nuvie/views/sign_view_gump.cpp
+@@ -127,7 +127,9 @@
+  * (ViewManager::open_sign_gump, decision D47a) the repeats of the key that opened it, held down, closed it at
+  * once (as ScrollViewGump::HandleEvent). A modifier alone does nothing, as in DOS. */
+ GUI_status SignViewGump::HandleEvent(const Common::Event *event) {
+-	if (event->type == Common::EVENT_KEYDOWN && (event->kbdRepeat || is_modifier_key(event->kbd.keycode)))
++	// Ultima VI only, as the lock of ViewManager::open_sign_gump that makes it needed
++	if (event->type == Common::EVENT_KEYDOWN && Game::get_game()->get_game_type() == NUVIE_GAME_U6
++	        && (event->kbdRepeat || is_modifier_key(event->kbd.keycode)))
+ 		return GUI_YUM;
+ 	return DraggableView::HandleEvent(event);
+ }
+--- a/engines/ultima/nuvie/views/view_manager.cpp
++++ b/engines/ultima/nuvie/views/view_manager.cpp
+@@ -401,7 +401,8 @@
+ 		add_view((View *)view);
+ 		add_gump(view);
+ 		view->grab_focus();
+-		gui->lock_input(view); // fan fix (F6.7, D47a): as the scroll below
++		if (game_type == NUVIE_GAME_U6) // Ultima VI only
++			gui->lock_input(view); // fan fix (F6.7, D47a): as the scroll below
+ 	}
+ }
+ 
+@@ -416,8 +417,10 @@
+ 		 * in-game journal... is open, every key and click goes to it, as for the game menu: the keymapper
+ 		 * of ScummVM took the arrows, the page keys, Home and End for the game (the party walked, the message
+ 		 * scroll behind moved, the inventory opened) and Return said "what?" (test P-M8, f6/motore.md 4.2).
+-		 * The lock ends when the gump is deleted (GUI::CleanupDeletedWidgets), i.e. when it closes. */
+-		gui->lock_input(view);
++		 * The lock ends when the gump is deleted (GUI::CleanupDeletedWidgets), i.e. when it closes. Ultima VI
++		 * only, as the keys of ScrollWidgetGump::KeyDown and ScrollViewGump::HandleEvent that go with it. */
++		if (game_type == NUVIE_GAME_U6)
++			gui->lock_input(view);
+ 	}
+ }
+ 

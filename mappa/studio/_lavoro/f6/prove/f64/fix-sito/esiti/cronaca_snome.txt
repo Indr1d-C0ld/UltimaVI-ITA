@@ -1,0 +1,19 @@
+partita 1
+  passo colomba_di_cove/artegal
+  passo due_sorelle/penumbra
+  passo colomba_di_cove/lazeena
+  passo colomba_di_cove/sollievo
+  passo due_sorelle/karina
+  passo due_sorelle/saluto
+  traguardo g_primi_passi
+  partita | Comincia il diario di Sir Thomas. | None
+  sessione | Riprendi il viaggio (ScummVM). | None
+  quest | La Colomba di Cove: A Cove, sentito il nome di Lazeena, il ferito senza nome ha ritrovato per un attimo la memoria: è Artegal, e chiede che la sua Colomba sappia che è vivo. (già compiuto prima del diario) | colomba_di_cove/artegal
+  quest | Le due sorelle: Penumbra, la sorella di Karina, ti ha affidato un saluto per lei. (già compiuto prima del diario) | due_sorelle/penumbra
+  traguardo | Traguardo sbloccato: Il ritorno. | g_primi_passi
+  quest | La Colomba di Cove: Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba. | colomba_di_cove/lazeena
+  quest | La Colomba di Cove: Hai portato a Lazeena la notizia che Artegal è vivo, e lei ha cantato una strofa di sollievo. | colomba_di_cove/sollievo
+  quest | Le due sorelle: Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella. | due_sorelle/karina
+  quest | Le due sorelle: Hai portato a Karina il saluto di Penumbra. | due_sorelle/saluto
+  sessione | Chiudi il gioco dopo 7 min. | None
+  resoconto | Resoconto della sessione: 7 min, 1 traguardo. | sessione:1

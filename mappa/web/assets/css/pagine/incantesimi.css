@@ -1,0 +1,276 @@
+/* Incantesimi (incantesimi.php, assets/incantesimi.js): il libro di magia del gioco e il ricettario a elenco
+   (PROGETTO_F5.md 5.5). Colori della tavolozza con l'indice, misure in pixel di gioco (--px), i componenti di
+   base.css (rotolo, scheda, schede, scelte, pulsante, tessera). */
+
+/* le parole di potere: il blu 01 sulla pergamena (12,2:1), il BluGlo ef a lume di candela (6,68:1) */
+:root { --formula: var(--c01); }                        /* 01 */
+:root[data-tema="candela"] { --formula: var(--cef); }   /* ef */
+@media print { :root[data-tema] { --formula: var(--c01); } }
+
+/* con la scala 3x sul telefono una parola del corpo 16 o 24 puo' essere piu' larga della pagina: va a capo lei */
+.pagina h1, .incantesimo { overflow-wrap: anywhere; }
+
+.viste { margin: calc(6 * var(--px)) 0 calc(6 * var(--px)); }
+.vista.fuori { display: none; }
+.vista > .nota-grigia:first-child { margin-top: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Il libro: NEWMAGIC.BMP, cioe' il rotolo di base.css (le sue fette, con la pergamena trasparente per il lume di
+   candela), largo come l'immagine (143 pixel di gioco, dispari come chiede cornici.json) e alto quanto un Cerchio
+   intero: le dieci righe al posto delle otto del gioco. Il testo sta dentro le fette (13 11 12 9); come nel
+   gioco la freccia 0x1a del font segna l'incantesimo scelto e resta a destra la colonna del conteggio (F5.6).
+   --------------------------------------------------------------------------------------------------------------- */
+.libro-aperto { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(10 * var(--px)) calc(16 * var(--px)); }
+.libro-colonna { flex: none; width: calc(143 * var(--px)); max-width: 100%; }
+.libro { width: calc(143 * var(--px)); padding: calc(13 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px)); }
+.libro-righe { margin: 0; padding: 0; list-style: none; font: var(--corpo)/calc(12 * var(--px)) var(--f-pergamena);
+  color: var(--inchiostro); }
+.libro-righe:focus-visible { outline-offset: var(--px); }
+.libro-righe > li { position: relative; display: block; padding: 0 calc(19 * var(--px)) 0 calc(8 * var(--px)); white-space: nowrap;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.libro-righe > li[aria-selected="true"]::before { content: "\2192"; position: absolute; left: 0; top: 0; }
+.libro-righe > li:hover .breve { color: var(--parola-chiave); }
+/* il nome intero al passaggio del puntatore: un cartellino di pergamena sopra il nome breve */
+@media (hover: hover) {
+  .libro-righe > li[data-nome]:hover::after { content: attr(data-nome); position: absolute; z-index: 2; top: calc(-1 * var(--px));
+    left: calc(6 * var(--px)); padding: var(--px) calc(2 * var(--px)); background: var(--carta); color: var(--parola-chiave);
+    box-shadow: 0 0 0 var(--px) var(--filo), calc(-2 * var(--px)) calc(2 * var(--px)) 0 var(--c06); }
+}
+
+/* sotto il libro, come nel gioco: le frecce blu 412 e 413 a sinistra, il Cerchio a destra (in numero romano) */
+.libro-piede { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  padding: calc(2 * var(--px)) calc(10 * var(--px)) 0 calc(14 * var(--px)); }
+.libro-frecce { display: flex; gap: calc(4 * var(--px)); margin: 0; padding-top: calc(4 * var(--px)); }
+.libro-frecce > .pulsante:disabled { visibility: hidden; }
+.libro-cerchio { display: grid; justify-items: center; margin: 0; }
+.libro-cerchio .romano { font: var(--corpo-3)/calc(28 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.libro-cerchio .parola { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro); }
+
+/* il conto a destra (F5.6): quante volte chi lancia puo' lanciarlo con i reagenti che porta, dove lo scrive il gioco
+   (area.left + NEWMAGIC_BMP_W - 24, N:views/spell_view.cpp:294: 110 pixel di gioco dall'inizio della riga, che parte
+   9 pixel dentro il libro); un conto di tre cifre arriva al bordo del rullo, come nel gioco */
+.libro-righe > li > .conto-libro { position: absolute; left: calc(110 * var(--px)); top: 0; }
+.libro-righe > li > .conto-libro.zero { color: var(--spento); }
+
+.libro-scheda { flex: 1 1 calc(150 * var(--px)); min-width: 0; max-width: 40rem; margin-top: var(--px); }
+/* sul telefono con la scala 3x il libro (429 px) non entra: scorre lui, non la pagina */
+@media (max-width: 700px) { .libro-colonna { overflow-x: auto; } }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La scheda di un incantesimo (la .scheda di base): nome in Narrativa, formula nel font dei messaggi, reagenti con
+   le loro tessere 576-583, effetto nel carattere di lettura
+   --------------------------------------------------------------------------------------------------------------- */
+.incantesimo { position: relative; }
+.incantesimo h3 { margin: 0 0 calc(2 * var(--px)); }
+.incantesimo h3 small { font: italic .9375rem/1 var(--f-lettura); color: var(--spento); white-space: nowrap; }
+.incantesimo p { margin: 0 0 calc(3 * var(--px)); }
+.incantesimo > :last-child { margin-bottom: 0; }
+.formula { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--formula); }
+.incantesimo .formula { margin: 0 0 calc(3 * var(--px)); }
+/* le tessere dei reagenti hanno il disegno nelle dieci righe alte (576-583: righe 0-9, le altre sono vuote): se ne
+   mostrano solo quelle, cosi' il disegno sta in mezzo alla riga del nome. --pt e' il pixel della tessera di base.css */
+.tessera:is([data-tessera="576"], [data-tessera="577"], [data-tessera="578"], [data-tessera="579"], [data-tessera="580"],
+  [data-tessera="581"], [data-tessera="582"], [data-tessera="583"]) {
+  --riga: var(--pt, calc(var(--s) * var(--px))); height: calc(10 * var(--riga)); }
+/* a lume di candela la perla nera (576: undici pixel 00 e un riflesso d5, colonne 6-9 e righe 2-5 della tessera) sul
+   fondo 8f fa 1,3:1. Le si da' un fondo nel colore del suo riflesso d5 (6,58:1 sul fondo, 8,57:1 con la perla): un
+   quadrato di 6x6 pixel della tessera, uno intorno alla perla, che e' lo sfondo della tessera stessa ritagliato dal
+   padding al riquadro del contenuto: resta nella tavolozza a ogni densita', mentre un filter drop-shadow a densita'
+   1,5 ricampiona la tessera (li' la mezza tessera, 4/3 di px, puo' spostare il quadrato di un pixel dello schermo).
+   Sui pulsanti dei filtri non serve: la faccia 40 da' 8,8:1 */
+@media screen {
+  :root[data-tema="candela"] .tessera[data-tessera="576"]:not(button *) {
+    padding: var(--riga) calc(5 * var(--riga)) calc(3 * var(--riga));
+    background-color: #a2a2cb;   /* d5 */
+    background-clip: content-box; }
+}
+/* la tessera e il nome del reagente; il nome va a capo solo se da solo non entra nella riga */
+.reagente { display: inline-flex; align-items: center; gap: var(--px); }
+/* nell'elenco un reagente per riga, come gli ingredienti di una ricetta: in fila, dopo un nome nel carattere di
+   lettura la tessera seguente partirebbe a x frazionaria, e a densita' 1,5 la sua colonna sul bordo sfumerebbe */
+.incantesimo .reagenti { display: flex; flex-direction: column; align-items: flex-start; font-size: .9375rem;
+  line-height: 1.5rem; }
+
+/* la scheda aperta accanto al libro: nome piu' grande, le sillabe col loro senso, i reagenti a scala 1 */
+.incantesimo.aperto { padding: calc(7 * var(--px)) calc(9 * var(--px)) calc(8 * var(--px)); }
+.incantesimo.aperto h3 { font-size: var(--corpo-2); line-height: calc(20 * var(--px)); color: var(--inchiostro-scena); }
+.incantesimo.aperto h3 small { display: block; margin-top: var(--px); line-height: 1.5rem; }
+/* sul telefono il nome grande non entra ("Localizzazione", "Ammaliamento"): resta al corpo 8 */
+@media (max-width: 700px) { .incantesimo.aperto h3 { font-size: var(--corpo); line-height: var(--interlinea); } }
+/* il senso delle sillabe, una per riga: la sillaba in una colonna larga come "Sanct" (cinque caratteri del font a 8
+   pixel), il senso accanto. In fila dopo il senso della sillaba prima, in Lettura, partirebbe a x frazionaria.
+   Sulla linea di base la riga sarebbe alta 9 pixel di gioco (la sillaba) piu' 9 px (la Lettura sotto la linea), cioe'
+   27 px con la scala 2x: mezzo pixel dello schermo a densita' 1,5, e le tessere dei reagenti sotto sfumerebbero
+   l'orlo. Alta 14 pixel di gioco, la riga resta a pixel interi (da 2x in su la contiene; sotto vale 24 px) */
+.significati { margin: 0 0 calc(4 * var(--px)); padding: 0; list-style: none; color: var(--spento); font-size: .9375rem;
+  line-height: 1.5rem; }
+.significati > li { display: grid; grid-template-columns: calc(40 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: baseline; min-height: calc(14 * var(--px)); }
+.reagenti.grandi { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(4 * var(--px)); padding: 0;
+  list-style: none; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.reagenti.grandi > li { display: flex; align-items: center; gap: calc(3 * var(--px)); }
+
+/* il contorno BluGlo (gli indici e8-ef che il motore fa ruotare, game_palette.cpp:149): bande di due pixel di
+   gioco sui quattro lati, che scorrono in senso orario di una banda ogni decimo di secondo, cioe' la rotazione
+   della tavolozza. Sulla scheda aperta del libro e, nell'elenco, al passaggio del puntatore (mai su tutte). */
+.incantesimo.aperto::after, .griglia-incantesimi .incantesimo:hover::after {
+  --bluglo: var(--ce8) 0 12.5%, var(--ce9) 0 25%, var(--cea) 0 37.5%, var(--ceb) 0 50%,
+    var(--cec) 0 62.5%, var(--ced) 0 75%, var(--cee) 0 87.5%, var(--cef) 0 100%;   /* e8-ef */
+  content: ""; position: absolute; inset: calc(-2 * var(--px)); pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bluglo)) 0 0 / calc(16 * var(--px)) calc(2 * var(--px)) repeat-x,
+    linear-gradient(180deg, var(--bluglo)) 100% 0 / calc(2 * var(--px)) calc(16 * var(--px)) repeat-y,
+    linear-gradient(270deg, var(--bluglo)) 0 100% / calc(16 * var(--px)) calc(2 * var(--px)) repeat-x,
+    linear-gradient(0deg, var(--bluglo)) 0 0 / calc(2 * var(--px)) calc(16 * var(--px)) repeat-y;
+  animation: bluglo .8s steps(8) infinite; }
+@keyframes bluglo {
+  to { background-position: calc(16 * var(--px)) 0, 100% calc(16 * var(--px)), calc(-16 * var(--px)) 100%, 0 calc(-16 * var(--px)); }
+}
+@media (hover: none) { .griglia-incantesimi .incantesimo:hover::after { content: none; } }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La vista a elenco: ricerca, filtri per Cerchio (numeri romani) e per reagente, schede in griglia
+   --------------------------------------------------------------------------------------------------------------- */
+.filtri-incantesimi { display: flex; flex-direction: column; gap: calc(4 * var(--px)); margin-bottom: calc(4 * var(--px)); }
+#cerca-incantesimi { width: 100%; max-width: 420px; }
+.filtro { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(2 * var(--px)) calc(6 * var(--px)); }
+.etichetta-filtro { flex: none; min-width: calc(40 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.filtro > .scelte { flex: 1 1 0; min-width: min(100%, calc(140 * var(--px))); }
+/* i numeri romani senza l'iniziale rossa: in "VIII" sembrerebbe un numero a parte */
+#filtro-cerchi button { min-width: calc(20 * var(--px)); --iniziale: var(--scritta); }
+#filtro-reagenti button { text-align: left; }
+/* il nome va a capo anche dentro la parola: con la scala 3x a 360 px "mandragora" e "belladonna" sono piu' larghe
+   del pulsante, e uscirebbero dalla pagina. Col trattino dove la lingua lo consente (hyphens, lang="it": "mandra-gora"),
+   e dove il browser non sa sillabare in un punto qualunque */
+#filtro-reagenti .reagente { gap: calc(2 * var(--px)); min-width: 0; }
+#filtro-reagenti .reagente > :last-child { min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Le griglie (incantesimi dell'elenco, sillabe, reagenti): colonne larghe un numero intero di pixel di gioco. Con
+   1fr partono a x frazionarie e sfumano il testo del gioco (titoli, formule, tessere). Quante colonne lo dicono le
+   query sul contenitore, cioe' sulla larghezza della griglia, con le soglie che auto-fill dava prima alla scala 2x
+   (schede di almeno 280 px, reagenti 300, sillabe 140); la larghezza e' arrotondata per difetto e l'avanzo, meno di
+   un pixel di gioco per colonna, resta a destra.
+   --------------------------------------------------------------------------------------------------------------- */
+.pagina-interna { container: ricettario / inline-size; }
+.griglia-incantesimi, .griglia-reagenti, .griglia-sillabe { --colonne: 1; display: grid;
+  grid-template-columns: repeat(var(--colonne), round(down, (100% - (var(--colonne) - 1) * var(--spazio)) / var(--colonne), var(--px))); }
+.griglia-incantesimi, .griglia-reagenti { --spazio: calc(6 * var(--px)); gap: var(--spazio); padding-left: var(--px); }
+/* 280 n + 12 (n - 1) + 2 */
+@container ricettario (min-width: 574px) { .griglia-incantesimi { --colonne: 2; } }
+@container ricettario (min-width: 866px) { .griglia-incantesimi { --colonne: 3; } }
+/* 300 n + 12 (n - 1) + 2 */
+@container ricettario (min-width: 614px) { .griglia-reagenti { --colonne: 2; } }
+@container ricettario (min-width: 926px) { .griglia-reagenti { --colonne: 3; } }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Sillabe e reagenti
+   --------------------------------------------------------------------------------------------------------------- */
+/* le sillabe in colonne larghe un numero intero di pixel di gioco (vedi le griglie sopra), al piu' sei */
+.griglia-sillabe { --spazio: calc(8 * var(--px)); gap: 0 var(--spazio); }
+/* 140 n + 16 (n - 1) */
+@container ricettario (min-width: 296px) { .griglia-sillabe { --colonne: 2; } }
+@container ricettario (min-width: 452px) { .griglia-sillabe { --colonne: 3; } }
+@container ricettario (min-width: 608px) { .griglia-sillabe { --colonne: 4; } }
+@container ricettario (min-width: 764px) { .griglia-sillabe { --colonne: 5; } }
+@container ricettario (min-width: 920px) { .griglia-sillabe { --colonne: 6; } }
+.sillaba { display: flex; flex-direction: column; padding: calc(3 * var(--px)) 0 calc(3 * var(--px));
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x;
+  line-height: 1.5rem; overflow-wrap: anywhere; }
+.sillaba .formula { font-weight: normal; }
+.sillaba small { color: var(--spento); font-style: italic; }
+.reagente-scheda h3 { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: 0 0 calc(3 * var(--px)); }
+.reagente-scheda p { margin: 0 0 calc(3 * var(--px)); }
+.reagente-scheda > :last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Il calcolatore dei reagenti (F5.6, proposta 23): i comandi come i filtri dell'elenco, poi la scorta, quante volte,
+   la lista della spesa e le due tabelle, tutte .tabella-scheda (Pergamena, righe punteggiate a pixel, numeri a destra)
+   che scorrono da sole se non entrano. Le mezze tessere dei reagenti nelle righe in Pergamena stanno in cima alla riga
+   e scendono di un margine arrotondato al pixel dello schermo (COMPONENTI.md, «Mezze tessere in linea»; delle tessere
+   dei reagenti si vedono le dieci righe alte, qui sopra): con middle cadrebbero a frazioni di pixel, e con loro il
+   resto della riga
+   --------------------------------------------------------------------------------------------------------------- */
+.comandi-reagenti { display: flex; flex-direction: column; gap: calc(4 * var(--px)); margin-bottom: calc(4 * var(--px)); }
+#riga-incantatore > select { flex: 0 1 auto; min-width: 0; }
+.stato-reagenti { margin: 0 0 calc(4 * var(--px)); }
+.titolo-calcolo { margin: calc(8 * var(--px)) 0 calc(3 * var(--px)); color: var(--inchiostro-scena); }
+/* le tabelle che non entrano scorrono loro, non la pagina; relative perche' i testi .nascosto (assoluti) delle celle
+   restino dentro: col riquadro della pagina come contenitore la allargavano lo stesso */
+.scorre { position: relative; max-width: 100%; overflow-x: auto; padding-bottom: var(--px); }
+.solo-libro { margin: 0 0 calc(4 * var(--px)); }
+
+.tabella-scheda .tessera.mezza { vertical-align: top; position: relative;
+  top: max(0px, round(down, calc((var(--interlinea) - 10 * var(--pt)) / 2), var(--pixel-schermo))); }
+/* le intestazioni di riga come le celle: in cima, senza il filo pieno delle intestazioni di colonna (le righe dopo la
+   prima hanno quello punteggiato di base.css) */
+.tabella-scheda tbody th[scope="row"] { vertical-align: top; padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(2 * var(--px)) 0; }
+.tabella-scheda tbody tr:first-child > th[scope="row"] { background: none; }
+#riga-incantatore { align-items: flex-start; }
+#riga-incantatore > label { padding-top: calc(4 * var(--px)); }
+.nome-reagente { white-space: nowrap; }
+.nome-reagente > .tessera { margin-right: calc(3 * var(--px)); }
+.tabella-scheda th.nome-reagente, .tabella-scheda th.nome-incantesimo { font-family: var(--f-pergamena); color: var(--inchiostro); vertical-align: top; }
+.tabella-scheda .zero { color: var(--spento); }
+.tabella-scheda .totale { color: var(--inchiostro-scena); }
+/* la colonna di chi lancia: la carta delle righe evidenziate */
+.tabella-scheda .chi-lancia { background-color: var(--carta-2); }
+.scorta td.numero, .scorta th.numero { min-width: calc(40 * var(--px)); padding-left: calc(6 * var(--px)); }
+.scorta .chi-lancia { padding-right: calc(4 * var(--px)); }
+.scorta input.quanti-a-mano { width: calc(48 * var(--px)); text-align: right; }
+
+/* quante volte: un Cerchio per gruppo di righe, il nome con i bolli, la formula in tessere */
+.tabella-lanci { width: 100%; }
+.tabella-lanci .riga-cerchio > th { padding-top: calc(8 * var(--px)); color: var(--inchiostro-scena); }
+.tabella-lanci tbody:first-of-type .riga-cerchio > th { padding-top: calc(3 * var(--px)); }
+.tabella-lanci tbody tr.riga-cerchio + tr > * { background: none; }
+.tabella-lanci .nome-incantesimo { width: 100%; min-width: calc(96 * var(--px)); }
+.tabella-lanci .impossibile .nome { color: var(--spento); }
+.nome-incantesimo .bollo { margin-left: var(--px); }
+a.bollo { color: var(--parola-chiave); text-decoration: none; }
+a.bollo:hover { color: var(--inchiostro-scena); }
+.formula-reagenti { white-space: nowrap; }
+.reagente-formula { display: inline-block; margin-right: calc(2 * var(--px)); }
+/* il reagente che manca a chi lancia: il contorno tratteggiato della parola chiave (e il nome nel testo nascosto) */
+.reagente-formula.manca > .tessera { outline: var(--px) dashed var(--parola-chiave); outline-offset: 0; }
+.tabella-lanci td.numero { min-width: calc(32 * var(--px)); }
+
+/* la lista della spesa: il modulo in fila (etichetta sopra il campo), poi le voci */
+.form-spesa { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(4 * var(--px)) calc(8 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.campo-spesa { display: flex; flex-direction: column; align-items: flex-start; gap: var(--px); min-width: 0; max-width: 100%; }
+.campo-spesa > select { max-width: 100%; }
+.campo-lanci > input { width: calc(48 * var(--px)); }
+.form-spesa > .aggiungi-spesa { margin-bottom: calc(2 * var(--px)); }
+.lista-spesa { list-style: none; margin: 0 0 calc(4 * var(--px)); padding: 0; }
+.lista-spesa:empty { display: none; }
+.voce-spesa { display: grid; grid-template-columns: minmax(0, 1fr) auto calc(48 * var(--px)) auto; column-gap: calc(6 * var(--px));
+  align-items: start; padding: calc(3 * var(--px)) 0; }
+.voce-spesa + .voce-spesa { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.nome-spesa, .togli-spesa { font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); padding-top: calc(2 * var(--px)); }
+.reagenti-spesa { display: flex; flex-wrap: wrap; gap: var(--px); padding-top: calc(4 * var(--px)); }
+.lanci-spesa > input { width: 100%; text-align: right; }
+.togli-spesa { text-align: left; }
+.contro-chi { margin: 0 0 calc(4 * var(--px)); }
+/* «Contro i reagenti» con la scala 3x sul telefono non entra in una riga: va a capo invece di uscire dalla pagina */
+.contro-chi > .etichetta-filtro, .comandi-reagenti .etichetta-filtro { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.contro-chi .scelte > button, .comandi-reagenti .scelte > button { max-width: 100%; overflow-wrap: anywhere; }
+.conto-spesa .da-comprare { color: var(--parola-chiave); }
+.punti-spesa { margin: calc(3 * var(--px)) 0 0; }
+.punti-spesa:empty { display: none; }
+
+.conto-scheda { color: var(--inchiostro); }
+
+@media (max-width: 700px) {
+  /* la voce della lista su due righe: il nome sopra, formula, lanci e «togli» sotto */
+  .voce-spesa { grid-template-columns: auto calc(48 * var(--px)) auto; row-gap: var(--px); }
+  .voce-spesa > .nome-spesa { grid-column: 1 / -1; }
+}
+
+/* in stampa l'elenco intero, non il libro */
+@media print {
+  .viste, #vista-libro, #vista-reagenti, .filtri-incantesimi { display: none; }
+  #vista-elenco.fuori { display: block; }
+  .incantesimo::after { content: none !important; }
+  .incantesimo .tessera { display: none; }   /* senza fondi in stampa resterebbe un buco */
+}

@@ -1,0 +1,12 @@
+{
+ "descrizione": "Correzione F6.1 dopo il collaudo: Ariana al Conservatorio alle 10:50, Kenneth ha gia' spiegato (Anya 0x0f), Ariana conosciuta ma senza il coraggio (0x01)",
+ "per": [
+  "l'invito di Ariana dopo il «si'» (A013 L200, fuori dalla taverna): non finisce piu' con una domanda; la prova della partita A del collaudo DOS («papa», «s», poi «si»)"
+ ],
+ "note": "Come col-dos/scenari/a4_conservatorio.json, ma dal salvataggio del pacchetto e con Ariana 0x01: la domanda del coraggio parte dal saluto (L150).",
+ "ora": "10:50",
+ "compagnia": {"pos": [289, 396, 0], "formazione": [[0, 0], [1, 0], [1, 1], [0, 1]]},
+ "flag": {"Anya": "0x0f", "Ariana": "0x01", "Kenneth": "0x01", "Matt": "0x00"},
+ "png": [{"attore": "Kenneth"}, {"attore": "Ariana"}],
+ "prova": {"schermate": []}
+}

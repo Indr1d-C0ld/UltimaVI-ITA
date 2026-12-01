@@ -1,0 +1,76 @@
+; Dupre - CONVERSE.A elemento 2, NPC 2
+    SIDENT 2 "Dupre"
+    SLOOK "a ruggedly handsome man, wearing a gleaming suit of armor.\n*"
+    SCONVERSE
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "\"Yes, $P?\""
+    IF 20 VAR d3:40 GE EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    ENDIF
+    IF d3:164 INPARTY d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"Just so you know, I sleep with one eye open while our gargoyle friend is around.\"*\n\n\"...Though I'll admit he carries his share of the load.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+    ENDIF
+    IF 20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"It's Dupre - sounds like dew pray, remember?\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Why, questing, of course! We've been on many a @quest together, you and I.\""
+    JUMP L000
+    KEYWORDS "ques"
+    ANSWER
+    TEXT "\"Yes, you've gone on some really fine ones.\"\n*\n\"When you're not around I have to settle for rescuing @damsels, finding @grails, and the like.\""
+    JUMP L000
+    KEYWORDS "resc,dams"
+    ANSWER
+    TEXT "\"It could be worse.\"\n*\n\"Some of them are pretty eager to show their @gratitude, if you know what I mean...\""
+    JUMP L000
+    KEYWORDS "eage,grat,know,mean"
+    ANSWER
+    TEXT "\"Wink wink, nudge nudge, say no more...\""
+    JUMP L000
+    KEYWORDS "find,grai"
+    ANSWER
+    TEXT "\"That's right.\"\n*\n\"Lord British likes to keep grails around to use at his @banquets, but he's always losing them.\""
+    JUMP L000
+    KEYWORDS "lord,brit,banq"
+    ANSWER
+    TEXT "\"He'll throw us a fine feast if you can deal with the @gargoyle invasion somehow.\""
+    JUMP L000
+    KEYWORDS "garg,inva"
+    ANSWER
+    TEXT "\"They may be the toughest threat we've ever faced."
+    JUMP L000
+    KEYWORDS "join"
+    ANSWER
+    TEXT "\"I've been with you since the start of this quest, haven't I?\""
+    JUMP L000
+    KEYWORDS "leav"
+    ANSWER
+    TEXT "\"Lord British gave me strict orders not to leave your side until this quest is complete.\"\n*\n\"Besides, you know how I hate to miss a good quest.\""
+    JUMP L000
+    KEYWORDS "duck"
+    ANSWER
+    TEXT "\"Please, let's not talk about ducks...\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Yes, enough chit chat. Let's go find some action!\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Ask Iolo about that.\""
+    ENDANSWER
+    JUMP L000

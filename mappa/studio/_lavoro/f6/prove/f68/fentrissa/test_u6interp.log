@@ -1,0 +1,86 @@
+ok  KEYWORDS: vince la prima, poi si salta a ENDANSWER e si prosegue
+ok  KEYWORDS: la chiave e' l'inizio della parola, senza maiuscole
+ok  KEYWORDS: «nam» non risponde a «name»
+ok  KEYWORDS: in Nuvie «than» non risponde a «thank»
+ok  KEYWORDS: nell'originale «than» risponde a «thank» (prime 4 lettere)
+ok  risposta vuota = bye
+ok  0 - 1 vale 4294967295 (converse_value a 32 bit)
+ok  OBJINPARTY restituisce chi porta l'oggetto (Dupre, 2)
+ok  DELETE dal portatore
+ok  OBJINPARTY senza portatore: 32769
+ok  32769 come attore: Nuvie lo tronca a 1 (avviso)
+ok  GIVE da una borsa in Nuvie: l'oggetto arriva
+ok  GIVE da una borsa nell'originale: non arriva, e HASOBJ lo dice
+ok  GIVE senza l'oggetto: Nuvie lo crea lo stesso (avviso)
+ok  DATA: stringa, intero, e INDEXOF sulle prime 4 lettere
+ok  INPUT, poi ASKC: Nuvie riscrive la variabile (avviso)
+ok  RAND: la visita prova ogni esito; il ciclo «ritira finche' cambia» finisce
+ok  WEIGHT (30 monete = 3, 2 pagnotte = 6) e CANCARRY dopo 3 pagnotte
+ok  rapporto, GIVE da una borsa nell'originale: tolti 0, creati 0
+ok  soglie del karma: > e <= fra 40 e 41, >= fra 39 e 40, == 39/40/41, «40 < karma» come «karma > 40»
+ok  RESURRECT: il corpo nella borsa di Dupre si cancella
+ok  RESURRECT: senza corpo si cancella il topo di chi lo porta
+ok  DELETE di una runa dalla borsa di Dupre (A2): tolta, senza avvisi, nei due motori
+ok  qualita' (d1, d2 nell'originale; sd1, sd2 in ScummVM dalla F6.5): DELETE 64/11 toglie la 11 in tutti e due gli ordini; poi OBJINPARTY(64,11) = 32769, (64,13) = Dupre; senza avvisi
+ok  GIVE 64/11 (g1, g2 nell'originale; sg1, sg2 in ScummVM dalla F6.5): Dupre da' la 11 e tiene la 13, nei due ordini
+ok  GIVE 64/11 in ScummVM con la sola 64/13: Dupre la tiene, la 64/11 arriva lo stesso, e l'avviso lo dice
+ok  qualita' 0: OBJINPARTY e DELETE prendono la prima chiave, la 13, nei due motori
+ok  oggetti che si impilano: la qualita' non si confronta (DELETE di 400 monete con qualita' 1; OBJINPARTY 88/1 trova l'Avatar), nei due motori
+ok  d5 e sd5: il corpo in testa, DELETE di 400 monete prende prima le 65 del corpo; OBJCOUNT 465 e poi 65; avviso
+ok  d2: col corpo in una borsa e l'oro sciolto prima, DELETE prende la pila sciolta; le 65 restano nel corpo
+ok  RESURRECT (B1, B5): il corpo di Shamino esce dalla borsa di Dupre senza avvisi; Shamino torna in fondo alla compagnia con le 400 monete che erano nel corpo
+ok  RESURRECT con la compagnia piena: Shamino non rientra, e l'avviso dice del nono membro dell'originale
+ok  Shubin (F6): l'uovo lo da' Dupre, karma +5 una volta, bit 1
+ok  Shubin (F6): il rapporto dice karma una volta sola
+ok  Shubin originale: uovo di Dupre, karma +5 a ogni consegna e l'avviso sul DELETE (il difetto della F5.7)
+ok  Cullen (F5.7): 65 monete, 25 pagnotte chieste: 21 e una in regalo
+ok  Cullen (F5.7): 5 chieste, 5 date
+ok  Cullen originale: 65 monete, 11 pagnotte; 5 chieste, 4 date
+ok  Penumbra (F5.7): 5 monete, karma 75 = quarta fascia, bit 3
+ok  Mole e Glen (F5.7): dopo la pala Glen parla della ricompensa
+ok  Mole e Glen originali: dopo la pala la ricompensa non si sente piu'
+ok  Beh Lem originale: l'IF annidato (bug_originali.md) e' segnalato
+ok  Beh Lem (F5.7): con la compagnia piena l'ultimo compagno esce e Beh Lem entra
+ok  Tara: un corpo, una resurrezione e 400 monete; poi «none of your party is dead»
+ok  Tara: due corpi, due resurrezioni e 800 monete
+ok  Tiberius (B1): Dupre con 430 monete e il corpo in borsa, resurrezione gratis, Shamino in fondo alla compagnia
+ok  Tiberius (B5): le 400 monete nel corpo bastano, e tornano a Shamino
+ok  Tiberius (B2): la colletta toglie 400 monete esatte, anche dalla borsa di Dupre
+ok  Tiberius (B3): con 45 monete in tutto «355 gold pieces short», niente cambia
+ok  Tiberius (d3): la colletta prende anche le 65 monete del corpo, Iolo resta con 325; l'avviso dice che paga il morto
+ok  Tiberius (d4): senza oro nel corpo la colletta prende 400 monete della compagnia, Iolo resta con 260
+ok  Pridgarm nell'originale (g1 e g2): riprende la 64/11 e Dupre tiene la 13; karma +7, bit 2 spento
+ok  Pridgarm in ScummVM dalla F6.5 (sg1, sg2; D52 a): riprende la 64/11 nei due ordini, Dupre tiene la 13, senza avvisi
+ok  Pridgarm con una chiave di porta sola: «Well, where is it?», niente karma e la chiave resta, nei due motori (in ScummVM dalla F6.5)
+ok  Pridgarm nell'originale con la chiave in borsa (C3): la chiave resta, il karma +7 arriva lo stesso
+ok  Pridgarm, la lettera 152/121: con la sola pergamena 152/7 «Gotta have a letter», niente chiave, nei due motori
+ok  Pridgarm, la lettera: con 152/7 e poi 152/121 toglie la 121, l'Avatar tiene la 7 e riceve la 64/11, karma -5
+ok  Lord British: con la sola chiave 64/13 «misplaced thy key», e la 64/1 nuova, nei due motori
+ok  Lord British: con la 64/1 di Dupre niente chiave nuova
+ok  Lord British: col solo libro 151/70 «run across it», nessun libro tolto, nei due motori
+ok  Lord British: con 151/70 e poi 151/75 «found a copy», toglie la 75 e lascia la 70, nei due motori
+ok  Dr Cat: col solo libro 151/75 «You must be mistaken», niente oro, nei due motori
+ok  Dr Cat: con 151/75 e poi 151/70 compra la 70 e lascia la 75, nei due motori
+ok  fuoco fatuo: col bit 7 e il solo libro 151/75 niente scambio (il saluto), nei due motori
+ok  fuoco fatuo: col 151/77 di Dupre propone lo scambio
+ok  Quenton: con l'incantesimo 58/1 «You know no spell», i reagenti restano, nei due motori
+ok  Quenton: con 58/1 e 58/72 «Kal Mani Corp», i cinque reagenti tolti, bit 7
+ok  Shubin (A1): l'uovo esce dalla borsa di Dupre, +5 una volta, poi «do not tease», senza avvisi
+ok  Papa' (F5.7): il pesce esce dalla borsa di Dupre, la chiave 64/13 di Papa' (quella del salvataggio del pacchetto) arriva all'Avatar, senza avvisi
+ok  scorta del PNG dal salvataggio del pacchetto: Peer porta gli atti 149/3, 149/4, 149/130, 149/131
+ok  Peer, «skif» tre volte: la 149/130, poi la 149/131, poi «Sorry, I sold you my last skiff.»; tiene la 3 e la 4; nei due motori, senza avvisi
+ok  Peer originale, «skif» tre volte: la 149/130, poi la 149/131, poi «Sorry, I sold you my last skiff.»; tiene la 3 e la 4; nei due motori, senza avvisi
+ok  scorta senza qualita': Peer vende tre volte la 149/130, e l'avviso lo dice per HASOBJ e GIVE, nei due motori
+ok  Quenton (F3): i mondi «dopo» raggiungono il karma +10 (riga 126), una volta sola
+ok  Quenton (F3): senza i mondi «dopo» l'ADDKARMA della riga 126 e' fra quelli mai raggiunti
+ok  Anya: Dupre paga la birra con l'oro della borsa (P-B2, riga 226)
+ok  --salva-mondo e --mondo file.json: il motore originale resta
+ok  --mondo file.json con --oro, --oggetti, --motore: valgono
+ok  --nel-corpo e --salva-mondo: dopo la resurrezione Shamino e' nella compagnia con le 400 monete del corpo
+ok  --salva-mondo con la scorta del PNG: dopo la 149/130 Peer vende la 149/131, poi «sold you my last skiff»
+ok  --json --mondo base,ricco --risposte sean,bye: un documento JSON valido
+ok  --json --mondo base --oggetti 1:104: un documento JSON valido
+ok  compatibilita': explore() da' (percorso, eventi) e i DELETE hanno 7 campi
+ok  tutti i 271 listati (src e mod) girano senza errori, istruzioni ignote o tabelle eseguite
+84 prove, 0 fallite
+rc=0

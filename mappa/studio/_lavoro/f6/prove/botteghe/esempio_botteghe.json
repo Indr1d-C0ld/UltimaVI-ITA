@@ -1,0 +1,221 @@
+{
+ "versione": 1,
+ "botteghe": [
+  {
+   "png": 15,
+   "nome": "Anya",
+   "citta": "Britain",
+   "dialogo": "A015_Anya",
+   "mod": false,
+   "regola": "lavora",
+   "lavori_vietati": [],
+   "banco": [
+    {
+     "da": 8,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 379,
+     "y": 406,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 131,
+     "qual": 0,
+     "nome": "torta",
+     "prezzo": 8,
+     "paga": "membro",
+     "fonte": "A015_Anya.u6s:295,296"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "qual": 0,
+     "nome": "idromele",
+     "menu": "Mead",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "A015_Anya.u6s:226,227"
+    },
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "qual": 0,
+     "nome": "birra",
+     "menu": "Ale",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "A015_Anya.u6s:226,227"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "qual": 0,
+     "nome": "vino",
+     "menu": "Wine",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "A015_Anya.u6s:226,227"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "qual": 0,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "A015_Anya.u6s:411,412"
+    }
+   ]
+  },
+  {
+   "png": 26,
+   "nome": "Tiberius",
+   "citta": "Britain",
+   "dialogo": "A026_Tiberius",
+   "mod": false,
+   "regola": "lavora",
+   "lavori_vietati": [],
+   "banco": [
+    {
+     "da": 9,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 362,
+     "y": 364,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "A026_Tiberius.u6s:158"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "A026_Tiberius.u6s:281"
+    },
+    {
+     "tipo": "gratis",
+     "servizio": "resurrezione",
+     "prezzo": 0,
+     "fonte": "A026_Tiberius.u6s:394"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "A026_Tiberius.u6s:373,382"
+    },
+    {
+     "tipo": "gratis",
+     "servizio": "cura",
+     "prezzo": 0,
+     "fonte": "A026_Tiberius.u6s:181"
+    },
+    {
+     "tipo": "gratis",
+     "servizio": "antidoto",
+     "prezzo": 0,
+     "fonte": "A026_Tiberius.u6s:304"
+    }
+   ]
+  },
+  {
+   "png": 55,
+   "nome": "Le'nard",
+   "citta": "Yew",
+   "dialogo": "A055_Le_nard",
+   "mod": false,
+   "regola": "sveglio",
+   "lavori_vietati": [],
+   "banco": [
+    {
+     "da": 6,
+     "a": 19,
+     "lavoro": [
+      154
+     ],
+     "x": 260,
+     "y": 154,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 137,
+     "qual": 0,
+     "nome": "calzoni",
+     "prezzi": [
+      30,
+      27,
+      24,
+      21
+     ],
+     "contrattazione": true,
+     "paga": "membro",
+     "fonte": "A055_Le_nard.u6s:109,110"
+    },
+    {
+     "tipo": "vende",
+     "obj": 124,
+     "qual": 0,
+     "nome": "tunica",
+     "prezzi": [
+      25,
+      22,
+      19,
+      16
+     ],
+     "contrattazione": true,
+     "paga": "membro",
+     "fonte": "A055_Le_nard.u6s:109,110"
+    },
+    {
+     "tipo": "vende",
+     "obj": 126,
+     "qual": 0,
+     "nome": "abito",
+     "prezzi": [
+      45,
+      42,
+      39,
+      36
+     ],
+     "contrattazione": true,
+     "paga": "membro",
+     "fonte": "A055_Le_nard.u6s:109,110"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 225,
+       "qual": 0,
+       "qta": 1
+      }
+     ],
+     "nome_porta": "rocchetto di filo",
+     "prezzo": 8,
+     "fonte": "A055_Le_nard.u6s:200,201"
+    }
+   ]
+  }
+ ]
+}

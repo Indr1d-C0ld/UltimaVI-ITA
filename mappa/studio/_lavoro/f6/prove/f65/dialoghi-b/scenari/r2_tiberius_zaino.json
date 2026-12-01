@@ -1,0 +1,51 @@
+{
+ "descrizione": "F6.5 R2 (Tiberius): il corpo nello ZAINO di Dupre, in fondo all'inventario; le 400 monete nella borsa di Dupre, che viene prima del corpo",
+ "per": [
+  "F6.5: il corpo nello zaino, e il vivo che paga per primo perche' la sua borsa viene prima del corpo"
+ ],
+ "note": "Monete esatte: tolte le 30, 400 nella borsa. Atteso: la pila della borsa sparisce, il corpo non e' toccato, Shamino torna con le sue 65.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Tiberius",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "morto": {
+  "attore": "Shamino",
+  "portatore": "Dupre",
+  "dove": "zaino"
+ },
+ "monete": [
+  {
+   "a": "Dupre",
+   "quantita": 400,
+   "dove": "borsa"
+  }
+ ]
+}

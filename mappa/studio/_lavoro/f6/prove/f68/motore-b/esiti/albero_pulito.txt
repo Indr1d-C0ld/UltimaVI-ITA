@@ -1,0 +1,18 @@
+== make -j8 in scummvm-it (incrementale, dopo il cambio)
+    LINK     scummvm
+EXIT 0
+== albero pulito: git archive v2.9.0 | tar -x; git apply tools/scummvm-it.patch (md5 f2ba154b2b0e)
+102 file, tutti identici a scummvm-it (cmp)
+== configure --disable-all-engines --enable-engine=ultima,ultima6 --enable-release
+configure rc=0
+== make -j8 (tutto ScummVM): avvisi per file
+      2 backends/imgui/imgui_widgets.cpp: cast from type ‘const char* const*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+      3 backends/imgui/imgui_widgets.cpp: cast from type ‘const char*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+      1 common/formats/prodos.cpp: ‘char* strncpy(char*, const char*, size_t)’ specified bound 16 equals destination size [-Wstringop-truncation]
+      1 graphics/macgui/macwindowborder.cpp: ‘offsets.Graphics::BorderOffsets::lowerScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+      1 graphics/macgui/macwindowborder.cpp: ‘offsets.Graphics::BorderOffsets::upperScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+      1 graphics/managed_surface.cpp: ‘Graphics::ManagedSurface& Graphics::ManagedSurface::operator=(const Graphics::ManagedSurface&)’ is deprecated: Use copyFrom() or a move constructor instead [-Wdeprecated-declarations]
+avvisi in engines/: 0
+    LINK     scummvm
+make rc=0
+binario: 7b6ea483767e7645124e9cddb5052b48be230fdd  /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/motore-b/pulito/scummvm

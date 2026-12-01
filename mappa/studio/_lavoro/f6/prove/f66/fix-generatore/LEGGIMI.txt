@@ -1,0 +1,120 @@
+F6.6, correzione «generatore» dopo il collaudo del listino e delle pagine. Il primo tentativo è del 9 ottobre 2026 sera
+e si è fermato per il limite d'uso; questa ripresa è del 14 ottobre 2026. Materiale privato come il resto di prove/: i
+listati e le schermate contengono testo di Origin. Niente commit. Non toccati: il sito pubblicato, build/ul6, i
+salvataggi veri, la configurazione di ScummVM e i file della F6.7.
+
+La ripresa
+  Il tentativo del 9/10 aveva già cambiato genera_botteghe.py, scrivi_correzioni.py, botteghe_correzioni.json e
+  botteghe.json. Le copie di prima stanno nello scratch della sessione (fix-generatore/prima/), quelle di oggi prima
+  dei ritocchi in fix-generatore/oggi/. Ogni difetto è stato riverificato sul file di oggi, sul listato e con
+  l'interprete. Il 14/10 ho poi cambiato tre cose:
+  - il gioco delle perle di Dr Cat nominava il libro di Snilwit, che è una voce di spoiler 1, a ogni livello: la
+    seconda strada («gioca») è passata nella nota del libro;
+  - la regola delle poste ora sta nella voce, la trappola nella nota di «Tutto»;
+  - c'era altro gergo per chi legge: «(il suo bit 7)» di Budo e «(il bit 3 dei fuochi fatui)» di Xiao.
+  Ho completato i due LEGGIMI e rifatto tutte le prove.
+
+I difetti (tutti veri) e la correzione
+  1 Le cure gratis dei guaritori: gratis per chi ha addosso meno del prezzo, non solo senza monete.
+    Il dialogo conta le monete di chi si cura (3 VAR), sia rispondendo «sì» sia «no»; poi decide il karma (≥ 40).
+    Fonti: mod/converse/A026_Tiberius.u6s:190,200,208-217 (cura) e 313,323,331-340 (veleno). Così Tara (A065:174-201,
+    293-324), Tobatha (A081:188-215, 307-334), Sasha (B027:176-203, 299-330) e Stephanie (B049:169-200, 296-332).
+    Correzione in genera_botteghe.py:
+    - gratis_se = {sotto: prezzo, karma_min, testo} (docstring :105, codice :945-965);
+    - gratis_sotto() (:850), che la conferma con quattro conversazioni:
+      - chi si cura con prezzo - 1 monete e il compagno ricco;
+      - lo stesso rispondendo di no;
+      - chi si cura col prezzo giusto (paga);
+      - Dupre ferito con prezzo - 1 monete e l'Avatar ricco.
+      Se la conferma non torna resta la forma vecchia, con da_rivedere.
+    Corretta anche la voce «prezzi legati al karma» degli «assenti».
+  2 Dr Cat: il gioco delle perle c'è da subito.
+    «sfida» (inte,chal; in italiano sfid,inte,chal) va a L025 senza condizioni (src/converse/B011_Dr__Cat.u6s:55-57).
+    Il bit 2 (il libro venduto) apre solo «gioca» (62-65).
+    Correzione: la voce non ha più condizione, missione, scopre né spoiler, e dice «Lo si chiede con «sfida»». La nota
+    del libro (spoiler 1) dice «Venduto il libro, al gioco delle perle porta anche «gioca» (prima basta «sfida»)».
+  3 Wanda e Andreas: il carro si paga una volta per conversazione.
+    Il bit 7 si spegne al «ciao»: B041_Wanda.u6s:97,105 (acceso a 153) e B040_Andreas.u6s:78 (acceso a 173).
+    Correzione: niente una_volta. La descrizione dice «una volta per conversazione (dopo il «ciao» si può pagare di
+    nuovo)».
+  4 Fentrissa: se la colletta per un atto non basta, l'ultimo della compagnia perde le sue monete.
+    La colletta toglie membro per membro (B022_Fentrissa.u6s:182-204). L011 rende l'oro solo ai membri da 0 a 23 VAR - 1
+    (216-221); 23 VAR è il numero di chi segue l'Avatar (U6TALK_VAR_PARTYLIVE,
+    scummvm-it/engines/ultima/nuvie/core/converse.h:66). Gli altri maestri d'ascia sommano prima e tolgono dopo
+    (mod/converse/A053_Peer.u6s:207-248).
+    Solo in ScummVM, NEW di 0 monete ne crea una (Actor::inventory_new_object,
+    scummvm-it/engines/ultima/nuvie/actors/actor.cpp:822-840: qty 1 per gli oggetti che si impilano). Così chi non aveva
+    monete, se non è l'ultimo, se ne ritrova una. Nell'originale no.
+    Correzione: il difetto fentrissa_colletta (stato «originale, ancora presente», png 121, fonte
+    src/converse/B022_Fentrissa.u6s:182-222, spoiler 2).
+  5 Kador: chi non dà nulla perde 5 di karma (SUBKARMA, B036_Kador.u6s:92), e la ciotola torna.
+    Il bit 7 resta acceso, quindi la ciotola torna a ogni conversazione (5-8) finché non si dà qualcosa (CLEARF a 107).
+    Correzione: nella descrizione.
+  6 Dr Cat: la regola delle poste.
+    - Oltre 50 la posta si riduce a 50 finché il bit 6 è spento (463).
+    - La prima vittoria accende il bit 7; una vittoria dopo, con una posta, accende il bit 6 (565-568).
+    - Col bit 6 e una posta comincia lui (482) e dalle dieci perle ne prende 2 (537-543): da 8 vince sempre.
+    Correzione: la voce dice «Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora
+    quanto si vuole». La trappola sta in una nota della bottega, di spoiler 2: «quando si può puntare quanto si vuole,
+    con una posta Dr Cat comincia per primo, dalle dieci perle ne prende 2 e vince sempre». È una sorpresa che costa oro,
+    come i furti.
+  7 Le descrizioni delle insegne, nel title del cartiglio a ogni livello, dicevano troppo.
+    Correzione in genera_botteghe.py: «armi e armature; le ricomprano a metà prezzo o meno» (:742) e «cesti e alveari»
+    (:758).
+  8 Gergo di lavoro nel testo.
+    Correzioni:
+    - «(una volta sola)» al posto di «(una volta sola: la F6.4, l'obolo)» (Heftimus);
+    - «corretto nella versione italiana» al posto di «corretto nella F6.5»;
+    - «allineato nella traduzione» senza il percorso del file;
+    - il 14/10, tolti «(il suo bit 7)» (Budo) e «(il bit 3 dei fuochi fatui)» (Xiao).
+    Le impronte delle note della bottega restano nelle correzioni e non vanno in botteghe.json
+    (genera_botteghe.py:1140).
+
+File toccati
+  mappa/strumenti/genera_botteghe.py, mappa/manuale/botteghe_correzioni.json (riscritto da
+  ../generatore/scrivi_correzioni.py, poi --impronte), mappa/web/dati/botteghe.json, ../generatore/scrivi_correzioni.py,
+  ../generatore/LEGGIMI.txt, e questa cartella.
+
+Le prove (esiti del 14/10/2026 salvo dove detto)
+  - Rigenerazione con cache, e una senza cache in scratch: identica al byte (rigenera_senza_cache.log, 214 s).
+    --controlla: «tutto torna», esce con 0.
+  - gratis_sotto distingue: sul listato vero di Tiberius vero; su una copia in scratch con la cura gratis solo a 0
+    monete (righe 190 e 200 con d3:1) falso; col karma 39 falso.
+  - prove_interprete.sh -> prove_interprete.log:
+    - Tiberius, cura: Avatar a 29 monete curato gratis, rispondendo sì e no; Dupre a 12 con l'Avatar a 5000 curato
+      gratis; col prezzo giusto si pagano 30; a 29 col karma 39 rifiuta.
+    - Tiberius, veleno: gratis a 9, si pagano 10 a 10.
+    - Dr Cat: «chal» senza bit porta al Nim. Col comando del collaudo (bit 5, 6 e 7, posta 100) comincia lui, ne
+      prende 2 e vince: l'Avatar perde 100.
+    - Wanda e Andreas: pagano due volte in due conversazioni.
+    - Fentrissa: Iolo perde 50; Shamino +1 (l'interprete segue le regole di ScummVM anche con --motore dos).
+    - Kador: -5 di karma, il bit 7 resta, e alla conversazione dopo la ciotola torna.
+  - ScummVM, la colletta di Fentrissa (9/10, 23:00, tentativo di prima; svm.py e casi.json, display :91, copie in
+    scratch). Scenario del collaudo f66/col-listino/scenari/cl_fentrissa.json:
+    - nave da 350; Avatar 100, Dupre 100, Shamino 0, Iolo 50; «nave», «1», «s»;
+    - due binari: 2106, quello della P-B3 (sha1 edd16ab97de5), e 2226, la F6.7 in corso (sha1 c783fcb1518a).
+    Esiti in esiti/fx_fentrissa_*:
+    - Fentrissa: «Mi sa che siete a corto di 100 monete d'oro» (_6.png);
+    - il registro: tolti 100, 100 e 50; resi 100 all'Avatar, 100 a Dupre e 1 a Shamino;
+    - l'autosalvataggio: Iolo senza monete, Shamino con 1.
+    Nell'originale, nel collaudo (col-listino/dos/esiti/cl_fentrissa/oro.txt), Shamino resta a 0 e l'oro va da 250 a 200.
+  - Pagine: verifica_pagine.py sul banco cv.py (copia del sito in scratch, php -S 127.0.0.1:8996, chromium senza testa
+    9596). Stato ScummVM alle 10 del 7-04-0161, flag di 15, 26, 55 e 110. Livelli 0, 1 e 2, tutti i controlli ok
+    (verifica_pagine.log, esiti_pagine.json):
+    - il title di #n152 e #n68 è generico;
+    - niente «F6.» né «bit» nel testo;
+    - Tiberius: «meno di 30 monete»;
+    - Dr Cat: Snilwit non nominato con «Nessuno», la vendita del libro e «vince sempre» solo con «Tutto», la regola
+      delle poste a ogni livello;
+    - con «Tutto», Fentrissa nell'elenco dei difetti e nel cartiglio, e «In ScummVM, inoltre»;
+    - Wanda, Kador, Budo e Xiao con il testo nuovo.
+    Banco chiuso per PID.
+  - Banco del cronista: 117 controlli su 118, come prima della correzione. Il solo rosso è F6.5
+    «righe_motori_allineate»: righe_motori_f65.py vuole riscrivere motori.json (20 righe), che è identico alla copia di
+    prima_f66_f67. Le righe dei sorgenti di scummvm-it le cambia la F6.7. F6.6 è a 131 su 131 (banco_cronista.log).
+
+Aperti (fuori dai file di questo lavoro)
+  - traduzione/bug_originali.md: registrare la colletta di Fentrissa. Per correggerla nella mod basta cambiare la
+    condizione di B022:219 in «8 VAR 23 VAR LE».
+  - tools/u6interp.py: con --motore dos, NEW di 0 monete dovrebbe non creare nulla. Oggi crea una moneta come in
+    ScummVM.

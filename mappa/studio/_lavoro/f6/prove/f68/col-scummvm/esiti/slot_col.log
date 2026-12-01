@@ -1,0 +1,61 @@
+== sl_nuvie: binario a9b258e800a7
+  vivo: ora 16:42 pos 306 350 0
+  [avvio] saves:  | SAVEGAME 375d3b390497
+  [clic su Salva] saves:  | SAVEGAME 375d3b390497
+  [Invio, nome, Invio] saves:  | SAVEGAME 375d3b390497
+  [doppio clic] saves:  | SAVEGAME 375d3b390497
+  [Canc e Backspace] saves:  | SAVEGAME 375d3b390497
+  [menu Esc, slot 1] saves:  | SAVEGAME 375d3b390497
+  [slot 2] saves:  | SAVEGAME 375d3b390497
+== sl_carica: binario a9b258e800a7
+  vivo: ora 16:42 pos 306 350 0
+  [avvio] saves:  | SAVEGAME 375d3b390497
+  [copiati da sl_nuvie] saves:  | SAVEGAME 375d3b390497
+  vivo: ora 16:42 pos 306 350 0
+  [Canc sullo slot 1] saves:  | SAVEGAME 375d3b390497
+  vivo: ora 16:42 pos 306 350 0
+  [Elimina dello slot 2] saves:  | SAVEGAME 375d3b390497
+== sl_griglia: binario a9b258e800a7
+  vivo: ora 16:42 pos 306 350 0
+  [avvio] saves:  | SAVEGAME 375d3b390497
+  [clic sulil Salvataggio Originale] saves:  | SAVEGAME 375d3b390497
+  [Nuovo salvataggio] saves: ultima6.002  | SAVEGAME 375d3b390497
+== sl_rapidi: binario a9b258e800a7
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;v=json.load(open('/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'));print('  vivo: ora',v.get('ora'),'pos',v.get('x'),v.get('y'),v.get('z'))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'
+  [avvio] saves:  | SAVEGAME 375d3b390497
+[2026-10-15 09:35:11] WARNING: Keybinder: unsupported action: TOGGLE_FULLSCREEN!
+[2026-10-15 09:35:11] WARNING: Keybinder: unsupported action: QUIT_NO_DIALOG!
+  [F9 (quick_save 1)] saves:  | SAVEGAME 375d3b390497
+  [F11 (quick_save 3)] saves:  | SAVEGAME 375d3b390497
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;v=json.load(open('/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'));print('  vivo: ora',v.get('ora'),'pos',v.get('x'),v.get('y'),v.get('z'))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;v=json.load(open('/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'));print('  vivo: ora',v.get('ora'),'pos',v.get('x'),v.get('y'),v.get('z'))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'
+  [F10 (quick_load 1)] saves:  | SAVEGAME 375d3b390497
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;v=json.load(open('/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'));print('  vivo: ora',v.get('ora'),'pos',v.get('x'),v.get('y'),v.get('z'))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;v=json.load(open('/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'));print('  vivo: ora',v.get('ora'),'pos',v.get('x'),v.get('y'),v.get('z'))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/sito_sl_rapidi/privato/vivo.json'
+  [Ctrl+L] saves:  | SAVEGAME 375d3b390497
+== sl_auto: binario a9b258e800a7
+  vivo: ora 16:42 pos 306 350 0
+  [avvio] saves:  | SAVEGAME 375d3b390497
+  [dopo 12 s] saves: ultima6.000  | SAVEGAME 375d3b390497
+  [dopo due passi e 8 s] saves: ultima6.000  | SAVEGAME 375d3b390497
+    ultima6.000 174405 b'\x00\x016U\xb7\x00\xb9\x01\x00\x06Z\x04G\x009\x01\x00\x05\x15\x00\x00\x00\x19\x01\x00\x05\x1b\x00\x00\x00\x11\x01\x00\x05\t\x00\x00\x00\x19\x01'

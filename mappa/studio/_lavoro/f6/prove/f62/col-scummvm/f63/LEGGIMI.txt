@@ -1,0 +1,56 @@
+Collaudo ScummVM della F6.3 (reazioni dei lotti R2 e R3), 9/10/2026, mattina.
+Materiale privato come il resto di prove/ (schermate, conversazioni e diari con testo tradotto da Origin).
+
+Ambiente: copia del binario scummvm-it/scummvm (sha1 4d4fd3d31c1a), una build di prova fatta con «tools/u6it.py build
+--out» in scratch dai listati (05:26:22) e dal .po di oggi (diff -rq con build/ul6: nessuna differenza), copie della build
+col SAVEGAME del banco caricato dallo slot «Salvataggio Originale», Xvfb :82, configurazione/salvataggi/XDG e un sito di
+prova INTERO per ogni partita, il cronista vero con --sito sulla copia. Processi chiusi per PID, scratch cancellato.
+Nessun file del progetto toccato.
+
+Strumenti (si rilanciano da qui; le copie vanno in .../scratchpad/f63/col-scummvm/svm)
+  svm.sh        copia di ../svm.sh con la cartella e il display della F6.3 (prepara vuole il percorso intero dello
+                scenario se non e' del banco)
+  svm_chiedi.py, freccia.png   da f6/prove/f63/dialoghi/ (pagine lette riconoscendo la freccia dell'attesa);
+                SCRATCH=.../scratchpad/f63/col-scummvm. Attenzione: una battuta che finisce senza freccia e senza «dite:»
+                (Geoffrey prima di Lord British, il congedo di Chuckles con le sue domande) lascia le lettere di
+                «type:addio» al gioco come comandi (a = Attacca, d = Posa): annullare con Escape
+  testi.py      le battute delle reazioni e delle varianti (f63/dialoghi/elenco.json, campo 'it') cercate nel registro
+                delle conversazioni (CONV-*.json o la tabella conversazioni esportata): testo uguale al .po
+  cronaca.py, conv.py   da ../ (righe del diario, traguardi, memoria 'reazioni'; righe dei CONV-*.json)
+  col_svm.py    da ../col_svm.py con le partite della F6.3 (php 8892, CDP 9492): Diario, schede, Annali, Traguardi ai tre
+                livelli di spoiler, console, avvisi di PHP, api reazioni e statistiche
+  scenari/      f63col_skara6 (Skara Brae dopo Quenton, i sei paesani fermi accanto, Trenton e Stivius mai incontrati,
+                la runa nella cassa), f63col_compagni15 (Beh Lem, lingua gargoyle, fuoco fatuo e Smith, karma 15,
+                Chuckles fermo accanto), f63col_skara_michael (Michael affrontato, Quenton senza pace, i sei mai incontrati)
+
+Partite ed esiti (esiti/cronaca_*.txt, esiti/conversazioni_*.jsonl, esiti/diario_gioco_*.txt, esiti/testi.txt,
+schermate/gioco/, schermate/sito/)
+  skara  (f63col_skara6): Marney R18 alla prima visita (senza R17) e le varianti «assassino», «michael»; Marta R19 e
+         «locanda», «fantasma»; Gideon R20 e «fantasma»; Yorl R21 e «dicerie», «stivius», «michael»; Trenton R22 al primo
+         incontro e «gargoyle», «michael»; Stivius R23 al primo incontro e le quattro varianti. Flag 82-86 a 0x03, Marney
+         0x05. Seconde visite (Marney, Stivius) senza reazione. Cronista: sei righe 'reazione' e «Skara Brae ricorda
+         Quenton» sbloccato dal vivo dopo la sesta. Comodita' si apre; salvataggio nello slot 2 («Partita salvata») e
+         caricamento («Partita caricata»): flag uguali, Yorl senza reazione, nessuna riga nuova. Diario in gioco (J) con
+         le righe nuove.
+  comp   (f63col_compagni15): prima domanda Dupre R24, Shamino R26, Iolo R25, Chuckles R33; seconda R27, R29, R28, R30.
+         Flag Dupre 0x07, Shamino 0x06, Iolo 0x07, Chuckles 0x06. Otto righe, «Un gargoyle a corte» dopo R24, «Le
+         malelingue» dopo R27, una volta ciascuno.
+  corte  (f6/prove/f62/dialoghi/scenari/f62_corte.json, regressione F6.2 con R24/R27): Lord British R01, R02, R03;
+         Geoffrey R04, R05, R06; Dupre R24, R27, poi niente. «Le malelingue» dopo R03 e «Un gargoyle a corte» dopo R05, una
+         volta sola anche quando R24 e R27 accendono gli altri bit delle due condizioni.
+  mich   (f63col_skara_michael): primi incontri dei sei; Marney, Marta, Gideon nessuna reazione; Yorl R21, Trenton R22,
+         Stivius R23. «Skara Brae ricorda Quenton» a 3/6 nella pagina Traguardi.
+  wisp   (f6/prove/f63/dialoghi/scenari/f63_fuoco_fatuo.json): incontro VERO col fuoco fatuo in ScummVM (attore
+         temporaneo 204, script 201): il byte 201 passa a 0x01; Shamino dice R26 (bit 1), riga R26; salvataggio ScummVM
+         nello slot 2 e caricamento: 201 resta 0x01. (Il dialoghi l'aveva provato in ScummVM solo dal salvataggio dell'originale.)
+  rune   (banco rune_borsa, regressione F6.1): Ariana «restituire» «s», Whitsaber «runa» «s» dalle borse: i due passi di
+         Le rune restituite, In buone mani, Parola d'onore.
+  testi.py: in tutte le partite le 14 reazioni nuove e le 15 varianti sono nel registro uguali a dialoghi.po (e R01-R06).
+  col_svm.py: skara, comp, corte 224 controlli su 224; mich, wisp 109 su 109 («Voci su di te N/32», le schede «Ti ha
+  parlato di…», gli Annali, i traguardi, console pulita, nessun avviso di PHP).
+  Build: CONVERSE.A confrontato voce per voce con una build dello stato di prima (f6/prima_f63: listati, dialoghi.po,
+  narrazione.po, u6it.py, in una copia in scratch): cambiano solo le voci 2, 3, 4, 10, 82, 83, 84, 85, 86, 89; CONVERSE.B
+  identico; le tabelle delle scene di ScummVM (u6it_cut.tab) cambiano solo nel congedo della zingara.
+  Banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 8/8.
+
+Esito: nessun difetto della F6.3 riprodotto in ScummVM.

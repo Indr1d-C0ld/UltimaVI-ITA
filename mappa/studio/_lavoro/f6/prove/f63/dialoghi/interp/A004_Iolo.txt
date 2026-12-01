@@ -1,0 +1,59 @@
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4) - modificato, 5789 byte di listato
+mondi provati (22, 2.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 39 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 39 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 33 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 33 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 39 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 17 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 17 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 39 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 39 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 39 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 4:1, karma 75, lavoro 144 (lavora); 39 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 4:2, karma 75, lavoro 144 (lavora); 39 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 39 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 39 stati
+  karma_49       compagnia 1,2, oro 5000, tutti gli oggetti, karma 49, lavoro 144 (lavora); 39 stati
+  karma_50       compagnia 1,2, oro 5000, tutti gli oggetti, karma 50, lavoro 144 (lavora); 39 stati
+  gargoyle       compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 39 stati
+  senza_missione compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 39 stati
+  dopo1          con i bit di ricco dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 4:0, karma 75, lavoro 144 (lavora); 39 stati
+  dopo2          con i bit di bit_propri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 4:0+1+3+4+5+6+7, karma 75, lavoro 144 (lavora); 39 stati
+  dopo3          con i bit di bit_1 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 4:0+1, karma 75, lavoro 144 (lavora); 39 stati
+  dopo4          con i bit di karma_basso dopo --risposte (subito): compagnia 1,2, oro 0, bit 4:0+2, karma 10, lavoro 144 (lavora); 17 stati
+
+Oggetti e oro tolti
+  riga  485  moneta d'oro (88) x 8/9/10/151/200/202/225/250... da Dupre, Shamino, Iolo
+             tutti i mondi tranne solo, povero, karma_basso, dopo4; es. --risposte gath
+  riga  524  moneta d'oro (88) x 5/151/152/200/556/605/818/969... da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso, dopo4; es. --risposte spli
+
+Oggetti e oro dati
+  riga  486  moneta d'oro (88) x 8/9/10/151/200/202/225/250... a Avatar
+             tutti i mondi tranne solo, povero, karma_basso, dopo4; es. --risposte gath
+  riga  563  moneta d'oro (88) x 151/510/750 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso, dopo4; es. --risposte spli
+  riga  592  moneta d'oro (88) x 1/459/675 a Avatar, Dupre
+             tutti i mondi tranne povero, karma_basso, dopo4; es. --risposte spli
+
+Bit di dialogo
+  riga   14  SETF Iolo (4) bit 0
+             tutti i mondi; es. --risposte (subito)
+  riga   17  CLEARF Iolo (4) bit 2
+             tutti i mondi tranne karma_basso, karma_39, karma_40, karma_49, dopo4; es. --risposte (subito)
+  riga   22  SETF Iolo (4) bit 1
+             gargoyle; es. --risposte (subito)
+  riga   28  SETF Iolo (4) bit 2
+             karma_basso, karma_39; es. --risposte (subito)
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  451  ADDKARMA (espressione): mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 141-143  DECL
+  righe 162-463  Secret Cheaters Menu! 1. Get items 2. Set flags 3. View npcs 4. Edit p
+  righe 504-509  Iolo collects some gold together and hands it to you. * "Here, this is
+  righe 537-538  "We don't have enough gold to bother with, $G."
+  righe 557-558  DECL
+  righe 572-573  Iolo gathers everyone's gold together and divides it evenly.

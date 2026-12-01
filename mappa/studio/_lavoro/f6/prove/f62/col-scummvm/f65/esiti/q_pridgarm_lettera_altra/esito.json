@@ -1,0 +1,424 @@
+{
+ "caso": "q_pridgarm_lettera_altra",
+ "descrizione": "la lettera di permesso (152/121) con la sola pergamena 152/46",
+ "scenario": "f65/motore/scenari/pridgarm_lettera_altra.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 68,
+ "pid_scummvm": 73087,
+ "pid_cronista": 73064,
+ "secondi_tasti": 20.8,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 234,
+    "y": 184,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 235,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 232,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 234,
+    "y": 186,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 234,
+    "y": 184,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 234,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 232,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 235,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "61": "01"
+ },
+ "compagnia_cambia": [],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "61": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    152,
+    46,
+    0,
+    0
+   ]
+  ],
+  "61": [
+   [
+    64,
+    14,
+    0,
+    0
+   ],
+   [
+    64,
+    11,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "space",
+  "sleep:1.5",
+  "type:lett",
+  "Return",
+  "sleep:2",
+  "shot:2_domanda",
+  "s",
+  "sleep:2",
+  "shot:3_risposta",
+  "avanti:2",
+  "sleep:1",
+  "shot:4",
+  "type:bye",
+  "Return",
+  "sleep:2",
+  "shot:5_fine",
+  "space",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    4,
+    "dialogo_inizio",
+    {
+     "png": 61
+    },
+    1
+   ],
+   [
+    5,
+    "parola",
+    {
+     "png": 61,
+     "pos": 865
+    },
+    1
+   ],
+   [
+    6,
+    "parola",
+    {
+     "png": 61,
+     "pos": 1473
+    },
+    1
+   ],
+   [
+    7,
+    "dialogo_fine",
+    {
+     "png": 61,
+     "domande": 2,
+     "parole": 2,
+     "sec": 14
+    },
+    1
+   ],
+   [
+    8,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 61,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute, milord. Che posso fare per voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "lett",
+      "parola": "lett",
+      "risposta": 1,
+      "chiavi": "perm,lett,sign,lady,sind,impo,ques,avat,devo,biso,must,need"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ce l'avete una lettera di permesso di Sua Signoria?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ci vuole una lettera, se volete vedere il ladro.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "bye",
+      "parola": "bye",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Il carceriere annuisce e dice: \"Buona giornata.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": []
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

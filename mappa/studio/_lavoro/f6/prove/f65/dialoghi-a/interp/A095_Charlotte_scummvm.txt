@@ -1,0 +1,55 @@
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95) - modificato, 2813 byte di listato
+mondi provati (28, 3.9 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 59 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 110 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 40 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 128 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 93 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 75 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 110 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 110 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 49 stati
+  base/146       compagnia 1,2, oro 5000, karma 75, lavoro 146; 59 stati
+  ricco/146      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 146; 110 stati
+  solo/146       compagnia 1, oro 5000, karma 75, lavoro 146; 40 stati
+  colletta/146   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 146; 128 stati
+  compagno/146   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 146; 93 stati
+  povero/146     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 146; 75 stati
+  bit_propri/146 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 146; 110 stati
+  bit_altri/146  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 146; 110 stati
+  poco_peso/146  compagnia 1,2, oro 5000, karma 75, lavoro 146, portata 10; 49 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 2 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 2 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 2 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 2 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 2 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 2 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 95:0, karma 75, lavoro 144 (lavora); 110 stati
+
+Oggetti e oro tolti
+  riga  129  moneta d'oro (88) x 10 da Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, ricco/146, colletta/146, compagno/146, povero/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte silk,y
+  riga  130  rocchetto di seta (226) x 1 da Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, ricco/146, colletta/146, compagno/146, povero/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte silk,y
+  riga  209  balla di lana (190) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, ricco/146, colletta/146, compagno/146, povero/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte sell,y,y
+  riga  265  moneta d'oro (88) x 25 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, base/146, ricco/146, colletta/146, compagno/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte buy,y,1,y
+
+Oggetti e oro dati
+  riga  134  panno di seta (241) x 1 a Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, ricco/146, colletta/146, compagno/146, povero/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte silk,y
+  riga  210  moneta d'oro (88) x 10 a Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, ricco/146, colletta/146, compagno/146, povero/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte sell,y,y
+  riga  266  stoffa (185) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, base/146, ricco/146, colletta/146, compagno/146, bit_propri/146, bit_altri/146, bit_0/144; es. --risposte buy,y,1,y
+
+Bit di dialogo
+  riga   27  SETF Charlotte (95) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 281-287  "I can weave that @silk for thee... Then thou should speak with @Maris

@@ -1,0 +1,713 @@
+{
+ "caso": "fentrissa",
+ "descrizione": "Fentrissa: due scialuppe comprate di fila (GIVE 149 con la qualita' dalla tabella L014), poi «lavoro» e una terza «scialuppa»",
+ "scenario": "f62/col-scummvm/f65/scenari/f65col_fentrissa.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 92,
+ "pid_scummvm": 85319,
+ "pid_cronista": 85315,
+ "secondi_tasti": 49.3,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 572,
+    "y": 636,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 573,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 571,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 572,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 572,
+    "y": 636,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 573,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 571,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 572,
+    "y": 637,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "121": "00"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    88,
+    0,
+    1
+   ],
+   -50
+  ],
+  [
+   [
+    149,
+    128,
+    1
+   ],
+   1
+  ],
+  [
+   [
+    149,
+    129,
+    1
+   ],
+   1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "121": "0x00"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    149,
+    129,
+    0,
+    0
+   ],
+   [
+    149,
+    128,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    10,
+    0
+   ]
+  ],
+  "121": [
+   [
+    149,
+    1,
+    0,
+    0
+   ],
+   [
+    149,
+    2,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:scia",
+  "Return",
+  "sleep:3",
+  "shot:1_chi",
+  "1",
+  "sleep:2",
+  "shot:2_prezzo",
+  "s",
+  "sleep:2",
+  "avanti:3",
+  "shot:3_dopo",
+  "type:scia",
+  "Return",
+  "sleep:3",
+  "shot:4_chi",
+  "1",
+  "sleep:2",
+  "shot:5_prezzo",
+  "s",
+  "sleep:2",
+  "avanti:3",
+  "shot:6_dopo",
+  "type:lavo",
+  "Return",
+  "sleep:2",
+  "shot:7_lavoro",
+  "avanti:2",
+  "type:scia",
+  "Return",
+  "sleep:2",
+  "shot:8_terza",
+  "avanti:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 121
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 121,
+     "pos": 803
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 121,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 25
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "passato",
+     "png": 121,
+     "a": 1,
+     "obj": 149,
+     "q": 128,
+     "qta": 1,
+     "da": 121
+    },
+    1
+   ],
+   [
+    6,
+    "parola",
+    {
+     "png": 121,
+     "pos": 803
+    },
+    1
+   ],
+   [
+    7,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 121,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 25
+    },
+    1
+   ],
+   [
+    8,
+    "scambio",
+    {
+     "op": "passato",
+     "png": 121,
+     "a": 1,
+     "obj": 149,
+     "q": 129,
+     "qta": 1,
+     "da": 121
+    },
+    1
+   ],
+   [
+    9,
+    "parola",
+    {
+     "png": 121,
+     "pos": 909
+    },
+    1
+   ],
+   [
+    10,
+    "parola",
+    {
+     "png": 121,
+     "pos": 803
+    },
+    1
+   ],
+   [
+    11,
+    "parola",
+    {
+     "png": 121,
+     "pos": 1226
+    },
+    1
+   ],
+   [
+    12,
+    "dialogo_fine",
+    {
+     "png": 121,
+     "domande": 5,
+     "parole": 5,
+     "sec": 45
+    },
+    1
+   ],
+   [
+    13,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 121,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una donna forte e nerboruta, dall'aria dura."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute, salute!\" Vi dà una gran pacca sulla schiena."
+     },
+     {
+      "chi": "avatar",
+      "testo": "scia",
+      "parola": "scia",
+      "risposta": 1,
+      "chiavi": "scia,barc,skif"
+     },
+     {
+      "chi": "narratore",
+      "testo": "1. Sir Thomas"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2. Dupre"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3. Shamino"
+     },
+     {
+      "chi": "narratore",
+      "testo": "4. Iolo"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chi di voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "1"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Fentrissa si volta verso Sir Thomas: \"Il prezzo dell'atto è di 25 monete d'oro. Vi interessa?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "La vostra compagnia fa una colletta per l'atto."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Eccellente!\" Ricevuto l'oro, Fentrissa consegna l'atto a Sir Thomas."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Tenetela dritta sulla rotta.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "scia",
+      "parola": "scia",
+      "risposta": 1,
+      "chiavi": "scia,barc,skif"
+     },
+     {
+      "chi": "narratore",
+      "testo": "1. Sir Thomas"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2. Dupre"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3. Shamino"
+     },
+     {
+      "chi": "narratore",
+      "testo": "4. Iolo"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chi di voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "1"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Fentrissa si volta verso Sir Thomas: \"Il prezzo dell'atto è di 25 monete d'oro. Vi interessa?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "La vostra compagnia fa una colletta per l'atto."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Eccellente!\" Ricevuto l'oro, Fentrissa consegna l'atto a Sir Thomas."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Tenetela dritta sulla rotta.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "lavo",
+      "parola": "lavo",
+      "risposta": 1,
+      "chiavi": "lavo,mest,job"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ho navi in vendita, ma vi ho venduto la mia ultima scialuppa.\"",
+      "evidenziate": [
+       "navi",
+       "scialuppa"
+      ]
+     },
+     {
+      "chi": "avatar",
+      "testo": "scia",
+      "parola": "scia",
+      "risposta": 1,
+      "chiavi": "scia,barc,skif"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Mi dispiace, vi ho venduto l'ultima.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Statemi bene.\" Fa un inchino, con le mani sui fianchi."
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Una barca a remi.",
+    "barca_a_remi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Una flotta tutta tua.",
+    "una_flotta"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 3 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "barca_a_remi",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "una_flotta",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "acquisti",
+    "121",
+    "149",
+    2,
+    50.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "121",
+    "149",
+    2,
+    2.0
+   ],
+   [
+    1,
+    "oro_speso",
+    "121",
+    "1",
+    2,
+    50.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

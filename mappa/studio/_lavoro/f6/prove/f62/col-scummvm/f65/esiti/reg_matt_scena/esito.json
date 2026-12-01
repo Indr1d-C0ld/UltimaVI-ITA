@@ -1,0 +1,687 @@
+{
+ "caso": "reg_matt_scena",
+ "descrizione": "regressione F6.1/F6.2: la scena di Matt (Ariana) e Anya che ringrazia e regala la torta (NEW 131)",
+ "scenario": "matt_scena",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 104,
+ "pid_scummvm": 859795,
+ "pid_cronista": 858175,
+ "secondi_tasti": 55.4,
+ "karma": [
+  81,
+  91
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 381,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 382,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 382,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 381,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 381,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 382,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 382,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 381,
+    "y": 407,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "13": "13",
+  "14": "03",
+  "15": "3f"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    131,
+    0,
+    1
+   ],
+   1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 91,
+ "flag_salvati": {
+  "1": "0x00",
+  "13": "0x13",
+  "14": "0x03",
+  "15": "0x3f"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    131,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "13": [
+   [
+    243,
+    0,
+    0,
+    0
+   ]
+  ],
+  "14": [],
+  "15": []
+ },
+ "tasti": [
+  "t",
+  "Left",
+  "Left",
+  "Left",
+  "sleep:0.5",
+  "shot:1_cursore",
+  "Return",
+  "sleep:2",
+  "shot:2_ariana",
+  "avanti:12",
+  "sleep:1",
+  "shot:3",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)",
+  "sleep:2",
+  "t",
+  "Left",
+  "Left",
+  "Return",
+  "sleep:2",
+  "shot:4_anya",
+  "avanti:8",
+  "sleep:1",
+  "shot:5",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)",
+  "sleep:2"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 13
+    },
+    1
+   ],
+   [
+    3,
+    "karma",
+    {
+     "d": 5,
+     "k": 86,
+     "causa": "dialogo",
+     "png": 13
+    },
+    1
+   ],
+   [
+    4,
+    "parola",
+    {
+     "png": 13,
+     "pos": 996
+    },
+    1
+   ],
+   [
+    5,
+    "dialogo_fine",
+    {
+     "png": 13,
+     "domande": 1,
+     "parole": 1,
+     "sec": 23
+    },
+    1
+   ],
+   [
+    6,
+    "dialogo_inizio",
+    {
+     "png": 15
+    },
+    1
+   ],
+   [
+    7,
+    "karma",
+    {
+     "d": 5,
+     "k": 91,
+     "causa": "dialogo",
+     "png": 15
+    },
+    1
+   ],
+   [
+    8,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 15,
+     "a": 1,
+     "obj": 131,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    9,
+    "parola",
+    {
+     "png": 15,
+     "pos": 2825
+    },
+    1
+   ],
+   [
+    10,
+    "dialogo_fine",
+    {
+     "png": 15,
+     "domande": 1,
+     "parole": 1,
+     "sec": 17
+    },
+    1
+   ],
+   [
+    11,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 13,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una graziosa bambina dai capelli corti."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Oh, siete di nuovo voi! Salve.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Eccovi! Papà è qui. Adesso suono per lui.\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Ariana prende il padre per mano e lo porta al vecchio clavicembalo nell'angolo. Gli posa i palmi aperti sulla cassa di legno, poi si siede a suonare."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Suona 'Pietre', la prima canzone che ogni bardo impara: piano, all'inizio, poi sicura e limpida."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Per un lungo istante il volto di Matt resta immobile. Poi le sue dita tremano sul legno, e le labbra gli si schiudono."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Chiude gli occhi. Il piede comincia a battere, prima fuori tempo, poi a ogni nota."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Quando l'ultima nota si spegne, Matt si inginocchia e stringe a sé la figlia. Dietro il banco Anya è rimasta con un vassoio dimenticato fra le mani, e piange."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Matt alza gli occhi su di voi. Si tocca il cuore, poi il clavicembalo, poi vi tende la mano aperta: un segno che capite anche voi."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Ariana si asciuga gli occhi e vi sorride. \"L'ha sentita! Ha sentito la mia musica!\" \"E mi avete sentita anche voi, come avevate promesso, ora che sono un po' più grande.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"A più tardi.\""
+     }
+    ]
+   },
+   {
+    "npc": 15,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una donna formosa, dall'aria laboriosa ma serena."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Anya vi viene incontro asciugandosi le mani nel grembiule. Ha gli occhi rossi, ma sorride."
+     },
+     {
+      "chi": "png",
+      "testo": "\"L'ho visto, milord. Il mio Matt, con le mani su quel vecchio clavicembalo, e la nostra Ariana che suonava per lui.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Non avete trovato un incantesimo. Avete trovato qualcosa di meglio.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"E vi ho preparato una torta.\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Vi mette la torta fra le mani. \"E mettete via l'oro: questa non si paga.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Tornate quando volete.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 19:30",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Hai promesso ad Anya di cercare un modo per ridare l'udito a Matt. (già compiuto prima del diario)",
+    "silenzio_matt/promessa"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Tiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma una sera alla taverna ha visto Matt battere il piede al tamburo di un trovatore, e ti ha mandato dai bardi. (già compiuto prima del diario)",
+    "silenzio_matt/tiberius"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Kenneth ti ha svelato un segreto da bardo: con le mani sul legno del clavicembalo si sente ogni nota. Ma per Matt deve suonare Ariana. (già compiuto prima del diario)",
+    "silenzio_matt/kenneth"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Hai fatto coraggio ad Ariana: suonerà per suo padre alla taverna, la sera. (già compiuto prima del diario)",
+    "silenzio_matt/coraggio"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "traguardo",
+    "Traguardo sbloccato: Una promessa a una bambina (già compiuto prima del diario).",
+    "promessa_ariana"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "incontro",
+    "Conosci Matt a Britain.",
+    "14"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Alla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.",
+    "silenzio_matt/musica"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "traguardo",
+    "Traguardo sbloccato: Musica nelle mani.",
+    "musica_nelle_mani"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "traguardo",
+    "Traguardo sbloccato: Promessa mantenuta.",
+    "promessa_mantenuta"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "quest",
+    "Il silenzio di Matt: Anya ti ha detto grazie con le lacrime agli occhi, e ti ha preparato una torta.",
+    "silenzio_matt/grazie"
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 19:30",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 3 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "silenzio_matt",
+    "coraggio",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "grazie",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "kenneth",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "musica",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "promessa",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "tiberius",
+    "7-04-0161 19:30"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "musica_nelle_mani",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "promessa_ariana",
+    "7-04-0161 19:30"
+   ],
+   [
+    1,
+    "promessa_mantenuta",
+    "7-04-0161 19:30"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "karma",
+    "dialogo",
+    "13",
+    1,
+    5.0
+   ],
+   [
+    1,
+    "karma",
+    "dialogo",
+    "15",
+    1,
+    5.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "15",
+    "131",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

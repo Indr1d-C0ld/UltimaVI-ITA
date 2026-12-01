@@ -1,0 +1,54 @@
+F6.3, correzione dei dialoghi dopo il collaudo (9 ottobre 2026, 08:38-08:52). Materiale privato come il resto
+di prove/ (listati, salvataggi e schermate con testo di Origin tradotto).
+
+Il difetto
+  R21 di Yorl apriva con «Stringe il gancio finche' le nocche diventano bianche.» (EN «He grips his hook...»):
+  - nel saluto del ritorno (src/converse/A086_Yorl.u6s:16-18) Yorl ha appena infilato il gancio nella tasca del
+    grembiule e porge una mano insanguinata, poi R21 glielo fa stringere;
+  - al primo incontro (:10) il gancio non e' mai nominato e «il gancio» non ha antecedente.
+  Verificato vero: e' il blocco di mod/converse/A086_Yorl.u6s:32-35, dopo L001, dove arrivano tutti e due i saluti.
+
+La correzione
+  EN «He clenches his fists until his knuckles go white.*» / IT «Stringe i pugni finche' le nocche diventano bianche.*»,
+  il resto della battuta uguale. E' la seconda proposta del collaudatore. La prima («tira fuori il gancio dalla tasca
+  del grembiule e lo stringe») creava un difetto nuovo: a «stiv» (src :115 e la variante dopo R21) Yorl «tira fuori di
+  tasca un grosso gancio», e nella stessa conversazione lo avrebbe tirato fuori due volte. I pugni vanno bene nei due
+  saluti e accanto a «stiv».
+  La battuta e' nell'elenco deciso (f6/reazioni.md:582-583): la modifica e' da far approvare all'utente.
+
+File cambiati
+  f63/dialoghi/reazioni_f63.py   R21: testo EN e IT, fonte, commento sopra la voce
+  mod/converse/A086_Yorl.u6s     solo la riga 33 (rifatto con reazioni_f63.py --scrivi; gli altri 9 listati identici)
+  f63/dialoghi/elenco.json       solo la voce R21 (en, it, fonte)
+  traduzione/dialoghi.po         solo la voce R21, righe 23823-23824, al loro posto (po_f63.py --progetto: una voce
+                                 «sostituita», una nuova, nessuna fuori dalla F6.3); niente righe spostate
+  mappa/web/dati/reazioni.json   solo la «battuta» di R21 (dati_f62.py --scrivi)
+  build/ul6                      rifatta (u6it.py build, SAVEGAME e CONFIG.U6 identici: md5_prima_build.txt,
+                                 md5_dopo_build.txt)
+  f63/dialoghi/LEGGIMI.txt       la nota della correzione in fondo
+  prima/                         i file com'erano prima di questa correzione (per la ripresa), con md5.txt
+
+Prove (esiti reali)
+  generatori   prima di toccare: reazioni_f63.py e po_f63.py rifacevano esattamente i 10 listati, elenco.json e
+               dialoghi.po di oggi (nessun tentativo interrotto)
+  qa.py        10943 voci, 9849 tradotte; 0 errori, 13 avvisi (quelli di prima)
+  u6interp.py  interp/percorsi_yorl.txt: YO1 primo incontro con Michael affrontato (R21 coi pugni, poi le tre
+               varianti e «they» originale), YO2 la visita dopo (niente), YO3 senza Michael (originale), YO4 il ritorno
+               (saluto del gancio, R21 coi pugni, «stiv» nella variante). interp/A086_Yorl.txt: rapporto completo,
+               nessun avviso; rispetto al rapporto di f63/dialoghi/interp/ cambia solo la misura (7076 -> 7080 byte di
+               listato inglese)
+  strumenti    roundtrip.py 200/200, reloc_test.py 400/400, test_u6interp.py 69/69 (i 248 listati girano),
+               test_build.py TUTTO OK
+  misure       misura.py: Yorl 7850 -> 7848 byte (4320 nel file), totale 557901 -> 557899; il piu' lungo resta Gideon
+               (8648), nessuno oltre 9700 (misura_prima.txt, misura_dopo.txt)
+  sito         dati_f61.py --scrivi: «gia' cosi'»; dati_f62.py --scrivi (provato prima su una copia: cambia solo la
+               battuta di R21), poi tutti e due senza --scrivi: «gia' cosi'». genera_album.py --uscita in scratch:
+               identico all'album del sito (300 coppie; i bit non cambiano), non riscritto.
+  banco        banco_cronista.py --radice in scratch: storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6
+               (esito_banco_cronista.txt)
+  build vera   08:51:49, uguale file per file a una build --out rifatta subito dopo. Rispetto alla build delle prove
+               nel gioco cambia solo u6it_cut.tab (la tabella delle scene della ScummVM): un altro lavoro della F6.3
+               ha cambiato traduzione/scummvm.po e scummvm_extra.po alle 08:46 e tools/u6it.py alle 08:40 e alle 08:47,
+               e la build vera li contiene. CONVERSE.A e' quella provata.
+
+Scratch cancellato. Niente commit.

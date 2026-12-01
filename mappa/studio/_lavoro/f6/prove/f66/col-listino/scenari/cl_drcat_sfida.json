@@ -1,0 +1,35 @@
+{
+ "descrizione": "Dr Cat al banco (lavoro 144), il libro di Snilwit mai venduto (bit 2 spento): «sfida» apre il gioco delle perle?",
+ "note": "src/converse/B011_Dr__Cat.u6s:57-59: «inte,chal» (it. «sfid,inte,chal») salta a L025 senza guardare il bit 2. Il listino dice «dopo avergli venduto il libro».",
+ "ora": "13:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.6, collaudo del listino (col-listino): una voce di web/dati/botteghe.json confrontata col gioco"
+ ],
+ "png": [
+  {
+   "attore": "Dr Cat",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  }
+ ]
+}

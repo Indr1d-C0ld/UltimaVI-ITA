@@ -1,0 +1,90 @@
+F6.4, dialoghi seconda meta' (agente dialoghi-b), 9 ottobre 2026, mattina. Materiale privato come il resto di prove/
+(listati, schermate e salvataggi con testo di Origin tradotto). Progetto: mappa/studio/PROGETTO_F6.md par. 3.4 e par. 7
+(D20-D24 tutte (a); la decisione del 9/10 sui rami di Boskin e Lenora); f6/fili.md par. 4.3-4.6; revisione par. 8.
+
+Che cosa e' stato fatto (8 listati in mod/converse, tutti con il commento F6.4 in testa)
+  A040_Manrel (nuovo in mod)   I fiori per Beyvin (D22 a). Con il bit 7 (fiori affidati) la parola "fiori" e il ramo della
+                               cripta vanno a L002: bit 1 -> un grazie; fiori (139, qualunque) nella compagnia -> nessuna
+                               domanda e nessuna penalita'; senza fiori la riga originale "Spero che abbiate avuto modo di
+                               portare i fiori." e la domanda: no -> la consegna ripetuta; si' con la Runa dell'Onesta' (242)
+                               nella compagnia -> SETF 1, +2 una volta; si' senza runa -> "Lo spero.", niente karma. Il
+                               dialogo non nomina la runa.
+  B048_Sylaina (nuovo)         La carta di Nathaniel (D24 a). Tesoro trovato = tavola d'argento 389 nella compagnia oppure
+                               bit 4 di Homer (116): i due passi "tesoro" e "mantello" di mappa_strappata. A "pirata/mappa/
+                               carta" (dopo la sua risposta di sempre) o alla parola nuova "teso,trea": la verita' (L009),
+                               SETF 1, +5 una volta, e Sionnach nella battuta; poi il dono (L010-L011), quanto si vuole,
+                               pagato dall'Avatar come Heftimus, senza karma; col bit 1 le varianti, e a "tesoro" di nuovo
+                               il dono.
+  B058_de_Hugh (nuovo)         Il demone del deserto (D21 a). A "demone/uccidere/sin'vraal", dopo la sua risposta di sempre,
+                               col SOLO bit 0 di Sin'Vraal (141): la narrazione senza il pirata e le formiche (revisione L6),
+                               la rinuncia, SETF 1, +2 una volta; poi "esercito" e "demone" dicono la rinuncia.
+  B060_Koranada (nuovo)        a "coraggio/valore" col bit 1 di de Hugh nota il cambiamento. Legge soltanto.
+  B035_Karina (nuovo)          Le due sorelle (D23 a). Al "si'" di "Avete sue notizie?" tre IF in fila: bit 4 di Penumbra e
+                               bit 1 spento -> il saluto, +2, SETF 1; bit 0 di Penumbra -> la risposta di sempre; senza ->
+                               "Voi non l'avete nemmeno incontrata, vero?", -2 a ogni bugia.
+  A041_Penumbra (mod F5.7)     parola nuova "kari,sist" (it. kari,sore,sist): una riga, SETF 4.
+  A059_Lenora (mod F6.2)       dopo R13 (bit 2) "liberare" ha una variante: la runa e' ritrovata, niente "Meglio che resti
+                               perduta".
+  A060_Boskin (mod F6.2)       dopo R14 (bit 2) "bugia" (dopo le due righe originali della confessione) e "andare" hanno una
+                               variante: niente patto, niente L002/L003, quindi niente -5 di karma ne' bit 1, e il
+                               nascondiglio non viene ridetto.
+  traduzione/dialoghi.po       35 voci nuove, nessuna tolta o cambiata (po_f64b.py --progetto sotto flock; po_esito.txt).
+                               Le voci dei listati dell'altro agente non le tocca.
+
+Scelte da sapere
+  - Sylaina: il mantello di tempesta 81 NON conta come prova, diversamente da f6/fili.md:162 e PROGETTO_F6.md:505. Nel
+    mondo ci sono altri due mantelli 81: un cassettone in una casa a nord di Yew (233,131,0, W:dati/oggetti_0.json, voce
+    215) e un cadavere a 180,211,4 (oggetti_4.json, voce 1264). Col mantello la battuta "Le raccontate dove portava la
+    carta... al tesoro sepolto del Capitano Hawkins" svelerebbe il tesoro a chi non l'ha trovato e darebbe +5 (la regola
+    5 del par. 2.2, come i fiori di Manrel). La condizione resta "come nel catalogo": i passi tesoro (389) e mantello
+    (bit 4 di Homer); il catalogo del SITO usa la stessa (carta_di_nathaniel/tesoro). Per rimetterlo basta aggiungere
+    "d3:81 d3:0 OBJINPARTY d4:32769 NE LOR" alle due condizioni di B048_Sylaina.u6s (righe 102 e 112).
+  - Manrel: la riga originale "I hope you got a chance to deliver the @flowers." non sparisce: apre la domanda (L002).
+  - Sylaina, de Hugh: la loro risposta di sempre resta e la chiusura viene dopo (lei dice di non avere piu' la mappa,
+    lui chiama Sin'Vraal "creatura malvagia": poi l'Avatar racconta). A "tesoro", senza la risposta di sempre, Sylaina
+    chiede "Un tesoro? Quale tesoro?".
+  - de Hugh: la narrazione dice che Sin'Vraal non sa volare ed era schiavo, come la bozza meno l'inciso del pirata. Con il
+    solo bit 0 (gli si e' chiesto il nome) l'Avatar puo' non averlo sentito: lo dice Sin'Vraal a "libero" e "gente"
+    (src/converse/B042_Sin_Vraal.u6s:19-35). Condizione come deciso (D21 a, revisione L6).
+  - EN nel registro del personaggio: Manrel, Penumbra e Karina col "you" moderno di Origin (la frase decisa della
+    critica, "I see thou carriest flowers still...", e' resa "I see you still have flowers with you..."; l'italiano e'
+    quello deciso). Boskin in romanesco leggero come la sua traduzione.
+
+Strumenti (si rilanciano da qui)
+  testi_f64b.py     i testi nuovi, inglese e italiano, con una nota; li leggono po_f64b.py ed elenco_f64b.py
+  po_f64b.py        le voci in dialoghi.po per i soli otto listati (blocchi rifatti nell'ordine dell'estrazione);
+                    --controlla, USCITA.po, --progetto (sempre: flock /data/claude/ultima6/traduzione/.dialoghi.lock ...)
+  elenco_f64b.py    scrive elenco.json (per il SITO) cercando le righe nei listati di oggi
+  bit_f64b.py       i bit dei PNG toccati su listati, JSON del sito, Lua e C++ (bit_prima.txt prima di scrivere: tutti
+                    liberi; bit_dopo.txt: li usano solo questi listati, compresi i lettori voluti, Karina e Koranada)
+  interp_f64b.sh    33 percorsi con tools/u6interp.py (interp/percorsi.txt) e gli 8 rapporti completi (interp/*.txt)
+  svm.sh, svm_chiedi.py, vai.py, freccia.png   da f6/prove/f63/dialoghi/, con scratch .../f64/dialoghi-b e display :72
+  scenari/          f64b_a_runa, f64b_b_fiori, f64b_c_tesoro, f64b_c2_homer, f64b_d_giustizia (banco.py genera/controlla:
+                    tutti "ok")
+
+Prove (esiti reali)
+  Interprete: Manrel (runa addosso e in una borsa nell'originale, fiori addosso e in borsa, "lo spero", no, senza bit 7, bit 1);
+  Penumbra (kari, "sister" nell'originale dopo l'aura); Karina (saluto +2 una volta, risposta di sempre, -2 a ogni bugia, no);
+  Sylaina (389, bit 4 di Homer, il solo 81 non basta, varianti, dono con troppo oro e 0, Sionnach vicino, DOS con la
+  tavola e l'oro in borsa); de Hugh (+2 una volta, varianti, senza Sin'Vraal l'originale); Koranada; Lenora; Boskin
+  (varianti senza karma ne' bit 1; senza bit 2 l'originale col -5 e col bit 1). Rapporti completi: "una volta sola" per
+  i +2 di Karina e de Hugh e il +5 di Sylaina; nessun avviso; righe mai eseguite solo dove serve un mondo apposta (i
+  fiori e la domanda di Manrel, Sionnach, Iolo nella compagnia di Boskin, come nell'originale).
+  Strumenti: build --out in scratch senza errori, nessun dialogo oltre 9700 byte; qa.py 0 errori e gli stessi 13 avvisi
+  di prima; roundtrip.py 200/0; reloc_test.py 400/0; test_build.py TUTTO OK; test_u6interp.py 69/69 e 261 listati;
+  banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.4 10/10
+  (700 controlli del SITO, anche i SETF delle sei missioni); genera_album.py --uscita in scratch: 310 coppie, identico
+  a W:dati/album.json gia' rigenerato dal SITO.
+  ScummVM (copia del binario, sha1 4d4fd3d31c1a, slot "Salvataggio Originale", gli stessi scenari; schermate/scummvm;
+  flag dal vivo.json): A (Manrel 0x83, Penumbra 0x11 con "sorella", Karina 0x03, karma 85); C Sylaina +5
+  0x03, dono di 30 (Avatar 70), poi 500 "Non avete tutto quel denaro." e 0; de Hugh 0x03 +2; Koranada; Manrel "Lo
+  spero."; C2 Sylaina dal bit 4 di Homer: "tesoro" -> "Un tesoro? Quale tesoro?" e la verita', +5, 0x03; dono 50 con 20
+  monete: rifiutato, 0; D Lenora e Boskin (0x05, 0x05); B Manrel coi fiori in borsa senza domanda, Karina
+  -2, Penumbra 0x01, Karina la risposta di sempre (karma 79).
+  Incidente senza conseguenze in ScummVM: nella partita B una sequenza di tasti si e' disallineata (un Return di troppo ha
+  chiuso il colloquio con Karina) e la "s" ha aperto la finestra "Salva gioco" della copia: annullata con Escape, nessun
+  salvataggio. Da li' tasti a mano con le schermate. svm_chiedi.py resta lento alle domande e agli INPUT (fino a ~2 min).
+
+Misure (misura.py sulla build di prova; prima: build/ul6 della F6.3)
+  Manrel 1944 -> 2392, Penumbra 4899 -> 5013, Lenora 3414 -> 3517, Boskin 2984 -> 3244, Karina 2024 -> 2335,
+  Sylaina 2226 -> 3092, de Hugh 1808 -> 2352, Koranada 2943 -> 3124: +2827 byte. Il piu' lungo resta Gideon (8648).

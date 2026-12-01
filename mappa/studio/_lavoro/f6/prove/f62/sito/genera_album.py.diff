@@ -1,0 +1,55 @@
+20c20,23
+<                guardia, che parla da attore temporaneo: vedi bit_accesi)
+---
+>                guardia, che parla da attore temporaneo: vedi bit_accesi), senza i contatori di Penumbra e, dalla F6.2, senza
+>                i bit «già detto» delle reazioni (web/dati/reazioni.json): non sono cose che si sanno del personaggio, e
+>                quelli del karma si spengono e si riaccendono (PROGETTO_F6.md §2.2 regola 16, §3.3). La pagina Personaggi
+>                le mostra a parte, in «Ti ha parlato di…»
+68a72,84
+> # F6.2: i bit «già detto» delle reazioni (il mondo si accorge di te), letti da web/dati/reazioni.json, che scrive
+> # mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py dai listati: si rifa' prima quello, poi l'album
+> REAZIONI = os.path.join(WEB, 'dati', 'reazioni.json')
+> 
+> 
+> def bit_delle_reazioni():
+>     """PNG -> i bit «già detto» delle reazioni di reazioni.json (vuoto se il file non c'e')."""
+>     if not os.path.exists(REAZIONI):
+>         return {}
+>     fuori = {}
+>     for r in json.load(open(REAZIONI, encoding='utf-8')).get('reazioni', []):
+>         fuori.setdefault(int(r['npc']), set()).add(int(r['bit']))
+>     return fuori
+217,224c233,241
+<     in A004_Iolo) non si possono leggere e restano fuori; quelli sul byte di un altro PNG (Mole accende i bit 2-6
+<     di Glen, 146) valgono per quel PNG. Nella F5 i listati accendevano 291 coppie (studio/traguardi.md, par. 0); una
+<     non tocca un byte fisso: fuoco fatuo e guardia parlano da attori temporanei (numero oltre 200, e
+<     Converse::get_script_num sceglie il listato 201 o 202 dal loro oggetto), e d3:235 e' l'attore che parla
+<     (converse_interpret.cpp, val_n: converse->npc_num), quindi il SETF 235 della guardia accende il bit 0 della
+<     guardia di quel momento, non del byte 202. Il fuoco fatuo scrive d3:201 e i suoi bit restano. Per la
+<     guardia la pagina non mostra una barra che non puo' salire: le coppie sui byte fissi erano 290 (F5.6), 291 dalla F6
+<     (il bit 1 di Shubin), 300 dalla F6.1 (i bit di Matt e delle rune). I bit di BIT_CONTATORE (Penumbra) non contano."""
+---
+>     in A004_Iolo) non si possono leggere e restano fuori; quelli sul byte di un altro PNG (Mole accende i bit 2-5
+>     di Glen, 146, e il 6 nell'originale) valgono per quel PNG. Nella F5 i listati accendevano 291 coppie
+>     (studio/traguardi.md, par. 0), e una non tocca un byte fisso: fuoco fatuo e guardia parlano da attori temporanei
+>     (numero oltre 200, e Converse::get_script_num sceglie il listato 201 o 202 dal loro oggetto), e d3:235 e' l'attore
+>     che parla (converse_interpret.cpp, val_n: converse->npc_num), quindi il SETF 235 della guardia accende il bit 0
+>     della guardia di quel momento, non del byte 202. Il fuoco fatuo scrive d3:201 e i suoi bit restano. Per la guardia
+>     la pagina non mostra una barra che non puo' salire. Coppie sui byte fissi: 290 nella F5, 291 dalla F6 (il bit 1 di
+>     Shubin), 300 dopo la F6.1 (Matt e rune; rifatto il 9/10/2026). I bit di BIT_CONTATORE (Penumbra) non contano, e
+>     dalla F6.2 nemmeno i bit «già detto» delle reazioni (bit_delle_reazioni())."""
+239c256,257
+<     return {n: sorted(b - BIT_CONTATORE.get(n, set())) for n, b in coppie.items()}
+---
+>     reazioni = bit_delle_reazioni()
+>     return {n: sorted(b - BIT_CONTATORE.get(n, set()) - reazioni.get(n, set())) for n, b in coppie.items()}
+242a261,265
+>     import argparse
+>     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+>     ap.add_argument('--uscita', default=os.path.join(WEB, 'dati', 'album.json'),
+>                     help='dove scrivere (di serie web/dati/album.json; un altro file per confrontare senza toccare il sito)')
+>     a = ap.parse_args()
+293c316
+<     with open(os.path.join(WEB, 'dati', 'album.json'), 'w', encoding='utf-8') as f:
+---
+>     with open(a.uscita, 'w', encoding='utf-8') as f:

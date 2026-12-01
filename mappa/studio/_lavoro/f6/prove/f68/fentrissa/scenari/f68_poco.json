@@ -1,0 +1,50 @@
+{
+ "descrizione": "Fentrissa: una nave (350), compagnia di 4 con poco oro, tutti con monete e l'ultimo con piu' di tutti: Avatar 40, Dupre 30, Shamino 20, Iolo 60",
+ "note": "La colletta non basta (150 su 350): con l'originale Iolo perdeva le sue 60 (src/converse/B022_Fentrissa.u6s:219), con la mod le riha'. Nessuno a 0 monete, quindi la moneta in piu' di NEW 0 in ScummVM qui non entra.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.8, la colletta di Fentrissa corretta (mod/converse/B022_Fentrissa.u6s, L011 con LE): prova nell'originale e in ScummVM"
+ ],
+ "png": [
+  {
+   "attore": "Fentrissa",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 40,
+   "dove": "zaino"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 30,
+   "dove": "zaino"
+  },
+  {
+   "a": "Shamino",
+   "quantita": 20,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 60,
+   "dove": "zaino"
+  }
+ ]
+}

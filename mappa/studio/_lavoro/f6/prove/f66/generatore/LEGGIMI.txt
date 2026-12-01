@@ -1,0 +1,94 @@
+F6.6, lavoro «il listino»: il generatore delle botteghe, le correzioni a mano, la revisione sui listati, la prova P-B3.
+9 ottobre 2026, sera. Materiale privato come il resto di prove/ (i listati e il .po contengono testo di Origin). Niente
+commit; il sito pubblicato, build/ul6, i salvataggi veri e la configurazione di ScummVM non toccati.
+
+I file del lavoro
+  mappa/strumenti/genera_botteghe.py        il generatore (uso, formato del file e --controlla nel suo docstring)
+  mappa/manuale/botteghe_correzioni.json    le correzioni a mano, accanto a motori.json: come quello e' una fonte
+                                            scritta a mano dei dati del Manuale (lo legge solo genera_botteghe.py;
+                                            genera_manuale.py legge i suoi file per nome, non tutta la cartella)
+  mappa/web/dati/botteghe.json              il listino: 83 botteghe, 450 voci, 6 giri, 6 difetti, 4 «assenti», P-B3
+  qui:
+    scrivi_correzioni.py   come e' nato botteghe_correzioni.json (rilanciarlo lo riscrive da capo: poi --impronte)
+    prova_controlla.py     la prova di --controlla su una radice finta in scratch (sotto)
+    pb3/                   la prova P-B3 nei due motori (pb3/LEGGIMI.txt)
+
+Rigenerare
+    python3 mappa/strumenti/genera_botteghe.py               # scrive web/dati/botteghe.json (4 minuti senza cache)
+    python3 mappa/strumenti/genera_botteghe.py --controlla   # dopo ogni build che tocca un dialogo
+    python3 mappa/strumenti/genera_botteghe.py --mostra Anya,Budo
+    python3 mappa/strumenti/genera_botteghe.py --impronte    # dopo aver riletto le correzioni segnalate
+
+Come lavora (dettagli nel docstring)
+  - I listati che muovono oro (DELETE/NEW/GIVE dell'oggetto 88), mod/converse prima di src/converse: 84, tolto Iolo 83
+    (nella ricerca erano 82: in piu' Sylaina, B048, dalla F6.4).
+  - tools/u6interp.py li esegue nei mondi della ricerca (base, con ogni oggetto, solo, colletta, povero, bit propri, bit
+    altrui, poco peso) e in tre nuovi: «compagno» (gli oggetti li porta solo Dupre: chi paga una lavorazione, una
+    resurrezione, un incantesimo -> «portatore»), un mondo senza monete per ogni lato di ogni soglia del karma letta (le
+    cure gratis: da che karma), e «poco_peso» con gli oggetti (il libro di Dr Cat). La scorta del PNG con la qualita'
+    (ul6/SAVEGAME): gli atti delle navi divisi in nave e scialuppa, con quanti ne ha.
+  - La riduzione e' quella di estrai.py, con il prezzo preso dal mondo piu' semplice (base, poi con gli oggetti...):
+    cosi' lo sconto di Budo non si mescola ai prezzi pieni. Il libro di Dr Cat, il cui prezzo dipende dal peso, ha la
+    tabella calcolata coi pesi veri (prezzi_col_peso).
+  - Nomi da dati/nomi_oggetti.json e incantesimi.json, menu dal .po (tabelle e menu numerati), citta' dall'album, ore al
+    banco dalle agende con la regola dell'originale (U6.Agenda di comune.js riscritta in Python), con «giorni» e «giorno»/
+    «giorno_a» per le agende col giorno della settimana, e «banco_scummvm» dove la regola di oggi di ScummVM da' altro.
+  - Le correzioni trovano la voce (tipo, oggetto, riga del listato, cerchio...) e ne cambiano i campi; ognuna ha la fonte
+    e l'impronta delle righe. Una correzione che non trova la sua voce ferma lo strumento.
+  - I giri si calcolano dai listini: sono i sei della ricerca (lana, filo, stoffa, grano, farina, vasetti).
+
+La revisione a mano: 32 botteghe rilette sul listato (le righe sono quelle di oggi)
+  Corrette (le correzioni, con la fonte, in botteghe_correzioni.json):
+   1 Dr Cat (B011): il libro di Snilwit a formula (583-620), non 200 fisso; il gioco delle perle (434-469, 555-568),
+     che c'e' da subito con «sfida» (55-57): il libro venduto apre solo la seconda strada, «gioca» (62-65); il bancone
+     chiuso per Taynith (6-9). [Corretto dopo il collaudo: qui c'era «solo dopo aver venduto il libro (62-66)».]
+   2 Budo (B016): lo sconto dei soci (84-92, 196-212, 318-331), con la sua condizione e il passo gilda_ladri/membro.
+   3 Cullen (mod A025): uno in piu' «per fortuna» oltre gli undici pezzi (207-213).
+   4 Arturos (B039): l'abbraccio e' un furto da 75 (44-53); la lettura delle carte, 2 e poi 5 a carta (94-101,
+     179-201: il secondo pagamento l'interprete non lo vede); la mappa contrattata 100/75/50 (211-266).
+   5 Heftimus (mod A047): l'elemosina e l'obolo della F6.4 (15-46); la notizia del pezzo di mappa, 20 o 10 (108-150): due
+     voci dell'interprete che sono una.
+   6 Andreas (B040), 7 Wanda (B041): la «lezione di scherma» e' un furto da 25; il carro, compagnia a pagamento (spoiler 2),
+     una volta per conversazione: il bit 7 si spegne al «ciao» (B040:78, B041:97,105).
+   8 Penumbra (mod A041), 9 Zoltan (B034), 10 Karina (mod B035), 11 Taynith (mod B037), 12 Blaine (B038), 13 Kador
+     (B036), 14 Finn (B064), 15 Mandrake (B081), 16 Sylaina (mod B048), 17 Elad (B013): che cosa si paga, in parole.
+  18 Michelle (mod A068): la navicella, pagata in anticipo e consegnata dopo (63-86, 251-307, 353).
+  19 Arbeth (mod B004), 20 Charlotte (mod A095), 21 Marissa (B003): la catena della mongolfiera, spoiler 1.
+  22 Glen (mod B047): la cremazione (paga l'Avatar, l'urna a chi portava il corpo).
+  23 Xiao (A036): l'ottavo cerchio solo dopo il bit 3 dei fuochi fatui (240-250).
+  24 Le'nard (A055): la contrattazione (92-127), con l'elenco dei prezzi solo con «Tutto».
+  25 Terri (A030): la nota sul cambio delle pepite (96-121).
+  Rilette e giuste come le da' l'interprete:
+  26 Fentrissa (B022:125-210): l'atto va a chi si sceglie, ma paga la compagnia dall'Avatar in giu' (colletta): «avatar».
+     [Dopo il collaudo: se la colletta non basta l'ultimo della compagnia perde le sue monete (182-222): il difetto
+     fentrissa_colletta.]
+  27 Peer (mod A053:37-80, 145-245): navi e scialuppe dalla tabella delle qualita', paga chi si sceglie.
+  28 Dargoth (mod A037:160-180): nessuna cura gratis («Per guarirvi devo essere pagato.»); cosi' Dezana (A087).
+  29 Peyton (A017:48-60): 8 a persona, (compagni + 1) x 8.
+  30 Lynn (A029:112-122): frecce e dardi a dozzine.
+  31 Gherick (B053:255-264): ricompra a un terzo.
+  32 Wilbur (A027:140-155): il cavallo a 75, lo paga chi lo prende.
+  Citta' e luoghi scritti a mano: Ephemerides e Xiao al Lycaeum, Nicodemus nei dintorni di Yew (a est della Capanna di
+  Iolo, come dice Blaine, B038:62-64), Linda nei campi a nord del castello, Glen, Stephanie, Faren e Zeke a Empath Abbey,
+  Budo e Shawn alla Gilda dei Ladri di Buccaneer's Den.
+
+Che cosa la revisione cambia rispetto alla ricerca (botteghe.md)
+  - 83 botteghe e 450 voci (82 e 467 nella ricerca): Sylaina e' nuova (F6.4); la resurrezione ora si paga anche con
+    l'oro (F6.5), quindi le voci «gratis» della resurrezione non ci sono piu'; le due voci di Heftimus sono una.
+  - Dargoth e Dezana non curano gratis nessuno: le cure gratis col karma >= 40 sono di cinque guaritori su sette
+    (Tiberius, Tara, Tobatha, Stephanie, Sasha). La tabella del §6 della ricerca le dava a tutti. Sono gratis per chi
+    si cura e ha addosso meno del prezzo, non solo per chi non ha monete (A026:190,200,208-217: corretto dopo il
+    collaudo).
+  - Terri: «cento corone per ogni pietra d'oro» e 10 monete a pepita sono la stessa cosa, perche' una pepita pesa un
+    decimo di pietra (ul6/TILEFLAG, oggetto 89: 1 decimo). traduzione/bug_originali.md:91 lo dava come difetto.
+  - Il gioco delle perle di Dr Cat c'e' da subito, con «sfida» (B011:55-57); venduto il libro, ci porta anche «gioca»
+    (62-65). [Corretto dopo il collaudo: qui c'era «solo dopo avergli venduto il libro».]
+
+La prova di --controlla (prova_controlla.py, esito in prova_controlla.log): una radice finta in scratch con src/, tools/ e
+mappa/ collegati ai veri e una copia di mod/converse in cui: la torta di Anya costa 9; una riga in piu' in testa a
+Heftimus; Dr Cat copiato in mod/ con una riga in piu'. --controlla ha segnalato i tre listati (uno «cambiato di
+cartella»), le quattro correzioni di Heftimus con le righe cambiate, le sei correzioni che non trovano piu' la voce, la
+torta da 8 a 9, ed e' uscito con 1. Nessun file vero toccato.
+
+Correzione dopo il collaudo (fix-generatore, 9/10 sera e ripresa del 14/10/2026): otto difetti del collaudo del listino e
+delle pagine, tutti veri e corretti; le prove e gli esiti in ../fix-generatore/LEGGIMI.txt.

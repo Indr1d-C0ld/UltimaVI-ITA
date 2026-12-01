@@ -1,0 +1,15 @@
+{
+ "descrizione": "Skara Brae dopo Quenton (Quenton bit 0 e 5, Michael bit 0 e 5), alle 10 nella piazza, con Marney, Marta e Stivius accanto alla compagnia; la Runa della Spiritualita' nello zaino dell'Avatar",
+ "per": [
+  "F6.3 (par. 3.3, lotto R2): Marney R17 alla prima visita e R18 alla seconda (R17 salta oltre R18), con le varianti; Marta R19 e Stivius R23 con le varianti; tutti gia' conosciuti tranne Stivius"
+ ],
+ "note": "Marney e Marta gia' conosciute (0x01); Stivius sconosciuto (0x00), quindi il suo primo saluto. La runa 248 unica, tolta dalla cassa di Marney. I tre paesani 'vicino', come gli scenari delle citta' della F6.2 (f6/prove/f62/dialoghi/scenari/f62_citta_b.json): nell'originale restano per qualche minuto.",
+ "ora": "10:00",
+ "compagnia": {"pos": [85, 513, 0]},
+ "flag": {"Marney": "0x01", "Marta": "0x01", "Stivius": "0x00"},
+ "bit": {"Quenton": [0, 5], "Michael": [0, 5]},
+ "png": [{"attore": "Marney", "vicino": [-2, 0]}, {"attore": "Marta", "vicino": [2, 0]}, {"attore": "Stivius", "vicino": [0, 2]},
+         {"attore": "Gideon"}, {"attore": "Yorl"}, {"attore": "Trenton"}],
+ "rune": {"a": "Avatar", "dove": "zaino", "uniche": true, "quali": [248]},
+ "prova": {"schermate": []}
+}

@@ -1,0 +1,18 @@
+mod/converse/A014_Matt.u6s: Matt (PNG 14) - modificato, 638 byte di listato
+mondi provati (9, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 14:1, karma 75, lavoro 144 (lavora); 0 stati
+
+Bit di dialogo
+  riga   18  SETF Matt (14) bit 0
+             base, ricco, colletta, compagno, povero, bit_altri; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

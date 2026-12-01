@@ -1,0 +1,23 @@
+prova: s_sandy_borsa2
+scenario: f65a_sandy_borsa2
+binario_sha1: f23e99d4b769
+tasti: ['t', 'Right', 'Return', 'sleep:2', 'avanti:4', 's', 'sleep:2', 'avanti:4', 'n', 'sleep:1.5', 'avanti:2', 'type:ciao', 'Return', 'sleep:2', 'avanti:2']
+karma: [81, 81]
+flag_vivo: {1: '00', 2: '00', 75: '04'}
+karma_salvato: 81
+flag_salvati: {1: '0x00', 2: '0x00', 75: '0x04'}
+compagnia_cambia: [[[417, 0, 2], -1]]
+inventari_salvati: {1: [(43, 0, 0, 0), (87, 0, 0, 0), (74, 0, 0, 0)], 2: [(188, 0, 0, 0), (89, 0, 12, 1), (88, 0, 30, 1), (188, 0, 0, 1), (117, 0, 1, 0), (129, 0, 6, 0), (120, 0, 0, 0), (43, 0, 0, 0), (27, 0, 0, 0), (22, 0, 0, 0), (12, 0, 0, 0), (3, 0, 0, 0)], 75: [(417, 0, 0, 0)]}
+autosalvataggio: ultima6.000
+battute:
+  narratore: Vedete un uomo dallo sguardo sfuggente e dallo strano sorriso. Puzza di grasso rancido e di fumo di cucina.
+  png: "Salute a voi, milord."
+  png: "Quel grosso fagotto, avvolto con tanta cura, non può che essere un uovo di drago!"
+  png: "Me lo date?"
+  avatar: S
+  png: "Ora posso fare la Torta dell'Umiltà!" Al colmo della gioia, vi abbraccia.
+  png: "Allora, l'argomento dei pirati vi interessa?"
+  avatar: N
+  narratore: Si stringe nelle spalle. "Come volete."
+  avatar: ciao
+  png: "Ciao."

@@ -1,0 +1,76 @@
+F6.8, la colletta di Fentrissa corretta (14 ottobre 2026). Decisione dell'utente del 14/10 (mappa/studio/PROGETTO_F6.md
+par. 7): quando l'oro della compagnia non basta per un atto, l'ultimo compagno perdeva le sue monete. Materiale privato
+come il resto di prove/ (listati, schermate e salvataggi contengono testo e dati di Origin). Niente commit; build/ul6,
+ul6/SAVEGAME, ~/.local/share/scummvm, ~/.config/scummvm e il sito pubblicato non toccati; processi chiusi per PID.
+
+Il difetto e la correzione
+  src/converse/B022_Fentrissa.u6s:172-222. Dopo il «s» (L004) la colletta di L007-L009 toglie l'oro membro per membro,
+  dall'Avatar (6 VAR = 0) all'ultimo (6 VAR = 23 VAR; 23 VAR e' il numero di chi segue l'Avatar, quindi l'indice
+  dell'ultimo: scummvm-it/engines/ultima/nuvie/core/converse.cpp:247, converse.h:66), e scrive quanto ha tolto a
+  ciascuno nella tabella L012 (otto parole). Se basta, l'ultimo che paga da' solo quanto manca (:206) e si va a L005;
+  se non basta (:182), L010-L011 rende con NEW, ma il ciclo continuava solo se 8 VAR < 23 VAR (:219): rendeva ai membri
+  da 0 a 23 VAR - 1. Da solo l'Avatar riaveva le sue (il ciclo gira una volta prima del controllo).
+  La correzione decisa: la condizione di :219 diventa «IF 8 VAR 23 VAR LE». Verificata giusta e completa leggendo tutto
+  il ciclo: i cicli che elencano i membri (L003, :125) e che tolgono (L008, :182) arrivano a 23 VAR compreso, la tabella
+  L012 ha posto per otto membri, il prezzo che manca (1 VAR) e' quello detto («a corto di»), la colletta che basta non
+  passa da L011. Peer, Trebor e Michelle (F5.7, mod/converse) hanno un'altra forma, sommano prima e tolgono dopo
+  (mod/converse/A053_Peer.u6s:207-248), e non rendono niente: non c'era altro da copiare. Nessun testo, bit o IF nuovo.
+  mod/converse/B022_Fentrissa.u6s: copia di src col commento in testa (righe 2-13); la condizione e' a :231.
+  Resta del motore, non del listato: in ScummVM NEW di 0 monete ne crea una (core/converse_interpret.cpp:518 nel
+  binario della F6.7; traduzione/bug_originali.md, riga «In ScummVM NEW di 0 monete ne crea una»), quindi chi non
+  aveva monete se ne ritrova una; nell'originale no. Il 14/10 un altro lavoro della F6.8 (motore) lo sta correggendo nei
+  sorgenti (converse_interpret.cpp:526 nell'albero di oggi): non e' in queste prove, che usano il binario della F6.7.
+
+File
+  prove_interprete.py        le prove con tools/u6interp.py (listato della mod e, per confronto, l'originale; --motore
+                             dos e scummvm): compagnie da 1 a 8, undici modi di distribuire l'oro (non basta, basta,
+                             nelle borse, nessuno ha monete, 349 su 350, 350 esatti, l'Avatar paga tutto, la scialuppa),
+                             compra il primo o l'ultimo. Esce con 0 se la mod passa tutto e l'originale sbaglia
+                             esattamente dove deve. Esito in prove_interprete.log (-v, una riga per prova).
+  rapporto_mod.txt, rapporto_originale.txt   il rapporto dell'interprete (tutti i mondi) dei due listati
+  build.log, roundtrip.log, qa.log, test_build.log, test_u6interp.log   i collaudi degli strumenti
+  scenari/f68_*.json         quattro salvataggi del banco (../../banco/banco.py), Fentrissa accanto alla compagnia di 4
+                             alle 10, nave da 350 («nave», «1», «s», «ciao»):
+                               f68_poco   Avatar 40, Dupre 30, Shamino 20, Iolo 60 (150: non basta; nessuno a 0)
+                               f68_f66    lo scenario della F6.6 (f66/col-listino/scenari/cl_fentrissa.json): 100, 100,
+                                          0, 50
+                               f68_borse  Avatar 60, Dupre 40 nella borsa, Shamino 30, Iolo 25 sciolte e 50 nella borsa
+                                          (205). Nota: banco.py controlla dice «monete di 4: 75, attese 25», perche'
+                                          confronta solo la prima voce di Iolo; il salvataggio e' giusto (oro.py: 25 +
+                                          50)
+                               f68_basta  100 a testa (400: basta)
+  svm.py, casi.json          ScummVM (copia di f66/fix-generatore/svm.py): il binario della chiusura della F6.7
+                             (sha1 8f9d19113ad2) copiato in scratch, config, salvataggi e XDG in scratch, --extrapath
+                             scummvm-it/dati (ultima.dat sha1 0bd328f2f1c0), display :71; sv_* con la build di prova,
+                             sv_poco_orig con build/ul6. Esiti in esiti/CASO_f67_1/, la tabella in svm_tabella.txt
+  controlla_prima.log, genera.log, controlla_dopo.log   mappa/strumenti/genera_botteghe.py --controlla, la
+                             rigenerazione, di nuovo --controlla
+  banco_cronista.log         il banco del cronista dopo il lavoro (sotto)
+
+Esiti
+  Interprete (prove_interprete.log): la mod passa le 165 prove di ciascun motore (col dos 165 esatte; col scummvm 138
+  esatte e 27 con la moneta di NEW di 0, che l'interprete da' solo col motore scummvm, come Nuvie v2.9.0, mentre la
+  nostra ScummVM dalla F6.8 non la da' piu': tools/README.md, «L'interprete dei listati»; righe 662-663 del registro;
+  testo corretto il 15/10/2026, f68/fix-motore); l'originale sbaglia in 82 per motore,
+  esattamente le collette che non bastano con almeno due membri e l'ultimo con monete, e solo all'ultimo. Il rapporto
+  della mod: le monete rese ora vanno anche a Iolo (riga 228), nient'altro cambia.
+  Collaudi: build --out ok, solo CONVERSE.B diverso da build/ul6 e solo l'elemento 22 (LT -> LE, 2279 byte); roundtrip
+  200 script, 0 falliti; qa.py 0 errori, 13 avvisi (nessuno di Fentrissa); test_build.py TUTTO OK; test_u6interp.py 84
+  prove, 0 fallite (271 listati); u6it.py check ok.
+  ScummVM (svm_tabella.txt; registro degli scambi e autosalvataggio):
+    sv_poco       tolti 40, 30, 20, 60, resi 40, 30, 20, 60; nell'autosalvataggio tutti come prima
+    sv_f66        resi 100, 100, 1 (Shamino: NEW di 0), 50: 250 -> 251
+    sv_borse      tolti 60, 40, 30, 75, resi uguali, sciolti (le borse senza oro)
+    sv_basta      tolti 100, 100, 100, 50, l'atto 149/1 passato all'Avatar
+    sv_poco_orig  (build/ul6) resi solo 40, 30, 20: Iolo 60 -> 0
+  Listino: genera_botteghe.py --controlla prima: cambia solo Fentrissa (listato mod, impronta, fonti 165,213,218).
+  Corretta a mano la voce fentrissa_colletta di mappa/manuale/botteghe_correzioni.json (testo al passato, stato
+  «corretto nella versione italiana»; fonte e impronta restano quelle delle righe dell'originale, che non cambiano);
+  rigenerato web/dati/botteghe.json (83 botteghe, 450 voci, 6 giri); --controlla dopo: «tutto torna». genera_album.py
+  in una copia: album.json identico.
+  Banco del cronista: tutto verde tranne due controlli della F6.5, che dipendono da mappa/manuale/motori.json non
+  ancora riallineato (lo fa chi chiude): «manuale_e_catalogo_concordi» vuole che la riga qualita-oggetti citi il GIVE
+  149 di mod/converse/B022_Fentrissa.u6s:165 (oggi cita src/converse/B022_Fentrissa.u6s:153), e
+  «righe_motori_allineate» vede che righe_motori_f65.py riscriverebbe motori.json (per Fentrissa e, in piu', per le
+  righe di converse_interpret.cpp spostate dal lavoro sul motore in corso). Rimedio: righe_motori_f65.py --scrivi,
+  righe_motori_f67.py --scrivi, genera_manuale.py.

@@ -1,0 +1,32 @@
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3) - modificato, 2072 byte di listato
+mondi provati (17, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 3:1, karma 75, lavoro 144 (lavora); 2 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 3:2, karma 75, lavoro 144 (lavora); 2 stati
+  bit_201_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 201:0, karma 75, lavoro 144 (lavora); 2 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 2 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 2 stati
+  karma_49       compagnia 1,2, oro 5000, tutti gli oggetti, karma 49, lavoro 144 (lavora); 2 stati
+  karma_50       compagnia 1,2, oro 5000, tutti gli oggetti, karma 50, lavoro 144 (lavora); 2 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 3:1,201:0, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga   19  CLEARF Shamino (3) bit 2
+             tutti i mondi tranne karma_basso, karma_39, karma_40, karma_49; es. --risposte (subito)
+  riga   24  SETF Shamino (3) bit 1
+             bit_altri, bit_201_0; es. --risposte (subito)
+  riga   30  SETF Shamino (3) bit 2
+             karma_basso, karma_39; es. --risposte (subito)
+  riga   38  SETF Shamino (3) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 107-111  "Ask Dupre about that."

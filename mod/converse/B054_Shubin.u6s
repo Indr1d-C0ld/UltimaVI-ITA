@@ -1,0 +1,157 @@
+; Shubin - CONVERSE.B elemento 54, NPC 153
+; F5.7: cercava l'uovo di drago (417) in tutta la compagnia (OBJINPARTY) ma lo toglieva solo
+;   all'Avatar: se lo portava un compagno l'uovo restava, e si poteva consegnare all'infinito con
+;   +5 di karma ogni volta. Ora lo toglie a chi lo porta (variabile 0, il portatore restituito da
+;   OBJINPARTY), come Papa' con il pesce e Mole con la pala (PROGETTO_F5.md 6.1, regola 5).
+;   critica_meccaniche.md, L3.
+; F6 (decisione dell'utente del 7/10/2026): l'uovo da' karma UNA VOLTA SOLA. Alla prima consegna
+;   Shubin accende il proprio bit 1 (libero: nessun listato di src/ o mod/, ne' catalogo.json,
+;   traguardi_nuovi.json o il Lua di ultima6 tocca i bit di Shubin oltre lo 0, nome, e il 7, panini).
+;   Da li' in poi, con un uovo nella compagnia, non lo prende e non da' karma: ha gia' cio' che gli
+;   serve, l'uovo conviene tenerlo. Senza uovo resta il "non prendete in giro il vecchio Shubin".
+;   Nell'originale ogni uovo valeva +5 (dieci uova a Destard). Il bit 1 fa scattare il passo
+;   torta/shubin del catalogo della Mappa.
+    SIDENT 153 "Shubin"
+    SLOOK "a man with a wide bottom. His voice is almost like a woman's."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Ooh, you look so thin! Here, have a bite of bread.\""
+    WAIT
+    TEXT "\nHe gives you a @roll; it is still warm from the oven."
+    JUMP L001
+L000:
+    TEXT "\"Why, hello there, $G.\""
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"My name is Shubin, $G.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I'm a @cook, $G.\""
+    JUMP L001
+    KEYWORDS "sand"
+    ANSWER
+    TEXT "\"He is my friend.\""
+    JUMP L001
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"@Sandy says the mantra of eating is 'yum,' $G. Hee, hee!\""
+    IF d3:4 INPARTY EVAL
+    WAIT
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\nYou friend Iolo rolls his eyes. \"Such wisdom we can surely do without!\""
+    WAIT
+    PORTRAIT d3:235 EVAL
+    ENDIF
+    JUMP L001
+    KEYWORDS "thin,roll"
+    ANSWER
+    IF d3:235 d3:7 FLAG d3:1 CANCARRY d3:130 d3:1 WEIGHT LT LOR EVAL
+    TEXT "\"I have no more rolls, $G.\""
+    JUMP L001
+    ENDIF
+    JUMP L004
+    KEYWORDS "cook"
+    ANSWER
+    TEXT "\"Being a cook is like being an @adventurer, $G.\""
+    JUMP L001
+    KEYWORDS "adve"
+    ANSWER
+    TEXT "\"Yes, $G. I must gather up all my ingredients with @care.\""
+    JUMP L001
+    KEYWORDS "care"
+    ANSWER
+    TEXT "\"So that I have the right @ingredients, $G.\""
+    JUMP L001
+    KEYWORDS "ingr"
+    ANSWER
+    TEXT "\"Adventurers are always searching for this or that, $G. So are cooks.\""
+    WAIT
+    TEXT "\n\n\"Do you know of Magincian Pastry?\" "
+    JUMP L005
+    KEYWORDS "drag,egg"
+    ANSWER
+    TEXT "\"Have you one with you?\" "
+    JUMP L002
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye, $G.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"That's one of the eight @mantras, isn't it?\""
+    ENDANSWER
+    JUMP L001
+L002:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+L003:
+    TEXT "\"Oh, do not tease old Shubin so, $G!\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d4:417 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    JUMP L003
+    ENDIF
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Ooh, no, no, $G! Thanks to you, old Shubin already has all he needs for his Magincian Pastry.\"\n*\n\"You keep that egg. Someone else may need it more than I do.\""
+    JUMP L001
+    ENDIF
+    TEXT "\"Oh, thank you, thank you, thank you!\""
+    DELETE 0 VAR EVAL d4:417 EVAL d3:0 EVAL d3:1 EVAL
+    ADDKARMA d3:5 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L001
+    ENDANSWER
+L004:
+    TEXT "He ask anxiously \"Do you like it, $G?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Such a picky eater. No wonder you're so skinny, $G.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Have a whole tray, then.\""
+    NEW d3:1 EVAL d3:130 EVAL d3:0 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    JUMP L001
+    ENDANSWER
+L005:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"It is a marvellous dish, $G. My friend Sandy gave me the recipe...\"\n*\n\"I'm only missing one ingredient...\""
+    JUMP L006
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Well, I'd like to make it, $G, but I cannot get one of the ingredients...\""
+    ENDANSWER
+L006:
+    WAIT
+    TEXT "\n\n\"I sure would appreciate it if you brought it back for me if you came across one in your travels, $G...\""
+    WAIT
+    TEXT "\n\n\"If you could find time for old Shubin, that is...\""
+    WAIT
+    TEXT "\n\n\"Would it be too much trouble to bring me back a dragon's @egg, $G?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "He sighs. \"Well, $G, it did no harm to ask, I suppose.\""
+    JUMP L001
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"I just know you will remember Shubin, $G. Thank you.\""
+    JUMP L001
+    ENDANSWER

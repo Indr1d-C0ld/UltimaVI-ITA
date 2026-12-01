@@ -1,0 +1,28 @@
+ok  Anya: ogni giorno dalle 8 all'una
+ok  Anya alle 10: aperta, chiude all'una
+ok  Anya alle 3: chiusa, apre alle 8, banco {"x":379,"y":406,"z":0}
+ok  Anya all'1: chiusa (fa altro, 146)
+ok  Dr Cat, ore al banco: ogni giorno dalle 11 alle 20 e dalle 23 all'una
+ok  Dr Cat: Taynith vicina 6 ore nell'originale, 42 in ScummVM
+ok  Dr Cat alle 23 del 5º, originale: chiuso secondo l'agenda (Taynith), apre a mezzogiorno
+ok  Dr Cat alle 23 del 3º, originale: aperto
+ok  Dr Cat alle 23 del 3º, ScummVM: chiuso secondo l'agenda
+     secondo l'agenda Taynith gli sta vicino dalle 20 del 5º giorno della settimana all'una del 6º e dalle 11 a mezzogiorno del 6º, e allora il bancone è chiuso
+     secondo l'agenda Taynith gli sta vicino ogni giorno dalle 11 a mezzogiorno e dalle 20 all'una, e allora il bancone è chiuso
+ok  Le'nard: ogni giorno dalle 6 alle 19
+     Taynith alle 13 del 3º, originale: aperta a {"x":253,"y":167,"z":0}, non chiude mai
+     Taynith alle 13 del 3º, ScummVM: aperta a {"x":384,"y":416,"z":0}, non chiude mai
+ok  livello 0: Anya (incontrata) piena, Gwenneth anonima
+ok  livello 1: Gwenneth piena
+ok  Tiberius con «Tutto»: 3 voci
+ok  Tiberius: nascoste 0 con «Prudente», 0 con «Nessuno»
+     Budo, Prudente, senza il passo: piena,piena,piena,piena,piena,piena,piena,piena nascoste 0
+     Budo, Prudente, col passo: piena quanti pezzi si vuole; per i soci 3: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto (il suo bit 7) | piena quanti pezzi si vuole; per i soci 3: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto (il suo bit 7)
+ok  Le'nard: «30», contrattabile; con «Tutto» fino a 21
+ok  Le'nard: al pezzo 30, con «Tutto» 21
+     Birra 3 [] | Idromele 4 [] | Vino 6 [] | Torta 8 [] | Porzione di carne 4 [quanti pezzi si vuole]
+     Cura delle ferite 30 [gratis a chi non ha monete, se il karma è almeno 40] | Cura del veleno 10 [gratis a chi non ha monete, se il karma è almeno 40] | Resurrezione 400 [serve il corpo del compagno caduto, portato da un membro della compagnia; paga chi porta l'oggetto; se non basta, la compagnia fa la colletta]
+ok  la settimana in un giro e U6.Agenda.voce ora per ora: 0 ore diverse
+ok  contesto: conosciuti, bit 0, sempre noti, passi e missioni, motore
+
+18 controlli, 0 non tornano

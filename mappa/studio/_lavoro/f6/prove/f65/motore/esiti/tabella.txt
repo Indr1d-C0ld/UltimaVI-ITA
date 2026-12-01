@@ -1,0 +1,790 @@
+## pridgarm_zaino_13_11: Pridgarm riprende la chiave della cella (GIVE 64/11 dal portatore); nell'inventario di Dupre prima la 64/13, poi la 64/11
+   scenario scenari/pridgarm_zaino_13_11.json
+### pridgarm_zaino_13_11_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_zaino_13_11_dopo_2 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_zaino_13_11_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/13 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/11; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+
+## pridgarm_zaino_11_13: Pridgarm riprende la chiave della cella (GIVE 64/11 dal portatore); nell'inventario di Dupre prima la 64/11, poi la 64/13
+   scenario scenari/pridgarm_zaino_11_13.json
+### pridgarm_zaino_11_13_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_zaino_11_13_dopo_2 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_zaino_11_13_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+
+## pridgarm_borsa_13_11: Pridgarm riprende la chiave della cella (GIVE 64/11 dal portatore); nella borsa di Dupre prima la 64/13, poi la 64/11
+   scenario scenari/pridgarm_borsa_13_11.json
+### pridgarm_borsa_13_11_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_borsa_13_11_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/13 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/11; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+
+## pridgarm_borsa_11_13: Pridgarm riprende la chiave della cella (GIVE 64/11 dal portatore); nella borsa di Dupre prima la 64/11, poi la 64/13
+   scenario scenari/pridgarm_borsa_11_13.json
+### pridgarm_borsa_11_13_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### pridgarm_borsa_11_13_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+
+## pridgarm_lettera_altra: la lettera di permesso (152/121) con la sola pergamena 152/46
+   scenario scenari/pridgarm_lettera_altra.json
+### pridgarm_lettera_altra_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Che posso fare per voi?"
+   | avatar: lett
+   | png: "Ce l'avete una lettera di permesso di Sua Signoria?"
+   | avatar: S
+   | png: "Ci vuole una lettera, se volete vedere il ladro."
+   | avatar: bye
+   | narratore: Il carceriere annuisce e dice: "Buona giornata."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 152/46; flag 0x00
+   nel salvataggio, attore 61: 64/14 64/11; flag 0x01
+   karma nel salvataggio 81
+### pridgarm_lettera_altra_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Che posso fare per voi?"
+   | avatar: lett
+   | png: "Ce l'avete una lettera di permesso di Sua Signoria?"
+   | avatar: S
+   | png: "Va bene, ecco la chiave."
+   | png: "Ridatemela quando avete finito."
+   | avatar: bye
+   | narratore: Il carceriere annuisce e dice: "Buona giornata."
+   karma 81 -> 76; oggetti della compagnia cambiati: 64/11 di 1: +1, 152/46 di 1: -1
+   nel salvataggio, attore 1: 64/11; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x05
+   karma nel salvataggio 76
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 1, "obj": 152, "q": 121, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 1, "obj": 64, "q": 11, "qta": 1, "da": 61}
+   evento {"t": "karma", "d": -5, "k": 76, "causa": "dialogo", "png": 61}
+
+## pridgarm_lettera: la lettera di permesso con la 152/46 e poi la 152/121; Pridgarm da' la 64/11 avendo prima una 64/14
+   scenario scenari/pridgarm_lettera.json
+### pridgarm_lettera_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Che posso fare per voi?"
+   | avatar: lett
+   | png: "Ce l'avete una lettera di permesso di Sua Signoria?"
+   | avatar: S
+   | png: "Va bene, ecco la chiave."
+   | png: "Ridatemela quando avete finito."
+   | avatar: bye
+   | narratore: Il carceriere annuisce e dice: "Buona giornata."
+   karma 81 -> 76; oggetti della compagnia cambiati: 64/11 di 1: +1, 152/121 di 1: -1
+   nel salvataggio, attore 1: 64/11 152/46; flag 0x00
+   nel salvataggio, attore 61: 64/14; flag 0x05
+   karma nel salvataggio 76
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 1, "obj": 152, "q": 121, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 1, "obj": 64, "q": 11, "qta": 1, "da": 61}
+   evento {"t": "karma", "d": -5, "k": 76, "causa": "dialogo", "png": 61}
+### pridgarm_lettera_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Che posso fare per voi?"
+   | avatar: lett
+   | png: "Ce l'avete una lettera di permesso di Sua Signoria?"
+   | avatar: S
+   | png: "Va bene, ecco la chiave."
+   | png: "Ridatemela quando avete finito."
+   | avatar: bye
+   | narratore: Il carceriere annuisce e dice: "Buona giornata."
+   karma 81 -> 76; oggetti della compagnia cambiati: 64/11 di 1: +1, 152/46 di 1: -1
+   nel salvataggio, attore 1: 64/11 152/121; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x05
+   karma nel salvataggio 76
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 1, "obj": 152, "q": 121, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 61, "a": 1, "obj": 64, "q": 11, "qta": 1, "da": 61}
+   evento {"t": "karma", "d": -5, "k": 76, "causa": "dialogo", "png": 61}
+
+## lb_chiave_libri: Lord British: senza la 64/1 ma con la 64/14; libri 151/70 e poi 151/75
+   scenario scenari/lb_chiave_libri.json
+### lb_chiave_libri_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete il nobile sovrano di Britannia.
+   | png: "Vedo che avete smarrito la chiave del castello."
+   | png: "Eccovene un'altra."
+   | avatar: mago
+   | png: "Colleziono libri rari."
+   | png: "Ce n'è uno in particolare che cerco da molti anni."
+   | png: "S'intitola 'Il Mago di Oz'. Ne avete mai sentito parlare?"
+   | avatar: S
+   | png: "Ne avete trovato una copia!"
+   | png: "Quanto ho atteso questo momento..."
+   | png: "Non leggo questa meravigliosa storia dai tempi della mia infanzia."
+   | narratore: Con delicatezza, prende il volume. "Ecco la vostra ricompensa." Vi dona alcune gemme luminose.
+   | avatar: bye
+   | png: "Che la fortuna vi arrida."
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/1 di 1: +1, 77/0 di 1: +20, 151/75 di 1: -1
+   nel salvataggio, attore 1: 77/0 x20 64/1 64/14 151/70; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "nuovo", "png": 5, "a": 1, "obj": 64, "q": 1, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 5, "a": 1, "obj": 151, "q": 75, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 5, "a": 1, "obj": 77, "q": 0, "qta": 20}
+### lb_chiave_libri_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete il nobile sovrano di Britannia.
+   | png: "Salute a voi, Sir Thomas. Di che cosa desiderate parlare?"
+   | avatar: mago
+   | png: "Colleziono libri rari."
+   | png: "Ce n'è uno in particolare che cerco da molti anni."
+   | png: "S'intitola 'Il Mago di Oz'. Ne avete mai sentito parlare?"
+   | avatar: S
+   | png: "Ne avete trovato una copia!"
+   | png: "Quanto ho atteso questo momento..."
+   | png: "Non leggo questa meravigliosa storia dai tempi della mia infanzia."
+   | narratore: Con delicatezza, prende il volume. "Ecco la vostra ricompensa." Vi dona alcune gemme luminose.
+   | avatar: bye
+   | png: "Che la fortuna vi arrida."
+   karma 81 -> 81; oggetti della compagnia cambiati: 77/0 di 1: +20, 151/70 di 1: -1
+   nel salvataggio, attore 1: 77/0 x20 64/14 151/75; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 5, "a": 1, "obj": 151, "q": 75, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 5, "a": 1, "obj": 77, "q": 0, "qta": 20}
+
+## lb_libro_70: Lord British: con la 64/1 e il solo libro 151/70
+   scenario scenari/lb_libro_70.json
+### lb_libro_70_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete il nobile sovrano di Britannia.
+   | png: "Salute a voi, Sir Thomas. Di che cosa desiderate parlare?"
+   | avatar: mago
+   | png: "Colleziono libri rari."
+   | png: "Ce n'è uno in particolare che cerco da molti anni."
+   | png: "S'intitola 'Il Mago di Oz'. Ne avete mai sentito parlare?"
+   | avatar: S
+   | png: "Ebbene, se vi capitasse di trovarlo nei vostri viaggi, vi sarei molto grato se me lo portaste."
+   | png: "Ho promesso una ricca ricompensa a chiunque me ne porti una copia."
+   | avatar: bye
+   | png: "Che la fortuna vi arrida."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 64/1 151/70; flag 0x00
+   karma nel salvataggio 81
+### lb_libro_70_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete il nobile sovrano di Britannia.
+   | png: "Salute a voi, Sir Thomas. Di che cosa desiderate parlare?"
+   | avatar: mago
+   | png: "Colleziono libri rari."
+   | png: "Ce n'è uno in particolare che cerco da molti anni."
+   | png: "S'intitola 'Il Mago di Oz'. Ne avete mai sentito parlare?"
+   | avatar: S
+   | png: "Ne avete trovato una copia!"
+   | png: "Quanto ho atteso questo momento..."
+   | png: "Non leggo questa meravigliosa storia dai tempi della mia infanzia."
+   | narratore: Con delicatezza, prende il volume. "Ecco la vostra ricompensa." Vi dona alcune gemme luminose.
+   | avatar: bye
+   | png: "Che la fortuna vi arrida."
+   karma 81 -> 81; oggetti della compagnia cambiati: 77/0 di 1: +20, 151/70 di 1: -1
+   nel salvataggio, attore 1: 77/0 x20 64/1; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 5, "a": 1, "obj": 151, "q": 75, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 5, "a": 1, "obj": 77, "q": 0, "qta": 20}
+
+## drcat_libri: Dr Cat: libri 151/75 e poi 151/70
+   scenario scenari/drcat_libri.json
+### drcat_libri_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un gentiluomo dall'aria divertita.
+   | png: "Vi do il benvenuto alla Tana del Gatto."
+   | avatar: libr
+   | png: "Avete una copia del libro di Snilwit da vendermi?"
+   | avatar: S
+   | png: "Magnifico! Questo è il testo definitivo sui giochi da tavolo."
+   | narratore: Prende il libro e dà a voi 200 corone d'oro.
+   | avatar: bye
+   | png: "Buona notte, dolce principe, e stuoli d'angeli vi accompagnino cantando al vostro riposo."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: +200, 151/70 di 1: -1
+   nel salvataggio, attore 1: 88/0 x200 151/75; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 110, "a": 1, "obj": 151, "q": 70, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 110, "a": 1, "obj": 88, "q": 0, "qta": 200}
+### drcat_libri_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un gentiluomo dall'aria divertita.
+   | png: "Vi do il benvenuto alla Tana del Gatto."
+   | avatar: libr
+   | png: "Avete una copia del libro di Snilwit da vendermi?"
+   | avatar: S
+   | png: "Magnifico! Questo è il testo definitivo sui giochi da tavolo."
+   | narratore: Prende il libro e dà a voi 200 corone d'oro.
+   | avatar: bye
+   | png: "Buona notte, dolce principe, e stuoli d'angeli vi accompagnino cantando al vostro riposo."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: +200, 151/75 di 1: -1
+   nel salvataggio, attore 1: 88/0 x200 151/70; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 110, "a": 1, "obj": 151, "q": 70, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 110, "a": 1, "obj": 88, "q": 0, "qta": 200}
+
+## drcat_libro_75: Dr Cat: il solo libro 151/75
+   scenario scenari/drcat_libro_75.json
+### drcat_libro_75_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un gentiluomo dall'aria divertita.
+   | png: "Vi do il benvenuto alla Tana del Gatto."
+   | avatar: libr
+   | png: "Avete una copia del libro di Snilwit da vendermi?"
+   | avatar: S
+   | png: "Dev'esserci un errore."
+   | avatar: bye
+   | png: "Buona notte, dolce principe, e stuoli d'angeli vi accompagnino cantando al vostro riposo."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 151/75; flag 0x00
+   karma nel salvataggio 81
+### drcat_libro_75_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un gentiluomo dall'aria divertita.
+   | png: "Vi do il benvenuto alla Tana del Gatto."
+   | avatar: libr
+   | png: "Avete una copia del libro di Snilwit da vendermi?"
+   | avatar: S
+   | png: "Magnifico! Questo è il testo definitivo sui giochi da tavolo."
+   | narratore: Prende il libro e dà a voi 200 corone d'oro.
+   | avatar: bye
+   | png: "Buona notte, dolce principe, e stuoli d'angeli vi accompagnino cantando al vostro riposo."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: +200, 151/75 di 1: -1
+   nel salvataggio, attore 1: 88/0 x200; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 110, "a": 1, "obj": 151, "q": 70, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 110, "a": 1, "obj": 88, "q": 0, "qta": 200}
+
+## quenton_altro: Quenton: l'incantesimo 58/1 e i reagenti di Seance
+   scenario scenari/quenton_altro.json
+### quenton_altro_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete una forma vaporosa che fluttua davanti a voi.
+   | narratore: Un brivido vi corre lungo la schiena, mentre avvertite una corrente gelida...
+   | avatar: sedu
+   | narratore: Non conoscete alcun incantesimo che faccia parlare i morti.
+   | avatar: bye
+   | narratore: Una forte folata vi investe all'improvviso con rametti e foglie.
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 57/0 58/1 66/0 x3 69/0 x3 70/0 x3 71/0 x3 72/0 x3; flag 0x00
+   nel salvataggio, attore 91: -; flag 0x01
+   karma nel salvataggio 81
+### quenton_altro_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete una forma vaporosa che fluttua davanti a voi.
+   | narratore: Un brivido vi corre lungo la schiena, mentre avvertite una corrente gelida...
+   | avatar: sedu
+   | narratore: Spargete i reagenti e intonate le parole del potere: "Kal Mani Corp!"
+   | narratore: La forma vaporosa si fa più densa, e per la prima volta udite una voce, lieve come il vento sull'acqua.
+   | png: "Finalmente... qualcuno che mi sente. Sono Quenton, e pescavo in queste acque."
+   | png: "Mia figlia Marney era malata, e le sue medicine costavano più di quanto rendessero le mie reti. Presi l'oro in prestito da Michael."
+   | png: "Non riuscii a restituirglielo. Una notte, presso il pozzo, si prese il suo pagamento con un coltello alla mia gola."
+   | png: "Poi lasciò credere al paese che fossero stati i gargoyle. Stivius lo giurò, e nessuno cercò oltre."
+   | png: "Ora ronza attorno a mia figlia come un gabbiano sul pescato. Fermatelo, Avatar. Proteggete Marney, e lasciatemi riposare."
+   | avatar: bye
+   | narratore: La voce svanisce nel fruscio delle foglie.
+   karma 81 -> 81; oggetti della compagnia cambiati: 66/0 di 1: -1, 69/0 di 1: -1, 70/0 di 1: -1, 71/0 di 1: -1, 72/0 di 1: -1
+   nel salvataggio, attore 1: 57/0 58/1 66/0 x2 69/0 x2 70/0 x2 71/0 x2 72/0 x2; flag 0x00
+   nel salvataggio, attore 91: -; flag 0xc1
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 66, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 69, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 70, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 71, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 72, "q": 0, "qta": 1}
+
+## quenton_seance: Quenton: gli incantesimi 58/1 e 58/72 e i reagenti di Seance
+   scenario scenari/quenton_seance.json
+### quenton_seance_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete una forma vaporosa che fluttua davanti a voi.
+   | narratore: Un brivido vi corre lungo la schiena, mentre avvertite una corrente gelida...
+   | avatar: sedu
+   | narratore: Spargete i reagenti e intonate le parole del potere: "Kal Mani Corp!"
+   | narratore: La forma vaporosa si fa più densa, e per la prima volta udite una voce, lieve come il vento sull'acqua.
+   | png: "Finalmente... qualcuno che mi sente. Sono Quenton, e pescavo in queste acque."
+   | png: "Mia figlia Marney era malata, e le sue medicine costavano più di quanto rendessero le mie reti. Presi l'oro in prestito da Michael."
+   | png: "Non riuscii a restituirglielo. Una notte, presso il pozzo, si prese il suo pagamento con un coltello alla mia gola."
+   | png: "Poi lasciò credere al paese che fossero stati i gargoyle. Stivius lo giurò, e nessuno cercò oltre."
+   | png: "Ora ronza attorno a mia figlia come un gabbiano sul pescato. Fermatelo, Avatar. Proteggete Marney, e lasciatemi riposare."
+   | avatar: bye
+   | narratore: La voce svanisce nel fruscio delle foglie.
+   karma 81 -> 81; oggetti della compagnia cambiati: 66/0 di 1: -1, 69/0 di 1: -1, 70/0 di 1: -1, 71/0 di 1: -1, 72/0 di 1: -1
+   nel salvataggio, attore 1: 57/0 58/1 58/72 66/0 x2 69/0 x2 70/0 x2 71/0 x2 72/0 x2; flag 0x00
+   nel salvataggio, attore 91: -; flag 0xc1
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 66, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 69, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 70, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 71, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 72, "q": 0, "qta": 1}
+### quenton_seance_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete una forma vaporosa che fluttua davanti a voi.
+   | narratore: Un brivido vi corre lungo la schiena, mentre avvertite una corrente gelida...
+   | avatar: sedu
+   | narratore: Spargete i reagenti e intonate le parole del potere: "Kal Mani Corp!"
+   | narratore: La forma vaporosa si fa più densa, e per la prima volta udite una voce, lieve come il vento sull'acqua.
+   | png: "Finalmente... qualcuno che mi sente. Sono Quenton, e pescavo in queste acque."
+   | png: "Mia figlia Marney era malata, e le sue medicine costavano più di quanto rendessero le mie reti. Presi l'oro in prestito da Michael."
+   | png: "Non riuscii a restituirglielo. Una notte, presso il pozzo, si prese il suo pagamento con un coltello alla mia gola."
+   | png: "Poi lasciò credere al paese che fossero stati i gargoyle. Stivius lo giurò, e nessuno cercò oltre."
+   | png: "Ora ronza attorno a mia figlia come un gabbiano sul pescato. Fermatelo, Avatar. Proteggete Marney, e lasciatemi riposare."
+   | avatar: bye
+   | narratore: La voce svanisce nel fruscio delle foglie.
+   karma 81 -> 81; oggetti della compagnia cambiati: 66/0 di 1: -1, 69/0 di 1: -1, 70/0 di 1: -1, 71/0 di 1: -1, 72/0 di 1: -1
+   nel salvataggio, attore 1: 57/0 58/1 58/72 66/0 x2 69/0 x2 70/0 x2 71/0 x2 72/0 x2; flag 0x00
+   nel salvataggio, attore 91: -; flag 0xc1
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 66, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 69, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 70, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 71, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 91, "a": 1, "obj": 72, "q": 0, "qta": 1}
+
+## manrel_chiave: Manrel da' la chiave della cripta (GIVE 64/12) avendo prima una 64/14
+   scenario scenari/manrel_chiave.json
+### manrel_chiave_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un gentiluomo che fuma la pipa, con il simbolo del Codex tatuato sulla fronte.
+   | png: "Vi saluto, milord."
+   | avatar: crip
+   | png: "Oh, avete fatto visita alla tomba di mio cugino?"
+   | avatar: S
+   | narratore: Vi guarda con sospetto. "Non è che vorreste la chiave della sua cripta, eh?"
+   | avatar: S
+   | png: "Be', forse avete le vostre ragioni... D'accordo, potete avere la chiave."
+   | png: "Ma dovete prendere questi fiori e lasciarli laggiù."
+   | avatar: bye
+   | png: "Parlare con voi è stato un piacere."
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/12 di 1: +1, 139/0 di 1: +1
+   nel salvataggio, attore 1: 64/12 139/0; flag 0x00
+   nel salvataggio, attore 40: 64/14; flag 0x81
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "nuovo", "png": 40, "a": 1, "obj": 139, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 40, "a": 1, "obj": 64, "q": 12, "qta": 1, "da": 40}
+### manrel_chiave_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un gentiluomo che fuma la pipa, con il simbolo del Codex tatuato sulla fronte.
+   | png: "Vi saluto, milord."
+   | avatar: crip
+   | png: "Oh, avete fatto visita alla tomba di mio cugino?"
+   | avatar: S
+   | narratore: Vi guarda con sospetto. "Non è che vorreste la chiave della sua cripta, eh?"
+   | avatar: S
+   | png: "Be', forse avete le vostre ragioni... D'accordo, potete avere la chiave."
+   | png: "Ma dovete prendere questi fiori e lasciarli laggiù."
+   | avatar: bye
+   | png: "Parlare con voi è stato un piacere."
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/12 di 1: +1, 139/0 di 1: +1
+   nel salvataggio, attore 1: 64/12 139/0; flag 0x00
+   nel salvataggio, attore 40: 64/12; flag 0x81
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "nuovo", "png": 40, "a": 1, "obj": 139, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 40, "a": 1, "obj": 64, "q": 12, "qta": 1, "da": 40}
+
+## papa_chiave: Papa' da' la chiave della cantina (HASOBJ e GIVE 64/13) avendo prima una 64/14; poi «chiave»
+   scenario scenari/papa_chiave.json
+### papa_chiave_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un enorme ciclope maschio.
+   | png: "Oh! Tu portare pesce?"
+   | avatar: S
+   | png: "Pesce buono! Ecco, chiave."
+   | narratore: Il ciclope vi porge una grossa chiave arrugginita.
+   | avatar: chia
+   | png: "Non avere chiave."
+   | avatar: bye
+   | png: "Tornare, portare altro pesce!"
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/13 di 1: +1, 265/0 di 4: -1
+   nel salvataggio, attore 1: 64/13; flag 0x00
+   nel salvataggio, attore 143: 64/14; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 143, "a": 4, "obj": 265, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 143, "a": 1, "obj": 64, "q": 13, "qta": 1, "da": 143}
+### papa_chiave_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un enorme ciclope maschio.
+   | png: "Oh! Tu portare pesce?"
+   | avatar: S
+   | png: "Pesce buono! Ecco, chiave."
+   | narratore: Il ciclope vi porge una grossa chiave arrugginita.
+   | avatar: chia
+   | png: "Avere chiave. Volere chiave?"
+   | avatar: N
+   | png: "Perché chiedere se non volere?"
+   | avatar: bye
+   | png: "Tornare, portare altro pesce!"
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/13 di 1: +1, 265/0 di 4: -1
+   nel salvataggio, attore 1: 64/13; flag 0x00
+   nel salvataggio, attore 143: 64/13; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 143, "a": 4, "obj": 265, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "passato", "png": 143, "a": 1, "obj": 64, "q": 13, "qta": 1, "da": 143}
+
+## cullen_pane: Cullen vende cinque pagnotte all'Avatar (oro e cibo, senza qualita')
+   scenario scenari/cullen_pane.json
+### cullen_pane_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un uomo basso e scuro, coperto di farina bianca.
+   | png: "Salve a voi, e che piacere vedervi, amici miei!"
+   | narratore: Mentre vi stringe la mano con entusiasmo, nuvole di farina si sollevano dai suoi abiti.
+   | avatar: comp
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: 1) Pagnotta
+   | narratore: 2) Torta
+   | narratore: 3) Panini
+   | png: "Quale articolo?"
+   | avatar: 1
+   | png: "Costano 3 monete d'oro al pezzo."
+   | png: "Quanti pezzi ne volete, Sir Thomas?"
+   | avatar: 5
+   | png: "Ecco a voi: Pagnotta, Sir Thomas."
+   | png: "Vi serve qualcos'altro, Sir Thomas?"
+   | avatar: N
+   | png: "Magari qualcun altro della compagnia, allora?"
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 
+   | png: "Come preferite."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: -15, 128/0 di 1: +5
+   nel salvataggio, attore 1: 128/0 x5 88/0 x85; flag 0x00
+   nel salvataggio, attore 25: -; flag 0x01
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+### cullen_pane_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un uomo basso e scuro, coperto di farina bianca.
+   | png: "Salve a voi, e che piacere vedervi, amici miei!"
+   | narratore: Mentre vi stringe la mano con entusiasmo, nuvole di farina si sollevano dai suoi abiti.
+   | avatar: comp
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: 1) Pagnotta
+   | narratore: 2) Torta
+   | narratore: 3) Panini
+   | png: "Quale articolo?"
+   | avatar: 1
+   | png: "Costano 3 monete d'oro al pezzo."
+   | png: "Quanti pezzi ne volete, Sir Thomas?"
+   | avatar: 5
+   | png: "Ecco a voi: Pagnotta, Sir Thomas."
+   | png: "Vi serve qualcos'altro, Sir Thomas?"
+   | avatar: N
+   | png: "Magari qualcun altro della compagnia, allora?"
+   | narratore: 1) Sir Thomas
+   | narratore: 2) Dupre
+   | narratore: 3) Shamino
+   | narratore: 4) Iolo
+   | png: "Chi di voi?"
+   | avatar: 
+   | png: "Come preferite."
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: -15, 128/0 di 1: +5
+   nel salvataggio, attore 1: 128/0 x5 88/0 x85; flag 0x00
+   nel salvataggio, attore 25: -; flag 0x01
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "tolto", "png": 25, "a": 1, "obj": 88, "q": 0, "qta": 3}
+   evento {"t": "scambio", "op": "nuovo", "png": 25, "a": 1, "obj": 128, "q": 0, "qta": 1}
+   REGISTRO DEGLI EVENTI prima/dopo: IDENTICO (13 e 13 righe; tolti i campi del tempo e della sessione, le schiuse a caso delle uova e l'autosalvataggio)
+
+## shubin_uovo: Shubin prende l'uovo di drago dalla borsa di Dupre (DELETE 417/0); poi «uovo» di nuovo
+   scenario uovo_borsa_shubin
+### shubin_uovo_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un uomo dal fondoschiena largo. La sua voce sembra quasi quella di una donna.
+   | png: "Ooh, ma siete pelle e ossa! Tenete, mangiate un boccone di pane."
+   | narratore: Vi dà un panino, ancora caldo di forno.
+   | avatar: uovo
+   | png: "Ne avete uno con voi?"
+   | avatar: S
+   | png: "Oh, grazie, grazie, grazie!"
+   | avatar: uovo
+   | png: "Ne avete uno con voi?"
+   | avatar: S
+   | png: "Oh, non prendete in giro il vecchio Shubin, milord!"
+   | avatar: bye
+   | png: "Arrivederci, milord."
+   karma 81 -> 86; oggetti della compagnia cambiati: 417/0 di 2: -1
+   nel salvataggio, attore 1: -; flag 0x00
+   nel salvataggio, attore 2: 88/0 x30; flag 0x00
+   nel salvataggio, attore 153: -; flag 0x02
+   karma nel salvataggio 86
+   evento {"t": "scambio", "op": "tolto", "png": 153, "a": 2, "obj": 417, "q": 0, "qta": 1}
+   evento {"t": "karma", "d": 5, "k": 86, "causa": "dialogo", "png": 153}
+### shubin_uovo_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un uomo dal fondoschiena largo. La sua voce sembra quasi quella di una donna.
+   | png: "Ooh, ma siete pelle e ossa! Tenete, mangiate un boccone di pane."
+   | narratore: Vi dà un panino, ancora caldo di forno.
+   | avatar: uovo
+   | png: "Ne avete uno con voi?"
+   | avatar: S
+   | png: "Oh, grazie, grazie, grazie!"
+   | avatar: uovo
+   | png: "Ne avete uno con voi?"
+   | avatar: S
+   | png: "Oh, non prendete in giro il vecchio Shubin, milord!"
+   | avatar: bye
+   | png: "Arrivederci, milord."
+   karma 81 -> 86; oggetti della compagnia cambiati: 417/0 di 2: -1
+   nel salvataggio, attore 1: -; flag 0x00
+   nel salvataggio, attore 2: 88/0 x30; flag 0x00
+   nel salvataggio, attore 153: -; flag 0x02
+   karma nel salvataggio 86
+   evento {"t": "scambio", "op": "tolto", "png": 153, "a": 2, "obj": 417, "q": 0, "qta": 1}
+   evento {"t": "karma", "d": 5, "k": 86, "causa": "dialogo", "png": 153}
+   REGISTRO DEGLI EVENTI prima/dopo: IDENTICO (8 e 8 righe; tolti i campi del tempo e della sessione, le schiuse a caso delle uova e l'autosalvataggio)
+
+## fuoco_libro_75: il fuoco fatuo col bit 7 e il solo libro 151/75 (Il mago di Oz); a mano con mano.py: i fuochi fatui escono dall'uovo e si muovono
+   scenario scenari/fuoco_libro_75.json
+### fuoco_libro_75_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete una strana sfera di energia luminosa.
+   | png: "Ancora una volta 'voi' di questo piano vi rivolgete a 'io' della dimensione xorinita."
+   | png: "Con quale nome desiderate che ci si rivolga a 'voi', in questa occasione?"
+   | avatar: thomas
+   | png: "Molto bene, 'thomas'. 'Voi' serbate memoria di precedenti conversazioni con 'me stesso'?"
+   | avatar: S
+   | png: "Bene. Una tediosa ripetizione dovrebbe allora essere superflua in questa occasione. Di che cosa vorreste parlare, 'voi'?"
+   | avatar: bye
+   | png: "'Io' trovo insolito che 'voi' riteniate tanto importante informare 'me' dell'imminente cessazione della prossimità fra un'unità di vita britannica e una xorinita."
+   | png: "Nondimeno, secondo la 'vostra' usanza:
+   | narratore: Arrivederci, 'thomas'."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 151/75; flag 0x00
+   nel salvataggio, attore 201: -; flag 0x81
+   karma nel salvataggio 81
+### fuoco_libro_75_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete una strana sfera di energia luminosa.
+   | png: "Il volume che 'voi' portate, con lo schema di simboli che rappresenta i suoni 'Il libro perduto dei mantra', è una fonte primaria di informazioni ad alta densità."
+   | png: "Desiderate che 'io' trovi un cliente disposto a fare uno scambio per esso, in questo momento?"
+   | avatar: N
+   | png: "Le vie di Britannia sono davvero strane."
+   | avatar: bye
+   | png: "'Io' trovo insolito che 'voi' riteniate tanto importante informare 'me' dell'imminente cessazione della prossimità fra un'unità di vita britannica e una xorinita."
+   | png: "Nondimeno, secondo la 'vostra' usanza:
+   | narratore: Arrivederci, ''."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 151/75; flag 0x00
+   nel salvataggio, attore 201: -; flag 0x81
+   karma nel salvataggio 81
+
+## fuoco_libro_77: il fuoco fatuo col bit 7 e il libro 151/77 (il Libro dei Mantra Perduti); a mano con mano.py: i fuochi fatui escono dall'uovo e si muovono
+   scenario scenari/fuoco_libro_77.json
+### fuoco_libro_77_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete una strana sfera di energia luminosa.
+   | png: "Il volume che 'voi' portate, con lo schema di simboli che rappresenta i suoni 'Il libro perduto dei mantra', è una fonte primaria di informazioni ad alta densità."
+   | png: "Desiderate che 'io' trovi un cliente disposto a fare uno scambio per esso, in questo momento?"
+   | avatar: N
+   | png: "Le vie di Britannia sono davvero strane."
+   | avatar: bye
+   | png: "'Io' trovo insolito che 'voi' riteniate tanto importante informare 'me' dell'imminente cessazione della prossimità fra un'unità di vita britannica e una xorinita."
+   | png: "Nondimeno, secondo la 'vostra' usanza:
+   | narratore: Arrivederci, ''."
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 151/77; flag 0x00
+   nel salvataggio, attore 201: -; flag 0x81
+   karma nel salvataggio 81
+
+## d31_pridgarm_zaino_13_11: il Pridgarm della D31 (mod/converse/A061_Pridgarm.u6s: DELETE 64/11, controllo con OBJINPARTY, NEW), da una build di prova in scratch; nell'inventario di Dupre prima la 64/13, poi la 64/11
+   scenario scenari/pridgarm_zaino_13_11.json
+### d31_pridgarm_zaino_13_11_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### d31_pridgarm_zaino_13_11_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Be', così non mi serve a niente."
+   | png: "Mi serve qui."
+   | narratore: Senza aggiungere altro, il carceriere torna al suo intaglio.
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/13 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/11; flag 0x00
+   nel salvataggio, attore 61: -; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+
+## d31_pridgarm_zaino_11_13: il Pridgarm della D31 (mod/converse/A061_Pridgarm.u6s: DELETE 64/11, controllo con OBJINPARTY, NEW), da una build di prova in scratch; nell'inventario di Dupre prima la 64/11, poi la 64/13
+   scenario scenari/pridgarm_zaino_11_13.json
+### d31_pridgarm_zaino_11_13_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### d31_pridgarm_zaino_11_13_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Be', così non mi serve a niente."
+   | png: "Mi serve qui."
+   | narratore: Senza aggiungere altro, il carceriere torna al suo intaglio.
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: -; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+
+## d31_pridgarm_borsa_13_11: il Pridgarm della D31 (mod/converse/A061_Pridgarm.u6s: DELETE 64/11, controllo con OBJINPARTY, NEW), da una build di prova in scratch; nella borsa di Dupre prima la 64/13, poi la 64/11
+   scenario scenari/pridgarm_borsa_13_11.json
+### d31_pridgarm_borsa_13_11_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### d31_pridgarm_borsa_13_11_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Be', così non mi serve a niente."
+   | png: "Mi serve qui."
+   | narratore: Senza aggiungere altro, il carceriere torna al suo intaglio.
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/13 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/11; flag 0x00
+   nel salvataggio, attore 61: -; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+
+## d31_pridgarm_borsa_11_13: il Pridgarm della D31 (mod/converse/A061_Pridgarm.u6s: DELETE 64/11, controllo con OBJINPARTY, NEW), da una build di prova in scratch; nella borsa di Dupre prima la 64/11, poi la 64/13
+   scenario scenari/pridgarm_borsa_11_13.json
+### d31_pridgarm_borsa_11_13_dopo_1 (binario dopo, f23e99d4b769)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Obbligato", dice il taciturno carceriere riprendendosi la chiave.
+   karma 81 -> 88; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: 64/11; flag 0x01
+   karma nel salvataggio 88
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1}
+   evento {"t": "karma", "d": 7, "k": 88, "causa": "dialogo", "png": 61}
+### d31_pridgarm_borsa_11_13_prima_1 (binario prima, 4d4fd3d31c1a)
+   | narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.
+   | png: "Salute, milord. Avete finito con la chiave?"
+   | avatar: S
+   | png: "Be', così non mi serve a niente."
+   | png: "Mi serve qui."
+   | narratore: Senza aggiungere altro, il carceriere torna al suo intaglio.
+   karma 81 -> 81; oggetti della compagnia cambiati: 64/11 di 2: -1
+   nel salvataggio, attore 2: 88/0 x30 64/13; flag 0x00
+   nel salvataggio, attore 61: -; flag 0x05
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+

@@ -1,0 +1,14 @@
+listato cambiato di cartella: B022_Fentrissa: src/converse/B022_Fentrissa.u6s -> mod/converse/B022_Fentrissa.u6s
+~ B022_Fentrissa: impronta "6f7bafd22b83" -> "533a7e0941f6"
+~ B022_Fentrissa: listato "src/converse/B022_Fentrissa.u6s" -> "mod/converse/B022_Fentrissa.u6s"
+~ B022_Fentrissa: mod false -> true
+- B022_Fentrissa: {"colletta": true, "fonte": "src/converse/B022_Fentrissa.u6s:153,201,206", "nome": "atto di proprietà di una scialuppa", "obj": 149, "paga": "avatar", "prezzo": 25, "qual": 128, "scorta": 2, "tipo": "atto"}
+- B022_Fentrissa: {"colletta": true, "fonte": "src/converse/B022_Fentrissa.u6s:153,201,206", "nome": "atto di proprietà di una nave", "obj": 149, "paga": "avatar", "prezzo": 350, "qual": 1, "scorta": 2, "tipo": "atto"}
++ B022_Fentrissa: {"colletta": true, "fonte": "mod/converse/B022_Fentrissa.u6s:165,213,218", "nome": "atto di proprietà di una scialuppa", "obj": 149, "paga": "avatar", "prezzo": 25, "qual": 128, "scorta": 2, "tipo": "atto"}
++ B022_Fentrissa: {"colletta": true, "fonte": "mod/converse/B022_Fentrissa.u6s:165,213,218", "nome": "atto di proprietà di una nave", "obj": 149, "paga": "avatar", "prezzo": 350, "qual": 1, "scorta": 2, "tipo": "atto"}
+controllo: ci sono differenze (83 botteghe, 450 voci, 133 s)
+
+real	2m15,153s
+user	7m13,818s
+sys	0m2,004s
+rc=1

@@ -1,0 +1,30 @@
+{
+ "descrizione": "Di notte, alle 21, vicino all'uovo dei fuochi fatui di 181,533,0; lo slot 201 col bit 0 e il bit 7 (lo scambio proposto); nello zaino dell'Avatar il libro 151/77",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY 151/77, il Libro dei Mantra Perduti (src/converse/B102_Wisp.u6s:8-9)"
+ ],
+ "note": "Come f6/prove/f63/dialoghi/scenari/f63_fuoco_fatuo.json: la compagnia a 9 caselle dall'uovo, perche' in Nuvie l'uovo si schiude solo da piu' di 8 caselle (N:core/egg_manager.cpp:132-133). Il fuoco fatuo si raggiunge col cursore di T, a mano (mano.py, che toglie il buio della notte solo dallo schermo: general/lighting=none, N:screen/screen.cpp:48-56).",
+ "ora": "21:00",
+ "compagnia": {
+  "pos": [
+   172,
+   534,
+   0
+  ]
+ },
+ "bit": {
+  "201": [
+   0,
+   7
+  ]
+ },
+ "oggetti": [
+  {
+   "obj": 151,
+   "qualita": 77,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

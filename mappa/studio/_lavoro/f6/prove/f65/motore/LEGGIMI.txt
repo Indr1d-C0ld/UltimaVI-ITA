@@ -1,0 +1,200 @@
+F6.5, lavoro «la qualita' degli oggetti nei dialoghi di ScummVM» (D52 a), 9 ottobre 2026.
+Materiale privato, come il resto di prove/.
+
+Il riferimento: mappa/studio/PROGETTO_F6.md §2.2 (regola 2), §3.7 (punto 1), §4.2 (la prova della D52) e §7 (D52); le prove g1, g2, sg1, sg2 in ../../f61/rif-interprete/ e ../../f61/rif-manuale/.
+
+1. LA CORREZIONE DEL MOTORE
+---------------------------
+Nell'originale DELETE, GIVE e OBJINPARTY confrontano la qualita' dell'oggetto quando il listato ne passa una diversa da
+0 (prove d1, d2, g1, g2). In ScummVM no: prendevano e trovavano il primo oggetto con quel numero; solo HASOBJ la
+guardava. Ora la nostra ScummVM fa come l'originale, con una regola sola:
+
+  scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp
+    :1639-1656  ConverseInterpret::match_quality(obj, qualita'): vero se il gioco e' Ultima VI, la qualita' (il byte
+                che arriva agli inventari) non e' 0 e l'oggetto non si impila (ObjManager::is_stackable su un Obj
+                col solo numero, fotogramma 0). Il commento grande «fan fix (F6.5, ..., decision D52a)» e' qui.
+    :699        DELETE: inventory_del_object(..., match_quality(obj, qual))
+    :712        GIVE: lo stesso per chi da'; chi riceve ha comunque l'oggetto nuovo con la qualita' del listato
+                (come prima: Nuvie lo crea anche se chi da' non l'ha)
+    :1076-1082  OBJINPARTY: has_obj e who_has_obj con lo stesso confronto; anche per il topo di Sherry, che sta
+                per un corpo (nessuno dei due si impila)
+  scummvm-it/engines/ultima/nuvie/core/converse_interpret.h:267   la dichiarazione
+  scummvm-it/engines/ultima/nuvie/actors/actor.h:654              inventory_del_object(..., bool match_quality =
+                                                                  OBJ_NOMATCH_QUALITY): gli altri chiamanti
+                                                                  (reagenti della magia, Lua) passano qualita' 0 e
+                                                                  restano come prima
+  scummvm-it/engines/ultima/nuvie/actors/actor.cpp:839-846         il parametro passa a inventory_get_object
+
+Scelte:
+- Gli oggetti che si impilano restano fuori (D52 a): in Nuvie il loro byte di qualita' e' la parte alta della
+  quantita' (core/obj_manager.cpp:1535-1538), 400 monete hanno qualita' 1. Nessun listato passa oggi una qualita'
+  diversa da 0 con un oggetto che si impila.
+- HASOBJ non e' toccato (confronta gia' quando la qualita' non e' 0, :991-996): i listati lo usano solo con oggetti
+  che non si impilano (64, 149).
+- Solo Ultima VI: la regola dell'originale e' provata per questo gioco; Savage Empire e Martian Dreams restano come Nuvie.
+- Nessuna riga in piu' prima della fine di converse_interpret.cpp, ne' in actor.cpp e actor.h: le citazioni
+  «converse_interpret.cpp:NNN» dei documenti (sono centinaia, in 70 file) restano giuste. I commenti nuovi sui
+  punti d'uso stanno sulla stessa riga del codice; la funzione e il commento lungo in fondo al file. In
+  converse_interpret.h la dichiarazione sta alla riga 267, dopo l'ultima riga citata (:171).
+
+Compilazione: make -j8 in scummvm-it, 69 file ricompilati (actor.h e' incluso ovunque), nessun avviso (CXXFLAGS
+con -Wshadow -W -pedantic). Binario scummvm-it/scummvm, sha1 f23e99d4b769785a59d049d2538e81dc6779ae06 (quello di
+prima, della F6.4: 4d4fd3d31c1a8e22db1e5ba3ffc36dbc5cc7f824).
+
+La patch: tools/scummvm-it.patch rigenerata con «git diff v2.9.0» (363296 byte; prima 358407). Provata su un
+albero pulito: git archive v2.9.0 in scratch, git apply della patch (applicata; gli unici messaggi sono i due
+«space before tab» di sempre, nei Lua), i 91 file della patch identici byte per byte a quelli di scummvm-it,
+poi ./configure --disable-all-engines --enable-engine=ultima,ultima6 --enable-release --disable-debug e make
+-j6: compilato e collegato (exit 0). Gli avvisi di quella compilazione completa sono 9, tutti in file di
+ScummVM 2.9.0 che la patch non tocca (backends/imgui/imgui_widgets.cpp 5, graphics/macgui/macwindowborder.cpp 2,
+graphics/managed_surface.cpp 1, common/formats/prodos.cpp 1); nessuno in engines/. Il binario dell'albero pulito
+ha la stessa misura di quello di scummvm-it (23631296 byte; lo sha1 cambia per la data di compilazione).
+
+2. L'INTERPRETE DEI LISTATI
+---------------------------
+tools/u6interp.py: con --motore scummvm (di serie) DELETE, GIVE e OBJINPARTY confrontano la qualita' come il
+motore nuovo (qualita_confrontata(), che sostituisce qualita_dos(): la qualita' se non e' 0 e se l'oggetto non
+si impila, nei due motori). Tolti gli avvisi «in ScummVM prende il primo che trova» (avviso_qualita) e
+«OBJINPARTY ... che non guarda la qualita'»: la differenza non c'e' piu'. Nuovo, in ScummVM, l'avviso «GIVE: X ha
+Y solo con un'altra qualita': ScummVM non toglie nulla e crea lo stesso l'oggetto» (resta la regola di Nuvie
+che crea comunque). L'originale resta com'era (GIVE solo dall'inventario principale). Docstring, --help e i commenti
+dicono la regola nuova e che un binario di prima della F6.5 non va piu' come l'interprete.
+
+tools/test_u6interp.py: 79 prove, 0 fallite (prima 69, di cui 3 fallite: sotto). Cambiate o nuove:
+- d1, d2, sd1, sd2 in una prova sola: DELETE 64/11 con le due chiavi in borsa, nei due ordini e nei due motori,
+  toglie la 11, OBJINPARTY(64,11) = 32769 e (64,13) = Dupre, senza avvisi;
+- g1, g2, sg1, sg2: GIVE 64/11 nei due ordini e nei due motori, Dupre tiene la 13; con la sola 64/13, in ScummVM
+  Dupre la tiene, la 64/11 arriva lo stesso e l'avviso lo dice; con la qualita' 0 si prende la prima chiave;
+- l'oro (impilabile) con qualita' 1, DELETE e OBJINPARTY, nei due motori: non si confronta;
+- Pridgarm vero (sg1, sg2, e la sola chiave di porta: «Well, where is it?» e niente karma nei due motori);
+- i dialoghi della D52 nei due motori: la lettera 152/121 di Pridgarm (con la sola 152/7, e con 7 e 121),
+  Lord British (la chiave 64/1 con la sola 64/13; i libri 151/70 e 151/75), Dr Cat (151/75 e 151/70), il
+  fuoco fatuo (151/75 e 151/77), Quenton (58/1 e 58/72).
+- Tiberius: le prove B1, B5, B2, B3, d3, d4 e quella di --nel-corpo usano ora il listato originale (--originale,
+  trova_listato(..., True)), con cui le prove DOS sono state fatte. Fallivano gia' prima di questo lavoro (3 su
+  69), perche' l'agente della resurrezione (D32) ha appena cambiato mod/converse/A026_Tiberius.u6s (DELETE di 400
+  monete prima di RESURRECT): non e' un difetto dell'interprete.
+
+3. LE PROVE NEL GIOCO, IN SCUMMVM
+---------------------------------
+Come. svm.py (i casi automatici di casi.json) e mano.py (il fuoco fatuo, guidato a mano). Per ogni prova: lo
+scenario di scenari/ (o del banco) generato con prove/banco/banco.py genera --gioco in una copia usa e getta di
+build/ul6 (la build della F6.4, delle 14:17: Pridgarm e' ancora quello originale, con GIVE); una COPIA del
+binario, «prima» (F6.4, sha1 4d4fd3d31c1a) o «dopo» (con la correzione, sha1 f23e99d4b769); Xvfb mio su :73;
+configurazione, salvataggi, XDG, vivo.json, registro degli eventi (U6_TELEMETRIA) e conversazioni
+(U6_CONVERSAZIONI) in scratch; la partita dallo slot «Salvataggio Originale» (--save-slot=1). I tasti con xdotool.
+Gli esiti si leggono in tre posti: le righe dette (le conversazioni registrate da ScummVM), gli oggetti della
+compagnia prima e dopo (vivo.json) e, per i personaggi, l'autosalvataggio che ScummVM scrive da se' dopo il
+dialogo (autosave_period scelto oltre la fine dei tasti; il blocco degli inventari del salvataggio di Nuvie letto
+con mappa/salvataggi.py e banco.Blocco: inventari, karma, flag). ~/.config/scummvm, ~/.local/share/scummvm,
+build/ul6/SAVEGAME non toccati; ScummVM e Xvfb chiusi per PID; copie in scratch cancellate.
+Esiti: esiti/CASO_BINARIO_N/ (esito.json, vivo_prima.json, vivo_dopo.json, conversazioni__*.json,
+telemetria__*.jsonl, schermate). Il confronto completo: «python3 svm.py tabella» (lo stesso testo di sotto, con
+tutte le righe).
+
+Il fuoco fatuo: la compagnia a 9 caselle dall'uovo di 181,533,0 alle 21 (in Nuvie l'uovo si schiude solo da piu'
+di 8 caselle, N:core/egg_manager.cpp:132-133; il registro lo dice: «comparsa» di 4 oggetti 373 a 181,533), poi a
+piedi verso l'uovo e T col cursore sul fuoco fatuo. Il buio della notte e' tolto solo dallo schermo
+(general/lighting=none nella configurazione di mano.py: N:screen/screen.cpp:48-56); una torcia accesa data dal
+banco si spegneva subito.
+
+Esiti (k = karma; «ha» = oggetti nel salvataggio dopo il dialogo):
+
+| Caso | prima (F6.4) | dopo (corretto) | l'originale (dove provato) |
+|---|---|---|---|
+| Pridgarm, chiave in Dupre fuori dalle borse, 64/13 poi 64/11 | Dupre ha 64/11 (data la 13), Pridgarm 64/11, k 81->88 | Dupre ha 64/13, Pridgarm 64/11, k 81->88, bit 2 spento | come «dopo» (g1) |
+| idem, 64/11 poi 64/13 | Dupre ha 64/13 | Dupre ha 64/13 | come «dopo» (g2) |
+| idem nella borsa di Dupre, 13 poi 11 | Dupre ha 64/11 | Dupre ha 64/13 | GIVE da una borsa non prende (C3) |
+| idem nella borsa, 11 poi 13 | Dupre ha 64/13 | Dupre ha 64/13 | idem |
+| Pridgarm, la lettera 152/121 con la sola 152/46 | «Va bene, ecco la chiave»: tolta la 152/46, data la 64/11, k 81->76, bit 2 | «Ci vuole una lettera...»: niente cambia | - |
+| Pridgarm, 152/46 poi 152/121; Pridgarm porta 64/14 poi 64/11 | tolta la 152/46 (resta la 121), Pridgarm resta con la 64/11 (data la 14) | tolta la 152/121 (resta la 46), Pridgarm resta con la 64/14, l'Avatar ha la 64/11, k 81->76 | - |
+| Lord British (bit 7), la sola 64/14, libri 151/70 poi 151/75 | nessuna chiave nuova; «Ne avete trovato una copia!» e tolto il 70 (resta il 75) | «Vedo che avete smarrito la chiave del castello»: 64/1 nuova; tolto il 75 (resta il 70); 20 gemme | - |
+| Lord British, 64/1 e il solo 151/70 | «Ne avete trovato una copia!», tolto il 70, 20 gemme | «Ebbene, se vi capitasse di trovarlo...»: niente cambia | - |
+| Dr Cat, 151/75 poi 151/70 | tolto il 75 (resta il 70), 200 monete | tolto il 70 (resta il 75), 200 monete | - |
+| Dr Cat, il solo 151/75 | compra il 75, 200 monete | «Dev'esserci un errore.»: niente cambia | - |
+| fuoco fatuo (bit 7), il solo 151/75 (a mano) | «Il volume che 'voi' portate ... 'Il libro perduto dei mantra'...» | il saluto «Ancora una volta 'voi'...», niente scambio | - |
+| fuoco fatuo, 151/77 (a mano) | non rifatto (trova un 151 qualunque) | lo scambio dei mantra | - |
+| Quenton, l'incantesimo 58/1 e i reagenti | «Kal Mani Corp!», tolti i 5 reagenti, bit 6 e 7, il racconto | «Non conoscete alcun incantesimo che faccia parlare i morti.»: niente cambia | - |
+| Quenton, 58/1 e 58/72 e i reagenti | Seance, il racconto | uguale: Seance, tolti i 5 reagenti, bit 6 e 7 | - |
+| Manrel, che porta 64/14 poi 64/12 | l'Avatar ha 64/12 e i fiori; Manrel resta con la 64/12 (data la 14) | l'Avatar ha 64/12 e i fiori; Manrel resta con la 64/14 | - |
+| Papa' (pesce nella borsa di Iolo), che porta 64/14 poi 64/13; poi «chia» | l'Avatar ha 64/13; Papa' resta con la 64/13: «Avere chiave. Volere chiave?» | l'Avatar ha 64/13; Papa' resta con la 64/14: «Non avere chiave.» | - |
+| Cullen, 5 pagnotte (oro e cibo, qualita' 0) | -15 monete, +5 pagnotte | uguale | - |
+| Shubin, l'uovo dalla borsa di Dupre (DELETE 417/0) | uovo tolto, k 81->86, bit 1; poi «non prendete in giro» | uguale | come A1 |
+
+- Pridgarm nei due ordini fuori dalle borse e' stato rifatto una seconda volta col binario corretto (esiti
+  pridgarm_zaino_13_11_dopo_2 e pridgarm_zaino_11_13_dopo_2): stesso esito, Dupre tiene la 64/13, Pridgarm ha la
+  64/11, karma 88, flag di Pridgarm 0x01. Il testo completo di tutte le prove: esiti/tabella.txt.
+- Il Pridgarm della D31 (mod/converse/A061_Pridgarm.u6s delle 16:32, scritto dall'agente dei dialoghi: DELETE
+  64/11 dal portatore, controllo con OBJINPARTY, NEW), in una build di prova in scratch (tools/u6it.py build
+  --out, sotto flock del .po; CONVERSE.A sha1 0bcf2f3b7840; casi d31_* di casi.json, stessi scenari):
+  | 64/13 poi 64/11, fuori dalle borse | prima: «Be', cosi' non mi serve a niente.», tolta la 13, karma 81, bit 2
+  acceso | dopo: «Obbligato», tolta la 11, Pridgarm ha la 64/11, karma 81->88, bit 2 spento |
+  | 64/11 poi 64/13, fuori dalle borse | prima: tolta la 11 (quella giusta), ma il controllo trova la 13: niente
+  premio, e la chiave della cella e' persa | dopo: come sopra |
+  | le stesse due nella borsa di Dupre, nei due ordini | prima: come fuori dalle borse | dopo: come sopra |
+  Senza la correzione la forma della D31 fallisce in ScummVM in tutti e quattro i casi; con la correzione riesce
+  in tutti e quattro, come nell'originale (prove d1, d2).
+- Il registro degli eventi non cambia per gli scambi senza qualita': per Cullen e Shubin le righe di «prima» e
+  «dopo» sono identiche campo per campo (13 e 13, 8 e 8 righe), tolti solo i campi del tempo e della sessione
+  (s, n, ms, gm, sec), le schiuse a caso delle uova vicine («comparsa»: a Buccaneer's Den una sola delle due
+  volte) e l'autosalvataggio. In tutti i casi le righe «scambio» e «karma» hanno gli stessi campi di prima; la
+  «q» e' quella del listato, come prima (in «prima» col libro sbagliato il registro diceva q 75 mentre spariva
+  il 70: ora e' vero).
+- HASOBJ (Papa', 64/13) va uguale nei due binari, come previsto.
+
+4. CHE COSA ANDREBBE CAMBIATO IN ALTRI FILE (non miei)
+-----------------------------------------------------
+- mappa/manuale/motori.json: le righe «qualita-oggetti» e «consegne-borsa» le ha gia' riscritte l'agente dei
+  registri della F6.5 (righe 109-122 alle 17 del 9/10, prove sue in prove/f65/registri/), e il _fonte di
+  «qualita-oggetti» dice che gli altri dialoghi che passano una qualita' «li prova l'agente del motore»: li'
+  va aggiunto il rimando a questo LEGGIMI (§3: la lettera di Pridgarm, Lord British, Dr Cat, il fuoco fatuo,
+  Quenton, Manrel, Papa', tutti come l'originale col binario f23e99d4b769; con quello di prima i casi sbagliati). Le
+  righe dei numeri nel _fonte (DELETE :690, GIVE :703, OBJINPARTY :1073) sono quelle dei case: le chiamate
+  corrette sono a :699, :712 e :1076-1082.
+- traduzione/bug_originali.md:130, colonna ScummVM: da «aperto» a «corretto nella F6.5 (D52 a)», con il rimando
+  a questo LEGGIMI; e a :189 la frase su Pridgarm in ScummVM («In ScummVM la forma DELETE per lui riesce solo
+  correggendo il motore») diventa «riesce: il motore e' corretto».
+- tools/README.md: nella sezione «ScummVM» un punto nuovo, per esempio «confronta la qualita' degli oggetti nei
+  dialoghi come l'originale (F6.5, D52 a: core/converse_interpret.cpp, ConverseInterpret::match_quality; DELETE, GIVE
+  e OBJINPARTY guardano la qualita' quando non e' 0, salvo gli oggetti che si impilano)». Nella sezione
+  dell'interprete (:284-296 e :305-309): «Con --motore scummvm ... prendono il primo oggetto di quel numero ...
+  prove sd1 e sg1» diventa «dalla F6.5 anche ScummVM la confronta (D52 a); fino alla F6.4 prendeva il primo
+  oggetto (sd1, sg1)», e va tolto l'avviso «un DELETE, un GIVE o un OBJINPARTY con una qualita' che in ScummVM
+  prende o trova un altro oggetto (D52 ...)»; a :316-319 «69 prove» diventa «79 prove».
+- mappa/studio/PROGETTO_F6.md: §2.2 regola 2 (:113, «ScummVM no: ...»: corretto nella F6.5), §3.7 punto 1
+  (:629, Pridgarm: la forma DELETE vale ora nei due motori), §3.11 (:794, la riga «Oggetti con una qualita'»:
+  fatta), §4.2 (:879, la prova della D52: fatta, esiti qui), §5.0 (lo stato della F6.5), §7 D52 (nota «fatta il
+  9/10/2026»).
+- Per chi scrive il Pridgarm della D31 (DELETE, controllo, NEW): gli scenari scenari/pridgarm_*.json e i casi di
+  casi.json vanno bene anche per il suo collaudo in ScummVM («python3 svm.py prova pridgarm_zaino_13_11 ...
+  --binari dopo»): copiano build/ul6 com'e' in quel momento; servono i tasti nuovi del suo dialogo.
+- Chi chiude: la build vera (build/ul6) non e' stata toccata; il binario di scummvm-it e' gia' quello nuovo.
+  dati/ultima.dat non cambia (nessun Lua toccato).
+
+5. APERTI
+---------
+- La regola dell'originale con la qualita' 0 e con gli oggetti che si impilano non e' provata: la correzione segue la
+  D52 (a), cioe' «quando non e' 0» e «fuori gli impilabili», come HASOBJ e come l'interprete.
+- In ScummVM GIVE crea ancora l'oggetto per chi riceve anche quando chi da' non l'ha, ora anche quando l'ha solo
+  con un'altra qualita' (regola di Nuvie, non della D52; nell'originale non provato). Lo dice l'avviso nuovo
+  dell'interprete. Esempio: Pridgarm, chiesta la lettera due volte, ridarebbe una 64/11 che non ha piu'.
+- Visto di passaggio, nei due binari: il fuoco fatuo che va dritto allo scambio dei mantra (bit 7 e il libro)
+  saluta con «Arrivederci, ''», perche' il nome ($9) lo chiede solo il saluto (src/converse/B102_Wisp.u6s:15-16 e
+  :67; esiti fuoco_libro_75_prima_1 e fuoco_libro_77_dopo_1). E' dell'originale; nell'originale non provato.
+- L'interprete fa le prove di Tiberius col listato originale: le prove della D32 sul listato nuovo restano
+  all'agente della resurrezione.
+
+6. PER RIFARE LE PROVE
+----------------------
+Le copie in scratch sono cancellate. Prima di svm.py o mano.py:
+    S=/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f65/motore; mkdir -p $S
+    cp /data/claude/ultima6/scummvm-it/scummvm $S/scummvm_dopo           # il binario con la correzione
+    # «prima» (facoltativo): scummvm-it con la patch di prima_f65/scummvm.diff (git archive v2.9.0, git apply,
+    # configure come in tools/README.md, make), il binario in $S/scummvm_prima
+    # i casi d31_*: una build di prova in $S/build_mod
+    flock /data/claude/ultima6/traduzione/.dialoghi.lock python3 tools/u6it.py build --out $S/build_mod
+poi, da questa cartella: python3 svm.py tutti --binari dopo (o prova CASO...), python3 svm.py tabella.
+Il fuoco fatuo a mano: python3 mano.py avvia scenari/fuoco_libro_75.json ETICHETTA dopo 90; a piedi verso est
+(Right, poi Down e Right attorno all'albero secco), T e il cursore sul fuoco fatuo (le schermate con mano.py
+foto), poi mano.py ferma ETICHETTA 1 201. I tasti di ogni volta sono in esiti/fuoco_*/tasti.txt.
+Il display e' :73 (svm.py, DISPLAY). Alle domande con INPUTNUM («Chi di voi?») basta la cifra, senza Invio.

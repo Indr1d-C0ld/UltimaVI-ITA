@@ -1,0 +1,56 @@
+Sito e cronista della F6.1 (mappa/studio/PROGETTO_F6.md, roadmap F6.1, §3.1-§3.2, D3 a, D9 a, D10 a), 8 ottobre 2026.
+Materiale privato, come il resto di prove/ (le copie dei dati del sito contengono testo tradotto da Origin).
+
+banco_cronista.py   il banco del cronista: 8 prove storiche (catalogo e «già compiuto», traguardi mai valutati, oggetti
+                    che contano solo insieme, partite unite e divise, giro senza letture di passi e traguardi, rami del
+                    registro, riga di comando e --scrivi-generali) e 14 della F6.1. Gira il cronista vero su copie usa e
+                    getta del sito. Uso nella sua intestazione:
+                      python3 banco_cronista.py --radice SCRATCH            il cronista e i dati di oggi
+                      python3 banco_cronista.py --prima --radice SCRATCH    quelli di prima della F6.1 (prima/)
+                    esito_prima.txt e esito_dopo.txt sono le due uscite dell'8/10/2026, a tarda sera (dopo la correzione
+                    del collaudo, sotto):
+                      prima: storiche 8 su 8 (48 controlli), F6.1 0 su 14 (attese: dicono che cosa cambia);
+                      dopo:  storiche 8 su 8, F6.1 14 su 14.
+                    Con il cronista di prima e i dati nuovi (--cronista prima/cronista.py) non tornano le sei prove delle
+                    rune e riga_di_comando: il banco distingue il codice dai dati.
+dati_f61.py         scrive le voci della F6.1 in mappa/web/dati/catalogo.json e indizi.json, con le fonti cercate nei
+                    listati di mod/converse e in traduzione/dialoghi.po di oggi. Se l'agente dei dialoghi sposta le righe,
+                    si rilancia (senza argomenti dice che cosa cambierebbe, con --scrivi scrive), poi il banco.
+prima/              cronista.py, catalogo.json, indizi.json, traguardi_generali.json e album.json di prima della F6.1
+                    (uguali a quelli di mappa/studio/_lavoro/f6/prima_f61/, salvo traguardi_generali.json, che li' non c'e').
+gioco/              due prove nella ScummVM di scummvm-it (copia del binario, sha1 4d4fd3d31c1a, Xvfb :72, avviata con
+                    prove/prove_dos/scummvm.sh), su una build di prova in scratch (tools/u6it.py build --out, con i
+                    listati e il .po delle 19:28) e salvataggi del banco (prove/banco); il cronista vero con --sito su una
+                    copia del sito in scratch, col vivo.json della ScummVM. Copie, processi e Xvfb chiusi e cancellati.
+  svm_matt_scena/   scenario matt_scena (19:30, taverna). Al primo stato quattro passi «già compiuti»; parlato con
+                    Ariana: la scena, Matt 0x03, karma 81 -> 86, e nel diario «Conosci Matt», il passo musica e i
+                    traguardi Musica nelle mani e Promessa mantenuta; parlato con Anya: grazie, Anya 0x3f, karma 91, la
+                    torta all'Avatar, il passo grazie; il diario in gioco non elenca piu' la missione (cronaca.txt,
+                    diario_gioco.txt, vivo_dopo.json, schermate del testo).
+  svm_rune_borsa/   scenario rune_borsa (la Compassione nella borsa di Dupre, l'Onore in quella di Iolo). «runa», «s» ad
+                    Ariana: la runa esce dalla borsa, Ariana 0x45, karma 86; «restituire», «s» a Whitsaber: Whitsaber
+                    0x11, karma 91; di nuovo «runa», «s»: la ripresta (247 all'Avatar, karma fermo). Nel diario i passi
+                    compassione e onore, In buone mani e Parola d'onore senza il segno «già compiuto», e le barre di
+                    g_rune_4 e g_rune_8 a 2/4 e 2/8 con le due rune restituite (prima della F6.1 sarebbero state a 0).
+
+Correzione del collaudo (8/10/2026, a tarda sera; prove in ../fix-sito/, LEGGIMI.txt)
+  - Nell'originale il ponte legge i flag dal vivo e l'inventario solo ai salvataggi: una runa presa e riportata fra due
+    salvataggi non contava fra le possedute. Ora il cronista (mappa/cronista.py, RUNE_DAI_FLAG e oggetti_chiave_di())
+    mette nella memoria 'oggetti' anche le rune che i bit dicono passate dalla compagnia: la 243 col bit 6 o 2 di
+    Ariana, la 247 col bit 4 di Whitsaber. Valgono otto_rune, g_runa_1 (ora anche lei 'posseduti'), g_rune_4, g_rune_8
+    e la fila delle rune dei Traguardi; il passo runa_onore/runa e' 'posseduti' [247] (niente 'flag', che la pagina
+    dei Personaggi legherebbe a Whitsaber).
+  - La sintesi di rune_restituite e l'indizio vago di rune_restituite/onore non dicono piu' dove sia, ne' da chi, la
+    Runa dell'Onore (si leggono anche quando la missione si apre con la sola Compassione).
+  - La fonte del traguardo conservatorio la scrive dati_f61.py con le righe di oggi di Kenneth e Ariana.
+  Prove nuove del banco: rune_riportate_fra_due_salvataggi, runa_onore_senza_salvataggio; e nei dati: la sintesi e gli
+  indizi vaghi senza nomi, runa_onore/runa e g_runa_1 'posseduti', la fonte del conservatorio.
+
+F6.2 (9/10/2026; ../../f62/sito/LEGGIMI.txt)
+  banco_cronista.py ha un terzo gruppo, F6.2 (12 prove): la riga 'reazione' una volta sola, senza riga al primo stato e
+  dopo un caricamento, il karma che si rispegne e si riaccende, R09/R10 sullo stesso bit, i traguardi delle reazioni,
+  dividi e unisci, il diario in gioco, il ponte DOS, un sito senza reazioni.json; i dati (reazioni.json contro listati ed
+  elenco dei dialoghi, traguardi e indizio di otto_rune, album senza i bit «già detto»). --prima-f62 usa il cronista e i
+  dati di prima della F6.2 (f62/sito/prima/). Nella prova F6.1 bit_accesi_dai_listati il bit 6 di Anya (R09/R10, par. 2.3)
+  e' fra gli attesi. dati_f61.py conserva la frase della F6.2 nell'indizio di otto_rune.
+  Esito: storiche 8/8, F6.1 14/14, F6.2 12/12.

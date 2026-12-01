@@ -1,0 +1,172 @@
+; Goodscrafter - CONVERSE.B elemento 73, NPC 172
+; F6.4, "Troppo tardi?" (mappa/studio/PROGETTO_F6.md par. 3.4, D20 e D23 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.2). Il Fabbricante (in italiano l'Artigiano) ha perso la famiglia nei
+;   cataclismi e non crede che l'Avatar farebbe nulla per aiutare (src :45-47). Il Guaritore, il Cuoco e
+;   l'Armaiolo dicono che soffre, e l'Armaiolo che gli serve un viaggio alle catacombe, dove i santuari dei tre
+;   principi danno nuova comprensione (src/converse/B074_Healer.u6s:74-92, B076_Foodmaker.u6s:58-64,
+;   B075_Weaponsmith.u6s:69-99). Ci va l'Avatar, per la sacra missione; nell'originale l'incontro manca.
+;   Condizione: i bit 0 delle tre statue (189 Mondain, 190 Minax, 191 Exodus), che si accendono al congedo
+;   (src/converse/B090_Mondain.u6s:114, B091_Minax.u6s:113, B092_Exodus.u6s:111), come per il traguardo "Vecchi
+;   nemici" del catalogo. Con le statue e senza il proprio bit 1, alle parole nuove "cont,pass,dili,prin" o a
+;   "suff,no,help" (L101) l'Avatar gli racconta che cosa hanno insegnato (B090:45-47, B091:44-46, B092:42),
+;   e lui torna al lavoro: bit 1 e +5 di karma, una volta sola. Senza le statue le parole nuove hanno la risposta
+;   di "*" e "suff,no,help" la sua (stesse voci del .po). Con il bit 1 (L102) una riga dopo. "cata" no: per lui
+;   vuol dire cataclismi.
+;   Con il bit 1 il saluto e' nuovo, e le risposte che smentirebbero la chiusura hanno una variante dietro lo
+;   stesso bit, come le reazioni della F6.2 e della F6.3: "too,late", "grie", "job" e "bye" una riga nuova,
+;   "name" e "*" saltano la seconda riga ("To have nothing at all now...", "To not care about anything now").
+;   Leggono il bit 1 anche il Guaritore, l'Armaiolo e il Cuoco (B074, B075, B076). Bit 2-7 liberi
+;   (f6/prove/f64/dialoghi-a/bit_prima.txt). Niente IF annidati, niente oggetti.
+    SIDENT 172 "Goodscrafter"
+    SLOOK "a quiet, listless gargoyle."
+    WAIT
+    SCONVERSE
+    TEXT "\n"
+    IF 21 VAR d3:1 EQ d3:76 d3:0 OBJINPARTY d3:1 EQ LAND EVAL
+    JUMP L000
+    ENDIF
+    IF 21 VAR EVAL
+    TEXT "\"Oh, the False Prophet,\" the gargoyle says calmly."
+    WAIT
+    TEXT "\n\n\"To suppose that you have come to kill me as well. All right.\""
+    ELSE
+    TEXT "\"An-bal-sil-fer,\" the gargoyle says calmly. \"Sum in-korp i. Vers.\""
+    ENDIF
+    WAIT
+    TEXT "\n\nThe gargoyle silently awaits his fate.\n"
+    BYE
+L000:
+; F6.4: tornato al lavoro (bit 1), il saluto nuovo
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"To be crafting again, as you see, noble one.\""
+    JUMP L001
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"To ask why you disturb me again, False Prophet.\""
+    ELSE
+    TEXT "\"To see the Amulet of Submission.\""
+    WAIT
+    TEXT "\n\n\"To suppose, then, that my world has been saved.\""
+    WAIT
+    TEXT "\n\n\"But to feel that salvation has come too @late.\""
+    WAIT
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+; F6.4: i tre principi; con le statue la chiusura, senza la risposta di "*"
+    KEYWORDS "cont,pass,dili,prin"
+    ANSWER
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L102
+    ENDIF
+    IF d3:189 0 FLAG d3:190 0 FLAG LAND d3:191 0 FLAG LAND EVAL
+    JUMP L101
+    ENDIF
+    TEXT "\"To not care about $Z.\""
+    WAIT
+    TEXT "\n\n\"To not care about anything now.\""
+    JUMP L001
+    KEYWORDS "too,late"
+    ANSWER
+; F6.4: variante dopo la chiusura
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"To have thought it too late for me. To have been wrong.\""
+    JUMP L001
+    ENDIF
+    TEXT "\"To refuse to discuss my @grief with the being who caused it.\""
+    JUMP L001
+    KEYWORDS "grie"
+    ANSWER
+; F6.4: variante dopo la chiusura
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"To grieve still for my family. But to blame you no longer.\""
+    JUMP L001
+    ENDIF
+    TEXT "\"Surely to know what pain you have caused by stealing the Codex?\""
+    WAIT
+    TEXT "\n\n\"To not believe that you care. To believe, in fact, that you enjoy causing @suffering.\""
+    JUMP L001
+    KEYWORDS "suff,no,help"
+    ANSWER
+; F6.4: con il bit 1 la riga dopo; con le statue la chiusura; altrimenti l'originale
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L102
+    ENDIF
+    IF d3:189 0 FLAG d3:190 0 FLAG LAND d3:191 0 FLAG LAND EVAL
+    JUMP L101
+    ENDIF
+    TEXT "\"To not believe that you would do anything to help.\""
+    JUMP L001
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To not have a name.\""
+; F6.4: dopo la chiusura senza la seconda riga
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L001
+    ENDIF
+    WAIT
+    TEXT "\n\n\"To have nothing at all now...\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"To be a goodscrafter.\""
+    WAIT
+; F6.4: variante dopo la chiusura
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\n\n\"And to have a reason to make @goods again.\""
+    JUMP L001
+    ENDIF
+    TEXT "\n\n\"Though to have no reason to make @goods now.\""
+    JUMP L001
+    KEYWORDS "good,buy"
+    ANSWER
+    TEXT "\"To invite you to take what you want.\""
+    JUMP L001
+    KEYWORDS "fami"
+    ANSWER
+    TEXT "\"To have lost my entire family in the @cataclysms.\""
+    JUMP L001
+    KEYWORDS "cata"
+    ANSWER
+    TEXT "\"To wish not to speak of it.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+; F6.4: variante dopo la chiusura
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"To wish you a safe journey, noble one.\"\n"
+    BYE
+    ENDIF
+    TEXT "\"To wait here for you to return to kill me.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"To not care about $Z.\""
+; F6.4: dopo la chiusura senza la seconda riga
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L001
+    ENDIF
+    WAIT
+    TEXT "\n\n\"To not care about anything now.\""
+    JUMP L001
+    ENDANSWER
+; F6.4: la chiusura, una volta sola (bit 1 e +5 di karma)
+L101:
+    TEXT "You tell him what the three statues taught you: that control begins with oneself, that passion must be directed, that diligence needs a goal."
+    WAIT
+    TEXT "\n\nThe gargoyle is silent for a long while."
+    WAIT
+    TEXT "\n\n\"To have heard such words from the weaponsmith, and to have scorned them.\""
+    WAIT
+    TEXT "\n\n\"To hear them now from the one I blamed...\""
+    WAIT
+    TEXT "\n\nHe looks at his idle claws. \"To feel them remember their craft.\""
+    ADDKARMA d3:5 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L001
+; F6.4: le volte dopo
+L102:
+    TEXT "\"To have my craft again, noble one. To keep your words close.\""
+    JUMP L001

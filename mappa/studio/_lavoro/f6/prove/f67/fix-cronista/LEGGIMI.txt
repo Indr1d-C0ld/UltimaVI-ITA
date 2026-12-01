@@ -1,0 +1,60 @@
+Correzione del canto nel cronista (F6.7; PROGETTO_F6.md §3.6, D29 a, D30 a), 14 ottobre 2026, dopo il collaudo.
+Materiale privato, come il resto di prove/ (schermate del gioco, copie della
+Cronaca della campagna).
+
+I cinque difetti del collaudo, tutti veri, tutti corretti in mappa/cronista.py
+  1. La stessa impresa due volte nella stessa strofa (media). soggetti_della_condizione() non dava soggetti a 'luogo',
+     'livello', 'livello_personaggio', 'veicolo', alle stat livelli_N e livello_max; impresa() non ne dava a discesa,
+     crescita e veicolo. Ora: 'luogo:EN' (la condizione 'luogo' il cui punto e' il centro di un luogo di luoghi.json,
+     entro il raggio della condizione e almeno PUNTO_DEL_LUOGO = 3 caselle: CantoBivacco.luogo_della_condizione(); mai
+     dentro una 'tutte' con altre parti, perche' il luogo e' un soggetto durevole), 'livello:N', 'grado:N' e
+     'grado:NPC:N', 'veicolo:OBJ'. «Dietro le sbarre» (una cella a 19,6 caselle dal centro di Yew, raggio 0) non e' Yew;
+     Sherry portata a Jhelom non e' l'arrivo a Jhelom.
+  2. La minuscola dopo il punto (bassa). strofa() mette la maiuscola a ogni verso che segue un verso finito con «.»,
+     «!» o «?» (il ritornello, e «Tutti sulla nave! / Che traversata!»).
+  3. La rima sulla stessa parola (bassa). Il ripiego senza coppia che rima vuole un distico che non finisca con la
+     stessa parola; e le chiuse sono variate perche' i tipi che hanno una rima in comune rimino davvero: P2 «in un
+     momento!», D1 «senza spavento!», K3 «con ardimento.», K1 «cresce il vigore!», I2 «e cortesia!», V2 «che
+     traversata!», KA1 «e lo splendore.» (prima: vento, vento, vento, valore, via, brigata, cuore).
+  4. Il trattino fuori sillaba (bassa). Fra i modelli si preferisce quello in cui il nome va a capo fra le parole
+     (sta() in strofa(): «Ecco "Disinfestazione"», non «"Disinfestazione":»); una parola piu' lunga di una riga si
+     spezza in sillaba (taglio_in_sillaba(), a_capo(sillabe=True), solo per il canto: il diario in gioco non cambia):
+     «"Seimilaquattro-» «cento"».
+  5. Il bardo che canta di se' (bassa). impresa() tace l'incontro col bardo e i suoi livelli, come gia' le sue
+     reazioni e il suo arrivo nella compagnia.
+  In strofa() le preferenze ora vanno dalla piu' forte alla piu' debole prima dei modelli recenti (scegli()).
+
+Che cosa e' cambiato
+  mappa/cronista.py          il canto: le correzioni sopra, i commenti dei modelli, il paragrafo dell'intestazione.
+  mappa/studio/TELEMETRIA.md §10.3 (il trattino in sillaba), §10.4 (le regole: stessa cosa, luogo, chiuse, maiuscola,
+                             modelli che stanno, il bardo), §10.7 (una riga per questa correzione).
+  f61/cronista/banco_cronista.py  il gruppo F6.7: tre prove nuove (canto_una_cosa_sola, canto_bardo_di_se,
+                             canto_strofe_composte) e due righe nel commento del gruppo; niente altro.
+
+Qui accanto
+  prima/                     cronista.py e banco_cronista.py come erano prima di questa correzione.
+  prove_nuove_f67.py         le tre prove nuove, come sono entrate nel banco.
+  prova_gruppo.py            fa girare il gruppo F6.7 senza toccare il banco (di serie canto-cronista/gruppo_f67.py):
+                               python3 prova_gruppo.py --radice SCRATCH [--cronista FILE] [--gruppo FILE...] [-v]
+  strofe_tutte.py            tutte le imprese cantabili coi nomi veri del sito (1383), da sole e in coppia (9564
+                             strofe), composte da strofa(): righe, trattini, maiuscole, rime, È.
+                               python3 strofe_tutte.py [--cronista FILE] SCRATCH
+  esiti/                     gli esiti (SCRATCH al posto della cartella usa e getta):
+    banco_prima.txt / banco_dopo.txt   il banco intero col cronista di prima e di adesso: storiche 8/8, F6.1 14/14,
+                             F6.2 12/12, F6.3 6/6, F6.3dos 9/9, F6.4 11/11, F6.6 4/4, F6.5 5/6 prima e dopo
+                             (righe_motori_allineate: «motori.json gia' cosi'», non riguarda il cronista); F6.7 12/12
+                             prima, 15/15 (241 controlli) dopo.
+    gruppo_f67_dopo.txt      15/15. gruppo_f67_cronista_prima.txt: col cronista di prima le tre nuove non tornano
+                             (12/15, 211 controlli su 240).
+    strofe_tutte_prima.txt / _dopo.txt  prima 2547 minuscole dopo il punto, 82 quartine con la stessa parola in rima, il
+                             trattino fuori sillaba; dopo nessun difetto (solo «"Seimilaquattro-» «cento"», in sillaba).
+    doppioni_dopo.txt, bardo_di_se_dopo.txt, strofe_vive_dopo.txt, modelli_reali_dopo.txt  le prove del collaudatore
+                             rifatte col cronista nuovo. modelli_reali.py elenca ancora 5 «parole spezzate» perche'
+                             passa ogni modello da a_capo() di sempre, non da strofa(): il file non le ha piu'.
+  costo                      una ricomposizione con 15 imprese dalla Cronaca vera della campagna 0,42 ms (0,43 col cronista di prima).
+
+Aperti
+  - Il motore non cambia: il file ha lo stesso formato (righe di 17, al piu' 8), quindi niente compilazione ne' patch.
+  - Visti nel collaudo ma non segnalati come difetti, e lasciati: la stessa parola piena nel distico quando il titolo la
+    contiene («Di "La Runa del Valore" / canto il valore.»); «Uomo di mondo» (tre citta') e l'arrivo alla terza citta'
+    restano due imprese (la condizione e' un contatore, non un luogo).

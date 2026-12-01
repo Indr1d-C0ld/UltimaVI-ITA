@@ -1,0 +1,31 @@
+F6.6, correzione delle pagine delle botteghe dopo il collaudo (otto difetti del collaudatore «pagine»).
+Cominciata il 9/10/2026, interrotta, ripresa e finita il 14/10/2026. Materiale privato come il resto di prove/.
+
+prima_fix/          i file delle pagine alle 22:56 del 9/10, prima della correzione (e ../pagine/col_pagine.py del
+                    14/10, prima di adattarlo alla regola di ScummVM della F6.7)
+*.diff              diff -u rispetto a prima_fix/ (manuale.php e i tre CSS non sono cambiati)
+
+Strumenti:
+  cvx.py                 gli strumenti del collaudatore (../col-pagine: cv.py, spoiler_libro.py, popup.py) tali e
+                         quali, su php 127.0.0.1:8992 e CDP 9592, con la copia del sito in scratch (CV_SCRATCH)
+  col_regola_vecchia.py  ../pagine/col_pagine.py su una copia del sito con AGENDA_SCUMMVM_COL_GIORNO = false, cioe' con
+                         la regola di ScummVM di prima della F6.7 (D40), per cui col_pagine.py e' stato scritto
+  prova_nomi.js          senzaNomi e la forma breve di manuale.js sui testi veri di «Che cosa non c'è»
+  giro.js, citta.js      il giro di chi viaggia nelle due regole; le botteghe con l'unica tappa in un'altra citta'
+
+Esiti (14/10/2026):
+  esito_col_spoiler.txt / esito_col_reale.txt   col_pagine.py con la regola di oggi: 71/71 e 59/59. La F6.7 ha messo
+      AGENDA_SCUMMVM_COL_GIORNO = true (web/assets/comune.js:164; f6/prove/f67/m1/LEGGIMI.txt:37): ScummVM segue il
+      giorno come l'originale. Prima di adattare col_pagine.py (che legge ora la costante dalla copia del sito) tornavano
+      63/71 e 51/59: gli 8 NO aspettavano la regola vecchia (Dr Cat in ScummVM «apre a mezzogiorno», Taynith ogni sera,
+      le ore di Mandrake «secondo l'altro motore»)
+  esito_col_*_regola_vecchia.txt                la stessa cosa con la regola vecchia: 71/71 e 59/59
+  esito_spoiler_libro_dos.txt                   spoiler_libro.py, partita originale «Dossa»: livello 0 da 10 problemi a 3,
+      livello 1 da 2 a 1, livello 2 0. Restano «Armageddon» nella frase breve «Nessun mago vende Aiuto né Armageddon»
+      (la correzione proposta dal collaudatore; il nome dell'incantesimo e' nell'elenco del manuale originale,
+      dati/incantesimi.json, 8º cerchio), e «Nim» e «Snilwit» nella descrizione del gioco delle perle di Dr Cat, voce di
+      spoiler 0 nei dati (da correggere nel generatore)
+  esito_banco_cronista.txt                      banco del cronista: tutto verde tranne F6.5 righe_motori_allineate
+      (motori.json e le righe di scummvm-it, lavoro F6.7), come prima della correzione
+  tel_n55_livello0.png                          Le'nard a 360 px con «Nessuno»: «Si contratta.», niente minimo
+  testi_ore.txt                                 le ore a parole di tutte le botteghe (testi_ore.js del collaudatore)

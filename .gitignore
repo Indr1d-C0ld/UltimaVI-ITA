@@ -1,0 +1,12 @@
+# il gioco originale e cio' che se ne ricava: non vanno in un repository
+/ul6/
+/build/
+/src/
+# si rifanno: mappa/pubblica.sh, tools/compila_scummvm.sh, mappa/strumenti/genera_tessere.py
+/sito/
+/scummvm-dipendenze/
+/mappa/web/tessere/
+# ha il suo git; le nostre modifiche stanno in tools/scummvm-it.patch
+/scummvm-it/
+__pycache__/
+*.pyc

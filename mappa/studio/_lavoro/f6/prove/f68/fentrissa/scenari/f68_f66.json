@@ -1,0 +1,50 @@
+{
+ "descrizione": "Fentrissa: lo scenario della F6.6 (f66/col-listino/scenari/cl_fentrissa.json): nave da 350, Avatar 100, Dupre 100, Shamino 0, Iolo 50",
+ "note": "Lo stesso stato del collaudo della F6.6, per il confronto prima e dopo: nell'originale l'oro in tutto andava da 250 a 200 (Iolo a 0). Con la mod Iolo riha' le 50; in ScummVM Shamino, che ha una pila di 0 monete, se ne ritrova una (NEW di 0, del motore).",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.8, la colletta di Fentrissa corretta (mod/converse/B022_Fentrissa.u6s, L011 con LE): prova nell'originale e in ScummVM"
+ ],
+ "png": [
+  {
+   "attore": "Fentrissa",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Shamino",
+   "quantita": 0,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 50,
+   "dove": "zaino"
+  }
+ ]
+}

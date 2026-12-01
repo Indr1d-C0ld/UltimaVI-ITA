@@ -1,0 +1,186 @@
+######## prima, --motore scummvm: python3 tools/u6interp.py A053 --mondo base --compagnia 1 --risposte skif,y,skif,y,skif,y,bye --motore scummvm
+mod/converse/A053_Peer.u6s: Peer (PNG 53)
+compagnia 1, oro 5000, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, muscled man with a wide grin.]
+    8  "Hello," he says, lumbering over to you and extending a large hand.
+   16    SETF Peer (53) bit 0
+   19  "What can I do for ya?"
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> bye
+  115  "So long friend." He lumbers back to his work.
+  116    [BYE]
+
+In tutto: karma +0; bit Peer (53) 0
+inventari: Avatar -90 moneta d'oro (88); Avatar +3 atto di proprietà navale (149.130); Peer -3 atto di proprietà navale (149)
+
+######## prima, --motore dos: python3 tools/u6interp.py A053 --mondo base --compagnia 1 --risposte skif,y,skif,y,skif,y,bye --motore dos
+mod/converse/A053_Peer.u6s: Peer (PNG 53)
+compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+    6    [Vedete: a tall, muscled man with a wide grin.]
+    8  "Hello," he says, lumbering over to you and extending a large hand.
+   16    SETF Peer (53) bit 0
+   19  "What can I do for ya?"
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> bye
+  115  "So long friend." He lumbers back to his work.
+  116    [BYE]
+
+In tutto: karma +0; bit Peer (53) 0
+inventari: Avatar -90 moneta d'oro (88); Avatar +3 atto di proprietà navale (149.130); Peer -3 atto di proprietà navale (149)
+
+######## dopo, --motore scummvm: python3 tools/u6interp.py A053 --mondo base --compagnia 1 --risposte skif,y,skif,y,skif,y,bye --motore scummvm
+mod/converse/A053_Peer.u6s: Peer (PNG 53)
+compagnia 1, oro 5000, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, muscled man with a wide grin.]
+    8  "Hello," he says, lumbering over to you and extending a large hand.
+   16    SETF Peer (53) bit 0
+   19  "What can I do for ya?"
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149.130)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.131) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149.131)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+   85  "Sorry, I sold you my last skiff."
+
+> y
+  119  "That's a puzzler."
+
+> bye
+  115  "So long friend." He lumbers back to his work.
+  116    [BYE]
+
+In tutto: karma +0; bit Peer (53) 0
+inventari: Avatar -60 moneta d'oro (88); Avatar +1 atto di proprietà navale (149.130); Avatar +1 atto di proprietà navale (149.131); Peer -1 atto di proprietà navale (149.130); Peer -1 atto di proprietà navale (149.131)
+
+######## dopo, --motore dos: python3 tools/u6interp.py A053 --mondo base --compagnia 1 --risposte skif,y,skif,y,skif,y,bye --motore dos
+mod/converse/A053_Peer.u6s: Peer (PNG 53)
+compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+    6    [Vedete: a tall, muscled man with a wide grin.]
+    8  "Hello," he says, lumbering over to you and extending a large hand.
+   16    SETF Peer (53) bit 0
+   19  "What can I do for ya?"
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.130) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149.130)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+  161  Peer turns to Avatar. "It'll cost you 30 gold for the deed. Interested?" 
+
+> y
+  172    - Avatar perde 30 moneta d'oro (88)
+  180    GIVE atto di proprietà navale (149.131) da Peer a Avatar
+  180    - Peer perde 1 atto di proprietà navale (149.131)
+  181  "Excellent!" After accepting the gold, Peer hands Avatar the deed.
+       
+       "Sail her straight."
+
+> skif
+   85  "Sorry, I sold you my last skiff."
+
+> y
+  119  "That's a puzzler."
+
+> bye
+  115  "So long friend." He lumbers back to his work.
+  116    [BYE]
+
+In tutto: karma +0; bit Peer (53) 0
+inventari: Avatar -60 moneta d'oro (88); Avatar +1 atto di proprietà navale (149.130); Avatar +1 atto di proprietà navale (149.131); Peer -1 atto di proprietà navale (149.130); Peer -1 atto di proprietà navale (149.131)
+

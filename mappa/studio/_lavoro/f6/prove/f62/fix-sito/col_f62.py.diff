@@ -1,0 +1,46 @@
+--- prima/col_f62.py	2026-10-09 00:54:00.518292545 +0200
++++ /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f62/sito/col_f62.py	2026-10-09 03:49:17.685091563 +0200
+@@ -54,6 +54,17 @@
+     return bool(ok)
+ 
+ 
++# la voce della scheda sotto «Ti ha parlato di…»: l'argomento senza la preposizione (come temaDi di personaggi.js)
++DI_ARTICOLATA = {"dell'": "l'", 'della ': 'la ', 'delle ': 'le ', 'dello ': 'lo ', 'degli ': 'gli ', 'dei ': 'i ',
++                 'del ': 'il ', 'di ': '', "d'": ''}
++
++
++def tema(argomento):
++    m = re.match(r"^(dell'|della |delle |dello |degli |dei |del |di |d')", argomento)
++    s = DI_ARTICOLATA[m.group(1)] + argomento[len(m.group(1)):] if m else argomento
++    return s[:1].upper() + s[1:]
++
++
+ # ----- sito e cronista -------------------------------------------------------------------------------------------------
+ def prepara():
+     d = os.path.join(S, 'sito_f62')
+@@ -312,6 +323,25 @@
+         if n == 15:
+             controlla(testo and reazioni['R09']['riassunto'] not in testo,
+                       'livello %d, Anya: R09 non si mostra, sentita R10 sullo stesso bit' % livello)
++        # correzioni del collaudo del sito (9/10, f62/fix-sito): la voce senza la preposizione sotto «Ti ha parlato
++        # di…»; la nota non nomina il karma prima di una reazione al karma sentita (con «Nessuno» e «Prudente») e non
++        # dice «una volta sola» a chi la ripete a ogni visita (R07); niente codici R.. nel testo
++        if testo:
++            controlla(all(tema(reazioni[k]['argomento']) in testo for k in dette) and
++                      not re.search(r"^(Della |Delle |Del |Dei |Degli |Dello |Dell'|Di |D')", testo, re.M),
++                      'livello %d, %s: le voci senza la preposizione ripetuta (%s)' % (livello, nomi[n],
++                                                                                      [tema(reazioni[k]['argomento']) for k in dette]))
++            mostrate = dette + (altre if livello == 2 else [])
++            if any(reazioni[k].get('tipo') == 'karma' for k in mostrate):
++                controlla('karma risalito' in testo, 'livello %d, %s: la nota dice quando torna il richiamo per il karma'
++                          % (livello, nomi[n]))
++            else:
++                controlla('karma' not in testo.split('Ciò che il mondo')[-1],
++                          'livello %d, %s: la nota non nomina il karma' % (livello, nomi[n]))
++            if mostrate and all(reazioni[k].get('sempre') for k in mostrate):
++                controlla('a ogni visita' in testo and 'una volta sola' not in testo,
++                          'livello %d, %s: la nota dice «a ogni visita», non «una volta sola»' % (livello, nomi[n]))
++            controlla(not re.search(r'\bR\d\d\b', testo), 'livello %d, %s: nessun codice R.. nel testo' % (livello, nomi[n]))
+         tot = len(bitalbum.get(n, []))
+         controlla(r.get('sapere') and (' su %d:' % tot) in r['sapere'],
+                   'livello %d, %s: «Che cosa sai di…» su %d segni, senza i bit «già detto»' % (livello, nomi[n], tot))

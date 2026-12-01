@@ -1,0 +1,18 @@
+eventi (id, reale, gioco, tipo, testo, rif):
+(1, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None)
+(2, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None)
+(3, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'quest', 'La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)', 'runa_compassione/runa')
+(4, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'quest', "La Runa dell'Onore: Hai preso la Runa dell'Onore dal piedistallo. (già compiuto prima del diario)", 'runa_onore/runa')
+(5, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Con il permesso della mamma (già compiuto prima del diario).', 'permesso_onesto')
+(6, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi')
+(7, '2026-10-08T18:04:45Z', '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: La prima runa (già compiuto prima del diario).', 'g_runa_1')
+(8, '2026-10-08T18:05:12Z', '7-04-0161 10:00', 'quest', 'Le rune restituite: Hai restituito la Runa della Compassione ad Ariana.', 'rune_restituite/compassione')
+(9, '2026-10-08T18:05:12Z', '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: In buone mani.', 'in_buone_mani')
+(10, '2026-10-08T18:05:40Z', '7-04-0161 10:00', 'quest', "Le rune restituite: Hai riportato la Runa dell'Onore a Lord Whitsaber, che la custodisce in casa sua.", 'rune_restituite/onore')
+(11, '2026-10-08T18:05:40Z', '7-04-0161 10:00', 'traguardo', "Traguardo sbloccato: Parola d'onore.", 'parola_d_onore')
+(12, '2026-10-08T18:06:55Z', '7-04-0161 10:00', 'sessione', 'Chiudi il gioco dopo 2 min.', None)
+(13, '2026-10-08T18:06:55Z', '7-04-0161 10:00', 'resoconto', 'Resoconto della sessione: 2 min, 3 traguardi.', 'sessione:1')
+passi: [('runa_compassione', 'runa', '7-04-0161 10:00'), ('runa_onore', 'runa', '7-04-0161 10:00'), ('rune_restituite', 'compassione', '7-04-0161 10:00'), ('rune_restituite', 'onore', '7-04-0161 10:00')]
+traguardi: [('g_primi_passi', '7-04-0161 10:00'), ('g_runa_1', '7-04-0161 10:00'), ('in_buone_mani', '7-04-0161 10:00'), ('parola_d_onore', '7-04-0161 10:00'), ('permesso_onesto', '7-04-0161 10:00')]
+avanzamento rune: {'g_rune_4': [2, 4], 'g_rune_8': [2, 8]}
+memoria oggetti: [74, 87, 243, 247]

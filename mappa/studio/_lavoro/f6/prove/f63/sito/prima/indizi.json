@@ -1,0 +1,2674 @@
+{
+ "missione_avatar/udienza": {
+  "dove": {
+   "luogo": null,
+   "x": 307,
+   "y": 348,
+   "z": 0,
+   "png": 5,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Il sovrano vuole essere certo che siate davvero voi: parlategli e preparatevi a rispondere su ciò che conteneva il libro che vi mandò.",
+   "Lord British vi riconosce solo se rispondete a tre domande sul Compendio, il manuale del gioco. Le risposte sono nella pagina Manuale del sito, alla voce «Domande del Compendio».",
+   "Parlate con Lord British nel castello (sul trono dalle 8 alle 12 e dalle 14 alle 18, a tavola nella sala da pranzo dalle 12 alle 14 e dalle 18 alle 19, nelle sue stanze a ovest della sala del trono dalle 19 alle 21) e rispondete esatto alle tre domande: per esempio ai troll manca la «resistenza» e i vermi putridi si tengono lontani con una «torcia». Se sbagliate vi lascia riprovare. Superata la prova vi dà la chiave del castello e vi racconta dell'invasione dei gargoyle."
+  ],
+  "fonte": "src/converse/A005_Lord_British.u6s:17-59, 301-497 (dieci domande); mappa/web/dati/manuale.json (quiz); mappa/web/dati/personaggi.json (agenda di Lord British)"
+ },
+ "missione_avatar/otto_rune": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Ogni città delle otto virtù custodisce la propria runa: andate a cercarle una per una.",
+   "Lord British consiglia di chiedere ai capi di ciascuna città. Le rune sono a Moonglow (Onestà), Britain (Compassione), Jhelom (Valore), Yew (Giustizia), Minoc (Sacrificio), Trinsic (Onore), Skara Brae (Spiritualità) e New Magincia (Umiltà).",
+   "Onestà: fra le ossa di Beyvin, nella sua cripta sotto Moonglow (la chiave l'ha il cugino Manrel). Compassione: la piccola Ariana a Britain, con il permesso della madre Anya. Valore: nella tana di topo della Spada e Barile a Jhelom, dove passa solo la topolina Sherry. Giustizia: sotto una pianta all'Agnello Sgozzato di Yew, come confessa il ladro Boskin. Sacrificio: Selganor a Minoc, a chi entra nella gilda degli artigiani. Onore: sul piedistallo al centro di Trinsic. Spiritualità: nella cassa del corredo di Marney a Skara Brae. Umiltà: Lord Antonio a New Magincia, a chi gli sa dire chi è la persona più umile. Non serve averle tutte insieme: conta averle avute almeno una volta, e quelle dell'Onore e della Compassione si possono restituire e farsi ridare. Lord British, però, vorrà vederle: portategli nella compagnia le rune dell'Onestà, del Valore, della Giustizia, della Spiritualità e dell'Umiltà; quelle della Compassione, del Sacrificio e dell'Onore le conta anche se sono tornate a chi le custodisce."
+  ],
+  "fonte": "src/converse/A005_Lord_British.u6s:162-164; src/converse/A040_Manrel.u6s:108-113; mappa/web/dati/oggetti_2.json (219,147,2); src/converse/A013_Ariana.u6s:115-121; mappa/web/dati/oggetti_0.json (157,843; 237,156; 411,739; forziere a 81,493); src/converse/A064_Selganor.u6s:165; src/converse/A092_Antonio.u6s:101-107; mappa/cronista.py (posseduti_n(): le rune possedute almeno una volta, F6.1); mod/converse/A005_Lord_British.u6s:113-118 (F6.2, R01: le rune nella compagnia, i bit 6 di Ariana e di Selganor, l'Onore anche dal bit 4 di Whitsaber)"
+ },
+ "missione_avatar/pietre_lunari": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sugli altari dei santuari delle virtù è posato qualcosa che si può portare via.",
+   "Su ciascuno degli otto santuari c'è una pietra lunare, protetta dal campo di forza dei gargoyle: dissolto il campo con la runa e il mantra della virtù, la pietra si può prendere.",
+   "A ogni santuario mettetevi accanto al campo di forza, usate la runa della sua virtù e scrivete il mantra (ahm, mu, ra, beh, cah, summ, om, lum, nell'ordine delle virtù); poi prendete la pietra lunare dall'altare. La Sfera delle Lune porta a tutti i santuari: per esempio, posata due passi a ovest e uno a sud di voi apre il portale per quello della Spiritualità. Ogni pietra raccolta chiude il portale lunare che conduceva lì."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 99-124 (red_moongate_tbl), 1223-1236; mappa/web/dati/oggetti_0.json e oggetti_1.json (pietre lunari 73 sugli otto altari)"
+ },
+ "missione_avatar/tra_i_gargoyle": {
+  "dove": {
+   "luogo": null,
+   "x": 111,
+   "y": 151,
+   "z": 5,
+   "png": 167,
+   "ore": "dalle 10 alle 22"
+  },
+  "indizi": [
+   "Per muovervi fra i gargoyle dovete capire la loro lingua e dimostrare che non siete una minaccia.",
+   "Il Capitano John, nelle catacombe di Hythloth, vi dà un vocabolario gargoyle da studiare; poi l'Inquisitore Draxinusom accetterà la vostra resa e vi darà l'Amuleto della Sottomissione.",
+   "Usate il vocabolario gargoyle del Capitano John per imparare la lingua. Poi, nella Terra dei Gargoyle, parlate con Draxinusom nelle sue stanze a nord-ovest della Sala della Conoscenza (dalle 10 alle 22): dite «resa», rispondete sì alle tre domande, alla domanda «Perché?» rispondete «Valkadesh» (o «parlare») e accettate di indossare l'amuleto."
+  ],
+  "fonte": "src/converse/B084_Captain_John.u6s:95-103, 171-178; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:3222-3229; src/converse/B068_Draxinusom.u6s:11-14, 35-37, 68-122, 128-157; src/converse/B070_Valkadesh.u6s:112-119"
+ },
+ "missione_avatar/strumenti": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Per l'ultima impresa servono tre oggetti rari: un blocco nero custodito sotto un castello e due lenti, una per ciascun popolo.",
+   "Il Cubo del Vortice è nella cantina dei ciclopi di Stonegate. La Lente gargoyle la rifà il Fabbricante di lenti con la lente rotta che si trova nella Sala della Conoscenza; la Lente di Britannia la ricava l'astronomo Ephemerides, sull'isola di Moonglow, a est del Lycaeum.",
+   "Cubo: portate un pesce a Papà, il ciclope di Stonegate, che vi darà la chiave della cantina, e scendete fino al quarto livello sotterraneo (vedi «Il grande blocco nero»). Lenti: prendete la lente rotta nella Sala della Conoscenza e portatela al Fabbricante di lenti; poi portate la Lente gargoyle e una spada di vetro a Ephemerides, a est del Lycaeum, che fonde la spada nella Lente di Britannia e vi restituisce l'altra (vedi «La richiesta del veggente»)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (Cubo a 147,57,4); src/converse/B044_Papa.u6s:111-130; mappa/web/dati/oggetti_5.json (lente rotta a 124,194,5); src/converse/B071_Lensmaker.u6s:109-125; mod/converse/A035_Ephemerides.u6s:132-192; mappa/web/dati/personaggi.json (Ephemerides verso 955,404 dalle 15 alle 21)"
+ },
+ "missione_avatar/sacra_missione": {
+  "dove": {
+   "luogo": "Temple of Singularity",
+   "x": 128,
+   "y": 48,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il Codex lo raggiunge solo chi è in missione sacra, e quella la concede il luogo più sacro dei gargoyle.",
+   "Andate all'Altare della Singolarità, nel tempio della Terra dei Gargoyle dove si arriva solo in volo: vi manderà nelle catacombe del Controllo, della Passione e della Diligenza, dove le statue vi insegneranno le sillabe del suo mantra.",
+   "All'Altare (serve un karma di almeno 40) chiedete della «missione» e, alla domanda «Per chi cercate davvero il Codex?», rispondete «entrambi» (o «tutti», «pace»). Ascoltate le statue di Mondain, Minax ed Exodus nelle tre catacombe, poi tornate, rispondete sì e pronunciate il Mantra della Singolarità: le tre sillabe in qualunque ordine, per esempio «un-or-us» (vedi «La sacra missione»)."
+  ],
+  "fonte": "src/converse/B101_Singularity.u6s:21-39, 52-61, 102-133, 143-156; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117; src/converse/B042_Sin_Vraal.u6s:67"
+ },
+ "missione_avatar/camera_codex": {
+  "dove": {
+   "luogo": "The Codex",
+   "x": 923,
+   "y": 854,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il Codex riposa su un'isola remota, dietro una barriera che respinge chi non è in missione sacra.",
+   "La camera del Codex è a nord del Santuario dell'Umiltà, sulla stessa isola; la barriera all'ingresso sud lascia passare solo chi ha ricevuto la sacra missione all'Altare della Singolarità.",
+   "Ricevuta la sacra missione, dal Santuario dell'Umiltà camminate verso nord; oppure usate la Sfera delle Lune posandola un passo a est e uno a sud di voi, e il portale vi lascia davanti alla barriera (923,876). Attraversatela verso nord ed entrate nella camera del Codex. Senza la missione la barriera vi respinge: «Non si passa!»."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2579-2591 (pass_quest_barrier; la barriera 416 è a 923,872,0 in ul6/LZOBJBLK), 118 (red_moongate_tbl[19] = 923,876,0), 1223-1236; mappa/web/dati/luoghi.json (Il Codex)"
+ },
+ "missione_avatar/finale": {
+  "dove": {
+   "luogo": "The Codex",
+   "x": 923,
+   "y": 851,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il Codex non deve appartenere a un popolo solo: va rimandato nel Vortice, dove tutti potranno consultarlo.",
+   "Nella camera del Codex le due lenti vanno posate a terra ai lati del Codex, le otto pietre lunari vanno messe dentro il Cubo del Vortice, e il Cubo va usato lì accanto.",
+   "Posate la Lente di Britannia due passi a ovest del Codex (921,851) e la Lente gargoyle due passi a est (925,851), sulla stessa fila; mettete tutte e otto le pietre lunari nel Cubo del Vortice e, restando entro una decina di passi dal Codex, usate il Cubo."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:910-960 (lenti a 0x399,0x353 e 0x39d,0x353, otto pietre nel Cubo, Codex entro 10 passi); ul6/LZOBJBLK (Codex 59 a 923,851,0)"
+ },
+ "prime_piste/nystul": {
+  "dove": {
+   "luogo": null,
+   "x": 305,
+   "y": 349,
+   "z": 0,
+   "png": 6,
+   "ore": "dalle 8 alle 20"
+  },
+  "indizi": [
+   "Il mago di corte si è accorto di qualcosa che il vostro amico bardo ha trovato: andate a parlargli.",
+   "Nystul, il mago di Lord British, vuole vedere il libro trovato da Iolo: parlategli al castello.",
+   "Parlate con Nystul, che sta nella sala del trono dalle 8 alle 12 e poi gira per il castello fino alle 20, con Iolo nella compagnia: esaminerà il libro e vi chiederà di portarlo a Mariah, al Lycaeum. Basta la prima conversazione."
+  ],
+  "fonte": "src/converse/A006_Nystul.u6s:7-40; mappa/web/dati/personaggi.json (agenda di Nystul)"
+ },
+ "prime_piste/pietra_nera": {
+  "dove": {
+   "luogo": null,
+   "x": 307,
+   "y": 348,
+   "z": 0,
+   "png": 5,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "La pietra nera che vi ha riportato qui non è l'unica del suo genere: chi ne possiede un'altra sa come si usa.",
+   "Chiedete a Lord British della pietra nera: ne ha una simile e vi spiegherà come aprire i portali.",
+   "Dopo esservi fatti riconoscere, dite a Lord British «pietra» (o «portale»). Senza questa spiegazione non capite come si usa la Sfera delle Lune; poi, usandola, posatela a pochi passi da voi: il punto scelto decide la destinazione del portale."
+  ],
+  "fonte": "src/converse/A005_Lord_British.u6s:143-160; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1193-1199, 1219-1236"
+ },
+ "prime_piste/geoffrey": {
+  "dove": {
+   "luogo": null,
+   "x": 309,
+   "y": 349,
+   "z": 0,
+   "png": 7,
+   "ore": "dalle 8 alle 19"
+  },
+  "indizi": [
+   "Il comandante delle guardie aspetta notizie di una spedizione andata male: parlategli dopo il sovrano.",
+   "Sir Geoffrey, il Capitano della Guardia, vi racconterà della spedizione al Santuario della Compassione, ma solo dopo che avrete parlato con Lord British.",
+   "Fatevi riconoscere da Lord British, poi parlate con Sir Geoffrey: dalle 8 alle 12 è nella sala del trono, fino alle 19 gira fra il castello e Britain. Vi dirà che i superstiti si curano a Cove."
+  ],
+  "fonte": "src/converse/A007_Geoffrey.u6s:7-37; mappa/web/dati/personaggi.json (agenda di Geoffrey)"
+ },
+ "prime_piste/cove": {
+  "dove": {
+   "luogo": "Cove",
+   "x": 547,
+   "y": 355,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "I superstiti si rimettono in un piccolo villaggio a est del castello.",
+   "Cove è a est del castello di Lord British, poco oltre il Santuario della Compassione.",
+   "Dal castello camminate verso est per circa duecentoquaranta passi, restando alla stessa altezza: superato il Santuario della Compassione si arriva a Cove (547,355)."
+  ],
+  "fonte": "mappa/web/dati/luoghi.json (Cove 547,355; Santuario della Compassione 503,360); src/converse/A007_Geoffrey.u6s:23"
+ },
+ "prime_piste/feriti": {
+  "dove": {
+   "luogo": "Cove",
+   "x": 572,
+   "y": 364,
+   "z": 0,
+   "png": 124,
+   "ore": null
+  },
+  "indizi": [
+   "Nella casa dove si curano i feriti, uno dei soldati è in grado di parlare con voi.",
+   "A Cove, nella casa dell'infermiera Sasha, c'è Gertan, che guidava la spedizione: presentatevi a lui, oppure chiedete il nome a Sasha.",
+   "Nella casa di cura sul lato est di Cove parlate con Gertan e, quando vi chiede come vi chiamate, dite il nome del vostro Avatar; poi chiedetegli della battaglia, della magia e della pietra lunare. In alternativa chiedete «nome» all'infermiera Sasha (dalle 7 alle 22)."
+  ],
+  "fonte": "src/converse/B025_Gertan.u6s:5-14, 36-50; src/converse/B027_Sasha.u6s:11-15; mappa/web/dati/personaggi.json (Gertan 572,364; Sasha 571,363)"
+ },
+ "runa_onesta/chiave_cripta": {
+  "dove": {
+   "luogo": "Moonglow",
+   "x": 931,
+   "y": 540,
+   "z": 0,
+   "png": 40,
+   "ore": "dalle 9 alle 21"
+  },
+  "indizi": [
+   "Chi custodiva la runa riposa in una tomba chiusa: un suo parente ne ha la chiave.",
+   "Beyvin è sepolto nelle catacombe sotto Moonglow; davanti alla porta della sua cripta c'è una pergamena del cugino Manrel, il falegname di Moonglow, che ha la chiave.",
+   "Parlate con Manrel, nella parte sud-orientale di Moonglow: è nella sua bottega dalle 9 alle 11 e dalle 16 alle 21, alla Taverna della Bottiglia Blu dalle 11 alle 16 (verso 929,530); chiedetegli di Beyvin, della cripta o della chiave e rispondete sì a entrambe le domande. Vi darà la chiave e dei fiori da lasciare sulla tomba; se portate troppo peso, tornate più tardi."
+  ],
+  "fonte": "src/converse/A040_Manrel.u6s:54-56, 79-113; mappa/web/dati/oggetti_2.json (pergamena «Con affetto, dal cugino Manrel.» a 219,151,2: libri.json 46); src/converse/A041_Penumbra.u6s:35-46, 55-57"
+ },
+ "runa_onesta/cripta": {
+  "dove": {
+   "luogo": "Moonglow",
+   "x": 220,
+   "y": 148,
+   "z": 2,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "L'uomo onesto è sepolto sotto la città, in mezzo a molte altre tombe.",
+   "Le catacombe sotto Moonglow si raggiungono dall'edificio delle Cripte, a nord del Lycaeum, o da una scala nascosta in una casa a est del paese; la cripta di Beyvin è al secondo livello sotterraneo, dietro una porta con il suo nome.",
+   "Alle Cripte (868,347) la porta a vetri è sigillata dalla magia: apritela con Sblocco magico e scendete la scala a pioli. In alternativa, a Moonglow, la casa con la porta d'acciaio chiusa a chiave a 939,525 (servono grimaldelli) nasconde una porta segreta e, dietro alcuni barili, una scala a pioli (942,521). Al primo livello cercate la scala che scende al secondo (205,133); la cripta è la porta d'acciaio con l'insegna «La cripta di Beyvin» (219,150)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_2.json (insegna libro 17 a 220,150,2; porta 219,150,2); mappa/web/dati/oggetti_0.json (porta a vetri 867,346; scale a pioli 868,347 e 942,521; porta 939,525); ul6/LZOBJBLK (867,346 frame 15 = chiusa con la magia; 939,525 frame 11 qualità 0; porta segreta 941,523); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607, 1907-1910; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_02/unlock_magic.lua:7-9; src/converse/A041_Penumbra.u6s:43"
+ },
+ "runa_onesta/runa": {
+  "dove": {
+   "luogo": "Moonglow",
+   "x": 219,
+   "y": 147,
+   "z": 2,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il custode della runa la tiene ancora con sé, nella sua tomba.",
+   "La runa è fra le ossa di Beyvin, dentro la sua cripta: la porta si apre con la chiave di Manrel.",
+   "Aprite con la chiave di Manrel la porta della cripta di Beyvin (219,150, al secondo livello sotto Moonglow), entrate e frugate nel mucchio d'ossa (Usa, o Guarda stando accanto) a 219,147: insieme a una pepita d'oro e a una gemma c'è la Runa dell'Onestà."
+  ],
+  "fonte": "mappa/web/dati/oggetti_2.json (mucchio d'ossa a 219,147,2 con la runa 242); ul6/LZDNGBLK (porta 219,150,2 frame 9 qualità 12); src/converse/A040_Manrel.u6s:111-112 (chiave 64 qualità 12); src/converse/A041_Penumbra.u6s:55-57"
+ },
+ "runa_compassione/chiede_runa": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 290,
+   "y": 394,
+   "z": 0,
+   "png": 13,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "La runa della città è stata affidata a una giovanissima allieva di musica: chiedetele di mostrarvela.",
+   "Ariana, la bambina che studia al Conservatorio dei bardi di Britain, ha la Runa della Compassione: ditele il vostro nome e chiedetele della runa.",
+   "Al Conservatorio, a nord-ovest del centro di Britain (dalle 8 alle 19; dalle 19 alle 21 è alla Taverna del Cinghiale Blu), parlate con Ariana: ditele un nome, chiedete «runa» e rispondete sì alle sue due domande. Vi manderà a chiedere il permesso ai genitori."
+  ],
+  "fonte": "src/converse/A013_Ariana.u6s:8-15, 41-43, 81-105; mappa/web/dati/personaggi.json (agenda di Ariana)"
+ },
+ "runa_compassione/permesso": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 379,
+   "y": 406,
+   "z": 0,
+   "png": 15,
+   "ore": "dalle 8 all'una"
+  },
+  "indizi": [
+   "Una bambina non può prestare un tesoro senza il consenso di chi la cresce.",
+   "Anya, la madre di Ariana, gestisce la Taverna del Cinghiale Blu: chiedetele il permesso di prendere in prestito la runa.",
+   "Alla Taverna del Cinghiale Blu, nella parte orientale di Britain, parlate con Anya mentre lavora (dalle 8 all'una di notte; nella sua ora libera non dà retta) e chiedete della runa o del permesso: ve lo concede."
+  ],
+  "fonte": "src/converse/A015_Anya.u6s:9-15, 78-89, 146-151; src/converse/A013_Ariana.u6s:101-103; mappa/web/dati/personaggi.json (agenda di Anya)"
+ },
+ "runa_compassione/runa": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 290,
+   "y": 394,
+   "z": 0,
+   "png": 13,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Con il consenso dei genitori, tornate dalla piccola custode.",
+   "Tornate da Ariana e ditele che avete il permesso: vi consegnerà la runa.",
+   "Ritrovate Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21): alla domanda sul permesso rispondete sì e vi darà la Runa della Compassione. Se mentite, senza aver parlato con Anya, la runa arriva lo stesso ma perdete karma; se portate troppo peso, alleggeritevi prima."
+  ],
+  "fonte": "src/converse/A013_Ariana.u6s:106-122; mappa/web/dati/personaggi.json (agenda di Ariana)"
+ },
+ "runa_valore/nomaan": {
+  "dove": {
+   "luogo": "Jhelom",
+   "x": 131,
+   "y": 907,
+   "z": 0,
+   "png": 44,
+   "ore": "dalle 6 alle 20"
+  },
+  "indizi": [
+   "In città, chi vinse la runa in un torneo ha una storia da raccontare.",
+   "Nomaan, l'armaiolo di Jhelom, vinse la Runa del Valore al torneo di Lord Zellivan: parlategli.",
+   "Parlate con Nomaan nella sua armeria, nella parte sud-occidentale di Jhelom (dalle 6 alle 18; dalle 18 alle 20 è alla Spada e Barile, poi fa a botte e non parla): ditegli il vostro nome, poi chiedete della runa, della storia, del ratto e del buco."
+  ],
+  "fonte": "src/converse/A044_Nomaan.u6s:8-23, 77-112; mappa/web/dati/personaggi.json (agenda di Nomaan)"
+ },
+ "runa_valore/sherry": {
+  "dove": {
+   "luogo": "Jhelom",
+   "x": 160,
+   "y": 875,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Dove non passa una persona passa un animaletto: alla corte di Lord British ce n'è uno che parla.",
+   "Lyssandra, la ragazzina che serve alla Spada e Barile, pensa che una topolina possa riprendere la runa: Sherry, l'amica di Lord British, gira per il castello e vi segue in cambio di formaggio.",
+   "Prendete del formaggio (ce n'è nella sala da pranzo del castello), trovate Sherry e offriteglielo; poi chiedetele aiuto («aiuto», «unisciti») e rispondete sì: si unirà alla compagnia, se c'è posto. Portatela a Jhelom."
+  ],
+  "fonte": "src/converse/A048_Lyssandra.u6s:47-60, 95-105; src/converse/A009_Sherry.u6s:57-65, 99-152; mappa/web/dati/oggetti_0.json (formaggio a 315,366,0 e 320,351,0)"
+ },
+ "runa_valore/runa": {
+  "dove": {
+   "luogo": "Jhelom",
+   "x": 157,
+   "y": 843,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il ratto ha portato la runa in un buco della taverna: solo qualcuno piccolo come lui può seguirla.",
+   "Alla Spada e Barile la tana di topo è nella parete nord, dove il pavimento incontra il muro: mandateci Sherry da sola.",
+   "Nella taverna Spada e Barile, a nord di Jhelom, avvicinatevi alla tana di topo nella parete nord (156,844), prendete il comando della sola Sherry (il tasto con il suo numero nella compagnia), fatela entrare nella tana e prendete la Runa del Valore (157,843); lì c'è anche un anello. Riportatela fuori e premete 0 per tornare a guidare tutta la compagnia."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (tana di topo 156,844; Runa del Valore 157,843; anello 156,842); scummvm-it/engines/ultima/nuvie/actors/u6_actor.cpp:617-622; scummvm-it/engines/ultima/nuvie/metaengine.cpp:85, 139-147; src/converse/A048_Lyssandra.u6s:51-55"
+ },
+ "runa_giustizia/lenora": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 220,
+   "y": 167,
+   "z": 0,
+   "png": 59,
+   "ore": null
+  },
+  "indizi": [
+   "In città la giustizia la amministra chi la governa: presentatevi.",
+   "Lenora, Sindaco di Yew, siede nella Sala della Giustizia: parlatele.",
+   "Parlate con Lenora nella Sala della Giustizia, nella parte occidentale di Yew: ci siede dalle 8 alle 17, dalle 17 alle 19 è a cena e poi resta nei paraggi, e non dorme mai. Chiedetele della runa e del ladro."
+  ],
+  "fonte": "src/converse/A059_Lenora.u6s:7-20, 44-53; mappa/web/dati/personaggi.json (agenda di Lenora)"
+ },
+ "runa_giustizia/lettera": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 220,
+   "y": 167,
+   "z": 0,
+   "png": 59,
+   "ore": null
+  },
+  "indizi": [
+   "Il carceriere non lascia passare nessuno senza un'autorizzazione scritta.",
+   "Chiedete a Lenora una lettera di permesso per parlare con il ladro.",
+   "Dite a Lenora «lettera» (o «permesso») e rispondete sì quando vi chiede se avete davvero bisogno di parlare con il ladro: scriverà subito la lettera per il carceriere."
+  ],
+  "fonte": "src/converse/A059_Lenora.u6s:60-65, 122-129"
+ },
+ "runa_giustizia/chiave": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 235,
+   "y": 184,
+   "z": 0,
+   "png": 61,
+   "ore": "dalle 5 alle 23"
+  },
+  "indizi": [
+   "Con l'autorizzazione in mano, il carceriere non può più dire di no.",
+   "Mostrate la lettera di Lenora a Pridgarm, il carceriere: vi presterà la chiave della cella d'isolamento.",
+   "Nella prigione, nella parte sud di Yew, parlate con Pridgarm (dalle 5 alle 23) e dite «permesso» o «lettera»: rispondete sì quando vi chiede se l'avete e, in cambio della lettera, vi darà la chiave. Il prestito vi costa un po' di karma, che ritorna quando la restituite."
+  ],
+  "fonte": "src/converse/A061_Pridgarm.u6s:57-59, 102-120; mappa/web/dati/personaggi.json (agenda di Pridgarm)"
+ },
+ "runa_giustizia/ladro": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 243,
+   "y": 186,
+   "z": 0,
+   "png": 60,
+   "ore": "dalle 6 alle 23"
+  },
+  "indizi": [
+   "Il ladro è chiuso in isolamento: con la chiave potrete arrivare abbastanza vicino da parlargli.",
+   "Con la chiave di Pridgarm aprite l'isolamento e parlate con Boskin, il ladro della runa.",
+   "Nella prigione aprite con la chiave la porta a est della sala del carceriere (241,182): Boskin è nella cella a sud, e gli si parla attraverso la feritoia accanto alla porta della cella (dalle 6 alle 23). Rispondete qualcosa al suo «Chi è?»: vi riconoscerà."
+  ],
+  "fonte": "src/converse/A060_Boskin.u6s:24-38; mappa/web/dati/oggetti_0.json (porte 241,182 e 243,185); ul6/LZOBJBLK (porta 241,182 frame 11 qualità 11; feritoia, tessera 194, a 244,185); mappa/web/dati/personaggi.json (agenda di Boskin)"
+ },
+ "runa_giustizia/runa": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 237,
+   "y": 156,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il ladro sa dove ha nascosto la runa: smascherarlo funziona meglio che fargli promesse.",
+   "Boskin ha nascosto la runa all'Agnello Sgozzato, la locanda di Yew, sotto una pianta in vaso.",
+   "Chiedete a Boskin della runa, poi ditegli che mente («bugia»): ammetterà di non avere figli e vi chiederà di portare via la runa; rispondete sì e vi dirà il nascondiglio. Promettergli la libertà funziona lo stesso, ma è una bugia e costa karma. All'Agnello Sgozzato, a nord del centro di Yew, spostate la pianta in vaso vicino all'ingresso (237,156): sotto c'è la Runa della Giustizia."
+  ],
+  "fonte": "src/converse/A060_Boskin.u6s:50-53, 68-83, 105-145; mappa/web/dati/oggetti_0.json (pianta e Runa della Giustizia a 237,156,0)"
+ },
+ "runa_giustizia/chiave_resa": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 235,
+   "y": 184,
+   "z": 0,
+   "png": 61,
+   "ore": "dalle 5 alle 23"
+  },
+  "indizi": [
+   "Ciò che vi è stato prestato va reso a chi ve l'ha affidato.",
+   "Riportate la chiave della cella a Pridgarm, il carceriere di Yew.",
+   "Tornate da Pridgarm (dalle 5 alle 23) con la chiave nella compagnia: quando vi chiede se avete finito, rispondete sì. Si riprende la chiave e il karma sale di 7, più di quanto era sceso con il prestito."
+  ],
+  "fonte": "src/converse/A061_Pridgarm.u6s:7-31, 116-118"
+ },
+ "runa_sacrificio/domanda": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 619,
+   "y": 85,
+   "z": 0,
+   "png": 64,
+   "ore": "dalle 7 alle 21"
+  },
+  "indizi": [
+   "Il maestro della gilda della città vi chiederà aiuto con una domanda di alchimia: la risposta è nel manuale.",
+   "Selganor, maestro della gilda degli artigiani di Minoc, vi farà una domanda sui reagenti per conto del nipote: rispondete con il Compendio alla mano.",
+   "Parlate con Selganor nella sala della gilda a Minoc (dalle 7 alle 18; dalle 18 alle 21 è a casa sua, verso 588,70); le domande possibili sono quattro. La forchetta per la mandragora è d'«argento»; della belladonna si usa il «cappello»; la cenere sulfurea viene dai «vulcani»; le perle nere servono alla «cinetica». Sono anche nella pagina Manuale del sito, alla voce «Domande del Compendio»."
+  ],
+  "fonte": "src/converse/A064_Selganor.u6s:7-8, 174-257; mappa/web/dati/manuale.json (quiz); mappa/web/dati/personaggi.json (agenda di Selganor)"
+ },
+ "runa_sacrificio/requisiti": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 619,
+   "y": 85,
+   "z": 0,
+   "png": 64,
+   "ore": "dalle 7 alle 21"
+  },
+  "indizi": [
+   "La runa la presta solo a chi fa parte di una certa associazione di mestiere: chiedete come entrarci.",
+   "Chiedete a Selganor della gilda: vi spiegherà le due prove per entrare.",
+   "Dopo la domanda di alchimia chiedete a Selganor della runa e poi della «gilda» (o «entrare»): serve un flauto di Pan costruito con l'aiuto di Julia e la melodia «Pietre», che vi suonerà Gwenno."
+  ],
+  "fonte": "src/converse/A064_Selganor.u6s:49-71"
+ },
+ "runa_sacrificio/tronco": {
+  "dove": {
+   "luogo": "Lumberjack (Yew)",
+   "x": 178,
+   "y": 146,
+   "z": 0,
+   "png": 54,
+   "ore": "dalle 12 alle 19"
+  },
+  "indizi": [
+   "Il legno migliore di Britannia cresce nei boschi di una città del nord-ovest: lì un boscaiolo vende tronchi appena tagliati.",
+   "Ben, il taglialegna dei boschi a ovest di Yew, vende tronchi di tasso appena tagliati per 5 monete d'oro.",
+   "Da Yew andate a ovest nella foresta e poi cercate un varco verso nord, come spiega Lenora. Trovate Ben mentre lavora nel bosco (dalle 12 alle 19, vicino a 178,146): se entrate in casa sua quando c'è, vi caccia. Dite «tronco» (o «legna»), rispondete sì e pagate 5 monete d'oro; chi lo prende deve poterne portare il peso."
+  ],
+  "fonte": "src/converse/A054_Ben.u6s:7-18, 93-96, 124-190; src/converse/A059_Lenora.u6s:32-35; mappa/web/dati/personaggi.json (agenda di Ben)"
+ },
+ "runa_sacrificio/asse": {
+  "dove": {
+   "luogo": "Saw Mill (Minoc)",
+   "x": 678,
+   "y": 99,
+   "z": 0,
+   "png": 69,
+   "ore": "dalle 8 alle 14 e dalle 16 alle 19"
+  },
+  "indizi": [
+   "Un tronco grezzo non basta: va ridotto in un'asse da chi ha la macchina adatta.",
+   "Portate il tronco di tasso ad Aaron, alla segheria a est di Minoc: per 5 monete d'oro ne farà un'asse.",
+   "Alla segheria a est di Minoc parlate con Aaron mentre la bottega è aperta (dalle 8 alle 14 e dalle 16 alle 19), con il tronco nella compagnia: dite «tronco» (o «asse»), rispondete sì e pagate 5 monete d'oro."
+  ],
+  "fonte": "src/converse/A069_Aaron.u6s:34-52, 63-79; mappa/web/dati/personaggi.json (agenda di Aaron); mappa/web/dati/luoghi.json (Segheria)"
+ },
+ "runa_sacrificio/flauto": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 635,
+   "y": 77,
+   "z": 0,
+   "png": 67,
+   "ore": "dalle 8 alle 20"
+  },
+  "indizi": [
+   "Con il legno giusto, l'artigiana degli strumenti vi costruirà ciò che serve.",
+   "Portate l'asse di tasso a Julia, che fabbrica gli strumenti della gilda a Minoc: vi farà il flauto di Pan.",
+   "Parlate con Julia, che abita di fronte alla sala della gilda (a casa dalle 8 alle 14 e dalle 17 alle 20, nella gilda dalle 14 alle 17), con l'asse nella compagnia: dite «asse» (se vi conosce già ve lo chiede lei), rispondete sì e intaglierà il flauto di Pan."
+  ],
+  "fonte": "src/converse/A067_Julia.u6s:26-40, 75-92, 194-238; src/converse/A064_Selganor.u6s:75-84; mappa/web/dati/personaggi.json (agenda di Julia)"
+ },
+ "runa_sacrificio/gilda": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 619,
+   "y": 85,
+   "z": 0,
+   "png": 64,
+   "ore": "dalle 7 alle 21"
+  },
+  "indizi": [
+   "Con lo strumento in mano manca solo la musica: qualcuno in città conosce la melodia richiesta.",
+   "Gwenno, la musicista di Minoc, vi insegna «Pietre» in notazione numerica; poi tornate da Selganor con il flauto.",
+   "Chiedete a Gwenno di «Pietre» (dalle 10 alle 16 gira per Minoc, dalle 16 alle 21 suona nella sala della gilda): la melodia è 678987 8767653. Con il flauto di Pan nella compagnia dite a Selganor «flauto», rispondete sì e, quando chiede le note, scrivete 678987 8767653."
+  ],
+  "fonte": "src/converse/A066_Gwenno.u6s:84-91; src/converse/A064_Selganor.u6s:72-74, 130-168; mappa/web/dati/personaggi.json (agenda di Gwenno)"
+ },
+ "runa_sacrificio/runa": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 619,
+   "y": 85,
+   "z": 0,
+   "png": 64,
+   "ore": "dalle 7 alle 21"
+  },
+  "indizi": [
+   "Chi entra nella gilda riceve subito il tesoro che essa custodisce.",
+   "Selganor vi consegna la Runa del Sacrificio nel momento stesso in cui vi accoglie nella gilda.",
+   "Con il flauto di Pan nella compagnia dite a Selganor «flauto», rispondete sì e scrivete le note della melodia «Pietre» (678987 8767653): vi accoglierà nella gilda e vi presterà la Runa del Sacrificio."
+  ],
+  "fonte": "src/converse/A064_Selganor.u6s:72-74, 130-168"
+ },
+ "runa_onore/piedistallo": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 411,
+   "y": 739,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "In questa città la runa non è nascosta: è esposta dove tutti possono vederla.",
+   "La Runa dell'Onore riposa su un piedistallo al centro di Trinsic, senza guardie.",
+   "Andate al centro di Trinsic (411,739): il piedistallo con la runa è lì. Lord Whitsaber, il sindaco, ve lo conferma se gli chiedete della runa."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (Runa dell'Onore a 411,739,0); src/converse/A076_Whitsaber.u6s:61-68, 106-119"
+ },
+ "runa_onore/runa": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 411,
+   "y": 739,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Nessuno la sorveglia: la città si fida dell'onore di chi la prende.",
+   "Prendete la runa dal piedistallo: a Trinsic nessuno lo considera un furto.",
+   "Al centro di Trinsic prendete (Prendi) la Runa dell'Onore dal piedistallo: si può prendere liberamente, senza perdere karma. Secondo Lord Whitsaber, la cosa onorevole è restituirla quando non vi servirà più: riportatela a lui e chiedetegli della runa, la terrà in casa pronta per voi."
+  ],
+  "fonte": "ul6/LZOBJBLK (runa 247 a 411,739,0, stato 1 = si può prendere); src/converse/A076_Whitsaber.u6s:110-118; mod/converse/A076_Whitsaber.u6s:161-215 (F6.1: la riporta e la ripresta)"
+ },
+ "runa_spiritualita/marney": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 83,
+   "y": 492,
+   "z": 0,
+   "png": 89,
+   "ore": "dalle 8 alle 20"
+  },
+  "indizi": [
+   "Il custode della runa è morto, ma sua figlia vive ancora in paese.",
+   "Marney, la figlia di Quenton, abita a Skara Brae e si occupa del molo: andate a trovarla.",
+   "Parlate con Marney a casa sua, nella parte nord di Skara Brae (dalle 8 alle 20): basta presentarsi. Poi chiedetele della runa, del suo nome («Marney») e della poesia."
+  ],
+  "fonte": "src/converse/A089_Marney.u6s:5-14, 23-32, 41-57, 83-88; mappa/web/dati/personaggi.json (agenda di Marney)"
+ },
+ "runa_spiritualita/runa": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 81,
+   "y": 493,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "La poesia scritta dalla madre parla di un nascondiglio fatto di promesse.",
+   "La seconda strofa della poesia nel medaglione di Marney parla di un cesto: Marney ne tiene uno nella cassa del corredo, in casa.",
+   "Chiedete a Marney del suo nome («Marney»), poi della «poesia» e del «cesto»: vi dirà di cercare nella cassa del corredo. Aprite il forziere nella sua casa (81,493): dentro, insieme al cesto, c'è la Runa della Spiritualità."
+  ],
+  "fonte": "src/converse/A089_Marney.u6s:41-70; mappa/web/dati/oggetti_0.json (forziere a 81,493,0 con cesto e Runa della Spiritualità)"
+ },
+ "runa_umilta/magincia": {
+  "dove": {
+   "luogo": "New Magincia",
+   "x": 739,
+   "y": 683,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "La città dell'umiltà sorge su un'isola: a piedi non ci si arriva.",
+   "New Magincia si raggiunge per mare oppure con la Sfera delle Lune.",
+   "Usate la Sfera delle Lune e posatela due passi a ovest di voi: il portale rosso vi porta a New Magincia (739,699). In alternativa ci si arriva in nave."
+  ],
+  "fonte": "mappa/web/dati/luoghi.json (New Magincia); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:110 (red_moongate_tbl[11] = 739,699,0), 1223-1236"
+ },
+ "runa_umilta/runa": {
+  "dove": {
+   "luogo": "New Magincia",
+   "x": 731,
+   "y": 679,
+   "z": 0,
+   "png": 92,
+   "ore": "dalle 7 alle 20"
+  },
+  "indizi": [
+   "Il signore della città vuole sapere chi è il più umile: chi lo è davvero non se ne vanta.",
+   "Lord Antonio darà la runa a chi gli dirà il nome della persona più umile di New Magincia. Secondo lui il più umile conosce il mantra della virtù; diffidate di chi si proclama tale e ascoltate chi lo nega.",
+   "Parlate con Lord Antonio (dalle 7 alle 20, poco a ovest del centro; dalle 12 alle 14 è a tavola, verso 737,692): chiedete della runa, rispondete sì e dite «Conor» (o «Starfalcon»), il pescatore. Non tirate a indovinare: una risposta sbagliata costa karma e chiude il discorso."
+  ],
+  "fonte": "src/converse/A092_Antonio.u6s:49-64, 93-113; src/converse/A094_Conor.u6s:20, 55-62; mappa/web/dati/personaggi.json (agenda di Antonio)"
+ },
+ "santuari/santuario_0": {
+  "dove": {
+   "luogo": "Honesty",
+   "x": 935,
+   "y": 263,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario dell'Onestà è nel nord-est di Britannia. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onestà accanto ad esso e pronunciando il mantra: il mantra ve lo rivela Penumbra, l'indovina di Moonglow, per cinque monete d'oro. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onestà e scrivete «ahm». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «ahm»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B093_Honesty.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 101 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 192 e campo di forza 51 a 935,263,0); src/converse/A041_Penumbra.u6s:71-99"
+ },
+ "santuari/santuario_1": {
+  "dove": {
+   "luogo": "Compassion",
+   "x": 503,
+   "y": 359,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario della Compassione è poco a ovest di Cove. Il campo di forza dei gargoyle si dissolve usando la Runa della Compassione accanto ad esso e pronunciando il mantra: il mantra ve lo dice Nan, al Conservatorio di Britain. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa della Compassione e scrivete «mu». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «mu»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B094_Compassion.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 103 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 193 e campo di forza 51 a 503,359,0); traduzione/dialoghi.po:2691 (A012_Nan)"
+ },
+ "santuari/santuario_2": {
+  "dove": {
+   "luogo": "Valor",
+   "x": 159,
+   "y": 943,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario del Valore è a sud di Jhelom. Il campo di forza dei gargoyle si dissolve usando la Runa del Valore accanto ad esso e pronunciando il mantra: il mantra è nella canzone che Culham canta alla Spada e Barile di Jhelom. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest di voi), mettetevi accanto al campo di forza, usate la Runa del Valore e scrivete «ra». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «ra»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B095_Valor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 109 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 194 e campo di forza 51 a 159,943,0); traduzione/dialoghi.po:12420 (A049_Culham)"
+ },
+ "santuari/santuario_3": {
+  "dove": {
+   "luogo": "Justice",
+   "x": 295,
+   "y": 39,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario della Giustizia è a nord-est di Yew. Il campo di forza dei gargoyle si dissolve usando la Runa della Giustizia accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lenora, Sindaco di Yew, se le ammettete di non conoscerlo. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Giustizia e scrivete «beh». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «beh»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B096_Justice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 119 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 195 e campo di forza 51 a 295,39,0); src/converse/A059_Lenora.u6s:54-59, 103-120"
+ },
+ "santuari/santuario_4": {
+  "dove": {
+   "luogo": "Sacrifice",
+   "x": 831,
+   "y": 167,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario del Sacrificio è a est di Minoc. Il campo di forza dei gargoyle si dissolve usando la Runa del Sacrificio accanto ad esso e pronunciando il mantra: il mantra ve lo dice Tara, a Minoc. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa del Sacrificio e scrivete «cah». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «cah»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B097_Sacrifice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 123 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 196 e campo di forza 51 a 831,167,0); traduzione/dialoghi.po:17030 (A065_Tara)"
+ },
+ "santuari/santuario_5": {
+  "dove": {
+   "luogo": "Honor",
+   "x": 327,
+   "y": 823,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario dell'Onore è a sud-ovest di Trinsic. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onore accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lord Whitsaber, a Trinsic. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onore e scrivete «summ». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «summ»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B098_Honor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 121 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 197 e campo di forza 51 a 327,823,0); src/converse/A076_Whitsaber.u6s:69-74"
+ },
+ "santuari/santuario_6": {
+  "dove": {
+   "luogo": "Spirituality",
+   "x": 23,
+   "y": 23,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario della Spiritualità è sotto terra, raggiungibile solo attraverso i portali. Il campo di forza dei gargoyle si dissolve usando la Runa della Spiritualità accanto ad esso e pronunciando il mantra: il mantra nessuno ve lo dice chiaramente, ma è una delle sillabe che la piccola Ariana confonde con quello della Compassione. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Spiritualità e scrivete «om». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «om»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B099_Spirituality.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 115 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 198 e campo di forza 51 a 23,23,1); src/converse/A013_Ariana.u6s:37-39"
+ },
+ "santuari/santuario_7": {
+  "dove": {
+   "luogo": "Humility",
+   "x": 919,
+   "y": 935,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Al santuario servono la runa della sua virtù e la parola giusta: prima per aprirvi il passaggio, poi per meditare.",
+   "Il Santuario dell'Umiltà è nell'estremo sud-est, vicino all'ingresso di Hythloth. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Umiltà accanto ad esso e pronunciando il mantra: il mantra ve lo dice Conor, il pescatore di New Magincia. Poi si medita parlando all'altare.",
+   "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Umiltà e scrivete «lum». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «lum»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
+  ],
+  "fonte": "src/converse/B100_Humility.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 105 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 199 e campo di forza 51 a 919,935,0); src/converse/A094_Conor.u6s:59-61"
+ },
+ "pietre_lunari/pietra_0": {
+  "dove": {
+   "luogo": "Honesty",
+   "x": 935,
+   "y": 263,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario dell'Onestà, sotto il campo di forza: dissolto il campo con la Runa dell'Onestà e il mantra, potete prenderla.",
+   "Al Santuario dell'Onestà (con la Sfera delle Lune posata un passo a ovest e due a nord di voi) mettetevi accanto al campo di forza, usate la Runa dell'Onestà e scrivete «ahm»; poi prendete (Prendi) la pietra lunare dall'altare (935,263). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 935,263,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 101 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_1": {
+  "dove": {
+   "luogo": "Compassion",
+   "x": 503,
+   "y": 359,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario della Compassione, sotto il campo di forza: dissolto il campo con la Runa della Compassione e il mantra, potete prenderla.",
+   "Al Santuario della Compassione (con la Sfera delle Lune posata un passo a est e due a nord di voi) mettetevi accanto al campo di forza, usate la Runa della Compassione e scrivete «mu»; poi prendete (Prendi) la pietra lunare dall'altare (503,359). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 503,359,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 103 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_2": {
+  "dove": {
+   "luogo": "Valor",
+   "x": 159,
+   "y": 943,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario del Valore, sotto il campo di forza: dissolto il campo con la Runa del Valore e il mantra, potete prenderla.",
+   "Al Santuario del Valore (con la Sfera delle Lune posata tre passi a ovest di voi) mettetevi accanto al campo di forza, usate la Runa del Valore e scrivete «ra»; poi prendete (Prendi) la pietra lunare dall'altare (159,943). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 159,943,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 109 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_3": {
+  "dove": {
+   "luogo": "Justice",
+   "x": 295,
+   "y": 39,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario della Giustizia, sotto il campo di forza: dissolto il campo con la Runa della Giustizia e il mantra, potete prenderla.",
+   "Al Santuario della Giustizia (con la Sfera delle Lune posata tre passi a ovest e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa della Giustizia e scrivete «beh»; poi prendete (Prendi) la pietra lunare dall'altare (295,39). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 295,39,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 119 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_4": {
+  "dove": {
+   "luogo": "Sacrifice",
+   "x": 831,
+   "y": 167,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario del Sacrificio, sotto il campo di forza: dissolto il campo con la Runa del Sacrificio e il mantra, potete prenderla.",
+   "Al Santuario del Sacrificio (con la Sfera delle Lune posata un passo a est e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa del Sacrificio e scrivete «cah»; poi prendete (Prendi) la pietra lunare dall'altare (831,167). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 831,167,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 123 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_5": {
+  "dove": {
+   "luogo": "Honor",
+   "x": 327,
+   "y": 823,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario dell'Onore, sotto il campo di forza: dissolto il campo con la Runa dell'Onore e il mantra, potete prenderla.",
+   "Al Santuario dell'Onore (con la Sfera delle Lune posata un passo a ovest e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa dell'Onore e scrivete «summ»; poi prendete (Prendi) la pietra lunare dall'altare (327,823). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 327,823,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 121 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_6": {
+  "dove": {
+   "luogo": "Spirituality",
+   "x": 23,
+   "y": 23,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario della Spiritualità, sotto il campo di forza: dissolto il campo con la Runa della Spiritualità e il mantra, potete prenderla.",
+   "Al Santuario della Spiritualità (con la Sfera delle Lune posata due passi a ovest e uno a sud di voi) mettetevi accanto al campo di forza, usate la Runa della Spiritualità e scrivete «om»; poi prendete (Prendi) la pietra lunare dall'altare (23,23). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (pietra lunare 73 a 23,23,1); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 115 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "pietre_lunari/pietra_7": {
+  "dove": {
+   "luogo": "Humility",
+   "x": 919,
+   "y": 935,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sull'altare del santuario brilla una pietra che si può portare via.",
+   "La pietra lunare è sull'altare del Santuario dell'Umiltà, sotto il campo di forza: dissolto il campo con la Runa dell'Umiltà e il mantra, potete prenderla.",
+   "Al Santuario dell'Umiltà (con la Sfera delle Lune posata due passi a ovest e uno a nord di voi) mettetevi accanto al campo di forza, usate la Runa dell'Umiltà e scrivete «lum»; poi prendete (Prendi) la pietra lunare dall'altare (919,935). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 919,935,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 105 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+ },
+ "libro_profezie/esame": {
+  "dove": {
+   "luogo": "Library",
+   "x": 886,
+   "y": 444,
+   "z": 0,
+   "png": 33,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "La studiosa del Lycaeum aiuta solo chi conosce le arti magiche: vi metterà alla prova.",
+   "Mariah, nella biblioteca del Lycaeum, vi chiederà il significato di una sillaba magica: la risposta è nel Compendio.",
+   "Parlate con Mariah nella biblioteca (dalle 8 alle 15; dalle 15 alle 19 gira per la sala d'ingresso, a nord, e dalle 19 alle 21 è a casa sua, verso 914,413). Le sillabe possibili: Zu = «sonno», Quas = «illusione», Hur = «vento», Jux = «pericolo», Ort = «magia». Le trovate anche nella pagina Manuale del sito, alla voce «Domande del Compendio»."
+  ],
+  "fonte": "src/converse/A033_Mariah.u6s:5-7, 91-183; mappa/web/dati/manuale.json (quiz); mappa/web/dati/personaggi.json (agenda di Mariah)"
+ },
+ "libro_profezie/prima_lettura": {
+  "dove": {
+   "luogo": "Library",
+   "x": 886,
+   "y": 444,
+   "z": 0,
+   "png": 33,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Portate il libro misterioso a chi studia le lingue antiche.",
+   "Con il libro di Iolo nella compagnia, chiedete a Mariah del libro: ne riconoscerà la scrittura.",
+   "Superata la prova, con Iolo (che ha il libro) nella compagnia dite a Mariah «libro»: lo esaminerà, lo riconoscerà come il Libro delle Profezie e vi parlerà del frammento di tavola d'argento che tiene nel suo studio."
+  ],
+  "fonte": "src/converse/A033_Mariah.u6s:37-48, 81-87; src/converse/A006_Nystul.u6s:15-40"
+ },
+ "libro_profezie/frammento": {
+  "dove": {
+   "luogo": "Library",
+   "x": 897,
+   "y": 443,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "La studiosa possiede già un pezzo della chiave per tradurre il libro: è nella stanza accanto.",
+   "Il frammento di tavola d'argento di Mariah è nel suo studio, dentro la biblioteca: potete prenderlo.",
+   "Nella biblioteca del Lycaeum entrate nello studio a est della sala dove siede Mariah e prendete il frammento d'argento dal tavolo (897,443): si può prendere senza rubare. Mariah stessa vi manda a prenderlo quando avete l'altra metà della tavola."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (frammento d'argento a 897,443,0); ul6/LZOBJBLK (stato 1 = si può prendere); src/converse/A033_Mariah.u6s:76-78"
+ },
+ "libro_profezie/traduzione": {
+  "dove": {
+   "luogo": "Library",
+   "x": 886,
+   "y": 444,
+   "z": 0,
+   "png": 33,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Per tradurre il libro servono entrambe le metà della tavola d'argento: l'altra è finita in mani di pirati.",
+   "La metà più grande della tavola la rubarono agli zingari i pirati del Capitano Hawkins: è nel suo tesoro sepolto (vedi «La mappa strappata»). Gli zingari, che la portavano a Mariah, ne sanno di più.",
+   "Recuperate la tavola d'argento dal tesoro di Hawkins, prendete il frammento d'argento nello studio di Mariah e tornate in biblioteca con i due pezzi e il Libro delle Profezie nella compagnia: dite a Mariah «libro» (o «tavola») e vi leggerà la profezia."
+  ],
+  "fonte": "src/converse/A033_Mariah.u6s:37-55, 65-80, 88-90; src/converse/B034_Zoltan.u6s:171; src/converse/B017_Homer.u6s:77; mappa/web/dati/oggetti_4.json (tavola d'argento a 155,213,4)"
+ },
+ "libro_profezie/sin_vraal": {
+  "dove": {
+   "luogo": null,
+   "x": 811,
+   "y": 241,
+   "z": 0,
+   "png": 141,
+   "ore": "dalle 9 alle 19"
+  },
+  "indizi": [
+   "Dopo la traduzione, la studiosa vi indica un esule che conosce sia la vostra lingua sia quella degli invasori.",
+   "Sin'Vraal, un gargoyle che non sa volare ed è fuggito dal suo popolo, vive in una capanna nella regione arida a sud del Santuario del Sacrificio.",
+   "Andate alla capanna di Sin'Vraal, una settantina di passi a sud del Santuario del Sacrificio (811,241; dalle 9 alle 19, poi dorme), e chiedetegli il nome: risponde nella vostra lingua e vi parlerà della profezia e del sacrificio."
+  ],
+  "fonte": "src/converse/A033_Mariah.u6s:89; src/converse/B042_Sin_Vraal.u6s:6-14, 37-56; mappa/web/dati/personaggi.json (agenda di Sin'Vraal); mappa/web/dati/luoghi.json (Santuario del Sacrificio)"
+ },
+ "cubo_ciclopi/papa": {
+  "dove": {
+   "luogo": "Stonegate",
+   "x": 615,
+   "y": 296,
+   "z": 0,
+   "png": 143,
+   "ore": "dalle 7 alle 19"
+  },
+  "indizi": [
+   "Nel vecchio castello fra le montagne vive una famiglia insolita: presentatevi al capofamiglia.",
+   "Papà, il ciclope di Stonegate, è il padrone di casa: parlategli.",
+   "Raggiungete Stonegate, fra le montagne a nord-est di Cove (ci si arriva a piedi), e parlate con Papà, il ciclope maschio, nel castello (dalle 7 alle 19): basta il suo primo «Chi tu?». Chiedetegli poi della cantina, della chiave e del blocco nero."
+  ],
+  "fonte": "src/converse/B044_Papa.u6s:23-36, 60-76; mappa/web/dati/personaggi.json (agenda di Papà); mappa/web/dati/luoghi.json (Stonegate)"
+ },
+ "cubo_ciclopi/pesce": {
+  "dove": {
+   "luogo": "Stonegate",
+   "x": 607,
+   "y": 291,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il ciclope adora un cibo che si procura con pazienza, vicino all'acqua.",
+   "Papà vuole un pesce: usate una canna da pesca stando accanto all'acqua.",
+   "Nel castello di Stonegate c'è una canna da pesca (607,291): prendetela, uscite verso nord fino all'acqua (a una quarantina di passi, vicino a 610,255) e usatela stando sulla riva, più volte: un pesce abbocca circa una volta su cinque."
+  ],
+  "fonte": "src/converse/B044_Papa.u6s:96-105; mappa/web/dati/oggetti_0.json (canna da pesca a 607,291,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1276-1317"
+ },
+ "cubo_ciclopi/chiave": {
+  "dove": {
+   "luogo": "Stonegate",
+   "x": 615,
+   "y": 296,
+   "z": 0,
+   "png": 143,
+   "ore": "dalle 7 alle 19"
+  },
+  "indizi": [
+   "Uno scambio di cibo apre la porta di sotto.",
+   "Portate il pesce a Papà: vi darà la chiave arrugginita della cantina.",
+   "Con il pesce nella compagnia parlate con Papà: alla domanda «Tu portare pesce?» rispondete sì e vi darà una grossa chiave arrugginita."
+  ],
+  "fonte": "src/converse/B044_Papa.u6s:7-34, 111-130"
+ },
+ "cubo_ciclopi/cubo": {
+  "dove": {
+   "luogo": "Stonegate",
+   "x": 147,
+   "y": 57,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il blocco nero è in fondo, molto in fondo, e ben protetto.",
+   "La cantina dei ciclopi scende per quattro livelli sotto Stonegate: servono la chiave di Papà, una leva, un congegno, due porte segrete e un incantesimo per i campi che circondano il blocco.",
+   "Nel castello cercate la porta segreta (607,286) che chiude la scala a pioli centrale e scendete: al primo livello azionate la leva a est (152,71) e risalite. Scendete poi dalla scala a nord-est (609,285), passate la saracinesca ora aperta e scendete livello dopo livello fino al quarto. Lì il congegno a 151,69 spegne i campi elettrici della stanza a ovest; nella sua parete nord c'è una porta segreta (147,64), poi un campo velenoso e la porta d'acciaio che si apre con la chiave arrugginita (147,62). Il Cubo del Vortice è su un altare circondato da campi protettivi: dissolvetene uno con Dissolvi campo e prendete il Cubo (147,57)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (Cubo a 147,57,4; campi 319, 318 e 175; congegno 174 a 151,69,4); ul6/LZOBJBLK e ul6/LZDNGBLK (porte segrete 607,286,0 e 147,64,4; porta 147,62,4 qualità 13; leva 268 qualità 12 a 152,71,1 e saracinesca a 155,70,1; congegno e campi elettrici qualità 105); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607, 651-700; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_03/dispel_field.lua:1-19; src/converse/B045_Mama.u6s:43-45"
+ },
+ "terra_gargoyle/capitano_john": {
+  "dove": {
+   "luogo": "Hythloth",
+   "x": 229,
+   "y": 239,
+   "z": 4,
+   "png": 183,
+   "ore": "dalle 7 alle 23"
+  },
+  "indizi": [
+   "In fondo a un sotterraneo vive da anni un umano che studia gli invasori.",
+   "Il Capitano John vive nelle catacombe di Hythloth, quattro livelli sotto l'ingresso: parlategli e ascoltatelo fino al congedo.",
+   "Entrate a Hythloth (948,930, una trentina di passi a est del Santuario dell'Umiltà) e scendete fino al quarto livello sotterraneo, dove il Capitano John ha il suo studio (229,239; dalle 7 alle 23). Quando lo salutate per andarvene («addio») vi trattiene per parlarvi di Beh Lem: è quello il momento che conta."
+  ],
+  "fonte": "src/converse/B084_Captain_John.u6s:7-19, 120-138; ul6/LZOBJBLK (ingresso di Hythloth 326 a 948,930,0); mappa/web/dati/personaggi.json (agenda del Capitano John)"
+ },
+ "terra_gargoyle/vocabolario": {
+  "dove": {
+   "luogo": "Hythloth",
+   "x": 229,
+   "y": 239,
+   "z": 4,
+   "png": 183,
+   "ore": "dalle 7 alle 23"
+  },
+  "indizi": [
+   "Chi studia i gargoyle da anni ha messo per iscritto le basi della loro lingua.",
+   "Chiedete al Capitano John della lingua dei gargoyle: vi offrirà una pergamena con il suo vocabolario.",
+   "Dite al Capitano John «lingua» (o «parlare») e rispondete sì quando vi chiede se volete imparare: vi darà la pergamena con il vocabolario gargoyle."
+  ],
+  "fonte": "src/converse/B084_Captain_John.u6s:95-103, 171-178"
+ },
+ "terra_gargoyle/lingua": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Una pergamena non insegna nulla finché resta nella bisaccia.",
+   "Usate il vocabolario gargoyle del Capitano John per studiarlo.",
+   "Selezionate nell'inventario il vocabolario gargoyle (la pergamena del Capitano John) e usatelo (Usa): compare «Studiate la pergamena!» (nell'originale «Studiate il rotolo!») e da quel momento capite la lingua dei gargoyle, anche nei dialoghi."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:3222-3229; scummvm-it/engines/ultima/nuvie/core/converse.cpp:120, 246; traduzione/scummvm.po:2148-2149"
+ },
+ "terra_gargoyle/terra": {
+  "dove": {
+   "luogo": "Hythloth exit",
+   "x": 220,
+   "y": 219,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il mondo dei gargoyle è ancora più in basso del rifugio dello studioso umano.",
+   "Dalle catacombe del Capitano John una scala a pioli scende fino alla Terra dei Gargoyle.",
+   "Dallo studio del Capitano John camminate per una trentina di passi fino alla scala a pioli che scende (220,218, quarto livello sotterraneo): sbucherete nella Terra dei Gargoyle, all'uscita di Hythloth (220,219)."
+  ],
+  "fonte": "mappa/web/dati/luoghi.json (Uscita di Hythloth 220,219,5); ul6/LZDNGBLK (scala a pioli a 220,218,4); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607"
+ },
+ "terra_gargoyle/beh_lem": {
+  "dove": {
+   "luogo": "Hythloth exit",
+   "x": 215,
+   "y": 222,
+   "z": 5,
+   "png": 164,
+   "ore": "dalle 5 alle 23"
+  },
+  "indizi": [
+   "Un giovane gargoyle aspetta ogni giorno l'amico umano, vicino all'uscita dal sotterraneo.",
+   "Beh Lem, il piccolo gargoyle amico del Capitano John, sta all'uscita di Hythloth: se capite la sua lingua, si unirà a voi.",
+   "Dopo aver studiato il vocabolario parlate con Beh Lem accanto all'uscita di Hythloth (215,222; dalle 5 alle 23) e dite «unisciti», oppure chiedetegli di Valkadesh e rispondete sì. Con la compagnia piena l'ultimo compagno arrivato (mai Dupre, Shamino o Iolo) torna in superficie per fargli posto."
+  ],
+  "fonte": "src/converse/B065_Beh_Lem.u6s:10-14, 85-97, 125-147, 240-252, 291-345; mappa/web/dati/personaggi.json (agenda di Beh Lem); mod/converse/B065_Beh_Lem.u6s:1-6 (F5.7: il compagno congedato lascia davvero la compagnia)"
+ },
+ "terra_gargoyle/valkadesh": {
+  "dove": {
+   "luogo": null,
+   "x": 207,
+   "y": 164,
+   "z": 5,
+   "png": 169,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Un saggio gargoyle crede che la profezia si possa evitare: andate a sentirlo, e ascoltatelo fino in fondo.",
+   "Valkadesh lo Studioso, padre di Beh Lem, vive oltre un passo fra le montagne, a nord dell'uscita di Hythloth: parlategli nella sua lingua e, prima di andarvene, vi darà un consiglio.",
+   "Con Beh Lem come guida, da Hythloth andate a ovest lungo le montagne, poi a nord presso la Sala della Conoscenza e di nuovo a est fino a un passo stretto: la casa di Valkadesh è oltre (207,164; dalle 8 alle 21). Parlategli dopo aver studiato il vocabolario e salutatelo («addio»): vi fermerà per consigliarvi di arrendervi all'Inquisitore."
+  ],
+  "fonte": "src/converse/B070_Valkadesh.u6s:5-7, 112-119, 140-160; src/converse/B065_Beh_Lem.u6s:267-278; mappa/web/dati/personaggi.json (agenda di Valkadesh)"
+ },
+ "terra_gargoyle/draxinusom": {
+  "dove": {
+   "luogo": null,
+   "x": 111,
+   "y": 151,
+   "z": 5,
+   "png": 167,
+   "ore": "dalle 10 alle 22"
+  },
+  "indizi": [
+   "Il capo dei gargoyle vi considera il nemico del suo popolo: affrontatelo comunque, nella sua lingua.",
+   "L'Inquisitore Draxinusom ha le sue stanze a nord-ovest della Sala della Conoscenza: parlategli dopo aver imparato la lingua, meglio con Beh Lem al fianco.",
+   "Raggiungete le stanze di Draxinusom, a nord-ovest della Sala della Conoscenza (111,151; dalle 10 alle 22), e parlategli dopo aver studiato il vocabolario: senza la lingua vi urla contro e basta. Con Beh Lem nella compagnia si trattiene dall'attaccarvi."
+  ],
+  "fonte": "src/converse/B068_Draxinusom.u6s:11-31; src/converse/B070_Valkadesh.u6s:112-116; mappa/web/dati/personaggi.json (agenda di Draxinusom)"
+ },
+ "terra_gargoyle/amuleto": {
+  "dove": {
+   "luogo": null,
+   "x": 111,
+   "y": 151,
+   "z": 5,
+   "png": 167,
+   "ore": "dalle 10 alle 22"
+  },
+  "indizi": [
+   "Arrendersi, a volte, è la scelta più onorevole.",
+   "Dite a Draxinusom che vi arrendete e accettate ciò che vi offre: l'Amuleto della Sottomissione vi lascerà viaggiare fra i gargoyle.",
+   "Dite a Draxinusom «resa» (o «arrendersi») e rispondete sì alle tre domande (se vi arrendete, se accettate di morire per il suo popolo, se gli concedete la vita); alla domanda «Perché?» rispondete «Valkadesh» (o «studioso», «parlare»), poi sì quando vi offre l'amuleto. Il karma sale di 10."
+  ],
+  "fonte": "src/converse/B068_Draxinusom.u6s:35-37, 68-122, 128-157"
+ },
+ "lenti/naxatilor": {
+  "dove": {
+   "luogo": null,
+   "x": 142,
+   "y": 148,
+   "z": 5,
+   "png": 168,
+   "ore": "dalle 10 alle 22"
+  },
+  "indizi": [
+   "Il veggente dei gargoyle conosce un modo per salvare entrambi i popoli senza spargere sangue: cercatelo nelle sue stanze, poco lontano dalla Sala della Conoscenza, e chiedetegli del sacrificio.",
+   "Naxatilor vive appena a nord-est della Sala della Conoscenza e vi parla solo se capite la lingua dei gargoyle e portate addosso l'Amuleto della Sottomissione. Chiedetegli del sacrificio e del Vortice.",
+   "Con l'Amuleto della Sottomissione addosso e la lingua dei gargoyle imparata, andate da Naxatilor (verso 142,148 nella Terra dei Gargoyle, sveglio dalle 10 alle 22) e chiedete «Vortice» (vanno bene anche «rituale» o «restituire»). Se la parola non vi viene, chiedete «sacrificio», poi «valore», e rispondete no quando vi domanda se volete distruggere il Codex: sarà lui a nominare il Vortice. Vi manderà alla Sala della Conoscenza a leggere il Libro del Rituale e a prendere la Lente del Vortice."
+  ],
+  "fonte": "mod/converse/B069_Naxatilor.u6s:9-16 (lingua e amuleto), 68-73, 93-98, 99-108 (SETF 2), 203-218; src/converse/B070_Valkadesh.u6s:104-110; traduzione/dialoghi.po (B069_Naxatilor, parole vort,ritu,rest,ripo,retu); mappa/web/dati/personaggi.json (PNG 168)"
+ },
+ "lenti/sala": {
+  "dove": {
+   "luogo": "Hall of Knowledge",
+   "x": 127,
+   "y": 175,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il veggente vi ha indicato un luogo poco più a sud delle sue stanze: andateci.",
+   "La Sala della Conoscenza è a sud delle stanze di Naxatilor, nella Terra dei Gargoyle. Il Custode che vi lavora sa dove sono custoditi i libri e la Lente.",
+   "Scendete verso sud dalle stanze di Naxatilor fino all'ingresso della Sala della Conoscenza (127,175 nella Terra dei Gargoyle). Se chiedete al Custode delle «camere» (dalle 9 alle 19, solo nella lingua dei gargoyle), vi spiega che i libri sono nella Camera Librum a ovest e la Lente nella Camera del Vortice a sud."
+  ],
+  "fonte": "mod/converse/B069_Naxatilor.u6s:101, 144; src/converse/B067_Caretaker.u6s:7-10, 85-95; mappa/web/dati/luoghi.json (Hall of Knowledge); mappa/web/dati/personaggi.json (PNG 166)"
+ },
+ "lenti/lente_rotta": {
+  "dove": {
+   "luogo": "Hall of Knowledge",
+   "x": 124,
+   "y": 194,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Ciò che cercate è custodito nella stanza più interna della Sala, dietro una barriera magica che non si attraversa a piedi.",
+   "La Lente del Vortice è nella Camera del Vortice, a sud dentro la Sala della Conoscenza; l'ingresso è chiuso da un campo protettivo, che si toglie solo con l'incantesimo Dissolvi campo.",
+   "Nella Sala della Conoscenza andate verso sud: la Camera del Vortice è chiusa da un campo protettivo (127,184). Lanciategli Dissolvi campo (An Grav, terzo cerchio: perla nera e cenere sulfurea; lo insegna Xiao, sull'isola di Moonglow) ed entrate: la lente rotta, in frammenti, è a terra a 124,194. Prendetela. Anche la Camera Librum, a ovest, dove c'è il Libro del Rituale, è chiusa da un campo uguale (123,181)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_5.json (lente rotta 124,194,5; campi protettivi 123,181 / 130,181 / 127,184; Libro del Rituale 115,179); src/converse/B067_Caretaker.u6s:45-51, 85-95; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_03/dispel_field.lua; src/converse/A036_Xiao.u6s:432-435 (Dissolvi campo fra gli incantesimi in vendita); ul6/TILEFLAG (oggetto 319: bit 0x2, bloccante)"
+ },
+ "lenti/lente_riparata": {
+  "dove": {
+   "luogo": null,
+   "x": 204,
+   "y": 100,
+   "z": 5,
+   "png": 170,
+   "ore": "dalle 8 alle 20"
+  },
+  "indizi": [
+   "Una lente in frantumi va riportata a chi la fabbricò, secoli fa: un vecchissimo artigiano gargoyle che abita non lontano dal veggente.",
+   "Il Fabbricante di lenti vive a nord-est delle stanze di Naxatilor: portategli la lente rotta e chiedetegli della lente.",
+   "Con la lente rotta nella compagnia e l'Amuleto della Sottomissione addosso, andate dal Fabbricante di lenti (204,100 nella Terra dei Gargoyle, sveglio dalle 8 alle 20) e chiedete «lente» o «Vortice»: la ripara subito e vi consegna la Lente gargoyle. Se non capite la lingua dei gargoyle o non avete l'amuleto, sviene dallo spavento."
+  ],
+  "fonte": "src/converse/B071_Lensmaker.u6s:7-20, 38-49, 53-65, 109-126 (NEW 396); mod/converse/B069_Naxatilor.u6s:160-170; traduzione/dialoghi.po (B071_Lensmaker, parole lent,vort); mappa/web/dati/personaggi.json (PNG 170)"
+ },
+ "lenti/ephemerides": {
+  "dove": {
+   "luogo": null,
+   "x": 955,
+   "y": 404,
+   "z": 0,
+   "png": 35,
+   "ore": "dalle 15 alle 21"
+  },
+  "indizi": [
+   "Per la seconda lente serve un artigiano umano: un astronomo che lavora anche il vetro. Mostrategli la lente dei gargoyle.",
+   "Ephemerides, l'astronomo che vive a est del Lycaeum sull'isola di Moonglow, fabbrica lenti: portategli la Lente gargoyle e parlategli di lenti.",
+   "Con la Lente gargoyle nella compagnia andate da Ephemerides (verso 955,404, a est del Lycaeum) fra le 15 e le 21: dalle 21 è al telescopio e non vi ascolta, dalle 5 dorme. Chiedete «lente» (o «concava», «Vortice»): si tiene la lente per studiarla e vi chiede una spada di vetro."
+  ],
+  "fonte": "mod/converse/A035_Ephemerides.u6s:11-19 (al telescopio, tipo di lavoro 138), 119-147 (SETF 7, GIVE 396); src/converse/A070_Dale.u6s:45-49 (un fabbricante di lenti vicino al Lycaeum); mod/converse/B069_Naxatilor.u6s:126-132, 198-200; mappa/web/dati/personaggi.json (PNG 35)"
+ },
+ "lenti/spada": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 597,
+   "y": 84,
+   "z": 0,
+   "png": 70,
+   "ore": "dalle 12 alle 20"
+  },
+  "indizi": [
+   "Un mastro vetraio della città degli artigiani sa forgiare spade di vetro, ma vuole pietre preziose in cambio.",
+   "Dale, il vetraio di Minoc, fa spade di vetro per cinque gemme: andate nella sua bottega mentre è aperta.",
+   "Andate a Minoc da Dale (bottega verso 597,84, aperta dalle 12 alle 20) con almeno cinque gemme portate dallo stesso membro della compagnia (Budo, a Buccaneer's Den, vende gemme). Chiedete «gemme» e rispondete sì due volte: vi forgia una spada di vetro. Va bene anche una spada di vetro trovata altrove. Poi tornate da Ephemerides."
+  ],
+  "fonte": "src/converse/A070_Dale.u6s:27-43, 59-72, 82-116 (DELETE 5 gemme, NEW 48); mod/converse/A035_Ephemerides.u6s:131-133, 149-153; src/converse/B016_Budo.u6s:103-105; mappa/web/dati/oggetti_*.json (altre spade di vetro); mappa/web/dati/personaggi.json (PNG 70)"
+ },
+ "lenti/lente_britannia": {
+  "dove": {
+   "luogo": null,
+   "x": 955,
+   "y": 404,
+   "z": 0,
+   "png": 35,
+   "ore": "dalle 15 alle 21"
+  },
+  "indizi": [
+   "Tornate dall'astronomo con ciò che vi ha chiesto.",
+   "Portate la spada di vetro a Ephemerides: la fonderà per ricavarne la copia concava della lente.",
+   "Con la spada di vetro nella compagnia parlate con Ephemerides (verso 955,404) fra le 15 e le 21: appena vede la spada la fonde e vi consegna la Lente di Britannia insieme alla Lente gargoyle, senza chiedere nulla."
+  ],
+  "fonte": "mod/converse/A035_Ephemerides.u6s:20-25, 175-192 (SETF 6, GIVE 396, NEW 394); mappa/web/dati/personaggi.json (PNG 35)"
+ },
+ "mongolfiera/progetti": {
+  "dove": {
+   "luogo": "Sutek's Island",
+   "x": 179,
+   "y": 221,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "L'inventore della mongolfiera morì al servizio del folle mago: i suoi resti, con i progetti, sono sotto il castello dell'isola.",
+   "Sull'isola di Sutek, a est di Serpent's Hold, la scala per le catacombe è nel cuore del castello, difeso da una porta d'acciaio senza chiave, un ponte levatoio alzato, porte segrete, campi magici e saracinesche. Sotto, le ossa dell'aeronauta sono nel livello più profondo; Sutek, se gli chiedete dell'aeronauta, vi manda dal Tira e Molla, che sa dove sono le ossa.",
+   "La porta d'acciaio del castello (787,964) non ha chiave: fatela saltare con un barile di polvere. Il ponte levatoio è alzato: abbassatelo lanciando Telecinesi sull'argano di destra (789,959). Dentro guardate da vicino le pareti per scoprire le porte segrete (la prima a 787,956); servono Dissolvi campo per i campi protettivi e Sblocco magico per le porte sigillate (795,950); le leve dietro la fila di campi magici (786-788,951) aprono le saracinesche: tirate quella centrale e una laterale. La scala per le catacombe è a 787,948, dietro la porta segreta di 787,946. Sotto, le uscite della sala sono sbarrate da campi elettrici: aprite la porta a vetri a nord-ovest (190,227) e usate il più a est dei quattro congegni (189,224) per liberare l'uscita sud; la scala di 195,251 porta al secondo livello, dove una porta segreta nella parete nord (195,248) conduce dal Tira e Molla, con una trappola subito dopo. Da lì si scende fino al quarto livello: i progetti sono addosso a un cadavere a 179,221."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (cadavere 179,221,4 con i progetti); src/converse/B030_Sutek.u6s:38-42, 56-69; ul6/LZOBJBLK (castello: porta d'acciaio 300 a 787,964 fotogramma 9 qualità 255, ponte levatoio 269 e argani 288 a 785-789,959, porte segrete 334, campi 317-320, porte sigillate 300 fotogramma 13, saracinesche 310 nei vani di qualità 9 e 10, leve 268 a 786-788,951 di qualità 10, 9, 10); scripts/u6/magic/circle_02/telekinesis.lua (Telecinesi usa argani e leve); scripts/u6/init.lua:578-676 (il barile fa saltare le porte); src/converse/A064_Selganor.u6s:105-119; ul6/LZDNGBLK (porta segreta, oggetto 334, a 195,248,2: il sito la nasconde, mappa/strumenti/genera_dati.py:155); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:740-756 e core/events.cpp:1068-1086, 1100-1117 (Guarda da accanto fruga e scopre le porte segrete); traduzione/scummvm.po:2178; ul6/LZDNGBLK (campi elettrici, oggetto 175, nei vani 195,222 / 182,235 / 208,235 / 195,248 del primo livello, di qualità 101-104 come i congegni 174 a 186-189,224); u6_usecode.cpp:651-712 (use_switch); mappa/web/dati/ingressi.json (isola_sutek); percorso ricalcolato su ul6/MAP con gli oggetti del motore: senza il congegno e la porta segreta non si arriva"
+ },
+ "mongolfiera/filo": {
+  "dove": {
+   "luogo": "Paws",
+   "x": 397,
+   "y": 621,
+   "z": 0,
+   "png": 103,
+   "ore": "dalle 7 alle 15"
+  },
+  "indizi": [
+   "Per l'involucro serve seta: prima qualcuno deve filarla.",
+   "Arbeth, il filatore di Paws, fila la seta di ragno: portategli quaranta fili di seta di ragno e venti monete.",
+   "Andate a Paws da Arbeth (bottega verso 397,621, aperta dalle 7 alle 15) con 40 fili di seta di ragno (è un reagente) e 20 monete d'oro portati dallo stesso membro della compagnia. Chiedete «seta» (o «ragno», «mongolfiera»), rispondete sì, indicate chi paga e confermate: vi dà un rocchetto di seta."
+  ],
+  "fonte": "mod/converse/B004_Arbeth.u6s:10-12, 52-57, 160-199 (DELETE 20 monete e 40 fili, NEW 226); traduzione/dialoghi.po (B004_Arbeth, parole ragn,seta,prog,mong,pall); mappa/web/dati/personaggi.json (PNG 103)"
+ },
+ "mongolfiera/stoffa": {
+  "dove": {
+   "luogo": "New Magincia",
+   "x": 743,
+   "y": 669,
+   "z": 0,
+   "png": 95,
+   "ore": "dalle 7 alle 14 e dalle 16 alle 20"
+  },
+  "indizi": [
+   "Il filo va tessuto: cercate la tessitrice del villaggio più umile del regno.",
+   "Charlotte, la tessitrice di New Magincia, trasforma il rocchetto di seta in un panno per dieci monete.",
+   "Andate a New Magincia da Charlotte (verso 743,669; bottega aperta dalle 7 alle 14 e dalle 16 alle 20) con il rocchetto di seta e 10 monete d'oro in mano allo stesso membro della compagnia. Chiedete «seta» e rispondete sì: vi tesse il panno di seta."
+  ],
+  "fonte": "src/converse/A095_Charlotte.u6s:48-54, 102-125 (DELETE 10 monete e 226, NEW 241), 260-271; mappa/web/dati/personaggi.json (PNG 95)"
+ },
+ "mongolfiera/involucro": {
+  "dove": {
+   "luogo": "Paws",
+   "x": 386,
+   "y": 598,
+   "z": 0,
+   "png": 102,
+   "ore": "dalle 6 alle 13 e dalle 15 alle 20"
+  },
+  "indizi": [
+   "Una sarta molto altezzosa sa cucire un involucro abbastanza grande, se le mostrate i disegni.",
+   "Marissa, la sarta di Paws, cuce l'involucro del pallone: portatele il panno di seta, i progetti di mongolfiera e 75 monete.",
+   "Andate a Paws da Marissa (verso 386,598) mentre lavora, dalle 6 alle 13 o dalle 15 alle 20: fuori orario non vi riceve. Con i progetti nella compagnia e il panno di seta più 75 monete d'oro in mano allo stesso membro, chiedete «mongolfiera» (o «progetti», «sacco») e rispondete sì: vi cuce l'involucro di seta."
+  ],
+  "fonte": "src/converse/B003_Marissa.u6s:7-27, 59-84, 107-126 (DELETE 75 monete e 241, NEW 421); mappa/web/dati/personaggi.json (PNG 102)"
+ },
+ "mongolfiera/navicella": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 578,
+   "y": 89,
+   "z": 0,
+   "png": 68,
+   "ore": "dalle 7 alle 17"
+  },
+  "indizi": [
+   "Una cestaia figlia d'arte sa intrecciare un cesto grande abbastanza per un'intera compagnia, se ha i disegni.",
+   "Michelle, la cestaia di Minoc, intreccia la navicella se le mostrate i progetti di mongolfiera; vuole 300 monete in anticipo.",
+   "Andate a Minoc da Michelle (bottega verso 578,89, aperta dalle 7 alle 17) con i progetti nella compagnia e chiedete «progetti». Chiede 300 monete d'oro, ma per un difetto del gioco originale la colletta della compagnia ne preleva 400: tenetene almeno 400. Qualcuno deve anche avere spazio per la navicella, che pesa parecchio."
+  ],
+  "fonte": "src/converse/A068_Michelle.u6s:61-79, 227-257, 258-351 (NEW 422); traduzione/bug_originali.md:137 (colletta da 400); mappa/web/dati/personaggi.json (PNG 68)"
+ },
+ "mongolfiera/calderone_corda": {
+  "dove": {
+   "luogo": "Paws",
+   "x": 379,
+   "y": 619,
+   "z": 0,
+   "png": 101,
+   "ore": "dalle 7 alle 19"
+  },
+  "indizi": [
+   "I disegni chiedono ancora due cose comuni: un recipiente per il fuoco e qualcosa per legare il pallone alla navicella.",
+   "Vi servono un calderone e una corda: la corda la vende Mortude, il cordaio di Paws; i calderoni non li vende nessuno, ma se ne trovano nelle case.",
+   "Comprate una corda da Mortude a Paws (verso 379,619, bottega aperta dalle 7 alle 19: chiedete «corda», 5 monete) e procuratevi un calderone: ce ne sono per esempio a Britain (369,377) e a Buccaneer's Den (563,610), ma prenderli in città è un furto; nei sotterranei nessuno li reclama. È pesante. Con progetti, calderone e corda nella compagnia il passo è fatto."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2119-2170 (use_balloon_plans); src/converse/B002_Mortude.u6s:26-33, 108-125 (NEW 284); mappa/web/dati/oggetti_0.json, oggetti_1.json (calderoni); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2424-2449 (furto in superficie); mappa/web/dati/personaggi.json (PNG 101)"
+ },
+ "mongolfiera/montata": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Con tutti i pezzi riuniti, sono i disegni stessi a dirvi come montarla.",
+   "Usate i progetti di mongolfiera mentre la compagnia porta involucro, navicella, calderone e corda: il pallone viene montato all'istante.",
+   "Con involucro di seta, navicella, calderone e corda nella compagnia, usate (Usa) i progetti di mongolfiera: i quattro pezzi spariscono e la mongolfiera compare a terra accanto a voi («Fatto!»). Raccoglietela (pesa molto) oppure, all'aperto, usatela subito per gonfiarla e salirvi."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2119-2170 (pezzi mancanti, rimozione, nuova mongolfiera 420 a terra), 2176-2240"
+ },
+ "mongolfiera/in_volo": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Un pallone non serve a nulla finché resta a terra.",
+   "Usate la mongolfiera in superficie o nella Terra dei Gargoyle per gonfiarla, poi usatela di nuovo per salire a bordo: andrà dove soffia il vento.",
+   "All'aperto (nei sotterranei non funziona) usate la mongolfiera: si gonfia. Usatela ancora, con tutta la compagnia, per salire a bordo. Il pallone segue il vento: senza vento non si muove e l'incantesimo Muta vento (quarto cerchio) ne cambia la direzione. Per scendere usatelo di nuovo accanto alla terraferma."
+  ],
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2176-2194 (non nei sotterranei), 2236-2300 (gonfia, sale, scende accanto alla terra); scummvm-it/engines/ultima/nuvie/core/player.cpp:312-325 (il vento)"
+ },
+ "sacra_missione/bolesh": {
+  "dove": {
+   "luogo": null,
+   "x": 146,
+   "y": 126,
+   "z": 5,
+   "png": 165,
+   "ore": "dalle 8 alle 23"
+  },
+  "indizi": [
+   "Un guerriero gargoyle ferito è appena tornato dal luogo dove si trova il Codex: cercatelo nella casa del guaritore.",
+   "Il capitano Bolesh è ricoverato dal guaritore, a nord delle stanze di Naxatilor: parlategli del Codex.",
+   "Con la lingua dei gargoyle e l'Amuleto della Sottomissione addosso andate dal capitano Bolesh, nella casa del guaritore (146,126 nella Terra dei Gargoyle, sveglio dalle 8 alle 23): basta parlargli una prima volta. Chiedetegli poi del «Codex», del «campo di forza» e della «missione»: la sacra missione si riceve al Tempio della Singolarità, fra le montagne a nord, dove si arriva solo volando."
+  ],
+  "fonte": "src/converse/B066_Bolesh.u6s:7-36 (SETF 0), 55-86; mod/converse/B069_Naxatilor.u6s:134-141; traduzione/dialoghi.po (B066_Bolesh); mappa/web/dati/personaggi.json (PNG 165)"
+ },
+ "sacra_missione/tempio": {
+  "dove": {
+   "luogo": "Temple of Singularity",
+   "x": 128,
+   "y": 48,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "La sacra missione si riceve in un tempio fra le montagne, dove può arrivare solo chi vola.",
+   "Il Tempio della Singolarità è nella valle chiusa dalle montagne a nord della città dei gargoyle: arrivateci in mongolfiera, aprite l'ingresso sbarrato da campi magici e parlate all'Altare.",
+   "Gonfiate la mongolfiera nella Terra dei Gargoyle (portatela fin lì sgonfia) e lasciatevi portare dal vento, aiutandovi con Muta vento, fino alla valle davanti al tempio (127,56). All'ingresso ci sono un campo soporifero, un campo protettivo e un campo di fuoco (127,54-52): quello protettivo si toglie solo con Dissolvi campo, e conviene dissolvere anche gli altri. Dentro parlate all'Altare della Singolarità (128,48)."
+  ],
+  "fonte": "src/converse/B101_Singularity.u6s:6 (SETF 0 a ogni conversazione); src/converse/B066_Bolesh.u6s:73-86; src/converse/B067_Caretaker.u6s:29-44; mappa/web/dati/oggetti_5.json (altare 128,48; campi 127,52-54); mappa/web/dati/luoghi.json (Temple of Singularity); percorso ricalcolato su ul6/MAP: a piedi la valle non si raggiunge, in volo (MOVETYPE_U6_AIR_LOW) sì"
+ },
+ "sacra_missione/catacombe": {
+  "dove": {
+   "luogo": "Temple of Singularity",
+   "x": 128,
+   "y": 48,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "All'altare vi verrà chiesto per chi cercate il Codex: rispondete pensando a tutti, non a una parte sola.",
+   "Chiedete all'Altare della sacra missione; alla domanda «Per chi cercate davvero il Codex?» rispondete «entrambi» (o «tutti», «pace»): vi manderà nelle catacombe dei tre principi.",
+   "Serve un karma di almeno 40, altrimenti l'Altare vi congeda. Chiedete «missione» (o «Codex», «mantra», «sacrificio») e alla domanda rispondete «entrambi», «tutti», «pace» o «nostri»: le risposte egoiste o che scelgono un popolo solo sono sbagliate. Vi manda nelle catacombe del Controllo (a ovest), della Passione (a est) e della Diligenza (a sud)."
+  ],
+  "fonte": "src/converse/B101_Singularity.u6s:32-39 (karma), 49-62, 143-157 (SETF 2), 158-182, 195-198; traduzione/dialoghi.po (B101_Singularity, parole entr,tutt,ogn,pace,ambo,nost)"
+ },
+ "sacra_missione/controllo": {
+  "dove": {
+   "luogo": "Shrine of Control",
+   "x": 67,
+   "y": 11,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Nelle catacombe a ovest, presso la costa, riposa chi un tempo incarnò il Controllo: andate a parlargli.",
+   "Dal Santuario del Controllo, a ovest del tempio, scendete nelle catacombe: in fondo c'è la statua di Mondain. Parlatele.",
+   "Dal Santuario del Controllo (67,44 nella Terra dei Gargoyle) scendete nella stanza delle leve: il corridoio a nord è chiuso da sette saracinesche e da un campo elettrico. Ogni leva apre o chiude una saracinesca, e più leve comandano la stessa: tirate una volta sola le leve a 65,43, 66,41, 65,41, 68,41, 65,44, 69,42 e 69,41 (una per saracinesca), poi usate il congegno a ovest (65,40) per spegnere il campo; non toccate quello a est (69,40), che ne accende un altro. In fondo c'è la statua di Mondain (67,11): parlatele, chiedete «controllo» e ripetete il mantra: «un»."
+  ],
+  "fonte": "src/converse/B090_Mondain.u6s:6-23, 35-56, 73-115 (SETF 0 alla fine); scummvm-it/engines/ultima/nuvie/core/events.cpp:668-676 (si parla alle statue); mappa/web/dati/oggetti_4.json (Statua di Mondain 67,11,4); ul6/LZDNGBLK (saracinesche nei vani 67,28-40 di qualità 27-21, leve 268 di qualità 21-27 a 65-69,41-45, campo elettrico nel vano 67,26 di qualità 106, congegni 65,40 q106 e 69,40 q107); u6_usecode.cpp:651-712 (use_switch); mappa/web/dati/luoghi.json (Shrine of Control)"
+ },
+ "sacra_missione/passione": {
+  "dove": {
+   "luogo": "Shrine of Passion",
+   "x": 187,
+   "y": 10,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Nelle catacombe a est riposa chi un tempo incarnò la Passione: andate a parlarle.",
+   "Dal Santuario della Passione, a est del tempio, scendete nelle catacombe: in fondo c'è la statua di Minax. Parlatele.",
+   "Il Santuario della Passione è a 188,44 nella Terra dei Gargoyle; scendete dalla grotta e raggiungete la statua di Minax (187,10, nelle catacombe sottostanti): lungo il corridoio ci sono campi di fuoco, che bruciano ma si attraversano. Parlatele, chiedete «passione» e ripetete il suo mantra: «or». Il passo è fatto quando la conversazione si chiude."
+  ],
+  "fonte": "src/converse/B091_Minax.u6s:5-23, 34, 73-84, 97-113 (SETF 0 alla fine); mappa/web/dati/oggetti_4.json (Statua di Minax 187,10,4); mappa/web/dati/luoghi.json (Shrine of Passion)"
+ },
+ "sacra_missione/diligenza": {
+  "dove": {
+   "luogo": "Shrine of Diligence",
+   "x": 83,
+   "y": 219,
+   "z": 3,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Nelle catacombe a sud riposa chi un tempo incarnò la Diligenza: andate a parlargli.",
+   "Dal Santuario della Diligenza, a sud del tempio, scendete nelle catacombe: c'è la statua di Exodus. Parlatele.",
+   "Dal Santuario della Diligenza (108,220 nella Terra dei Gargoyle) scendete: arrivate in una stanzetta chiusa da porte a chiave, che si aprono con i grimaldelli (Budo li vende). Andate a sud per le porte di 107,222 e 107,232, poi a ovest per quella di 104,235; subito a sud, a 103,237, una porta segreta (guardatela da vicino) nasconde la scala a pioli (103,239) che sale al terzo livello. A ovest c'è la statua di Exodus (83,219), chiusa fra pilastri e campi protettivi: le si parla anche da fuori. Chiedete «diligenza» e ripetete il mantra: «us»."
+  ],
+  "fonte": "src/converse/B092_Exodus.u6s:34, 71-82, 95-111 (SETF 0 alla fine); mappa/web/dati/oggetti_3.json (Statua di Exodus 83,219,3 fra pilastri e campi protettivi); ul6/LZDNGBLK (porte 297 a chiave, fotogramma 9, qualità 0, a 107,222 e 107,232; porta segreta 334 a 103,237,4); u6_usecode.cpp:1907-1924 (i grimaldelli aprono le porte di qualità 0); mappa/web/dati/luoghi.json (Shrine of Diligence); mappa/web/dati/ingressi.json (santuario_diligenza)"
+ },
+ "sacra_missione/mantra": {
+  "dove": {
+   "luogo": "Temple of Singularity",
+   "x": 128,
+   "y": 48,
+   "z": 5,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Le tre statue vi hanno insegnato una sillaba ciascuna: unitele e pronunciatele davanti all'altare.",
+   "Tornate all'Altare della Singolarità, dite di aver completato il viaggio nelle catacombe e pronunciate il Mantra della Singolarità, fatto delle sillabe del Controllo, della Passione e della Diligenza.",
+   "All'Altare rispondete sì alla domanda sulle catacombe e, quando vi chiede il Mantra della Singolarità, scrivete «unorus» (UN del Controllo, OR della Passione, US della Diligenza; va bene qualunque ordine, anche con i trattini come «un-or-us»). L'altare arde di una fiamma blu, la sacra missione comincia e il karma sale di 10."
+  ],
+  "fonte": "src/converse/B101_Singularity.u6s:21-31, 102-133 (ADDKARMA 10, DECL 26 = 1); src/converse/B090_Mondain.u6s:76, B091_Minax.u6s:75, B092_Exodus.u6s:73; scummvm-it/engines/ultima/nuvie/core/converse.cpp:119 e converse.h:70 (la variabile 26 è la sacra missione)"
+ },
+ "sherry/chiede_formaggio": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": 9,
+   "ore": null
+  },
+  "indizi": [
+   "La topolina del re parla, se le date retta: chiedetele chi è o se può aiutarvi.",
+   "Parlate con Sherry nel castello di Lord British e chiedetele il nome o di aiutarvi: vi parlerà di formaggio.",
+   "Trovate Sherry nel castello di Lord British (gira per le stanze tutto il giorno; al mattino è spesso verso 289,380) e parlatele: chiedete «nome», «Lord British», «storie» oppure «aiuto»/«unisciti». Vi domanderà se avete del formaggio, o vi dirà di dargliene."
+  ],
+  "fonte": "src/converse/A009_Sherry.u6s:36-65 (SETF 6 a 63), 93-101 (SETF 6); mappa/web/dati/personaggi.json (PNG 9, agenda senza sonno)"
+ },
+ "sherry/formaggio": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": 9,
+   "ore": null
+  },
+  "indizi": [
+   "Le topoline vanno pazze per una cosa sola.",
+   "Procuratevi un pezzo di formaggio e tornate da Sherry: quando vi chiede se ne avete, rispondete sì.",
+   "Nella cucina del castello c'è del formaggio che si può prendere liberamente (per esempio a 320,351); se no lo vende Ubermon, il casaro di Paws. Parlate con Sherry, chiedete «formaggio» e rispondete sì a entrambe le domande: se lo mangia."
+  ],
+  "fonte": "src/converse/A009_Sherry.u6s:72-74, 99-127 (DELETE 132, SETF 5); ul6/LZOBJBLK (formaggio a 320,351 e 315,366 con il bit 'si può prendere'); src/converse/B009_Ubermon.u6s:59-66; mappa/web/dati/oggetti_0.json"
+ },
+ "sherry/si_unisce": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": 9,
+   "ore": null
+  },
+  "indizi": [
+   "Ora che è sazia, chiedetele di nuovo se può aiutarvi.",
+   "Dopo il formaggio chiedete a Sherry aiuto, o che si unisca a voi, e rispondete sì.",
+   "Parlate con Sherry, chiedete «aiuto» (o «unisciti», «runa», «tana») e rispondete sì: entra nella compagnia. Non accetta se siete su una nave o se la compagnia è già al completo."
+  ],
+  "fonte": "src/converse/A009_Sherry.u6s:57-60, 129-152 (JOIN)"
+ },
+ "caccia_chuckles/pergamena_primo": {
+  "dove": {
+   "luogo": null,
+   "x": 296,
+   "y": 369,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il giullare non vi dice l'indizio, ma vi lascia capire dove cominciare a cercare: nella stanza del mago di corte.",
+   "Parlate con Chuckles e chiedetegli dell'«indizio»: vi manderà a frugare nel forziere della stanza di Nystul, nel castello.",
+   "Nel castello di Lord British aprite e frugate il forziere della stanza di Nystul, a 296,369 (Usa, stando accanto): fra una bacchetta e qualche moneta c'è una pergamena. Prendetela e leggetela: vi manda a Serpent's Hold."
+  ],
+  "fonte": "src/converse/A010_Chuckles.u6s:48, 90-111; mappa/web/dati/oggetti_0.json (forziere 296,369 con la pergamena 48); scummvm-it/engines/ultima/nuvie/core/events.cpp:1068-1086 e usecode/u6_object_types.h:56-94, 184 (Guarda fruga letti, leoni, clavicembali e cadaveri; forzieri e casse chiusi si aprono con Usa); mappa/web/dati/libri.json (47)"
+ },
+ "caccia_chuckles/pergamena_serpent": {
+  "dove": {
+   "luogo": "Serpent's Hold",
+   "x": 557,
+   "y": 933,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "La prima pergamena vi manda in una fortezza di cavalieri, dove una pianta nasconde qualcosa.",
+   "La seconda pergamena è a Serpent's Hold, sotto una pianta.",
+   "A Serpent's Hold la pergamena è nella stessa casella di una pianta, a 557,933: spostate la pianta se non la vedete e prendetela. Le pergamene lasciate in giro nelle città non sono vostre: prenderle conta come un piccolo furto (un punto di karma)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (pianta e pergamena a 557,933); mappa/web/dati/libri.json (47, 48); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2424-2426"
+ },
+ "caccia_chuckles/pergamena_minoc": {
+  "dove": {
+   "luogo": "Minoc",
+   "x": 582,
+   "y": 93,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il prossimo suggerimento ronza: cercate fra le api della città degli artigiani.",
+   "La terza pergamena è sotto un alveare di Minoc.",
+   "A Minoc la pergamena è nella stessa casella di un alveare, a 582,93: prendetela (spostate l'alveare se non la vedete)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (alveare e pergamena a 582,93); mappa/web/dati/libri.json (48, 49)"
+ },
+ "caccia_chuckles/pergamena_moonglow": {
+  "dove": {
+   "luogo": "Moonglow",
+   "x": 934,
+   "y": 532,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il prossimo suggerimento è fra le corde di uno strumento musicale, in una taverna della città dei maghi.",
+   "Frugate nel clavicembalo della Taverna della Bottiglia Blu, a Moonglow.",
+   "Alla Taverna della Bottiglia Blu di Moonglow frugate il clavicembalo a 934,532 (Guarda, stando accanto): dentro c'è la pergamena."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (clavicembalo 934,532 con la pergamena 51); mappa/web/dati/libri.json (49, 50)"
+ },
+ "caccia_chuckles/pergamena_yew": {
+  "dove": {
+   "luogo": "Yew",
+   "x": 243,
+   "y": 177,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il prossimo suggerimento è in un letto dove dorme chi ha sbagliato.",
+   "Frugate nei letti della prigione di Yew: quello giusto è in una cella che nessuna chiave apre.",
+   "Il letto con la pergamena è nella cella in alto a destra della prigione di Yew (243,177). Per arrivarci vanno aperte la porta del corridoio (241,182), la cui chiave il carceriere Pridgarm dà solo a chi ha la lettera di Lenora, il Sindaco, e la porta della cella (243,179), per cui non esiste chiave: fatela saltare con un barile di polvere (Budo li vende), che può servire anche per l'altra. Poi frugate il letto (Guarda, stando accanto)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (letto 243,177 con la pergamena 52); mappa/web/dati/libri.json (50, 51); ul6/LZOBJBLK (porte 300 a 241,182 fotogramma 11 qualità 11 e a 243,179 fotogramma 9 qualità 255); src/converse/A061_Pridgarm.u6s:51-58, 102-119 (chiave 11 con la lettera), 139-163 (chiavi 7-10 delle altre celle); scripts/u6/init.lua:578-676"
+ },
+ "caccia_chuckles/pergamena_magincia": {
+  "dove": {
+   "luogo": "New Magincia",
+   "x": 750,
+   "y": 668,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il prossimo suggerimento è sotto una pentola, nel villaggio più umile.",
+   "La pergamena è sotto un calderone di New Magincia.",
+   "A New Magincia la pergamena è nella stessa casella di un calderone, a 750,668: prendetela (spostate il calderone se non la vedete)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (calderone e pergamena a 750,668); mappa/web/dati/libri.json (51, 52)"
+ },
+ "caccia_chuckles/pergamena_leone": {
+  "dove": {
+   "luogo": null,
+   "x": 305,
+   "y": 366,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "L'ultima pergamena vi riporta da dove siete partiti: fra le belve di pietra del castello.",
+   "Frugate nei leoni di pietra del castello di Lord British.",
+   "Nel castello di Lord British frugate il leone di pietra a 305,366 (Guarda, stando accanto): dentro c'è l'ultima pergamena, che vi manda alla capanna di Iolo."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (leone di pietra 305,366 con la pergamena 54); mappa/web/dati/libri.json (52, 53)"
+ },
+ "caccia_chuckles/smith": {
+  "dove": {
+   "luogo": "Iolo's Hut",
+   "x": 199,
+   "y": 232,
+   "z": 0,
+   "png": 132,
+   "ore": null
+  },
+  "indizi": [
+   "L'ultima pergamena vi manda da un abitante a quattro zampe della capanna di un vecchio amico.",
+   "Andate alla capanna di Iolo e parlate con Smith, il cavallo.",
+   "Alla capanna di Iolo (verso 195,232) parlate con il cavallo Smith (199,232): il passo è fatto al primo saluto. Se gli chiedete l'«indizio» vi rivela finalmente quello di Chuckles."
+  ],
+  "fonte": "src/converse/B033_Smith.u6s:7-12 (SETF 0), 20-37; mappa/web/dati/libri.json (53); mappa/web/dati/luoghi.json (Iolo's Hut); mappa/web/dati/personaggi.json (PNG 132)"
+ },
+ "mago_di_oz/libro": {
+  "dove": {
+   "luogo": "Library",
+   "x": 236,
+   "y": 100,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Una copia di quel libro raro giace dimenticata fra i volumi più nascosti della più grande biblioteca del regno.",
+   "Cercate nei sotterranei della biblioteca del Lycaeum, a Moonglow: un labirinto di stanze piene di libri, collegate da scale a pioli. Il bibliotecario Thariand lo cita fra i romanzi.",
+   "Scendete dalla scala a pioli dentro la biblioteca del Lycaeum (891,435) nei sotterranei: «Il Mago di Oz» è a 236,100 del primo livello sotterraneo. Per arrivarci il labirinto di scale vi fa scendere di qualche livello e risalire; prendetelo."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (libro 74 a 236,100,1); mappa/web/dati/libri.json (74); src/converse/A034_Thariand.u6s:54-65; mappa/web/dati/ingressi.json (biblioteca); percorso ricalcolato su ul6/MAP"
+ },
+ "mago_di_oz/consegna": {
+  "dove": {
+   "luogo": null,
+   "x": 307,
+   "y": 348,
+   "z": 0,
+   "png": 5,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Il re aspetta quel libro da anni: portateglielo.",
+   "Con il libro nella compagnia parlate con Lord British del libro («libro» o «Mago di Oz») e rispondete sì quando vi chiede se lo conoscete.",
+   "Con «Il Mago di Oz» nella compagnia parlate con Lord British (sul trono, verso 307,348, dalle 8 alle 12 e dalle 14 alle 18; a pranzo e a cena nella sala da pranzo, dalle 19 alle 21 nelle sue stanze), chiedete «libro», «mago» o «Oz» e rispondete sì: prende il libro e vi dona fino a 20 gemme. Se l'Avatar porta troppo peso per riceverne almeno 5, vi chiede di tornare più leggeri."
+  ],
+  "fonte": "src/converse/A005_Lord_British.u6s:196-203, 235-271 (DELETE 151/75, NEW gemme); traduzione/dialoghi.po (A005_Lord_British, parole mago,oz,libr); mappa/web/dati/personaggi.json (PNG 5)"
+ },
+ "fantasma_quenton/fantasma": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 75,
+   "y": 531,
+   "z": 0,
+   "png": 91,
+   "ore": null
+  },
+  "indizi": [
+   "In paese si dice che un morto non trovi pace: cercate la sua figura evanescente.",
+   "Lo spettro di Quenton si aggira nella parte meridionale di Skara Brae, fra le pergole della vigna di Stivius: parlategli.",
+   "Andate a Skara Brae verso 75,531, fra le pergole a sud-ovest del paese, e parlate con la forma vaporosa: è lo spettro di Quenton. Muove le labbra senza voce: il passo è già fatto."
+  ],
+  "fonte": "mod/converse/A091_Quenton.u6s:13-23 (SETF 0); mappa/web/dati/personaggi.json (PNG 91, sempre sveglio); mappa/web/dati/oggetti_0.json (pergole intorno a 75,531)"
+ },
+ "fantasma_quenton/seduta": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 75,
+   "y": 531,
+   "z": 0,
+   "png": 91,
+   "ore": null
+  },
+  "indizi": [
+   "Gli spiriti non parlano ai vivi senza l'aiuto della magia: serve un incantesimo che dia voce ai morti.",
+   "Lanciate Seduta spiritica (quinto cerchio) sullo spettro di Quenton; Rudyom, il mago di Cove, vende l'incantesimo.",
+   "Procuratevi Seduta spiritica (Kal Mani Corp, quinto cerchio: muschio sanguigno, radice di mandragora, belladonna, seta di ragno e cenere sulfurea; Rudyom a Cove la vende per 100 monete, bottega aperta dalle 9 alle 12 e dalle 13 alle 20) e lanciatela sullo spettro: serve un incantatore di almeno quinto livello. In alternativa, con l'incantesimo nel libro e i cinque reagenti nella compagnia, parlate allo spettro e dite «seduta»: i reagenti si consumano e lo spettro parla."
+  ],
+  "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:1-8; mod/converse/A091_Quenton.u6s:26-28, 73-90 (SETF 7); src/converse/B029_Rudyom.u6s:39-41, 120-189, 384-387 (prezzo 20 + 2 x 40); scummvm-it/engines/ultima/nuvie/core/magic.cpp:267 (livello); mappa/web/dati/incantesimi.json"
+ },
+ "fantasma_quenton/verita": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 75,
+   "y": 531,
+   "z": 0,
+   "png": 91,
+   "ore": null
+  },
+  "indizi": [
+   "Una volta che lo spettro può parlare, lasciate che racconti la sua storia.",
+   "Dopo la Seduta spiritica lo spettro di Quenton parla da sé e rivela chi lo uccise davvero.",
+   "Lanciata la Seduta spiritica (o detta «seduta» parlandogli), lo spettro di Quenton si fa solido e racconta tutto: non furono i gargoyle, ma l'uomo a cui doveva del denaro. Ascoltatelo fino in fondo; poi potete chiedergli di «Michael», di «Marney» e della «runa»."
+  ],
+  "fonte": "mod/converse/A091_Quenton.u6s:26-28, 73-90 (seduta), 92-108 (SETF 6), 127-152"
+ },
+ "fantasma_quenton/confronto": {
+  "dove": {
+   "luogo": null,
+   "x": 211,
+   "y": 466,
+   "z": 0,
+   "png": 90,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Ora che sapete la verità, andate a dirla in faccia all'assassino: non la prenderà bene.",
+   "Affrontate Michael, l'uomo dal coltello che vive a est di Skara Brae: parlategli del fantasma o dell'omicidio.",
+   "Dopo che lo spettro vi ha parlato, cercate Michael (verso 211,466, a est di Skara Brae, sveglio dalle 8 alle 21) e chiedetegli del «fantasma», di «Quenton», dell'«omicidio», oppure «accusatelo»: confessa con disprezzo e vi attacca con il coltello. Preparatevi a combattere."
+  ],
+  "fonte": "mod/converse/A090_Michael.u6s:1-3, 27-52, 104-109, 120-134 (SETF 5, WORKTYPE 153); traduzione/dialoghi.po (A090_Michael, parole fant,spet,ucci,assa,omic,accu,conf); mappa/web/dati/personaggi.json (PNG 90)"
+ },
+ "fantasma_quenton/pace": {
+  "dove": {
+   "luogo": "Skara Brae",
+   "x": 75,
+   "y": 531,
+   "z": 0,
+   "png": 91,
+   "ore": null
+  },
+  "indizi": [
+   "Tornate dal morto a dirgli che la verità è venuta a galla.",
+   "Dopo aver affrontato Michael tornate dallo spettro di Quenton e parlategli: troverà pace.",
+   "Una volta affrontato Michael (basta che vi abbia attaccato, comunque finisca), tornate a Skara Brae verso 75,531 e parlate con lo spettro di Quenton: vi ringrazia, trova pace e il karma sale di 10."
+  ],
+  "fonte": "mod/converse/A091_Quenton.u6s:109-126 (SETF 5, ADDKARMA 10)"
+ },
+ "torta/uovo": {
+  "dove": {
+   "luogo": "Destard",
+   "x": 44,
+   "y": 42,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il cuoco vuole un uovo molto speciale: cercatelo nella tana delle creature più temibili del regno.",
+   "Le uova di drago sono nella tana dei draghi, in fondo ai sotterranei di Destard, a nord-ovest di Trinsic.",
+   "Entrate a Destard (284,657) e scendete fino al quarto livello: nella tana dei draghi, intorno a 44,42, ci sono una decina di uova di drago, fra draghi e draghetti. Prendetene una, o due se volete accontentare anche Shubin: Sandy e Shubin la prendono da chiunque della compagnia la porti."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (uova 417 fra 41,41 e 46,46, livello 4; uova di mostri con draghi e draghetti); mod/converse/A075_Sandy.u6s:107-115; mappa/web/dati/ingressi.json (destard); percorso ricalcolato su ul6/MAP; mod/converse/A075_Sandy.u6s:12, 27 (GIVE dal portatore); mod/converse/B054_Shubin.u6s (dal portatore, F5.7)"
+ },
+ "torta/sandy": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 424,
+   "y": 729,
+   "z": 0,
+   "png": 75,
+   "ore": "dalle 10 all'una"
+  },
+  "indizi": [
+   "Portate l'ingrediente al cuoco che lo desiderava.",
+   "Tornate a Trinsic da Sandy, il cuoco di Lord Whitsaber, con l'uovo di drago: appena lo vede ve lo chiede.",
+   "Con l'uovo di drago nella compagnia parlate con Sandy (cucina verso 424,729 a Trinsic, sveglio dalle 10 all'una di notte): riconosce subito l'uovo e vi chiede di darglielo; rispondete sì. In cambio vi parla dei pirati e dei pezzi della mappa di Hawkins."
+  ],
+  "fonte": "mod/converse/A075_Sandy.u6s:10-48 (GIVE 417, SETF 2), 69-77; mappa/web/dati/personaggi.json (PNG 75)"
+ },
+ "torta/shubin": {
+  "dove": {
+   "luogo": "Serpent's Hold",
+   "x": 588,
+   "y": 924,
+   "z": 0,
+   "png": 153,
+   "ore": "dalle 9 a mezzanotte"
+  },
+  "indizi": [
+   "Anche un altro cuoco, nella fortezza dei cavalieri, sogna lo stesso ingrediente.",
+   "Portate un altro uovo di drago a Shubin, il cuoco di Serpent's Hold, e parlategli delle uova.",
+   "Con un uovo di drago nella compagnia (può portarlo chiunque: Shubin lo prende da chi lo ha) parlate con Shubin a Serpent's Hold (cucina verso 588,924, sveglio dalle 9 a mezzanotte): chiedete «uovo» o «drago» e rispondete sì. Vi ringrazia e il karma sale di 5, una volta sola: se gli portate un altro uovo vi dirà di tenerlo."
+  ],
+  "fonte": "mod/converse/B054_Shubin.u6s:80-82, 93-116 (OBJINPARTY e DELETE da chi porta l'uovo; ADDKARMA 5 e SETF 1 alla prima consegna, poi l'uovo resta e il karma no); mappa/web/dati/personaggi.json (PNG 153)"
+ },
+ "gilda_ladri/cintura": {
+  "dove": {
+   "luogo": "Phoenix",
+   "x": 116,
+   "y": 66,
+   "z": 3,
+   "png": 182,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Per entrare nella gilda dovete «mandare in pensione» un membro e prenderne la cintura, possibilmente senza lasciare morti.",
+   "La socia da sostituire è Phoenix, nascosta nelle profondità sotto le fogne di Britain. Lei non cede la cintura: ingegnatevi per prendergliela senza ucciderla.",
+   "Entrate nelle fogne dalla scala a pioli di Britain verso 340,433 (quelle sotto il castello portano a porte chiuse a chiave), scendete al secondo livello dalla scala di 99,107 e al terzo da quella di 91,91: Phoenix è nel suo nascondiglio verso 116,66 (sveglia dalle 7 a mezzanotte); poco prima ci sono una trappola e un campo velenoso. Lei non cede la cintura: il modo pulito è l'incantesimo Borseggio (Por Ylem, quinto cerchio; lo vende Rudyom a Cove), da lanciare su di lei scegliendo la cintura di gilda. Costa 5 punti di karma, ma niente cadaveri."
+  ],
+  "fonte": "src/converse/B016_Budo.u6s:174-192; src/converse/B083_Phoenix.u6s:34-50; mappa/web/dati/personaggi.json (PNG 182 con la cintura 25); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/pickpocket.lua; src/converse/B029_Rudyom.u6s:384-387; mappa/web/dati/ingressi.json (fogne); percorso ricalcolato su ul6/MAP con gli oggetti del motore (scale 99,107 e 91,91; dalle altre quattro entrate si trovano porte chiuse a chiave, come 300 a 75,80,1)"
+ },
+ "gilda_ladri/membro": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 563,
+   "y": 604,
+   "z": 0,
+   "png": 115,
+   "ore": "dalle 8 alle 20"
+  },
+  "indizi": [
+   "Tornate dal mercante svampito con la prova di ciò che avete fatto.",
+   "Con la cintura di gilda parlate con Budo, a Buccaneer's Den, e chiedetegli della gilda.",
+   "Con la cintura di gilda nella compagnia parlate con Budo (bottega verso 563,604 a Buccaneer's Den, sveglio dalle 8 alle 20) e chiedete «gilda» (o «ladri», «cintura»): vi dà il benvenuto e lo sconto riservato ai soci."
+  ],
+  "fonte": "src/converse/B016_Budo.u6s:76-94 (SETF 7); traduzione/dialoghi.po (B016_Budo, parole ladr,gild,cint); mappa/web/dati/personaggi.json (PNG 115)"
+ },
+ "mappa_strappata/homer": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 573,
+   "y": 610,
+   "z": 0,
+   "png": 116,
+   "ore": "dalle 8 alle 22"
+  },
+  "indizi": [
+   "Il vecchio marinaio zoppo sa molto del tesoro del suo capitano, ma si confida solo con chi fa parte di una certa confraternita.",
+   "Homer, a Buccaneer's Den, parla del tesoro di Hawkins solo a chi porta la cintura di gilda dei ladri: chiedetegli della tavola d'argento, del tesoro e della caverna.",
+   "Con la cintura di gilda nella compagnia (vedi «La cintura della gilda») parlate con Homer a Buccaneer's Den (verso 573,610 dalle 8 alle 20; dalle 20 alle 22 gira sul molo, verso 590,627): chiedete «tavola d'argento», poi «tesoro», poi «caverna». Vi racconta della mappa strappata in nove pezzi e di dove sono finiti gli altri pirati."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:63-94, 117-152 (SETF 6); traduzione/dialoghi.po (B017_Homer, parole tavo,arge,teso,sepo,grot,cave); mappa/web/dati/personaggi.json (PNG 116)"
+ },
+ "mappa_strappata/whitsaber": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 442,
+   "y": 742,
+   "z": 0,
+   "png": 76,
+   "ore": "dalle 9 alle 19"
+  },
+  "indizi": [
+   "Il rispettabile sindaco della città dell'onore ha un passato che preferirebbe tenere nascosto.",
+   "Lord Whitsaber, sindaco di Trinsic, fu il primo ufficiale di Hawkins: chiedetegli di Sandy o del primo ufficiale e ammetterà tutto.",
+   "Parlate con Lord Whitsaber a Trinsic (dalle 9 alle 11 accanto al piedistallo della runa, verso 410,739; dalle 11 alle 13 a tavola, verso 427,733; dalle 13 alle 19 sul molo a est, verso 442,742) e chiedete «Sandy», «Alastor», «Gordon» o «primo ufficiale»: vi domanda se Sandy ha detto che era un pirata; rispondete sì e confessa. È Sandy a rivelarvi il suo vero nome, dopo che gli avete dato l'uovo di drago."
+  ],
+  "fonte": "src/converse/A076_Whitsaber.u6s:55-60, 90-100 (SETF 2); mod/converse/A075_Sandy.u6s:69-75; traduzione/dialoghi.po (A076_Whitsaber, parole sand,alas,gord,prim,uffi); mappa/web/dati/personaggi.json (PNG 76)"
+ },
+ "mappa_strappata/pezzo_401": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 442,
+   "y": 742,
+   "z": 0,
+   "png": 76,
+   "ore": "dalle 9 alle 19"
+  },
+  "indizi": [
+   "Ora che il suo segreto è nelle vostre mani, il sindaco vi darà ciò che volete pur di non vederlo divulgato.",
+   "Dopo la confessione chiedete a Whitsaber della mappa e promettetegli di mantenere il segreto.",
+   "Dopo la confessione chiedete a Whitsaber «mappa» (o «Hawkins», «capitano», «nave») e rispondete sì quando vi chiede di mantenere il suo segreto: vi consegna il suo pezzo di mappa."
+  ],
+  "fonte": "src/converse/A076_Whitsaber.u6s:36-48, 121-132 (GIVE 401, SETF 3); mappa/web/dati/personaggi.json (PNG 76 porta il pezzo 401)"
+ },
+ "mappa_strappata/pezzo_402": {
+  "dove": {
+   "luogo": null,
+   "x": 400,
+   "y": 691,
+   "z": 0,
+   "png": 138,
+   "ore": "a ogni ora, tranne dalle 22 alle 23"
+  },
+  "indizi": [
+   "Uno dei pirati morì in mare; la sua vedova, che vive in una casetta sulla spiaggia, racconta che degli zingari le rubarono il medaglione con il pezzo di carta nautica.",
+   "Il pezzo rubato a Sylaina Moorehead è finito ad Arturos, lo zingaro che predice la fortuna lungo la strada fra Paws e Trinsic: chiedetegli della mappa.",
+   "Andate da Arturos (verso 400,691, fra Paws e Trinsic; dorme solo dalle 22 alle 23) e chiedete «mappa», poi rispondete sì: vuole 100 monete. Dite no e scende a 75, ancora no e scende a 50, poi sì; un terzo no e se la tiene. Paga l'Avatar, che deve anche avere spazio per il pezzo: se no Arturos si tiene sia la mappa sia i soldi."
+  ],
+  "fonte": "src/converse/B039_Arturos.u6s:21-28, 204-267 (DELETE monete dall'Avatar, CANCARRY, GIVE 402); src/converse/B048_Sylaina.u6s:59-84; mod/converse/A075_Sandy.u6s:45; mappa/web/dati/personaggi.json (PNG 138)"
+ },
+ "mappa_strappata/pezzo_404": {
+  "dove": {
+   "luogo": "Shame",
+   "x": 81,
+   "y": 30,
+   "z": 4,
+   "png": 185,
+   "ore": null
+  },
+  "indizi": [
+   "Un vecchio pirata si è perso nei sotterranei e muore di fame: per lui un po' di cibo vale più di un pezzo di carta.",
+   "Ybarra vaga affamato al quarto livello di Shame: portategli del cibo e chiedetegli della mappa.",
+   "Entrate a Shame (234,409) e scendete al quarto livello: Ybarra è verso 81,30. Con del cibo nella compagnia chiedetegli della «mappa» (o del «pezzo») e rispondete sì quando vi chiede se vale un po' di cibo: vi dà il pezzo e divora un'intera scorta di uno dei cibi che portate."
+  ],
+  "fonte": "src/converse/B086_Ybarra.u6s:54-68, 90-117, 123-131 (GIVE 404); src/converse/B017_Homer.u6s:138; mappa/web/dati/personaggi.json (PNG 185 con il pezzo 404); mappa/web/dati/ingressi.json (shame); percorso ricalcolato su ul6/MAP"
+ },
+ "mappa_strappata/pezzo_405": {
+  "dove": {
+   "luogo": "Serpent's Hold",
+   "x": 595,
+   "y": 934,
+   "z": 0,
+   "png": 156,
+   "ore": "dalle 9 alle 20"
+  },
+  "indizi": [
+   "Una vecchia marinaia della fortezza dei cavalieri cede il suo pezzo solo in cambio di uno scudo molto speciale.",
+   "Morchella, a Serpent's Hold, vuole uno scudo del Serpente d'Argento (lo scudo magico che forgia Gherick) in cambio del suo pezzo di mappa.",
+   "Procuratevi uno scudo magico (vedi «L'Ordine del Serpente d'Argento»), poi parlate con Morchella a Serpent's Hold (dalle 9 alle 16 alla taverna, verso 595,934; dalle 16 alle 20 a casa sua, verso 620,947) e chiedete «scudo» (o «serpente»): rispondete sì e vi dà il pezzo. Non nominate i pirati, e non chiedetele del suo lavoro se Dupre è con voi: se ne va offesa."
+  ],
+  "fonte": "src/converse/B057_Morchella.u6s:16-34 (Dupre, pirati), 47-54, 63-92 (GIVE 16, GIVE 405, SETF 7); src/converse/B053_Gherick.u6s:38-51, 95-120; mappa/web/dati/personaggi.json (PNG 156 con il pezzo 405)"
+ },
+ "mappa_strappata/pezzo_406": {
+  "dove": {
+   "luogo": "Wrong",
+   "x": 149,
+   "y": 5,
+   "z": 3,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Un vecchio marinaio con un uncino al posto della mano sa dove ha perso il suo pezzo, ma l'informazione ha un prezzo.",
+   "Heftimus, il mendicante con l'uncino di Jhelom, vende per venti monete (o dieci, se rifiutate) la notizia: il suo pezzo è rimasto nei sotterranei di Wrong, dove i ratti lo misero in fuga.",
+   "Il pezzo è a terra al terzo livello di Wrong, verso 149,5 (entrata a 500,81, a ovest di Minoc), fra i ratti. Wrong è un labirinto di porte sigillate dalla magia (tenete pronto Sblocco magico), saracinesche comandate da leve e porte segrete. Heftimus (Jhelom, verso 153,857 dalle 7 alle 18, poi alla Spada e Barile fino alle 20) ve lo conferma se gli chiedete «mappa» e pagate: dite no ai venti e ne chiede dieci."
+  ],
+  "fonte": "mappa/web/dati/oggetti_3.json (pezzo 406 a 149,5,3); src/converse/A047_Heftimus.u6s:61-63, 94-130; src/converse/B017_Homer.u6s:142-144; mappa/web/dati/ingressi.json (wrong); ul6/LZDNGBLK (porte sigillate, fotogrammi 13-15, a 136,19,1 e 128,19,3; saracinesche e leve di Wrong; porta segreta a 131,16,3)"
+ },
+ "mappa_strappata/pezzo_400": {
+  "dove": {
+   "luogo": "Ant Mound",
+   "x": 248,
+   "y": 40,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Uno dei pirati partì per una terra desolata a dare la caccia a un demone, e non tornò.",
+   "Homer ricorda che Hawknose partì per la Terra Arida, la terra delle formiche giganti: nelle profondità del Formicaio c'è un cadavere con un pezzo di mappa addosso.",
+   "Entrate nel Formicaio (867,187) e scendete fino al quarto livello, attenti alle formiche giganti: il cadavere è verso 248,40. Frugatelo (Guarda, stando accanto) e prendete il pezzo di mappa."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (cadavere 248,40,4 con il pezzo 400); src/converse/B017_Homer.u6s:134; src/converse/B081_Mandrake.u6s:269; mappa/web/dati/ingressi.json (formicaio); percorso ricalcolato su ul6/MAP"
+ },
+ "mappa_strappata/pezzo_403": {
+  "dove": {
+   "luogo": "Dagger Island",
+   "x": 237,
+   "y": 53,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Un vecchio pirata impazzito vive da eremita su un'isola e tiene la sua mappa nascosta in casa.",
+   "Bonn, l'eremita dell'Isola del Pugnale, non vi darà il pezzo, ma lascia capire che è nella cantina di casa sua.",
+   "Sull'Isola del Pugnale scendete dalla scala a pioli vicino alla casa di Bonn (930,210) nella cantina: aprite la cassa a 237,53 (Usa, stando accanto), poi frugate la borsa che c'era dentro: contiene il pezzo di mappa."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (cassa 237,53,1 con la borsa e il pezzo 403); src/converse/B043_Bonn.u6s:79-90, 135-143; mod/converse/A075_Sandy.u6s:43; mappa/web/dati/ingressi.json (isola_pugnale)"
+ },
+ "mappa_strappata/pezzo_407": {
+  "dove": {
+   "luogo": "Shipwreck",
+   "x": 426,
+   "y": 933,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Uno dei pirati morì in un naufragio: la nave è ancora lì, incagliata sulla costa.",
+   "Il relitto della nave dei pirati è sul capo a ovest di Serpent's Hold: frugate nella stiva.",
+   "Andate al relitto (426,933, sulla costa a ovest di Serpent's Hold) e frugate la nave (Guarda, stando accanto): nella stiva c'è il pezzo di mappa."
+  ],
+  "fonte": "mappa/web/dati/oggetti_0.json (nave 426,933 con il pezzo 407); src/converse/B017_Homer.u6s:52-54, 140; mappa/web/dati/luoghi.json (Shipwreck); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1945-1951 (frugare la nave); scummvm-it/engines/ultima/nuvie/core/events.cpp:1068-1086, 1114-1117 (Guarda fruga da una casella)"
+ },
+ "mappa_strappata/otto_pezzi": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Otto pezzi sono sparsi per il regno fra vecchi pirati, sotterranei e relitti: riuniteli tutti.",
+   "I pezzi sono: Whitsaber (Trinsic), Arturos lo zingaro, Ybarra (Shame), Morchella (Serpent's Hold), quello perso da Heftimus a Wrong, un cadavere nel Formicaio, la cantina di Bonn sull'Isola del Pugnale e il relitto.",
+   "Tenete tutti e otto i pezzi nella compagnia contemporaneamente: quattro dai pirati vivi (Whitsaber a Trinsic, Arturos fra Paws e Trinsic, Ybarra a Shame livello 4, Morchella a Serpent's Hold) e quattro da trovare (Wrong livello 3 verso 149,5; Formicaio livello 4 verso 248,40; cantina dell'Isola del Pugnale verso 237,53; relitto a 426,933). Posandoli a terra vedete come combaciano."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:8-10, 134-150; vedi le voci pezzo_400 ... pezzo_407"
+ },
+ "mappa_strappata/nono_pezzo": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 573,
+   "y": 610,
+   "z": 0,
+   "png": 116,
+   "ore": "dalle 8 alle 22"
+  },
+  "indizi": [
+   "Chi ebbe l'idea di strappare la mappa sa dove sta l'ultimo pezzo.",
+   "Con gli otto pezzi tornate da Homer, ditegli che li avete e accettate il patto: in cambio del nono pezzo vuole il mantello magico sepolto con il tesoro.",
+   "Con tutti gli otto pezzi nella compagnia parlate con Homer (Buccaneer's Den, verso 573,610 dalle 8 alle 20, sul molo verso 590,627 fino alle 22): alla domanda se li avete trovati rispondete sì, poi accettate il patto (sì). Il nono pezzo lo teneva in tasca."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:8-10 (SETF 7 con gli otto pezzi), 190-232 (GIVE 408)"
+ },
+ "mappa_strappata/promessa": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 573,
+   "y": 610,
+   "z": 0,
+   "png": 116,
+   "ore": "dalle 8 alle 22"
+  },
+  "indizi": [
+   "Una promessa fatta a un vecchio pirata vale quanto il tesoro: fatela, e mantenetela.",
+   "Promettete a Homer di riportargli il mantello di tempesta: solo allora vi dice dove scavare.",
+   "Quando Homer vi chiede se tornerete con il mantello di tempesta rispondete sì: vi spiega che sull'isola segnata con la X dovete trovare tre pietre, mettervi al centro, fare 3 passi a sud, 9 a ovest e 12 a sud, e scavare nella terra appena a sud. Se rispondete no, ve lo richiede la volta dopo."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:22-26, 234-259 (SETF 5, SETF 1)"
+ },
+ "mappa_strappata/scavo": {
+  "dove": {
+   "luogo": "Pirate Cave",
+   "x": 707,
+   "y": 835,
+   "z": 0,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Le indicazioni del pirata portano a un'isola con tre pietre: lì si scava.",
+   "L'isola della X è quella della Grotta dei Pirati, a sud-est di Buccaneer's Den: dalle tre pietre contate i passi di Homer e scavate con una pala impugnata.",
+   "Sull'isola della Grotta dei Pirati le tre pietre sono a 715-717,818-819: dal centro (716,819) fate 3 passi a sud, 9 a ovest e 12 a sud, fino a 707,834. Impugnate una pala (Budo ne vende) e usatela verso sud: si apre una buca a 707,835, l'unico punto della superficie dove scavare porta da qualche parte. Entrate nella buca."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:248-258; mappa/web/dati/oggetti_0.json (pietre 716,818 / 715,819 / 717,819); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1353-1366 (pala impugnata), 1419-1445 (solo 707,835 in superficie); mappa/web/dati/luoghi.json (Pirate Cave)"
+ },
+ "mappa_strappata/tomba": {
+  "dove": {
+   "luogo": "Pirate Cave",
+   "x": 179,
+   "y": 201,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Sotto l'isola riposa il capitano stesso.",
+   "Nella grotta dove vi porta la buca, poco più a nord, c'è la lapide del Capitano Hawkins.",
+   "Dalla buca arrivate a 179,211 del primo livello sotterraneo: proseguite una decina di passi a nord fino alla lapide di Hawkins (179,201, «Qui giace il Capitano Hawkins»)."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (lapide 179,201,1, testo 114); mappa/web/dati/libri.json (114); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1427-1445 (la buca porta a 179,211,1)"
+ },
+ "mappa_strappata/tesoro": {
+  "dove": {
+   "luogo": "Pirate Cave",
+   "x": 155,
+   "y": 213,
+   "z": 4,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il tesoro non è nella tomba: è più in basso, dietro una porta che nessuna chiave apre.",
+   "Dalla grotta della tomba le gallerie, con passerelle sull'acqua, scendono fino al quarto livello: la sala del tesoro è chiusa da una porta d'acciaio sbarrata che si apre solo facendola saltare.",
+   "Dalla grotta di Hawkins seguite gallerie e scale fino al quarto livello (attenti ai campi velenosi); la sala del tesoro (155,213) è dietro una porta d'acciaio a 155,229, chiusa a chiave senza chiave esistente. Posate a terra accanto alla porta un barile di polvere (Budo li vende), accendetelo (Usa) e allontanatevi: l'esplosione distrugge la porta. Dentro ci sono la tavola d'argento, il mantello di tempesta, oro e gemme."
+  ],
+  "fonte": "mappa/web/dati/oggetti_4.json (tavola d'argento 155,213; mantello 156,213); ul6/LZDNGBLK (porta d'acciaio a 155,229,4, fotogramma 9 = chiusa a chiave, qualità 255); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:578-676 (il barile acceso fa saltare le porte entro 2 caselle); src/converse/B016_Budo.u6s:103-105, 142-146; percorso ricalcolato su ul6/MAP"
+ },
+ "mappa_strappata/mantello": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 573,
+   "y": 610,
+   "z": 0,
+   "png": 116,
+   "ore": "dalle 8 alle 22"
+  },
+  "indizi": [
+   "Avete fatto una promessa al vecchio pirata: mantenetela.",
+   "Riportate a Homer il mantello di tempesta che stava nel tesoro.",
+   "Con un mantello di tempesta nella compagnia parlate con Homer: alla domanda se l'avete trovato rispondete sì, poi sì ancora per darglielo. Mantenere la parola vi dà 10 punti di karma; rifiutare ve ne toglie 10."
+  ],
+  "fonte": "src/converse/B017_Homer.u6s:27-28, 153-189 (GIVE 81, ADDKARMA 10, SETF 4; SUBKARMA 10)"
+ },
+ "becchini/inizio": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "L'imbalsamatore e il suo becchino non si rivolgono la parola: chiedete a uno dei due dell'altro.",
+   "Parlate con Glen D'Arc e chiedetegli del becchino (o delle fosse, o di Mole); oppure chiedete a Mole del suo padrone.",
+   "A Empath Abbey parlate con Glen (verso 139,187, sveglio dalle 7 a mezzanotte) e chiedete «becchino», «fosse» o «Mole»: vi incarica di dire a Mole di scavare subito le fosse. In alternativa chiedete a Mole (verso 139,198, sveglio dalle 8 a mezzanotte) di «Glen» o del «padrone»."
+  ],
+  "fonte": "src/converse/B047_Glen.u6s:68-76 (SETF 2); src/converse/B079_Mole.u6s:97-105 (SETF 2); traduzione/dialoghi.po (B047_Glen parole becc,inco,tomb,foss,mole; B079_Mole parole glen,padr); mappa/web/dati/personaggi.json (PNG 146, 178)"
+ },
+ "becchini/glen_1": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Il becchino si lamenta degli attrezzi: riferitelo al suo padrone.",
+   "Dopo aver sentito Mole tornate da Glen: basta parlargli, il messaggio lo riferite da soli.",
+   "Quando Mole vi ha detto che gli serve una pala, parlate con Glen (verso 139,187): appena comincia la conversazione riferite il messaggio e lui risponde che Mole usi la pala che gli diede quando lo assunse. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B047_Glen.u6s:27-31 (SETF 3); src/converse/B079_Mole.u6s:35-39, 115-136"
+ },
+ "becchini/mole_1": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 198,
+   "z": 0,
+   "png": 178,
+   "ore": "dalle 8 a mezzanotte"
+  },
+  "indizi": [
+   "Ora tocca al becchino rispondere.",
+   "Tornate da Mole e parlategli: riferite la risposta di Glen.",
+   "Parlate con Mole (verso 139,198): riferite le parole di Glen e lui ribatte che quella pala, la più scadente mai vista, si ruppe al terzo giorno. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B079_Mole.u6s:30-34 (SETF 3)"
+ },
+ "becchini/glen_2": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Riportate al padrone la scusa del becchino.",
+   "Tornate da Glen e parlategli: risponderà da sé alla scusa di Mole.",
+   "Parlate con Glen (verso 139,187): saputo della pala rotta, dice che Mole avrebbe dovuto comprarsene un'altra e continuare a lavorare. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B047_Glen.u6s:22-26 (SETF 4)"
+ },
+ "becchini/mole_2": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 198,
+   "z": 0,
+   "png": 178,
+   "ore": "dalle 8 a mezzanotte"
+  },
+  "indizi": [
+   "Ora tocca di nuovo al becchino.",
+   "Tornate da Mole e parlategli: risponderà da sé.",
+   "Parlate con Mole (verso 139,198): sbotta che una pala nuova l'avrebbe comprata volentieri, ma chiede con quali soldi. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B079_Mole.u6s:25-29 (SETF 4)"
+ },
+ "becchini/glen_3": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Il becchino parla di soldi: sentite cosa ne pensa il padrone.",
+   "Tornate da Glen e parlategli: accuserà Mole di aver sperperato il denaro.",
+   "Parlate con Glen (verso 139,187): sostiene di avergli dato un'indennità per l'attrezzatura, finita di sicuro in taverna, e vi rimanda da Mole. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B047_Glen.u6s:17-21 (SETF 5)"
+ },
+ "becchini/mole_3": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 198,
+   "z": 0,
+   "png": 178,
+   "ore": "dalle 8 a mezzanotte"
+  },
+  "indizi": [
+   "Il becchino ha qualcosa da ridire su quella indennità.",
+   "Tornate da Mole e parlategli: rivelerà di non essere mai stato pagato.",
+   "Parlate con Mole (verso 139,198): ribatte che il vecchio taccagno non si è mai ricordato di pagarlo. Potete anche tagliare corto regalando una pala a Mole: la lite si chiude di colpo e Glen vi ricompensa lo stesso."
+  ],
+  "fonte": "src/converse/B079_Mole.u6s:20-24 (SETF 5)"
+ },
+ "becchini/glen_4": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Riferite al padrone la verità sulla paga: forse gli tornerà la memoria.",
+   "Tornate da Glen e parlategli: si ricorderà di non aver mai pagato Mole e vi ricompenserà.",
+   "Parlate con Glen (verso 139,187): ammette di essersi dimenticato di pagare Mole e, per ringraziarvi, vi lascia prendere gli oggetti incantati e il denaro del mago morto disteso sul suo tavolo."
+  ],
+  "fonte": "src/converse/B047_Glen.u6s:10-16 (SETF 6)"
+ },
+ "becchini/mole_4": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 198,
+   "z": 0,
+   "png": 178,
+   "ore": "dalle 8 a mezzanotte"
+  },
+  "indizi": [
+   "Portate al becchino la buona notizia.",
+   "Tornate da Mole e parlategli: ci crederà quando avrà le monete in mano.",
+   "Parlate con Mole (verso 139,198): risponde che crederà alla paga quando avrà le monete in mano. A questo punto la lite è chiusa; regalargli una pala completa l'ultimo passo."
+  ],
+  "fonte": "src/converse/B079_Mole.u6s:15-19 (SETF 6)"
+ },
+ "becchini/pala": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 198,
+   "z": 0,
+   "png": 178,
+   "ore": "dalle 8 a mezzanotte"
+  },
+  "indizi": [
+   "Al becchino basterebbe un buon attrezzo per smettere di lamentarsi.",
+   "Regalate una pala a Mole: chiedetegli della pala o di cosa gli si può dare.",
+   "Con una pala nella compagnia (Budo, a Buccaneer's Den, ne vende) parlate con Mole, chiedete «pala» o «dare» e rispondete sì: la prende e vi consiglia di tenere d'occhio Glen. Potete farlo in qualunque momento: la lite si chiude e poi Glen vi ringrazia e vi ricompensa."
+  ],
+  "fonte": "src/converse/B079_Mole.u6s:73-88, 115-136 (DELETE 104, SETF 2-7 di Mole e 2-6 di Glen); src/converse/B016_Budo.u6s:103-105, 137-141; mod/converse/B079_Mole.u6s:134-138 (F5.7: il regalo non accende più il bit 6 di Glen)"
+ },
+ "becchini/ricompensa": {
+  "dove": {
+   "luogo": "Empath Abbey",
+   "x": 139,
+   "y": 187,
+   "z": 0,
+   "png": 146,
+   "ore": "dalle 7 a mezzanotte"
+  },
+  "indizi": [
+   "Il padrone del becchino vi deve un grazie.",
+   "Dopo aver regalato la pala a Mole tornate da Glen e parlategli: vi ringrazierà e vi ricompenserà.",
+   "Parlate con Glen (verso 139,187, sveglio dalle 7 a mezzanotte) dopo aver dato la pala a Mole: vi ringrazia per la pala, si ricorda di non aver mai pagato Mole e vi lascia prendere gli oggetti incantati e il denaro del mago morto disteso sul suo tavolo."
+  ],
+  "fonte": "mod/converse/B047_Glen.u6s:14-22 (F5.7: ringraziamento per la pala, poi la ricompensa, SETF 6); mod/converse/B079_Mole.u6s:134-138"
+ },
+ "mantra_elad/risposta": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 570,
+   "y": 614,
+   "z": 0,
+   "png": 112,
+   "ore": "da mezzogiorno a mezzanotte"
+  },
+  "indizi": [
+   "Il capitano che ha perso la nave vuole migliorarsi: congedatevi da lui e ascoltate cosa vi chiede.",
+   "Quando salutate il capitano Elad, a Buccaneer's Den, vi chiede se conoscete il Mantra dell'Onestà e vi offre cinque monete per saperlo.",
+   "Parlate con Elad (taverna di Buccaneer's Den, verso 570,614, da mezzogiorno a mezzanotte) e dite «addio»: vi chiede del Mantra dell'Onestà. Rispondete sì, accettate le cinque monete (sì) e ditegli il mantra; l'Avatar deve poter portare le monete. Lo chiede una volta sola: rispondete giusto al primo colpo (vedi il passo seguente)."
+  ],
+  "fonte": "src/converse/B013_Elad.u6s:7-11 (rissa a mezzanotte), 105-107, 113-169 (NEW 5 monete, SETF 7); mappa/web/dati/personaggi.json (PNG 112)"
+ },
+ "mantra_elad/mantra_vero": {
+  "dove": {
+   "luogo": "Buc's Den",
+   "x": 570,
+   "y": 614,
+   "z": 0,
+   "png": 112,
+   "ore": "da mezzogiorno a mezzanotte"
+  },
+  "indizi": [
+   "Ditegli la verità, non una parola qualsiasi: mentire per cinque monete non è da Avatar.",
+   "Il Mantra dell'Onestà ve lo dice Penumbra, a Moonglow, per cinque monete.",
+   "Alla domanda di Elad rispondete «ahm», il vero Mantra dell'Onestà. Una risposta sbagliata vi costa 5 punti di karma ed Elad non ve lo chiederà più: il passo diventerebbe impossibile."
+  ],
+  "fonte": "src/converse/B013_Elad.u6s:113-168 (ahm: SETF 6; altrimenti SUBKARMA 5); src/converse/A041_Penumbra.u6s:78-99; src/converse/B093_Honesty.u6s:69"
+ },
+ "libro_snilwit/libro": {
+  "dove": {
+   "luogo": "Library",
+   "x": 233,
+   "y": 105,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il libro che l'oste desidera giace fra i volumi dimenticati della più grande biblioteca del regno.",
+   "Cercatelo nei sotterranei della biblioteca del Lycaeum, a Moonglow: un labirinto di stanze di libri collegate da scale a pioli.",
+   "Dalla scala a pioli della biblioteca del Lycaeum (891,435) scendete nei sotterranei: «Il grande libro di strategia dei giochi da tavolo di Snilwit» è a 233,105 del primo livello sotterraneo, poco a est dell'arrivo (si scende una scala e se ne risale un'altra). Prendetelo."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (libro 69 a 233,105,1); mappa/web/dati/libri.json (69); src/converse/B011_Dr__Cat.u6s:62-68; mappa/web/dati/ingressi.json (biblioteca); percorso ricalcolato su ul6/MAP"
+ },
+ "libro_snilwit/venduto": {
+  "dove": {
+   "luogo": "Paws",
+   "x": 404,
+   "y": 582,
+   "z": 0,
+   "png": 110,
+   "ore": "dalle 11 alle 20 e dalle 23 all'una"
+  },
+  "indizi": [
+   "Portate il libro all'oste che lo cercava, quando il suo locale è aperto.",
+   "Vendete il libro a Dr. Cat, alla Tana del Gatto di Paws: chiedetegli del libro di Snilwit.",
+   "Con il libro nella compagnia andate alla Tana del Gatto a Paws (verso 404,582) quando Dr. Cat è al lavoro, dalle 11 alle 20 e dalle 23 all'una; se c'è Taynith con lui il locale è chiuso. Chiedete «libro» (o «Snilwit», «strategia») e rispondete sì: vi paga fino a 200 monete, quante ne potete portare (almeno 50)."
+  ],
+  "fonte": "src/converse/B011_Dr__Cat.u6s:6-13, 69-71, 583-620 (DELETE 151/70, SETF 2); mappa/web/dati/personaggi.json (PNG 110)"
+ },
+ "scudo_serpente/ordine": {
+  "dove": {
+   "luogo": "Serpent's Hold",
+   "x": 549,
+   "y": 943,
+   "z": 0,
+   "png": 159,
+   "ore": "dalle 8 alle 22"
+  },
+  "indizi": [
+   "Il maestro dell'Ordine accoglierebbe volentieri l'Avatar: chiedeteglielo.",
+   "Parlate con Koranada a Serpent's Hold, chiedetegli dell'Ordine e rispondete sì quando vi chiede se volete entrarvi.",
+   "A Serpent's Hold parlate con Koranada (dalle 8 alle 13 nella sala grande della fortezza, verso 549,943; dalle 13 alle 15 nella stanza a nord, verso 549,932; dalle 15 alle 22 alla taverna, verso 595,926), chiedete «ordine» (o «unisciti») e rispondete sì: vi accoglie senza le solite prove, ma dovete farvi forgiare il vostro scudo da Gherick."
+  ],
+  "fonte": "src/converse/B060_Koranada.u6s:39-53, 83-93, 135-151 (SETF 7); mappa/web/dati/personaggi.json (PNG 159)"
+ },
+ "scudo_serpente/materiali": {
+  "dove": {
+   "luogo": null,
+   "x": null,
+   "y": null,
+   "z": null,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Il fabbro dell'Ordine vi chiederà tre cose: uno scudo da trasformare, un po' d'oro grezzo e una pietra preziosa.",
+   "Procuratevi uno scudo curvo, una pepita d'oro e una gemma: lo scudo curvo lo vende Max a Britain, le gemme Budo a Buccaneer's Den.",
+   "Vi servono uno scudo curvo (Max, armaiolo di Britain verso 348,378, 20 monete; bottega aperta dalle 6 alle 12 e dalle 14 alle 17), una pepita d'oro (nei forzieri, oppure scavando con la pala nei sotterranei) e una gemma (Budo, Buccaneer's Den). Teneteli nella compagnia dopo essere entrati nell'Ordine."
+  ],
+  "fonte": "src/converse/B053_Gherick.u6s:95-120; src/converse/A018_Max.u6s:35-44, 328-333 (Scudo curvo, 20 monete); src/converse/B016_Budo.u6s:103-126; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1456-1474 (pepite scavando); mappa/web/dati/personaggi.json (PNG 18)"
+ },
+ "scudo_serpente/scudo": {
+  "dove": {
+   "luogo": "Serpent's Hold",
+   "x": 535,
+   "y": 963,
+   "z": 0,
+   "png": 152,
+   "ore": "dalle 7 alle 18"
+  },
+  "indizi": [
+   "Portate i materiali al fabbro dell'Ordine.",
+   "Andate da Gherick, il fabbro di Serpent's Hold, mentre la bottega è aperta, e chiedetegli dello scudo del Serpente.",
+   "Dopo essere entrati nell'Ordine, con scudo curvo, pepita d'oro e gemma nella compagnia, andate da Gherick (bottega Artefici d'Assedio a Serpent's Hold, verso 535,963, aperta dalle 7 alle 18). Chiedete «scudo» (o «serpente», «ordine», «magico») e rispondete sì: vi forgia lo scudo magico del Serpente d'Argento."
+  ],
+  "fonte": "src/converse/B053_Gherick.u6s:38-51, 95-120 (DELETE 10, 89, 77; NEW 16; SETF 2); src/converse/B060_Koranada.u6s:79-82; mappa/web/dati/personaggi.json (PNG 152)"
+ },
+ "fuochi_fatui/pagamento": {
+  "dove": {
+   "luogo": "Wisps",
+   "x": 165,
+   "y": 277,
+   "z": 0,
+   "png": null,
+   "ore": "dalle 19 alle 6"
+  },
+  "indizi": [
+   "Nella foresta dove brillano strane luci, quelle luci parlano: chiedete loro come si commercia con il loro mondo.",
+   "Di notte, nella foresta dei fuochi fatui, parlate con un fuoco fatuo e chiedetegli del lavoro, delle informazioni e del pagamento.",
+   "Nella foresta dei fuochi fatui (verso 165,277, a sud-est di Empath Abbey) i fuochi fatui compaiono solo di notte, dalle 19 alle 6. Parlate con uno di loro: dategli un nome qualsiasi, poi chiedete «pagamento» (o «interesse»). Vi spiega che Xorinia paga in cambio di una fonte d'informazione abbastanza densa."
+  ],
+  "fonte": "src/converse/B102_Wisp.u6s:11-24, 36-52 (SETF 7); scummvm-it/engines/ultima/nuvie/core/converse.cpp:153-160 (ogni fuoco fatuo parla come il PNG 201); ul6/LZOBJBLK (uovo di fuochi fatui a 165,275, qualità 21: si schiude solo di notte e i nati sono neutrali, scummvm-it/engines/ultima/nuvie/core/egg_manager.cpp:46-52, 163-169); mappa/web/dati/luoghi.json (Wisps)"
+ },
+ "fuochi_fatui/campione": {
+  "dove": {
+   "luogo": "Wisps",
+   "x": 165,
+   "y": 277,
+   "z": 0,
+   "png": null,
+   "ore": "dalle 19 alle 6"
+  },
+  "indizi": [
+   "Le luci regalano un assaggio delle loro conoscenze a chi lo chiede: chiedete del loro segreto.",
+   "Chiedete a un fuoco fatuo del «segreto»: vi regala un incantesimo come campione.",
+   "Parlando con un fuoco fatuo chiedete «segreto» (la parola compare se prima chiedete delle «informazioni»): in mano vi compare una pergamena con un incantesimo dell'Ottavo Cerchio che nessun manuale descrive, Armageddon. È proprio ciò che Xiao vuole prima di insegnarvi l'Ottavo Cerchio."
+  ],
+  "fonte": "src/converse/B102_Wisp.u6s:40-43, 53-60 (NEW 58/112, SETF 3); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:127-128, 610 (112 = Armageddon); src/converse/A036_Xiao.u6s:242-250"
+ },
+ "fuochi_fatui/libro": {
+  "dove": {
+   "luogo": "Library",
+   "x": 205,
+   "y": 109,
+   "z": 1,
+   "png": null,
+   "ore": null
+  },
+  "indizi": [
+   "Una fonte d'informazione abbastanza densa per le luci è un vecchio libro di parole sacre, dimenticato fra altri libri.",
+   "«Il libro perduto dei mantra» è nei sotterranei della biblioteca del Lycaeum, a Moonglow.",
+   "Dalla scala a pioli della biblioteca del Lycaeum (891,435) scendete nei sotterranei: «Il libro perduto dei mantra» è a 205,109 del primo livello sotterraneo, verso ovest (si scende una scala e se ne risale un'altra). Prendetelo."
+  ],
+  "fonte": "mappa/web/dati/oggetti_1.json (libro 76 a 205,109,1); mappa/web/dati/libri.json (76); src/converse/B102_Wisp.u6s:74-75; mappa/web/dati/ingressi.json (biblioteca); percorso ricalcolato su ul6/MAP"
+ },
+ "fuochi_fatui/scambio": {
+  "dove": {
+   "luogo": "Wisps",
+   "x": 165,
+   "y": 277,
+   "z": 0,
+   "png": null,
+   "ore": "dalle 19 alle 6"
+  },
+  "indizi": [
+   "Portate il libro alle luci della foresta, dopo aver chiesto loro come si paga.",
+   "Con «Il libro perduto dei mantra» nella compagnia parlate di nuovo con un fuoco fatuo, dopo avergli chiesto del pagamento: vi proporrà uno scambio.",
+   "Dopo aver chiesto «pagamento» a un fuoco fatuo, tornate a parlargli con il libro nella compagnia: vi propone di cercare un cliente; rispondete sì. I Rklbwm comprano l'informazione: scegliete se avere in cambio una loro informazione (sì) o pepite d'oro, quante la compagnia ne può portare (no)."
+  ],
+  "fonte": "src/converse/B102_Wisp.u6s:5-10, 48-52, 74-121 (SETF 6, NEW pepite)"
+ },
+ "fuochi_fatui/incantesimo_ottavo": {
+  "dove": {
+   "luogo": null,
+   "x": 865,
+   "y": 351,
+   "z": 0,
+   "png": 36,
+   "ore": "dalle 10 alle 22"
+  },
+  "indizi": [
+   "Una maga del Consiglio insegna gli incantesimi più potenti solo a chi conosce il segreto delle luci.",
+   "Dopo aver ricevuto il campione dai fuochi fatui, Xiao vi vende gli incantesimi dell'Ottavo Cerchio.",
+   "Quando un fuoco fatuo vi ha dato il suo campione, andate da Xiao (verso 865,351, a nord-ovest del Lycaeum sull'isola di Moonglow, sveglia dalle 10 alle 22), chiedete «incantesimi», scegliete chi studia e l'Ottavo Cerchio: vende Vento di morte, Eclissi, Ammaliamento di massa, Morte di massa, Melma, Evocazione demoniaca, Ferma tempo e Terremoto, a 200 monete l'uno."
+  ],
+  "fonte": "src/converse/A036_Xiao.u6s:16-18, 161-241 (prezzo 25 + 25 x 7), 242-250 (flag 3 del fuoco fatuo), 432-435; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:610-619; mappa/web/dati/personaggi.json (PNG 36)"
+ },
+ "silenzio_matt/promessa": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 379,
+   "y": 406,
+   "z": 0,
+   "png": 15,
+   "ore": "dalle 8 all'una"
+  },
+  "indizi": [
+   "Alla Taverna del Cinghiale Blu c'è una moglie con un desiderio che nessuno ha saputo esaudire: chiedetele della sua famiglia.",
+   "Anya, la locandiera del Cinghiale Blu, vorrebbe che il marito Matt sentisse suonare la figlia: chiedetele di Matt e del suo desiderio, e promettetele di provarci.",
+   "Alla Taverna del Cinghiale Blu, nella parte orientale di Britain, parlate con Anya mentre lavora (dalle 8 all'una di notte; nella sua ora libera non dà retta): chiedete «marito» o «Matt», poi «desiderio» (o «sordo», «silenzio») e rispondete sì. Il no costa 5 di karma, ma la domanda si può rifare."
+  ],
+  "fonte": "src/converse/A015_Anya.u6s:9-15, 42-61, 152-164; mod/converse/A015_Anya.u6s:29, 81, 92, 201 (L005: SETF 1 al sì); traduzione/dialoghi.po:3255, 3275 («marito», «Matt», «desiderio», «sordo», «silenzio»); mappa/web/dati/personaggi.json (agenda di Anya)"
+ },
+ "silenzio_matt/tiberius": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 362,
+   "y": 364,
+   "z": 0,
+   "png": 26,
+   "ore": "dalle 9 alle 21"
+  },
+  "indizi": [
+   "Prima di cercare una magia, sentite chi cura Matt da quando era ragazzo.",
+   "Chiedete a Tiberius, il guaritore di Britain, di Matt o della sua sordità.",
+   "Cercate Tiberius: dalle 9 alle 18 nella sua bottega, a nord della Taverna del Cinghiale Blu (verso 362,364), dalle 18 alle 21 a cena proprio alla taverna. Chiedetegli «Matt», «sordo» o «udito»: nessun incantesimo ridarà l'udito a Matt, ma vi manda dai bardi del Conservatorio, da Kenneth."
+  ],
+  "fonte": "mod/converse/A026_Tiberius.u6s:34, 442 (con il bit 1 di Anya; L100: SETF 2 di Anya); traduzione/dialoghi.po:6326 («Matt», «sordo», «udito»); mod/converse/A015_Anya.u6s:205 (L005: «di giorno nella sua bottega, qui a nord; la sera viene a cena da noi»); mappa/web/dati/personaggi.json (agenda di Tiberius)"
+ },
+ "silenzio_matt/kenneth": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 289,
+   "y": 394,
+   "z": 0,
+   "png": 11,
+   "ore": "dalle 7 alle 21"
+  },
+  "indizi": [
+   "Chi vive di musica sa che non la si sente solo con le orecchie.",
+   "Al Conservatorio chiedete di Matt a Kenneth, il maestro di Ariana.",
+   "Al Conservatorio, a nord-ovest del centro di Britain, parlate con Kenneth (lì dalle 7 alle 19; dalle 19 alle 21 cena al castello) e chiedetegli «Matt» o «sordo»: vi spiega come far sentire la musica attraverso il legno del clavicembalo, e che a suonare deve essere Ariana."
+  ],
+  "fonte": "mod/converse/A011_Kenneth.u6s:21, 114 (con il bit 2 di Anya; L100: SETF 3 di Anya); traduzione/dialoghi.po:2437 («Matt», «sordo»); mappa/web/dati/personaggi.json (agenda di Kenneth)"
+ },
+ "silenzio_matt/coraggio": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 290,
+   "y": 394,
+   "z": 0,
+   "png": 13,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Il segreto del bardo non basta: la piccola musicista ha bisogno di coraggio.",
+   "Parlate con Ariana: vi chiederà se può farcela. Incoraggiatela.",
+   "Parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21): appena vi saluta vi parla di suo padre (oppure chiedete «papà» o «Matt»). Rispondete sì: se è già al lavoro alla taverna suona subito, altrimenti suonerà la sera. Se dite no non perdete nulla, e ve lo richiede la volta dopo."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s:47, 79, 176, 193 (L150: con il bit 3 di Anya ne parla dopo il saluto, o con le parole di L250; L201: al lavoro suona subito; SETF 1 al sì); traduzione/dialoghi.po:2886 («papà», «Matt»); mappa/web/dati/personaggi.json (agenda di Ariana)"
+ },
+ "silenzio_matt/musica": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 378,
+   "y": 406,
+   "z": 0,
+   "png": 13,
+   "ore": "dalle 19 alle 21"
+  },
+  "indizi": [
+   "La sera, quando la bambina aiuta la madre alla taverna, è il momento della musica.",
+   "Fra le 19 e le 21 parlate con Ariana alla Taverna del Cinghiale Blu.",
+   "Fra le 19 e le 21, quando Ariana è arrivata dal Conservatorio alla Taverna del Cinghiale Blu (il clavicembalo è a 383,402), parlatele: prende il padre per mano e suona per lui. Il karma sale di 5. Prima delle 19, o mentre è ancora per strada, vi ricorda solo l'appuntamento. In ScummVM, se l'aspettate in taverna da prima delle 19 con l'angolo del clavicembalo sotto gli occhi, Ariana non arriva: fate qualche passo finché quell'angolo esce dallo schermo (ne bastano tre verso est) e lei è subito al suo posto."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s:176, 180, 216-218 (L201: al lavoro, variabile 32 = 144, se no il promemoria; L211: SETF 1 e 0 di Matt, ADDKARMA 5); mappa/web/dati/personaggi.json (agenda di Ariana: alle 19 lavoro 144 a 378,406); mappa/web/dati/oggetti_0.json (clavicembalo 156 a 383,402,0); mappa/manuale/motori.json, riga agende-arrivo (ScummVM, F6.1)"
+ },
+ "silenzio_matt/grazie": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 379,
+   "y": 406,
+   "z": 0,
+   "png": 15,
+   "ore": "dalle 8 all'una"
+  },
+  "indizi": [
+   "Una moglie e madre vorrà ringraziarvi.",
+   "Tornate da Anya alla Taverna del Cinghiale Blu mentre lavora.",
+   "Parlate con Anya alla Taverna del Cinghiale Blu (dalle 8 all'una di notte): vi ringrazia, il karma sale di 5 e vi regala una torta. Se l'Avatar non può portarla, ve la tiene da parte: tornate con lo zaino meno pieno."
+  ],
+  "fonte": "mod/converse/A015_Anya.u6s:29, 38, 494-495, 502-507 (al lavoro; L000 -> L230: SETF 4, ADDKARMA 5; L236: la torta 131 con CANCARRY dell'Avatar, NEW, SETF 5; se no L235 la tiene da parte); mappa/web/dati/personaggi.json (agenda di Anya)"
+ },
+ "rune_restituite/onore": {
+  "dove": {
+   "luogo": "Trinsic",
+   "x": 410,
+   "y": 739,
+   "z": 0,
+   "png": 76,
+   "ore": "dalle 9 alle 19"
+  },
+  "indizi": [
+   "Anche un'altra runa si riceve in prestito, e chi la custodisce confida di vederla tornare.",
+   "Quando non vi serve più, riportate la Runa dell'Onore a Lord Whitsaber.",
+   "Con la Runa dell'Onore nella compagnia (può portarla chiunque della compagnia), parlate con Lord Whitsaber a Trinsic (sveglio dalle 9 alle 19; la mattina accanto al piedistallo, verso 410,739), chiedete «runa» o «restituire» e rispondete sì. La tiene in casa e ve la ripresta se gliela chiedete. Il karma sale di 5 la prima volta."
+  ],
+  "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s:81, 84, 161-215 (L190; L200: DELETE dal portatore, OBJINPARTY, NEW; SETF 4 e ADDKARMA 5 la prima volta; L220 la ripresta); traduzione/dialoghi.po:20447, 20452 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Whitsaber)"
+ },
+ "rune_restituite/compassione": {
+  "dove": {
+   "luogo": "Britain",
+   "x": 290,
+   "y": 394,
+   "z": 0,
+   "png": 13,
+   "ore": "dalle 8 alle 21"
+  },
+  "indizi": [
+   "Anche un'altra runa si riceve in prestito, e si può restituire quando non serve più.",
+   "Quando non vi serve più, riportate la Runa della Compassione ad Ariana.",
+   "Con la Runa della Compassione nella compagnia (può portarla chiunque della compagnia), parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21), chiedete «runa» o «restituire» e rispondete sì. Ve la ripresta se vi serve ancora. Il karma sale di 5 la prima volta."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s:73, 76, 120, 248-275 (L003: con la runa data, bit 6, e nella compagnia; L230: DELETE dal portatore, OBJINPARTY, NEW; SETF 2 e ADDKARMA 5 la prima volta; L240 la ripresta); traduzione/dialoghi.po:2876, 2881 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Ariana)"
+ }
+}

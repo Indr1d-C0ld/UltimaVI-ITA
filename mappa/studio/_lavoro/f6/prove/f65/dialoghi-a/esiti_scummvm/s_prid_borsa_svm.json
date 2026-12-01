@@ -1,0 +1,146 @@
+{
+ "prova": "s_prid_borsa",
+ "scenario": "f65a_prid_borsa",
+ "binario_sha1": "f23e99d4b769",
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "s",
+  "sleep:2",
+  "avanti:3"
+ ],
+ "autosave_period": 44,
+ "karma": [
+  81,
+  88
+ ],
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "61": "01"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    64,
+    11,
+    2
+   ],
+   -1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 88,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "61": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "61": [
+   [
+    64,
+    11,
+    0,
+    0
+   ]
+  ]
+ },
+ "battute": [
+  "narratore: Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno.",
+  "png: \"Salute, milord. Avete finito con la chiave?\"",
+  "avatar: S",
+  "png: \"Obbligato\", dice il taciturno carceriere riprendendosi la chiave."
+ ]
+}

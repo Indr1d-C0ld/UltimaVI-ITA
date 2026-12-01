@@ -1,0 +1,22 @@
+mod/converse/B025_Gertan.u6s: Gertan (PNG 124) - modificato, 1362 byte di listato
+mondi provati (12, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 124:0, karma 75, lavoro 144 (lavora); 1 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 124:1, karma 75, lavoro 144 (lavora); 2 stati
+  bit_193_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 193:0, karma 75, lavoro 144 (lavora); 2 stati
+  dopo1          con i bit di bit_altri dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 124:1,193:0, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga   24  SETF Gertan (124) bit 1
+             bit_altri, bit_193_0; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 15-15  SETF
+  righe 73-77  "I cannot help thee with that."

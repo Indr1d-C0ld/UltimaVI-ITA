@@ -1,0 +1,933 @@
+{
+ "caso": "reg_rune_borsa",
+ "descrizione": "regressione F6.1: Ariana riprende la runa dalla borsa di Dupre, Whitsaber dalla borsa di Iolo (DELETE, controllo, NEW)",
+ "scenario": "rune_borsa",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 95,
+ "pid_scummvm": 933939,
+ "pid_cronista": 933255,
+ "secondi_tasti": 41.9,
+ "karma": [
+  81,
+  91
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 354,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 354,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "4": "00",
+  "13": "45",
+  "76": "11"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    243,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    247,
+    0,
+    4
+   ],
+   -1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 91,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "4": "0x00",
+  "13": "0x45",
+  "76": "0x11"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "4": [
+   [
+    60,
+    0,
+    0,
+    0
+   ],
+   [
+    158,
+    0,
+    0,
+    0
+   ],
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    114,
+    0,
+    0,
+    1
+   ],
+   [
+    120,
+    0,
+    0,
+    1
+   ],
+   [
+    116,
+    0,
+    1,
+    1
+   ],
+   [
+    184,
+    0,
+    0,
+    1
+   ],
+   [
+    131,
+    0,
+    0,
+    1
+   ],
+   [
+    129,
+    0,
+    2,
+    1
+   ],
+   [
+    128,
+    0,
+    3,
+    1
+   ],
+   [
+    95,
+    0,
+    0,
+    1
+   ],
+   [
+    88,
+    0,
+    15,
+    0
+   ],
+   [
+    90,
+    0,
+    6,
+    0
+   ],
+   [
+    83,
+    0,
+    12,
+    0
+   ],
+   [
+    33,
+    0,
+    0,
+    0
+   ],
+   [
+    56,
+    0,
+    144,
+    0
+   ],
+   [
+    42,
+    0,
+    0,
+    0
+   ],
+   [
+    28,
+    0,
+    0,
+    0
+   ],
+   [
+    18,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "13": [
+   [
+    243,
+    0,
+    0,
+    0
+   ]
+  ],
+  "76": [
+   [
+    247,
+    0,
+    0,
+    0
+   ],
+   [
+    401,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Left",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:restituire",
+  "Return",
+  "sleep:2",
+  "s",
+  "sleep:2",
+  "shot:1_ariana",
+  "avanti:3",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)",
+  "sleep:2",
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:runa",
+  "Return",
+  "sleep:2",
+  "s",
+  "sleep:2",
+  "shot:2_whitsaber",
+  "avanti:3",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 13
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 13,
+     "pos": 828
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 13,
+     "a": 2,
+     "obj": 243,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 13,
+     "a": 13,
+     "obj": 243,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    6,
+    "karma",
+    {
+     "d": 5,
+     "k": 86,
+     "causa": "dialogo",
+     "png": 13
+    },
+    1
+   ],
+   [
+    7,
+    "parola",
+    {
+     "png": 13,
+     "pos": 996
+    },
+    1
+   ],
+   [
+    8,
+    "dialogo_fine",
+    {
+     "png": 13,
+     "domande": 2,
+     "parole": 2,
+     "sec": 16
+    },
+    1
+   ],
+   [
+    9,
+    "dialogo_inizio",
+    {
+     "png": 76
+    },
+    1
+   ],
+   [
+    10,
+    "parola",
+    {
+     "png": 76,
+     "pos": 1112
+    },
+    1
+   ],
+   [
+    11,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 76,
+     "a": 4,
+     "obj": 247,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    12,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 76,
+     "a": 76,
+     "obj": 247,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    13,
+    "karma",
+    {
+     "d": 5,
+     "k": 91,
+     "causa": "dialogo",
+     "png": 76
+    },
+    1
+   ],
+   [
+    14,
+    "parola",
+    {
+     "png": 76,
+     "pos": 1241
+    },
+    1
+   ],
+   [
+    15,
+    "dialogo_fine",
+    {
+     "png": 76,
+     "domande": 2,
+     "parole": 2,
+     "sec": 15
+    },
+    1
+   ],
+   [
+    16,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 13,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una graziosa bambina dai capelli corti."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Oh, siete di nuovo voi! Salve.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "restituire",
+      "parola": "restituire",
+      "risposta": 1,
+      "chiavi": "rest,ripo,rend,retu"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Avete ancora la runa! Avete finito di usarla?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Prende la runa con tutte e due le mani e la rimette con cura in tasca. \"Grazie di averla riportata. La mamma dice che le cose prese in prestito devono sempre tornare a casa.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"A più tardi.\""
+     }
+    ]
+   },
+   {
+    "npc": 76,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un uomo stempiato ma distinto."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Che piacere rivedervi, Avatar!\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "runa",
+      "parola": "runa",
+      "risposta": 1,
+      "chiavi": "runa,rune"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ah, la Runa dell'Onore! Avete finito di servirvene, Avatar?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Prende la runa con un piccolo inchino. \"Avete fatto la cosa onorevole, come sapevo che avreste fatto!\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Per ora resta in casa mia, pronta per voi: chissà quando l'Avatar ne avrà di nuovo bisogno.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Buona giornata, Avatar. Tornate quando avrete più tempo per fare due chiacchiere!\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)",
+    "runa_compassione/runa"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "La Runa dell'Onore: Hai preso la Runa dell'Onore dal piedistallo. (già compiuto prima del diario)",
+    "runa_onore/runa"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Con il permesso della mamma (già compiuto prima del diario).",
+    "permesso_onesto"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+    "g_runa_1"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "Le rune restituite: Hai restituito la Runa della Compassione ad Ariana.",
+    "rune_restituite/compassione"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: In buone mani.",
+    "in_buone_mani"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "Le rune restituite: Hai riportato la Runa dell'Onore a Lord Whitsaber, che la custodisce in casa sua.",
+    "rune_restituite/onore"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Parola d'onore.",
+    "parola_d_onore"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 3 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "runa_compassione",
+    "runa",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "runa_onore",
+    "runa",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "rune_restituite",
+    "compassione",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "rune_restituite",
+    "onore",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "g_runa_1",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "in_buone_mani",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "parola_d_onore",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "permesso_onesto",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87, 243, 247]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "karma",
+    "dialogo",
+    "13",
+    1,
+    5.0
+   ],
+   [
+    1,
+    "karma",
+    "dialogo",
+    "76",
+    1,
+    5.0
+   ],
+   [
+    1,
+    "oggetti_dati",
+    "13",
+    "243",
+    1,
+    1.0
+   ],
+   [
+    1,
+    "oggetti_dati",
+    "76",
+    "247",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

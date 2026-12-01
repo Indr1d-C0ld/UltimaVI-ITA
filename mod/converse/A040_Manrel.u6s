@@ -1,0 +1,158 @@
+; Manrel - CONVERSE.A elemento 40, NPC 40
+; F6.4, i fili sciolti: "I fiori per Beyvin" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.3; D22 a, D23 a).
+;   Manrel affida i fiori per la tomba di Beyvin (bit 7, src/converse/A040_Manrel.u6s:108-113) e poi "spera" soltanto.
+;   Ora, con il bit 7, alla parola "flow" (it. fior) e nel ramo della cripta (L001) si va a L002:
+;   - bit 1 acceso (fiori gia' consegnati con la prova): un grazie, niente altro;
+;   - dei fiori (139, un mazzo qualunque: nel mondo ce ne sono altri 29) nella compagnia: nessuna domanda e nessuna
+;     penalita' (D22 a, revisione G1);
+;   - se no la domanda: al "si'", con la Runa dell'Onesta' (242) nella compagnia, che sta fra le ossa di Beyvin, grazie,
+;     SETF 1 e +2 di karma, una volta sola; senza la runa "lo spero", senza karma; al "no" la consegna ripetuta.
+;   Il dialogo non nomina la runa. Bit 1 di Manrel libero, verificato il 9/10/2026
+;   (f6/prove/f64/dialoghi-b/bit_prima.txt). Niente IF annidati, niente parole chiave nuove.
+    SIDENT 40 "Manrel"
+    SLOOK "a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    TEXT "\"Greetings to you, $G.\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"My name is Manrel.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I'm a @woodworker. I also dabble in @alchemy from time to time.\""
+    JUMP L000
+    KEYWORDS "wood"
+    ANSWER
+    TEXT "\"I make furniture, cabinets, walking sticks, and the like.\""
+    WAIT
+    TEXT "\n\n\"Perhaps I can make something for you someday.\""
+    JUMP L000
+    KEYWORDS "alch,dabb"
+    ANSWER
+    TEXT "\"I'm trying to learn how to make healing potions, but I don't have the formula right yet.\""
+    WAIT
+    TEXT "\n\n\"I did stumble across a wicked recipe for red @mead, though.\""
+    JUMP L000
+    KEYWORDS "red,mead"
+    ANSWER
+    TEXT "\"Alas, there's little call for my brew in this town, with the Blue @Bottle serving Frasier's @Folly.\""
+    JUMP L000
+    KEYWORDS "blue,bott"
+    ANSWER
+    TEXT "\"A fine establishment.\""
+    JUMP L000
+    KEYWORDS "fras,foll"
+    ANSWER
+    TEXT "\"One of the finest @libations you'll find anywhere.\""
+    JUMP L000
+    KEYWORDS "liba"
+    ANSWER
+    TEXT "\"Libation or liability - take your pick.\""
+    JUMP L000
+    KEYWORDS "tatt,code,symb"
+    ANSWER
+    TEXT "\"I went drinking with some friends the night we heard of the discovery of the Codex.\""
+    WAIT
+    TEXT "\n\n\"When I woke up the next morning, I had this tattoo...\""
+    JUMP L000
+    KEYWORDS "beyv,lock,key,door,cryp"
+    ANSWER
+    JUMP L001
+    KEYWORDS "flow"
+    ANSWER
+;   F6.4: con i fiori gia' affidati (bit 7) la parola porta alla consegna, L002
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L002
+    ENDIF
+    TEXT "\"@Daffodils were always his favorites... It's too bad I couldn't find any.\""
+    JUMP L000
+    KEYWORDS "daff"
+    ANSWER
+    TEXT "\"Yes, daffodils.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    IF 16 VAR d3:1 EQ EVAL
+    TEXT "\"Take care, my dear. I hope I'll see you again soon.\""
+    ELSE
+    TEXT "\"It was a pleasure speaking with you.\""
+    ENDIF
+    TEXT "\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I can't help you with that.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L002
+    ENDIF
+    TEXT "\"Oh, have you been to visit my cousin's grave?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"My mistake.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    TEXT "He looks at you suspiciously. \"You wouldn't be wanting the key to his crypt, would you?\" "
+    ENDANSWER
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well, alright then.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    DECL 9 VAR
+    ASSIGN d3:139 d3:1 WEIGHT d3:64 d3:1 WEIGHT ADD EVAL
+    ENDANSWER
+    IF d3:0 d3:0 NPC CANCARRY 9 VAR LT EVAL
+    TEXT "\"You're carrying too much right now. Come back for it later.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Well, perhaps you have your reasons... Okay, you can have the key.\""
+    WAIT
+    TEXT "\n\n\"But you have to take these @flowers and leave them there.\""
+    NEW d3:1 EVAL d3:139 EVAL d3:0 EVAL d3:1 EVAL
+    GIVE d3:64 EVAL d3:12 EVAL d3:235 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    JUMP L000
+;   F6.4: la consegna dei fiori (D22 a). Tre IF in fila, ciascuno chiuso da un JUMP.
+L002:
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Thank you again for the flowers you left for Beyvin.\""
+    JUMP L000
+    ENDIF
+    IF d3:139 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"I hope you got a chance to deliver the @flowers.\""
+    WAIT
+    TEXT "\n\n\"Did you leave them at his tomb?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"When you go, leave them for me. That's all I ask.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:242 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"Then you've seen him...\""
+    WAIT
+    TEXT "\n\n\"He'd have liked daffodils better, but thank you.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ADDKARMA d3:2 EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"I hope so.\""
+    JUMP L000

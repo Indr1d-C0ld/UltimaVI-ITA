@@ -1,0 +1,54 @@
+listato cambiato: A015_Anya (mod/converse/A015_Anya.u6s)
+listato cambiato: A047_Heftimus (mod/converse/A047_Heftimus.u6s)
+listato cambiato di cartella: B011_Dr__Cat: src/converse/B011_Dr__Cat.u6s -> mod/converse/B011_Dr__Cat.u6s
+correzione: B011_Dr__Cat, bottega: la fonte cita src/converse/B011_Dr__Cat.u6s, ma il listato di oggi e' mod/converse/B011_Dr__Cat.u6s
+correzione: B011_Dr__Cat, voce 1: la fonte cita src/converse/B011_Dr__Cat.u6s, ma il listato di oggi e' mod/converse/B011_Dr__Cat.u6s
+correzione: B011_Dr__Cat, voce 2: la fonte cita src/converse/B011_Dr__Cat.u6s, ma il listato di oggi e' mod/converse/B011_Dr__Cat.u6s
+correzione: B011_Dr__Cat, voce 3: la fonte cita src/converse/B011_Dr__Cat.u6s, ma il listato di oggi e' mod/converse/B011_Dr__Cat.u6s
+correzione: A047_Heftimus, bottega: le righe di mod/converse/A047_Heftimus.u6s:12-24 sono cambiate: rileggere la correzione, poi --impronte
+correzione: A047_Heftimus, voce 1: le righe di mod/converse/A047_Heftimus.u6s:15-46 sono cambiate: rileggere la correzione, poi --impronte
+correzione: A047_Heftimus, voce 2: le righe di mod/converse/A047_Heftimus.u6s:108-150 sono cambiate: rileggere la correzione, poi --impronte
+correzione: A047_Heftimus, voce 3: le righe di mod/converse/A047_Heftimus.u6s:120-133 sono cambiate: rileggere la correzione, poi --impronte
+ERRORE: correzioni: B011_Dr__Cat, voce 1: nessuna voce con {"tipo": "compra", "riga": 618}
+ERRORE: correzioni: B011_Dr__Cat, voce 2: nessuna voce con {"tipo": "consulto", "riga": 555}
+ERRORE: correzioni: B011_Dr__Cat, voce 3: nessuna voce con {"tipo": "paga", "riga": 563}
+ERRORE: correzioni: A047_Heftimus, voce 1: nessuna voce con {"tipo": "offerta", "riga": 35}
+ERRORE: correzioni: A047_Heftimus, voce 2: nessuna voce con {"tipo": "consulto", "riga": 140}
+ERRORE: correzioni: A047_Heftimus, voce 3: nessuna voce con {"tipo": "consulto", "riga": 132}
+~ A015_Anya: impronta "11bb5bda1e58" -> "a2717da0d796"
+- A015_Anya: {"fonte": "mod/converse/A015_Anya.u6s:344-345", "nome": "torta", "obj": 131, "paga": "membro", "prezzo": 8, "tipo": "vende"}
++ A015_Anya: {"fonte": "mod/converse/A015_Anya.u6s:344-345", "nome": "torta", "obj": 131, "paga": "membro", "prezzo": 9, "tipo": "vende"}
+~ A047_Heftimus: impronta "9d1ebb635fd9" -> "97b83271bf82"
+- A047_Heftimus: {"contrattazione": true, "descrizione": "Dove finì il suo pezzo della mappa di Hawkins: 20 monete; dopo un no, o se non le si hanno, 10.", "fonte": "mod/converse/A047_Heftimus.u6s:108-150", "mano": true, "missione": "map
+- A047_Heftimus: {"descrizione": "Chiede l'elemosina appena gli si parla; si dà quanto si vuole. La prima volta che gli si danno almeno 10 monete, +2 di karma (una volta sola: la F6.4, l'obolo).", "fonte": "mod/converse/A047_Heftimus.u6s
++ A047_Heftimus: {"fonte": "mod/converse/A047_Heftimus.u6s:133", "paga": "avatar", "prezzo": 10, "tipo": "consulto"}
++ A047_Heftimus: {"fonte": "mod/converse/A047_Heftimus.u6s:141", "paga": "avatar", "prezzo": 20, "tipo": "consulto"}
++ A047_Heftimus: {"fonte": "mod/converse/A047_Heftimus.u6s:36", "paga": "avatar", "tipo": "offerta"}
+~ B011_Dr__Cat: impronta "c4432cd389ab" -> "e1219fb21075"
+~ B011_Dr__Cat: listato "src/converse/B011_Dr__Cat.u6s" -> "mod/converse/B011_Dr__Cat.u6s"
+~ B011_Dr__Cat: mod false -> true
+- B011_Dr__Cat: {"fonte": "src/converse/B011_Dr__Cat.u6s:217-218", "nome": "birra", "obj": 117, "paga": "membro", "prezzo": 2, "tipo": "vende"}
+- B011_Dr__Cat: {"fonte": "src/converse/B011_Dr__Cat.u6s:217-218", "nome": "idromele", "obj": 116, "paga": "membro", "prezzo": 3, "tipo": "vende"}
+- B011_Dr__Cat: {"fonte": "src/converse/B011_Dr__Cat.u6s:217-218", "nome": "vino", "obj": 115, "paga": "membro", "prezzo": 5, "tipo": "vende"}
+- B011_Dr__Cat: {"fonte": "src/converse/B011_Dr__Cat.u6s:285-286", "nome": "secchio di latte", "obj": 180, "paga": "membro", "prezzo": 5, "tipo": "vende"}
+- B011_Dr__Cat: {"al_pezzo": true, "fonte": "src/converse/B011_Dr__Cat.u6s:403-404", "nome": "porzione di carne", "obj": 129, "paga": "membro", "prezzo": 3, "tipo": "vende"}
+- B011_Dr__Cat: {"fonte": "src/converse/B011_Dr__Cat.u6s:583-620", "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («posa qualcosa, 
+- B011_Dr__Cat: {"condizione": "dopo avergli venduto il libro di Snilwit (il suo bit 2)", "descrizione": "Dieci perle; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Si può scommettere: si perde la posta o la si vince
++ B011_Dr__Cat: {"fonte": "mod/converse/B011_Dr__Cat.u6s:218-219", "nome": "birra", "obj": 117, "paga": "membro", "prezzo": 2, "tipo": "vende"}
++ B011_Dr__Cat: {"fonte": "mod/converse/B011_Dr__Cat.u6s:218-219", "nome": "idromele", "obj": 116, "paga": "membro", "prezzo": 3, "tipo": "vende"}
++ B011_Dr__Cat: {"fonte": "mod/converse/B011_Dr__Cat.u6s:218-219", "nome": "vino", "obj": 115, "paga": "membro", "prezzo": 5, "tipo": "vende"}
++ B011_Dr__Cat: {"fonte": "mod/converse/B011_Dr__Cat.u6s:286-287", "nome": "secchio di latte", "obj": 180, "paga": "membro", "prezzo": 5, "tipo": "vende"}
++ B011_Dr__Cat: {"al_pezzo": true, "fonte": "mod/converse/B011_Dr__Cat.u6s:404-405", "nome": "porzione di carne", "obj": 129, "paga": "membro", "prezzo": 3, "tipo": "vende"}
++ B011_Dr__Cat: {"fonte": "mod/converse/B011_Dr__Cat.u6s:619,621", "nome": "libro", "peso": [[0.0, 100], [0.1, 110], [0.2, 120], [0.3, 130], [0.4, 140], [0.5, 150], [0.6, 160], [0.8, 180], [1.0, 200], [1.5, 200]], "porta": [{"nome": "li
++ B011_Dr__Cat: {"da_rivedere": "prezzi diversi: [1, 2, 3, 5, 10, 20, 50]", "fonte": "mod/converse/B011_Dr__Cat.u6s:556", "paga": "avatar", "tipo": "consulto"}
++ B011_Dr__Cat: {"da_rivedere": "prezzi diversi: [1, 2, 3, 5, 10, 20, 50]", "fonte": "mod/converse/B011_Dr__Cat.u6s:564", "tipo": "paga", "una_volta": true}
+controllo: ci sono differenze (83 botteghe, 452 voci, 21 s)
+
+listato cambiato: A015_Anya                             segnalato
+"prezzo": 9                                             segnalato
+listato cambiato: A047_Heftimus                         segnalato
+listato cambiato di cartella: B011_Dr__Cat              segnalato
+A047_Heftimus, voce                                     segnalato
+nessuna voce con                                        segnalato
+esito di --controlla: 1 (deve essere diverso da 0)
+PROVA RIUSCITA

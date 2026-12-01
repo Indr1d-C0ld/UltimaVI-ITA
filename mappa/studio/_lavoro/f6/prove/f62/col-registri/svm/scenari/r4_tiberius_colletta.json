@@ -1,0 +1,61 @@
+{
+ "descrizione": "F6.5 R4 (Tiberius): meno di 400 al portatore. Il corpo (65 monete) nella borsa di Dupre, Dupre 30 nella borsa, Avatar 100, Iolo 300",
+ "per": [
+  "F6.5: la colletta dell'originale resta com'e' (prova B2/d3)"
+ ],
+ "note": "OBJCOUNT di Dupre 95 (30 e le 65 del corpo): la colletta. Avatar 100, Dupre 95, Iolo il resto (205): atteso Avatar 0, Dupre 0, Iolo 95, Shamino senza monete.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Tiberius",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "morto": {
+  "attore": "Shamino",
+  "portatore": "Dupre",
+  "dove": "borsa"
+ },
+ "monete": [
+  {
+   "a": "Dupre",
+   "quantita": 30,
+   "dove": "borsa"
+  },
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 300,
+   "dove": "zaino"
+  }
+ ]
+}

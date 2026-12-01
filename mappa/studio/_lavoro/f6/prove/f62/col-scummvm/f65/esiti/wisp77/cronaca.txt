@@ -1,0 +1,17 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 21:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 21:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 21:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 21:04', 'quest', 'Voci da un altro piano: Hai venduto il libro ai Rklbwm, con Xorinia a fare da tramite.', 'fuochi_fatui/scambio']
+  diario [1, '7-04-0161 21:04', 'traguardo', 'Traguardo sbloccato: Affari interplanari.', 'affari_xorinia']
+  diario [1, '7-04-0161 21:04', 'traguardo', "Traguardo sbloccato: Febbre dell'oro.", 'febbre_dell_oro']
+  diario [1, '7-04-0161 21:05', 'sessione', 'Chiudi il gioco dopo 5 min.', None]
+  diario [1, '7-04-0161 21:05', 'resoconto', 'Resoconto della sessione: 5 min, 5 minuti in Britannia, 3 traguardi.', 'sessione:1']
+  passi:
+    [1, 'fuochi_fatui', 'libro', '7-04-0161 21:00']
+    [1, 'fuochi_fatui', 'pagamento', '7-04-0161 21:00']
+    [1, 'fuochi_fatui', 'scambio', '7-04-0161 21:04']
+  traguardi: ['affari_xorinia', 'febbre_dell_oro', 'g_primi_passi', 'mantra_perduti']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'oggetti_ricevuti', '205', '89', 7, 1017.0]

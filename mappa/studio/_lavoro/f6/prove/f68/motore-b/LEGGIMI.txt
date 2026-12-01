@@ -1,0 +1,96 @@
+F6.8, LAVORO MOTORE B: LO SLOT «SALVATAGGIO ORIGINALE» PROTETTO (14/10/2026, display :74)
+=============================================================================
+
+Che cosa chiedeva: la D48 (a) e mappa/studio/PROGETTO_F6.md §3.10 (righe 811-850) e la riga F6.8 della roadmap
+(PROGETTO_F6.md:1298). La parte S (percorso, errore vero, lingua gargoyle) era gia' fatta nella F6.0b. Qui:
+  lo slot 1, «Salvataggio Originale», e' protetto.
+N: = /data/claude/ultima6/scummvm-it/engines/ultima/nuvie. SCRATCH = /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-
+8f00-409c09282667/scratchpad/f68/motore-b (si svuota al riavvio; qui restano strumenti ed esiti).
+
+Ripresa. Il lavoro e' cominciato dopo il riavvio della macchina e dopo il lavoro motore A: nessun tentativo a meta'.
+Alla partenza `git diff v2.9.0` era uguale a tools/scummvm-it.patch (md5 1b290cc5bbdc, 102 file), il binario era
+949bbcb90f56. Le copie dei file toccati di quel momento sono in prima/ (con md5.txt); esiti/
+modifiche_rispetto_a_motore_a.diff e' il mio cambio, file per file.
+
+
+1. LO SLOT PROTETTO
+-------------------
+Come lo fa ScummVM: una voce della lista dei salvataggi con il bit «protetto da scrittura» non ha il pulsante Salva,
+e una senza il bit «cancellabile» non ha Elimina (scummvm-it/gui/saveload-dialog.cpp:657-700 per l'elenco,
+:1215-1222 per la griglia); e' cosi' che ScummVM protegge lo slot degli autosalvataggi
+(scummvm-it/engines/metaengine.cpp:397-422, scummvm-it/engines/savestate.cpp:47-60).
+
+Il cambio (tutto in N:, solo Ultima VI: lo slot 1 lo aggiunge solo per ultima6 e ultima6_enh
+scummvm-it/engines/ultima/metaengine.cpp:219-229, che non ho toccato):
+  - N:metaengine.cpp:53-79, MetaEngine::listSaves: la voce dello slot 1 nasce protetta e non cancellabile. Se nello
+    slot c'e' gia' un salvataggio di ScummVM (fatto prima di oggi), resta: si carica e si cancella, e cancellato torna
+    il «Salvataggio Originale»; ma e' segnato protetto (:56-63).
+  - N:metaengine.cpp:34-51, MetaEngine::originalSaveDescription: il nome. Con la traduzione e' «Salvataggio Originale», dalla
+    tabella dei menu u6it_gui.tab (voce nuova in traduzione/scummvm_extra.po, msgctxt "gui", msgid "Original Save");
+    senza la traduzione resta "Original Save" di Nuvie, cioe' «Salvataggio Originale» nella traduzione di ScummVM. Nel
+    gioco la tabella e' quella gia' caricata (translate); nel launcher il gioco non gira, e la tabella si legge dalla
+    cartella del bersaglio (SaveLoadChooser la fa dominio attivo: scummvm-it/gui/saveload.cpp:85-113) con una
+    funzione nuova, translate_in_folder (N:misc/translation.cpp:127-138, N:misc/translation.h:55-58), che legge e non
+    tiene: le tabelle di translate() restano quelle del gioco che gira (chiamare translate() nel launcher avrebbe
+    tenuto per sempre una tabella vuota). La lettura delle righe e' una sola, read_table
+    (N:misc/translation.cpp:66-79), usata anche da load().
+  - N:nuvie.cpp:318-326, NuvieEngine::saveGameState: in Ultima VI lo slot 1 si rifiuta sempre, con
+    kWritePermissionDenied e il nome dello slot: «Autorizzazione di scrittura negata (Salvataggio Originale)», stringhe che la
+    traduzione di ScummVM ha gia' (scummvm-it/po/it_IT.po:3108-3109). Ferma ogni altra strada (un salvataggio rapido
+    legato allo slot 1, il pulsante Salva rimasto acceso su un salvataggio vecchio nello slot 1, vedi sotto).
+  - N:save/save_game.cpp:166-172 e :201: i messaggi d'errore del caricamento dicono il nome nuovo («Il percorso non
+    esiste (Salvataggio Originale: SAVEGAME/OBJBLKAA)»).
+  Una sola voce nuova nel .po; u6it.py check passa (212 voci dei menu).
+
+Prove (slot.sh; svm.sh; schermate in esiti/slot/), tutte sul punto 4 della campagna:
+  prima (binario 949bbcb90f56): «1. Salvataggio Originale»; in Salva lo slot 1 ha Salva ed Elimina accesi; in
+      Carica ha Carica ed Elimina accesi (esiti/slot/prima_e_dopo.png, a sinistra).
+  dopo (binario a9b258e800a7): «1. Salvataggio Originale»; in Salva lo slot 1 ha Salva ed Elimina spenti, lo slot 2 Salva
+      acceso; in Carica lo slot 1 ha Carica acceso ed Elimina spento (prima_e_dopo.png, a destra). Nella griglia (la
+      vista di serie) un clic sulil Salvataggio Originale non fa nulla, come sullo slot 0. Un salvataggio nuovo finisce nello
+      slot 2. Caricata dal menu, il Salvataggio Originale dice «Partita caricata» e il registro scrive il caricamento con
+      "slot":1,"originale":1.
+  vecchio: un salvataggio di ScummVM gia' nello slot 1 («giro ScummVM»): l'elenco lo mostra col suo nome, e qui Salva
+      resta acceso, perche' la finestra rilegge la voce dal file (querySaveMetaInfos, gui/saveload-dialog.cpp:657-663)
+      e il file non dice «protetto»; premuto, compare «Autorizzazione di scrittura negata (Salvataggio Originale)» e il file non
+      cambia (md5 uguale prima e dopo). Da Carica: Elimina e' acceso, si conferma, e lo slot torna «1. Salvataggio Originale»,
+      protetto (esiti/slot/altri_casi.png, prima riga; esiti/slot/rifiuto.png).
+  inglese: il gioco originale inglese (copia di ul6): «1. Salvataggio Originale» (la traduzione di ScummVM, interfaccia
+      in italiano), Salva ed Elimina spenti: la protezione vale anche senza la traduzione (altri_casi.png, in basso).
+  launcher: ScummVM senza gioco, «Load...»: «1. Salvataggio Originale», Delete spento, Load acceso; caricato, parte il gioco con
+      la partita (altri_casi.png, in basso a destra: il launcher e' in inglese e col tema di serie perche' la
+      configurazione di prova non sceglie il tema).
+  pulito: il binario dell'albero pulito, gli stessi passi di «dopo» (vedi «Binario, patch, albero pulito»).
+
+
+BINARIO, PATCH, ALBERO PULITO
+-----------------------------
+  scummvm-it/scummvm: sha1 a9b258e800a7 (prima 949bbcb90f56); make -j8 senza avvisi, e make -n non ha piu' nulla
+  da compilare. Nessun Lua toccato: ultima.dat non cambia.
+  tools/scummvm-it.patch = git diff v2.9.0: 102 file come prima (nessun file nuovo), md5 f2ba154b2b0e (prima
+  1b290cc5bbdc).
+  Albero pulito (esiti/albero_pulito.txt): git archive v2.9.0 in SCRATCH/pulito, git apply (solo i due avvisi di spazi
+  delle righe Lua di prima), i 102 file identici a scummvm-it; configure --disable-all-engines
+  --enable-engine=ultima,ultima6 --enable-release e make -j8 di tutto ScummVM: rc 0, nove avvisi, tutti fuori da
+  engines/ (backends/imgui, common, graphics: gli stessi del lavoro motore A). Il binario (sha1 7b6ea483767e) fa le
+  stesse cose nello slot (slot.sh pulito, esiti/slot/pulito.png).
+  tools/test_build.py: TUTTO OK; u6it.py check: ok.
+
+
+STRUMENTI IN QUESTA CARTELLA
+----------------------------
+  svm.sh        ScummVM in SCRATCH (copia di ../motore-a/svm.sh: display :74, prepara da un SAVEGAME, CHOOSER, SITO)
+  slot.sh       le prove dello slot (casi dopo, prima, pulito, vecchio, inglese, launcher)
+  prima/        le copie dei file toccati, prese prima del lavoro
+  esiti/        gli esiti (vedi sopra)
+Tutto e' privato come il resto di prove/: schermate e salvataggi hanno dati di Origin.
+
+
+APERTI (per chi chiude o per dopo)
+----------------------------------
+  - Un salvataggio di ScummVM fatto nello slot 1 prima di oggi: nella finestra a elenco il pulsante Salva resta acceso
+    su quella voce (la finestra rilegge la voce dal file con querySaveMetaInfos), e il salvataggio e' rifiutato solo
+    alla fine, con «Autorizzazione di scrittura negata (Salvataggio Originale)». Per spegnere anche il pulsante bisognerebbe
+    segnare la voce in UltimaMetaEngine::querySaveMetaInfos (scummvm-it/engines/ultima/metaengine.cpp:231-246), fuori
+    da nuvie/ e quindi fuori dai file di questo lavoro. Nel salvataggio di sistema (~/.local/share/scummvm/saves, letto
+    soltanto) non c'e' uno slot 1: oggi il caso non c'e'.

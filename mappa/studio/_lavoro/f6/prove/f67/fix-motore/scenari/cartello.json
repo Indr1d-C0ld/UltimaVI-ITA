@@ -1,0 +1,7 @@
+{
+ "descrizione": "correzioni F6.7 (fix-motore): alle 9 nella sala del trono, la compagnia a 303,352, un cartello a nord dell'Avatar (303,351: oggetto 332, fotogramma 1, qualita' 5, come quello di 294,407 a Britain). Con general/use_text_gumps=yes, Guarda sul cartello apre la finestra del cartello (SignViewGump), se il testo sta in 20 caratteri",
+ "per": ["F6.7, correzione del collaudo: la finestra del cartello e i tasti tenuti o i modificatori da soli"],
+ "ora": "09:00",
+ "compagnia": {"pos": [303, 352, 0], "formazione": [[0, 0], [0, 1], [0, 2], [1, 2]]},
+ "oggetti": [{"obj": 332, "pos": [303, 351, 0], "fotogramma": 1, "qualita": 5}]
+}

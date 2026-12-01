@@ -1,0 +1,1178 @@
+{
+ "caso": "sito_r6",
+ "descrizione": "come r6_due_morti, con il sito di prova tenuto (SCRATCH/siti/sito_r6) per le pagine e le api",
+ "scenario": "f62/col-scummvm/f65/scenari/f65col_r6_secondo_morto.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 77,
+ "pid_scummvm": 2129990,
+ "pid_cronista": 2128551,
+ "secondi_tasti": 36.9,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 1,
+    "pfmax": 90,
+    "esp": 302,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 1,
+    "pfmax": 90,
+    "esp": 301,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "3": "00",
+  "4": "00"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    1,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    1,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    2,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    2,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    18,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    18,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    21,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    21,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    27,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    27,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    28,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    28,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    33,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    33,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    35,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    35,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    42,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    42,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    43,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    43,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    56,
+    0,
+    2
+   ],
+   -144
+  ],
+  [
+   [
+    56,
+    0,
+    4
+   ],
+   144
+  ],
+  [
+   [
+    60,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    60,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    83,
+    0,
+    2
+   ],
+   -12
+  ],
+  [
+   [
+    83,
+    0,
+    4
+   ],
+   12
+  ],
+  [
+   [
+    88,
+    0,
+    2
+   ],
+   -800
+  ],
+  [
+   [
+    90,
+    0,
+    2
+   ],
+   -6
+  ],
+  [
+   [
+    90,
+    0,
+    4
+   ],
+   6
+  ],
+  [
+   [
+    95,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    95,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    114,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    114,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    115,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    115,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    116,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    116,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    118,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    118,
+    0,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    120,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    120,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    128,
+    0,
+    2
+   ],
+   -3
+  ],
+  [
+   [
+    128,
+    0,
+    4
+   ],
+   3
+  ],
+  [
+   [
+    129,
+    0,
+    2
+   ],
+   -8
+  ],
+  [
+   [
+    129,
+    0,
+    3
+   ],
+   6
+  ],
+  [
+   [
+    129,
+    0,
+    4
+   ],
+   2
+  ],
+  [
+   [
+    131,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    131,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    158,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    158,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    184,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    184,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    188,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    188,
+    0,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    339,
+    3,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    339,
+    4,
+    2
+   ],
+   -1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "3": "0x00",
+  "4": "0x00"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    80,
+    0
+   ]
+  ],
+  "3": [
+   [
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    21,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    0
+   ],
+   [
+    118,
+    0,
+    0,
+    0
+   ],
+   [
+    115,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ]
+  ],
+  "4": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    18,
+    0,
+    0,
+    0
+   ],
+   [
+    28,
+    0,
+    0,
+    0
+   ],
+   [
+    42,
+    0,
+    0,
+    0
+   ],
+   [
+    56,
+    0,
+    144,
+    0
+   ],
+   [
+    33,
+    0,
+    0,
+    0
+   ],
+   [
+    83,
+    0,
+    12,
+    0
+   ],
+   [
+    90,
+    0,
+    6,
+    0
+   ],
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    114,
+    0,
+    0,
+    1
+   ],
+   [
+    120,
+    0,
+    0,
+    1
+   ],
+   [
+    116,
+    0,
+    1,
+    1
+   ],
+   [
+    184,
+    0,
+    0,
+    1
+   ],
+   [
+    131,
+    0,
+    0,
+    1
+   ],
+   [
+    129,
+    0,
+    2,
+    1
+   ],
+   [
+    128,
+    0,
+    3,
+    1
+   ],
+   [
+    95,
+    0,
+    0,
+    1
+   ],
+   [
+    158,
+    0,
+    0,
+    0
+   ],
+   [
+    60,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "avanti:3",
+  "s",
+  "sleep:2",
+  "shot:2_risposta",
+  "avanti:6",
+  "shot:3_secondo",
+  "s",
+  "sleep:2",
+  "shot:4_risposta",
+  "avanti:6",
+  "sleep:1",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 26
+    },
+    1
+   ],
+   [
+    3,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 26,
+     "a": 2,
+     "obj": 88,
+     "q": 0,
+     "qta": 400
+    },
+    1
+   ],
+   [
+    4,
+    "resurrezione",
+    {
+     "a": 3,
+     "as": 377,
+     "compagno": 1,
+     "causa": "guaritore"
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 26,
+     "a": 2,
+     "obj": 88,
+     "q": 0,
+     "qta": 400
+    },
+    1
+   ],
+   [
+    6,
+    "resurrezione",
+    {
+     "a": 4,
+     "as": 386,
+     "compagno": 1,
+     "causa": "guaritore"
+    },
+    1
+   ],
+   [
+    7,
+    "parola",
+    {
+     "png": 26,
+     "pos": 713
+    },
+    1
+   ],
+   [
+    8,
+    "dialogo_fine",
+    {
+     "png": 26,
+     "domande": 1,
+     "parole": 1,
+     "sec": 33
+    },
+    1
+   ],
+   [
+    9,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 26,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un uomo corpulento in abito da monaco."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Vedo che Dupre porta le spoglie di un compagno caduto.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Farete un'offerta di 400 monete d'oro?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Tiberius impone le mani sul cadavere..."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Doman...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"thixus...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"anretu!\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "E i morti tornano in vita!"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Vedo che Dupre porta le spoglie di un altro compagno ucciso.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Farete un'offerta di 400 monete d'oro?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Tiberius impone le mani sul cadavere..."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Doman...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"thixus...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"anretu!\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "E i morti tornano in vita!"
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,no,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Andate in pace, figlioli miei.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "compagnia",
+    "Shamino torna in vita e riprende il suo posto nella compagnia.",
+    "3"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Non è ancora il momento.",
+    "non_ancora"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "compagnia",
+    "Iolo torna in vita e riprende il suo posto nella compagnia.",
+    "4"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 2 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "non_ancora",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "oro_speso",
+    "26",
+    "2",
+    2,
+    800.0
+   ],
+   [
+    1,
+    "resurrezioni",
+    "guaritore",
+    "3",
+    1,
+    0.0
+   ],
+   [
+    1,
+    "resurrezioni",
+    "guaritore",
+    "4",
+    1,
+    0.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

@@ -1,0 +1,40 @@
+{
+ "descrizione": "F6.2, la chiave smarrita: alle 9 nella sala del trono, Lord British gia' conosciuto (0x81) ma senza la chiave del castello nella compagnia, la lingua gargoyle e karma 15",
+ "per": [
+  "F6.2: la chiave smarrita (L007) da' la chiave nuova e salta le reazioni; alla visita dopo R02 (D15 a, tutti i rami nell'originale)"
+ ],
+ "note": "Come f62_lb_prima, con Lord British 0x81 e nessuna chiave 64/1.",
+ "ora": "09:00",
+ "karma": 15,
+ "gargoyle": 1,
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Lord British"
+  },
+  {
+   "attore": "Geoffrey"
+  },
+  {
+   "attore": "Nystul"
+  },
+  {
+   "attore": "Chuckles"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ },
+ "flag": {
+  "Lord British": "0x81"
+ }
+}

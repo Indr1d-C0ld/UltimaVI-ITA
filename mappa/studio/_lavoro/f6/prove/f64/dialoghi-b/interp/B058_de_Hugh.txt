@@ -1,0 +1,31 @@
+mod/converse/B058_de_Hugh.u6s: de Hugh (PNG 157) - modificato, 2112 byte di listato
+mondi provati (13, 0.2 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 4 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 3 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 7 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 157:0, karma 75, lavoro 144 (lavora); 3 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 157:1, karma 75, lavoro 144 (lavora); 4 stati
+  bit_141_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 141:0, karma 75, lavoro 144 (lavora); 7 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 141:0,157:0, karma 75, lavoro 144 (lavora); 6 stati
+  dopo2          con i bit di bit_altri dopo --risposte y,demo: compagnia 1,2, oro 5000, tutti gli oggetti, bit 141:0,157:0+1, karma 75, lavoro 144 (lavora); 3 stati
+
+Bit di dialogo
+  riga   15  SETF de Hugh (157) bit 0
+             tutti i mondi tranne bit_propri, bit_0, dopo1, dopo2; es. --risposte (subito)
+  riga  125  SETF de Hugh (157) bit 1
+             bit_altri, bit_141_0, dopo1; es. --risposte demo
+
+Karma
+  riga  126  +2
+             bit_altri, bit_141_0, dopo1; es. --risposte demo
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  126  +2: con i bit de Hugh (157) 0+1 non si raggiunge piu': una volta sola
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

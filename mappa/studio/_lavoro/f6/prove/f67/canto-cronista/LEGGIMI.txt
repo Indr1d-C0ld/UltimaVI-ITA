@@ -1,0 +1,39 @@
+Il canto nel cronista (F6.7; mappa/studio/PROGETTO_F6.md §3.6, D29 a, D30 a), 9 ottobre 2026, agente del canto.
+Materiale privato, come il resto di prove/ (schermate del gioco, copie della Cronaca della campagna).
+
+Che cosa e' cambiato
+  mappa/cronista.py         la classe CantoBivacco (scelta delle imprese, modelli MODELLI_CANTO e RITORNELLI_CANTO, il
+                            file privato/canto_bivacco.txt, la riga 'canto' della Cronaca), chiamata da giro() dopo lo
+                            stato e da confronta() al bivacco (al_bivacco()); leggi_reazioni() tiene anche tipo, passo e
+                            nome delle reazioni; il paragrafo «Canto al bivacco» dell'intestazione.
+  mappa/web/assets/diario.js il tipo 'canto' (filtro «Canti», tessera 697, il liuto, magenta), il bardo come parola chiave,
+                            i versi uno per riga sotto la testa (partiCanto(), testaCanto(), strofaCanto()).
+  mappa/studio/TELEMETRIA.md §10 (nuovo): il contratto col motore (dove, codifica, formato, regole, quando cantare, i campi
+                            'canto' e 'cantore' di vivo.json) e le prove; una riga nell'intestazione.
+  f6/prove/f61/cronista/banco_cronista.py  il gruppo F6.7 (12 prove).
+
+Qui accanto
+  prima/                    cronista.py, diario.js, TELEMETRIA.md e banco_cronista.py come erano prima di questo lavoro.
+  prova_gruppo.py           fa girare solo il gruppo F6.7 (carica il banco come modulo, non lo tocca):
+                              python3 prova_gruppo.py --radice SCRATCH [--cronista FILE] [--solo NOME...] [-v]
+  esito_banco_prima.txt     il banco intero col cronista di prima (prima del gruppo F6.7): storiche 8/8, F6.1 14/14,
+                            F6.2 12/12, F6.3 6/6, F6.3dos 9/9, F6.4 11/11, F6.5 5/6.
+  esito_banco_dopo.txt      il banco intero dopo: le stesse, F6.6 4/4 (scritto in parallelo dalle botteghe), F6.7 12/12
+                            (181 controlli). La F6.5 righe_motori_allineate non torna prima e dopo: righe_motori_f65.py
+                            direbbe «motori.json: da scrivere» (motori.json o le righe che cita sono cambiati dopo la
+                            F6.5): non riguarda il cronista.
+  esito_gruppo_dopo.txt     il gruppo F6.7 da solo, col cronista di oggi: 12/12.
+  esito_gruppo_cronista_prima.txt  il gruppo F6.7 col cronista di prima: torna solo la prova di diario.js (1/12).
+Aperti (per chi viene dopo)
+  - Il motore (scummvm-it): leggere il file e cantare prima del sonno, la comodita' canto_bardo (D51), «%s canta:», i campi
+    'canto' e 'cantore' di vivo.json, il bardo con la regola del cronista (Iolo prima): TELEMETRIA.md §10.5. Finche' non
+    c'e', in ScummVM la strofa va nella Cronaca, al bivacco che cura.
+  - La tessera 697 (il liuto) e' nel foglio ridotto icone.png perche' la usa un traguardo di traguardi_nuovi.json: per
+    renderla fissa va aggiunta a ICONE['diario'] in mappa/strumenti/estrai_grafica.py (non e' un file di questo lavoro).
+  - Nel diario in gioco le virgolette dei titoli dentro la riga del canto diventano "...", e le « » di fuori anche: si
+    legge «"Di "La missione / dell'Avatar" / ..."». Il file del canto invece e' pulito.
+
+Correzione del 14/10/2026
+  Il collaudo ha trovato cinque difetti del canto, corretti in mappa/cronista.py:
+  vedi ../fix-cronista/LEGGIMI.txt. gruppo_f67.py ha ora 15 prove (le tre nuove: canto_una_cosa_sola,
+  canto_bardo_di_se, canto_strofe_composte), uguali a quelle del banco.

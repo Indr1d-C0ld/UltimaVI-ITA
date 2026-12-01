@@ -1,0 +1,514 @@
+{
+ "caso": "prid_borsa_13_11",
+ "descrizione": "Pridgarm (bit 2), due chiavi 64 a Dupre: borsa_13_11",
+ "scenario": "f65/motore/scenari/pridgarm_borsa_13_11.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 61,
+ "pid_scummvm": 42435,
+ "pid_cronista": 42434,
+ "secondi_tasti": 14.6,
+ "karma": [
+  81,
+  88
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 234,
+    "y": 184,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 235,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 232,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 234,
+    "y": 186,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 234,
+    "y": 184,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 235,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 232,
+    "y": 187,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 234,
+    "y": 185,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "61": "01"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    64,
+    11,
+    2
+   ],
+   -1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 88,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "61": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    64,
+    13,
+    0,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "61": [
+   [
+    64,
+    11,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "space",
+  "sleep:1.5",
+  "s",
+  "sleep:2",
+  "shot:2_risposta",
+  "avanti:3",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    3,
+    "dialogo_inizio",
+    {
+     "png": 61
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 61,
+     "a": 2,
+     "obj": 64,
+     "q": 11,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 61,
+     "a": 61,
+     "obj": 64,
+     "q": 11,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    6,
+    "karma",
+    {
+     "d": 7,
+     "k": 88,
+     "causa": "dialogo",
+     "png": 61
+    },
+    1
+   ],
+   [
+    7,
+    "dialogo_fine",
+    {
+     "png": 61,
+     "domande": 0,
+     "parole": 0,
+     "sec": 4
+    },
+    1
+   ],
+   [
+    8,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 61,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un vecchio alto e magro. Passa tutto il tempo a intagliare il legno."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute, milord. Avete finito con la chiave?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Obbligato\", dice il taciturno carceriere riprendendosi la chiave."
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "La Runa della Giustizia: Pridgarm ti ha prestato la chiave della cella d'isolamento. (già compiuto prima del diario)",
+    "runa_giustizia/chiave"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:03",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:03",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 3 minuti in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "runa_giustizia",
+    "chiave",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "karma",
+    "dialogo",
+    "61",
+    1,
+    7.0
+   ],
+   [
+    1,
+    "oggetti_dati",
+    "61",
+    "64",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

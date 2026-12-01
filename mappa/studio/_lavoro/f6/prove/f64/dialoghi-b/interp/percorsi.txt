@@ -1,0 +1,841 @@
+
+==================== M1: bit 7, runa 242 addosso, niente fiori: si' -> +2 e bit 1; poi il grazie
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --oggetti 1:242 --risposte flow,y,flow,cryp,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, oggetti 1:242, bit 40:7, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  138  "I hope you got a chance to deliver the @flowers."
+       
+       "Did you leave them at his tomb?" 
+
+> y
+  150  "Then you've seen him..."
+       
+       "He'd have liked daffodils better, but thank you."
+  153    SETF Manrel (40) bit 1
+  154    karma +2
+
+> flow
+  131  "Thank you again for the flowers you left for Beyvin."
+
+> cryp
+  131  "Thank you again for the flowers you left for Beyvin."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +2; bit Manrel (40) 1+7
+
+==================== M1d: lo stesso nell'originale, con la runa in una borsa di Dupre
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --borsa 2:242 --motore dos --risposte flow,y,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, oggetti 2:242 in borsa, bit 40:7, karma 75, lavoro 144 (lavora), motore originale
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  138  "I hope you got a chance to deliver the @flowers."
+       
+       "Did you leave them at his tomb?" 
+
+> y
+  150  "Then you've seen him..."
+       
+       "He'd have liked daffodils better, but thank you."
+  153    SETF Manrel (40) bit 1
+  154    karma +2
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +2; bit Manrel (40) 1+7
+
+==================== M2: bit 7, fiori addosso (anche con la runa): nessuna domanda, nessun karma
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --oggetti 1:139,1:242 --risposte flow,beyv,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, oggetti 1:139,1:242, bit 40:7, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  135  "I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask."
+
+> beyv
+  135  "I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0
+
+==================== M2d: bit 7, fiori in una borsa di Dupre, nell'originale: nessuna domanda
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --borsa 2:139 --motore dos --risposte flow,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, oggetti 2:139 in borsa, bit 40:7, karma 75, lavoro 144 (lavora), motore originale
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  135  "I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0
+
+==================== M3: bit 7, niente fiori ne' runa: si' -> lo spero, senza karma; la domanda torna
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --risposte flow,y,cryp,y,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, bit 40:7, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  138  "I hope you got a chance to deliver the @flowers."
+       
+       "Did you leave them at his tomb?" 
+
+> y
+  157  "I hope so."
+
+> cryp
+  138  "I hope you got a chance to deliver the @flowers."
+       
+       "Did you leave them at his tomb?" 
+
+> y
+  157  "I hope so."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0
+
+==================== M4: bit 7, niente fiori: no -> la consegna ripetuta
+$ u6interp.py A040_Manrel --mondo base --bit 40:7 --risposte cryp,n,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, bit 40:7, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> cryp
+  138  "I hope you got a chance to deliver the @flowers."
+       
+       "Did you leave them at his tomb?" 
+
+> n
+  144  "When you go, leave them for me. That's all I ask."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0
+
+==================== M5: senza bit 7: fiori e cripta come nell'originale; prende la chiave e i fiori, poi flow
+$ u6interp.py A040_Manrel --mondo base --risposte flow,beyv,y,y,flow,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+   73  "@Daffodils were always his favorites... It's too bad I couldn't find any."
+
+> beyv
+   97  "Oh, have you been to visit my cousin's grave?" 
+
+> y
+  105  He looks at you suspiciously. "You wouldn't be wanting the key to his crypt, would you?" 
+
+> y
+  121  "Well, perhaps you have your reasons... Okay, you can have the key."
+       
+       "But you have to take these @flowers and leave them there."
+  124    + Avatar riceve 1 fiori (139)
+  125    GIVE chiave (64.12) da Manrel a Avatar
+  125    - Manrel perde 1 chiave (64)
+  126    SETF Manrel (40) bit 7
+
+> flow
+  135  "I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0; bit Manrel (40) 7
+inventari: Avatar +1 chiave (64.12); Avatar +1 fiori (139); Manrel -1 chiave (64)
+
+==================== M6: bit 1 (gia' consegnati) e fiori addosso: solo il grazie, niente karma
+$ u6interp.py A040_Manrel --mondo base --bit 40:7,40:1 --oggetti 1:139,1:242 --risposte flow,beyv,bye
+mod/converse/A040_Manrel.u6s: Manrel (PNG 40)
+compagnia 1,2, oro 5000, oggetti 1:139,1:242, bit 40:1+7, karma 75, lavoro 144 (lavora)
+
+   13    [Vedete: a pipe-smoking gentleman with the symbol of the Codex @tattooed on his forehead.]
+   15  "Greetings to you, milord."
+
+> flow
+  131  "Thank you again for the flowers you left for Beyvin."
+
+> beyv
+  131  "Thank you again for the flowers you left for Beyvin."
+
+> bye
+   84  "It was a pleasure speaking with you."
+   87    [BYE]
+
+In tutto: karma +0
+
+==================== P1: primo incontro, poi kari: bit 0 e bit 4
+$ u6interp.py A041_Penumbra --mondo base --risposte kari,bye
+mod/converse/A041_Penumbra.u6s: Penumbra (PNG 41)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: a small, inscrutable woman, cloaked in shadows.]
+   17  "Ah, hello Avatar. I was wondering when you would get here."
+   21    SETF Penumbra (41) bit 0
+
+> kari
+   81  "Karina... I see her dancing in my visions. Tell her I am well, and that I think of her."
+   82    SETF Penumbra (41) bit 4
+
+> bye
+   86  "Your destiny awaits."
+   87    [BYE]
+
+In tutto: karma +0; bit Penumbra (41) 0+4
+
+==================== P2: nell'originale, 'sister' (prime 4 lettere), dopo una lettura dell'aura: i bit 1-3 non cambiano il 4
+$ u6interp.py A041_Penumbra --mondo base --bit 41:0 --motore dos --risposte aura,y,sister,bye
+mod/converse/A041_Penumbra.u6s: Penumbra (PNG 41)
+compagnia 1,2, oro 5000, bit 41:0, karma 75, lavoro 144 (lavora), motore originale
+
+   15    [Vedete: a small, inscrutable woman, cloaked in shadows.]
+   17  "I see you have yet to fulfill your destiny."
+
+> aura
+  250  "For five gold coins I shall read the aura of your spirit. Shall I do this?" 
+
+> y
+  263    - Avatar perde 5 moneta d'oro (88)
+  264    + Penumbra riceve 5 moneta d'oro (88)
+  265  She gazes at you through her crystal ball, and the shadows about her seem to deepen.
+       
+       "Your aura shines bright and clear. You walk the Path of Virtue."
+  327    CLEARF Penumbra (41) bit 1
+  328    CLEARF Penumbra (41) bit 2
+  329    CLEARF Penumbra (41) bit 3
+  337    SETF Penumbra (41) bit 3
+
+> sister
+   81  "Karina... I see her dancing in my visions. Tell her I am well, and that I think of her."
+   82    SETF Penumbra (41) bit 4
+
+> bye
+   86  "Your destiny awaits."
+   87    [BYE]
+
+In tutto: karma +0; bit Penumbra (41) 0+3+4
+inventari: Avatar -5 moneta d'oro (88); Penumbra +5 moneta d'oro (88)
+
+==================== K1: saluto di Penumbra (41:0, 41:4): si' -> il saluto, +2, bit 1; la seconda volta la risposta di sempre
+$ u6interp.py B035_Karina --mondo base --bit 41:0,41:4 --risposte sist,y,penu,y,bye
+mod/converse/B035_Karina.u6s: Karina (PNG 134)
+compagnia 1,2, oro 5000, bit 41:0+4, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a gypsy girl poised on the verge of womanhood.]
+
+> sist
+  100  "Her name is Penumbra. Have you any news of her?" 
+
+> y
+  110  You give her Penumbra's message: she is well, and she thinks of her sister.
+       
+       "She thinks of me..." Her eyes fill with tears, and she throws her arms around you. "Thank you! Now I know she hasn't forgotten me."
+  113    karma +2
+  114    SETF Karina (134) bit 1
+
+> penu
+   48  "Have you any news of her?" 
+
+> y
+  118  "Oh! I'm so glad to hear she's okay!" She throws her arms around you and kisses you on the cheek.
+
+> bye
+   80  "Good bye, and sweet dreams to you."
+   81    [BYE]
+
+In tutto: karma +2; bit Karina (134) 1
+
+==================== K2: Penumbra incontrata, senza saluto (41:0): la risposta di sempre, niente karma
+$ u6interp.py B035_Karina --mondo base --bit 41:0 --risposte sist,y,bye
+mod/converse/B035_Karina.u6s: Karina (PNG 134)
+compagnia 1,2, oro 5000, bit 41:0, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a gypsy girl poised on the verge of womanhood.]
+
+> sist
+  100  "Her name is Penumbra. Have you any news of her?" 
+
+> y
+  118  "Oh! I'm so glad to hear she's okay!" She throws her arms around you and kisses you on the cheek.
+
+> bye
+   80  "Good bye, and sweet dreams to you."
+   81    [BYE]
+
+In tutto: karma +0
+
+==================== K3: Penumbra mai incontrata: si' -> -2, a ogni bugia
+$ u6interp.py B035_Karina --mondo base --risposte sist,y,penu,y,bye
+mod/converse/B035_Karina.u6s: Karina (PNG 134)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a gypsy girl poised on the verge of womanhood.]
+
+> sist
+  100  "Her name is Penumbra. Have you any news of her?" 
+
+> y
+  121  She looks at you, hurt. "You haven't even met her, have you?"
+  122    karma -2
+
+> penu
+   48  "Have you any news of her?" 
+
+> y
+  121  She looks at you, hurt. "You haven't even met her, have you?"
+  122    karma -2
+
+> bye
+   80  "Good bye, and sweet dreams to you."
+   81    [BYE]
+
+In tutto: karma -4
+
+==================== K4: no: la risposta di sempre
+$ u6interp.py B035_Karina --mondo base --risposte sist,n,bye
+mod/converse/B035_Karina.u6s: Karina (PNG 134)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a gypsy girl poised on the verge of womanhood.]
+
+> sist
+  100  "Her name is Penumbra. Have you any news of her?" 
+
+> n
+  106  "If you do, please come tell me. I miss her so much..."
+
+> bye
+   80  "Good bye, and sweet dreams to you."
+   81    [BYE]
+
+In tutto: karma +0
+
+==================== K5: saluto gia' riferito (134:1) e Penumbra 41:4: la risposta di sempre, nessun karma
+$ u6interp.py B035_Karina --mondo base --bit 41:0,41:4,134:1 --risposte penu,y,bye
+mod/converse/B035_Karina.u6s: Karina (PNG 134)
+compagnia 1,2, oro 5000, bit 41:0+4,134:1, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a gypsy girl poised on the verge of womanhood.]
+
+> penu
+   48  "Have you any news of her?" 
+
+> y
+  118  "Oh! I'm so glad to hear she's okay!" She throws her arms around you and kisses you on the cheek.
+
+> bye
+   80  "Good bye, and sweet dreams to you."
+   81    [BYE]
+
+In tutto: karma +0
+
+==================== S1: tavola d'argento 389 addosso: pira -> la verita', +5, bit 1; dono di 100 monete dall'Avatar
+$ u6interp.py B048_Sylaina --mondo base --oggetti 1:389 --risposte pira,y,100,pira,bye
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 5000, oggetti 1:389, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Hello there, stranger. Can I help you?"
+   26    SETF Sylaina (147) bit 0
+
+> pira
+   99  "My husband left me a gold locket wrapped in a piece of an old ship's chart. Maybe that's what you seek."
+       
+       "I don't have the locket or the map anymore. The gypsies came by one day and @stole them."
+       
+       You tell her where her husband's chart led: to Captain Hawkins' buried treasure.
+       
+       "So the old scoundrel told me the truth, for once." She laughs, then her eyes mist over.
+       
+       "Sionnach says I should stop living on memories. Perhaps he's right."
+  139    SETF Sylaina (147) bit 1
+  140    karma +5
+  144  Do you give her a share of the gold? 
+
+> y
+  153  How much do you give her? 
+
+> 100
+  162    - Avatar perde 100 moneta d'oro (88)
+  163    + Sylaina riceve 100 moneta d'oro (88)
+  164  "Thank you, milord. I'll buy myself a new locket."
+
+> pira
+   96  "Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, milord."
+
+> bye
+  124  "Bye-bye."
+  125    [BYE]
+
+In tutto: karma +5; bit Sylaina (147) 0+1
+inventari: Avatar -100 moneta d'oro (88); Sylaina +100 moneta d'oro (88)
+
+==================== S2: bit 4 di Homer: teso -> 'quale tesoro?' e la verita'; nessun dono
+$ u6interp.py B048_Sylaina --mondo base --bit 116:4 --risposte teso,n,bye
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 5000, bit 116:4, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Hello there, stranger. Can I help you?"
+   26    SETF Sylaina (147) bit 0
+
+> teso
+  113  "Treasure? What treasure?"
+       
+       You tell her where her husband's chart led: to Captain Hawkins' buried treasure.
+       
+       "So the old scoundrel told me the truth, for once." She laughs, then her eyes mist over.
+       
+       "Sionnach says I should stop living on memories. Perhaps he's right."
+  139    SETF Sylaina (147) bit 1
+  140    karma +5
+  144  Do you give her a share of the gold? 
+
+> n
+
+> bye
+  124  "Bye-bye."
+  125    [BYE]
+
+In tutto: karma +5; bit Sylaina (147) 0+1
+
+==================== S3: solo il mantello 81: nessuna verita' (pira e teso come senza tesoro)
+$ u6interp.py B048_Sylaina --mondo base --oggetti 1:81 --risposte pira,teso,bye
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 5000, oggetti 1:81, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Hello there, stranger. Can I help you?"
+   26    SETF Sylaina (147) bit 0
+
+> pira
+   99  "My husband left me a gold locket wrapped in a piece of an old ship's chart. Maybe that's what you seek."
+       
+       "I don't have the locket or the map anymore. The gypsies came by one day and @stole them."
+
+> teso
+  116  "Sorry, I cannot help you with that."
+
+> bye
+  124  "Bye-bye."
+  125    [BYE]
+
+In tutto: karma +0; bit Sylaina (147) 0
+
+==================== S4: bit 1 gia' acceso: pira -> variante; teso -> variante e il dono; troppo oro, poi 0
+$ u6interp.py B048_Sylaina --mondo base --bit 147:1,147:0 --oggetti 1:389 --oro 1:50,2:5000 --risposte pira,teso,y,60,0,bye
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 1:50,2:5000, oggetti 1:389, bit 147:0+1, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Hello, milord."
+
+> pira
+   96  "Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, milord."
+
+> teso
+  109  "Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, milord."
+       
+       Do you give her a share of the gold? 
+
+> y
+  153  How much do you give her? 
+
+> 60
+  156  You don't have that much.
+       How much do you give her? 
+
+> 0
+
+> bye
+  124  "Bye-bye."
+  125    [BYE]
+
+In tutto: karma +0
+
+==================== S5: Sionnach vicino: lei congeda
+$ u6interp.py B048_Sylaina --mondo base --oggetti 1:389 --vicini 179 --risposte pira
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 5000, oggetti 1:389, karma 75, lavoro 144 (lavora), vicini 179
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Have you nothing better to do?" she asks pointedly. "Please excuse us."
+   22    [BYE]
+
+In tutto: karma +0
+
+==================== S6: nell'originale: la tavola in una borsa di Dupre; dono con l'oro dell'Avatar in una borsa
+$ u6interp.py B048_Sylaina --mondo base --borsa 2:389,1:88x40 --oro 1:0,2:0 --motore dos --risposte map,y,30,bye
+mod/converse/B048_Sylaina.u6s: Sylaina (PNG 147)
+compagnia 1,2, oro 0, oggetti 2:389 in borsa,1:88x40 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   16    [Vedete: a voluptuous woman dressed in dark blue velvet over white cloth.]
+   18  "Hello there, stranger. Can I help you?"
+   26    SETF Sylaina (147) bit 0
+
+> map
+   99  "My husband left me a gold locket wrapped in a piece of an old ship's chart. Maybe that's what you seek."
+       
+       "I don't have the locket or the map anymore. The gypsies came by one day and @stole them."
+       
+       You tell her where her husband's chart led: to Captain Hawkins' buried treasure.
+       
+       "So the old scoundrel told me the truth, for once." She laughs, then her eyes mist over.
+       
+       "Sionnach says I should stop living on memories. Perhaps he's right."
+  139    SETF Sylaina (147) bit 1
+  140    karma +5
+  144  Do you give her a share of the gold? 
+
+> y
+  153  How much do you give her? 
+
+> 30
+  162    - Avatar perde 30 moneta d'oro (88) (da una borsa)
+  163    + Sylaina riceve 30 moneta d'oro (88)
+  164  "Thank you, milord. I'll buy myself a new locket."
+
+> bye
+  124  "Bye-bye."
+  125    [BYE]
+
+In tutto: karma +5; bit Sylaina (147) 0+1
+inventari: Avatar -30 moneta d'oro (88); Sylaina +30 moneta d'oro (88)
+
+==================== D1: primo incontro, Sin'Vraal conosciuto (141:0): sin -> la rinuncia, +2, bit 1; poi esercito e demone
+$ u6interp.py B058_de_Hugh --mondo base --bit 141:0 --risposte y,sin,army,demo,bye
+mod/converse/B058_de_Hugh.u6s: de Hugh (PNG 157)
+compagnia 1,2, oro 5000, bit 141:0, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a commanding presence: a tall warrior in black armor.]
+   13  He stands and bows to you. "`milord.
+   15    SETF de Hugh (157) bit 0
+   16   Art thou a warrior?" 
+
+> y
+   24  "Good! I seek @courageous warriors to accompany me."
+
+> sin
+   61  "He is a malevolent creature, lord over numerous servants who crawl about the @desert."
+       
+       You tell him of Sin'Vraal: a gargoyle who cannot fly, who fled a life of slavery among his own kind and lives alone in the desert.
+       
+       "A runaway slave, alone among the anthills..." He falls silent for a long while.
+       
+       "And I would have marched an army against him, to make my name. There is no glory in that. I shall find another deed worthy of note."
+  125    SETF de Hugh (157) bit 1
+  126    karma +2
+
+> army
+   50  "I have given up the hunt. My blade needs a worthier foe."
+
+> demo
+   58  "I have given up the hunt. My blade needs a worthier foe."
+
+> bye
+  100  "Good luck, milord."
+  101    [BYE]
+
+In tutto: karma +2; bit de Hugh (157) 0+1
+
+==================== D2: Sin'Vraal non conosciuto: la risposta di sempre
+$ u6interp.py B058_de_Hugh --mondo base --bit 157:0 --risposte army,sin,bye
+mod/converse/B058_de_Hugh.u6s: de Hugh (PNG 157)
+compagnia 1,2, oro 5000, bit 157:0, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a commanding presence: a tall warrior in black armor.]
+   13  He stands and bows to you. "`milord."
+
+> army
+   53  "I plan to build my reputation as a great fighter."
+       *
+       "My army and I will kill the mighty daemon @Sin'Vraal!"
+
+> sin
+   61  "He is a malevolent creature, lord over numerous servants who crawl about the @desert."
+
+> bye
+  100  "Good luck, milord."
+  101    [BYE]
+
+In tutto: karma +0
+
+==================== D3: bit 1 gia' acceso: niente karma
+$ u6interp.py B058_de_Hugh --mondo base --bit 157:0,157:1,141:0 --risposte kill,warr,bye
+mod/converse/B058_de_Hugh.u6s: de Hugh (PNG 157)
+compagnia 1,2, oro 5000, bit 141:0,157:0+1, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a commanding presence: a tall warrior in black armor.]
+   13  He stands and bows to you. "`milord."
+
+> kill
+   58  "I have given up the hunt. My blade needs a worthier foe."
+
+> warr
+   50  "I have given up the hunt. My blade needs a worthier foe."
+
+> bye
+  100  "Good luck, milord."
+  101    [BYE]
+
+In tutto: karma +0
+
+==================== O1: de Hugh ha rinunciato (157:1)
+$ u6interp.py B060_Koranada --mondo base --bit 159:0,157:1 --risposte cour,bye
+mod/converse/B060_Koranada.u6s: Koranada (PNG 159)
+compagnia 1,2, oro 5000, bit 157:1,159:0, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a dignified man wearing a loose jacket decorated with a serpent.]
+    9  "It is good to see thee again, Avatar."
+
+> cour
+   62  "I hear from de Hugh that he has given up his hunt for the gargoyle of the desert. To stay one's hand can take more courage than to strike."
+       
+       "Perhaps he has begun to learn."
+
+> bye
+  139  "Fare thee well."
+  140    [BYE]
+
+In tutto: karma +0
+
+==================== O2: senza: la risposta di sempre
+$ u6interp.py B060_Koranada --mondo base --bit 159:0 --risposte brav,bye
+mod/converse/B060_Koranada.u6s: Koranada (PNG 159)
+compagnia 1,2, oro 5000, bit 159:0, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a dignified man wearing a loose jacket decorated with a serpent.]
+    9  "It is good to see thee again, Avatar."
+
+> brav
+   67  "Go and speak to de Hugh. Observe what he believes to be courage."
+       
+       "Though he is a fine fighter, he has yet to prove himself worthy of our @order."
+
+> bye
+  139  "Fare thee well."
+  140    [BYE]
+
+In tutto: karma +0
+
+==================== L1: runa 245 addosso, prima visita: R13, poi free -> variante
+$ u6interp.py A059_Lenora --mondo base --oggetti 1:245 --risposte free,rune,bye
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+   11  "Welcome, worthy Avatar, to the Hall of Justice."
+       
+       "How may we assist thee in thy quest?"
+   24    SETF Lenora (59) bit 0
+   28  "So the Rune of Justice is found at last. Bear it justly, Avatar; and when thy quest is done, remember it was sent here for safekeeping."
+   29    SETF Lenora (59) bit 2
+
+> free
+   85  "Free the thief? Never! The rune is found again, and he shall answer for his crime all the same."
+
+> rune
+   58  "A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."
+
+> bye
+  112  "May you find that which thou deservest on thy quest."
+  113    [BYE]
+
+In tutto: karma +0; bit Lenora (59) 0+2
+
+==================== L2: bit 2 gia' acceso, senza runa: free -> variante
+$ u6interp.py A059_Lenora --mondo base --bit 59:0,59:2 --risposte deal,bye
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, bit 59:0+2, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+   11  "Welcome again, worthy Avatar, to my hall."
+
+> deal
+   85  "Free the thief? Never! The rune is found again, and he shall answer for his crime all the same."
+
+> bye
+  112  "May you find that which thou deservest on thy quest."
+  113    [BYE]
+
+In tutto: karma +0
+
+==================== L3: senza bit 2: free -> l'originale
+$ u6interp.py A059_Lenora --mondo base --bit 59:0 --risposte free,bye
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, bit 59:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+   11  "Welcome again, worthy Avatar, to my hall."
+
+> free
+   88  "What, free the thief in return for the rune? Never!"
+       
+       "To do so would betray everything the rune itself stands for!"
+       
+       "Better to leave it lost."
+
+> bye
+  112  "May you find that which thou deservest on thy quest."
+  113    [BYE]
+
+In tutto: karma +0
+
+==================== B1: runa 245 addosso, primo incontro: R14, poi go e lie -> varianti, nessun karma ne' bit 1
+$ u6interp.py A060_Boskin --mondo base --oggetti 1:245 --risposte x,go,lie,rune,bye
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, karma 75, lavoro 144 (lavora)
+
+    9    [Vedete: a short, heavyset man dressed in rags.]
+   12  "Who's there?" the thief calls insolently.
+
+> x
+   38  The thief's tone becomes more respectful as he recognizes you.
+       
+       "'Strewth, it's the Avatar!"
+       
+       "You've got to get me @out of 'ere, milord!"
+   43    SETF Boskin (60) bit 0
+   47  He grins through the bars. "So you found it under the plant! Now, about gettin' me out of 'ere..."
+   48    SETF Boskin (60) bit 2
+
+> go
+  106  "Let me go? With the rune already in your 'ands, I ain't got nothin' left to bargain with."
+       
+       "Put in a good word for me with 'Er Ladyship, will you, milord?"
+
+> lie
+   86  "All right, I admit it. I 'aven't got any kids."
+       
+       "But that stupid cow they got runnin' this place won't listen to reason--a little give-and-take, know what I mean?"
+       
+       "Anyway, you've got the rune now. Just don't go givin' it back to them pompous blighters, eh?"
+
+> rune
+   65  "You've got it already, ain't you? So what about lettin' me @go?"
+
+> bye
+  125  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  128    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+2
+
+==================== B2: bit 2 gia' acceso, senza runa: let, fool -> varianti
+$ u6interp.py A060_Boskin --mondo base --bit 60:0,60:2 --risposte let,fool,bye
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, bit 60:0+2, karma 75, lavoro 144 (lavora)
+
+    9    [Vedete: a short, heavyset man dressed in rags.]
+   12  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> let
+  106  "Let me go? With the rune already in your 'ands, I ain't got nothin' left to bargain with."
+       
+       "Put in a good word for me with 'Er Ladyship, will you, milord?"
+
+> fool
+   86  "All right, I admit it. I 'aven't got any kids."
+       
+       "But that stupid cow they got runnin' this place won't listen to reason--a little give-and-take, know what I mean?"
+       
+       "Anyway, you've got the rune now. Just don't go givin' it back to them pompous blighters, eh?"
+
+> bye
+  125  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  128    [BYE]
+
+In tutto: karma +0
+
+==================== B3: senza bit 2: go, y -> l'originale col -5
+$ u6interp.py A060_Boskin --mondo base --bit 60:0 --risposte go,y
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, bit 60:0, karma 75, lavoro 144 (lavora)
+
+    9    [Vedete: a short, heavyset man dressed in rags.]
+   12  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> go
+  111  "You mean it, milord? Are they gonna let me go 'ome?" 
+
+> y
+  160  His face lights up. "I knew I could count on you, milord!"
+       
+       "And I'll keep my end of the bargain."
+       
+       "I 'id the rune under a potted plant in the Slaughtered Lamb inn."
+  173    karma -5
+  174    [BYE]
+
+In tutto: karma -5
+
+==================== B4: senza bit 2: lie, n -> l'originale col bit 1
+$ u6interp.py A060_Boskin --mondo base --bit 60:0 --risposte lie,n
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, bit 60:0, karma 75, lavoro 144 (lavora)
+
+    9    [Vedete: a short, heavyset man dressed in rags.]
+   12  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> lie
+   86  "All right, I admit it. I 'aven't got any kids."
+       
+       "But that stupid cow they got runnin' this place won't listen to reason--a little give-and-take, know what I mean?"
+       
+       "I tell you what."
+       
+       "If I tell you where the rune is, will you take it away?"
+       
+       "I don't want these pompous blighters to 'ave it. Okay?" 
+
+> n
+  138  "Then the gargoyles can take the lot of you!"
+       
+       "You'll never get nothin' out of me!"
+  141    SETF Boskin (60) bit 1
+  142    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+1

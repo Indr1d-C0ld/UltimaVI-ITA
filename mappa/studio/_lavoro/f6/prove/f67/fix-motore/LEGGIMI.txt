@@ -1,0 +1,34 @@
+F6.7, CORREZIONI DEL MOTORE DOPO I COLLAUDI (fix-motore, 14/10/2026)
+
+Binario finale scummvm-it/scummvm sha1 8f9d19113ad2; ultima.dat md5 9a0dfb4b0ea6; tools/scummvm-it.patch md5
+abb2b1bf85e8 (101 file). Binario di prima, per i confronti: sha1 8c4c5be96dbd, ultima.dat md5 bccffddca5d7.
+Tutto il gioco gira in SCRATCH (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/fix-motore),
+display :92, copie di binario, gioco (python3 tools/u6it.py build --out SCRATCH/ul6) e salvataggi del banco.
+
+STRUMENTI
+  svm.sh        copia di ../col-codice/svm.sh: display :92, BIN=binario per avviare un binario diverso, "ferma" che
+                passa a SIGKILL (sempre per PID) se ScummVM, fermo in un dialogo o nel menu, non sente SIGTERM
+  arrivo.sh     il caso «trinsic» di Taynith a Paws (12 luglio, [20, 5], 405,587), compagnia e stile a scelta, TPOS per
+                mettere Taynith altrove; copia di ../col-codice/arrivo_grande.sh
+  scenario.sh   uno scenario qualsiasi con la traccia minuto per minuto
+  ricarica.sh   copia di ../col-scummvm/ricarica.sh (Ariana, salvataggio alle 18:50 e Ctrl+L nella stessa sessione)
+  tasti.sh      copia di ../col-scummvm/collaudo.sh, coi casi nuovi ripeti2, cartello, maiuscole, libro_tasti
+  dat_traccia.py, traccia.py   copie di quelli del collaudo (traccia nel registro degli eventi)
+  dat_diag.py   una copia di ultima.dat che scrive, per un attore, in quale ramo di actor_update_all si trova
+  mappa_zona.py la praticabilita' di una zona, con la Mappa del banco
+  scenari/ariana_est.json   Ariana messa a est della taverna, compagnia nella taverna, stile grande: l'ingresso e'
+                            oltre la fascia di actor_update_all
+  scenari/cartello.json     un cartello corto (qualita' 5, «Reperti draconici.») sopra l'Avatar
+
+ESITI (file di questa cartella)
+  esiti_prima.txt, esiti_stallo_prima.txt, p_ricarica_traccia.txt   col binario di prima: i difetti riprodotti
+  esiti_arrivo.txt   g585, n585, g584, o584 col binario finale
+  esiti_stallo.txt   o585d, o585e col binario finale (Ubermon e Taynith si scambiano il posto nella porta 400,588)
+  esiti_arrivo_g584_giro.txt   un binario intermedio (prima dell'eccezione della meta in WalkInPathFinder::check_loc):
+                     Taynith gira attorno all'edificio perche' Mandrake sta sul suo posto quando la strada si cerca
+  esiti_ricarica.txt, ricarica_traccia.txt   Ariana dopo Ctrl+L: 19:01 a 373,412, 19:30 al suo posto
+  esiti_ariana.txt   ae_g (ingresso oltre la fascia, cammina dal ramo lontano) e ar_o (stile originale)
+  esiti_ariana_est.txt   lo stesso ae_g col binario di prima (ferma a 407,412) e con quello corretto (binario intermedio)
+  esiti_tasti.txt    strumenti coi modificatori, finestra di testo e cartello, Maiuscole da sola
+  esiti_pulito.txt   il binario compilato dall'albero pulito (git archive v2.9.0 + patch): o585d e i modificatori
+  schermate/         prima e dopo: tasto tenuto (libro, diario, carta), cartello, Maiuscole, strumento

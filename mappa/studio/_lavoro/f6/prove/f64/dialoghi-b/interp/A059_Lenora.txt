@@ -1,0 +1,36 @@
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59) - modificato, 3131 byte di listato
+mondi provati (13, 1.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 9 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 9 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 9 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 9 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 9 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 9 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 12 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 9 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 59:0, karma 75, lavoro 144 (lavora); 9 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 59:1, karma 75, lavoro 144 (lavora); 12 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 59:2, karma 75, lavoro 144 (lavora); 9 stati
+  dopo1          con i bit di ricco dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 59:0+2, karma 75, lavoro 144 (lavora); 12 stati
+  dopo2          con i bit di base dopo --risposte mant,bye: compagnia 1,2, oro 5000, bit 59:0+1, karma 75, lavoro 144 (lavora); 12 stati
+
+Oggetti e oro dati
+  riga  148  pergamena (152) x 1 a Avatar
+             tutti i mondi; es. --risposte lett,y
+
+Bit di dialogo
+  riga   24  SETF Lenora (59) bit 0
+             tutti i mondi tranne bit_propri, bit_0, bit_1, dopo1, dopo2; es. --risposte (subito)
+  riga   29  SETF Lenora (59) bit 2
+             ricco, colletta, compagno, povero, bit_altri, bit_0; es. --risposte (subito)
+  riga  130  SETF Lenora (59) bit 1
+             tutti i mondi; es. --risposte mant,bye
+  riga  139  CLEARF Lenora (59) bit 1
+             tutti i mondi; es. --risposte mant,name
+  riga  147  CLEARF Lenora (59) bit 1
+             tutti i mondi; es. --risposte lett,y
+  riga  155  SETF Lenora (59) bit 1
+             tutti i mondi; es. --risposte lett,n
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

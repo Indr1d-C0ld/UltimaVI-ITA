@@ -1,0 +1,83 @@
+F6.5, la resurrezione pagata (agente dialoghi-b), 9 ottobre 2026, pomeriggio. Materiale privato come il resto di
+prove/ (schermate e salvataggi con testo di Origin tradotto). Progetto: mappa/studio/PROGETTO_F6.md par. 3.7 punto 2,
+decisioni D32 (a) e D53 (a).
+
+Che cosa e' stato fatto (6 listati in mod/converse, tutti col commento F6.5 in testa)
+  Nei sei guaritori il "si'" all'offerta faceva
+      IF 0 VAR d3:88 OBJCOUNT d4:400 LT EVAL / JUMP L018 (la colletta) / ELSE / JUMP L021 (RESURRECT) / ENDIF
+  e chi portava il corpo con le monete era resuscitato gratis. Ora nel ramo ELSE, prima del salto:
+      DELETE 0 VAR EVAL d3:88 EVAL d3:0 EVAL d4:400 EVAL          (d4:350 per Stephanie)
+  Righe (commento / controllo / DELETE / RESURRECT):
+    A026_Tiberius  (mod della F6.1)  16-27 / 357 / 360 / 431
+    A037_Dargoth   (nuovo in mod)     2-13 / 303 / 306 / 377
+    A065_Tara      (nuovo)            2-13 / 337 / 340 / 409
+    A081_Tobatha   (mod della F5.7)   6-17 / 351 / 354 / 425
+    A087_Dezana    (nuovo)            2-13 / 380 / 383 / 452
+    B049_Stephanie (nuovo)            2-13 / 349 / 352 / 421
+  La colletta (L018-L020) non cambia. Nessun testo nuovo, quindi traduzione/dialoghi.po non e' toccato (uguale alla
+  copia di prima_f65): come nelle cure a pagamento dell'originale (A026 L006, "Tiberius mends the wounds" e poi
+  DELETE), l'oro si toglie senza una riga che lo dica. Nessun bit nuovo: genera_album.py non serve.
+  Coerenza fra controllo e pagamento: OBJCOUNT e DELETE guardano gli stessi posti, nei due motori. Nell'originale OBJCOUNT
+  conta l'oro nelle borse (B4) e dentro il corpo (B5), DELETE lo toglie dalle borse anche annidate (A5) e dal corpo in
+  una borsa (d1). In Nuvie OBJCOUNT somma ricorsivamente (N:actors/actor.cpp:729-741, N:core/obj.cpp:278-307) e DELETE
+  scende nei contenitori (N:actors/actor.cpp:746-764 e 841-859, N:core/obj.cpp:248-276). Quindi quando il controllo
+  conta almeno 400 monete il DELETE ne toglie sempre 400: provato sotto in tutte le disposizioni.
+
+Chi paga (D53 a, accettato): DELETE prende le pile nell'ordine dell'inventario. Corpo prima dell'oro del portatore
+(il corpo in una borsa che viene prima, o raccolto con G e quindi in testa) = paga prima il morto, con l'oro del
+corpo; borsa con l'oro prima del corpo = paga prima il vivo. In tutti i casi la compagnia paga il prezzo esatto.
+
+Strumenti (si rilanciano da qui)
+  applica_f65b.py     scrive i sei listati da prima_f65/mod (Tiberius, Tobatha) e src (gli altri); --controlla
+                      dice se mod/converse e' uguale a cio' che scriverebbe (oggi: tutti "uguale")
+  interp_f65b.sh      tools/u6interp.py sui sei listati: interp/percorsi_scummvm.txt (11
+                      percorsi per guaritore), interp/originale_*.txt (i primi tre sui listati di src, per
+                      confronto), con "rapporti" anche interp/<listato>_scummvm.txt
+  nella_build.py      disassembla i sei guaritori in una cartella di gioco e mostra il ramo "ha le monete"
+  scenari_f65b.py     scrive scenari/r*.json (banco.py genera/controlla: tutti "ok")
+  prova_svm.sh        una prova in ScummVM (svm.sh, svm_chiedi.py; copia del binario, slot 1)
+  oro.py, svm_oro.py  l'oro membro per membro (sciolto, borse, corpo) da un SAVEGAME o da un vivo.json
+  svm.sh, svm_chiedi.py, freccia.png   da f6/prove/f64/dialoghi-b/, con scratch .../f65/dialoghi-b
+  esiti/              build, qa, roundtrip, test_u6interp, misure, md5 della build di prova, sha1 del binario
+
+Scenari (tutti alle 10:00 nella sala del trono, senza i gargoyle; Shamino caduto col corpo che contiene le sue 65
+monete; il guaritore a est dell'Avatar; alle 10 per i sei vale la prima voce dell'agenda, quindi anche ScummVM li
+lascia li'; Tiberius e Stephanie col lavoro 144)
+  r1_<guaritore>          corpo nella borsa di Dupre (con le 65), Dupre col prezzo esatto sciolto, dopo la borsa
+  r2_tiberius_zaino       corpo nello zaino di Dupre (in fondo), le 400 nella borsa, che viene prima
+  r3_tiberius_nel_corpo   corpo nello zaino con 400 monete dentro (65 + 335), Dupre 30 nella borsa (prima)
+  r4_tiberius_colletta    corpo (65) nella borsa, Dupre 30, Avatar 100, Iolo 300: la colletta
+  r5_tiberius_povera      corpo (65) nella borsa, Dupre 30, Iolo 15: in tutto 110
+
+Prove (esiti reali)
+  Interprete (interp/): i sei listati. P1 (corpo in borsa,
+  prezzo al portatore): Dupre -400 (-350 Stephanie), Shamino torna; P2 (corpo in testa con 65): -400 e l'avviso
+  "paga il morto"; P3 (oro nel corpo): -400; P4 colletta: -400 come l'originale; P5 povera: "a corto di 355"; P6 no:
+  niente; P9 due corpi: due resurrezioni, -800 (-700); P10 due corpi e 799: la prima pagata, poi "a corto di 1";
+  P11 "resu": -400. Sui listati originali gli stessi P1-P3 non tolgono niente (P2 e P3: le monete del corpo tornano
+  a Shamino). Rapporti completi: nessuna riga mai eseguita; gli unici avvisi sono "paga il morto" (D53 a), anche
+  sulle cure a 30 e 10 monete, come nell'originale.
+  Strumenti: build --out in scratch senza errori (sotto flock), nessun dialogo oltre 9700 byte; qa.py 0 errori e
+  gli stessi 13 avvisi; roundtrip.py 200/0; reloc_test.py 400/0; test_build.py TUTTO OK; u6it.py check ok.
+  test_u6interp.py: 79 prove, 4 fallite (esiti/test_u6interp.txt). Tre per questa correzione, attese: "Tiberius
+  (B1)", "Tiberius (B5)" e "--nel-corpo e --salva-mondo" rifanno sulle regole di oggi le prove della F6.0b, ma
+  col listato di mod/ (u6interp.py:2925, trova_listato senza True), che ora paga. La quarta ("Pridgarm, la
+  lettera") non c'entra: e' Pridgarm, dell'altro agente.
+  ScummVM (copia del binario scummvm-it/scummvm delle 15:17, sha1 f23e99d4b769, con la D52 del motore; slot
+  "Salvataggio Originale"; esiti dal vivo.json prima e dopo, salvataggi/<scenario>_svm/oro.txt; schermate/scummvm):
+    r1 Tiberius, Dargoth, Tara, Tobatha, Dezana: 480 -> 80 monete (-400); Dupre 465 (400 sciolte + 65 nel corpo)
+      -> 65 sciolte; Shamino torna (compagnia [1, 2, 4, 3]) senza monete: le 65 del corpo sono uscite per prime.
+    r1 Stephanie: 430 -> 80 (-350), Dupre 65, Shamino vivo.
+    r2: -400 dalla borsa, Shamino torna con le sue 65.
+    r3: -400: le 30 della borsa e 370 dal corpo, Shamino torna con 30.
+    r4: la colletta come l'originale: Avatar 100 -> 0, Dupre 95 (30 e le 65 del corpo) -> 0, Iolo 300 -> 95; -400.
+    r5: "Qui i soldi non bastano." "Siete a corto di 290 monete d'oro.": niente cambia, Shamino resta caduto.
+    La qualita' delle pile del vivo.json dice anche quale
+    pila e' stata toccata: in r1 restano 65/q1, cioe' i resti della pila sciolta da 400, e la 65/q0 del corpo e'
+    sparita (come sd1 della F6.0b); in r3 a Shamino tornano 30/q1, i resti della pila da 335 messa nel corpo.
+  Incidente senza conseguenze: in ScummVM r3 la prima volta
+  la lettura delle pagine si e' fermata prima della domanda e il "si'" non e' arrivato: rifatta, esito sopra. 
+
+Misure (misura.py sulla build di prova; prima: build/ul6): +14 byte ciascuno. Tiberius 4289 -> 4303, Dargoth
+3456 -> 3470, Tara 3367 -> 3381, Tobatha 3822 -> 3836, Dezana 5307 -> 5321, Stephanie 3905 -> 3919. I 200 dialoghi
+563083 -> 563167. Il piu' lungo resta Gideon (8648).

@@ -1,0 +1,28 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba. (già compiuto prima del diario) [runa_onesta/chiave_cripta]
+     4 7-04-0161 12:00 quest      La Runa dell'Onestà: Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin. (già compiuto prima del diario) [runa_onesta/runa]
+     5 7-04-0161 12:00 quest      I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin. (già compiuto prima del diario) [fiori_per_beyvin/fiori]
+     6 7-04-0161 12:00 quest      Le due sorelle: Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella. (già compiuto prima del diario) [due_sorelle/karina]
+     7 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     8 7-04-0161 12:00 traguardo  Traguardo sbloccato: La prima runa (già compiuto prima del diario). [g_runa_1]
+     9 7-04-0161 12:00 quest      I fiori per Beyvin: Manrel ha visto la prova della tua visita alla tomba di Beyvin, e ti ha ringraziato per i fiori. [fiori_per_beyvin/grazie]
+    10 7-04-0161 12:00 quest      Le due sorelle: Penumbra, la sorella di Karina, ti ha affidato un saluto per lei. [due_sorelle/penumbra]
+    11 7-04-0161 12:00 quest      Le due sorelle: Hai portato a Karina il saluto di Penumbra. [due_sorelle/saluto]
+    12 7-04-0161 12:00 sessione   Chiudi il gioco dopo 5 min. [None]
+    13 7-04-0161 12:00 resoconto  Resoconto della sessione: 5 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi', 'g_runa_1']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    due_sorelle/karina [7-04-0161 12:00]
+    due_sorelle/penumbra [7-04-0161 12:00]
+    due_sorelle/saluto [7-04-0161 12:00]
+    fiori_per_beyvin/fiori [7-04-0161 12:00]
+    fiori_per_beyvin/grazie [7-04-0161 12:00]
+    runa_onesta/chiave_cripta [7-04-0161 12:00]
+    runa_onesta/runa [7-04-0161 12:00]
+  conteggi karma e oro:
+    karma dialogo 40 n=1 somma=2.0
+    karma dialogo 134 n=1 somma=2.0

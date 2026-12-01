@@ -1,0 +1,24 @@
+mod/converse/B060_Koranada.u6s: Koranada (PNG 159) - modificato, 2902 byte di listato
+mondi provati (13, 0.2 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 4 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 4 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 159:0, karma 75, lavoro 144 (lavora); 3 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 159:7, karma 75, lavoro 144 (lavora); 2 stati
+  bit_157_1      compagnia 1,2, oro 5000, tutti gli oggetti, bit 157:1, karma 75, lavoro 144 (lavora); 4 stati
+  dopo1          con i bit di bit_altri dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 157:1,159:0, karma 75, lavoro 144 (lavora); 3 stati
+  dopo2          con i bit di bit_altri dopo --risposte name,orde,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 157:1,159:0+7, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   26  SETF Koranada (159) bit 0
+             tutti i mondi tranne bit_propri, bit_0, dopo1, dopo2; es. --risposte name
+  riga  162  SETF Koranada (159) bit 7
+             tutti i mondi tranne bit_propri, bit_7, dopo2; es. --risposte orde,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

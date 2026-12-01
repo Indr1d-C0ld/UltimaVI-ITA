@@ -1,0 +1,485 @@
+{
+ "caso": "reg_heftimus",
+ "descrizione": "regressione F6.4: l'obolo di 10 monete a Heftimus (DELETE e NEW di oro, karma +2, bit 1)",
+ "scenario": "f64/dialoghi-a/scenari/f64a_heftimus.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 63,
+ "pid_scummvm": 989937,
+ "pid_cronista": 989885,
+ "secondi_tasti": 17.7,
+ "karma": [
+  81,
+  83
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 153,
+    "y": 858,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 154,
+    "y": 859,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 152,
+    "y": 859,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 153,
+    "y": 860,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 153,
+    "y": 858,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 154,
+    "y": 859,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 152,
+    "y": 859,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 153,
+    "y": 860,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "47": "02"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    88,
+    0,
+    1
+   ],
+   -10
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 83,
+ "flag_salvati": {
+  "1": "0x00",
+  "47": "0x02"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    90,
+    0
+   ]
+  ],
+  "47": [
+   [
+    88,
+    0,
+    10,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Up",
+  "Return",
+  "sleep:2",
+  "avanti:1",
+  "s",
+  "sleep:1.5",
+  "type:10",
+  "Return",
+  "sleep:2",
+  "shot:1_obolo",
+  "avanti:3",
+  "type:addio",
+  "Return",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    3,
+    "dialogo_inizio",
+    {
+     "png": 47
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 47,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 10
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 47,
+     "a": 47,
+     "obj": 88,
+     "q": 0,
+     "qta": 10
+    },
+    1
+   ],
+   [
+    6,
+    "karma",
+    {
+     "d": 2,
+     "k": 83,
+     "causa": "dialogo",
+     "png": 47
+    },
+    1
+   ],
+   [
+    7,
+    "parola",
+    {
+     "png": 47,
+     "pos": 1710
+    },
+    1
+   ],
+   [
+    8,
+    "dialogo_fine",
+    {
+     "png": 47,
+     "domande": 1,
+     "parole": 1,
+     "sec": 14
+    },
+    1
+   ],
+   [
+    9,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 47,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un mendicante vestito di stracci da marinaio, con un uncino al posto della mano destra."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Un dobloncino per un vecchio lupo di mare?\" Tende la mano."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Gli date del denaro?"
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Quanto gli date?"
+     },
+     {
+      "chi": "avatar",
+      "testo": "10"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Grazie assai, compare.\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Morde una delle monete, poi vi guarda a lungo."
+     },
+     {
+      "chi": "png",
+      "testo": "\"I più gettano una moneta al vecchio Heftimus e tirano dritto. Voi avete un gran cuore, compare.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "addio",
+      "parola": "addio",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Buon viaggio.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Un cuore grande.",
+    "un_cuore_grande"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 2 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "un_cuore_grande",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "karma",
+    "dialogo",
+    "47",
+    1,
+    2.0
+   ],
+   [
+    1,
+    "oro_speso",
+    "47",
+    "1",
+    1,
+    10.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

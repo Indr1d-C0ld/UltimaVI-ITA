@@ -1,0 +1,167 @@
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/fix-sito/neg/col_f62.py:459: DeprecationWarning: There is no current event loop
+  sys.exit(asyncio.get_event_loop().run_until_complete(principale()))
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronista --una-volta (rc 0)
+ok  cronaca: una riga per reazione, in ordine (R03 una volta sola)
+ok  memoria reazioni ['R02', 'R10', 'R03', 'R31', 'R05']
+ok  traguardi Le malelingue e Un gargoyle a corte
+ok  diario in gioco: le righe delle reazioni
+ok  api reazioni: le cinque, con quando
+ok  api statistiche: reazioni della partita
+ok  api statistiche, carriera: reazioni
+ok  api reazioni di una partita che non c'e': vuota
+ok  cronista --una-volta (rc 0)
+ok  livello 0, Diario: console pulita []
+ok  livello 0, Diario: le righe delle reazioni, dalla piu' recente (5)
+ok  livello 0, Diario: ogni riga ha la battuta
+ok  livello 0, Diario: tessera col titolo «Voci»
+ok  livello 0, Diario: il filtro «Voci»
+ok  livello 0, Diario: il nome di chi parla porta alla Mappa
+ok  livello 0, scheda Lord British: aperta, console pulita []
+ok  livello 0, Lord British: «Ti ha parlato di…» con le battute di ['R02', 'R03']
+ok  livello 0, Lord British: niente reazioni non sentite (['R01'])
+NO  livello 0, Lord British: le voci senza la preposizione ripetuta (['La lingua dei gargoyle', 'Le voci sulle tue azioni'])
+NO  livello 0, Lord British: la nota dice quando torna il richiamo per il karma
+ok  livello 0, Lord British: nessun codice R.. nel testo
+ok  livello 0, Lord British: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 0, scheda Anya: aperta, console pulita []
+ok  livello 0, Anya: «Ti ha parlato di…» con le battute di ['R10']
+ok  livello 0, Anya: niente reazioni non sentite ([])
+ok  livello 0, Anya: R09 non si mostra, sentita R10 sullo stesso bit
+NO  livello 0, Anya: le voci senza la preposizione ripetuta (['La bugia che hai detto ad Ariana'])
+ok  livello 0, Anya: la nota non nomina il karma
+ok  livello 0, Anya: nessun codice R.. nel testo
+ok  livello 0, Anya: «Che cosa sai di…» su 6 segni, senza i bit «già detto»
+ok  livello 0, scheda Aganar: aperta, console pulita []
+ok  livello 0, Aganar: «Ti ha parlato di…» con le battute di ['R31']
+ok  livello 0, Aganar: niente reazioni non sentite ([])
+NO  livello 0, Aganar: le voci senza la preposizione ripetuta (["La Runa dell'Onestà e di Beyvin"])
+ok  livello 0, Aganar: la nota non nomina il karma
+ok  livello 0, Aganar: nessun codice R.. nel testo
+ok  livello 0, Aganar: «Che cosa sai di…» su 1 segni, senza i bit «già detto»
+ok  livello 0, scheda Geoffrey: aperta, console pulita []
+ok  livello 0, Geoffrey: «Ti ha parlato di…» con le battute di ['R05']
+ok  livello 0, Geoffrey: niente reazioni non sentite (['R04', 'R06'])
+NO  livello 0, Geoffrey: le voci senza la preposizione ripetuta (['Beh Lem, il gargoyle che viaggia con te'])
+NO  livello 0, Geoffrey: la nota non nomina il karma
+ok  livello 0, Geoffrey: nessun codice R.. nel testo
+ok  livello 0, Geoffrey: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 0, scheda Mariah: aperta, console pulita []
+ok  livello 0, Mariah: niente reazioni non sentite (['R08'])
+ok  livello 0, Mariah: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 0, scheda Nystul: aperta, console pulita []
+ok  livello 0, Nystul: niente reazioni non sentite (['R07'])
+ok  livello 0, Nystul: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 0, Annali: console pulita []
+ok  livello 0, Annali: «Voci su di te 5/18»
+ok  livello 0, Annali: le voci sentite elencate
+ok  livello 0, Annali: nessun riassunto delle non sentite
+ok  livello 0, Traguardi: console pulita []
+ok  cronista --una-volta (rc 0)
+ok  livello 1, Diario: console pulita []
+ok  livello 1, Diario: le righe delle reazioni, dalla piu' recente (5)
+ok  livello 1, Diario: ogni riga ha la battuta
+ok  livello 1, Diario: tessera col titolo «Voci»
+ok  livello 1, Diario: il filtro «Voci»
+ok  livello 1, Diario: il nome di chi parla porta alla Mappa
+ok  livello 1, scheda Lord British: aperta, console pulita []
+ok  livello 1, Lord British: «Ti ha parlato di…» con le battute di ['R02', 'R03']
+ok  livello 1, Lord British: niente reazioni non sentite (['R01'])
+NO  livello 1, Lord British: le voci senza la preposizione ripetuta (['La lingua dei gargoyle', 'Le voci sulle tue azioni'])
+NO  livello 1, Lord British: la nota dice quando torna il richiamo per il karma
+ok  livello 1, Lord British: nessun codice R.. nel testo
+ok  livello 1, Lord British: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 1, scheda Anya: aperta, console pulita []
+ok  livello 1, Anya: «Ti ha parlato di…» con le battute di ['R10']
+ok  livello 1, Anya: niente reazioni non sentite ([])
+ok  livello 1, Anya: R09 non si mostra, sentita R10 sullo stesso bit
+NO  livello 1, Anya: le voci senza la preposizione ripetuta (['La bugia che hai detto ad Ariana'])
+ok  livello 1, Anya: la nota non nomina il karma
+ok  livello 1, Anya: nessun codice R.. nel testo
+ok  livello 1, Anya: «Che cosa sai di…» su 6 segni, senza i bit «già detto»
+ok  livello 1, scheda Aganar: aperta, console pulita []
+ok  livello 1, Aganar: «Ti ha parlato di…» con le battute di ['R31']
+ok  livello 1, Aganar: niente reazioni non sentite ([])
+NO  livello 1, Aganar: le voci senza la preposizione ripetuta (["La Runa dell'Onestà e di Beyvin"])
+ok  livello 1, Aganar: la nota non nomina il karma
+ok  livello 1, Aganar: nessun codice R.. nel testo
+ok  livello 1, Aganar: «Che cosa sai di…» su 1 segni, senza i bit «già detto»
+ok  livello 1, scheda Geoffrey: aperta, console pulita []
+ok  livello 1, Geoffrey: «Ti ha parlato di…» con le battute di ['R05']
+ok  livello 1, Geoffrey: niente reazioni non sentite (['R04', 'R06'])
+NO  livello 1, Geoffrey: le voci senza la preposizione ripetuta (['Beh Lem, il gargoyle che viaggia con te'])
+NO  livello 1, Geoffrey: la nota non nomina il karma
+ok  livello 1, Geoffrey: nessun codice R.. nel testo
+ok  livello 1, Geoffrey: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 1, scheda Mariah: aperta, console pulita []
+ok  livello 1, Mariah: niente reazioni non sentite (['R08'])
+ok  livello 1, Mariah: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 1, scheda Nystul: aperta, console pulita []
+ok  livello 1, Nystul: niente reazioni non sentite (['R07'])
+ok  livello 1, Nystul: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 1, Annali: console pulita []
+ok  livello 1, Annali: «Voci su di te 5/18»
+ok  livello 1, Annali: le voci sentite elencate
+ok  livello 1, Annali: nessun riassunto delle non sentite
+ok  livello 1, Traguardi: console pulita []
+ok  cronista --una-volta (rc 0)
+ok  livello 2, Diario: console pulita []
+ok  livello 2, Diario: le righe delle reazioni, dalla piu' recente (5)
+ok  livello 2, Diario: ogni riga ha la battuta
+ok  livello 2, Diario: tessera col titolo «Voci»
+ok  livello 2, Diario: il filtro «Voci»
+ok  livello 2, Diario: il nome di chi parla porta alla Mappa
+ok  livello 2, scheda Lord British: aperta, console pulita []
+ok  livello 2, Lord British: «Ti ha parlato di…» con le battute di ['R02', 'R03']
+ok  livello 2, Lord British: le non sentite col riassunto, senza battuta (['R01'])
+NO  livello 2, Lord British: le voci senza la preposizione ripetuta (['La lingua dei gargoyle', 'Le voci sulle tue azioni'])
+NO  livello 2, Lord British: la nota dice quando torna il richiamo per il karma
+ok  livello 2, Lord British: nessun codice R.. nel testo
+ok  livello 2, Lord British: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 2, scheda Anya: aperta, console pulita []
+ok  livello 2, Anya: «Ti ha parlato di…» con le battute di ['R10']
+ok  livello 2, Anya: R09 non si mostra, sentita R10 sullo stesso bit
+NO  livello 2, Anya: le voci senza la preposizione ripetuta (['La bugia che hai detto ad Ariana'])
+ok  livello 2, Anya: la nota non nomina il karma
+ok  livello 2, Anya: nessun codice R.. nel testo
+ok  livello 2, Anya: «Che cosa sai di…» su 6 segni, senza i bit «già detto»
+ok  livello 2, scheda Aganar: aperta, console pulita []
+ok  livello 2, Aganar: «Ti ha parlato di…» con le battute di ['R31']
+NO  livello 2, Aganar: le voci senza la preposizione ripetuta (["La Runa dell'Onestà e di Beyvin"])
+ok  livello 2, Aganar: la nota non nomina il karma
+ok  livello 2, Aganar: nessun codice R.. nel testo
+ok  livello 2, Aganar: «Che cosa sai di…» su 1 segni, senza i bit «già detto»
+ok  livello 2, scheda Geoffrey: aperta, console pulita []
+ok  livello 2, Geoffrey: «Ti ha parlato di…» con le battute di ['R05']
+ok  livello 2, Geoffrey: le non sentite col riassunto, senza battuta (['R04', 'R06'])
+NO  livello 2, Geoffrey: le voci senza la preposizione ripetuta (['Beh Lem, il gargoyle che viaggia con te'])
+NO  livello 2, Geoffrey: la nota dice quando torna il richiamo per il karma
+ok  livello 2, Geoffrey: nessun codice R.. nel testo
+ok  livello 2, Geoffrey: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 2, scheda Mariah: aperta, console pulita []
+ok  livello 2, Mariah: le non sentite col riassunto, senza battuta (['R08'])
+ok  livello 2, Mariah: le voci senza la preposizione ripetuta ([])
+ok  livello 2, Mariah: la nota non nomina il karma
+ok  livello 2, Mariah: nessun codice R.. nel testo
+ok  livello 2, Mariah: «Che cosa sai di…» su 3 segni, senza i bit «già detto»
+ok  livello 2, scheda Nystul: aperta, console pulita []
+ok  livello 2, Nystul: le non sentite col riassunto, senza battuta (['R07'])
+ok  livello 2, Nystul: le voci senza la preposizione ripetuta ([])
+ok  livello 2, Nystul: la nota non nomina il karma
+NO  livello 2, Nystul: la nota dice «a ogni visita», non «una volta sola»
+ok  livello 2, Nystul: nessun codice R.. nel testo
+ok  livello 2, Nystul: «Che cosa sai di…» su 2 segni, senza i bit «già detto»
+ok  livello 2, Annali: console pulita []
+ok  livello 2, Annali: «Voci su di te 5/18»
+ok  livello 2, Annali: le voci sentite elencate
+ok  livello 2, Annali: le non sentite col riassunto
+ok  livello 2, Traguardi: console pulita []
+ok  nessun avviso di PHP (0)
+
+163 controlli, 19 non tornano

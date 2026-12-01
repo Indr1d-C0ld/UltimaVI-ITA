@@ -1,0 +1,12 @@
+Sito di prova di sito_r6 servito con php -S 127.0.0.1:8895 (router: privato/ e inc/ vietati), 9/10/2026 19:27.
+Tutte le pagine e le api: HTTP 200, nessun Warning/Notice/Fatal nel log di php ne' nelle risposte.
+  api.php_azione_esporta_formato_json            17990 byte
+  api.php_azione_statistiche                      6265 byte
+  api.php_azione_vivo                             3754 byte
+  diario.php                                     24129 byte
+  manuale.php                                    22561 byte
+  personaggi.php                                 26233 byte
+  statistiche.php                                27497 byte
+  traguardi.php                                  24948 byte
+esporta json, conteggi storia: oro_speso [('26', '2', 2, 800)] resurrezioni [('guaritore', '3', 1), ('guaritore', '4', 1)]
+statistiche: tendenze oro [880, 480, 80] | stat resurrezioni (quelle dell'Avatar) 0

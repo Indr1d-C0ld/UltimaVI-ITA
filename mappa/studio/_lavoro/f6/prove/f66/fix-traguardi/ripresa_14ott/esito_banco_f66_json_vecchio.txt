@@ -1,0 +1,23 @@
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+  sopra:  /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/fix-traguardi/prima/traguardi_nuovi.json
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f66/fix-traguardi/r2/neg/banco_cronista_rhra_7x7
+
+F6.6      dati_traguardi_botteghe        NON TORNA  (96 controlli, 0.2 s)
+    NO  socio_della_gilda: motore, gruppo, segreto, spoiler, categoria: ('SVM', 5, False, 1, 'economia', False, False) (atteso ('DOS+SVM', 1, False, 1, 'economia', False, False))
+    NO  socio_della_gilda: la condizione: {'tipo': 'tutte', 'di': [{'tipo': 'flag', 'npc': 115, 'bit': 7}, {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 115, 'min': 1}]} (atteso {'tipo': 'flag', 'npc': 115, 'bit': 7})
+    NO  socio_della_gilda: gli altri traguardi con la stessa condizione: [] (atteso ['collega_di_gilda'])
+F6.6      controllore_dei_traguardi      OK  (1 controlli, 0.0 s)
+F6.6      botteghe_in_scummvm            OK  (24 controlli, 0.1 s)
+F6.6      botteghe_nel_dos               NON TORNA  (8 controlli, 0.1 s)
+    NO  socio_della_gilda sbloccato nell'originale, una riga: []
+
+storiche  0 prove su 0, 0 controlli su 0
+F6.1      0 prove su 0, 0 controlli su 0
+F6.2      0 prove su 0, 0 controlli su 0
+F6.3      0 prove su 0, 0 controlli su 0
+F6.3dos   0 prove su 0, 0 controlli su 0
+F6.4      0 prove su 0, 0 controlli su 0
+F6.5      0 prove su 0, 0 controlli su 0
+F6.6      2 prove su 4, 125 controlli su 129
+F6.7      0 prove su 0, 0 controlli su 0

@@ -1,0 +1,287 @@
+; Ephemerides - CONVERSE.A elemento 35, NPC 35
+; F3: "buy,sex" fissava sempre l'indice 0 (sestante): telescopio e sfera di cristallo
+;   delle tabelle L008-L010 non si potevano comprare. Ora "buy" elenca le tre merci e
+;   "sex"/"tele"/"crys,ball" scelgono l'indice 0/1/2 (30, 40, 50 monete, come in L008).
+; F6.5, la consegna della lente (mappa/studio/PROGETTO_F6.md par. 3.7 punto 1, decisione D31 a; la forma decisa
+;   nella F6.0b, par. 2.2 regola 2). Ephemerides cerca la Lente gargoyle (396) in tutta la compagnia con OBJINPARTY e
+;   la prendeva con GIVE dal portatore. Nell'originale GIVE non prende da una borsa: con la lente in una borsa il bit 7 (la
+;   promessa della copia concava) si accendeva, la lente restava al giocatore e lui non l'aveva (prova C2,
+;   mappa/studio/_lavoro/f6/prove_dos_f60.md par. 4). Ora, dopo la spiegazione, conta le lenti del portatore
+;   (OBJCOUNT, che scende nelle borse), toglie la lente con DELETE dal portatore (nell'originale anche da una borsa, anche
+;   annidata: prove A1-A5, par. 2), riconta, e solo se il conto e' sceso la crea nel proprio zaino con NEW e accende
+;   il bit 7. Il NEW serve: a L003 la rida' con GIVE dal proprio inventario, e il GIVE dell'originale non crea nulla (prove
+;   C1-C5). Il conto e non OBJINPARTY: vale anche se il mondo avesse piu' lenti. Se il conto non scende, niente NEW
+;   ne' bit: la sua frase dell'originale ("Quando mi porterete una spada di vetro...") e si torna alle domande. La
+;   variabile 5 e' libera (il listato usa 0, 1, 3, 4).
+    SIDENT 35 "Ephemerides"
+    SPREFIX
+    SLOOK "a solemn man, constantly dusting and polishing the items in his shop."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF 32 VAR d3:138 NE EVAL
+    JUMP L000
+    ENDIF
+    TEXT "The old man never turns away from his telescope. \"Shhh! Can't you see I'm busy?!\""
+    WAIT
+    TEXT "\n\n\"Whoever you are, come back in the morning.\""
+    WAIT
+    TEXT "\n\nThe old man adjusts the telescope, exclaims \"Aha!\" and starts scribbling on a scroll.\n"
+    BYE
+L000:
+    DECL 0 VAR
+    ASSIGN d3:48 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE d3:235 d3:7 FLAG LAND d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    JUMP L003
+    ENDIF
+L001:
+    TEXT "\"Ahem. Yes, what can I help you with, "
+    IF 16 VAR d3:1 EQ EVAL
+    TEXT "madam?\"\n"
+    ELSE
+    TEXT "sir?\"\n"
+    ENDIF
+L002:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Ephemerides.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L002
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I am an astronomer. More precisely, I calculate movements of the stars, phases of the @moons...\""
+    WAIT
+    TEXT "\n\n\"My field of specialization is @tidal predictions.\""
+    WAIT
+    TEXT "\n\n\"I also make various @glasswares and @instruments.\"\n"
+    JUMP L002
+    KEYWORDS "inst"
+    ANSWER
+    TEXT "\"Yes, @sextants mostly.\"\n"
+    JUMP L002
+    KEYWORDS "glas"
+    ANSWER
+    TEXT "\"Lenses and the like.\"\n"
+    JUMP L002
+    KEYWORDS "buy"
+    ANSWER
+    TEXT "\"I can sell you a @sextant, a @telescope or a @crystal ball.\"\n"
+    JUMP L002
+    KEYWORDS "sex"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L004
+    KEYWORDS "tele"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L004
+    KEYWORDS "crys,ball"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:2 EVAL
+    JUMP L004
+    KEYWORDS "tida,pred,fiel"
+    ANSWER
+    TEXT "\"Lord British has requested the publication of an almanac for use by the general populace.\""
+    WAIT
+    TEXT "\n\n\"It will contain high tides, low tides, ebb tides, flood tides, @spring tides, and @neap tides.\"\n"
+    JUMP L002
+    KEYWORDS "tide"
+    ANSWER
+    TEXT "\"Britannia's tides are a function of the two @moons, Felucca and Trammel, interacting with our world, Sosaria.\"\n"
+    JUMP L002
+    KEYWORDS "sosa,felu,tram,moon,sosa"
+    ANSWER
+    TEXT "\"I plan to publish a paper about how the world is flat, to dispel all this foolish talk to the contrary.\""
+    WAIT
+    TEXT "\n\n\"Afterwards, I will construct a model of how it all works: an @orrery.\"\n"
+    JUMP L002
+    KEYWORDS "orre"
+    ANSWER
+    TEXT "Pleased with your interest, Ephemerides shows you papers with plans for a clockwork model of the Sosarian system."
+    WAIT
+    TEXT "\n\n\"This, ahem, flat piece is Britannia. Each moon would exert a pull on the oceans thus, resulting in the tides.\""
+    WAIT
+    TEXT "\n\n\"You turn that little handle there to get it to go!\"*\n\nThe normally staid Ephemerides is practically giggling with glee.\n"
+    JUMP L002
+    KEYWORDS "roun"
+    ANSWER
+    TEXT "\"Absurd!\"\n"
+    JUMP L002
+    KEYWORDS "neap"
+    ANSWER
+    TEXT "\"Low and high tide marks are close together. The planets are in @quadrature.\"\n"
+    JUMP L002
+    KEYWORDS "quad"
+    ANSWER
+    TEXT "\"Angular separation of two celestial bodies (as measured from a third) being ninety degrees, of course. A very safe @tide.\"\n"
+    JUMP L002
+    KEYWORDS "spri"
+    ANSWER
+    TEXT "\"The opposite of a neap tide; the sun, earth and moons are all aligned.\""
+    WAIT
+    TEXT "\n\n\"Thus, lines of low and high tide are far apart.\""
+    WAIT
+    TEXT "\n\n\"Once I construct my @orrery, I'd be able to demonstrate the principles involved.\"\n"
+    JUMP L002
+    KEYWORDS "vort,lens,conc"
+    ANSWER
+    IF d3:235 d3:6 FLAG EVAL
+    TEXT "\"I hope the lens I made you will prove suitable.\"\n"
+    JUMP L002
+    ENDIF
+    IF d4:396 d3:0 OBJINPARTY d4:32769 EQ d3:235 d3:7 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"What sort of lens do you want?\"\n"
+    JUMP L002
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d4:396 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"When you bring me a glass @sword, I should be able to duplicate your lens for you.\"\n"
+    JUMP L002
+    ENDIF
+    TEXT "\"Ooooh, let me see it... That's a very interesting lens.\""
+    WAIT
+    TEXT "\n\n\"You need a concave copy of it? Let me think...\""
+    WAIT
+    TEXT "\n\n\"It would be very tricky to duplicate, being magical in nature, but I believe I might be able to do it.\""
+    WAIT
+    TEXT "\n\n\"The material and the nature of the enchantment appear similar to those involved in the making of glass swords.\""
+    WAIT
+    TEXT "\n\n\"If I could keep this to analyze while you go get me a glass sword, I'll try and make a copy for you.\""
+    WAIT
+    DECL 5 VAR
+    ASSIGN 0 VAR d4:396 OBJCOUNT EVAL
+    DELETE 0 VAR EVAL d4:396 EVAL d3:0 EVAL d3:1 EVAL
+    IF 0 VAR d4:396 OBJCOUNT 5 VAR GE EVAL
+    TEXT "\n\n\"When you bring me a glass @sword, I should be able to duplicate your lens for you.\"\n"
+    JUMP L002
+    ENDIF
+    NEW d3:235 EVAL d4:396 EVAL d3:0 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    TEXT "\n\nBefore you can protest, he pockets the lens. \"Let me know when you have the glass @sword.\"\n"
+    JUMP L002
+    KEYWORDS "swor"
+    ANSWER
+    IF d3:48 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:7 FLAG LAND d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    JUMP L003
+    ENDIF
+    TEXT "\"I once heard of a @master glassblower who could make glass swords...\"\n"
+    JUMP L002
+    KEYWORDS "mast"
+    ANSWER
+    TEXT "\"Minoc is the logical place to look. That town is filled with master craftsmen.\""
+    WAIT
+    TEXT "\n\n\"Why, I once heard of a man from Minoc who built a @flying machine!\"\n"
+    JUMP L002
+    KEYWORDS "fly,mach"
+    ANSWER
+    TEXT "\"Must have been a fairy tale, of course.\"\n"
+    JUMP L002
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye, $G. It was nice talking with you.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"That I cannot help you with.\"\n"
+    JUMP L002
+    ENDANSWER
+L003:
+    TEXT "\"Ah, you've brought me a glass sword! Let me just get your lens...\""
+    WAIT
+    TEXT "\n\nHe fumbles through his pockets."
+    WAIT
+    TEXT "\n\n\"Oh no! I seem to have lost the lens!\""
+    WAIT
+    TEXT "\n\n\"Just kidding... Here it is. Now I'll melt down the glass sword and try to cast a lens for you.\""
+    WAIT
+    TEXT "\n\nYou watch as he works, intently focused on his task. Finally he pronounces the job a success."
+    WAIT
+    TEXT "\n\n\"Here's your lens back, and the duplicate. There's no charge - the challenge of the task was reward enough.\""
+    WAIT
+    TEXT "\n\n\"I don't know what you need these lenses for, but I wish you luck!\"\n"
+    SETF d3:235 EVAL d3:6 EVAL
+    DELETE d3:48 d3:0 OBJINPARTY EVAL d3:48 EVAL d3:0 EVAL d3:1 EVAL
+    GIVE d4:396 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    NEW d3:1 EVAL d4:394 EVAL d3:0 EVAL d3:1 EVAL
+    JUMP L002
+L004:
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L007
+    ENDIF
+L005:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+L006:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#1. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L006
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L001
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L005
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+L007:
+    DECL 0 SVAR
+    ASSIGN d2@L010 4 VAR DATA EVAL
+    SETNAME 3 VAR EVAL
+    IF 3 VAR CANCARRY d3:88 d2@L008 4 VAR DATA WEIGHT ADD d2@L009 4 VAR DATA d3:1 WEIGHT LT EVAL
+    TEXT "$N looks at $Y. \"You haven't any room in your pack.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    IF 3 VAR d3:88 OBJCOUNT d2@L008 4 VAR DATA LT EVAL
+    TEXT "$N looks at $Y. \"`$0s cost more gold than you have.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d2@L008 4 VAR DATA EVAL
+    SETNAME 3 VAR EVAL
+    TEXT "$N looks at $Y. \"It'll cost you #0 gold for a $0. Do you want one?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "$N frowns at $Y, \"That was a good price.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDANSWER
+    KEYWORDS "y"
+    ANSWER
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d2@L008 4 VAR DATA EVAL
+    NEW 3 VAR EVAL d2@L009 4 VAR DATA EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "He hands $Y a $0."
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDANSWER
+L008:
+    DATA "\x1e\x00(\x002\x00"
+L009:
+    DATA "]\x00\x9a\x00\x9b\x00"
+L010:
+    DATA "sextant\x00telescope\x00crystal ball\x00"

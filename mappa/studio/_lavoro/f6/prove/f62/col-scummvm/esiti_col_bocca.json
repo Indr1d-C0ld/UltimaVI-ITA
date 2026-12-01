@@ -1,0 +1,356 @@
+{
+ "cronaca": {
+  "partita": 1,
+  "traguardi": [
+   "g_lingua",
+   "g_png_10",
+   "g_primi_passi",
+   "g_runa_1",
+   "permesso_onesto",
+   "sulla_bocca_di_tutti",
+   "vero_avatar"
+  ],
+  "righe": [
+   [
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    "quest",
+    "La missione dell'Avatar: Lord British ti ha riconosciuto dalle risposte sul Compendio e ti ha raccontato dell'invasione dei gargoyle. (già compiuto prima del diario)",
+    "missione_avatar/udienza"
+   ],
+   [
+    "quest",
+    "Le prime piste: Nystul ti ha chiesto di portare a Mariah, al Lycaeum, il libro in una lingua sconosciuta che Iolo ha trovato. (già compiuto prima del diario)",
+    "prime_piste/nystul"
+   ],
+   [
+    "quest",
+    "Le prime piste: Sir Geoffrey ti ha consigliato di andare a Cove, dove si curano i superstiti della spedizione al Santuario della Compassione. (già compiuto prima del diario)",
+    "prime_piste/geoffrey"
+   ],
+   [
+    "quest",
+    "Le prime piste: A Cove hai fatto visita ai feriti della spedizione. (già compiuto prima del diario)",
+    "prime_piste/feriti"
+   ],
+   [
+    "quest",
+    "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)",
+    "runa_compassione/runa"
+   ],
+   [
+    "quest",
+    "La Runa del Valore: Hai conosciuto Nomaan, l'armaiolo che vinse la runa al torneo. (già compiuto prima del diario)",
+    "runa_valore/nomaan"
+   ],
+   [
+    "quest",
+    "La Runa della Giustizia: Hai incontrato Lenora, Sindaco di Yew. (già compiuto prima del diario)",
+    "runa_giustizia/lenora"
+   ],
+   [
+    "quest",
+    "La Runa della Giustizia: Hai parlato con Boskin, il ladro della runa. (già compiuto prima del diario)",
+    "runa_giustizia/ladro"
+   ],
+   [
+    "quest",
+    "La Runa della Spiritualità: Hai conosciuto Marney, la figlia di Quenton. (già compiuto prima del diario)",
+    "runa_spiritualita/marney"
+   ],
+   [
+    "quest",
+    "Un libro in una lingua sconosciuta: Hai superato la prova di magia di Mariah. (già compiuto prima del diario)",
+    "libro_profezie/esame"
+   ],
+   [
+    "quest",
+    "Un libro in una lingua sconosciuta: Mariah ha riconosciuto la scrittura: è il Libro delle Profezie. (già compiuto prima del diario)",
+    "libro_profezie/prima_lettura"
+   ],
+   [
+    "quest",
+    "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle. (già compiuto prima del diario)",
+    "terra_gargoyle/lingua"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Il vero Avatar (già compiuto prima del diario).",
+    "vero_avatar"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Con il permesso della mamma (già compiuto prima del diario).",
+    "permesso_onesto"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Parlare con il nemico (già compiuto prima del diario).",
+    "g_lingua"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Volti nuovi (già compiuto prima del diario).",
+    "g_png_10"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+    "g_runa_1"
+   ],
+   [
+    "reazione",
+    "Lord British sa che parli la lingua dei gargoyle.",
+    "R02"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Sulla bocca di tutti.",
+    "sulla_bocca_di_tutti"
+   ],
+   [
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    "resoconto",
+    "Resoconto della sessione: 1 min, 2 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "reazioni": [
+   "R01",
+   "R04",
+   "R07",
+   "R08",
+   "R09",
+   "R11",
+   "R12",
+   "R13",
+   "R14",
+   "R15",
+   "R16",
+   "R17",
+   "R31",
+   "R32",
+   "R02"
+  ]
+ },
+ "api_reazioni": {
+  "partita": 1,
+  "reazioni": [
+   {
+    "id": "R02",
+    "evento": 21,
+    "reale": "2026-10-09T00:54:50Z",
+    "gioco": "7-04-0161 09:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R01",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R04",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R07",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R08",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R09",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R11",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R12",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R13",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R14",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R15",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R16",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R17",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R31",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   },
+   {
+    "id": "R32",
+    "evento": null,
+    "reale": null,
+    "gioco": null,
+    "x": null,
+    "y": null,
+    "z": null
+   }
+  ]
+ },
+ "api_stat_reazioni": [
+  "R01",
+  "R04",
+  "R07",
+  "R08",
+  "R09",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R31",
+  "R32",
+  "R02"
+ ],
+ "annali_0": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n15/186\nConversazioni\n1\n9 s a parlare\nDomande\n1\nParole chieste\n1\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nla parlate\nVoci su di te\n15/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nLord British\n1 volta · 1 parola\nLe voci su di te\nLord British ti ha parlato delle otto rune ritrovate.\nLord British ti ha parlato della lingua dei gargoyle.\nGeoffrey ti ha parlato della tua meditazione all'altare della Compassione.\nNystul ti ha parlato del libro che hai portato a Mariah.\nMariah ti ha parlato della lingua dei gargoyle.\nAnya ti ha parlato della runa che Ariana ti ha prestato.\nCullen ti ha parlato di Sherry, la topolina che viaggia con te.\nNomaan ti ha parlato della Runa del Valore.\nLenora ti ha parlato della Runa della Giustizia.\nBoskin ti ha parlato della runa trovata sotto la pianta.\nGwenno ti ha parlato della gilda degli artigiani.\nConor ti ha parlato di ciò che hai detto di lui a Lord Antonio.\nMarney ti ha parlato della runa nascosta da suo padre.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\nGertan ti ha parlato della tua meditazione all'altare della Compassione.\n\nAltre 3 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 171 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+ "console_annali_0": [],
+ "traguardi_0": [
+  "traguardo sbloccato cartiglio ultimo | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. Sbloccato il 09/10/2026 02:54 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Incontri"
+ ],
+ "diario_0": [
+  {
+   "testo": "Lord British sa che parli la lingua dei gargoyle.",
+   "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+   "chiave": [
+    "Lord British index.php?png=5#0/6/307/352"
+   ],
+   "icona": "Voci"
+  }
+ ],
+ "scheda_39_0": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_39_0": [],
+ "scheda_124_0": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione\nSi solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_124_0": [],
+ "scheda_15_0": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_15_0": [],
+ "scheda_5_0": "Ti ha parlato di…\nDelle otto rune ritrovate\n\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+ "console_scheda_5_0": [],
+ "annali_2": "la storia\n: ciò che resta dopo i caricamenti\n\nAbitanti conosciuti\n15/186\nConversazioni\n1\n9 s a parlare\nDomande\n1\nParole chieste\n1\n1 parola diversa\nTesti letti\n0/128\nlibri, pergamene, cartelli, lapidi\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nla parlate\nVoci su di te\n15/18\nchi ti ha parlato delle tue imprese\nLe persone con cui parlate di più\nMostra i numeri\n\nI dieci interlocutori più frequenti, con le parole chiave chieste a ognuno.\n\nLord British\n1 volta · 1 parola\nLe voci su di te\nLord British ti ha parlato delle otto rune ritrovate.\nLord British ti ha parlato della lingua dei gargoyle.\nGeoffrey ti ha parlato della tua meditazione all'altare della Compassione.\nNystul ti ha parlato del libro che hai portato a Mariah.\nMariah ti ha parlato della lingua dei gargoyle.\nAnya ti ha parlato della runa che Ariana ti ha prestato.\nCullen ti ha parlato di Sherry, la topolina che viaggia con te.\nNomaan ti ha parlato della Runa del Valore.\nLenora ti ha parlato della Runa della Giustizia.\nBoskin ti ha parlato della runa trovata sotto la pianta.\nGwenno ti ha parlato della gilda degli artigiani.\nConor ti ha parlato di ciò che hai detto di lui a Lord Antonio.\nMarney ti ha parlato della runa nascosta da suo padre.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\nGertan ti ha parlato della tua meditazione all'altare della Compassione.\n\nAncora da sentire:\n\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nIl muro dei ritratti\n\nSpenti, i 171 abitanti non ancora conosciuti.\n\nI testi letti\n\nNessun testo letto, per ora.\n\nRestano 128 testi da leggere nel mondo.",
+ "console_annali_2": [],
+ "traguardi_2": [
+  "traguardo sbloccato cartiglio ultimo | Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. Sbloccato il 09/10/2026 02:54 7-04-0161 09:00 in Britannia: 4 luglio 161, ore 9:00 Incontri"
+ ],
+ "diario_2": [
+  {
+   "testo": "Lord British sa che parli la lingua dei gargoyle.",
+   "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+   "chiave": [
+    "Lord British index.php?png=5#0/6/307/352"
+   ],
+   "icona": "Voci"
+  }
+ ],
+ "scheda_39_2": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_39_2": [],
+ "scheda_124_2": "Ti ha parlato di…\nDella tua meditazione all'altare della Compassione\nSi solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_124_2": [],
+ "scheda_15_2": "Ti ha parlato di…\nDella runa che Ariana ti ha prestato\n\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+ "console_scheda_15_2": [],
+ "scheda_5_2": "Ti ha parlato di…\nDelle otto rune ritrovate\n\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"\nDella lingua dei gargoyle · il 4 luglio 161, ore 9:00\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+ "console_scheda_5_2": []
+}

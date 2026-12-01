@@ -1,0 +1,43 @@
+ok    1 primo backup: uscita 0
+ok    1 esclusi: .o .a .deps binario __pycache__ e build/ul6 tranne SAVEGAME e CONFIG.U6
+ok    1 tenuti: sorgenti, dati, SAVEGAME, CONFIG.U6, le schermate di build/
+ok    1 collegamenti simbolici copiati come collegamenti (stesso bersaglio)
+ok    1 nessun collegamento seguito: il file fuori non e' nell'istantanea
+ok    1 cronaca.sqlite (fidato) copiata con l'API: 7 righe
+ok    1 il .sqlite della campagna copiato con l'API: 5 righe
+ok    1 un .sqlite rotto delle prove copiato come byte, con un avviso
+ok    1 appunti/: database e ritratto copiati come byte, 0600
+ok    1 appunti/: collegamenti e FIFO saltati, con avviso
+ok    1 salvataggi e configurazione di ScummVM
+ok    1 cartella del backup 0700
+ok    1 MANIFESTO.md5 riletto senza differenze
+ok    1 il manifesto si controlla anche con md5sum -c
+ok    1 ULTIMO_ESITO dice ok con gli avvisi
+ok    2 secondo backup: uscita 0, a video solo gli avvisi
+ok    2 file uguali collegati alla notte prima (rsync --link-dest)
+ok    2 un file cambiato ha una copia nuova
+ok    2 database uguali (API e byte) collegati alla notte prima
+ok    2 il manifesto riprende gli md5 dei file collegati
+ok    3 appunti.sqlite bloccato da uno scrittore: si aspetta e si copia dopo il COMMIT (5 righe)
+ok    3 cronaca.sqlite cambiata: copia nuova con 10 righe
+ok    3b SIGTERM a meta': uscita 1, istantanea .incompleta, il registro lo dice
+ok    3b il backup dopo riesce e toglie la .incompleta
+ok    4 un altro backup in corso: uscita 3
+ok    5 spazio insufficiente: uscita 4, nessuna istantanea nuova
+ok    6 sorgente mancante: uscita 1, una .incompleta, ULTIMO_ESITO dice ERRORE
+ok    6 il backup riuscito dopo toglie la .incompleta e quella interrotta
+ok    7 da_tenere: le 14 giornaliere (la prima di ogni giorno), l'ultima di 8 settimane, la piu' recente
+ok    7 da_tenere: con un giorno solo resta quello
+ok    7 la rotazione toglie le vecchie (anche con cartelle senza scrittura) e tiene le regole
+ok    8 il ripristino rifiuta una cartella che esiste
+ok    8 il ripristino rifiuta una cartella dentro il backup
+ok    8 il ripristino rifiuta una cartella dentro il progetto
+ok    8 ripristino in una cartella nuova, riletto contro il manifesto
+ok    8 il ripristino e' una copia vera, non collegata all'istantanea
+ok    8 i collegamenti restano collegamenti
+ok    8 confronto con gli originali: nessun errore
+ok    8 un originale cambiato dopo il backup non e' un errore
+ok    8 un file del ripristino diverso da un originale fermo e' un errore
+ok    8 --solo privato
+
+41 prove, 41 superate, 0 fallite

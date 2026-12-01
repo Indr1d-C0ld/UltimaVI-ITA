@@ -1,0 +1,12 @@
+{
+ "descrizione": "F6.2, le soglie del karma: alle 9 nella sala del trono, karma 29, Lord British e Geoffrey con il bit 3 gia' acceso (R03 e R06 gia' dette)",
+ "per": ["F6.2 (D14 a): il bit si rispegne a 50 per Lord British (R03) e a 30 per Geoffrey (R06), non sotto"],
+ "note": "Lord British 0x89 (bit 0, 3, 7) e Geoffrey 0x89, la chiave all'Avatar. Atteso dopo un colloquio con ciascuno: karma 29, tutti e due restano 0x89; karma 30, Geoffrey 0x81 e Lord British 0x89; karma 50, tutti e due 0x81. Nessuna reazione (con 29 e 30 il bit acceso tiene ferme R03 e R06).",
+ "ora": "09:00",
+ "karma": 29,
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Lord British": "0x89", "Geoffrey": "0x89"},
+ "png": [{"attore": "Lord British"}, {"attore": "Geoffrey"}, {"attore": "Nystul"}, {"attore": "Chuckles"}],
+ "oggetti": [{"obj": 64, "qualita": 1, "a": "Avatar", "dove": "zaino"}],
+ "prova": {"schermate": []}
+}

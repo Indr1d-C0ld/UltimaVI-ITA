@@ -1,0 +1,84 @@
+19 Lazeena
+   bit 0 <- src/converse/A019_Lazeena.u6s:19 SETF
+123 Artegal
+126 Sasha
+   bit 0 <- src/converse/B027_Sasha.u6s:14 SETF
+172 Fabbricante (Goodscrafter)
+   bit 0 <- src/converse/B073_Goodscrafter.u6s:21 FLAG; src/converse/B073_Goodscrafter.u6s:30 SETF
+173 Guaritore (Healer)
+   bit 0 <- src/converse/B074_Healer.u6s:33 FLAG; src/converse/B074_Healer.u6s:43 SETF; src/converse/B074_Healer.u6s:62 SETF
+   bit 2 <- src/converse/B074_Healer.u6s:190 FLAG; src/converse/B074_Healer.u6s:218 SETF
+174 Armaiolo (Weaponsmith)
+   bit 0 <- src/converse/B075_Weaponsmith.u6s:20 FLAG; src/converse/B075_Weaponsmith.u6s:28 SETF
+   bit 2 <- src/converse/B075_Weaponsmith.u6s:55 FLAG; src/converse/B075_Weaponsmith.u6s:197 SETF
+   bit 3 <- src/converse/B075_Weaponsmith.u6s:63 FLAG; src/converse/B075_Weaponsmith.u6s:241 SETF
+175 Cuoco (Foodmaker)
+   bit 0 <- src/converse/B076_Foodmaker.u6s:27 FLAG; src/converse/B076_Foodmaker.u6s:80 FLAG; src/converse/B076_Foodmaker.u6s:140 SETF; src/converse/B076_Foodmaker.u6s:152 SETF
+47 Heftimus
+   bit 0 <- src/converse/A047_Heftimus.u6s:35 SETF
+189 statua di Mondain
+   bit 0 <- src/converse/B090_Mondain.u6s:7 FLAG; src/converse/B090_Mondain.u6s:99 FLAG; src/converse/B090_Mondain.u6s:114 SETF
+190 statua di Minax
+   bit 0 <- src/converse/B091_Minax.u6s:6 FLAG; src/converse/B091_Minax.u6s:98 FLAG; src/converse/B091_Minax.u6s:113 SETF
+191 statua di Exodus
+   bit 0 <- src/converse/B092_Exodus.u6s:6 FLAG; src/converse/B092_Exodus.u6s:96 FLAG; src/converse/B092_Exodus.u6s:111 SETF
+accessi con il PNG in una variabile:
+   src/converse/A004_Iolo.u6s:201 CLEARF 0 VAR EVAL 3 VAR EVAL
+   src/converse/A004_Iolo.u6s:203 SETF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:224 CLEARF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:226 SETF 0 VAR EVAL 3 VAR EVAL
+catalogo.json:
+   Lazeena bit 0 <- catalogo.json:traguardi/volti_di_britain/di
+   Heftimus bit 0 <- catalogo.json:traguardi/jhelom/di
+   Sasha bit 0 <- catalogo.json:quest/prime_piste/feriti
+   Fabbricante (Goodscrafter) bit 0 <- catalogo.json:traguardi/senza_nome/di
+   Guaritore (Healer) bit 0 <- catalogo.json:traguardi/senza_nome/di
+   Guaritore (Healer) bit 2 <- catalogo.json:traguardi/terza_pozione
+   Armaiolo (Weaponsmith) bit 0 <- catalogo.json:traguardi/senza_nome/di
+   Armaiolo (Weaponsmith) bit 2 <- catalogo.json:traguardi/boomerang
+   Armaiolo (Weaponsmith) bit 3 <- catalogo.json:traguardi/zu_ylem
+   Cuoco (Foodmaker) bit 0 <- catalogo.json:traguardi/carne_misteriosa; catalogo.json:traguardi/senza_nome/di
+   statua di Mondain bit 0 <- catalogo.json:quest/sacra_missione/controllo; catalogo.json:traguardi/vecchi_nemici/di
+   statua di Minax bit 0 <- catalogo.json:quest/sacra_missione/passione; catalogo.json:traguardi/vecchi_nemici/di
+   statua di Exodus bit 0 <- catalogo.json:quest/sacra_missione/diligenza; catalogo.json:traguardi/vecchi_nemici/di
+traguardi_nuovi.json:
+traguardi_generali.json:
+indizi.json:
+reazioni.json:
+album.json: {'Lazeena': [0], 'Heftimus': [0], 'Artegal': [], 'Sasha': [0], 'Fabbricante (Goodscrafter)': [0], 'Guaritore (Healer)': [0, 2], 'Armaiolo (Weaponsmith)': [0, 2, 3], 'Cuoco (Foodmaker)': [0], 'statua di Mondain': [0], 'statua di Minax': [0], 'statua di Exodus': [0]}
+motore:
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:251 function altcode_242_set_actor_talk_flag()
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:260 local value = Actor.get_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:273 Actor.set_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:275 Actor.clear_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:367 [242]=altcode_242_set_actor_talk_flag,
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2543 --if (objlist_talk_flags[5] & 0x80) == 0 then
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:7 Actor.set_talk_flag(obj, 7)
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:64 talk_flags(0), obj_flags(0), body_armor_class(0), readied_armor_class(0),
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1380 uint8 Actor::get_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1384 return (talk_flags >> bitflag) & 1;
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1389 void Actor::set_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1392 talk_flags = talk_flags | (1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1398 void Actor::clear_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1401 talk_flags = talk_flags & ~(1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1803 print_b(LEVEL_INFORMATIONAL, actor->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:286 actors[i]->talk_flags = objlist->read1();
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:488 objlist->write1(actors[i]->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:780 actor->talk_flags = 0;
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:597 cnpc->set_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:604 cnpc->clear_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1015 if (cnpc && (cnpc->get_talk_flags() & (1 << v[1])))
+   C++ scummvm-it/engines/ultima/nuvie/misc/live_state.cpp:310 json += Common::String::format("%02x", a ? a->get_talk_flags() : 0);
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1784 actor->set_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1801 lua_pushboolean(L, actor->get_flag((uint8)lua_tointeger(L, 2)));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1818 actor->clear_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1196 if ((lord_british->get_talk_flags() & U6_LORD_BRITISH_ORB_CHECK_FLAG) == 0) {
+
+=== i bit prenotati da questo lavoro: chi altro li usa (fuori dai listati A019_Lazeena, B024_Artegal, B027_Sasha, B073_Goodscrafter, B074_Healer, B075_Weaponsmith, B076_Foodmaker, A047_Heftimus)
+  Lazeena                      bit 1: LIBERO   (nei listati di questo lavoro: 0 accessi)
+  Artegal                      bit 0: LIBERO   (nei listati di questo lavoro: 0 accessi)
+  Artegal                      bit 1: LIBERO   (nei listati di questo lavoro: 0 accessi)
+  Fabbricante (Goodscrafter)   bit 1: LIBERO   (nei listati di questo lavoro: 0 accessi)
+  Heftimus                     bit 1: LIBERO   (nei listati di questo lavoro: 0 accessi)
+Lua/C++ che toccano talk flag (vanno letti a mano): 26 righe
+ESITO: tutti liberi

@@ -1,0 +1,22 @@
+Correzione F6.1 dei dialoghi dopo il collaudo (8/10/2026, notte). Materiale privato come il resto di prove/.
+
+Difetti corretti (mod/converse e traduzione/dialoghi.po):
+  - A013_Ariana: l'invito dopo il «si'» («Venite ad ascoltarmi!»), il ricordo della promessa dopo la scena
+    («...ora che sono un po' piu' grande.») e il riprestito della runa («Non dimenticate di riportarmela...»)
+    non finiscono piu' con una domanda: il ciclo L001 e' un ASK libero e un «si'» cadeva su «*».
+  - A026_Tiberius e A011_Kenneth: con il bit 1 di Matt (dopo la scena) «matt/sordo/udito» portano a L110, una
+    riga sola senza bit, invece di rimandare dai bardi o da Ariana.
+
+Strumenti
+  po_fix.py        rifa' dialoghi.po come `u6it.py extract` (solo quel catalogo) e traduce le 5 voci nuove;
+                   --progetto scrive solo se cambiano quelle voci e spariscono le 3 vecchie di Ariana
+  interp_fix.sh    i percorsi di ../dialoghi/interp_f61.sh piu' quelli della correzione (interp/correzione.txt)
+  svm_fix.sh       ../col-scummvm/svm.sh con display :91, scratch fix-dialoghi/svm e il gioco copiato da $BUILD
+
+Prove nel gioco (schermate/, salvataggi/: SAVEGAME riscritti dall'originale, vivo.json di ScummVM)
+  scenari/fixd_coraggio.json        Ariana 0x01, Anya 0x0f, 10:50 al Conservatorio: «s», «si», «papa»
+  scenari/fixd_conservatorio.json   dopo la scena (Matt 0x03, Anya 0x3f, Ariana 0x57): Kenneth «matt», «sordo»,
+                                    «udito»; Ariana «papa», «runa», «s»
+  banco matt_scena                  scena con la promessa, Anya grazie, Tiberius a cena «sordo», «udito», «matt»
+
+prima/ = i quattro file com'erano prima della correzione.

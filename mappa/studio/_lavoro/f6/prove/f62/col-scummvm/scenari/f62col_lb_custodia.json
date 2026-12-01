@@ -1,0 +1,86 @@
+{
+ "descrizione": "R01 coi bit della custodia, Lord British gia' incontrato (0x81) e la chiave all'Avatar: cinque rune all'Avatar, la Compassione ad Ariana (bit 6), il Sacrificio a Selganor (bit 6), l'Onore a Whitsaber (bit 4)",
+ "per": [
+  "F6.2, collaudo ScummVM (P-R5): il ramo «in custodia» di R01 (mod/converse/A005_Lord_British.u6s:113-120) nel gioco"
+ ],
+ "note": "Da lb_rune_custodia del banco, con Lord British 0x81 e la chiave 64/1 all'Avatar come f62_corte (senza, la prima visita e' il Compendio o la chiave smarrita, che saltano le reazioni).",
+ "ora": "09:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Lord British"
+  },
+  {
+   "attore": "Geoffrey"
+  },
+  {
+   "attore": "Nystul"
+  },
+  {
+   "attore": "Chuckles"
+  }
+ ],
+ "bit": {
+  "Ariana": [
+   0,
+   6
+  ],
+  "Selganor": [
+   0,
+   6
+  ],
+  "Whitsaber": [
+   0,
+   4
+  ]
+ },
+ "rune": {
+  "a": "Avatar",
+  "dove": "zaino",
+  "uniche": true,
+  "quali": [
+   242,
+   244,
+   245,
+   248,
+   249
+  ]
+ },
+ "oggetti": [
+  {
+   "obj": 247,
+   "a": "Whitsaber",
+   "dove": "zaino",
+   "unico": true
+  },
+  {
+   "obj": 64,
+   "qualita": 1,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_avatar",
+    "tasti": [
+     "F1",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "flag": {
+  "Lord British": "0x81"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "descrizione": "Peer alle 10, fermo (lavoro 0x8a) al posto dell'agenda; l'Avatar con 300 monete; Peer porta i suoi quattro atti 149/3, 149/4, 149/130, 149/131 (cosi' nel pacchetto)",
+ "per": [
+  "F6.5, verifica della correzione della D52 (a) sui maestri d'ascia: GIVE 149 con la qualita' presa da una tabella (mod/converse/A053_Peer.u6s:180, L011 = 3, 4, 130, 131)"
+ ],
+ "note": "Si compra prima una scialuppa (skif, qualita' 130): col motore di prima Nuvie toglie a Peer il primo atto (149/3, una nave), col motore corretto il 149/130.",
+ "ora": "10:00",
+ "compagnia": {"pos": [159, 875, 0], "formazione": [[0, 0], [-1, 0], [0, -1], [-1, -1]]},
+ "png": [{"attore": "Peer", "lavoro": 138}],
+ "monete": [{"a": "Avatar", "quantita": 300, "dove": "zaino"}]
+}

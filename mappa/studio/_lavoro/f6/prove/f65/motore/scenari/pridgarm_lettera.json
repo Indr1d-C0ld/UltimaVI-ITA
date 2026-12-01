@@ -1,0 +1,55 @@
+{
+ "descrizione": "Pridgarm (61) a Yew alle 10, senza la chiave prestata; nello zaino dell'Avatar la pergamena 152/46/121; Pridgarm porta la chiave 64/14 e poi la sua 64/11",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY 152/121 e DELETE 152/121 della lettera, GIVE 64/11 da Pridgarm (src/converse/A061_Pridgarm.u6s:102-120)"
+ ],
+ "note": "La 152/46 e' una pergamena del castello di Britannia (tolta dal mondo); la 152/121, la lettera, nel mondo non c'e'. La 64/14 (una chiave del castello) e' messa a Pridgarm prima della sua 64/11, cosi' il GIVE di Nuvie senza qualita' prenderebbe la 14.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   234,
+   184,
+   0
+  ]
+ },
+ "bit": {
+  "Pridgarm": [
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Pridgarm"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 14,
+   "unico": true,
+   "a": "Pridgarm",
+   "dove": "zaino"
+  },
+  {
+   "obj": 64,
+   "qualita": 11,
+   "unico": true,
+   "a": "Pridgarm",
+   "dove": "zaino"
+  },
+  {
+   "obj": 152,
+   "qualita": 46,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 152,
+   "qualita": 121,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

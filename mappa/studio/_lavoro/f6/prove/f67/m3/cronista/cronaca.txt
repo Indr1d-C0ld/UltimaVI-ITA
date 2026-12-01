@@ -1,0 +1,10 @@
+   1 p1 7-04-0161 20:00 partita   rif=None  Comincia il diario di Sir Thomas.
+   2 p1 7-04-0161 20:00 sessione  rif=None  Riprendi il viaggio (ScummVM).
+   3 p1 7-04-0161 20:00 traguardo rif=g_primi_passi Traguardo sbloccato: Il ritorno.
+   4 p1 7-04-0161 20:00 traguardo rif=le_tre_del_mattino Traguardo sbloccato: Le tre del mattino (già compiuto prima del diario).
+   5 p1 7-05-0161 04:00 traguardo rif=accampamento Traguardo sbloccato: Sotto le stelle.
+   6 p1 7-05-0161 04:32 canto     rif=4     Al bivacco Iolo canta: «Ecco "Sotto le stelle" / per tutti quanti! / avanti, avanti!»
+   7 p1 7-05-0161 20:00 sessione  rif=None  Chiudi il gioco dopo 1 min.
+   8 p1 7-05-0161 20:00 resoconto rif=sessione:1 Resoconto della sessione: 1 min, 1 giorno in Britannia, 2 traguardi.
+memoria 0 canto_seq 1
+memoria 1 canto {"attesa": [], "cantate": ["traguardo:accampamento"], "modelli": ["T3"], "attiva": null, "cantata": 1}

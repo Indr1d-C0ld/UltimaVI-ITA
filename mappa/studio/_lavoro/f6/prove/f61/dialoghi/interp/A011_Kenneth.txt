@@ -1,0 +1,20 @@
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11) - modificato, 2158 byte di listato
+mondi provati (9, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 3 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 3 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 3 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 3 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 3 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 3 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 3 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 6 stati
+  bit_15_2       compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:2, karma 75, lavoro 144 (lavora); 6 stati
+
+Bit di dialogo
+  riga   15  SETF Kenneth (11) bit 0
+             tutti i mondi; es. --risposte (subito)
+  riga  109  SETF Anya (15) bit 3
+             bit_altri, bit_15_2; es. --risposte matt
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

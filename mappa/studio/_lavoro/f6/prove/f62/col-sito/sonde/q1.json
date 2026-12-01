@@ -1,0 +1,14 @@
+[
+ {"spoiler": 0, "url": "/diario.php", "attesa": "document.getElementById('cronaca') && document.getElementById('cronaca').children.length>0", "tempo": 40,
+  "js": "(function(){var c=document.getElementById('cronaca');return {n:c.children.length, primi:[].slice.call(c.children,0,4).map(function(x){return x.className+' | '+x.innerText.replace(/\\s+/g,' ').slice(0,250)}), reaz:[].map.call(c.querySelectorAll('[class*=reazione]'),function(x){return x.className+' | '+x.innerText.replace(/\\s+/g,' ')})};})()", "foto": "diario0.png"},
+ {"spoiler": 0, "url": "/personaggi.php#png=5", "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Lord British'", "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];return s?s.innerText:null;})()"},
+ {"spoiler": 0, "url": "/personaggi.php#png=7", "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Geoffrey'", "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];return s?s.innerText:null;})()"},
+ {"spoiler": 0, "url": "/personaggi.php#png=39", "attesa": "document.getElementById('scheda-nome') && /Aganar/.test(document.getElementById('scheda-nome').textContent)", "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];return s?s.innerText:null;})()"},
+ {"spoiler": 2, "url": "/personaggi.php#png=15", "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Anya'", "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];return s?s.innerText:null;})()"},
+ {"spoiler": 0, "url": "/statistiche.php#riquadro-sapere", "attesa": "(function(){var d=document.getElementById('riquadro-sapere');return d&&/Abitanti conosciuti/.test(d.innerText);})()", "pausa": 2,
+  "js": "(function(){var d=document.getElementById('riquadro-sapere');var t=d.innerText;var i=t.indexOf('Le voci su di te');return t.slice(i,i+900);})()"}
+]

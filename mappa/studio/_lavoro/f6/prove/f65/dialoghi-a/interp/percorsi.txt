@@ -1,0 +1,952 @@
+######## motore dos
+### Sandy: l'uovo nello zaino di Dupre, nella borsa, in due posti (prende al portatore che OBJINPARTY trova), senza
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 2:417, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Dupre perde 1 uovo di drago (417)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 2:417 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Dupre perde 1 uovo di drago (417) (da una borsa)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/s1.json
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 75:417, bit 75:2, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."
+
+> pie
+  117  "Truly it shall be a magnificent desert!"
+
+> map
+   59  "Well, first, there is one in Serpent's Hold. I cannot recall her name, but she has a piece of the map with her."
+       
+       "Second, there is one on Dagger Isle. A hermit."
+       
+       "Third, I know of a pirate at Empath Abbey, or thereabouts. Nathaniel Moorehead was his name."
+       
+       "The @fourth... but then maybe I've said too much already."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 1:417,2:417 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Avatar perde 1 uovo di drago (417)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Avatar -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."
+
+> pie
+  120  "I could do you a @favor if you did one for me first."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0
+### Ephemerides: la lente nella borsa, poi la spada di vetro (L003: la lente torna col GIVE dal suo zaino)
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, oggetti 1:48,2:396 in borsa, karma 75, lavoro 143 (gironzola), motore originale
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ahem. Yes, what can I help you with, sir?"
+
+> lens
+  146  "Ooooh, let me see it... That's a very interesting lens."
+       
+       "You need a concave copy of it? Let me think..."
+       
+       "It would be very tricky to duplicate, being magical in nature, but I believe I might be able to do it."
+       
+       "The material and the nature of the enchantment appear similar to those involved in the making of glass swords."
+       
+       "If I could keep this to analyze while you go get me a glass sword, I'll try and make a copy for you."
+  158    - Dupre perde 1 Lente gargoyle (396) (da una borsa)
+  163    + Ephemerides riceve 1 Lente gargoyle (396)
+  164    SETF Ephemerides (35) bit 7
+  165  Before you can protest, he pockets the lens. "Let me know when you have the glass @sword."
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0; bit Ephemerides (35) 7
+inventari: Dupre -1 Lente gargoyle (396); Ephemerides +1 Lente gargoyle (396)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/e1.json
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, oggetti 1:48,35:396, bit 35:7, karma 75, lavoro 144 (lavora), motore originale
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ah, you've brought me a glass sword! Let me just get your lens..."
+       
+       He fumbles through his pockets.
+       
+       "Oh no! I seem to have lost the lens!"
+       
+       "Just kidding... Here it is. Now I'll melt down the glass sword and try to cast a lens for you."
+       
+       You watch as he works, intently focused on his task. Finally he pronounces the job a success.
+       
+       "Here's your lens back, and the duplicate. There's no charge - the challenge of the task was reward enough."
+       
+       "I don't know what you need these lenses for, but I wish you luck!"
+  207    SETF Ephemerides (35) bit 6
+  208    - Avatar perde 1 spada di vetro (48)
+  209    GIVE Lente gargoyle (396) da Ephemerides a Avatar
+  209    - Ephemerides perde 1 Lente gargoyle (396)
+  210    + Avatar riceve 1 Lente di Britannia (394)
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0; bit Ephemerides (35) 6+7
+inventari: Avatar -1 spada di vetro (48); Avatar +1 Lente di Britannia (394); Avatar +1 Lente gargoyle (396); Ephemerides -1 Lente gargoyle (396)
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, karma 75, lavoro 143 (gironzola), motore originale
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ahem. Yes, what can I help you with, sir?"
+
+> lens
+  137  "What sort of lens do you want?"
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0
+### Pridgarm: la 64/11 nella borsa; con la 64/13 nello zaino prima; senza
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, oggetti 2:64.11 in borsa, bit 61:2, karma 75, lavoro 144 (lavora), motore originale
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   41  "Much obliged," the taciturn jailer says as he takes the key.
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+   44    [BYE]
+
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, oggetti 2:64.13,2:64.11 in borsa, bit 61:2, karma 75, lavoro 144 (lavora), motore originale
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   41  "Much obliged," the taciturn jailer says as he takes the key.
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+   44    [BYE]
+
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, bit 61:2, karma 75, lavoro 144 (lavora), motore originale
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   34  "Well, where is it?"
+
+> boh
+   47  "Well, that does me no good."
+       
+       "Need it here."
+       
+       Without another word, the jailer returns to his carving.
+   52    [BYE]
+
+In tutto: karma +0
+### Homer: il mantello nella borsa (karma +10 una volta, poi il congedo), senza
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, oggetti 2:81 in borsa, bit 116:5, karma 75, lavoro 144 (lavora), motore originale
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+  167  "Have you found the storm cloak yet?" 
+
+> y
+  176  "Then hand it over and we're even." His eyes gleam with greedy anticipation.
+       
+       Do you give him the cloak? 
+
+> y
+  200    - Dupre perde 1 mantello di tempesta (81) (da una borsa)
+  205    + Homer riceve 1 mantello di tempesta (81)
+  206    karma +10
+  207    SETF Homer (116) bit 4
+  208  He takes the cloak from you. "Thanks for keeping your word. There's not many that does, these days..."
+  209    [BYE]
+
+In tutto: karma +10; bit Homer (116) 4+5
+inventari: Dupre -1 mantello di tempesta (81); Homer +1 mantello di tempesta (81)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/h1.json
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, oggetti 116:81, bit 116:4+5, karma 85, lavoro 144 (lavora), motore originale
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+   25  "You served your purpose by bringing me the cloak... Now I have no further need of you."
+       
+       "I have big plans now, and no time to waste talking."
+   28    [BYE]
+
+In tutto: karma +0; bit Homer (116) 4+5
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, bit 116:5, karma 75, lavoro 144 (lavora), motore originale
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+  167  "Have you found the storm cloak yet?" 
+
+> y
+  176  "Then hand it over and we're even." His eyes gleam with greedy anticipation.
+       
+       Do you give him the cloak? 
+
+> y
+  195  You have no storm cloak to give him.
+  196    [BYE]
+
+In tutto: karma +0; bit Homer (116) 5
+### Morchella: lo scudo nella borsa (il pezzo di mappa a Dupre), poi di nuovo; senza
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, oggetti 2:16 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   97  "That be quite a prize there, matey. Will ye trade it to me for a bit o' map?" 
+
+> y
+  106    - Dupre perde 1 scudo magico (16) (da una borsa)
+  113    + Morchella riceve 1 scudo magico (16)
+  114    SETF Morchella (156) bit 7
+  115    GIVE pezzo di mappa (405) da Morchella a Dupre
+  115    - Morchella perde 1 pezzo di mappa (405)
+  116  From a little box Morchella hands over a piece of paper. It is a piece of the pirate map.
+       
+       "I was going to give this magic shield to Caradon, but methinks I'll keep it for meself instead!"
+       
+       "Good morning, milord." She walks off.
+  121    [BYE]
+
+In tutto: karma +0; bit Morchella (156) 7
+inventari: Dupre -1 scudo magico (16); Dupre +1 pezzo di mappa (405); Morchella +1 scudo magico (16); Morchella -1 pezzo di mappa (405)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/m1.json
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, oggetti 156:16,2:405, bit 156:7, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   86  "Now all I need is a magic sword; then methinks I'll be a knight."
+
+> bye
+   75  "So long, matey."
+   76    [BYE]
+
+In tutto: karma +0
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   92  "If I had a Silver Serpent shield, I'd give it to @Caradon."
+       
+       "He's a fine, brave lad, he is."
+
+> bye
+   75  "So long, matey."
+   76    [BYE]
+
+In tutto: karma +0
+### Charlotte (lavoro 144): la lana a Dupre; all'Avatar e a Dupre; a Iolo, terzo; a nessuno
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, oggetti 2:190, karma 75, lavoro 144 (lavora), motore originale
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  170  "Aye, Dupre, I will buy wool from thee..."
+       
+       "Will you take 10 gold crowns for a bale of wool, Dupre?" 
+
+> y
+  208  "Done!" Charlotte hands Dupre 10 gold pieces and takes the wool.
+  209    - Dupre perde 1 balla di lana (190)
+  210    + Dupre riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Dupre +10 moneta d'oro (88); Dupre -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, oggetti 1:190,2:190, karma 75, lavoro 144 (lavora), motore originale
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  180  1) Avatar
+       2) Dupre
+       "Which of you?" 
+
+> 2
+  200  "Will you take 10 gold crowns for a bale of wool, Dupre?" 
+
+> y
+  208  "Done!" Charlotte hands Dupre 10 gold pieces and takes the wool.
+  209    - Dupre perde 1 balla di lana (190)
+  210    + Dupre riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Dupre +10 moneta d'oro (88); Dupre -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2,4, oro 5000, oggetti 4:190, karma 75, lavoro 144 (lavora), motore originale
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  170  "Aye, Iolo, I will buy wool from thee..."
+       
+       "Will you take 10 gold crowns for a bale of wool, Iolo?" 
+
+> y
+  208  "Done!" Charlotte hands Iolo 10 gold pieces and takes the wool.
+  209    - Iolo perde 1 balla di lana (190)
+  210    + Iolo riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Iolo +10 moneta d'oro (88); Iolo -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  163  "Begging thy pardon, but I see no wool!"
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+### Mortude: il nome accende il bit 0, poi il saluto di ritorno
+mod/converse/B002_Mortude.u6s: Mortude (PNG 101)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), motore originale
+
+    8    [Vedete: a man nearly as wide as he is tall.]
+   10  "What?" he grumbles.
+
+> name
+   21  "As the sign on my door reads, '@Mortude the Ropemaker.'"
+   22    SETF Mortude (101) bit 0
+
+> bye
+   68  "Yeah, yeah." He plods off, grumbling.
+   69    [BYE]
+
+In tutto: karma +0; bit Mortude (101) 0
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/r1.json
+mod/converse/B002_Mortude.u6s: Mortude (PNG 101)
+compagnia 1,2, oro 5000, bit 101:0, karma 75, lavoro 144 (lavora), motore originale
+
+    8    [Vedete: a man nearly as wide as he is tall.]
+   10  "What now?" he sighs.
+
+> bye
+   68  "Yeah, yeah." He plods off, grumbling.
+   69    [BYE]
+
+In tutto: karma +0
+######## motore scummvm
+### Sandy: l'uovo nello zaino di Dupre, nella borsa, in due posti (prende al portatore che OBJINPARTY trova), senza
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 2:417, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Dupre perde 1 uovo di drago (417)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 2:417 in borsa, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Dupre perde 1 uovo di drago (417) (da una borsa)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/s1.json
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 75:417, bit 75:2, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."
+
+> pie
+  117  "Truly it shall be a magnificent desert!"
+
+> map
+   59  "Well, first, there is one in Serpent's Hold. I cannot recall her name, but she has a piece of the map with her."
+       
+       "Second, there is one on Dagger Isle. A hermit."
+       
+       "Third, I know of a pirate at Empath Abbey, or thereabouts. Nathaniel Moorehead was his name."
+       
+       "The @fourth... but then maybe I've said too much already."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, oggetti 1:417,2:417 in borsa, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."*
+       
+       "That big, carefully wrapped bundle could only be a dragon's egg!"
+       
+       "Will you give it to me?"
+
+> y
+   40    - Avatar perde 1 uovo di drago (417)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+   47  "Now I can make Humble Pie!" Overjoyed, he gives you a hug.
+       
+       "So, does the subject of @pirates interest you?" 
+
+> n
+   53  He shrugs. "As you wish."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Avatar -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+mod/converse/A075_Sandy.u6s: Sandy (PNG 75)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke.]
+   19  "Hello there, milord."
+
+> pie
+  120  "I could do you a @favor if you did one for me first."
+
+> bye
+  137  "Bye."
+  138    [BYE]
+
+In tutto: karma +0
+### Ephemerides: la lente nella borsa, poi la spada di vetro (L003: la lente torna col GIVE dal suo zaino)
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, oggetti 1:48,2:396 in borsa, karma 75, lavoro 143 (gironzola)
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ahem. Yes, what can I help you with, sir?"
+
+> lens
+  146  "Ooooh, let me see it... That's a very interesting lens."
+       
+       "You need a concave copy of it? Let me think..."
+       
+       "It would be very tricky to duplicate, being magical in nature, but I believe I might be able to do it."
+       
+       "The material and the nature of the enchantment appear similar to those involved in the making of glass swords."
+       
+       "If I could keep this to analyze while you go get me a glass sword, I'll try and make a copy for you."
+  158    - Dupre perde 1 Lente gargoyle (396) (da una borsa)
+  163    + Ephemerides riceve 1 Lente gargoyle (396)
+  164    SETF Ephemerides (35) bit 7
+  165  Before you can protest, he pockets the lens. "Let me know when you have the glass @sword."
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0; bit Ephemerides (35) 7
+inventari: Dupre -1 Lente gargoyle (396); Ephemerides +1 Lente gargoyle (396)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/e1.json
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, oggetti 1:48,35:396, bit 35:7, karma 75, lavoro 144 (lavora)
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ah, you've brought me a glass sword! Let me just get your lens..."
+       
+       He fumbles through his pockets.
+       
+       "Oh no! I seem to have lost the lens!"
+       
+       "Just kidding... Here it is. Now I'll melt down the glass sword and try to cast a lens for you."
+       
+       You watch as he works, intently focused on his task. Finally he pronounces the job a success.
+       
+       "Here's your lens back, and the duplicate. There's no charge - the challenge of the task was reward enough."
+       
+       "I don't know what you need these lenses for, but I wish you luck!"
+  207    SETF Ephemerides (35) bit 6
+  208    - Avatar perde 1 spada di vetro (48)
+  209    GIVE Lente gargoyle (396) da Ephemerides a Avatar
+  209    - Ephemerides perde 1 Lente gargoyle (396)
+  210    + Avatar riceve 1 Lente di Britannia (394)
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0; bit Ephemerides (35) 6+7
+inventari: Avatar -1 spada di vetro (48); Avatar +1 Lente di Britannia (394); Avatar +1 Lente gargoyle (396); Ephemerides -1 Lente gargoyle (396)
+mod/converse/A035_Ephemerides.u6s: Ephemerides (PNG 35)
+compagnia 1,2, oro 5000, karma 75, lavoro 143 (gironzola)
+
+   18    [Vedete: a solemn man, constantly dusting and polishing the items in his shop.]
+   20  "Ahem. Yes, what can I help you with, sir?"
+
+> lens
+  137  "What sort of lens do you want?"
+
+> bye
+  186  "Goodbye, milord. It was nice talking with you."
+  187    [BYE]
+
+In tutto: karma +0
+### Pridgarm: la 64/11 nella borsa; con la 64/13 nello zaino prima; senza
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, oggetti 2:64.11 in borsa, bit 61:2, karma 75, lavoro 144 (lavora)
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   41  "Much obliged," the taciturn jailer says as he takes the key.
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+   44    [BYE]
+
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, oggetti 2:64.13,2:64.11 in borsa, bit 61:2, karma 75, lavoro 144 (lavora)
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   41  "Much obliged," the taciturn jailer says as he takes the key.
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+   44    [BYE]
+
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61)
+compagnia 1,2, oro 5000, bit 61:2, karma 75, lavoro 144 (lavora)
+
+   20    [Vedete: an old man, tall and thin. He spends all his time whittling.]
+   23  "Good morning, milord. Done with the key yet?"
+
+> y
+   34  "Well, where is it?"
+
+> boh
+   47  "Well, that does me no good."
+       
+       "Need it here."
+       
+       Without another word, the jailer returns to his carving.
+   52    [BYE]
+
+In tutto: karma +0
+### Homer: il mantello nella borsa (karma +10 una volta, poi il congedo), senza
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, oggetti 2:81 in borsa, bit 116:5, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+  167  "Have you found the storm cloak yet?" 
+
+> y
+  176  "Then hand it over and we're even." His eyes gleam with greedy anticipation.
+       
+       Do you give him the cloak? 
+
+> y
+  200    - Dupre perde 1 mantello di tempesta (81) (da una borsa)
+  205    + Homer riceve 1 mantello di tempesta (81)
+  206    karma +10
+  207    SETF Homer (116) bit 4
+  208  He takes the cloak from you. "Thanks for keeping your word. There's not many that does, these days..."
+  209    [BYE]
+
+In tutto: karma +10; bit Homer (116) 4+5
+inventari: Dupre -1 mantello di tempesta (81); Homer +1 mantello di tempesta (81)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/h1.json
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, oggetti 116:81, bit 116:4+5, karma 85, lavoro 144 (lavora)
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+   25  "You served your purpose by bringing me the cloak... Now I have no further need of you."
+       
+       "I have big plans now, and no time to waste talking."
+   28    [BYE]
+
+In tutto: karma +0; bit Homer (116) 4+5
+mod/converse/B017_Homer.u6s: Homer (PNG 116)
+compagnia 1,2, oro 5000, bit 116:5, karma 75, lavoro 144 (lavora)
+
+   16    [Vedete: a shifty-eyed character. He carries a cane and walks with a slight limp.]
+   20    CLEARF Homer (116) bit 7
+  167  "Have you found the storm cloak yet?" 
+
+> y
+  176  "Then hand it over and we're even." His eyes gleam with greedy anticipation.
+       
+       Do you give him the cloak? 
+
+> y
+  195  You have no storm cloak to give him.
+  196    [BYE]
+
+In tutto: karma +0; bit Homer (116) 5
+### Morchella: lo scudo nella borsa (il pezzo di mappa a Dupre), poi di nuovo; senza
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, oggetti 2:16 in borsa, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   97  "That be quite a prize there, matey. Will ye trade it to me for a bit o' map?" 
+
+> y
+  106    - Dupre perde 1 scudo magico (16) (da una borsa)
+  113    + Morchella riceve 1 scudo magico (16)
+  114    SETF Morchella (156) bit 7
+  115    GIVE pezzo di mappa (405) da Morchella a Dupre
+  115    - Morchella perde 1 pezzo di mappa (405)
+  116  From a little box Morchella hands over a piece of paper. It is a piece of the pirate map.
+       
+       "I was going to give this magic shield to Caradon, but methinks I'll keep it for meself instead!"
+       
+       "Good morning, milord." She walks off.
+  121    [BYE]
+
+In tutto: karma +0; bit Morchella (156) 7
+inventari: Dupre -1 scudo magico (16); Dupre +1 pezzo di mappa (405); Morchella +1 scudo magico (16); Morchella -1 pezzo di mappa (405)
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/m1.json
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, oggetti 156:16,2:405, bit 156:7, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   86  "Now all I need is a magic sword; then methinks I'll be a knight."
+
+> bye
+   75  "So long, matey."
+   76    [BYE]
+
+In tutto: karma +0
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tough-looking woman with a walk like a troll.]
+   19  She stares insolently at you.
+
+> shie
+   92  "If I had a Silver Serpent shield, I'd give it to @Caradon."
+       
+       "He's a fine, brave lad, he is."
+
+> bye
+   75  "So long, matey."
+   76    [BYE]
+
+In tutto: karma +0
+### Charlotte (lavoro 144): la lana a Dupre; all'Avatar e a Dupre; a Iolo, terzo; a nessuno
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, oggetti 2:190, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  170  "Aye, Dupre, I will buy wool from thee..."
+       
+       "Will you take 10 gold crowns for a bale of wool, Dupre?" 
+
+> y
+  208  "Done!" Charlotte hands Dupre 10 gold pieces and takes the wool.
+  209    - Dupre perde 1 balla di lana (190)
+  210    + Dupre riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Dupre +10 moneta d'oro (88); Dupre -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, oggetti 1:190,2:190, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  180  1) Avatar
+       2) Dupre
+       "Which of you?" 
+
+> 2
+  200  "Will you take 10 gold crowns for a bale of wool, Dupre?" 
+
+> y
+  208  "Done!" Charlotte hands Dupre 10 gold pieces and takes the wool.
+  209    - Dupre perde 1 balla di lana (190)
+  210    + Dupre riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Dupre +10 moneta d'oro (88); Dupre -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2,4, oro 5000, oggetti 4:190, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  170  "Aye, Iolo, I will buy wool from thee..."
+       
+       "Will you take 10 gold crowns for a bale of wool, Iolo?" 
+
+> y
+  208  "Done!" Charlotte hands Iolo 10 gold pieces and takes the wool.
+  209    - Iolo perde 1 balla di lana (190)
+  210    + Iolo riceve 10 moneta d'oro (88)
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+inventari: Iolo +10 moneta d'oro (88); Iolo -1 balla di lana (190)
+mod/converse/A095_Charlotte.u6s: Charlotte (PNG 95)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a pretty young woman with downcast eyes.]
+   15  "Good morning, milord."
+
+> wool
+   54  "Hast thou some wool to sell?" 
+
+> y
+  163  "Begging thy pardon, but I see no wool!"
+
+> bye
+   84  "Farewell, milord!"
+   85    [BYE]
+
+In tutto: karma +0
+### Mortude: il nome accende il bit 0, poi il saluto di ritorno
+mod/converse/B002_Mortude.u6s: Mortude (PNG 101)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a man nearly as wide as he is tall.]
+   10  "What?" he grumbles.
+
+> name
+   21  "As the sign on my door reads, '@Mortude the Ropemaker.'"
+   22    SETF Mortude (101) bit 0
+
+> bye
+   68  "Yeah, yeah." He plods off, grumbling.
+   69    [BYE]
+
+In tutto: karma +0; bit Mortude (101) 0
+mondo dopo la conversazione scritto in /tmp/tmp.9I58sQGcWM/r1.json
+mod/converse/B002_Mortude.u6s: Mortude (PNG 101)
+compagnia 1,2, oro 5000, bit 101:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a man nearly as wide as he is tall.]
+   10  "What now?" he sighs.
+
+> bye
+   68  "Yeah, yeah." He plods off, grumbling.
+   69    [BYE]
+
+In tutto: karma +0

@@ -1,0 +1,20 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Runa della Giustizia: Hai incontrato Lenora, Sindaco di Yew. (già compiuto prima del diario) [runa_giustizia/lenora]
+     4 7-04-0161 12:00 quest      La Runa della Giustizia: Hai parlato con Boskin, il ladro della runa. (già compiuto prima del diario) [runa_giustizia/ladro]
+     5 7-04-0161 12:00 quest      La Runa della Giustizia: Hai recuperato la Runa della Giustizia dal nascondiglio di Boskin. (già compiuto prima del diario) [runa_giustizia/runa]
+     6 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     7 7-04-0161 12:00 traguardo  Traguardo sbloccato: La prima runa (già compiuto prima del diario). [g_runa_1]
+     8 7-04-0161 12:00 reazione   Lenora sa che la Runa della Giustizia è stata ritrovata. [R13]
+     9 7-04-0161 12:00 reazione   Boskin sa che hai trovato la runa sotto la pianta. [R14]
+    10 7-04-0161 12:00 sessione   Chiudi il gioco dopo 3 min. [None]
+    11 7-04-0161 12:00 resoconto  Resoconto della sessione: 3 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi', 'g_runa_1']
+  memoria reazioni: ["R13", "R14"]
+  memoria senza_riga: []
+  passi:
+    runa_giustizia/ladro [7-04-0161 12:00]
+    runa_giustizia/lenora [7-04-0161 12:00]
+    runa_giustizia/runa [7-04-0161 12:00]
+  conteggi karma e oro:

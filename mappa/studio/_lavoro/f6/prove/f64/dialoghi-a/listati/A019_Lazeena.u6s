@@ -1,0 +1,128 @@
+; Lazeena - CONVERSE.A elemento 19, NPC 19
+; F6.4, la colomba di Cove (mappa/studio/PROGETTO_F6.md par. 3.4, D20 e D23 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.1, con le correzioni della revisione, PROGETTO_F6.md par. 3.4 e 8.1,
+;   rilievo M2). Lazeena canta del suo Artagel, partito per il Santuario della Compassione e mai tornato (righe
+;   33-43); lui e' Artegal, ferito in un letto di Cove (B024), e nell'originale nessuno li collega.
+;   Alla parola "arta" (it. "arte,arta"), se Artegal le ha mandato il messaggio (bit 1 di 123, acceso in
+;   mod/converse/B024_Artegal.u6s) e lei non l'ha ancora saputo (proprio bit 1 spento), l'Avatar glielo racconta e
+;   lei canta una strofa di sollievo in rima (L100): +5 di karma e il bit 1, una volta sola. Con il proprio bit 1
+;   una riga dopo (L101). Senza il bit di Artegal resta la risposta originale. La strofa non promette che lei
+;   parta: i dialoghi non spostano i PNG. "Wounds", non la febbre: e' Gilron il febbricitante (B023_Gilron.u6s:3).
+;   Le altre risposte restano vere anche dopo ("But still he has not returned"). Nessuna parola chiave nuova,
+;   niente IF annidati. Bit 2-7 liberi (f6/prove/f64/dialoghi-a/bit_prima.txt).
+    SIDENT 19 "Lazeena"
+    SLOOK "a sad lady with hair down to her ankles."
+    WAIT
+    TEXT "\n\nA soft jingling accompanies her silent walk."
+    WAIT
+    SCONVERSE
+    TEXT "\nRather than talking, she sings in a voice like wind through reeds."
+    WAIT
+    TEXT "\n\n\"Hail, there, $G; come listen to me. I've plenty of time to sing unto thee.\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Lazeena they call me, Lazeena the @Dove.\""
+    WAIT
+    TEXT "\n\n\"From Cove I did come, 'tis a town full of love.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "sing,job,love,dove"
+    ANSWER
+    TEXT "\"'Tis the aim of my life to sing like a bird.\""
+    WAIT
+    TEXT "\n\n\"Wouldst thou like to hear the news I've heard?\""
+    JUMP L001
+    KEYWORDS "rhym,shor"
+    ANSWER
+    TEXT "She sings.\n\n\"South of Loch Lake and north of the bay, "
+    WAIT
+    TEXT "the beautiful Shrine of Compassion doth lay.\""
+    WAIT
+    TEXT "\n\n\"My @Artagel set out to chant there one day.\""
+    WAIT
+    TEXT "\n\n\"But still he has not returned.\""
+    WAIT
+    TEXT "\n\n\"Was he taken by giants or headless so foul, "
+    WAIT
+    TEXT "that nary a man could contend with the smell.\""
+    WAIT
+    TEXT "\n\n\"He should have come home weeks ago now.\""
+    WAIT
+    TEXT "\n\n\"But still he has not returned.\""
+    JUMP L000
+    KEYWORDS "arta"
+    ANSWER
+; F6.4: con il proprio bit 1 la riga dopo; con il bit 1 di Artegal la strofa; altrimenti l'originale
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L101
+    ENDIF
+    IF d3:123 d3:1 FLAG EVAL
+    JUMP L100
+    ENDIF
+    TEXT "\"He is a healer, you see.\""
+    JUMP L000
+    KEYWORDS "song,sea"
+    ANSWER
+    TEXT "She sings.\n\n\"The Dutchman was a giant ship with masts from the largest trees.\""
+    WAIT
+    TEXT "\n\n\"The pride of the people she was hailed, the ruler of all the sea.\""
+    WAIT
+    TEXT "\n\n\"She sailed out of port one fine spring day, and headed for distant shores.\""
+    WAIT
+    TEXT "\n\n\"But a britney caught her by surprise, 'twas flung against her core.\""
+    WAIT
+    TEXT "\n\n\"The match began the grim men fought, to gather in her sails.\""
+    WAIT
+    TEXT "\n\n\"But thunderous was the crack and lo, the mighty vessel reeled.\""
+    WAIT
+    TEXT "\n\n\"When gentle winds danced 'cross the surf, again the followed morn.\""
+    WAIT
+    TEXT "\n\n\"'twas nothing left of Dutchy's hull but remnants of her born.\""
+    WAIT
+    TEXT "\n\n\"And now the tale has nothing left, but a gravesight on the floor.\""
+    WAIT
+    TEXT "\n\n\"On the Fens o' the Dead she came to rest, ne'er to sail no more.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Farewell, my friend.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I cannot help thee with that.\""
+    JUMP L000
+    ENDANSWER
+L001:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Then tell me what would please thee more: "
+    WAIT
+    TEXT "a @song of the sea or a @rhyme of the shore?\""
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"To be of more help, I wish I knew just what this little bird could do.\""
+    JUMP L000
+    ENDANSWER
+; F6.4: Artegal e' vivo. La strofa di sollievo, +5 di karma e il bit 1, una volta sola
+L100:
+    TEXT "You tell her of the scarred man in Cove who spoke her name."
+    WAIT
+    TEXT "\n\nShe sings.\n\n\"He lives! In Cove he lies, by his wounds laid low, "
+    WAIT
+    TEXT "yet home to his Dove he'll come, this I know.\""
+    WAIT
+    TEXT "\n\n\"Thou hast given me back my song.\""
+    ADDKARMA d3:5 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+; F6.4: le volte dopo
+L101:
+    TEXT "She smiles. \"When his wounds have healed he'll come home to me, "
+    WAIT
+    TEXT "and together again we shall sing, thou'lt see.\""
+    JUMP L000

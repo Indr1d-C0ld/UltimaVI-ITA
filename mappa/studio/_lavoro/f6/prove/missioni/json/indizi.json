@@ -1,0 +1,74 @@
+{
+ "silenzio_matt/promessa": {
+  "dove": {"luogo": "Britain", "x": 379, "y": 406, "z": 0, "png": 15, "ore": "dalle 8 all'una"},
+  "indizi": [
+   "Alla Taverna del Cinghiale Blu una moglie porta un desiderio che nessuno ha saputo esaudire: chiedetele della sua famiglia.",
+   "Anya, la locandiera del Cinghiale Blu, vorrebbe che il marito Matt sentisse suonare la figlia: chiedetele di Matt e del suo desiderio, e promettetele di provarci.",
+   "Alla Taverna del Cinghiale Blu, nella parte orientale di Britain, parlate con Anya mentre lavora (dalle 8 all'una di notte; nella sua ora libera non dà retta): chiedete «marito» o «Matt», poi «desiderio» (o «sordo», «silenzio») e rispondete sì. Il no costa 5 di karma, ma la domanda si può rifare."
+  ],
+  "fonte": "src/converse/A015_Anya.u6s:9-15, 46-61, 152-164; mod/converse/A015_Anya.u6s (L005, SETF 1); mappa/web/dati/personaggi.json (attore 15)"
+ },
+ "silenzio_matt/tiberius": {
+  "dove": {"luogo": "Britain", "x": 362, "y": 364, "z": 0, "png": 26, "ore": "dalle 9 alle 21"},
+  "indizi": [
+   "Prima di cercare la magia, chiedete a chi cura i malati di Britain da una vita.",
+   "Chiedete a Tiberius, il guaritore di Britain, di Matt o della sua sordità.",
+   "Cercate Tiberius: dalle 9 alle 18 nella sua bottega, a nord della Taverna del Cinghiale Blu (verso 362,364), dalle 18 alle 21 a cena proprio alla taverna. Chiedetegli «Matt», «sordo» o «udito»: nessun incantesimo ridarà l'udito a Matt, ma vi manda dai bardi."
+  ],
+  "fonte": "mod/converse/A026_Tiberius.u6s (parole udit,sord,sent,orec,matt; L100, SETF 2 di Anya); mappa/web/dati/personaggi.json (attore 26)"
+ },
+ "silenzio_matt/kenneth": {
+  "dove": {"luogo": "Britain", "x": 289, "y": 394, "z": 0, "png": 11, "ore": "dalle 7 alle 21"},
+  "indizi": [
+   "Chi vive di musica sa che non la si sente solo con le orecchie.",
+   "Al Conservatorio chiedete di Matt a Kenneth, il maestro di Ariana.",
+   "Al Conservatorio, a nord-ovest del centro di Britain, parlate con Kenneth (lì dalle 7 alle 19; dalle 19 alle 21 cena al castello) e chiedetegli «Matt» o «sordo»: vi spiega come far sentire la musica attraverso il legno del clavicembalo, e che a suonare deve essere Ariana."
+  ],
+  "fonte": "mod/converse/A011_Kenneth.u6s (parole matt,sord,udit,sent,orec; L100, SETF 3 di Anya); mappa/web/dati/personaggi.json (attore 11)"
+ },
+ "silenzio_matt/coraggio": {
+  "dove": {"luogo": "Britain", "x": 290, "y": 394, "z": 0, "png": 13, "ore": "dalle 8 alle 21"},
+  "indizi": [
+   "Il segreto del bardo non basta: la piccola musicista ha bisogno di coraggio.",
+   "Parlate con Ariana: vi chiederà se può farcela. Incoraggiatela.",
+   "Parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21): appena vi saluta vi parla di suo padre (oppure chiedete «papà» o «Matt»). Rispondete sì: se è già al lavoro alla taverna suona subito, altrimenti suonerà la sera."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s (L150, L200-L201, SETF 1); mappa/web/dati/personaggi.json (attore 13)"
+ },
+ "silenzio_matt/musica": {
+  "dove": {"luogo": "Britain", "x": 378, "y": 406, "z": 0, "png": 13, "ore": "dalle 19 alle 21"},
+  "indizi": [
+   "La sera, quando la bambina aiuta la madre alla taverna, è il momento della musica.",
+   "Fra le 19 e le 21 parlate con Ariana alla Taverna del Cinghiale Blu.",
+   "Fra le 19 e le 21, quando Ariana è arrivata dal Conservatorio alla Taverna del Cinghiale Blu (il clavicembalo è a 383,402), parlatele: prende il padre per mano e suona per lui. Il karma sale di 5. Prima delle 19, o mentre è ancora per strada, vi ricorda solo l'appuntamento."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s (L201, L210-L211: variabile 32 = 144; SETF 1 e 0 di Matt, ADDKARMA 5); mappa/web/dati/personaggi.json (attore 13: 19:00, lavoro 144, 378,406); mappa/web/dati/oggetti_0.json (156 a 383,402)"
+ },
+ "silenzio_matt/grazie": {
+  "dove": {"luogo": "Britain", "x": 379, "y": 406, "z": 0, "png": 15, "ore": "dalle 8 all'una"},
+  "indizi": [
+   "Una madre e una moglie vorrà ringraziarvi.",
+   "Tornate da Anya alla Taverna del Cinghiale Blu mentre lavora.",
+   "Parlate con Anya alla Taverna del Cinghiale Blu (dalle 8 all'una di notte): vi ringrazia, il karma sale di 5 e vi regala una torta. Se l'Avatar non può portarla, ve la tiene da parte: tornate con lo zaino meno pieno."
+  ],
+  "fonte": "mod/converse/A015_Anya.u6s (L000, L230-L236: SETF 4 e 5, ADDKARMA 5, NEW 131 con CANCARRY)"
+ },
+ "rune_restituite/onore": {
+  "dove": {"luogo": "Trinsic", "x": 410, "y": 739, "z": 0, "png": 76, "ore": "dalle 9 alle 19"},
+  "indizi": [
+   "A Trinsic si confida che chi prende la runa la riporti, quando ha finito.",
+   "Quando non vi serve più, riportate la Runa dell'Onore a Lord Whitsaber.",
+   "Con la Runa dell'Onore nella compagnia (può portarla chiunque, ma fuori dalle borse), parlate con Lord Whitsaber a Trinsic (sveglio dalle 9 alle 19; la mattina accanto al piedistallo, verso 410,739), chiedete «runa» o «restituire» e rispondete sì. La tiene in casa e ve la ripresta se gliela chiedete. Il karma sale di 5 la prima volta."
+  ],
+  "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s (L190-L220); mappa/web/dati/personaggi.json (attore 76)"
+ },
+ "rune_restituite/compassione": {
+  "dove": {"luogo": "Britain", "x": 290, "y": 394, "z": 0, "png": 13, "ore": "dalle 8 alle 21"},
+  "indizi": [
+   "Una bambina vi ha prestato il suo tesoro: le farà piacere riaverlo.",
+   "Quando non vi serve più, riportate la Runa della Compassione ad Ariana.",
+   "Con la Runa della Compassione nella compagnia (fuori dalle borse), parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21), chiedete «runa» o «restituire» e rispondete sì. Ve la ripresta se vi serve ancora. Il karma sale di 5 la prima volta."
+  ],
+  "fonte": "mod/converse/A013_Ariana.u6s (L003, L230-L240); mappa/web/dati/personaggi.json (attore 13)"
+ }
+}

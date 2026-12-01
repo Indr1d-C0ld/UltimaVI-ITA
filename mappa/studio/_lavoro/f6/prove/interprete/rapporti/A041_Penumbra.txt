@@ -1,0 +1,64 @@
+mod/converse/A041_Penumbra.u6s: Penumbra (PNG 41) - modificato, 4636 byte di listato
+mondi provati (21, 4.5 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 401 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 401 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 401 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 58 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 401 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 7 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 7 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 401 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 401 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:0, karma 75, lavoro 144 (lavora); 401 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:1, karma 75, lavoro 144 (lavora); 401 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:2, karma 75, lavoro 144 (lavora); 401 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:3, karma 75, lavoro 144 (lavora); 397 stati
+  karma_19       compagnia 1,2, oro 5000, tutti gli oggetti, karma 19, lavoro 144 (lavora); 401 stati
+  karma_20       compagnia 1,2, oro 5000, tutti gli oggetti, karma 20, lavoro 144 (lavora); 401 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 401 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 401 stati
+  karma_59       compagnia 1,2, oro 5000, tutti gli oggetti, karma 59, lavoro 144 (lavora); 401 stati
+  karma_60       compagnia 1,2, oro 5000, tutti gli oggetti, karma 60, lavoro 144 (lavora); 401 stati
+  karma_79       compagnia 1,2, oro 5000, tutti gli oggetti, karma 79, lavoro 144 (lavora); 401 stati
+  karma_80       compagnia 1,2, oro 5000, tutti gli oggetti, karma 80, lavoro 144 (lavora); 401 stati
+
+Oggetti e oro tolti
+  riga   99  moneta d'oro (88) x 5 da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte mant,y
+  riga  128  moneta d'oro (88) x 1/2/3/5/10/20/50/100... da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte fore,1
+  riga  147  moneta d'oro (88) x 1/2/3/5/10/20/50/100... da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte fore,1,1
+  riga  162  moneta d'oro (88) x 1/2/3/5/10/20/50/100... da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte fore,1,1,1
+  riga  177  moneta d'oro (88) x 1/2/3/5/10/20/50/100... da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte fore,1,1,1,1
+  riga  192  moneta d'oro (88) x 1/2/3/5/10/20/50/100... da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte fore,1,1,1,1,1
+  riga  255  moneta d'oro (88) x 5 da Avatar
+             tutti i mondi tranne povero, karma_basso; es. --risposte aura,y
+
+Oggetti e oro dati
+  riga  100  moneta d'oro (88) x 5 a Penumbra (il PNG)
+             tutti i mondi tranne povero, karma_basso; es. --risposte mant,y
+  riga  256  moneta d'oro (88) x 5 a Penumbra (il PNG)
+             tutti i mondi tranne povero, karma_basso; es. --risposte aura,y
+
+Bit di dialogo
+  riga   18  SETF Penumbra (41) bit 0
+             tutti i mondi tranne bit_propri, bit_0; es. --risposte (subito)
+  riga  319  CLEARF Penumbra (41) bit 1
+             tutti i mondi tranne povero, karma_basso; es. --risposte aura,y
+  riga  320  CLEARF Penumbra (41) bit 2
+             tutti i mondi tranne povero, karma_basso; es. --risposte aura,y
+  riga  321  CLEARF Penumbra (41) bit 3
+             tutti i mondi tranne povero, karma_basso; es. --risposte aura,y
+  riga  323  SETF Penumbra (41) bit 1
+             karma_19, karma_40, karma_59, karma_80; es. --risposte aura,y
+  riga  326  SETF Penumbra (41) bit 2
+             karma_20, karma_39, karma_40, karma_59; es. --risposte aura,y
+  riga  329  SETF Penumbra (41) bit 3
+             tutti i mondi tranne povero, karma_basso, karma_19, karma_20, karma_39, karma_40, karma_59; es. --risposte aura,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 201-240  You don't have that much.

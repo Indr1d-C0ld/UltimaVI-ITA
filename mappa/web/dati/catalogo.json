@@ -1,0 +1,5196 @@
+{
+ "versione": 1,
+ "quest": [
+  {
+   "id": "missione_avatar",
+   "titolo": "La missione dell'Avatar",
+   "tipo": "principale",
+   "ordine": 1,
+   "luogo": "Britannia e la Terra dei Gargoyle",
+   "sintesi": "Lord British ti ha richiamato in Britannia: i gargoyle sbucano dai sotterranei, hanno occupato i santuari delle virtù e il regno è in guerra. Qui si segnano le grandi tappe del viaggio; i dettagli sono nelle altre missioni.",
+   "passi": [
+    {
+     "id": "udienza",
+     "testo": "Lord British ti ha riconosciuto dalle risposte sul Compendio e ti ha raccontato dell'invasione dei gargoyle.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 7
+     },
+     "fonte": "src/converse/A005_Lord_British.u6s:59"
+    },
+    {
+     "id": "otto_rune",
+     "testo": "Hai avuto fra le mani tutte le otto rune delle virtù.",
+     "condizione": {
+      "tipo": "posseduti",
+      "obj": [
+       242,
+       243,
+       244,
+       245,
+       246,
+       247,
+       248,
+       249
+      ],
+      "min": 8
+     },
+     "fonte": "src/converse/A013_Ariana.u6s:121; src/converse/A064_Selganor.u6s:165; src/converse/A092_Antonio.u6s:107; le altre cinque sono oggetti della mappa (mappa/web/dati/oggetti_0.json, mappa/web/dati/oggetti_2.json); F6.1: possedute almeno una volta (mappa/cronista.py, posseduti_n() con la memoria 'oggetti'), perché le rune dell'Onore e della Compassione si restituiscono (mod/converse/A076_Whitsaber.u6s:186, mod/converse/A013_Ariana.u6s:248)"
+    },
+    {
+     "id": "pietre_lunari",
+     "testo": "Hai raccolto le otto pietre lunari dagli altari dei santuari.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "pietra_raccolta",
+        "i": 0
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 1
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 2
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 3
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 4
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 5
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 6
+       },
+       {
+        "tipo": "pietra_raccolta",
+        "i": 7
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "tra_i_gargoyle",
+     "testo": "Parli la lingua dei gargoyle e porti al collo l'Amuleto della Sottomissione: ora puoi muoverti fra loro.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "gargoyle"
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 76
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2963-2971; src/converse/B068_Draxinusom.u6s:113"
+    },
+    {
+     "id": "strumenti",
+     "testo": "Hai con te il Cubo del Vortice e le due lenti, quella gargoyle e quella di Britannia.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 62
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 394
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 396
+       }
+      ]
+     },
+     "fonte": "mappa/web/dati/oggetti_4.json (Cubo a 147,57,4); src/converse/B071_Lensmaker.u6s:125; mod/converse/A035_Ephemerides.u6s:209-210"
+    },
+    {
+     "id": "sacra_missione",
+     "testo": "L'Altare della Singolarità ti ha affidato la sacra missione.",
+     "condizione": {
+      "tipo": "quest",
+      "valore": 1
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:124; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117"
+    },
+    {
+     "id": "camera_codex",
+     "testo": "Hai varcato la barriera e sei davanti al Codex.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 923,
+      "y": 854,
+      "z": 0,
+      "r": 6
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390 (barriera obj 416 a 923,872,0; camera del Codex fra x 915-931 e y 846-862)"
+    },
+    {
+     "id": "finale",
+     "testo": "Il Codex è tornato nel Vortice: la tua missione in Britannia è compiuta.",
+     "condizione": {
+      "tipo": "stat",
+      "nome": "finale",
+      "min": 1
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:813-837; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua"
+    }
+   ]
+  },
+  {
+   "id": "prime_piste",
+   "titolo": "Le prime piste",
+   "tipo": "principale",
+   "ordine": 2,
+   "luogo": "Castello di Lord British e Cove",
+   "sintesi": "A corte tutti hanno qualcosa da dirti: Nystul si è accorto del libro che Iolo ha trovato, Lord British sa come usare la pietra nera che ti ha riportato in Britannia e Sir Geoffrey aspetta notizie dei superstiti della spedizione al Santuario della Compassione, ricoverati a Cove.",
+   "passi": [
+    {
+     "id": "nystul",
+     "testo": "Nystul ti ha chiesto di portare a Mariah, al Lycaeum, il libro in una lingua sconosciuta che Iolo ha trovato.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 6,
+      "bit": 7
+     },
+     "fonte": "src/converse/A006_Nystul.u6s:10"
+    },
+    {
+     "id": "pietra_nera",
+     "testo": "Lord British ti ha spiegato che la pietra nera, la Sfera delle Lune, apre portali verso molte destinazioni.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 5
+     },
+     "fonte": "src/converse/A005_Lord_British.u6s:160; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1070-1073"
+    },
+    {
+     "id": "geoffrey",
+     "testo": "Sir Geoffrey ti ha consigliato di andare a Cove, dove si curano i superstiti della spedizione al Santuario della Compassione.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 7
+     },
+     "fonte": "src/converse/A007_Geoffrey.u6s:16"
+    },
+    {
+     "id": "cove",
+     "testo": "Hai raggiunto Cove.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 547,
+      "y": 355,
+      "z": 0,
+      "r": 28
+     },
+     "fonte": "mappa/web/dati/luoghi.json (Cove); src/converse/A007_Geoffrey.u6s:23"
+    },
+    {
+     "id": "feriti",
+     "testo": "A Cove hai fatto visita ai feriti della spedizione.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 124,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 126,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "src/converse/B025_Gertan.u6s:12; src/converse/B027_Sasha.u6s:14"
+    }
+   ]
+  },
+  {
+   "id": "runa_onesta",
+   "titolo": "La Runa dell'Onestà",
+   "tipo": "principale",
+   "ordine": 4,
+   "luogo": "Moonglow",
+   "sintesi": "Lord Aganar affidò la runa all'onesto Beyvin, che ora riposa nelle catacombe sotto Moonglow. Penumbra conosce il mantra; Manrel, cugino di Beyvin, ha la chiave della cripta.",
+   "passi": [
+    {
+     "id": "chiave_cripta",
+     "testo": "Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 40,
+      "bit": 7
+     },
+     "fonte": "src/converse/A040_Manrel.u6s:113"
+    },
+    {
+     "id": "cripta",
+     "testo": "Hai raggiunto la cripta di Beyvin, nelle catacombe sotto Moonglow.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 220,
+      "y": 148,
+      "z": 2,
+      "r": 3
+     },
+     "fonte": "mappa/web/dati/oggetti_2.json (cartello 'La cripta di Beyvin' a 220,150,2); src/converse/A041_Penumbra.u6s:43"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai recuperato la Runa dell'Onestà dalla tomba di Beyvin.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 242
+     },
+     "fonte": "mappa/web/dati/oggetti_2.json (fra le ossa a 219,147,2); src/converse/A041_Penumbra.u6s:57"
+    }
+   ]
+  },
+  {
+   "id": "runa_compassione",
+   "titolo": "La Runa della Compassione",
+   "tipo": "principale",
+   "ordine": 5,
+   "luogo": "Britain",
+   "sintesi": "Tholden affidò la runa ai bardi del Conservatorio, che l'hanno data alla piccola Ariana. Lei te la presterà solo con il permesso dei genitori, che gestiscono la Taverna del Cinghiale Blu. Il mantra lo conosce Nan.",
+   "passi": [
+    {
+     "id": "chiede_runa",
+     "testo": "Ariana ti ha mandato a chiedere il permesso ai suoi genitori, alla Taverna del Cinghiale Blu.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 7
+     },
+     "fonte": "src/converse/A013_Ariana.u6s:102"
+    },
+    {
+     "id": "permesso",
+     "testo": "Anya, la madre di Ariana, ti ha dato il permesso di prendere in prestito la runa.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 13,
+        "bit": 7
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 13,
+         "bit": 5
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A015_Anya.u6s:150 (spegne il bit 5 di Ariana); src/converse/A013_Ariana.u6s:102-103"
+    },
+    {
+     "id": "runa",
+     "testo": "Ariana ti ha consegnato la Runa della Compassione.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 6
+     },
+     "fonte": "src/converse/A013_Ariana.u6s:120"
+    }
+   ]
+  },
+  {
+   "id": "runa_valore",
+   "titolo": "La Runa del Valore",
+   "tipo": "principale",
+   "ordine": 6,
+   "luogo": "Jhelom",
+   "sintesi": "Nomaan vinse la runa al torneo di Lord Zellivan, ma alla Spada e Barile un ratto gliela portò via in un buco del muro. La piccola Lyssandra ha un'idea: un topo potrebbe recuperarla. Il mantra si nasconde nella canzone di Culham.",
+   "passi": [
+    {
+     "id": "nomaan",
+     "testo": "Hai conosciuto Nomaan, l'armaiolo che vinse la runa al torneo.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 44,
+      "bit": 0
+     },
+     "fonte": "src/converse/A044_Nomaan.u6s:21"
+    },
+    {
+     "id": "sherry",
+     "testo": "Sherry, la topolina, è con te a Jhelom: lei passa dove tu non passi.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "compagnia",
+        "npc": 9
+       },
+       {
+        "tipo": "luogo",
+        "x": 160,
+        "y": 875,
+        "z": 0,
+        "r": 28
+       }
+      ]
+     },
+     "fonte": "src/converse/A009_Sherry.u6s:139 (JOIN); src/converse/A048_Lyssandra.u6s:104; mappa/web/dati/luoghi.json (Jhelom)"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai recuperato la Runa del Valore dalla tana del ratto.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 244
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (157,843,0, oltre la tana di topo a 156,844); src/converse/A044_Nomaan.u6s:107"
+    }
+   ]
+  },
+  {
+   "id": "runa_giustizia",
+   "titolo": "La Runa della Giustizia",
+   "tipo": "principale",
+   "ordine": 7,
+   "luogo": "Yew",
+   "sintesi": "La Runa della Giustizia, custodita a Yew, è stata rubata dalla tomba del vecchio sindaco. Il ladro, Boskin, è in cella d'isolamento: per parlargli serve la chiave del carceriere Pridgarm, che la presta solo a chi porta una lettera di permesso di Lenora, Sindaco di Yew.",
+   "passi": [
+    {
+     "id": "lenora",
+     "testo": "Hai incontrato Lenora, Sindaco di Yew.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 59,
+      "bit": 0
+     },
+     "fonte": "src/converse/A059_Lenora.u6s:19"
+    },
+    {
+     "id": "lettera",
+     "testo": "Lenora ti ha scritto una lettera di permesso per il carceriere.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 121
+     },
+     "fonte": "src/converse/A059_Lenora.u6s:128"
+    },
+    {
+     "id": "chiave",
+     "testo": "Pridgarm ti ha prestato la chiave della cella d'isolamento.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 61,
+      "bit": 2
+     },
+     "fonte": "src/converse/A061_Pridgarm.u6s:117"
+    },
+    {
+     "id": "ladro",
+     "testo": "Hai parlato con Boskin, il ladro della runa.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 60,
+      "bit": 0
+     },
+     "fonte": "src/converse/A060_Boskin.u6s:37"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai recuperato la Runa della Giustizia dal nascondiglio di Boskin.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 245
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (sotto la pianta dell'Agnello Sgozzato, 237,156,0); src/converse/A060_Boskin.u6s:118"
+    },
+    {
+     "id": "chiave_resa",
+     "testo": "Hai restituito a Pridgarm la chiave della cella.",
+     "condizione": {
+      "tipo": "conteggio",
+      "metrica": "oggetti_dati",
+      "k1": [
+       61
+      ],
+      "k2": [
+       64
+      ],
+      "min": 1
+     },
+     "manuale": true,
+     "fonte": "mod/converse/A061_Pridgarm.u6s:38-40; evento «scambio» del registro: la chiave (64) resa a Pridgarm (61)"
+    }
+   ]
+  },
+  {
+   "id": "runa_sacrificio",
+   "titolo": "La Runa del Sacrificio",
+   "tipo": "principale",
+   "ordine": 8,
+   "luogo": "Minoc",
+   "sintesi": "Lady Isabella ha affidato la Runa del Sacrificio a Selganor, maestro della gilda degli artigiani, che la presta solo ai membri. Per entrare nella gilda bisogna farsi costruire da Julia un flauto di Pan e saperci suonare «Pietre», la melodia che conosce Gwenno.",
+   "passi": [
+    {
+     "id": "domanda",
+     "testo": "Hai risposto alla domanda di alchimia di Selganor.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 64,
+      "bit": 5
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:256"
+    },
+    {
+     "id": "requisiti",
+     "testo": "Selganor ti ha spiegato come entrare nella gilda degli artigiani.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 64,
+      "bit": 7
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:69"
+    },
+    {
+     "id": "tronco",
+     "testo": "Ben il taglialegna ti ha venduto un tronco di tasso appena tagliato.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 274
+     },
+     "fonte": "src/converse/A054_Ben.u6s:184"
+    },
+    {
+     "id": "asse",
+     "testo": "Alla segheria di Aaron il tronco è diventato un'asse di tasso.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 277
+     },
+     "fonte": "src/converse/A069_Aaron.u6s:78"
+    },
+    {
+     "id": "flauto",
+     "testo": "Julia ti ha costruito un flauto di Pan.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 153
+     },
+     "fonte": "src/converse/A067_Julia.u6s:237"
+    },
+    {
+     "id": "gilda",
+     "testo": "Hai suonato «Pietre» a Selganor e la gilda degli artigiani ti ha accolto.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 64,
+      "bit": 6
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:166"
+    },
+    {
+     "id": "runa",
+     "testo": "Selganor ti ha prestato la Runa del Sacrificio.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 246
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:165"
+    }
+   ]
+  },
+  {
+   "id": "runa_onore",
+   "titolo": "La Runa dell'Onore",
+   "tipo": "principale",
+   "ordine": 9,
+   "luogo": "Trinsic",
+   "sintesi": "A Trinsic, la città dell'Onore, la runa riposa su un piedistallo al centro del paese, senza guardie: nessuno, dice Lord Whitsaber, sarebbe tanto disonorevole da rubarla.",
+   "passi": [
+    {
+     "id": "piedistallo",
+     "testo": "Hai visto il piedistallo al centro di Trinsic su cui riposa la runa.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 411,
+      "y": 739,
+      "z": 0,
+      "r": 3
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (runa a 411,739,0); src/converse/A076_Whitsaber.u6s:63"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai preso la Runa dell'Onore dal piedistallo.",
+     "condizione": {
+      "tipo": "posseduti",
+      "obj": [
+       247
+      ],
+      "min": 1
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (411,739,0); src/converse/A076_Whitsaber.u6s:63; F6.1: posseduta almeno una volta, perché si riporta a Whitsaber (mod/converse/A076_Whitsaber.u6s:186-196); anche dal suo bit 4 (mappa/cronista.py, RUNE_DAI_FLAG)"
+    }
+   ]
+  },
+  {
+   "id": "runa_spiritualita",
+   "titolo": "La Runa della Spiritualità",
+   "tipo": "principale",
+   "ordine": 10,
+   "luogo": "Skara Brae",
+   "sintesi": "Quenton, custode della Runa della Spiritualità a Skara Brae, è morto senza dire dove l'avesse messa. Sua figlia Marney porta al collo un medaglione con una poesia scritta dalla madre.",
+   "passi": [
+    {
+     "id": "marney",
+     "testo": "Hai conosciuto Marney, la figlia di Quenton.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 89,
+      "bit": 0
+     },
+     "fonte": "src/converse/A089_Marney.u6s:13"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai trovato la Runa della Spiritualità.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 248
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (forziere di casa di Marney, 81,493,0); src/converse/A089_Marney.u6s:69"
+    }
+   ]
+  },
+  {
+   "id": "runa_umilta",
+   "titolo": "La Runa dell'Umiltà",
+   "tipo": "principale",
+   "ordine": 11,
+   "luogo": "New Magincia",
+   "sintesi": "Lord Antonio, che governa New Magincia, darà la Runa dell'Umiltà a chi saprà dirgli il nome della persona più umile del paese. Meglio non fidarsi di chi si vanta di esserlo.",
+   "passi": [
+    {
+     "id": "magincia",
+     "testo": "Hai raggiunto New Magincia, la città dell'Umiltà.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 739,
+      "y": 683,
+      "z": 0,
+      "r": 28
+     },
+     "fonte": "mappa/web/dati/luoghi.json (New Magincia)"
+    },
+    {
+     "id": "runa",
+     "testo": "Hai indicato ad Antonio la persona più umile e hai ricevuto la Runa dell'Umiltà.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 249
+     },
+     "fonte": "src/converse/A092_Antonio.u6s:107"
+    }
+   ]
+  },
+  {
+   "id": "santuari",
+   "titolo": "Gli otto santuari",
+   "tipo": "principale",
+   "ordine": 12,
+   "luogo": "I santuari delle virtù",
+   "sintesi": "I gargoyle hanno sigillato i santuari delle virtù con campi di forza. Usando la runa accanto al campo e pronunciando il mantra, il campo si dissolve; all'altare si può poi meditare ripetendo il mantra: la prima volta il karma sale, e chi ha abbastanza esperienza sale di livello.",
+   "passi": [
+    {
+     "id": "santuario_0",
+     "testo": "Hai meditato al Santuario dell'Onestà.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 192,
+      "bit": 0
+     },
+     "fonte": "src/converse/B093_Honesty.u6s:87"
+    },
+    {
+     "id": "santuario_1",
+     "testo": "Hai meditato al Santuario della Compassione.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 193,
+      "bit": 0
+     },
+     "fonte": "src/converse/B094_Compassion.u6s:85"
+    },
+    {
+     "id": "santuario_2",
+     "testo": "Hai meditato al Santuario del Valore.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 194,
+      "bit": 0
+     },
+     "fonte": "src/converse/B095_Valor.u6s:85"
+    },
+    {
+     "id": "santuario_3",
+     "testo": "Hai meditato al Santuario della Giustizia.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 195,
+      "bit": 0
+     },
+     "fonte": "src/converse/B096_Justice.u6s:85"
+    },
+    {
+     "id": "santuario_4",
+     "testo": "Hai meditato al Santuario del Sacrificio.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 196,
+      "bit": 0
+     },
+     "fonte": "src/converse/B097_Sacrifice.u6s:87"
+    },
+    {
+     "id": "santuario_5",
+     "testo": "Hai meditato al Santuario dell'Onore.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 197,
+      "bit": 0
+     },
+     "fonte": "src/converse/B098_Honor.u6s:85"
+    },
+    {
+     "id": "santuario_6",
+     "testo": "Hai meditato al Santuario della Spiritualità.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 198,
+      "bit": 0
+     },
+     "fonte": "src/converse/B099_Spirituality.u6s:85"
+    },
+    {
+     "id": "santuario_7",
+     "testo": "Hai meditato al Santuario dell'Umiltà.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 199,
+      "bit": 0
+     },
+     "fonte": "src/converse/B100_Humility.u6s:87"
+    }
+   ]
+  },
+  {
+   "id": "pietre_lunari",
+   "titolo": "Le pietre lunari",
+   "tipo": "principale",
+   "ordine": 13,
+   "luogo": "I santuari delle virtù",
+   "sintesi": "Su ogni santuario delle virtù è posata una pietra lunare: dove si trova, si apre il portale lunare della sua fase. Raccoglierla chiude quel portale; seppellirla altrove ne apre uno nuovo.",
+   "passi": [
+    {
+     "id": "pietra_0",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Onestà.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 0
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_1",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Compassione.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 1
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_2",
+     "testo": "Hai raccolto la pietra lunare del Santuario del Valore.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 2
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_3",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Giustizia.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 3
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_4",
+     "testo": "Hai raccolto la pietra lunare del Santuario del Sacrificio.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 4
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_5",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Onore.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 5
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_6",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Spiritualità.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 6
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    },
+    {
+     "id": "pietra_7",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Umiltà.",
+     "condizione": {
+      "tipo": "pietra_raccolta",
+      "i": 7
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi azzera la voce); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428 (posizioni iniziali)"
+    }
+   ]
+  },
+  {
+   "id": "libro_profezie",
+   "titolo": "Un libro in una lingua sconosciuta",
+   "tipo": "principale",
+   "ordine": 3,
+   "luogo": "Lycaeum (Moonglow)",
+   "sintesi": "Il libro trovato da Iolo è scritto in una lingua che nessuno conosce. Mariah, al Lycaeum, ne riconosce la scrittura, ma per decifrarlo le serve anche l'altra metà di un'antica tavola d'argento.",
+   "passi": [
+    {
+     "id": "esame",
+     "testo": "Hai superato la prova di magia di Mariah.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 5
+     },
+     "fonte": "src/converse/A033_Mariah.u6s:182"
+    },
+    {
+     "id": "prima_lettura",
+     "testo": "Mariah ha riconosciuto la scrittura: è il Libro delle Profezie.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 7
+     },
+     "fonte": "src/converse/A033_Mariah.u6s:85"
+    },
+    {
+     "id": "frammento",
+     "testo": "Hai preso dallo studio di Mariah il suo frammento della tavola d'argento.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 390
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (897,443,0); src/converse/A033_Mariah.u6s:77"
+    },
+    {
+     "id": "traduzione",
+     "testo": "Hai riportato al Lycaeum il libro con le due metà della tavola: Mariah può tradurre la profezia.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 60
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 389
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 390
+       },
+       {
+        "tipo": "luogo",
+        "x": 891,
+        "y": 436,
+        "z": 0,
+        "r": 12
+       }
+      ]
+     },
+     "fonte": "src/converse/A033_Mariah.u6s:42-43, 89; mappa/web/dati/luoghi.json (Biblioteca)"
+    },
+    {
+     "id": "sin_vraal",
+     "testo": "Hai conosciuto Sin'Vraal, il gargoyle esule nel deserto di cui ti ha parlato Mariah.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 141,
+      "bit": 0
+     },
+     "fonte": "src/converse/B042_Sin_Vraal.u6s:13"
+    }
+   ]
+  },
+  {
+   "id": "cubo_ciclopi",
+   "titolo": "Il grande blocco nero",
+   "tipo": "principale",
+   "ordine": 16,
+   "luogo": "Stonegate",
+   "sintesi": "Nel vecchio castello di Stonegate vive una famiglia di ciclopi con un bambino umano adottato. Papà custodisce nella cantina chiusa un «grande blocco nero» e cede la chiave solo a chi gli porta un pesce.",
+   "passi": [
+    {
+     "id": "papa",
+     "testo": "Hai conosciuto Papà, il ciclope del castello.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 143,
+      "bit": 0
+     },
+     "fonte": "src/converse/B044_Papa.u6s:36"
+    },
+    {
+     "id": "pesce",
+     "testo": "Hai un pesce da portare al ciclope.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 143,
+        "bit": 0
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 265
+       }
+      ]
+     },
+     "fonte": "src/converse/B044_Papa.u6s:36, 115"
+    },
+    {
+     "id": "chiave",
+     "testo": "In cambio del pesce, Papà ti ha dato la chiave arrugginita della cantina.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 143,
+      "bit": 2
+     },
+     "fonte": "mod/converse/B044_Papa.u6s:129-140 (F5.7: la chiave solo se Papà ce l'ha ancora; il bit 2 = pesce consegnato)"
+    },
+    {
+     "id": "cubo",
+     "testo": "Hai preso il Cubo del Vortice dalla cantina dei ciclopi.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 62
+     },
+     "fonte": "mappa/web/dati/oggetti_4.json (147,57,4); src/converse/B045_Mama.u6s:57"
+    }
+   ]
+  },
+  {
+   "id": "terra_gargoyle",
+   "titolo": "Il mondo dei gargoyle",
+   "tipo": "principale",
+   "ordine": 14,
+   "luogo": "Hythloth e la Terra dei Gargoyle",
+   "sintesi": "Il Capitano John vive da anni nelle profondità e studia i gargoyle: ne insegna la lingua e ti manda dal piccolo Beh Lem. Per muoverti fra loro senza pericolo, lo studioso Valkadesh consiglia di arrenderti all'Inquisitore Draxinusom.",
+   "passi": [
+    {
+     "id": "capitano_john",
+     "testo": "Il Capitano John ti ha raccontato la rovina del mondo dei gargoyle e ti ha parlato di Beh Lem.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 183,
+      "bit": 0
+     },
+     "fonte": "src/converse/B084_Captain_John.u6s:137"
+    },
+    {
+     "id": "vocabolario",
+     "testo": "Il Capitano John ti ha dato il suo vocabolario gargoyle.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 97
+     },
+     "fonte": "src/converse/B084_Captain_John.u6s:176"
+    },
+    {
+     "id": "lingua",
+     "testo": "Hai studiato il vocabolario: ora capisci la lingua dei gargoyle.",
+     "condizione": {
+      "tipo": "gargoyle"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2963-2971"
+    },
+    {
+     "id": "terra",
+     "testo": "Hai messo piede nella Terra dei Gargoyle.",
+     "condizione": {
+      "tipo": "livello",
+      "z": 5
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2559-2563"
+    },
+    {
+     "id": "beh_lem",
+     "testo": "Beh Lem si è unito alla compagnia per farti da guida.",
+     "condizione": {
+      "tipo": "compagnia",
+      "npc": 164
+     },
+     "fonte": "src/converse/B065_Beh_Lem.u6s:293, 339"
+    },
+    {
+     "id": "valkadesh",
+     "testo": "Lo studioso Valkadesh ti ha consigliato di arrenderti all'Inquisitore.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 169,
+      "bit": 0
+     },
+     "fonte": "src/converse/B070_Valkadesh.u6s:146"
+    },
+    {
+     "id": "draxinusom",
+     "testo": "Hai affrontato l'Inquisitore Draxinusom.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 167,
+      "bit": 0
+     },
+     "fonte": "src/converse/B068_Draxinusom.u6s:30"
+    },
+    {
+     "id": "amuleto",
+     "testo": "Hai deposto le armi davanti a Draxinusom: porti al collo l'Amuleto della Sottomissione.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 76
+     },
+     "fonte": "src/converse/B068_Draxinusom.u6s:113"
+    }
+   ]
+  },
+  {
+   "id": "lenti",
+   "titolo": "La richiesta del veggente",
+   "tipo": "principale",
+   "ordine": 15,
+   "luogo": "Terra dei Gargoyle e Moonglow",
+   "sintesi": "Il veggente Naxatilor vuole riportare il Codex nel Vortice, perché serva a entrambi i popoli. Prima ti chiede di leggere il Libro del Rituale e di recuperare la Lente del Vortice nella Sala della Conoscenza.",
+   "passi": [
+    {
+     "id": "naxatilor",
+     "testo": "Naxatilor ti ha mandato alla Sala della Conoscenza a leggere il Libro del Rituale e a prendere la Lente del Vortice.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 168,
+      "bit": 2
+     },
+     "fonte": "mod/converse/B069_Naxatilor.u6s:108"
+    },
+    {
+     "id": "sala",
+     "testo": "Hai raggiunto la Sala della Conoscenza.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 127,
+      "y": 175,
+      "z": 5,
+      "r": 12
+     },
+     "fonte": "mappa/web/dati/luoghi.json (Sala della Conoscenza); src/converse/B067_Caretaker.u6s:85-95"
+    },
+    {
+     "id": "lente_rotta",
+     "testo": "Hai trovato la lente rotta del Vortice.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 395
+     },
+     "fonte": "mappa/web/dati/oggetti_5.json (124,194,5)"
+    },
+    {
+     "id": "lente_riparata",
+     "testo": "Il Fabbricante di lenti ha ridato forma alla Lente del Vortice, la Lente gargoyle.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 396
+     },
+     "fonte": "src/converse/B071_Lensmaker.u6s:125"
+    },
+    {
+     "id": "ephemerides",
+     "testo": "L'astronomo Ephemerides ha tenuto la Lente gargoyle per ricavarne una copia concava: gli serve una spada di vetro.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 35,
+      "bit": 7
+     },
+     "fonte": "mod/converse/A035_Ephemerides.u6s:157-164 (F6.5: conto del portatore (OBJCOUNT) a 157, DELETE 396 dal portatore a 158, OBJCOUNT che riconta a 159, NEW a Ephemerides a 163, SETF 7 a 164)"
+    },
+    {
+     "id": "spada",
+     "testo": "Hai una spada di vetro da portare a Ephemerides.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 35,
+        "bit": 7
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 48
+       }
+      ]
+     },
+     "fonte": "mod/converse/A035_Ephemerides.u6s:164, 169; src/converse/A070_Dale.u6s:115"
+    },
+    {
+     "id": "lente_britannia",
+     "testo": "Ephemerides ha fuso la spada di vetro nella Lente di Britannia e ti ha restituito la Lente gargoyle.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 35,
+      "bit": 6
+     },
+     "fonte": "mod/converse/A035_Ephemerides.u6s:207-210"
+    }
+   ]
+  },
+  {
+   "id": "mongolfiera",
+   "titolo": "L'arte perduta della mongolfiera",
+   "tipo": "principale",
+   "ordine": 17,
+   "luogo": "Isola di Sutek, Paws, New Magincia e Minoc",
+   "sintesi": "Certi luoghi si raggiungono solo in volo. L'inventore della mongolfiera partì per l'isola del folle mago Sutek e non tornò più; con i suoi progetti si può ricostruire il pallone. A Paws Arbeth fila la seta di ragno e Marissa cuce l'involucro, a New Magincia Charlotte tesse la seta, a Minoc Michelle intreccia la navicella.",
+   "passi": [
+    {
+     "id": "progetti",
+     "testo": "Hai recuperato i progetti di mongolfiera dalle ossa dell'aeronauta.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 270
+     },
+     "fonte": "mappa/web/dati/oggetti_4.json (su un cadavere a 179,221,4); src/converse/B030_Sutek.u6s:40-42"
+    },
+    {
+     "id": "filo",
+     "testo": "Arbeth ha filato la seta di ragno in un rocchetto di seta.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 226
+     },
+     "fonte": "mod/converse/B004_Arbeth.u6s:199"
+    },
+    {
+     "id": "stoffa",
+     "testo": "Charlotte ha tessuto la seta in un panno.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 241
+     },
+     "fonte": "src/converse/A095_Charlotte.u6s:125"
+    },
+    {
+     "id": "involucro",
+     "testo": "Marissa ha cucito l'involucro di seta del pallone.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 421
+     },
+     "fonte": "src/converse/B003_Marissa.u6s:126"
+    },
+    {
+     "id": "navicella",
+     "testo": "Michelle ha intrecciato la navicella.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 422
+     },
+     "fonte": "src/converse/A068_Michelle.u6s:351"
+    },
+    {
+     "id": "calderone_corda",
+     "testo": "Hai con te i progetti, un calderone e una corda.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 270
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 147
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 284
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1956-1964"
+    },
+    {
+     "id": "montata",
+     "testo": "Hai montato la mongolfiera.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 420
+       },
+       {
+        "tipo": "veicolo",
+        "obj": 423
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1967-1978"
+    },
+    {
+     "id": "in_volo",
+     "testo": "Hai preso il volo in mongolfiera.",
+     "condizione": {
+      "tipo": "veicolo",
+      "obj": 423
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2100-2107"
+    }
+   ]
+  },
+  {
+   "id": "sacra_missione",
+   "titolo": "La sacra missione",
+   "tipo": "principale",
+   "ordine": 18,
+   "luogo": "Terra dei Gargoyle",
+   "sintesi": "Un campo di forza protegge il Codex e lascia passare solo chi è in sacra missione. La missione si riceve all'Altare della Singolarità, nel tempio fra le montagne, dopo aver compreso i tre principi dei gargoyle.",
+   "passi": [
+    {
+     "id": "bolesh",
+     "testo": "Il capitano Bolesh ti ha parlato del campo di forza che circonda il Codex.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 165,
+      "bit": 0
+     },
+     "fonte": "src/converse/B066_Bolesh.u6s:35"
+    },
+    {
+     "id": "tempio",
+     "testo": "Hai raggiunto l'Altare della Singolarità, nel tempio dove si arriva solo in volo.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 200,
+      "bit": 0
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:6"
+    },
+    {
+     "id": "catacombe",
+     "testo": "L'Altare ti ha mandato nelle catacombe del Controllo, della Passione e della Diligenza.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 200,
+      "bit": 2
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:156"
+    },
+    {
+     "id": "controllo",
+     "testo": "Nelle catacombe del Controllo hai ascoltato la statua di Mondain.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 189,
+      "bit": 0
+     },
+     "fonte": "src/converse/B090_Mondain.u6s:114"
+    },
+    {
+     "id": "passione",
+     "testo": "Nelle catacombe della Passione hai ascoltato la statua di Minax.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 190,
+      "bit": 0
+     },
+     "fonte": "src/converse/B091_Minax.u6s:113"
+    },
+    {
+     "id": "diligenza",
+     "testo": "Nelle catacombe della Diligenza hai ascoltato la statua di Exodus.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 191,
+      "bit": 0
+     },
+     "fonte": "src/converse/B092_Exodus.u6s:111"
+    },
+    {
+     "id": "mantra",
+     "testo": "Hai pronunciato il Mantra della Singolarità: la sacra missione è cominciata.",
+     "condizione": {
+      "tipo": "quest",
+      "valore": 1
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:122-124; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117"
+    }
+   ]
+  },
+  {
+   "id": "sherry",
+   "titolo": "L'amica di Lord British",
+   "tipo": "secondaria",
+   "ordine": 101,
+   "luogo": "Castello di Lord British",
+   "sintesi": "Sherry, la topolina parlante di Lord British, è disposta ad aiutarti e a seguirti, ma prima vuole un po' di formaggio.",
+   "passi": [
+    {
+     "id": "chiede_formaggio",
+     "testo": "Sherry ti ha chiesto un po' di formaggio.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 9,
+      "bit": 6
+     },
+     "fonte": "src/converse/A009_Sherry.u6s:63, 101"
+    },
+    {
+     "id": "formaggio",
+     "testo": "Hai dato del formaggio a Sherry.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 9,
+      "bit": 5
+     },
+     "fonte": "src/converse/A009_Sherry.u6s:126"
+    },
+    {
+     "id": "si_unisce",
+     "testo": "Sherry si è unita alla compagnia.",
+     "condizione": {
+      "tipo": "compagnia",
+      "npc": 9
+     },
+     "fonte": "src/converse/A009_Sherry.u6s:139"
+    }
+   ]
+  },
+  {
+   "id": "caccia_chuckles",
+   "titolo": "L'indizio del giullare",
+   "tipo": "secondaria",
+   "ordine": 102,
+   "luogo": "Castello di Lord British e mezza Britannia",
+   "sintesi": "Chuckles, il giullare di corte, ha un indizio «importante» ma non te lo dice: ti manda a frugare nel forziere della stanza di Nystul, e da lì comincia una caccia al tesoro di pergamene per tutta Britannia.",
+   "passi": [
+    {
+     "id": "pergamena_primo",
+     "testo": "Hai trovato la pergamena nel forziere della stanza di Nystul.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 48
+     },
+     "fonte": "src/converse/A010_Chuckles.u6s:111; traduzione/libri.po:242 (testo 47); mappa/web/dati/oggetti_0.json (forziere a 296,369,0)"
+    },
+    {
+     "id": "pergamena_serpent",
+     "testo": "Hai trovato la pergamena sotto una pianta a Serpent's Hold.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 49
+     },
+     "fonte": "traduzione/libri.po:247 (testo 48); mappa/web/dati/oggetti_0.json (557,933,0)"
+    },
+    {
+     "id": "pergamena_minoc",
+     "testo": "Hai trovato la pergamena sotto un alveare di Minoc.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 50
+     },
+     "fonte": "traduzione/libri.po:252 (testo 49); mappa/web/dati/oggetti_0.json (582,93,0)"
+    },
+    {
+     "id": "pergamena_moonglow",
+     "testo": "Hai trovato la pergamena nel clavicembalo della Taverna della Bottiglia Blu.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 51
+     },
+     "fonte": "traduzione/libri.po:257 (testo 50); mappa/web/dati/oggetti_0.json (clavicembalo a 934,532,0)"
+    },
+    {
+     "id": "pergamena_yew",
+     "testo": "Hai trovato la pergamena in un letto della prigione di Yew.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 52
+     },
+     "fonte": "traduzione/libri.po:262 (testo 51); mappa/web/dati/oggetti_0.json (letto a 243,177,0)"
+    },
+    {
+     "id": "pergamena_magincia",
+     "testo": "Hai trovato la pergamena sotto un calderone di New Magincia.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 53
+     },
+     "fonte": "traduzione/libri.po:267 (testo 52); mappa/web/dati/oggetti_0.json (750,668,0)"
+    },
+    {
+     "id": "pergamena_leone",
+     "testo": "Hai trovato l'ultima pergamena in un leone di pietra del castello di Lord British: «Avete vinto!»",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 152,
+      "qual": 54
+     },
+     "fonte": "traduzione/libri.po:272 (testo 53); mappa/web/dati/oggetti_0.json (leone di pietra a 305,366,0)"
+    },
+    {
+     "id": "smith",
+     "testo": "Hai conosciuto Smith, il cavallo parlante della capanna di Iolo: l'ultima pergamena mandava da lui.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 132,
+      "bit": 0
+     },
+     "fonte": "src/converse/B033_Smith.u6s:12; traduzione/libri.po:272"
+    }
+   ]
+  },
+  {
+   "id": "mago_di_oz",
+   "titolo": "Un libro per il re",
+   "tipo": "secondaria",
+   "ordine": 103,
+   "luogo": "Castello di Lord British",
+   "sintesi": "Lord British colleziona libri rari e ha promesso una grande ricompensa a chi gli porterà una copia del «Mago di Oz».",
+   "passi": [
+    {
+     "id": "libro",
+     "testo": "Hai trovato una copia del Mago di Oz.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 151,
+      "qual": 75
+     },
+     "fonte": "src/converse/A005_Lord_British.u6s:248; mappa/web/dati/oggetti_1.json (236,100,1)"
+    },
+    {
+     "id": "consegna",
+     "testo": "Hai consegnato il libro a Lord British, che ti ha ricompensato con delle gemme.",
+     "condizione": {
+      "tipo": "conteggio",
+      "metrica": "oggetti_dati",
+      "k1": [
+       5
+      ],
+      "k2": [
+       151
+      ],
+      "min": 1
+     },
+     "manuale": true,
+     "fonte": "src/converse/A005_Lord_British.u6s:270-271; evento «scambio» del registro: il libro (151) dato a Lord British (5)"
+    }
+   ]
+  },
+  {
+   "id": "fantasma_quenton",
+   "titolo": "Uno spettro senza voce",
+   "tipo": "secondaria",
+   "ordine": 104,
+   "luogo": "Skara Brae",
+   "sintesi": "A Skara Brae si dice che Quenton, trovato morto accanto al pozzo e attribuito ai gargoyle, infesti il paese. Il suo spettro muove le labbra ma non ha voce: Dezana dice che gli spiriti rispondono solo muovendo le cose intorno.",
+   "passi": [
+    {
+     "id": "fantasma",
+     "testo": "Hai incontrato lo spettro di Quenton.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 91,
+      "bit": 0
+     },
+     "fonte": "mod/converse/A091_Quenton.u6s:22"
+    },
+    {
+     "id": "seduta",
+     "testo": "Hai lanciato Seduta spiritica davanti allo spettro.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 91,
+      "bit": 7
+     },
+     "fonte": "mod/converse/A091_Quenton.u6s:90; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:6-8"
+    },
+    {
+     "id": "verita",
+     "testo": "Il fantasma di Quenton ti ha rivelato chi lo ha ucciso.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 91,
+      "bit": 6
+     },
+     "fonte": "mod/converse/A091_Quenton.u6s:107"
+    },
+    {
+     "id": "confronto",
+     "testo": "Hai messo l'assassino di Quenton davanti alla verità.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 90,
+      "bit": 5
+     },
+     "fonte": "mod/converse/A090_Michael.u6s:133"
+    },
+    {
+     "id": "pace",
+     "testo": "Lo spirito di Quenton ha trovato pace.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 91,
+      "bit": 5
+     },
+     "fonte": "mod/converse/A091_Quenton.u6s:125"
+    }
+   ]
+  },
+  {
+   "id": "torta",
+   "titolo": "Un uovo per la torta",
+   "tipo": "secondaria",
+   "ordine": 105,
+   "luogo": "Trinsic e Serpent's Hold",
+   "sintesi": "Sandy, il cuoco di Lord Whitsaber a Trinsic, vuole preparare la torta maginciana e promette un favore in cambio: gli serve un uovo di drago, che si trova nella tana di Destard. Anche Shubin, il cuoco di Serpent's Hold, cerca lo stesso ingrediente.",
+   "passi": [
+    {
+     "id": "uovo",
+     "testo": "Hai un uovo di drago.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 417
+     },
+     "fonte": "mod/converse/A075_Sandy.u6s:23; mappa/web/dati/oggetti_4.json (dieci uova fra 41,41 e 46,46, livello 4)"
+    },
+    {
+     "id": "sandy",
+     "testo": "Hai consegnato l'uovo di drago a Sandy.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 75,
+      "bit": 2
+     },
+     "fonte": "mod/converse/A075_Sandy.u6s:39-46 (F6.5: conto del portatore (OBJCOUNT) a 39, DELETE 417 dal portatore a 40, OBJCOUNT che riconta a 41, NEW a Sandy a 45, SETF 2 a 46)"
+    },
+    {
+     "id": "shubin",
+     "testo": "Hai portato un uovo di drago anche a Shubin.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 153,
+      "bit": 1
+     },
+     "manuale": true,
+     "fonte": "mod/converse/B054_Shubin.u6s:103-114 (F6: alla prima consegna DELETE da chi porta l'uovo, ADDKARMA 5 e SETF 1; dopo, niente karma); «manuale» resta per le consegne fatte prima della F6, che non accendevano il bit"
+    }
+   ]
+  },
+  {
+   "id": "gilda_ladri",
+   "titolo": "La cintura della gilda",
+   "tipo": "secondaria",
+   "ordine": 106,
+   "luogo": "Buccaneer's Den e fogne di Britain",
+   "sintesi": "Dietro la faccia svampita di Budo si nasconde un uomo della gilda dei ladri. Per entrarvi bisogna procurarsi la cintura di un membro da «ritirare»: una donna nascosta nelle fogne sotto Britain. Meglio non lasciare cadaveri in giro.",
+   "passi": [
+    {
+     "id": "cintura",
+     "testo": "Hai la cintura della gilda.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 25
+     },
+     "fonte": "src/converse/B016_Budo.u6s:84, 176-192"
+    },
+    {
+     "id": "membro",
+     "testo": "Budo ti ha accolto nella gilda dei ladri.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 115,
+      "bit": 7
+     },
+     "fonte": "src/converse/B016_Budo.u6s:92"
+    }
+   ]
+  },
+  {
+   "id": "mappa_strappata",
+   "titolo": "La mappa strappata",
+   "tipo": "secondaria",
+   "ordine": 107,
+   "luogo": "Britannia",
+   "sintesi": "Il tesoro del Capitano Hawkins è sepolto su un'isola, ma la sua ciurma ne strappò la mappa in nove pezzi, finiti in mani diverse: vecchi pirati, marinai, sotterranei e relitti. Il vecchio Homer, a Buccaneer's Den, ne sa più di quanto dica.",
+   "passi": [
+    {
+     "id": "homer",
+     "testo": "Homer ti ha raccontato della mappa del Capitano Hawkins, strappata in nove pezzi.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 116,
+      "bit": 6
+     },
+     "fonte": "src/converse/B017_Homer.u6s:151"
+    },
+    {
+     "id": "whitsaber",
+     "testo": "Lord Whitsaber ha ammesso il suo passato da pirata.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 76,
+      "bit": 2
+     },
+     "fonte": "src/converse/A076_Whitsaber.u6s:94"
+    },
+    {
+     "id": "pezzo_401",
+     "testo": "Whitsaber ti ha affidato il suo pezzo di mappa.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 76,
+      "bit": 3
+     },
+     "fonte": "src/converse/A076_Whitsaber.u6s:128-129"
+    },
+    {
+     "id": "pezzo_402",
+     "testo": "Arturos ti ha venduto il suo pezzo di mappa.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 402
+     },
+     "fonte": "src/converse/B039_Arturos.u6s:266"
+    },
+    {
+     "id": "pezzo_404",
+     "testo": "Ybarra ti ha ceduto, in cambio di cibo, il pezzo di mappa che non riusciva a mangiare.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 404
+     },
+     "fonte": "src/converse/B086_Ybarra.u6s:128"
+    },
+    {
+     "id": "pezzo_405",
+     "testo": "Morchella ti ha dato il suo pezzo di mappa in cambio dello scudo magico.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 156,
+      "bit": 7
+     },
+     "fonte": "mod/converse/B057_Morchella.u6s:105-115 (F6.5: conto del portatore (OBJCOUNT) a 105, DELETE 16 dal portatore a 106, OBJCOUNT che riconta a 107, NEW a Morchella a 113, SETF 7 a 114, GIVE 405 da Morchella al portatore a 115)"
+    },
+    {
+     "id": "pezzo_406",
+     "testo": "Hai ritrovato nei sotterranei il pezzo di mappa che Heftimus perse fra i ratti.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 406
+     },
+     "fonte": "mappa/web/dati/oggetti_3.json (149,5,3); src/converse/A047_Heftimus.u6s:130"
+    },
+    {
+     "id": "pezzo_400",
+     "testo": "Hai trovato un pezzo di mappa addosso a un cadavere, nel profondo dei sotterranei.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 400
+     },
+     "fonte": "mappa/web/dati/oggetti_4.json (cadavere a 248,40,4)"
+    },
+    {
+     "id": "pezzo_403",
+     "testo": "Hai trovato un pezzo di mappa in una borsa nascosta in una cassa sotterranea.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 403
+     },
+     "fonte": "mappa/web/dati/oggetti_1.json (borsa in una cassa a 237,53,1)"
+    },
+    {
+     "id": "pezzo_407",
+     "testo": "Hai trovato un pezzo di mappa nella stiva della nave naufragata.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 407
+     },
+     "fonte": "mappa/web/dati/oggetti_0.json (relitto a 426,933,0)"
+    },
+    {
+     "id": "otto_pezzi",
+     "testo": "Hai riunito gli otto pezzi di mappa che Homer ti aveva chiesto.",
+     "condizione": {
+      "tipo": "oggetti",
+      "obj": [
+       400,
+       401,
+       402,
+       403,
+       404,
+       405,
+       406,
+       407
+      ],
+      "min": 8
+     },
+     "fonte": "src/converse/B017_Homer.u6s:8"
+    },
+    {
+     "id": "nono_pezzo",
+     "testo": "Homer ti ha consegnato il nono pezzo, che teneva in tasca.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 408
+     },
+     "fonte": "src/converse/B017_Homer.u6s:232"
+    },
+    {
+     "id": "promessa",
+     "testo": "Hai promesso a Homer di riportargli il mantello di tempesta, e lui ti ha detto dove scavare.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 116,
+      "bit": 5
+     },
+     "fonte": "src/converse/B017_Homer.u6s:246, 250-256"
+    },
+    {
+     "id": "scavo",
+     "testo": "Hai scavato dove indicava la mappa e hai raggiunto il fondo della buca.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 211,
+      "z": 1,
+      "r": 2
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1291-1316 (in superficie si scava solo a 707,835,0; la buca porta a 179,211,1)"
+    },
+    {
+     "id": "tomba",
+     "testo": "Hai trovato la tomba del Capitano Hawkins.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 201,
+      "z": 1,
+      "r": 2
+     },
+     "fonte": "mappa/web/dati/oggetti_1.json (lapide a 179,201,1, testo 114); traduzione/libri.po"
+    },
+    {
+     "id": "tesoro",
+     "testo": "Hai trovato il tesoro di Hawkins, e con esso l'altra metà della tavola d'argento.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 389
+     },
+     "fonte": "mappa/web/dati/oggetti_4.json (tavola d'argento a 155,213,4); src/converse/A033_Mariah.u6s:54"
+    },
+    {
+     "id": "mantello",
+     "testo": "Hai mantenuto la parola: Homer ha avuto il suo mantello di tempesta.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 116,
+      "bit": 4
+     },
+     "fonte": "mod/converse/B017_Homer.u6s:199-207 (F6.5: conto del portatore (OBJCOUNT) a 199, DELETE 81 dal portatore a 200, OBJCOUNT che riconta a 201, NEW a Homer a 205, ADDKARMA 10 e SETF 4 a 206-207)"
+    }
+   ]
+  },
+  {
+   "id": "becchini",
+   "titolo": "Il becchino e lo scavatore",
+   "tipo": "secondaria",
+   "ordine": 108,
+   "luogo": "Empath Abbey",
+   "sintesi": "Glen D'Arc, l'imbalsamatore, e Mole, il suo becchino, non si rivolgono più la parola e usano te come messaggero. Al centro della lite c'è una pala.",
+   "passi": [
+    {
+     "id": "inizio",
+     "testo": "Glen e Mole non si parlano più: ti tocca fare da messaggero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 2
+       },
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 2
+       }
+      ]
+     },
+     "fonte": "src/converse/B047_Glen.u6s:75; src/converse/B079_Mole.u6s:37, 101"
+    },
+    {
+     "id": "glen_1",
+     "testo": "Glen: «Usi la pala che gli diedi quando lo assunsi!»",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 3
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B047_Glen.u6s:29"
+    },
+    {
+     "id": "mole_1",
+     "testo": "Mole: «Quella pala si è rotta al terzo giorno.»",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 3
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B079_Mole.u6s:32"
+    },
+    {
+     "id": "glen_2",
+     "testo": "Glen: «Poteva comprarsene un'altra.»",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 4
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B047_Glen.u6s:24"
+    },
+    {
+     "id": "mole_2",
+     "testo": "Mole: «E con quali soldi?»",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 4
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B079_Mole.u6s:27"
+    },
+    {
+     "id": "glen_3",
+     "testo": "Glen accusa Mole di aver sperperato in taverna l'indennità per l'attrezzatura.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 5
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B047_Glen.u6s:19"
+    },
+    {
+     "id": "mole_3",
+     "testo": "Mole: «Il vecchio taccagno non mi ha mai pagato!»",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 5
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B079_Mole.u6s:22"
+    },
+    {
+     "id": "glen_4",
+     "testo": "Glen si è ricordato di non aver mai pagato Mole.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 6
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "mod/converse/B047_Glen.u6s:17-22 (bit 6 di Glen)"
+    },
+    {
+     "id": "mole_4",
+     "testo": "Mole ci crederà quando avrà le monete in mano.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 6
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/B079_Mole.u6s:17"
+    },
+    {
+     "id": "pala",
+     "testo": "Hai regalato una pala a Mole, che ti ha ringraziato con un consiglio: tenere d'occhio il vecchio Glen, perché dicono che non tutti i morti finiscano dove dovrebbero.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
+     },
+     "fonte": "mod/converse/B079_Mole.u6s:119-139 (il regalo accende in un colpo i bit 2-7 di Mole e 2-5 di Glen: i passi precedenti non vengono più registrati; dalla F5.7 non accende più il bit 6 di Glen, che ricompensa ancora: passo 'ricompensa')"
+    },
+    {
+     "id": "ricompensa",
+     "testo": "Glen ti ha ringraziato per aver sistemato la faccenda con Mole e ti ha lasciato gli averi del mago morto disteso sul suo tavolo.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 146,
+        "bit": 6
+       },
+       {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 7
+       }
+      ]
+     },
+     "fonte": "mod/converse/B047_Glen.u6s:14-22 (F5.7: dopo la pala Glen ringrazia, poi la ricompensa a parole; glen_4 resta il passo di chi porta i messaggi senza pala); mod/converse/B079_Mole.u6s:134-138"
+    }
+   ]
+  },
+  {
+   "id": "mantra_elad",
+   "titolo": "Un pirata in cerca di virtù",
+   "tipo": "secondaria",
+   "ordine": 109,
+   "luogo": "Buccaneer's Den",
+   "sintesi": "Il capitano Elad ha perso la nave, giura di aver smesso di bere e vuole conoscere il Mantra dell'Onestà per migliorarsi: offre cinque monete a chi glielo rivela. Lo chiede una volta sola, al congedo.",
+   "passi": [
+    {
+     "id": "risposta",
+     "testo": "Hai risposto alla domanda di Elad e intascato cinque monete.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 112,
+      "bit": 7
+     },
+     "fonte": "src/converse/B013_Elad.u6s:160-162"
+    },
+    {
+     "id": "mantra_vero",
+     "testo": "Hai insegnato a Elad il vero Mantra dell'Onestà.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 112,
+      "bit": 6
+     },
+     "fonte": "src/converse/B013_Elad.u6s:158"
+    }
+   ]
+  },
+  {
+   "id": "libro_snilwit",
+   "titolo": "Un libro per Dr. Cat",
+   "tipo": "secondaria",
+   "ordine": 110,
+   "luogo": "Paws",
+   "sintesi": "Dr. Cat, oste della Tana del Gatto, pagherebbe bene una copia del Grande libro di strategia dei giochi da tavolo di Snilwit, per insegnare nuovi giochi ai clienti.",
+   "passi": [
+    {
+     "id": "libro",
+     "testo": "Hai trovato il libro di strategia di Snilwit.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 151,
+      "qual": 70
+     },
+     "fonte": "src/converse/B011_Dr__Cat.u6s:593; mappa/web/dati/oggetti_1.json (233,105,1)"
+    },
+    {
+     "id": "venduto",
+     "testo": "Hai venduto il libro di Snilwit a Dr. Cat.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 110,
+      "bit": 2
+     },
+     "fonte": "src/converse/B011_Dr__Cat.u6s:619"
+    }
+   ]
+  },
+  {
+   "id": "scudo_serpente",
+   "titolo": "L'Ordine del Serpente d'Argento",
+   "tipo": "secondaria",
+   "ordine": 111,
+   "luogo": "Serpent's Hold",
+   "sintesi": "Koranada, maestro dell'Ordine del Serpente d'Argento, accoglie l'Avatar senza le solite prove, ma ogni membro deve farsi il proprio scudo: ci pensa il fabbro Gherick, se gli si portano i materiali.",
+   "passi": [
+    {
+     "id": "ordine",
+     "testo": "Koranada ti ha accolto nell'Ordine del Serpente d'Argento.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 159,
+      "bit": 7
+     },
+     "fonte": "src/converse/B060_Koranada.u6s:151"
+    },
+    {
+     "id": "materiali",
+     "testo": "Hai con te i materiali per lo scudo: uno scudo curvo, una pepita d'oro e una gemma.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 159,
+        "bit": 7
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 10
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 89
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 77
+       }
+      ]
+     },
+     "fonte": "src/converse/B053_Gherick.u6s:112; src/converse/B060_Koranada.u6s:151"
+    },
+    {
+     "id": "scudo",
+     "testo": "Gherick ti ha forgiato lo scudo magico del Serpente d'Argento.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 152,
+      "bit": 2
+     },
+     "fonte": "src/converse/B053_Gherick.u6s:116-120"
+    }
+   ]
+  },
+  {
+   "id": "fuochi_fatui",
+   "titolo": "Voci da un altro piano",
+   "tipo": "secondaria",
+   "ordine": 112,
+   "luogo": "La foresta dei fuochi fatui e Moonglow",
+   "sintesi": "I fuochi fatui sono proiezioni di Xorinia, un essere che commercia informazioni fra i piani dell'esistenza. A Moonglow, Xiao vende gli incantesimi dell'Ottavo Cerchio solo a chi ha appreso il segreto dei fuochi fatui.",
+   "passi": [
+    {
+     "id": "pagamento",
+     "testo": "Un fuoco fatuo ti ha spiegato come si paga Xorinia.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 201,
+      "bit": 7
+     },
+     "fonte": "src/converse/B102_Wisp.u6s:51"
+    },
+    {
+     "id": "campione",
+     "testo": "Un fuoco fatuo ti ha regalato un «campione di informazione»: un incantesimo che nessun manuale riporta.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 201,
+      "bit": 3
+     },
+     "fonte": "src/converse/B102_Wisp.u6s:56-58; src/converse/A036_Xiao.u6s:243"
+    },
+    {
+     "id": "libro",
+     "testo": "Hai trovato Il libro perduto dei mantra, una fonte d'informazione abbastanza densa per Xorinia.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 151,
+      "qual": 77
+     },
+     "fonte": "src/converse/B102_Wisp.u6s:8; mappa/web/dati/oggetti_1.json (205,109,1)"
+    },
+    {
+     "id": "scambio",
+     "testo": "Hai venduto il libro ai Rklbwm, con Xorinia a fare da tramite.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 201,
+      "bit": 6
+     },
+     "fonte": "src/converse/B102_Wisp.u6s:82"
+    },
+    {
+     "id": "incantesimo_ottavo",
+     "testo": "Hai imparato un incantesimo dell'Ottavo Cerchio.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 113
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 114
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 115
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 116
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 118
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 119
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 120
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 58,
+        "qual": 121
+       }
+      ]
+     },
+     "fonte": "src/converse/A036_Xiao.u6s:234, 243; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:80-88"
+    }
+   ]
+  },
+  {
+   "id": "silenzio_matt",
+   "titolo": "Il silenzio di Matt",
+   "tipo": "secondaria",
+   "ordine": 113,
+   "luogo": "Britain",
+   "sintesi": "Anya, che gestisce la Taverna del Cinghiale Blu, ha un solo desiderio: che il marito Matt, sordomuto da un incidente d'infanzia, senta suonare almeno una volta la figlia Ariana. Spera che tu conosca un incantesimo capace di ridargli l'udito.",
+   "passi": [
+    {
+     "id": "promessa",
+     "testo": "Hai promesso ad Anya di cercare un modo per ridare l'udito a Matt.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 1
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A015_Anya.u6s:81, 92, 201 (parole «marito» e «desiderio»; L005: SETF 1 al sì); src/converse/A015_Anya.u6s:46-61, 152-164"
+    },
+    {
+     "id": "tiberius",
+     "testo": "Tiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma una sera alla taverna ha visto Matt battere il piede al tamburo di un trovatore, e ti ha mandato dai bardi.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 2
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A026_Tiberius.u6s:46, 455 (parole hear,deaf,matt, con il bit 1 di Anya; L100: SETF 2 di Anya); src/converse/B080_Sionnach.u6s:3 (il trovatore col tamburo)"
+    },
+    {
+     "id": "kenneth",
+     "testo": "Kenneth ti ha svelato un segreto da bardo: con le mani sul legno del clavicembalo si sente ogni nota. Ma per Matt deve suonare Ariana.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 3
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A011_Kenneth.u6s:21, 114 (parole matt,deaf,hear, con il bit 2 di Anya; L100: SETF 3 di Anya)"
+    },
+    {
+     "id": "coraggio",
+     "testo": "Hai fatto coraggio ad Ariana: suonerà per suo padre alla taverna, la sera.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 1
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A013_Ariana.u6s:47, 193 (L150: con il bit 3 di Anya ne parla dopo il saluto; L201: SETF 1 al sì)"
+    },
+    {
+     "id": "musica",
+     "testo": "Alla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 14,
+      "bit": 1
+     },
+     "stato_di": "mondo",
+     "fonte": "mod/converse/A013_Ariana.u6s:176, 216-218 (L201: al lavoro alla taverna, variabile 32 = 144; L211: SETF 1 e 0 di Matt, ADDKARMA 5); mappa/web/dati/oggetti_0.json (clavicembalo 156 a 383,402,0)"
+    },
+    {
+     "id": "grazie",
+     "testo": "Anya ti ha detto grazie con le lacrime agli occhi, e ti ha preparato una torta.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 4
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A015_Anya.u6s:38, 494-495, 502-507 (L000 -> L230: SETF 4, ADDKARMA 5; L236: la torta 131 con CANCARRY, NEW, SETF 5)"
+    }
+   ]
+  },
+  {
+   "id": "rune_restituite",
+   "titolo": "Le rune restituite",
+   "tipo": "secondaria",
+   "ordine": 114,
+   "luogo": "Trinsic e Britain",
+   "sintesi": "Non tutte le rune si conquistano: alcune si hanno in prestito, e chi le custodisce confida di vederle tornare. Quando una runa avuta in prestito non ti serve più, puoi riportarla a chi ne ha cura, e fartela ridare se occorre.",
+   "passi": [
+    {
+     "id": "onore",
+     "testo": "Hai riportato la Runa dell'Onore a Lord Whitsaber, che la custodisce in casa sua.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 76,
+      "bit": 4
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A076_Whitsaber.u6s:186-196 (L200: DELETE dal portatore, OBJINPARTY, NEW nello zaino; SETF 4 e ADDKARMA 5 la prima volta); src/converse/A076_Whitsaber.u6s:114-118"
+    },
+    {
+     "id": "compassione",
+     "testo": "Hai restituito la Runa della Compassione ad Ariana.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 2
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A013_Ariana.u6s:248-256 (L230: DELETE dal portatore, OBJINPARTY, NEW nello zaino; SETF 2 e ADDKARMA 5 la prima volta)"
+    }
+   ]
+  },
+  {
+   "id": "colomba_di_cove",
+   "titolo": "La Colomba di Cove",
+   "tipo": "secondaria",
+   "ordine": 115,
+   "luogo": "Britain e Cove",
+   "sintesi": "Lazeena, la cantastorie della Taverna del Cinghiale Blu, si fa chiamare la Colomba e viene da Cove. Nelle sue rime canta del suo Artegal, partito per il Santuario della Compassione e mai tornato.",
+   "passi": [
+    {
+     "id": "lazeena",
+     "testo": "Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 19,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 19,
+        "bit": 1
+       }
+      ]
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A019_Lazeena.u6s:30 (SETF 0); mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120)"
+    },
+    {
+     "id": "artegal",
+     "testo": "A Cove, sentito il nome di Lazeena, il ferito senza nome ha ritrovato per un attimo la memoria: è Artegal, e chiede che la sua Colomba sappia che è vivo.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 123,
+      "bit": 1
+     },
+     "stato_di": "mondo",
+     "fonte": "mod/converse/B024_Artegal.u6s:46 (SETF 1)"
+    },
+    {
+     "id": "sollievo",
+     "testo": "Hai portato a Lazeena la notizia che Artegal è vivo, e lei ha cantato una strofa di sollievo.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 19,
+      "bit": 1
+     },
+     "stato_di": "mondo",
+     "stato_nota": "anche del giocatore: il karma, dato una volta sola (§2.3: da allora Lazeena sa che Artegal vive)",
+     "fonte": "mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120)"
+    }
+   ]
+  },
+  {
+   "id": "troppo_tardi",
+   "titolo": "Troppo tardi?",
+   "tipo": "secondaria",
+   "ordine": 116,
+   "luogo": "Terra dei Gargoyle",
+   "sintesi": "Nella Terra dei Gargoyle un artigiano ha perso tutta la famiglia nei cataclismi e ha smesso di lavorare: per lui la salvezza è arrivata troppo tardi. Gli altri gargoyle perdono la pazienza, e l'armaiolo sa che cosa gli servirebbe.",
+   "passi": [
+    {
+     "id": "artigiano",
+     "testo": "Hai parlato con l'artigiano gargoyle, che ha perso la famiglia e crede che la salvezza sia arrivata troppo tardi.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 0
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B073_Goodscrafter.u6s:53 (SETF 0)"
+    },
+    {
+     "id": "statue",
+     "testo": "Hai ascoltato le statue dei tre principi, in fondo alle loro catacombe: Controllo, Passione e Diligenza.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 189,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 190,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 191,
+        "bit": 0
+       }
+      ]
+     },
+     "stato_di": "giocatore",
+     "fonte": "src/converse/B090_Mondain.u6s:114 (SETF 0); src/converse/B091_Minax.u6s:113 (SETF 0); src/converse/B092_Exodus.u6s:111 (SETF 0)"
+    },
+    {
+     "id": "al_lavoro",
+     "testo": "Hai raccontato all'artigiano ciò che le tre statue ti hanno insegnato, e lui è tornato al lavoro.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 1
+     },
+     "stato_di": "mondo",
+     "fonte": "mod/converse/B073_Goodscrafter.u6s:167 (SETF 1; ADDKARMA 5 a 166)"
+    }
+   ]
+  },
+  {
+   "id": "fiori_per_beyvin",
+   "titolo": "I fiori per Beyvin",
+   "tipo": "secondaria",
+   "ordine": 117,
+   "luogo": "Moonglow",
+   "sintesi": "Manrel, il falegname di Moonglow, affida a chi va a trovare suo cugino Beyvin un mazzo di fiori da lasciare sulla tomba. Poi non gli resta che sperare che siano arrivati: Beyvin era l'uomo più onesto della città, e Moonglow è la città dell'Onestà.",
+   "passi": [
+    {
+     "id": "fiori",
+     "testo": "Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 40,
+      "bit": 7
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A040_Manrel.u6s:126 (SETF 7)"
+    },
+    {
+     "id": "grazie",
+     "testo": "Manrel ha visto la prova della tua visita alla tomba di Beyvin, e ti ha ringraziato per i fiori.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 40,
+      "bit": 1
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A040_Manrel.u6s:153 (SETF 1; ADDKARMA 2 a 154)"
+    }
+   ]
+  },
+  {
+   "id": "carta_di_nathaniel",
+   "titolo": "La carta di Nathaniel",
+   "tipo": "secondaria",
+   "ordine": 118,
+   "luogo": "Empath Abbey",
+   "sintesi": "Sylaina Moorehead, vedova del pirata Nathaniel, vive in una casetta sulla spiaggia. Il marito le lasciò un medaglione d'oro con dentro un pezzo di carta nautica che, diceva, l'avrebbe fatta ricca; ma degli zingari glielo rubarono, e a lei resta solo il ricordo.",
+   "passi": [
+    {
+     "id": "sylaina",
+     "testo": "Hai conosciuto Sylaina, la vedova del pirata Nathaniel.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 147,
+      "bit": 0
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B048_Sylaina.u6s:26 (SETF 0)"
+    },
+    {
+     "id": "tesoro",
+     "testo": "Hai trovato il tesoro del Capitano Hawkins, dove portava anche la carta di Nathaniel.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 389
+       },
+       {
+        "tipo": "flag",
+        "npc": 116,
+        "bit": 4
+       }
+      ]
+     },
+     "stato_di": "giocatore",
+     "fonte": "mappa/web/dati/oggetti_4.json (tavola d'argento 389 a 155,213,4); mod/converse/B048_Sylaina.u6s:102, 112 (le prove del tesoro che legge Sylaina); mod/converse/B017_Homer.u6s:207 (SETF 4; ADDKARMA 10 a 206)"
+    },
+    {
+     "id": "verita",
+     "testo": "Hai detto a Sylaina dove portava la carta di suo marito: al tesoro del Capitano Hawkins.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 147,
+      "bit": 1
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B048_Sylaina.u6s:139 (SETF 1; ADDKARMA 5 a 140)"
+    }
+   ]
+  },
+  {
+   "id": "demone_del_deserto",
+   "titolo": "Il demone del deserto",
+   "tipo": "secondaria",
+   "ordine": 119,
+   "luogo": "Serpent's Hold",
+   "sintesi": "A Serpent's Hold il barone de Hugh vuole farsi un nome: con un esercito ucciderà il potente demone Sin'Vraal, signore delle creature che strisciano nel deserto. Koranada, maestro dell'Ordine, consiglia di andare a vedere che cosa il barone creda sia il coraggio.",
+   "passi": [
+    {
+     "id": "de_hugh",
+     "testo": "Hai conosciuto il barone de Hugh, che a Serpent's Hold cerca guerrieri per il suo esercito.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 157,
+      "bit": 0
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B058_de_Hugh.u6s:15 (SETF 0)"
+    },
+    {
+     "id": "sin_vraal",
+     "testo": "Hai conosciuto Sin'Vraal: il «demone» del deserto è un gargoyle.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 141,
+      "bit": 0
+     },
+     "stato_di": "giocatore",
+     "fonte": "src/converse/B042_Sin_Vraal.u6s:13 (SETF 0)"
+    },
+    {
+     "id": "rinuncia",
+     "testo": "Hai raccontato a de Hugh chi è davvero Sin'Vraal, e il barone ha rinunciato alla caccia.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 157,
+      "bit": 1
+     },
+     "stato_di": "mondo",
+     "fonte": "mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126)"
+    }
+   ]
+  },
+  {
+   "id": "due_sorelle",
+   "titolo": "Le due sorelle",
+   "tipo": "secondaria",
+   "ordine": 120,
+   "luogo": "Fra gli zingari",
+   "sintesi": "Karina, la giovane figlia di Zoltan, re degli zingari, ama la vita sulla strada ma sente la mancanza della sorella, e chiede a chi incontra se ne ha notizie.",
+   "passi": [
+    {
+     "id": "karina",
+     "testo": "Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 134,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 134,
+        "bit": 1
+       }
+      ]
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B035_Karina.u6s:89 (SETF 0); mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113)"
+    },
+    {
+     "id": "penumbra",
+     "testo": "Penumbra, la sorella di Karina, ti ha affidato un saluto per lei.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 41,
+      "bit": 4
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/A041_Penumbra.u6s:82 (SETF 4)"
+    },
+    {
+     "id": "saluto",
+     "testo": "Hai portato a Karina il saluto di Penumbra.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 134,
+      "bit": 1
+     },
+     "stato_di": "giocatore",
+     "fonte": "mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113)"
+    }
+   ]
+  }
+ ],
+ "traguardi": [
+  {
+   "id": "vero_avatar",
+   "titolo": "Il vero Avatar",
+   "descrizione": "Supera le domande di Lord British sul Compendio e ricevi la chiave del castello.",
+   "categoria": "missioni",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 5,
+    "bit": 7
+   },
+   "fonte": "src/converse/A005_Lord_British.u6s:58-59"
+  },
+  {
+   "id": "tavola_ricomposta",
+   "titolo": "La tavola ricomposta",
+   "descrizione": "Riunisci le due metà dell'antica tavola d'argento.",
+   "categoria": "missioni",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 389
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 390
+     }
+    ]
+   },
+   "fonte": "src/converse/A033_Mariah.u6s:42-43"
+  },
+  {
+   "id": "nove_pezzi",
+   "titolo": "Nove pezzi di mappa",
+   "descrizione": "Riunisci tutti e nove i pezzi della mappa del Capitano Hawkins.",
+   "categoria": "missioni",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetti",
+    "obj": [
+     400,
+     401,
+     402,
+     403,
+     404,
+     405,
+     406,
+     407,
+     408
+    ],
+    "min": 9
+   },
+   "fonte": "src/converse/B017_Homer.u6s:8, 232"
+  },
+  {
+   "id": "resa_onorevole",
+   "titolo": "Resa onorevole",
+   "descrizione": "Arrenditi all'Inquisitore Draxinusom e ricevi l'Amuleto della Sottomissione.",
+   "categoria": "missioni",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 76
+   },
+   "fonte": "src/converse/B068_Draxinusom.u6s:113"
+  },
+  {
+   "id": "vecchi_nemici",
+   "titolo": "Vecchi nemici",
+   "descrizione": "Ascolta le statue di Mondain, Minax ed Exodus nelle catacombe dei tre principi.",
+   "categoria": "missioni",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 189,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 190,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 191,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B090_Mondain.u6s:114; src/converse/B091_Minax.u6s:113; src/converse/B092_Exodus.u6s:111"
+  },
+  {
+   "id": "in_sacra_missione",
+   "titolo": "In sacra missione",
+   "descrizione": "Ricevi la sacra missione all'Altare della Singolarità.",
+   "categoria": "missioni",
+   "segreto": true,
+   "condizione": {
+    "tipo": "quest",
+    "valore": 1
+   },
+   "fonte": "src/converse/B101_Singularity.u6s:122-124"
+  },
+  {
+   "id": "codex_restituito",
+   "titolo": "La saggezza condivisa",
+   "descrizione": "Restituisci il Codex al Vortice.",
+   "categoria": "missioni",
+   "segreto": true,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "finale",
+    "min": 1
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:813-837; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua"
+  },
+  {
+   "id": "profezia_lampo",
+   "titolo": "Profezia lampo",
+   "descrizione": "Porta a termine l'impresa entro un anno di gioco.",
+   "categoria": "missioni",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "stat",
+      "nome": "finale",
+      "min": 1
+     },
+     {
+      "tipo": "non",
+      "di": {
+       "tipo": "stat",
+       "nome": "giorni",
+       "min": 336
+      }
+     }
+    ]
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua:2-4, 411-475 (anno di 12 mesi da 28 giorni)"
+  },
+  {
+   "id": "portale_rosso",
+   "titolo": "Il portale rosso",
+   "descrizione": "Attraversa un portale rosso aperto con la Sfera delle Lune.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "portali_rossi",
+    "min": 1
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:90-122, 2599-2614"
+  },
+  {
+   "id": "portale_lunare",
+   "titolo": "Viaggio lunare",
+   "descrizione": "Attraversa un portale lunare blu.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "portali_lunari",
+    "min": 1
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2615-2643"
+  },
+  {
+   "id": "santuario_spiritualita",
+   "titolo": "Il santuario fuori dal mondo",
+   "descrizione": "Raggiungi il Santuario della Spiritualità, dove non porta nessuna strada.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 23,
+    "y": 23,
+    "z": 1,
+    "r": 3
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:110; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_07/gate_travel.lua:9-11"
+  },
+  {
+   "id": "sopra_le_montagne",
+   "titolo": "Sopra le montagne",
+   "descrizione": "Raggiungi il Tempio della Singolarità, che non si raggiunge a piedi.",
+   "categoria": "viaggio",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 200,
+    "bit": 0
+   },
+   "fonte": "src/converse/B101_Singularity.u6s:6; src/converse/B066_Bolesh.u6s:79-85"
+  },
+  {
+   "id": "scialuppa",
+   "titolo": "Remi in acqua",
+   "descrizione": "Metti in acqua una scialuppa e sali a bordo.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "veicolo",
+    "obj": 414
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1843-1852"
+  },
+  {
+   "id": "armatore",
+   "titolo": "Armatore",
+   "descrizione": "Procurati l'atto di proprietà di una nave.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 1
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 2
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 3
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 4
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 5
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 6
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 7
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 8
+     }
+    ]
+   },
+   "fonte": "src/converse/B022_Fentrissa.u6s:153 (qualità 1-2); src/converse/A053_Peer.u6s:177 (3-4); src/converse/A072_Trebor.u6s:180 (5-6); src/converse/A028_Arty.u6s:205 (7-8)"
+  },
+  {
+   "id": "barca_a_remi",
+   "titolo": "Una barca a remi",
+   "descrizione": "Procurati l'atto di proprietà di una scialuppa.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 128
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 129
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 130
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 131
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 132
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 133
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 134
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 149,
+      "qual": 135
+     }
+    ]
+   },
+   "fonte": "src/converse/B022_Fentrissa.u6s:153 (qualità 128-129); src/converse/A053_Peer.u6s:177 (130-131); src/converse/A072_Trebor.u6s:180 (132-133); src/converse/A028_Arty.u6s:205 (134-135)"
+  },
+  {
+   "id": "accampamento",
+   "titolo": "Sotto le stelle",
+   "descrizione": "Accampati e riposa fino a guarire.",
+   "categoria": "viaggio",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "riposi",
+    "min": 1
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/timed_event.cpp:745-770"
+  },
+  {
+   "id": "respinto",
+   "titolo": "Passaggio negato",
+   "descrizione": "Tenta di raggiungere il Codex senza essere in sacra missione.",
+   "categoria": "viaggio",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "luogo",
+      "x": 923,
+      "y": 873,
+      "z": 0,
+      "r": 1
+     },
+     {
+      "tipo": "non",
+      "di": {
+       "tipo": "quest",
+       "valore": 1
+      }
+     }
+    ]
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390 (barriera obj 416 a 923,872,0)"
+  },
+  {
+   "id": "dietro_le_sbarre",
+   "titolo": "Dietro le sbarre",
+   "descrizione": "Finisci in una cella della prigione di Yew.",
+   "categoria": "viaggio",
+   "segreto": true,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 231,
+    "y": 186,
+    "z": 0,
+    "r": 0
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2396-2457 (la guardia porta chi si arrende a 231,186,0)"
+  },
+  {
+   "id": "corno_argento",
+   "titolo": "Il richiamo d'argento",
+   "descrizione": "Trova il corno che evoca i serpenti d'argento.",
+   "categoria": "viaggio",
+   "segreto": true,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 313
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/usecode.lua:41-65; mappa/web/dati/oggetti_5.json (72,193,5)"
+  },
+  {
+   "id": "corte_lord_british",
+   "titolo": "Di casa a corte",
+   "descrizione": "Fai conoscenza con Nystul, Sir Geoffrey, Tholden, Sherry, Chuckles e il cuoco Maldric.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 6,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 8,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 9,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 10,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 32,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A006_Nystul.u6s:61; A007_Geoffrey.u6s:36; A008_Tholden.u6s:12; A009_Sherry.u6s:39; A010_Chuckles.u6s:12; A032_Maldric.u6s:8"
+  },
+  {
+   "id": "conservatorio",
+   "titolo": "Amici del Conservatorio",
+   "descrizione": "Conosci i bardi Kenneth e Nan e la loro allieva Ariana.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 11,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 12,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "mod/converse/A011_Kenneth.u6s:17; src/converse/A012_Nan.u6s:12; mod/converse/A013_Ariana.u6s:42 (src/converse/A013_Ariana.u6s:14 nell'originale)"
+  },
+  {
+   "id": "volti_di_britain",
+   "titolo": "Volti di Britain",
+   "descrizione": "Fai conoscenza con tutti gli abitanti di Britain, dal fabbro Max al campanaro Daver.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 14,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 16,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 17,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 18,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 19,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 20,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 21,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 22,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 23,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 24,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 25,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 26,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 27,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 28,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 29,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 30,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 31,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A014_Matt.u6s:11; A015_Anya.u6s:128; A016_Gwenneth.u6s:12; A017_Peyton.u6s:19; A018_Max.u6s:13; A019_Lazeena.u6s:19; A020_Fyodor.u6s:27; A021_Daver.u6s:15; A022_Efram.u6s:25; A023_Rufus.u6s:35; A024_Nema.u6s:14; A025_Cullen.u6s:11; A026_Tiberius.u6s:40; A027_Wilbur.u6s:13; A028_Arty.u6s:13; A029_Lynn.u6s:14; A030_Terri.u6s:130; A031_Kytyn.u6s:12"
+  },
+  {
+   "id": "studiosi_lycaeum",
+   "titolo": "Tra gli studiosi",
+   "descrizione": "Conosci Mariah, Thariand, Ephemerides, Xiao e Dargoth.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 34,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 35,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 36,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 37,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A033_Mariah.u6s:15; A034_Thariand.u6s:12; mod/converse/A035_Ephemerides.u6s:49; src/converse/A036_Xiao.u6s:25; A037_Dargoth.u6s:42"
+  },
+  {
+   "id": "gente_di_moonglow",
+   "titolo": "Gente di Moonglow",
+   "descrizione": "Conosci Rob, Lord Aganar, Manrel, Penumbra e Derydlus.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 38,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 39,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 40,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 41,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 42,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A038_Rob.u6s:20; A039_Aganar.u6s:13; A040_Manrel.u6s:14; A041_Penumbra.u6s:9; A042_Derydlus.u6s:9"
+  },
+  {
+   "id": "jhelom",
+   "titolo": "Benvenuti a Jhelom",
+   "descrizione": "Conosci Lord Zellivan, Nomaan l'armaiolo e il vecchio pirata Heftimus.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 43,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 44,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 47,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A043_Zellivan.u6s:11; A044_Nomaan.u6s:21; A047_Heftimus.u6s:35"
+  },
+  {
+   "id": "spada_e_barile",
+   "titolo": "Habitué della Spada e Barile",
+   "descrizione": "Fai amicizia con gli avventori della taverna di Jhelom: Stelnar, Van Kellian, Lyssandra, Culham e Jerris.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 45,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 46,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 48,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 49,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 50,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A045_Stelnar.u6s:24; A046_Van_Kellian.u6s:14; A048_Lyssandra.u6s:27; A049_Culham.u6s:18; A050_Jerris.u6s:41"
+  },
+  {
+   "id": "spiritwood",
+   "titolo": "Vecchi compagni dello Spiritwood",
+   "descrizione": "Lascia che Shamino ti presenti il suo vecchio compagno d'avventure Stelnar Starhelm.",
+   "categoria": "incontri",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 45,
+    "bit": 2
+   },
+   "fonte": "src/converse/A045_Stelnar.u6s:25"
+  },
+  {
+   "id": "omdu_yaf",
+   "titolo": "Ombogo sano",
+   "descrizione": "Congedati da Utomo il fabbro con il suo «Omdu Yaf»: da allora ti accoglierà con un «Ombogo sano!» e un gran sorriso.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 57,
+    "bit": 0
+   },
+   "fonte": "src/converse/A057_Utomo.u6s:128"
+  },
+  {
+   "id": "rime_isola",
+   "titolo": "Rime sull'isola",
+   "descrizione": "Fai visita a Horance, l'alchimista poeta dell'isola.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 88,
+    "bit": 7
+   },
+   "fonte": "src/converse/A088_Horance.u6s:22"
+  },
+  {
+   "id": "tavolo_capitani",
+   "titolo": "Il tavolo dei capitani",
+   "descrizione": "Fai conoscenza con i quattro capitani della taverna di Buccaneer's Den e ascolta le loro versioni sul Capitano John.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 111,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 112,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 113,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 114,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B012_Captain_Fox.u6s:20; B013_Elad.u6s:24; B014_Leodon.u6s:22; B015_Leonna.u6s:19"
+  },
+  {
+   "id": "di_casa_a_paws",
+   "titolo": "Di casa a Paws",
+   "descrizione": "Fai conoscenza con gli abitanti di Paws, dal filatore timido a Dr. Cat.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 99,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 100,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 101,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 102,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 103,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 104,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 105,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 106,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 108,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 109,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 110,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B000_Patrick.u6s:18; B001_Thindle.u6s:17; mod/converse/B002_Mortude.u6s:22 (F6.5, D34: il nome di Mortude ora si accende; aggiunto il 9/10/2026 su decisione dell'utente); src/converse/B003_Marissa.u6s:33; mod/converse/B004_Arbeth.u6s:34; src/converse/B005_Grison.u6s:25; B006_Dorin.u6s:22; B007_Merideth.u6s:19; B009_Ubermon.u6s:25; B010_Timothy.u6s:21; B011_Dr__Cat.u6s:37"
+  },
+  {
+   "id": "tira_e_molla",
+   "titolo": "Due teste, una bestia",
+   "descrizione": "Chiedi il nome al Tira e Molla, la bestia a due teste creata da Sutek.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 130,
+    "bit": 0
+   },
+   "fonte": "src/converse/B031_Pushme_Pullyu.u6s:28"
+  },
+  {
+   "id": "cavallo_parlante",
+   "titolo": "Il cavallo parlante",
+   "descrizione": "Fai due chiacchiere con Smith, il cavallo della capanna di Iolo.",
+   "categoria": "incontri",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 132,
+    "bit": 0
+   },
+   "fonte": "src/converse/B033_Smith.u6s:12"
+  },
+  {
+   "id": "veggente_zingara",
+   "titolo": "Un arrivo previsto",
+   "descrizione": "Incontra Taynith, la zingara che aveva previsto il tuo arrivo in una visione.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 136,
+    "bit": 0
+   },
+   "fonte": "mod/converse/B037_Taynith.u6s:21"
+  },
+  {
+   "id": "senza_scarpe",
+   "titolo": "L'uomo senza scarpe",
+   "descrizione": "Parla con Bonn, l'ex pirata dell'Isola del Pugnale convinto che tu voglia rubargli le scarpe.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 142,
+    "bit": 0
+   },
+   "fonte": "src/converse/B043_Bonn.u6s:12"
+  },
+  {
+   "id": "famiglia_ciclopi",
+   "titolo": "Una famiglia allargata",
+   "descrizione": "Conosci Papà, Mamma e Myles, il bambino umano adottato dai ciclopi.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 143,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 144,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 145,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B044_Papa.u6s:36; B045_Mama.u6s:21; B046_Myles.u6s:11"
+  },
+  {
+   "id": "vecchie_conoscenze",
+   "titolo": "Vecchie conoscenze",
+   "descrizione": "Porta Iolo da Sionnach, il tamburino che conobbe da ragazzo.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 179,
+    "bit": 4
+   },
+   "fonte": "src/converse/B080_Sionnach.u6s:37"
+  },
+  {
+   "id": "senza_nome",
+   "titolo": "I senza nome",
+   "descrizione": "Parla con i gargoyle che non hanno ancora un nome: fabbricante di lenti, incantatore di serpenti, artigiano, guaritore, armaiolo e cuoco.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 170,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 171,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 173,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 174,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 175,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B071_Lensmaker.u6s:31; B072_Snake_Charmer.u6s:23; B073_Goodscrafter.u6s:30; B074_Healer.u6s:43; B075_Weaponsmith.u6s:28; B076_Foodmaker.u6s:152"
+  },
+  {
+   "id": "due_contadini",
+   "titolo": "Due modi di coltivare",
+   "descrizione": "Conosci entrambi i capi contadini gargoyle, Nash e Krill.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 176,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 177,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B077_Farmer_Nash.u6s:28; src/converse/B078_Farmer_Krill.u6s:28"
+  },
+  {
+   "id": "compagna_minuscola",
+   "titolo": "La compagna più piccola",
+   "descrizione": "Accogli nella compagnia Sherry, la topolina di Lord British.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 9
+   },
+   "fonte": "src/converse/A009_Sherry.u6s:139"
+  },
+  {
+   "id": "iolo_gwenno",
+   "titolo": "Di nuovo insieme",
+   "descrizione": "Viaggia con Iolo e sua moglie Gwenno nella stessa compagnia.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "compagnia",
+      "npc": 4
+     },
+     {
+      "tipo": "compagnia",
+      "npc": 66
+     }
+    ]
+   },
+   "fonte": "src/converse/A066_Gwenno.u6s:115, 128-130"
+  },
+  {
+   "id": "jaana_compagna",
+   "titolo": "La druida di Yew",
+   "descrizione": "Accogli Jaana nella compagnia.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 62
+   },
+   "fonte": "src/converse/A062_Jaana.u6s:80"
+  },
+  {
+   "id": "julia_compagna",
+   "titolo": "Mani callose",
+   "descrizione": "Accogli nella compagnia Julia, che a Minoc costruisce strumenti musicali.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 67
+   },
+   "fonte": "src/converse/A067_Julia.u6s:112"
+  },
+  {
+   "id": "katrina_compagna",
+   "titolo": "Un'umile contadina",
+   "descrizione": "Accogli Katrina nella compagnia.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 97
+   },
+   "fonte": "src/converse/A097_Katrina.u6s:81"
+  },
+  {
+   "id": "equipaggio_cerva",
+   "titolo": "L'equipaggio della Cerva d'Oro",
+   "descrizione": "Viaggia con Leodon e Leonna, capitana e prima ufficiale della Cerva d'Oro.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "compagnia",
+      "npc": 113
+     },
+     {
+      "tipo": "compagnia",
+      "npc": 114
+     }
+    ]
+   },
+   "fonte": "src/converse/B014_Leodon.u6s:151; src/converse/B015_Leonna.u6s:112"
+  },
+  {
+   "id": "gorn_compagnia",
+   "titolo": "Il barbaro vagabondo",
+   "descrizione": "Accogli nella compagnia Gorn, il guerriero barbaro senza patria.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 131
+   },
+   "fonte": "src/converse/B032_Gorn.u6s:82"
+  },
+  {
+   "id": "blaine_compagnia",
+   "titolo": "Il giocoliere zingaro",
+   "descrizione": "Accogli nella compagnia Blaine, il giovane giocoliere degli zingari.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 137
+   },
+   "fonte": "src/converse/B038_Blaine.u6s:100"
+  },
+  {
+   "id": "cavaliere_ashtalarea",
+   "titolo": "Da un altro mondo",
+   "descrizione": "Accogli Seggallion, cavaliere di Ashtalarea caduto in Britannia attraverso una fiamma blu.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 162
+   },
+   "fonte": "src/converse/B063_Seggallion.u6s:100"
+  },
+  {
+   "id": "piccolo_amico",
+   "titolo": "Un piccolo amico",
+   "descrizione": "Viaggia con Beh Lem, il figlio dello studioso Valkadesh.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 164
+   },
+   "fonte": "src/converse/B065_Beh_Lem.u6s:293, 339"
+  },
+  {
+   "id": "attesa_sentri",
+   "titolo": "Finalmente in viaggio",
+   "descrizione": "Accogli nella compagnia Sentri, che ti aspettava a Serpent's Hold.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "compagnia",
+    "npc": 186
+   },
+   "fonte": "src/converse/B087_Sentri.u6s:60"
+  },
+  {
+   "id": "un_nome_onesto",
+   "titolo": "Un nome onesto",
+   "descrizione": "Presentati con il tuo vero nome a Culham, Lord Antonio, Conor, Gertan e al visconte Ahrmaand.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 49,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 92,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 94,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 124,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 127,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/A049_Culham.u6s:17-18; A092_Antonio.u6s:21; A094_Conor.u6s:23; B025_Gertan.u6s:11-12; B028_Ahrmaand.u6s:26-27"
+  },
+  {
+   "id": "promessa_ariana",
+   "titolo": "Una promessa a una bambina",
+   "descrizione": "Prometti ad Ariana di tornare ad ascoltarla suonare quando sarà grande.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 13,
+    "bit": 4
+   },
+   "fonte": "src/converse/A013_Ariana.u6s:76-77"
+  },
+  {
+   "id": "permesso_onesto",
+   "titolo": "Con il permesso della mamma",
+   "descrizione": "Ottieni la runa di Ariana dopo aver chiesto davvero il permesso ad Anya.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 6
+     },
+     {
+      "tipo": "non",
+      "di": {
+       "tipo": "flag",
+       "npc": 13,
+       "bit": 5
+      }
+     }
+    ]
+   },
+   "fonte": "src/converse/A015_Anya.u6s:150; src/converse/A013_Ariana.u6s:116-120"
+  },
+  {
+   "id": "bugia_ariana",
+   "titolo": "Una bugia a fin di bene?",
+   "descrizione": "Fatti dare la runa da Ariana giurando di avere il permesso dei genitori... senza averlo.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 6
+     },
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 5
+     }
+    ]
+   },
+   "fonte": "src/converse/A013_Ariana.u6s:103, 116-120"
+  },
+  {
+   "id": "musica_nelle_mani",
+   "titolo": "Musica nelle mani",
+   "descrizione": "Fai sentire a Matt, sordo da bambino, la musica di sua figlia.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 14,
+    "bit": 1
+   },
+   "fonte": "mod/converse/A013_Ariana.u6s:216 (L211: SETF 1 di Matt)"
+  },
+  {
+   "id": "promessa_mantenuta",
+   "titolo": "Promessa mantenuta",
+   "descrizione": "Prometti ad Ariana di tornare ad ascoltarla, e ascoltala suonare per suo padre.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 4
+     },
+     {
+      "tipo": "flag",
+      "npc": 14,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "src/converse/A013_Ariana.u6s:75-77 e mod/converse/A013_Ariana.u6s:115 (bit 4 di Ariana, la promessa); mod/converse/A013_Ariana.u6s:216 (L211: SETF 1 di Matt)"
+  },
+  {
+   "id": "parola_d_onore",
+   "titolo": "Parola d'onore",
+   "descrizione": "Riporta a Lord Whitsaber la Runa dell'Onore, quando non ti serve più.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 76,
+    "bit": 4
+   },
+   "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s:196 (L200: SETF 4)"
+  },
+  {
+   "id": "in_buone_mani",
+   "titolo": "In buone mani",
+   "descrizione": "Restituisci ad Ariana la Runa della Compassione.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 13,
+    "bit": 2
+   },
+   "fonte": "mod/converse/A013_Ariana.u6s:256 (L230: SETF 2)"
+  },
+  {
+   "id": "sulla_bocca_di_tutti",
+   "titolo": "Sulla bocca di tutti",
+   "descrizione": "Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 6,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 15,
+      "bit": 6
+     },
+     {
+      "tipo": "flag",
+      "npc": 25,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 44,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 59,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 60,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 66,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 94,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 89,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 39,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 124,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A005_Lord_British.u6s:119 (R01: SETF 1); mod/converse/A005_Lord_British.u6s:125 (R02: SETF 2); mod/converse/A007_Geoffrey.u6s:51 (R04: SETF 1); mod/converse/A006_Nystul.u6s:71 (R07: SETF 1); mod/converse/A033_Mariah.u6s:13 (R08: SETF 1); mod/converse/A015_Anya.u6s:50 (R09: SETF 6); mod/converse/A015_Anya.u6s:45 (R10: SETF 6); mod/converse/A025_Cullen.u6s:39 (R11: SETF 1); mod/converse/A044_Nomaan.u6s:31 (R12: SETF 1); mod/converse/A059_Lenora.u6s:29 (R13: SETF 2); mod/converse/A060_Boskin.u6s:48 (R14: SETF 2); mod/converse/A066_Gwenno.u6s:17 (R15: SETF 1); mod/converse/A094_Conor.u6s:23 (R16: SETF 1); mod/converse/A089_Marney.u6s:36 (R17: SETF 1); mod/converse/A039_Aganar.u6s:25 (R31: SETF 1); mod/converse/B025_Gertan.u6s:24 (R32: SETF 1); mappa/web/dati/reazioni.json (F6.2, R01, R02, R04, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R31, R32)"
+  },
+  {
+   "id": "skara_brae_ricorda",
+   "titolo": "Skara Brae ricorda Quenton",
+   "descrizione": "Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 89,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 85,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 83,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 86,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 82,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 84,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A089_Marney.u6s:41 (R18: SETF 2); mod/converse/A085_Marta.u6s:29 (R19: SETF 1); mod/converse/A083_Gideon.u6s:36 (R20: SETF 1); mod/converse/A086_Yorl.u6s:34 (R21: SETF 1); mod/converse/A082_Trenton.u6s:27 (R22: SETF 1); mod/converse/A084_Stivius.u6s:36 (R23: SETF 1); mappa/web/dati/reazioni.json (F6.3, R18, R19, R20, R21, R22, R23)"
+  },
+  {
+   "id": "le_malelingue",
+   "titolo": "Le malelingue",
+   "descrizione": "Lascia scendere il karma tanto che qualcuno te lo faccia notare.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 3
+     },
+     {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 3
+     },
+     {
+      "tipo": "flag",
+      "npc": 2,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 3,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 4,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 10,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A005_Lord_British.u6s:130 (R03: SETF 3); mod/converse/A007_Geoffrey.u6s:61 (R06: SETF 3); mod/converse/A002_Dupre.u6s:28 (R27: SETF 2); mod/converse/A003_Shamino.u6s:30 (R29: SETF 2); mod/converse/A004_Iolo.u6s:28 (R28: SETF 2); mod/converse/A010_Chuckles.u6s:27 (R30: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R03, R06, R27, R29, R28, R30)"
+  },
+  {
+   "id": "un_gargoyle_a_corte",
+   "titolo": "Un gargoyle a corte",
+   "descrizione": "Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti.",
+   "categoria": "incontri",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 2,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A007_Geoffrey.u6s:56 (R05: SETF 2); mod/converse/A002_Dupre.u6s:22 (R24: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R05, R24)"
+  },
+  {
+   "id": "fili_ricuciti",
+   "titolo": "Fili ricuciti",
+   "descrizione": "Chiudi tutte e sei le piccole storie che Britannia aveva lasciato a metà.",
+   "categoria": "missioni",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 19,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 172,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 40,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 147,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 157,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 134,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/B073_Goodscrafter.u6s:167 (SETF 1; ADDKARMA 5 a 166); mod/converse/A040_Manrel.u6s:153 (SETF 1; ADDKARMA 2 a 154); mod/converse/B048_Sylaina.u6s:139 (SETF 1; ADDKARMA 5 a 140); mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126); mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); D27 a: le sei missioni della F6.4"
+  },
+  {
+   "id": "un_cuore_grande",
+   "titolo": "Un cuore grande",
+   "descrizione": "Fai un'elemosina generosa a chi tende la mano.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 47,
+    "bit": 1
+   },
+   "fonte": "mod/converse/A047_Heftimus.u6s:45 (SETF 1; ADDKARMA 2 a 44); src/converse/A047_Heftimus.u6s:3-28 (l'obolo dell'originale, senza karma); D28 a"
+  },
+  {
+   "id": "parola_di_pirata",
+   "titolo": "Parola di pirata",
+   "descrizione": "Mantieni la promessa fatta al vecchio Homer e consegnagli il mantello di tempesta.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 116,
+    "bit": 4
+   },
+   "fonte": "mod/converse/B017_Homer.u6s:199-207 (F6.5: conto del portatore (OBJCOUNT) a 199, DELETE 81 dal portatore a 200, OBJCOUNT che riconta a 201, NEW a Homer a 205, ADDKARMA 10 e SETF 4 a 206-207)"
+  },
+  {
+   "id": "elad_bugia",
+   "titolo": "Cinque monete di menzogna",
+   "descrizione": "Rifila al capitano Elad un mantra falso e intasca le sue cinque monete.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 112,
+      "bit": 7
+     },
+     {
+      "tipo": "non",
+      "di": {
+       "tipo": "flag",
+       "npc": 112,
+       "bit": 6
+      }
+     }
+    ]
+   },
+   "fonte": "src/converse/B013_Elad.u6s:160-167"
+  },
+  {
+   "id": "pace_quenton",
+   "titolo": "Riposa in pace",
+   "descrizione": "Dai pace allo spirito di Quenton.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 91,
+    "bit": 5
+   },
+   "fonte": "mod/converse/A091_Quenton.u6s:125-126"
+  },
+  {
+   "id": "aura_onore",
+   "titolo": "Un'aura d'onore",
+   "descrizione": "Presentati al veggente Naxatilor con il karma nella fascia più alta: leggerà nella tua aura.",
+   "categoria": "virtù",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 168,
+    "bit": 0
+   },
+   "fonte": "mod/converse/B069_Naxatilor.u6s:40-46"
+  },
+  {
+   "id": "prima_meditazione",
+   "titolo": "Il primo mantra",
+   "descrizione": "Medita con il mantra giusto all'altare di un santuario.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 192,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 193,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 194,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 195,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 196,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 197,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 198,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 199,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:87; src/converse/B094_Compassion.u6s:85; src/converse/B095_Valor.u6s:85; src/converse/B096_Justice.u6s:85; src/converse/B097_Sacrifice.u6s:87; src/converse/B098_Honor.u6s:85; src/converse/B099_Spirituality.u6s:85; src/converse/B100_Humility.u6s:87"
+  },
+  {
+   "id": "pellegrino",
+   "titolo": "Il pellegrinaggio delle otto virtù",
+   "descrizione": "Medita a tutti e otto i santuari delle virtù.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "missione",
+    "id": "santuari"
+   },
+   "manuale": true,
+   "fonte": "src/converse/B093_Honesty.u6s:89-98; tutti i passi della missione «santuari», registrati uno per volta"
+  },
+  {
+   "id": "karma_99",
+   "titolo": "Anima senza macchia",
+   "descrizione": "Porta il karma al massimo.",
+   "categoria": "virtù",
+   "segreto": false,
+   "condizione": {
+    "tipo": "karma_min",
+    "valore": 99
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/player.cpp:240-242"
+  },
+  {
+   "id": "lezione_scherma",
+   "titolo": "Lezione di scherma",
+   "descrizione": "Prendi una lezione di scherma da Monsieur Loubet: la tua destrezza sale.",
+   "categoria": "crescita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 158,
+    "bit": 7
+   },
+   "fonte": "src/converse/B059_Loubet.u6s:39-40"
+  },
+  {
+   "id": "livello_6",
+   "titolo": "Esperienza da vendere",
+   "descrizione": "Un membro della compagnia raggiunge il sesto livello.",
+   "categoria": "crescita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "livello_max",
+    "min": 6
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:104-111"
+  },
+  {
+   "id": "studente_modello",
+   "titolo": "Chi ha letto il Compendio",
+   "descrizione": "Rispondi alle domande sul Compendio di Lord British, di Mariah e di Selganor.",
+   "categoria": "crescita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 7
+     },
+     {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 5
+     },
+     {
+      "tipo": "flag",
+      "npc": 64,
+      "bit": 5
+     }
+    ]
+   },
+   "fonte": "src/converse/A005_Lord_British.u6s:59; src/converse/A033_Mariah.u6s:182; src/converse/A064_Selganor.u6s:256"
+  },
+  {
+   "id": "occhi_sul_cielo",
+   "titolo": "Occhi sul cielo",
+   "descrizione": "Procurati un sestante, un telescopio e una sfera di cristallo.",
+   "categoria": "crescita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 93
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 154
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 155
+     }
+    ]
+   },
+   "fonte": "mod/converse/A035_Ephemerides.u6s:276"
+  },
+  {
+   "id": "primo_nemico",
+   "titolo": "Primo sangue",
+   "descrizione": "Guadagna i primi punti di esperienza abbattendo una creatura malvagia.",
+   "categoria": "combattimento",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "esperienza_guadagnata",
+    "min": 1
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1073-1079"
+  },
+  {
+   "id": "esperienza_6400",
+   "titolo": "Seimilaquattrocento",
+   "descrizione": "Fai guadagnare alla compagnia, in tutto, 6400 punti di esperienza.",
+   "categoria": "combattimento",
+   "segreto": false,
+   "condizione": {
+    "tipo": "stat",
+    "nome": "esperienza_guadagnata",
+    "min": 6400
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:975-977"
+  },
+  {
+   "id": "spada_di_vetro",
+   "titolo": "Fragile come il vetro",
+   "descrizione": "Procurati una spada di vetro: colpisce una volta sola, ma con che forza!",
+   "categoria": "combattimento",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 48
+   },
+   "fonte": "src/converse/A070_Dale.u6s:115; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1535-1538"
+  },
+  {
+   "id": "armatura_magica",
+   "titolo": "Corazza incantata",
+   "descrizione": "Procurati un'armatura magica.",
+   "categoria": "combattimento",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 23
+   },
+   "fonte": "src/converse/A079_Brandon.u6s:341"
+  },
+  {
+   "id": "balestra_tripla",
+   "titolo": "Tre dardi in un colpo",
+   "descrizione": "Compra da Gwenneth l'unica balestra tripla che abbia mai messo in vendita.",
+   "categoria": "combattimento",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 16,
+    "bit": 2
+   },
+   "fonte": "src/converse/A016_Gwenneth.u6s:186"
+  },
+  {
+   "id": "uovo_drago",
+   "titolo": "Ladro di uova",
+   "descrizione": "Porta via un uovo dalla tana dei draghi di Destard.",
+   "categoria": "combattimento",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 417
+   },
+   "fonte": "mappa/web/dati/oggetti_4.json (uova fra 41,41 e 46,46)"
+  },
+  {
+   "id": "ottavo_cerchio",
+   "titolo": "L'Ottavo Cerchio",
+   "descrizione": "Scrivi nel tuo libro un incantesimo dell'Ottavo Cerchio.",
+   "categoria": "magia",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 112
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 113
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 114
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 115
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 116
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 117
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 118
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 119
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 120
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 121
+     }
+    ]
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:80-88, 543-552"
+  },
+  {
+   "id": "campione_gratuito",
+   "titolo": "Il campione gratuito",
+   "descrizione": "Ricevi da un fuoco fatuo un «campione di informazione»: un incantesimo che pone fine a ogni vita.",
+   "categoria": "magia",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 201,
+      "bit": 3
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 112
+     }
+    ]
+   },
+   "fonte": "src/converse/B102_Wisp.u6s:56-58; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/armageddon.lua:8-13"
+  },
+  {
+   "id": "resurrezione_appresa",
+   "titolo": "In Mani Corp",
+   "descrizione": "Impara l'incantesimo che riporta in vita.",
+   "categoria": "magia",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 58,
+    "qual": 117
+   },
+   "fonte": "src/converse/B029_Rudyom.u6s:189, 385; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:548"
+  },
+  {
+   "id": "viaggio_nel_portale",
+   "titolo": "Vas Rel Por",
+   "descrizione": "Impara a viaggiare fra le pietre lunari con la magia.",
+   "categoria": "magia",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 58,
+    "qual": 100
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:536; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_07/gate_travel.lua:9-11"
+  },
+  {
+   "id": "eclissi",
+   "titolo": "Il sole oscurato",
+   "descrizione": "Lancia un'eclissi e oscura il giorno.",
+   "categoria": "magia",
+   "segreto": false,
+   "condizione": {
+    "tipo": "timer",
+    "i": 15,
+    "min": 1
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/eclipse.lua:3; scummvm-it/engines/ultima/nuvie/core/weather.cpp:150-155"
+  },
+  {
+   "id": "tempo_fermo",
+   "titolo": "Il tempo sospeso",
+   "descrizione": "Ferma il tempo con la magia.",
+   "categoria": "magia",
+   "segreto": false,
+   "condizione": {
+    "tipo": "timer",
+    "i": 14,
+    "min": 1
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/time_stop.lua:3"
+  },
+  {
+   "id": "voce_aldila",
+   "titolo": "Voce dall'aldilà",
+   "descrizione": "Ridai la voce a un fantasma con la Seduta spiritica.",
+   "categoria": "magia",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 91,
+    "bit": 7
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:6-8; mod/converse/A091_Quenton.u6s:90"
+  },
+  {
+   "id": "portale_personale",
+   "titolo": "Un portale tutto tuo",
+   "descrizione": "Seppellisci una pietra lunare in un luogo di tua scelta.",
+   "categoria": "magia",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "pietra_posata",
+      "i": 0
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 1
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 2
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 3
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 4
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 5
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 6
+     },
+     {
+      "tipo": "pietra_posata",
+      "i": 7
+     }
+    ]
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1025-1041; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428"
+  },
+  {
+   "id": "affari_xorinia",
+   "titolo": "Affari interplanari",
+   "descrizione": "Vendi un libro ai Rklbwm con la mediazione di Xorinia.",
+   "categoria": "magia",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 201,
+    "bit": 6
+   },
+   "fonte": "src/converse/B102_Wisp.u6s:82"
+  },
+  {
+   "id": "collega_di_gilda",
+   "titolo": "Collega di gilda",
+   "descrizione": "Entra nella gilda dei ladri.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 115,
+    "bit": 7
+   },
+   "fonte": "src/converse/B016_Budo.u6s:92"
+  },
+  {
+   "id": "menu_dei_bari",
+   "titolo": "Il menu dei bari",
+   "descrizione": "Di' a Iolo tre volte «spam» e poi «humbug»: si apre il menu segreto degli sviluppatori.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "trucchi",
+    "k1": [
+     "menu_iolo"
+    ],
+    "min": 1
+   },
+   "manuale": true,
+   "fonte": "src/converse/A004_Iolo.u6s:108-139; evento «trucco» menu_iolo del registro (mappa/studio/TELEMETRIA.md §3)"
+  },
+  {
+   "id": "anatroccolo",
+   "titolo": "Vecchia papera",
+   "descrizione": "Congedati da Daros, il burlone delle fogne: con la pacca sulla spalla ti infila qualcosa nello zaino.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 169
+   },
+   "fonte": "src/converse/B085_Daros.u6s:56-57"
+  },
+  {
+   "id": "finto_re",
+   "titolo": "Sua Maestà in incognito",
+   "descrizione": "Un mendicante di Britain ti confida di essere Lord British travestito.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 163,
+    "bit": 7
+   },
+   "fonte": "src/converse/B064_Finn.u6s:17"
+  },
+  {
+   "id": "ultima_saggezza",
+   "titolo": "Un'ultima pepita di saggezza",
+   "descrizione": "Fai infuriare il folle mago Sutek al punto che ti concede un'ultima domanda prima di ucciderti.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 129,
+    "bit": 1
+   },
+   "fonte": "src/converse/B030_Sutek.u6s:147"
+  },
+  {
+   "id": "zio_arturo",
+   "titolo": "Un abbraccio costoso",
+   "descrizione": "Chiama Arturos «zio Arturo» e lasciati abbracciare... poi controlla il borsellino.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 138,
+    "bit": 7
+   },
+   "fonte": "src/converse/B039_Arturos.u6s:52"
+  },
+  {
+   "id": "nim_spericolato",
+   "titolo": "Il banco non perde mai",
+   "descrizione": "Batti di nuovo Dr. Cat a Nim con una posta in gioco: da allora, quando si scommette, non sbaglia più una mossa.",
+   "categoria": "segreti",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 110,
+    "bit": 6
+   },
+   "fonte": "src/converse/B011_Dr__Cat.u6s:566"
+  },
+  {
+   "id": "topo_parlante",
+   "titolo": "Parli con un topo?",
+   "descrizione": "Dupre dubita della tua salute mentale quando ti vede chiacchierare con Sherry.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 9,
+    "bit": 7
+   },
+   "fonte": "src/converse/A009_Sherry.u6s:19"
+  },
+  {
+   "id": "credito_gwenneth",
+   "titolo": "Sulla fiducia",
+   "descrizione": "Con Iolo al tuo fianco, Gwenneth ti fa credito per un'arma che non puoi permetterti.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 16,
+    "bit": 3
+   },
+   "fonte": "src/converse/A016_Gwenneth.u6s:451"
+  },
+  {
+   "id": "braccio_vinto",
+   "titolo": "Più forte dell'ostessa",
+   "descrizione": "Batti Andrea a braccio di ferro all'Agnello Sgozzato.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 56,
+    "bit": 2
+   },
+   "fonte": "mod/converse/A056_Andrea.u6s:154-157"
+  },
+  {
+   "id": "braccio_perso",
+   "titolo": "Tanti perdono con Andrea",
+   "descrizione": "Sfida Andrea a braccio di ferro... e perdi.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 56,
+    "bit": 3
+   },
+   "fonte": "mod/converse/A056_Andrea.u6s:161"
+  },
+  {
+   "id": "lady_mayor_offesa",
+   "titolo": "Sgarbo a Sua Signoria",
+   "descrizione": "Irrita Lenora, Sindaco di Yew, fino a farti congedare.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 59,
+    "bit": 1
+   },
+   "fonte": "src/converse/A059_Lenora.u6s:110, 135"
+  },
+  {
+   "id": "julia_offesa",
+   "titolo": "Non abbastanza guerriera",
+   "descrizione": "Congeda Julia dalla compagnia: non ti seguirà mai più.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 67,
+    "bit": 1
+   },
+   "fonte": "src/converse/A067_Julia.u6s:164"
+  },
+  {
+   "id": "nome_horance",
+   "titolo": "Un nome per il poeta",
+   "descrizione": "Fatti rispondere da Horance chiamandolo per nome.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 88,
+    "bit": 0
+   },
+   "fonte": "src/converse/A088_Horance.u6s:75"
+  },
+  {
+   "id": "nim_vittoria",
+   "titolo": "Maestro di Nim",
+   "descrizione": "Batti Dr. Cat a Nim, il gioco delle perline di vetro, nella Tana del Gatto.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 110,
+    "bit": 7
+   },
+   "fonte": "src/converse/B011_Dr__Cat.u6s:568"
+  },
+  {
+   "id": "nim_posta_alta",
+   "titolo": "Puntata troppo alta",
+   "descrizione": "Prova a scommettere più di cinquanta monete in una partita con Dr. Cat.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 110,
+    "bit": 5
+   },
+   "fonte": "src/converse/B011_Dr__Cat.u6s:465"
+  },
+  {
+   "id": "topo_dal_gatto",
+   "titolo": "Un topo nella Tana del Gatto",
+   "descrizione": "Porta Sherry, la topolina, nella Tana del Gatto di Paws.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "compagnia",
+      "npc": 9
+     },
+     {
+      "tipo": "luogo",
+      "x": 404,
+      "y": 583,
+      "z": 0,
+      "r": 6
+     }
+    ]
+   },
+   "fonte": "src/converse/B011_Dr__Cat.u6s:18-26 (la battuta del topo); src/converse/A009_Sherry.u6s:139 (JOIN); mappa/web/dati/personaggi.json (Dr Cat a 404,582)"
+  },
+  {
+   "id": "ospite_sgradito",
+   "titolo": "Ospite sgradito",
+   "descrizione": "Rifiuta la stanza che ti offre Petroph: la prenderà male.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 119,
+    "bit": 1
+   },
+   "fonte": "src/converse/B020_Petroph.u6s:72"
+  },
+  {
+   "id": "scommessa_iolo",
+   "titolo": "Iolo vince la scommessa",
+   "descrizione": "Saluta Smith con Iolo e Dupre nella compagnia: qualcuno deve una bevuta a qualcun altro.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 132,
+    "bit": 7
+   },
+   "fonte": "src/converse/B033_Smith.u6s:94-99"
+  },
+  {
+   "id": "maledizione_zingara",
+   "titolo": "Maledizione zingara",
+   "descrizione": "Guarda Zoltan danzare per te e non dargli nemmeno una moneta.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 133,
+    "bit": 1
+   },
+   "fonte": "src/converse/B034_Zoltan.u6s:179"
+  },
+  {
+   "id": "mecenate_zingari",
+   "titolo": "Mecenate degli zingari",
+   "descrizione": "Paga Zoltan, re degli zingari, per un consiglio, una danza, una notizia o dei reagenti.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 133,
+    "bit": 7
+   },
+   "fonte": "src/converse/B034_Zoltan.u6s:153, 170, 195, 271"
+  },
+  {
+   "id": "danza_karina",
+   "titolo": "Una danza senza tempo",
+   "descrizione": "Convinci la timida Karina a danzare per te, promettendo di non prenderla in giro.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 134,
+    "bit": 7
+   },
+   "fonte": "src/converse/B035_Karina.u6s:128-129"
+  },
+  {
+   "id": "cane_filosofo",
+   "titolo": "Il cane filosofo",
+   "descrizione": "Chiedi a Kador, il cane degli zingari, di parlare.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 135,
+    "bit": 6
+   },
+   "fonte": "src/converse/B036_Kador.u6s:64"
+  },
+  {
+   "id": "trucchi_kador",
+   "titolo": "Seduto! Zampa!",
+   "descrizione": "Fai eseguire un trucco a Kador, il cane degli zingari. E ricordati della ciotola.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 135,
+    "bit": 7
+   },
+   "fonte": "src/converse/B036_Kador.u6s:25-65"
+  },
+  {
+   "id": "ospitalita_zingara",
+   "titolo": "Ospitalità zingara",
+   "descrizione": "Lasciati distrarre dalla missione dalle attenzioni di uno degli zingari più ospitali della carovana.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 139,
+      "bit": 7
+     },
+     {
+      "tipo": "flag",
+      "npc": 140,
+      "bit": 7
+     }
+    ]
+   },
+   "fonte": "src/converse/B040_Andreas.u6s:173; src/converse/B041_Wanda.u6s:153"
+  },
+  {
+   "id": "torta_dorin",
+   "titolo": "La torta del pastore",
+   "descrizione": "Fatti promettere da Dorin una fetta della sua torta del pastore.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 105,
+    "bit": 7
+   },
+   "fonte": "src/converse/B006_Dorin.u6s:82"
+  },
+  {
+   "id": "cremazione",
+   "titolo": "Polvere alla polvere",
+   "descrizione": "Affida un compagno caduto a Glen D'Arc per la sua nuova invenzione, la cremazione.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "oggetti_ricevuti",
+    "k1": [
+     146
+    ],
+    "k2": [
+     170
+    ],
+    "min": 1
+   },
+   "manuale": true,
+   "fonte": "src/converse/B047_Glen.u6s:107-121; evento «scambio» del registro: l'urna (170) creata da Glen (146)"
+  },
+  {
+   "id": "pala_nuova",
+   "titolo": "Una pala come si deve",
+   "descrizione": "Regala a Mole il becchino una pala nuova.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 178,
+    "bit": 7
+   },
+   "fonte": "src/converse/B079_Mole.u6s:125-130"
+  },
+  {
+   "id": "uva_senza_semi",
+   "titolo": "Uva senza semi",
+   "descrizione": "Fatti regalare da Eckhart un grappolo della sua uva da tavola.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 151,
+    "bit": 7
+   },
+   "fonte": "src/converse/B052_Eckhart.u6s:83-84"
+  },
+  {
+   "id": "panini_caldi",
+   "titolo": "Ancora caldi di forno",
+   "descrizione": "Lascia che Shubin, preoccupato per la tua magrezza, ti regali un vassoio di panini.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 153,
+    "bit": 7
+   },
+   "fonte": "src/converse/B054_Shubin.u6s:111-112"
+  },
+  {
+   "id": "terza_pozione",
+   "titolo": "Alla terza va meglio",
+   "descrizione": "Bevi le pozioni del guaritore gargoyle finché non azzecca la ricetta.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 173,
+    "bit": 2
+   },
+   "fonte": "src/converse/B074_Healer.u6s:218"
+  },
+  {
+   "id": "boomerang",
+   "titolo": "L'opera del maestro",
+   "descrizione": "Ricevi dall'armaiolo gargoyle uno degli ultimi boomerang del suo maestro.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 174,
+    "bit": 2
+   },
+   "fonte": "src/converse/B075_Weaponsmith.u6s:196-197"
+  },
+  {
+   "id": "zu_ylem",
+   "titolo": "Polvere che addormenta",
+   "descrizione": "Ricevi dall'armaiolo gargoyle un sacchetto di zu ylem.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 174,
+    "bit": 3
+   },
+   "fonte": "src/converse/B075_Weaponsmith.u6s:240-241"
+  },
+  {
+   "id": "carne_misteriosa",
+   "titolo": "Carne misteriosa",
+   "descrizione": "Congedati dal cuoco gargoyle, che insiste per darti della carne per il viaggio.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 175,
+    "bit": 0
+   },
+   "fonte": "src/converse/B076_Foodmaker.u6s:140, 152-161"
+  },
+  {
+   "id": "mantra_perduti",
+   "titolo": "Mantra perduti",
+   "descrizione": "Trova Il libro perduto dei mantra, dove fra i mantra veri spuntano Spam, Meow e Zowie.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 151,
+    "qual": 77
+   },
+   "fonte": "src/converse/B102_Wisp.u6s:8; traduzione/libri.po:391"
+  },
+  {
+   "id": "hic",
+   "titolo": "Hic!",
+   "descrizione": "Bevi tanto da barcollare.",
+   "categoria": "curiosita",
+   "segreto": true,
+   "condizione": {
+    "tipo": "alcol",
+    "min": 4
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1578-1582; scummvm-it/engines/ultima/nuvie/core/player.cpp:343-348"
+  }
+ ]
+}

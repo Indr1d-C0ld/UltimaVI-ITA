@@ -1,0 +1,264 @@
+; Ariana - CONVERSE.A elemento 13, NPC 13
+; F6, il silenzio di Matt e la runa restituita (PROGETTO_F6.md; studio in
+;   mappa/studio/_lavoro/f6/missioni.md). Niente IF annidati.
+;   Matt: con il bit 3 di Anya (Kenneth ha spiegato) e senza il bit 1 di Matt, Ariana ne parla
+;   da se' dopo il saluto (L150 -> L200), o con "papa,fath,dad,matt". "Si'" accende il bit 1 di
+;   Ariana (suonera' per il padre). La scena (L210) solo al lavoro alla taverna (variabile 32 =
+;   144, dalle 19 alle 21, come Anya a riga 9 del suo listato): accende i bit 1 e 0 di Matt
+;   (il bit 0, "conosciuto", prima lo accendeva solo Dupre) e da' +5 di karma.
+;   Runa: con il bit 6 (runa gia' data) e la runa 243 nella compagnia la riprende dal portatore
+;   restituito da OBJINPARTY (PROGETTO_F5.md 6.1, regola 5); con la runa nel proprio zaino
+;   (HASOBJ su se stessa, come Antonio in A092) la ripresta all'Avatar con il controllo del
+;   peso. Bit 2 di Ariana: runa riportata almeno una volta, +5 di karma una volta sola.
+;   Dopo il GIVE, HASOBJ su se stessa controlla che la runa sia arrivata: nell'originale OBJINPARTY
+;   trova la runa anche dentro una borsa, ma GIVE non la toglie da li' e non crea nulla (prova
+;   dell'8/10/2026); allora Ariana chiede di tirarla fuori, senza karma ne' bit.
+;   I bit 4-7 restano dell'originale (promessa, permesso, runa data, richiesta).
+;   L004 e il primo saluto ora proseguono a L150 invece che a L001, cosi' la scena non resta
+;   bloccata dietro la domanda sul permesso.
+    SIDENT 13 "Ariana"
+    SLOOK "a cute little girl with short hair.\n*"
+    SCONVERSE
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L004
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"My parents told me never to talk to strangers. What's your name?\"\n"
+    ASK
+    TEXT "\n\"Ok. Now I can talk to you!\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L150
+L000:
+    TEXT "\"Oh, hello again.\""
+L150:
+    IF d3:15 d3:3 FLAG d3:14 d3:1 FLAG d3:0 EQ LAND EVAL
+    JUMP L200
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "She curtsies gracefully. \"Ariana is my name.\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I'm learning to be a @bard. I like to @play the harpsichord best.\""
+    JUMP L001
+    KEYWORDS "bard"
+    ANSWER
+    TEXT "\"I want to be a bard when I grow up. They have more @fun than anybody!\""
+    JUMP L001
+    KEYWORDS "comp"
+    ANSWER
+    TEXT "\"They taught me all about compassion. They say it's very important for bards.\""
+    JUMP L001
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"I can't remember it now... And @Kenneth just taught it to me last week...\"\n*\n\"Wait, I know! It's 'mo!'\"\n*\n\"Or maybe it was 'om'... Or 'mu,' or 'um'... It was something like that.\""
+    JUMP L001
+    KEYWORDS "rune"
+    ANSWER
+    JUMP L003
+    KEYWORDS "retu"
+    ANSWER
+    JUMP L003
+    KEYWORDS "papa,fath,dad,matt"
+    ANSWER
+    JUMP L250
+    KEYWORDS "song,music,play,harp"
+    ANSWER
+    JUMP L002
+    KEYWORDS "fun"
+    ANSWER
+    TEXT "\"Oh yes, lots of it!\""
+    JUMP L001
+    KEYWORDS "ken"
+    ANSWER
+    TEXT "\"He's my teacher.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"See you later.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"What do you mean?\""
+    ENDANSWER
+    JUMP L001
+L002:
+    TEXT "\"I've been studying to be a bard since I was this many.\" She holds up three fingers.\n*\n\"I'd like to play something for you, but I'm not good enough yet.\"\n*\nShe looks away for a moment, then turns back to you, blushing slightly.\n*\n\"Will you come back to hear my music when I am older, if you can?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "The little girl sniffles, seeming suddenly on the verge of tears.\n\n*\"I'm sorry,\" she says, \"I shouldn't have asked.\" She turns her back, as if ashamed to face you.\n"
+    SUBKARMA d3:5 EVAL
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    TEXT "The little girl's face breaks out into a smile bright enough to light up the whole room.\n*\n\"Really? I would like that very much.\""
+    IF d3:235 d3:4 FLAG d3:0 EQ EVAL
+    ADDKARMA d3:10 EVAL
+    SETF d3:235 EVAL d3:4 EVAL
+    ENDIF
+    ENDANSWER
+    JUMP L001
+L003:
+    IF d3:235 d3:6 FLAG d3:243 d3:0 OBJINPARTY d4:32769 NE LAND EVAL
+    JUMP L230
+    ENDIF
+    IF d3:235 d3:6 FLAG d3:235 d3:243 d3:0 HASOBJ LAND EVAL
+    JUMP L240
+    ENDIF
+    IF d3:235 d3:6 FLAG EVAL
+    TEXT "\"I already gave it to you, silly. I hope you can figure out how to use it.\""
+    JUMP L001
+    ENDIF
+    TEXT "\"I have the Rune of Compassion. Isn't it pretty?\" She reaches into her pocket and takes it out to show you.*\n\n\"Do you need it for something?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Ok.\""
+    JUMP L001
+    ENDANSWER
+    TEXT "\n\"Are you on an important quest?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"I'd best hold onto it then. I was told to look after it carefully.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"I'm not supposed to let anyone else have it. But if you truly need it...\"\n*\n\"I don't know what I should do.\"\n*\n\"I know! My parents run the Blue Boar Tavern. Go ask them if you can borrow the rune.\"\n*\n\"If they say 'tis okay, I'll give it to you.\""
+    SETF d3:235 EVAL d3:7 EVAL
+    SETF d3:235 EVAL d3:5 EVAL
+    ENDANSWER
+    JUMP L001
+L004:
+    TEXT "\"Hi! Did you get permission from my parents to borrow the rune?\""
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:0 NPC CANCARRY d3:243 d3:1 WEIGHT LT EVAL
+    TEXT "\"Oh, you're carrying too much right now. You'd better come back for it later.\""
+    JUMP L150
+    ENDIF
+    TEXT "\"Then here you are.\" She hands you the rune. \"I wish you the best of luck on your quest.\""
+    IF d3:235 d3:5 FLAG EVAL
+    SUBKARMA d3:10 EVAL
+    ENDIF
+    CLEARF d3:235 EVAL d3:7 EVAL
+    SETF d3:235 EVAL d3:6 EVAL
+    GIVE d3:243 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    JUMP L150
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well, if you get their permission later, let me know.\""
+    JUMP L150
+    ENDANSWER
+; --- F6: Matt ----------------------------------------------------------------------------
+L200:
+    TEXT "\n\n"
+L201:
+    IF d3:235 d3:1 FLAG 32 VAR d3:144 EQ LAND EVAL
+    JUMP L210
+    ENDIF
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Don't forget: tonight at the tavern I'm going to play for Papa!\""
+    JUMP L001
+    ENDIF
+    TEXT "Ariana tugs at your sleeve. \"Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music.\"\n*\n\"But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?\"\n*\n\"Do you really think I can do it?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "She looks down at her shoes. \"Maybe when I'm bigger.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    TEXT "She takes a deep breath and nods, very seriously. \"All right. I'll do it.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    IF 32 VAR d3:144 EQ EVAL
+    TEXT "\n*\n\"Now, before I lose my nerve!\""
+    WAIT
+    JUMP L211
+    ENDIF
+    TEXT "\n*\n\"Tonight, when I go to help Mama at the tavern, I'll play for Papa. Will you come and listen?\""
+    JUMP L001
+L210:
+    TEXT "\"You came! Papa's here. I'm going to play for him now.\""
+    WAIT
+L211:
+    TEXT "\n\nAriana takes her father by the hand and leads him to the old harpsichord in the corner. She lays his palms flat upon its wooden case, and sits down to play."
+    WAIT
+    TEXT "\n\nShe plays 'Stones', the first song every bard learns: slowly at first, then sure and bright."
+    WAIT
+    TEXT "\n\nFor a long moment Matt's face does not change. Then his fingers tremble against the wood, and his lips part."
+    WAIT
+    TEXT "\n\nHe closes his eyes. His foot begins to tap, out of time at first, then with every note."
+    WAIT
+    TEXT "\n\nWhen the last note fades, Matt kneels and folds his daughter in his arms. Behind the bar, Anya stands with a tray forgotten in her hands, weeping."
+    WAIT
+    TEXT "\n\nMatt looks up at you. He touches his heart, then the harpsichord, then raises his open hand to you: a sign even you can understand."
+    SETF d3:14 EVAL d3:1 EVAL
+    SETF d3:14 EVAL 0 EVAL
+    ADDKARMA d3:5 EVAL
+    WAIT
+    TEXT "\n\nAriana wipes her eyes and grins at you. \"He felt it! He felt my music!\""
+    IF d3:235 d3:4 FLAG EVAL
+    TEXT " \"And you heard me too, like you promised. I'm a little older now, aren't I?\""
+    ENDIF
+    JUMP L001
+L250:
+    IF d3:14 d3:1 FLAG EVAL
+    TEXT "\"Papa taps my songs on the tables now. Mama says it drives the customers mad, but she's smiling when she says it.\""
+    JUMP L001
+    ENDIF
+    IF d3:15 d3:3 FLAG EVAL
+    JUMP L201
+    ENDIF
+    TEXT "\"Papa can't hear. But he always watches me when I play.\""
+    JUMP L001
+; --- F6: la runa riportata e riprestata --------------------------------------------------
+L230:
+    TEXT "\"You still have the rune! Are you done with it now?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Okay. But take good care of it!\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    DECL 0 VAR
+    ASSIGN d3:243 d3:0 OBJINPARTY EVAL
+    GIVE d3:243 EVAL d3:0 EVAL 0 VAR EVAL d3:235 EVAL
+    IF d3:235 d3:243 d3:0 HASOBJ d3:0 EQ EVAL
+    TEXT "She reaches for it, then frowns. \"It's stuck at the bottom of a bag! Take it out first, then give it to me.\""
+    JUMP L001
+    ENDIF
+    TEXT "She takes the rune in both hands and tucks it carefully back into her pocket. \"Thank you for bringing it back. Mama says a borrowed thing should always come home.\""
+    IF d3:235 d3:2 FLAG d3:0 EQ EVAL
+    ADDKARMA d3:5 EVAL
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+    JUMP L001
+L240:
+    TEXT "\"I'm looking after the Rune of Compassion again. Do you need it?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Okay. I'll keep it safe.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:1 CANCARRY d3:243 d3:1 WEIGHT LT EVAL
+    TEXT "\"Oh, you're carrying too much right now. You'd better come back for it later.\""
+    JUMP L001
+    ENDIF
+    GIVE d3:243 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    TEXT "\"Here. Bring it back when you're done, all right?\""
+    JUMP L001

@@ -1,0 +1,349 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/comune.js	2026-10-08 12:54:37.576602150 +0200
++++ web/assets/comune.js	2026-10-09 21:48:50.545649727 +0200
+@@ -381,6 +381,337 @@
+     settimanaCompagnia: agendaSettimanaCompagnia, testoOre: agendaTestoOre, vocePrima: agendaVocePrima,
+     forseNonArriva: agendaForseNonArriva, testoNonArriva: agendaTestoNonArriva };
+ 
++  // --- le botteghe (F6.6: PROGETTO_F6.md §3.8, D35-D39) ----------------------------------------------------------------
++  // Una regola sola per il libro «Botteghe» del Manuale (manuale.js), lo strato «Botteghe» della Mappa (app.js) e la
++  // sezione «Bottega» della scheda dei Personaggi (personaggi.js), sui dati di dati/botteghe.json (lo scrive
++  // mappa/strumenti/genera_botteghe.py; il formato e' in _lavoro/f6/botteghe.md §9, righe 410-498):
++  // - quando una bottega e' aperta. Si compra solo da chi fa il lavoro giusto (la variabile 32 dei dialoghi,
++  //   U6TALK_VAR_WORKTYPE, core/converse.h:72: botteghe.md §2.5, righe 160-176), e a letto non si parla
++  //   (core/events.cpp:603-609): 'lavora' apre coi soli lavori delle fasce di 'banco'; 'sveglio' quando non dorme
++  //   (0x91); 'non_durante' quando non dorme e non fa uno dei 'lavori_vietati'. Il lavoro e' quello della voce d'agenda
++  //   che vale nel momento (U6.Agenda, qui sopra, con la regola del motore: il DOS col giorno della settimana, ScummVM
++  //   senza finche' AGENDA_SCUMMVM_COL_GIORNO e' false). Dr Cat ha in piu' Taynith (AGENDA_COMPAGNIE): quando gli sta
++  //   vicina il bancone e' chiuso «secondo l'agenda». Senza agenda il bottegaio sta sempre al suo posto, e apre sempre;
++  // - come si scrivono un prezzo, una voce e le sue note;
++  // - che cosa lascia vedere il livello di spoiler (D38 a, botteghe.md §11, righe 504-518): con «Nessuno» solo le
++  //   botteghe dei PNG gia' incontrati (delle altre l'insegna e la citta', «???» al posto del nome, niente listino) e
++  //   nessuna voce di livello 1 o 2; con «Prudente» le botteghe ordinarie, le voci di livello 1 col solo nome e quelle di
++  //   livello 2 nascoste e contate; con «Tutto» ogni cosa, anche i giri di denaro (D39 a). Una voce (o una bottega) con
++  //   il suo passo, 'scopre' o in mancanza 'missione' ('quest/passo' del catalogo, o 'quest': basta un suo passo), si
++  //   scopre col passo compiuto, a ogni livello, come nel Diario. Una voce che non dice il livello ha quello della
++  //   bottega (che genera_botteghe.py scrive solo quando e' il piu' basso delle sue voci: e' lo stesso).
++  // Il formato dei dati e' nell'intestazione di mappa/strumenti/genera_botteghe.py («Il file»).
++  var BOTTEGA_DORME = 0x91;
++  // i servizi e gli altri tipi di voce, a parole
++  var BOTTEGA_SERVIZI = { cura: 'Cura delle ferite', antidoto: 'Cura del veleno', resurrezione: 'Resurrezione',
++    letto: 'Un letto per la notte', cavallo: 'Un cavallo' };
++  var BOTTEGA_TIPI = { consulto: 'Consulto', offerta: 'Un\'offerta', paga: 'Una ricompensa', gioco: 'Un gioco',
++    furto: 'Un furto', lavorazione: 'Lavorazione', atto: 'Atto', servizio: 'Servizio' };
++  // le insegne che il foglio ridotto icone.png ha di sicuro, per chiave o nome dell'insegna (la tessera dell'oggetto
++  // dell'insegna, se icone.png o sprite.png la hanno, viene prima): la birra 642, l'amuleto ankh 592, la spada 554,
++  // l'arco 552, il libro di magia 568, la pagnotta 656, il letto 704, il cavallo 2021, la scialuppa 1874, lo zaino 623,
++  // la pala 628, la pergamena 691, la sfera di cristallo 694, le monete d'oro 608 per ultime
++  var BOTTEGA_INSEGNE = [[/tavern|osteri|locand.*bir|birr/, 642], [/guarit|guarig|cura|tempi/, 592],
++    [/armi|armat|armaiol|fabbr|spad/, 554], [/arc|frecc/, 552], [/mag|incant|reagent|alchim/, 568],
++    [/forn|pane|panett|cibo|aliment|provvist|macell|drogh/, 656], [/locand|letto|ostell|allogg/, 704],
++    [/stall|cavall|scuder/, 2021], [/cantier|nav|ascia|scialupp/, 1874], [/empori|bazar|merci|negozi/, 623],
++    [/scav|miner|pala|attrezz|artigian/, 628], [/indovin|veggent|sfera/, 694], [/notizi|scrib|carta|consult/, 691]];
++  // l'agenda della settimana in un giro solo: le voci delle 168 ore (indice (giorno - 1) * 24 + ora) con la regola, come
++  // agendaVoce ora per ora; null senza voci
++  function agendaOreVoci(agenda, regola) {
++    var voci = agendaVoci(agenda), out = [], g, h;
++    if (!voci.length) return null;
++    if (regola === 'scummvm') {
++      var giorno = [];
++      for (h = 0; h < 24; h++) giorno.push(agendaVoce(voci, h, 1, 'scummvm'));
++      for (g = 0; g < 7; g++) out = out.concat(giorno);
++      return out;
++    }
++    // la voce di fine settimana vale all'inizio, finche' a un'ora non ne scatta un'altra
++    var v = agendaVoce(voci, 23, 7, 'dos');
++    for (g = 1; g <= 7; g++) for (h = 0; h < 24; h++) { v = agendaScatta(voci, h, g) || v; out.push(v); }
++    return out;
++  }
++  // i lavori con cui una bottega 'lavora' vende: 'lavori' (i lavori che il dialogo controlla), o quelli delle fasce di
++  // 'banco'
++  function bottegaLavori(b) {
++    var l = [];
++    if (b && Array.isArray(b.lavori) && b.lavori.length) return b.lavori.map(Number);
++    (b && Array.isArray(b.banco) ? b.banco : []).forEach(function (f) {
++      [].concat(f && f.lavoro != null ? f.lavoro : []).forEach(function (x) { if (l.indexOf(+x) < 0) l.push(+x); });
++    });
++    return l;
++  }
++  // la bottega apre col lavoro dato (null: senza agenda)?
++  function bottegaApreCol(b, lavoro) {
++    if (lavoro === null || lavoro === undefined) return true;
++    var r = b && b.regola, n = +lavoro;
++    if (r === 'lavora') {
++      var l = bottegaLavori(b);
++      return l.length ? l.indexOf(n) >= 0 : n !== BOTTEGA_DORME;
++    }
++    if (n === BOTTEGA_DORME) return false;
++    if (r === 'non_durante') return (b.lavori_vietati || []).map(Number).indexOf(n) < 0;
++    return true;
++  }
++  // La settimana della bottega b con la regola: p e' il bottegaio (la voce di dati/personaggi.json, o null), trova(n) la
++  // voce n di personaggi.json (per la compagnia di Dr Cat). { lavoro: 168 vero/falso (apre col lavoro dell'agenda),
++  // aperta: 168 vero/falso (e nessuno gli tiene chiuso il bancone), compagnia: 168 (la compagnia o null), voci: 168 voci
++  // d'agenda (o null senza agenda) }
++  function bottegaSettimana(b, p, regola, trova) {
++    var voci = p && Array.isArray(p.agenda) ? agendaOreVoci(p.agenda, regola) : null, lav = [], ap = [], comp = [];
++    var conCompagnia = typeof trova === 'function' && AGENDA_COMPAGNIE.some(function (c) { return c.png === +b.png; });
++    for (var i = 0; i < 168; i++) {
++      var v = voci ? voci[i] : null, si = bottegaApreCol(b, v ? v[2] : null);
++      var c = conCompagnia ? agendaCompagnia(b.png, { ora: i % 24, settimana: Math.floor(i / 24) + 1, regola: regola }, trova) : null;
++      lav.push(si);
++      comp.push(c);
++      ap.push(si && !c);
++    }
++    return { lavoro: lav, aperta: ap, compagnia: comp, voci: voci };
++  }
++  // il posto del banco: quello della voce v, o del bottegaio senza agenda, o della prima fascia di 'banco'
++  function bottegaPosto(b, p, v) {
++    if (v) return { x: v[3], y: v[4], z: v[5] };
++    if (p && typeof p.x === 'number') return { x: p.x, y: p.y, z: p.z };
++    var f = b && Array.isArray(b.banco) ? b.banco[0] : null;
++    return f && typeof f.x === 'number' ? { x: f.x, y: f.y, z: f.z || 0 } : null;
++  }
++  // La bottega nel momento q (U6.Agenda.quando): { aperta, compagnia (chi gli tiene chiuso il bancone, con nonArriva se
++  // c'e' lo stato), nonArriva (nel DOS il bottegaio puo' non essere arrivato: U6.Agenda.forseNonArriva), voce, dove
++  // ({ x, y, z }: aperta, dove sta; chiusa, il posto del banco in cui riapre), cambia ({ ora, settimana, tra (ore) }:
++  // quando chiude o apre, o null se mai), settimana }; null se l'ora non si sa
++  function bottegaAdesso(b, p, q, trova, stato) {
++    if (!b || !q || q.ora === null || q.ora === undefined) return null;
++    var s = bottegaSettimana(b, p, q.regola, trova), i = ((q.settimana || AGENDA_GIORNO_NUOVA) - 1) * 24 + Math.floor(q.ora), n;
++    var r = { aperta: s.aperta[i], compagnia: s.compagnia[i], voce: s.voci ? s.voci[i] : null, cambia: null, settimana: s,
++      nonArriva: p && stato ? agendaForseNonArriva(p, q, stato) : null };
++    if (r.compagnia && stato) r.compagnia = agendaCompagnia(b.png, q, trova, stato) || r.compagnia;
++    for (n = 1; n <= 168; n++) {
++      var j = (i + n) % 168;
++      if (s.aperta[j] !== r.aperta) { r.cambia = { ora: j % 24, settimana: Math.floor(j / 24) + 1, tra: n }; break; }
++    }
++    if (r.aperta || r.compagnia || !r.cambia || !s.voci) r.dove = bottegaPosto(b, p, r.voce);
++    else r.dove = bottegaPosto(b, p, s.voci[(i + r.cambia.tra) % 168]);
++    return r;
++  }
++  function bottegaOra(h) { return h === 0 ? 'a mezzanotte' : h === 1 ? 'all\'una' : h === 12 ? 'a mezzogiorno' : 'alle ' + h; }
++  // «chiude all'una», «apre alle 8», «apre alle 12 del 4º giorno della settimana» (r di bottegaAdesso)
++  function bottegaTestoCambio(r) {
++    if (!r) return '';
++    if (!r.cambia) return r.aperta ? 'non chiude mai' : 'in questa settimana non apre';
++    var c = r.cambia;
++    return (r.aperta ? 'chiude ' : 'apre ') + bottegaOra(c.ora) + (c.tra > 24 ? ' del ' + c.settimana + 'º giorno della settimana' : '');
++  }
++  // lo stato a parole (r di bottegaAdesso, q il momento): «aperta, chiude all'una», «chiusa, apre alle 8», e per Dr Cat
++  // «chiusa secondo l'agenda: Taynith è con lui; apre a mezzogiorno» (anonimo: «a quest'ora non è solo», per lo spoiler;
++  // nel DOS, se chi gli sta vicino viene da lontano, «può non arrivare»); se il bottegaio stesso, nel DOS, puo' non essere
++  // arrivato, lo dice
++  function bottegaTestoStato(r, q, anonimo) {
++    if (!r) return '';
++    var c = r.compagnia, t;
++    if (r.aperta) t = 'aperta, ' + bottegaTestoCambio(r);
++    else if (c) {
++      t = 'chiusa secondo l\'agenda: ' + (anonimo ? 'a quest\'ora non è solo' : c.nome + ' è con lui') +
++        (c.nonArriva && q && q.regola === 'dos' ? ' (nel DOS ' + (anonimo ? 'chi deve raggiungerlo' : c.nome) +
++          ' può non arrivare: viene da lontano, e la compagnia dell\'Avatar è già ' + c.luogo + ')' : '') + '; ' + bottegaTestoCambio(r);
++    } else t = 'chiusa, ' + bottegaTestoCambio(r);
++    return t + (r.nonArriva ? '; ' + agendaTestoNonArriva() : '');
++  }
++  // lo stato della bottega dipende dal giorno della settimana? Si', se l'agenda del bottegaio p ha voci legate a un giorno,
++  // o se le ha chi gli tiene chiuso il bancone (Taynith per Dr Cat); trova(n) la voce n di dati/personaggi.json
++  function bottegaColGiorno(b, p, trova) {
++    if (p && agendaConGiorno(p.agenda)) return true;
++    return typeof trova === 'function' && AGENDA_COMPAGNIE.some(function (c) {
++      var x = c.png === +b.png ? trova(c.con) : null;
++      return !!x && agendaConGiorno(x.agenda);
++    });
++  }
++  // le ore al banco a parole («ogni giorno dalle 8 all'una»), dal lavoro dell'agenda (s di bottegaSettimana)
++  function bottegaTestoOre(s) {
++    var n = s.lavoro.filter(Boolean).length;
++    if (!n) return 'mai, secondo l\'agenda';
++    if (n === 168) return 'a ogni ora';
++    return agendaTestoOre(s.lavoro);
++  }
++  // le ore della compagnia a parole («secondo l'agenda Taynith gli sta vicino dalle 20 del 5º giorno …, e allora il
++  // bancone è chiuso»); anonimo: senza il nome (lo spoiler), vero o falso o una funzione del numero di chi gli sta vicino;
++  // '' se nessuno
++  function bottegaTestoCompagnia(b, regola, trova, anonimo) {
++    var s = typeof trova === 'function' ? agendaSettimanaCompagnia(b.png, regola, trova) : null;
++    if (!s) return '';
++    var senza = typeof anonimo === 'function' ? !!anonimo(s.c.con) : !!anonimo;
++    return 'secondo l\'agenda ' + (senza ? s.c.anonimo : s.c.nome) + ' gli sta vicino ' + agendaTestoOre(s.ore) + ', e allora ' + s.c.chiude;
++  }
++  // --- le voci ---
++  function bottegaMonete(n) { return +n === 1 ? '1 moneta' : n + ' monete'; }
++  function bottegaMinimo(v) { return Array.isArray(v.prezzi) && v.prezzi.length ? Math.min.apply(null, v.prezzi) : null; }
++  // il prezzo da scrivere nella colonna: «3», il primo della contrattazione, «100-200» per un prezzo in parole
++  // (formula) fra prezzo_min e prezzo_max, «gratis», «offerta»; «—» senza un numero
++  function bottegaCifra(v) {
++    if (v.prezzo === 0) return 'gratis';
++    if (Array.isArray(v.prezzi) && v.prezzi.length) return String(v.prezzi[0]);
++    if (typeof v.prezzo === 'number') return String(v.prezzo);
++    if (typeof v.prezzo_min === 'number' && typeof v.prezzo_max === 'number') return v.prezzo_min + '-' + v.prezzo_max;
++    if (v.tipo === 'offerta' || v.offerta) return 'offerta';
++    return '—';
++  }
++  // il prezzo al pezzo, per mettere in fila le botteghe («dove compro le frecce?»): il primo prezzo (con «Tutto», o se i
++  // prezzi della contrattazione non sono nascosti, il minimo) diviso per il lotto; null senza un numero
++  function bottegaUnitario(v, tutto) {
++    if (v.prezzo === 0) return 0;
++    var p = Array.isArray(v.prezzi) && v.prezzi.length ? (tutto || !(+v.spoiler_prezzi >= 2) ? bottegaMinimo(v) : v.prezzi[0]) :
++      typeof v.prezzo === 'number' ? v.prezzo : typeof v.prezzo_min === 'number' ? v.prezzo_min : null;
++    return p === null ? null : p / (+v.per > 1 ? +v.per : 1);
++  }
++  // la voce a parole: la merce, cio' che si porta, il servizio (la descrizione, se c'e', e' una nota)
++  function bottegaCosa(v) {
++    var porta = Array.isArray(v.porta) && v.porta[0] && v.porta[0].nome || '';
++    if (v.tipo === 'compra') return maiuscola(v.nome || v.nome_porta || porta || v.menu || 'merce');
++    if (v.tipo === 'lavorazione') {
++      return maiuscola(v.nome || v.menu || 'lavorazione') + (porta || v.nome_porta ? ', da ' + (v.nome_porta || porta) : '');
++    }
++    if (v.nome) return maiuscola(v.nome);
++    if (v.tipo === 'servizio' && BOTTEGA_SERVIZI[v.servizio]) return BOTTEGA_SERVIZI[v.servizio];
++    if (v.menu) return maiuscola(v.menu);
++    if (v.servizio) return maiuscola(v.servizio);
++    return BOTTEGA_TIPI[v.tipo] || maiuscola(v.tipo || 'voce');
++  }
++  function bottegaTesto(x) {
++    if (x === null || x === undefined) return '';
++    if (typeof x === 'object') return String(x.testo || x.nome || '');
++    return String(x);
++  }
++  // Le note di una voce, a parole (un elenco), col livello l (0, 1, 2) e fatto(m) (il passo m e' compiuto):
++  // la descrizione, il lotto, la contrattazione (i prezzi, se spoiler_prezzi non li nasconde fino a «Tutto»), il prezzo
++  // in parole (il libro di Dr Cat: la formula dice anche il peso), il prezzo dei soci con la sua condizione
++  // (spoiler_soci e scopre_soci: con «Prudente» se ne dice solo che c'e', con «Nessuno» niente, finche' il passo non e'
++  // compiuto), chi paga, la colletta, la scorta, l'omaggio, la nota
++  function bottegaNote(v, l, fatto) {
++    var t = [], tutto = l >= 2;
++    if (v.descrizione) t.push(String(v.descrizione).replace(/\.\s*$/, ''));
++    if (+v.per > 1) t.push(+v.per === 12 ? 'la dozzina' : 'ogni ' + v.per);
++    // al_pezzo: si sceglie quanti (pezzi, o lotti)
++    if (v.al_pezzo) t.push(+v.per === 12 ? 'quante dozzine si vuole' : +v.per > 1 ? 'quanti lotti si vuole' : 'quanti pezzi si vuole');
++    if (v.per_persona) t.push('a persona');
++    if (Array.isArray(v.prezzi) && v.prezzi.length > 1) {
++      t.push(tutto || !(+v.spoiler_prezzi >= 2) ? 'si contratta, fino a ' + bottegaMinimo(v) + ' (' + v.prezzi.join(', ') + ')' : 'si contratta');
++    }
++    if (v.formula) t.push(String(v.formula));
++    if (typeof v.prezzo_min === 'number' && typeof v.prezzo === 'number') t.push('sotto ' + v.prezzo_min + ' rifiuta');
++    var soci = typeof v.prezzo_soci === 'number', sSoci = soci ? +(v.spoiler_soci || 0) : 0;
++    if (soci && (tutto || !sSoci || bottegaScoperta(v.scopre_soci || v.missione, fatto))) {
++      t.push('per i soci ' + v.prezzo_soci + (v.condizione ? ': ' + String(v.condizione).replace(/^prezzo dei soci:\s*/i, '') : ''));
++    } else if (soci && l === 1 && sSoci === 1) {
++      t.push('c\'è un prezzo più basso, che si scopre più avanti');
++    }
++    if (v.gratis_se) {
++      var g = bottegaTesto(v.gratis_se).trim();
++      if (g) t.push(/^gratis\b/i.test(g) ? g : 'gratis ' + (/^(se|per|a|con|quando|chi)\b/.test(g) ? '' : 'se ') + g);
++    }
++    if (v.condizione && !soci) t.push(String(v.condizione));
++    if (v.una_volta) t.push('una volta sola');
++    if (typeof v.scorta === 'number') t.push(v.scorta === 1 ? 'ne ha uno solo' : 'ne ha ' + v.scorta);
++    if (Array.isArray(v.porta) && v.porta[0] && +v.porta[0].qta > 1 && !v.al_pezzo && v.porta[0].qta < 100) {
++      t.push(v.porta[0].qta + ' alla volta');
++    }
++    if (v.paga === 'avatar') t.push('paga l\'Avatar');
++    else if (v.paga === 'portatore') t.push('paga chi porta l\'oggetto');
++    if (v.colletta) t.push('se non basta, la compagnia fa la colletta');
++    if (v.omaggio) t.push('in omaggio ' + bottegaTesto(v.omaggio));
++    if (v.nota) t.push(String(v.nota).replace(/\.\s*$/, ''));
++    return t;
++  }
++  // --- lo spoiler ---
++  // la missione e' compiuta? m: 'quest/passo' o 'quest' (basta un suo passo); fatto(m) lo dice la pagina
++  function bottegaScoperta(m, fatto) { return !!m && typeof fatto === 'function' && !!fatto(String(m)); }
++  // Che cosa si vede di una bottega col livello l (0, 1, 2): 'piena', 'anonima' (con «Nessuno», di chi non si e'
++  // incontrato: insegna e citta', «???», niente listino) o 'nascosta'. Lo 'spoiler' di una bottega e' il piu' basso delle
++  // sue voci (genera_botteghe.py): con 2 (Wanda) si vede solo con «Tutto»; con 1 e «Nessuno» solo se l'hai incontrato
++  // (le sue voci restano nascoste). noto(png) e fatto(passo) li dice la pagina
++  function bottegaVista(b, l, noto, fatto) {
++    var s = +b.spoiler || 0;
++    if (s && bottegaScoperta(b.scopre || b.missione, fatto)) s = 0;
++    if (l >= 2) return 'piena';
++    var conosciuto = typeof noto === 'function' ? !!noto(+b.png) : true;
++    if (s >= 2) return 'nascosta';
++    if (l === 0 && !conosciuto) return s ? 'nascosta' : 'anonima';
++    return 'piena';
++  }
++  // Le voci che si vedono di una bottega 'piena': { voci: [{ v, modo: 'piena' | 'nome' }], nascoste: quante no }
++  function bottegaVoci(b, l, fatto) {
++    var sb = +b.spoiler || 0, out = [], nascoste = 0;
++    if (sb && bottegaScoperta(b.scopre || b.missione, fatto)) sb = 0;
++    (Array.isArray(b.voci) ? b.voci : []).forEach(function (v) {
++      var s = v.spoiler === undefined || v.spoiler === null ? sb : +v.spoiler || 0;
++      if (s && bottegaScoperta(v.scopre || v.missione, fatto)) s = 0;
++      if (l >= 2 || !s) out.push({ v: v, modo: 'piena' });
++      else if (s === 1 && l === 1) out.push({ v: v, modo: 'nome' });
++      else nascoste++;
++    });
++    return { voci: out, nascoste: nascoste };
++  }
++  // Che cosa la pagina sa della partita, dalla risposta di api.php?azione=personaggi (inc/api_personaggi.php): chi si e'
++  // incontrato come la pagina Personaggi (Dupre, Shamino, Iolo, la guardia, i conosciuti, i compagni, gli altari, il
++  // bit 0 dei flag) e i passi compiuti (o spuntati a mano). { noto(n), fatto(m), stato, partita, motore }
++  function bottegaContesto(r) {
++    var noti = { 1: true, 2: true, 3: true, 4: true, 202: true }, fatti = {}, quest = {};
++    var ok = r && typeof r === 'object';
++    if (ok) {
++      (r.conosciuti || []).concat(r.compagni || [], r.meditati || []).forEach(function (n) { noti[n] = true; });
++      (Array.isArray(r.flag) ? r.flag : []).forEach(function (x, n) { if (x & 1) noti[n] = true; });
++      (r.passi || []).forEach(function (p) { fatti[p.quest + '/' + p.passo] = true; quest[p.quest] = true; });
++      (r.spunte || []).forEach(function (s) { fatti[s.chiave] = true; quest[String(s.chiave).split('/')[0]] = true; });
++    }
++    var partita = ok ? (r.partite || []).filter(function (x) { return x.id === r.partita; })[0] : null;
++    var motore = ok && r.stato && typeof r.stato.motore === 'string' && r.stato.motore ? r.stato.motore :
++      partita && typeof partita.motore === 'string' ? partita.motore : null;
++    return { noto: function (n) { return !!noti[n]; },
++      fatto: function (m) { m = String(m || ''); return m.indexOf('/') >= 0 ? !!fatti[m] : !!quest[m]; },
++      stato: ok && r.stato || null, partita: ok && r.partita || null, avatar: partita ? partita.avatar : null, motore: motore };
++  }
++  // --- l'insegna ---
++  // { chiave, nome, descrizione } dell'insegna della bottega (dati: botteghe.json intero)
++  function bottegaInsegna(b, dati) {
++    var k = b && b.insegna, i = dati && dati.insegne && k ? dati.insegne[k] : null;
++    return { chiave: k || '', nome: i && i.nome ? String(i.nome) : k ? maiuscola(String(k).replace(/_/g, ' ')) : 'Bottega',
++      descrizione: i && i.descrizione ? String(i.descrizione) : '' };
++  }
++  // le tessere possibili per l'insegna, nell'ordine: quella scritta nei dati, quella del suo oggetto (sprite: dati/
++  // sprite.json, se la pagina lo ha), quelle sicure per chiave o nome, le monete d'oro
++  function bottegaTessere(b, dati, sprite) {
++    var k = b && b.insegna, i = dati && dati.insegne && k ? dati.insegne[k] || {} : {}, t = [];
++    if (typeof i.tessera === 'number') t.push(i.tessera);
++    if (typeof i.obj === 'number' && sprite && sprite.tessera && sprite.tessera[i.obj] != null) t.push(+sprite.tessera[i.obj]);
++    var testo = normalizza(String(k || '') + ' ' + String(i.nome || ''));
++    BOTTEGA_INSEGNE.forEach(function (x) { if (x[0].test(testo)) t.push(x[1]); });
++    t.push(608);
++    return t;
++  }
++  // l'insegna come tessera (testo HTML): la prima delle tessere possibili che sta in icone.png, o in sprite.png se la
++  // pagina ne passa i dati (sprite: { foglio, lato, largo }: la tessera ha allora la classe dal-foglio-sprite, che il
++  // foglio della pagina disegna da --img-sprite); titolo: come U6.tesseraHtml
++  function bottegaTesseraHtml(b, dati, scala, sprite, titolo) {
++    var t = bottegaTessere(b, dati, sprite), ic = icone();
++    for (var i = 0; i < t.length; i++) {
++      if (ic[t[i]]) return tesseraHtml(t[i], scala, titolo);
++      var f = sprite && sprite.foglio ? sprite.foglio[t[i]] : null;
++      if (f) {
++        var lato = +sprite.lato || 16;
++        return '<span class="tessera dal-foglio-sprite' + (+scala === 0.5 ? ' mezza' : '') + '" data-tessera="' + t[i] +
++          '" style="--x:' + f[0] * lato + ';--y:' + f[1] * lato + ';--largo-foglio:' + (+sprite.largo || 256) +
++          (scala && +scala !== 1 && +scala !== 0.5 ? ';--s:' + (+scala) : '') + '"' +
++          (titolo ? ' role="img" aria-label="' + esc(titolo) + '"' : ' aria-hidden="true"') + '></span>';
++      }
++    }
++    return tesseraHtml(608, scala, titolo);
++  }
++  var Botteghe = { lavori: bottegaLavori, apreCol: bottegaApreCol, settimana: bottegaSettimana, adesso: bottegaAdesso,
++    posto: bottegaPosto, ora: bottegaOra, colGiorno: bottegaColGiorno, testoCambio: bottegaTestoCambio,
++    testoStato: bottegaTestoStato, testoOre: bottegaTestoOre, testoCompagnia: bottegaTestoCompagnia, monete: bottegaMonete, cifra: bottegaCifra, unitario: bottegaUnitario,
++    cosa: bottegaCosa, note: bottegaNote, scoperta: bottegaScoperta, vista: bottegaVista, voci: bottegaVoci,
++    contesto: bottegaContesto, insegna: bottegaInsegna, tessere: bottegaTessere, tesseraHtml: bottegaTesseraHtml };
++
+   // --- preferenze del visitatore (PROGETTO_F5.md 5.6) ----------------------------------------------------
+   // tema: 'pergamena' (di serie) o 'candela' (fondo 8f, testo pergamena); scala: 'auto', '1', '2', '3' (quanti px CSS
+   // vale un pixel di gioco); leggibile: i messaggi in carattere di lettura invece che nel font a 8 pixel.
+@@ -858,6 +1189,6 @@
+     NOMI_NOTE: NOMI_NOTE, cornici: cornici, adattaTestata: adattaTestata,
+     // F5.2: livello di spoiler, immagini con la versione
+     spoiler: spoiler, impostaSpoiler: impostaSpoiler, spoilerPronto: spoilerPronto, immagine: immagine,
+-    // F6.0: le agende col giorno della settimana (D40)
+-    Agenda: Agenda };
++    // F6.0: le agende col giorno della settimana (D40); F6.6: le botteghe (D35-D39)
++    Agenda: Agenda, Botteghe: Botteghe };
+ }());

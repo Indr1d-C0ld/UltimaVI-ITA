@@ -1,0 +1,568 @@
+{
+ "caso": "morch_borsa2",
+ "descrizione": "Morchella: scudo 16 nella borsa dentro la borsa di Dupre",
+ "scenario": "f65/dialoghi-a/scenari/f65a_morch_borsa2.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 65,
+ "pid_scummvm": 54910,
+ "pid_cronista": 54909,
+ "secondi_tasti": 20.2,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 593,
+    "y": 934,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 594,
+    "y": 934,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 592,
+    "y": 934,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 593,
+    "y": 936,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 593,
+    "y": 934,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 594,
+    "y": 934,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 593,
+    "y": 933,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 594,
+    "y": 936,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "156": "80"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    16,
+    0,
+    2
+   ],
+   -1
+  ],
+  [
+   [
+    405,
+    0,
+    2
+   ],
+   1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "156": "0x80"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    405,
+    0,
+    0,
+    0
+   ],
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    188,
+    0,
+    0,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "156": [
+   [
+    16,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:scudo",
+  "Return",
+  "sleep:2",
+  "avanti:1",
+  "s",
+  "sleep:2",
+  "shot:2_risposta",
+  "avanti:4",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 156
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 156,
+     "pos": 1043
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 156,
+     "a": 2,
+     "obj": 16,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 156,
+     "a": 156,
+     "obj": 16,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    6,
+    "scambio",
+    {
+     "op": "passato",
+     "png": 156,
+     "a": 2,
+     "obj": 405,
+     "q": 0,
+     "qta": 1,
+     "da": 156
+    },
+    1
+   ],
+   [
+    7,
+    "dialogo_fine",
+    {
+     "png": 156,
+     "domande": 1,
+     "parole": 1,
+     "sec": 13
+    },
+    1
+   ],
+   [
+    8,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 156,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una donna dall'aria dura, che cammina come un troll."
+     },
+     {
+      "chi": "narratore",
+      "testo": "Vi fissa con insolenza."
+     },
+     {
+      "chi": "avatar",
+      "testo": "scudo",
+      "parola": "scudo",
+      "risposta": 1,
+      "chiavi": "scud,serp,magi,shie"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Bel trofeo, quello, mozzo. Me lo date in cambio di un pezzo di mappa?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Da una scatolina Morchella tira fuori un foglio. E' un pezzo della mappa del pirata."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Volevo dare questo scudo magico a Caradon, ma credo proprio che me lo terrò io!\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"State bene, milord.\" Se ne va."
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "oggetto",
+    "Ottieni: pezzo di mappa.",
+    "405"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "La mappa strappata: Morchella ti ha dato il suo pezzo di mappa in cambio dello scudo magico.",
+    "mappa_strappata/pezzo_405"
+   ],
+   [
+    1,
+    "7-04-0161 10:02",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:02",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 2 minuti in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "mappa_strappata",
+    "pezzo_405",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87, 405]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "oggetti_dati",
+    "156",
+    "16",
+    1,
+    1.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "156",
+    "405",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

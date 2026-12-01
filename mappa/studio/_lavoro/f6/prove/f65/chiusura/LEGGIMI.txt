@@ -1,0 +1,21 @@
+Chiusura della F6.5 (9/10/2026, sera). Esiti dei controlli della chiusura (mappa/studio/PROGETTO_F6.md par. 4.9,
+«Riprovato alla chiusura»). Materiale privato come il resto di prove/.
+
+La build vera e' rifatta alle 20:05 («flock traduzione/.dialoghi.lock python3 tools/u6it.py build»), perche' dopo
+quella delle 14:17 (F6.4) erano cambiati 13 listati di mod/converse e traduzione/dialoghi.po.
+
+  md5_savegame_config_prima.txt, md5_savegame_config_dopo.txt   SAVEGAME/ e CONFIG.U6 di build/ul6 (71 file), identici
+  md5_build_f64.txt, md5_build_f65.txt   gli altri file di build/ul6 prima e dopo: cambiano solo CONVERSE.A e CONVERSE.B
+                                         (c37088684caf..., 278419a5a365...), uguali alle build di prova dei lavori
+  qa.txt                 tools/qa.py traduzione/dialoghi.po: 0 errori, 13 avvisi, 11012 voci, 9918 tradotte
+  collaudi_strumenti.txt roundtrip.py (200/0), reloc_test.py (400/0), test_build.py (TUTTO OK)
+  test_u6interp.txt      84 prove su 84, i 270 listati girano
+  misura_dopo_f65.txt    misura.py build/ul6 200 (il prima e' f6/prove/f64/chiusura/misura_dopo_f64.txt)
+  esito_banco_cronista.txt   banco_cronista.py --radice in scratch, dopo la build: tutti i gruppi verdi, 1890 controlli
+
+Controllati anche, senza file qui: u6it.py check ok; verifica_segnaposto.py --build build/ul6 «TUTTO OK»;
+dati_f61/f62/f64/f65.py e righe_motori_f65.py senza --scrivi «gia' cosi'»; genera_album.py --uscita in scratch
+identico al sito (311 coppie); controlla_traguardi.py «tutto torna»; tools/scummvm-it.patch (sha1 de9433634ac7)
+uguale byte per byte a «git diff v2.9.0» di scummvm-it, 91 file; il binario scummvm-it/scummvm (sha1 f23e99d4b769)
+senza sorgenti piu' recenti e «make -n» senza nulla da compilare; il sito contro /data/html/u6mappa (sola lettura):
+differiscono solo dati/album.json, catalogo.json, indizi.json, manuale.json.

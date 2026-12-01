@@ -1,0 +1,72 @@
+src/converse/B079_Mole.u6s: Mole (PNG 178), 2842 byte di listato
+mondi provati (25, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  ricco_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  colletta_senza_corpo compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  compagno_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354 solo a 2, karma 75, lavoro 144 (lavora); 15 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  povero_senza_corpo compagnia 1,2, oro 0, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 15 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit propri ff, karma 75, lavoro 144 (lavora); 8 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri_senza_corpo compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit altri ff, karma 75, lavoro 144 (lavora); 11 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:3, karma 75, lavoro 144 (lavora); 0 stati
+  bit_4          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:4, karma 75, lavoro 144 (lavora); 0 stati
+  bit_5          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:5, karma 75, lavoro 144 (lavora); 0 stati
+  bit_6          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:6, karma 75, lavoro 144 (lavora); 0 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 178:7, karma 75, lavoro 144 (lavora); 0 stati
+  bit_146_2      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 146:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_146_3      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 146:3, karma 75, lavoro 144 (lavora); 0 stati
+  bit_146_4      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 146:4, karma 75, lavoro 144 (lavora); 0 stati
+  bit_146_5      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 146:5, karma 75, lavoro 144 (lavora); 0 stati
+  bit_146_6      compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 146:6, karma 75, lavoro 144 (lavora); 15 stati
+
+Oggetti e oro tolti
+  riga  123  pala (104) x 1 da Avatar, Dupre
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+
+Bit di dialogo
+  riga   17  SETF Mole (178) bit 6
+             bit_altri_senza_corpo, bit_146_6; es. --risposte (subito)
+  riga   22  SETF Mole (178) bit 5
+             bit_146_5; es. --risposte (subito)
+  riga   27  SETF Mole (178) bit 4
+             bit_146_4; es. --risposte (subito)
+  riga   32  SETF Mole (178) bit 3
+             bit_146_3; es. --risposte (subito)
+  riga   37  SETF Mole (178) bit 2
+             bit_146_2; es. --risposte (subito)
+  riga   47  SETF Mole (178) bit 0
+             base, ricco_senza_corpo, solo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte name
+  riga  101  SETF Mole (178) bit 2
+             base, ricco_senza_corpo, solo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_146_6; es. --risposte mast
+  riga  125  SETF Mole (178) bit 2
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  126  SETF Mole (178) bit 3
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  127  SETF Mole (178) bit 4
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  128  SETF Mole (178) bit 5
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  129  SETF Mole (178) bit 6
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  130  SETF Mole (178) bit 7
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  131  SETF Glen (146) bit 2
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  132  SETF Glen (146) bit 3
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  133  SETF Glen (146) bit 4
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  134  SETF Glen (146) bit 5
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+  riga  135  SETF Glen (146) bit 6
+             ricco_senza_corpo, colletta_senza_corpo, compagno_senza_corpo, povero_senza_corpo, bit_propri_senza_corpo, bit_altri_senza_corpo, bit_146_6; es. --risposte give,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

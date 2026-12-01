@@ -1,0 +1,64 @@
+18c18,19
+<  * (resoconto) e, nello stato dal vivo, la scheda della compagnia e cio' che serve agli avvisi.
+---
+>  * (resoconto) e, nello stato dal vivo, la scheda della compagnia e cio' che serve agli avvisi. Dalla F6.2 le reazioni
+>  * sentite di una partita (reazioni; nelle statistiche, la memoria 'reazioni'): il mondo si accorge di te.
+91c92,94
+<     'conosciuti', 'oggetti', 'prec', 'meditati', 'compagni', 'rossi', 'lunari', 'discese_shamino', 'giorni_iniziali'];
+---
+>     'conosciuti', 'oggetti', 'prec', 'meditati', 'compagni', 'rossi', 'lunari', 'discese_shamino', 'giorni_iniziali',
+>     // F6.2: le reazioni sentite (il mondo si accorge di te: gli id di dati/reazioni.json, memoria 'reazioni' del cronista)
+>     'reazioni'];
+2450c2453
+<         'passi' => [], 'giorni_iniziali' => null, 'sessioni' => ['numero' => 0, 'secondi' => 0, 'piu_lunga' => null, 'in_tabella' => 0],
+---
+>         'passi' => [], 'reazioni' => [], 'giorni_iniziali' => null, 'sessioni' => ['numero' => 0, 'secondi' => 0, 'piu_lunga' => null, 'in_tabella' => 0],
+2494c2497
+<             $luoghi = $conosciuti = $oggetti = $incantesimi = [];
+---
+>             $luoghi = $conosciuti = $oggetti = $incantesimi = $reazioni = [];
+2497a2501
+>                 $reazioni = [...$reazioni, ...lista_testi($m['reazioni'] ?? null)];
+2521a2526,2527
+>             // le reazioni sentite in almeno una partita (la carriera: l'unione)
+>             $risposta['reazioni'] = array_values(array_unique($reazioni));
+2532a2539
+>             $risposta['reazioni'] = lista_testi($m['reazioni'] ?? null);
+2626a2634,2670
+>         }
+>     } catch (PDOException $e) {
+>         rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+>     }
+>     rispondi(200, $risposta);
+> 
+> // ------------------------------------------------------------------ reazioni (sola lettura, F6.2)
+> // Le reazioni sentite da una partita (il mondo si accorge di te, PROGETTO_F6.md §3.3): gli id della memoria 'reazioni'
+> // del cronista, che tiene anche quelle portate da un caricamento senza riga di diario, e per quelle con la riga
+> // ('reazione', rif l'id) quando e dove l'Avatar le ha sentite (la prima riga: id, reale, gioco, x, y, z). Senza
+> // 'partita' vale quella giocata per ultima; una partita unita si legge nella viva in cui e' confluita. La pagina
+> // Personaggi la chiede accanto ad azione=personaggi, per «Ti ha parlato di…»; testi e nomi stanno in dati/reazioni.json.
+> case 'reazioni':
+>     $risposta = ['partita' => 0, 'reazioni' => []];
+>     try {
+>         $cr = cronaca();
+>         $chiesta = partita_chiesta($cr);
+>         if (!$cr || !$chiesta || !colonne($cr, 'eventi')) {
+>             rispondi(200, $risposta);
+>         }
+>         $partita = gruppo($cr, $chiesta)[0];
+>         $risposta['partita'] = $partita;
+>         $ids = lista_testi((memorie($cr, [$partita], ['reazioni'])[$partita] ?? [])['reazioni'] ?? null);
+>         // la prima riga di ogni reazione (SQLite: le colonne nude di un MIN() sono quelle della sua riga)
+>         $st = $cr->prepare("SELECT rif, MIN(id) AS id, reale, gioco, x, y, z FROM eventi WHERE partita = ? AND tipo = 'reazione'"
+>             . ' AND rif IS NOT NULL GROUP BY rif ORDER BY MIN(id)');
+>         $st->execute([$partita]);
+>         $righe = [];
+>         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+>             $righe[(string)$r['rif']] = $r;
+>         }
+>         foreach (array_values(array_unique([...array_keys($righe), ...$ids])) as $k) {
+>             $r = $righe[$k] ?? null;
+>             $risposta['reazioni'][] = ['id' => (string)$k, 'evento' => $r ? (int)$r['id'] : null,
+>                 'reale' => $r['reale'] ?? null, 'gioco' => $r['gioco'] ?? null,
+>                 'x' => isset($r['x']) ? (int)$r['x'] : null, 'y' => isset($r['y']) ? (int)$r['y'] : null,
+>                 'z' => isset($r['z']) ? (int)$r['z'] : null];

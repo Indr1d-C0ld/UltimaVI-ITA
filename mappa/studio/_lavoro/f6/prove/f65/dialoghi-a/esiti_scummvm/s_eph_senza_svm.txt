@@ -1,0 +1,18 @@
+prova: s_eph_senza
+scenario: f65a_eph_senza
+binario_sha1: f23e99d4b769
+tasti: ['t', 'Right', 'Return', 'sleep:2', 'avanti:3', 'type:lente', 'Return', 'sleep:2', 'avanti:2', 'type:ciao', 'Return', 'sleep:2', 'avanti:2']
+karma: [81, 81]
+flag_vivo: {1: '00', 2: '00', 35: '00'}
+karma_salvato: 81
+flag_salvati: {1: '0x00', 2: '0x00', 35: '0x00'}
+compagnia_cambia: []
+inventari_salvati: {1: [(43, 0, 0, 0), (87, 0, 0, 0), (74, 0, 0, 0)], 2: [(188, 0, 0, 0), (89, 0, 12, 1), (88, 0, 30, 1), (117, 0, 1, 0), (129, 0, 6, 0), (120, 0, 0, 0), (43, 0, 0, 0), (27, 0, 0, 0), (22, 0, 0, 0), (12, 0, 0, 0), (3, 0, 0, 0)], 35: []}
+autosalvataggio: ultima6.000
+battute:
+  narratore: Vedete un uomo solenne, intento a spolverare e lucidare di continuo gli oggetti della sua bottega.
+  png: "Ehm. Sì, in che cosa posso esservi utile, signore?"
+  avatar: lente
+  png: "Che genere di lente vi serve?"
+  avatar: ciao
+  png: "Arrivederci, milord. Parlare con voi è stato un piacere."

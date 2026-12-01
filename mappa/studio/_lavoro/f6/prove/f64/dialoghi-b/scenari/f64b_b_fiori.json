@@ -1,0 +1,11 @@
+{
+ "descrizione": "F6.4b (B): alle 12 nella sala del trono, accanto alla compagnia Manrel (0x81), Penumbra (mai incontrata, 0x00) e Karina (0x01); un mazzo di fiori nella borsa di Dupre, nessuna runa",
+ "per": ["F6.4: Manrel con dei fiori nella compagnia non chiede e non punisce (D22 a); Karina alle bugie (-2 ciascuna), poi, incontrata Penumbra, la risposta di sempre senza karma"],
+ "note": "Un mazzo di fiori (139) qualunque nella borsa di Dupre (non unico: nel mondo ce ne sono altri 29). Penumbra 0x00: il suo primo saluto accende il bit 0.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Manrel": "0x81", "Penumbra": "0x00", "Karina": "0x01"},
+ "png": [{"attore": "Manrel", "vicino": [-2, 0]}, {"attore": "Penumbra", "vicino": [2, 0]}, {"attore": "Karina", "vicino": [-2, 2]}],
+ "oggetti": [{"obj": 139, "a": "Dupre", "dove": "borsa"}],
+ "prova": {"schermate": []}
+}

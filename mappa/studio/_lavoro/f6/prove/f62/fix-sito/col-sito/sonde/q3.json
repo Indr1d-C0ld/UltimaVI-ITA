@@ -1,0 +1,8 @@
+[
+ {"spoiler": 2, "url": "/personaggi.php#png=5", "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Lord British'", "pausa": 2.5,
+  "js": "new Promise(function(ok){U6.impostaSpoiler(0).then(function(){setTimeout(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];ok({liv:U6.spoiler(), testo:s?s.innerText:null});},1500);});})"},
+ {"spoiler": 2, "url": "/statistiche.php#riquadro-sapere", "attesa": "(function(){var d=document.getElementById('riquadro-sapere');return d&&/Abitanti conosciuti/.test(d.innerText);})()", "pausa": 2,
+  "js": "new Promise(function(ok){U6.impostaSpoiler(0).then(function(){setTimeout(function(){var t=document.getElementById('riquadro-sapere').innerText;var i=t.indexOf('Le voci su di te');ok({liv:U6.spoiler(), testo:t.slice(i,i+500)});},3000);});})"},
+ {"spoiler": 1, "url": "/diario.php", "attesa": "document.getElementById('cronaca') && document.getElementById('cronaca').children.length>0", "pausa": 2,
+  "js": "(function(){var f=document.getElementById('filtro-eventi');return f?f.innerText.replace(/\\s+/g,' '):null;})()"}
+]

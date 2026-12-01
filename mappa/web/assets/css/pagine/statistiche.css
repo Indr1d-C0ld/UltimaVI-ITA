@@ -1,0 +1,556 @@
+/* Statistiche: gli «Annali del viandante» (statistiche.php, assets/statistiche.js; PROGETTO_F5.md 3.2-3.8, completi
+   con la F5.6: le scelte di periodo e lettura, i dati del registro del motore, il bestiario, il confronto, l'esportazione
+   e la «Cronaca dell'Avatar» stampabile di cronaca_avatar.php, che usa questo foglio) e i grafici a pixel di
+   assets/grafici.js (U6.Grafici). Solo i token di base.css (i colori della tavolozza hanno l'indice
+   nel nome), misure in pixel di gioco (--px). I componenti comuni (vellum, cartiglio, rotolo, scheda, barre di
+   fiamma, bolli, scelte, schede, tabella della scheda del personaggio) sono in base.css: qui c'e' solo come la pagina
+   li mette insieme. Niente centrature del browser davanti ai caratteri del gioco: colonne e larghezze fisse in pixel
+   di gioco, e l'ultima colonna (1fr) comincia sempre a un pixel intero. */
+
+/* i livelli del calendario e dell'orologio: dal vuoto al molto, sulla rampa della fiamma; a lume di candela la rampa
+   si rovescia (il molto e' il piu' chiaro), perche' sul fondo 8f il rosso scuro non si vedrebbe */
+:root {
+  --livello-0: var(--c32); --livello-1: var(--c36); --livello-2: var(--c38); --livello-3: var(--c3a); --livello-4: var(--c3d);   /* 32 36 38 3a 3d */
+}
+:root[data-tema="candela"] {
+  --livello-0: var(--c8d); --livello-1: var(--c3b); --livello-2: var(--c39); --livello-3: var(--c37); --livello-4: var(--c33);   /* 8d 3b 39 37 33 */
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La scelta della partita e la scheda del viandante (la scheda del personaggio del gioco nel vellum)
+   --------------------------------------------------------------------------------------------------------------- */
+/* le tre scelte in cima (partita, periodo, lettura): in fila finche' entrano, allineate in alto */
+.comandi-annali { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(3 * var(--px)); }
+.comandi-annali > div { min-width: 0; max-width: 100%; }
+.scelta-partita { margin: 0; }
+.scelta-periodo select { width: min(calc(160 * var(--px)), 100%); }
+.scelta-lettura .scelte { margin: 0; }
+.spiega-lettura { margin: 0 0 calc(2 * var(--px)); max-width: 80ch; }
+.etichetta-partita { display: block; margin: 0 0 var(--px); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.scelta-partita select { width: min(calc(220 * var(--px)), 100%); }
+.stato-annali { margin: calc(2 * var(--px)) 0 calc(6 * var(--px)); }
+.stato-annali:empty { display: none; }
+
+.viandante { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)) calc(10 * var(--px));
+  margin: 0 0 calc(8 * var(--px)); }
+.viandante > .caricamento { margin: 0; }
+/* i ritratti a pixel interi: 56x64 pixel del gioco, con il filo scuro intorno */
+.ritratto, .ritratto-mancante { display: block; flex: none; width: calc(56 * var(--px)); height: calc(64 * var(--px));
+  image-rendering: pixelated; box-shadow: 0 0 0 var(--px) var(--orlo); background: var(--c00); }
+.ritratto-mancante { background: var(--carta-2); padding: calc(16 * var(--px)) 0 0 calc(12 * var(--px)); }
+.ritratto-mancante.piccolo { padding: calc(24 * var(--px)) 0 0 calc(20 * var(--px)); }
+.ritratti-carriera { display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)); padding: var(--px); }
+/* contenitore: la barra del karma misura i suoi segmenti sulla sua larghezza (100cqw) */
+.viandante-testo { flex: 1 1 calc(150 * var(--px)); min-width: 0; container-type: inline-size; }
+.viandante h2 { margin: 0 0 calc(2 * var(--px)); padding: 0; background: none; font-size: var(--corpo-2); line-height: calc(20 * var(--px)); }
+.viandante-sotto, .viandante-tempo, .viandante-karma { margin: 0 0 calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.viandante-sotto .bollo { vertical-align: top; }
+/* il karma come la barra del gioco (karma_bar.cpp): cinque segmenti col contorno nero 00, accesi fino alla fascia nei
+   colori 04 06 0e 02 0b, spenti in 08; la barra alta 6 pixel sta a 2 dall'alto della riga di 10. I segmenti sono
+   larghi 16 pixel di gioco; dove la barra (88 pixel) non entra, come nel vellum del telefono a scala 3, si stringono
+   a un numero intero di pixel di gioco perche' la barra resti dentro (non meno di 4) */
+.viandante-karma { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(4 * var(--px)); }
+.viandante-karma.nota-grigia { display: block; font: inherit; font-size: .9375rem; }
+.barra-karma { display: inline-flex; flex: none; gap: calc(2 * var(--px)); margin-top: calc(2 * var(--px)); }
+.barra-karma > span { height: calc(6 * var(--px)); background: var(--c08); box-shadow: inset 0 0 0 var(--px) var(--c00);
+  width: calc(16 * var(--px));
+  width: clamp(calc(4 * var(--px)), round(down, calc((100cqw - 8 * var(--px)) / 5), var(--px)), calc(16 * var(--px))); }
+.barra-karma > .fascia-0 { background-color: var(--c04); }
+.barra-karma > .fascia-1 { background-color: var(--c06); }
+.barra-karma > .fascia-2 { background-color: var(--c0e); }
+.barra-karma > .fascia-3 { background-color: var(--c02); }
+.barra-karma > .fascia-4 { background-color: var(--c0b); }
+.karma-nome { color: var(--inchiostro-scena); font-family: var(--f-narrativa); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   I riquadri: schede che si aprono, con il numero, la tessera e il titolo; le frecce del font come nel Diario
+   --------------------------------------------------------------------------------------------------------------- */
+.riquadri { display: flex; flex-direction: column; gap: calc(6 * var(--px)); }
+/* portato in vista da un'ancora (#riquadro-record dal Diario), con un poco di carta sopra */
+.riquadro { padding: calc(3 * var(--px)) calc(7 * var(--px)) calc(5 * var(--px)); min-width: 0; scroll-margin-top: calc(6 * var(--px)); }
+/* il titolo sta accanto alla tessera se gli restano almeno 76 pixel di gioco (la parola piu' lunga, «completista»,
+   ne occupa 74 in U6 Narrativa); se no (il telefono a scala 3) scende sotto e prende la riga intera, invece di
+   spezzarsi a tre lettere per riga */
+.riquadro > summary { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)); list-style: none; padding: var(--px) 0; }
+.riquadro > summary::-webkit-details-marker { display: none; }
+.riquadro > summary::before { content: "\2192"; flex: none; margin-top: calc(3 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.riquadro[open] > summary::before { content: "\2193"; }
+.riquadro > summary .riquadro-numero { flex: none; width: calc(16 * var(--px)); margin-top: calc(3 * var(--px)); color: var(--spento); }
+/* la riga e' alta una tessera (16 pixel): il titolo di 10 a 3 dall'alto */
+.riquadro > summary h2 { flex: 1 1 calc(76 * var(--px)); min-width: 0; margin: calc(3 * var(--px)) 0 0; padding: 0; background: none;
+  hyphens: auto; }
+.riquadro > summary:hover h2 { color: var(--parola-chiave); }
+.riquadro[open] > summary { margin-bottom: calc(4 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; padding-bottom: calc(3 * var(--px)); }
+.riquadro-corpo > :first-child { margin-top: 0; }
+.riquadro-corpo > :last-child { margin-bottom: 0; }
+.riquadro-corpo h3 { margin: calc(8 * var(--px)) 0 calc(3 * var(--px)); color: var(--inchiostro-scena); }
+.nd { color: var(--spento); }
+
+/* le cifre di un riquadro: voci larghe 160 pixel di gioco (20 caratteri), in fila finche' entrano, in alto e non
+   stirate (una voce stirata all'altezza della riga allungherebbe le righe della sua griglia) */
+.cifre { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(8 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.cifra { display: grid; grid-template-columns: calc(16 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; align-content: start; width: min(calc(160 * var(--px)), 100%); }
+.cifra > .tessera { grid-row: 1 / span 2; }
+.cifra :is(dt, dd) { min-width: 0; overflow-wrap: break-word; }
+.cifra dt { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.cifra dd { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.nota-cifra { display: block; color: var(--spento); }
+.cifra dd .bollo { vertical-align: top; }
+
+/* cio' che aspetta il registro del motore: il bollo in testa alla riga, come un blocco a se' (nel testo di lettura
+   cadrebbe a una y frazionaria), largo quanto «motore», e il testo accanto */
+.in-arrivo { list-style: none; margin: 0; padding: 0; }
+.in-arrivo li { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); margin: 0 0 calc(3 * var(--px)); color: var(--spento); }
+.in-arrivo .bollo { flex: none; width: calc(52 * var(--px)); margin-top: calc(2 * var(--px)); }
+.bollo.stima { color: var(--parola-chiave); }
+/* «con aiuti» nel colore della parola chiave, come «stima» */
+.bollo.aiuti { color: var(--parola-chiave); }
+/* in cima a un riquadro coi dati del registro: la lettura e il periodo, due bolli */
+.riga-registro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(2 * var(--px)) calc(4 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.riga-registro .bollo { margin: 0; }
+/* una cifra senza tessera tiene il suo posto */
+.tessera-vuota { display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); grid-row: 1 / span 2; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   1. Colpo d'occhio: sei tessere larghe 164 pixel di gioco (tre per riga nella pagina larga), il numero in Narrativa a
+   16 pixel e la piccola linea di tendenza
+   --------------------------------------------------------------------------------------------------------------- */
+.colpo-occhio { display: flex; flex-wrap: wrap; gap: calc(6 * var(--px)); margin: 0; padding: 0; list-style: none; }
+.occhio { width: min(calc(164 * var(--px)), 100%); margin: 0; padding: calc(4 * var(--px)) calc(5 * var(--px));
+  background: var(--carta-2); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--filo); }
+.occhio-testa { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); }
+.occhio-nome { margin-top: calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.occhio-cifra { margin: calc(3 * var(--px)) 0 0; font: var(--corpo-2)/calc(20 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.occhio-cifra .bollo { vertical-align: top; margin-top: calc(5 * var(--px)); }
+.occhio-nota { margin: var(--px) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.occhio-nota:empty { display: none; }
+.linea-minima { display: block; margin-top: calc(3 * var(--px)); }
+.linea-minima .linea { fill: var(--inchiostro-scena); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   I grafici (U6.Grafici): la figura con titolo, descrizione, disegno e i numeri
+   --------------------------------------------------------------------------------------------------------------- */
+.grafico { margin: calc(8 * var(--px)) 0 0; min-width: 0; }
+.grafico-testa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(8 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.mostra-numeri { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.grafico-descrizione { margin: var(--px) 0 calc(4 * var(--px)); max-width: 62ch; }
+/* un disegno piu' largo del riquadro (il calendario sul telefono) scorre dentro la sua figura, non la pagina */
+.grafico-disegno { overflow-x: auto; overflow-y: hidden; padding-bottom: var(--px); }
+.grafico-numeri { max-height: calc(200 * var(--px)); overflow: auto; }
+.grafico-numeri .tabella-scheda { min-width: min(100%, calc(200 * var(--px))); }
+.grafico-svg, .barra-svg { display: block; overflow: visible; }
+.grafico-svg text { font-family: var(--f-pergamena); font-size: 8px; fill: var(--inchiostro); }
+.grafico-svg .scritta { fill: var(--spento); }
+.grafico-svg .filo { fill: var(--filo); }
+.grafico-svg .linea { fill: var(--inchiostro); }
+.grafico-svg .contorno, .barra-svg .contorno { fill: var(--c00); }
+.grafico-svg .banda-a { fill: var(--carta); }
+.grafico-svg .banda-b { fill: var(--carta-2); }
+/* le fasce del karma, come la barra del gioco */
+.grafico-svg .fascia-0, .barra-svg .fascia-0 { fill: var(--c04); }
+.grafico-svg .fascia-1, .barra-svg .fascia-1 { fill: var(--c06); }
+.grafico-svg .fascia-2, .barra-svg .fascia-2 { fill: var(--c0e); }
+.grafico-svg .fascia-3, .barra-svg .fascia-3 { fill: var(--c02); }
+.grafico-svg .fascia-4, .barra-svg .fascia-4 { fill: var(--c0b); }
+/* la rampa della fiamma delle barre: 33 in alto, 3a in basso */
+.barra-svg .fiamma-0 { fill: var(--c33); }
+.barra-svg .fiamma-1 { fill: var(--c34); }
+.barra-svg .fiamma-2 { fill: var(--c35); }
+.barra-svg .fiamma-3 { fill: var(--c36); }
+.barra-svg .fiamma-4 { fill: var(--c37); }
+.barra-svg .fiamma-5 { fill: var(--c38); }
+.barra-svg .fiamma-6 { fill: var(--c39); }
+.barra-svg .fiamma-7 { fill: var(--c3a); }
+/* le colonne: faccia 39, luce 36 in alto e a destra, buio 3b a sinistra */
+.grafico-svg .colonna { fill: var(--c39); }
+.grafico-svg .colonna-luce { fill: var(--c36); }
+.grafico-svg .colonna-buio { fill: var(--c3b); }
+.grafico-svg .livello-0 { fill: var(--livello-0); }
+.grafico-svg .livello-1 { fill: var(--livello-1); }
+.grafico-svg .livello-2 { fill: var(--livello-2); }
+.grafico-svg .livello-3 { fill: var(--livello-3); }
+.grafico-svg .livello-4 { fill: var(--livello-4); }
+/* l'anello (a segno, sfiorati, mancati) e la sua legenda accanto: verde scuro 6d, giallo 38, grigio 19; a lume di
+   candela 0a, 37, 16 */
+.grafico-svg .anello-segno { fill: var(--c6d); }
+.grafico-svg .anello-sfiorato { fill: var(--c38); }
+.grafico-svg .anello-mancato { fill: var(--c19); }
+.grafico-svg .anello-vuoto { fill: var(--carta-2); }
+:root[data-tema="candela"] .grafico-svg .anello-segno { fill: var(--c0a); }
+:root[data-tema="candela"] .grafico-svg .anello-sfiorato { fill: var(--c37); }
+:root[data-tema="candela"] .grafico-svg .anello-mancato { fill: var(--c16); }
+.anello-e-legenda { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); }
+.legenda-anello, .legenda-serie { margin: 0; padding: 0; list-style: none; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.legenda-anello li, .legenda-serie li { display: flex; align-items: flex-start; gap: calc(3 * var(--px)); margin: 0 0 var(--px); }
+.legenda-anello .grafico-svg { margin-top: var(--px); }
+.legenda-serie .grafico-svg { margin-top: calc(4 * var(--px)); }
+.legenda-serie { margin-top: calc(3 * var(--px)); }
+/* le barre divergenti: il guadagno in verde 02, la perdita in rosso 04, col contorno nero; lo zero e' il filo */
+.barra-svg .guadagno, .grafico-svg .guadagno { fill: var(--c02); }
+.barra-svg .perdita, .grafico-svg .perdita { fill: var(--c04); }
+.barra-svg .filo { fill: var(--filo); }
+/* le linee del confronto: quattro colori scuri che sulla pergamena reggono 3:1 (04, 01, 6d, 05), chiari a lume di
+   candela (0c, 0b, 0a, 0d); il tratto cambia anche (pieno, puntini, trattini, tratto e punto) */
+.grafico-svg .serie-0 { fill: var(--c04); }
+.grafico-svg .serie-1 { fill: var(--c01); }
+.grafico-svg .serie-2 { fill: var(--c6d); }
+.grafico-svg .serie-3 { fill: var(--c05); }
+:root[data-tema="candela"] .grafico-svg .serie-0 { fill: var(--c0c); }
+:root[data-tema="candela"] .grafico-svg .serie-1 { fill: var(--c0b); }
+:root[data-tema="candela"] .grafico-svg .serie-2 { fill: var(--c0a); }
+:root[data-tema="candela"] .grafico-svg .serie-3 { fill: var(--c0d); }
+.grafico-svg .etichetta-serie { fill: var(--inchiostro); }
+/* i segni del karma sulla linea: un rombo col contorno nero, verde se il karma sale e rosso se scende; sono
+   collegamenti alla riga del diario, e col fuoco da tastiera il rombo si vede contornato */
+.grafico-svg .segno-grafico { cursor: pointer; }
+.grafico-svg a.segno-grafico:focus { outline: var(--px) dashed var(--fuoco); outline-offset: var(--px); }
+.grafico-svg a.segno-grafico:hover .guadagno, .grafico-svg a.segno-grafico:hover .perdita { fill: var(--c0e); }
+/* le pozioni nel loro colore (blu 09, rossa 04, gialla 0e, verde 02, arancione 06, viola 05, bianca 0f, nera 00) */
+.barra-svg .pozione-0 { fill: var(--c09); }
+.barra-svg .pozione-1 { fill: var(--c04); }
+.barra-svg .pozione-2 { fill: var(--c0e); }
+.barra-svg .pozione-3 { fill: var(--c02); }
+.barra-svg .pozione-4 { fill: var(--c06); }
+.barra-svg .pozione-5 { fill: var(--c05); }
+.barra-svg .pozione-6 { fill: var(--c0f); }
+.barra-svg .pozione-7 { fill: var(--c00); }
+/* i bolli dopo il valore di una barra stanno in cima alla riga */
+.barra-misura .bollo { vertical-align: top; }
+
+/* «meno [] [] [] più»: le parti non si stringono (a una x frazionaria), vanno a capo dove la riga non basta */
+.legenda-livelli { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(3 * var(--px)); margin: calc(3 * var(--px)) 0 0;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.legenda-livelli > * { flex: none; }
+.legenda-livelli .grafico-svg { margin-top: calc(2 * var(--px)); }
+
+/* le barre orizzontali: [tessera] nome | barra e valore; il nome largo quanto dice grafici.js, la barra dopo, a un
+   pixel intero. Impilate (il telefono): il nome sopra, la barra sotto */
+.barre { margin: 0; padding: 0; list-style: none; }
+.barra-voce { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "nome misura";
+  align-items: start; margin: 0 0 calc(2 * var(--px)); }
+.con-icona .barra-voce { grid-template-columns: calc(20 * var(--px)) auto minmax(0, 1fr); grid-template-areas: "icona nome misura"; }
+.impilate .barra-voce { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nome" "misura"; }
+.impilate.con-icona .barra-voce { grid-template-columns: calc(20 * var(--px)) minmax(0, 1fr); grid-template-areas: "icona nome" "icona misura"; }
+.barra-icona { grid-area: icona; line-height: 0; }
+.barra-nome { grid-area: nome; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.barra-misura { grid-area: misura; display: flex; align-items: flex-start; gap: calc(4 * var(--px)); min-width: 0; }
+.barra-svg { flex: none; margin-top: var(--px); }
+.barra-valore { white-space: nowrap; color: var(--inchiostro); }
+/* accanto alla tessera (16 pixel) nome e barra stanno a 3 pixel dall'alto */
+.con-icona:not(.impilate) :is(.barra-nome, .barra-misura) { margin-top: calc(3 * var(--px)); }
+.impilate .barra-voce { margin-bottom: calc(4 * var(--px)); }
+.impilate .barra-nome { white-space: normal; }
+/* il valore troppo lungo per stare accanto alla barra (il telefono): sotto, e se non entra nemmeno li' va a capo */
+.a-capo-valore .barra-misura { flex-wrap: wrap; row-gap: var(--px); }
+.a-capo-valore .barra-valore { white-space: normal; min-width: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   3-10. I pezzi dei riquadri
+   --------------------------------------------------------------------------------------------------------------- */
+.scelta-asse { margin: calc(8 * var(--px)) 0 0; }
+
+/* la mappa di calore: la carta del livello e sopra le zone, alla stessa scala intera */
+.calore-controlli { display: flex; flex-wrap: wrap; gap: calc(3 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(2 * var(--px)); }
+/* le tendine non escono dal riquadro: la loro voce piu' lunga («Cadute: morti e compagni caduti») sul telefono non
+   entra, e la tendina si stringe alla riga */
+.campo-calore { display: flex; flex-direction: column; gap: var(--px); min-width: 0; max-width: 100%;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.campo-calore select { max-width: 100%; color: var(--inchiostro); }
+.calore-carta { position: relative; flex: none; box-shadow: 0 0 0 var(--px) var(--orlo); background: var(--c00);
+  margin: var(--px); }
+.calore-carta img { position: absolute; left: 0; top: 0; display: block; max-width: none; image-rendering: pixelated; }
+.apri-mappa { margin: calc(4 * var(--px)) 0 0; }
+
+/* il libro degli incantesimi: otto pagine larghe 112 pixel di gioco (i 12 caratteri del nome breve e il segno) */
+.libro-annali { margin: calc(6 * var(--px)) 0 0; }
+.pagine-libro { display: flex; flex-wrap: wrap; gap: calc(6 * var(--px)) calc(8 * var(--px)); }
+.pagina-libro h4 { margin: 0 0 calc(2 * var(--px)); color: var(--inchiostro-scena); }
+.pagina-libro .romano { color: var(--parola-chiave); }
+.pagina-libro ol { margin: 0; padding: 0; list-style: none; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.pagina-libro li { white-space: nowrap; overflow: hidden; }
+/* quanto si e' lanciato un incantesimo: un quadretto di 5 pixel di gioco dopo il nome, nella rampa del calendario
+   (dal giallo, poco, al bruno, molto), col filo intorno */
+.pagina-libro .nome-libro { display: inline-block; max-width: calc(96 * var(--px)); overflow: hidden; vertical-align: top; }
+.pagina-libro .intensita { display: inline-block; vertical-align: top; width: calc(5 * var(--px)); height: calc(5 * var(--px));
+  margin: calc(2 * var(--px)) 0 0 calc(2 * var(--px)); box-shadow: 0 0 0 var(--px) var(--orlo); }
+.pagina-libro .intensita.livello-1 { background: var(--livello-1); }
+.pagina-libro .intensita.livello-2 { background: var(--livello-2); }
+.pagina-libro .intensita.livello-3 { background: var(--livello-3); }
+.pagina-libro .intensita.livello-4 { background: var(--livello-4); }
+.pagina-libro { width: calc(120 * var(--px)); }
+/* avuto: l'ankh del font davanti, in inchiostro; mai avuto: sbiadito, con lo spazio al posto del segno */
+.pagina-libro li::before { content: "\2625\00a0"; }
+.pagina-libro li.posseduto { color: var(--inchiostro); }
+.pagina-libro li.mai { color: var(--spento); }
+.pagina-libro li.mai::before { content: "\00a0\00a0"; }
+
+/* la compagnia: una scheda per membro, il ritratto e accanto Liv/Esp e il livello nel tempo; se accanto al ritratto
+   non restano 56 pixel di gioco («Liv/Esp»), come sul telefono a scala 3, il testo va sotto il ritratto */
+.membri { display: flex; flex-wrap: wrap; gap: calc(6 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(4 * var(--px)); padding: 0; list-style: none; }
+.membro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(3 * var(--px)) calc(5 * var(--px));
+  width: min(calc(164 * var(--px)), 100%); margin: 0; }
+/* il testo accanto al ritratto se gli restano almeno 104 pixel di gioco (tredici caratteri: «a segno · 4»), se no sotto */
+.membro-testo { flex: 1 1 calc(104 * var(--px)); min-width: 0; }
+.membro h3 { margin: 0 0 calc(2 * var(--px)); }
+/* i numeri del registro di ogni membro, come la scheda del personaggio: etichetta in Narrativa, valore in Pergamena */
+.valori-membro { margin: calc(2 * var(--px)) 0 0; }
+.valori-membro > div { margin: 0 0 var(--px); }
+.valori-membro dt { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.valori-membro dd { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); overflow-wrap: anywhere; }
+.valori-membro dd .bollo { vertical-align: top; }
+/* le tre specie piu' abbattute: la figura e sotto il numero */
+.specie-membro { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(4 * var(--px)); margin-top: var(--px); }
+.specie-tre { display: inline-flex; align-items: flex-end; gap: var(--px); }
+.membro.migliore h3 { color: var(--parola-chiave); }
+.membro h3 .corona { vertical-align: top; margin-left: calc(2 * var(--px)); }
+.membro { width: min(calc(200 * var(--px)), 100%); }
+/* «Liv/Esp» come nella scheda del gioco; il valore va a capo sotto l'etichetta se non entra accanto */
+.membro-valori { display: flex; flex-wrap: wrap; gap: 0 calc(8 * var(--px)); margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.membro-valori .etichetta-gioco { color: var(--inchiostro-scena); }
+
+/* il muro dei ritratti: gli abitanti conosciuti; con lo spoiler «Tutto» anche gli altri, spenti dal retino del gioco */
+.muro-ritratti { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)); margin: 0 0 calc(4 * var(--px)); padding: var(--px); list-style: none; }
+.muro-ritratti li { position: relative; margin: 0; line-height: 0; box-shadow: 0 0 0 var(--px) var(--orlo); }
+.muro-ritratti img { display: block; width: calc(56 * var(--px)); height: calc(64 * var(--px)); image-rendering: pixelated; }
+.muro-ritratti li.ignoto::after { content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(var(--carta) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   12. L'albo dei record: una pergamena lunga (il cartiglio), una riga per primato
+   --------------------------------------------------------------------------------------------------------------- */
+.scelta-record { margin: 0 0 calc(4 * var(--px)); }
+.albo { margin: 0; list-style: none; }
+.voce-record { display: grid; grid-template-columns: calc(16 * var(--px)) minmax(0, 1fr); column-gap: calc(6 * var(--px));
+  grid-template-areas: "tessera testo" ". valore" ". dettagli"; padding: calc(3 * var(--px)) 0 calc(4 * var(--px));
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.voce-record:last-child { background: none; }
+.voce-record > .tessera { grid-area: tessera; }
+.record-testo { grid-area: testo; min-width: 0; }
+.record-testo h4 { margin: 0; color: var(--inchiostro-scena); }
+.record-testo .nota-grigia { margin: 0; }
+.record-valore { grid-area: valore; margin: var(--px) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.record-dettagli { grid-area: dettagli; margin: var(--px) 0 0; }
+.record-chi { color: var(--spento); }
+.voce-record.vuota h4 { color: var(--spento); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   13. Il codex del completista: tessera, nome, conto e la barra di fiamma; un clic apre trovati e mancanti
+   --------------------------------------------------------------------------------------------------------------- */
+.codex { margin: calc(4 * var(--px)) 0 0; padding: 0; list-style: none; }
+.voce-codex { margin: 0; padding: calc(2 * var(--px)) 0;
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.voce-codex:last-child { background: none; }
+.voce-codex details > summary { list-style: none; }
+.voce-codex details > summary::-webkit-details-marker { display: none; }
+/* la riga: freccia (8), tessera (16), nome (152), conto (64), barra; la freccia e le scritte a 3 pixel dall'alto */
+.codex-riga { display: grid; grid-template-columns: calc(10 * var(--px)) calc(16 * var(--px)) calc(152 * var(--px)) calc(64 * var(--px)) minmax(0, 1fr);
+  grid-template-areas: "freccia tessera nome conto barra"; column-gap: calc(4 * var(--px)); align-items: start; }
+.codex-riga::before { grid-area: freccia; margin-top: calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena);
+  color: var(--inchiostro); }
+details > .codex-riga::before { content: "\2192"; }
+details[open] > .codex-riga::before { content: "\2193"; }
+.voce-codex.futura .codex-riga::before { content: ""; }
+.codex-riga > .tessera { grid-area: tessera; }
+.codex-nome { grid-area: nome; margin-top: calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.codex-conto { grid-area: conto; margin-top: calc(3 * var(--px)); color: var(--inchiostro); }
+.codex-riga > .barra-fiamma { grid-area: barra; margin-top: calc(4 * var(--px)); max-width: calc(160 * var(--px)); }
+.codex-dentro, .voce-codex.futura > p { margin: calc(2 * var(--px)) 0 0 calc(34 * var(--px)); }
+.codex-dentro p { margin: 0 0 calc(2 * var(--px)); max-width: 70ch; }
+.codex-etichetta { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   5. Le battaglie: la tabella ordinabile e le due carte di calore; le tabelle larghe scorrono da sole
+   --------------------------------------------------------------------------------------------------------------- */
+.scorre { overflow-x: auto; max-width: 100%; margin: calc(4 * var(--px)) 0 0; }
+.tabella-ordinabile th button.ordina { font: inherit; color: inherit; text-align: left; white-space: nowrap; }
+.tabella-ordinabile td { white-space: nowrap; }
+.tabella-ordinabile th.numero button.ordina { text-align: right; }
+.tabella-scheda tr.abbandonata td { color: var(--spento); }
+.tabella-scheda td .bollo { vertical-align: top; }
+.due-carte { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)) calc(10 * var(--px)); }
+.due-carte > div { min-width: 0; }
+.mappe-battaglie .grafico { margin-top: calc(4 * var(--px)); }
+
+/* 7. Il libro mastro dei mercanti: il ritratto a mezzo pixel di gioco (--pt-mini, come i fotogrammi dell'Archivio: un
+   numero intero di pixel dello schermo vicino a 1 px CSS), il nome accanto. Il flex sta in un div dentro l'intestazione
+   di riga: un th in flex non sarebbe piu' una cella della tabella */
+.libro-mastro { --pt-mini: max(var(--pixel-schermo), round(calc(var(--s-mezza, .5) * var(--px)), var(--pixel-schermo))); }
+.libro-mastro .mercante { display: flex; align-items: flex-start; gap: calc(3 * var(--px)); text-align: left; }
+.libro-mastro .mercante :is(.ritratto, .ritratto-mancante) { width: calc(56 * var(--pt-mini)); height: calc(64 * var(--pt-mini)); padding: 0; }
+.libro-mastro .mercante .ritratto-mancante .tessera { --s: var(--s-mezza, .5); margin: calc(24 * var(--pt-mini)) 0 0 calc(20 * var(--pt-mini)); }
+.libro-mastro .mercante span { margin-top: calc(2 * var(--px)); }
+.libro-mastro td { vertical-align: top; }
+
+/* 8. I testi letti: un titolo (la prima riga) che apre il testo, in Lettura */
+.testi-letti { margin: 0; padding: 0; list-style: none; }
+.testi-letti li { margin: 0 0 calc(2 * var(--px)); }
+.testi-letti summary { cursor: pointer; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.testi-letti .testo-libro { margin: calc(2 * var(--px)) 0 calc(4 * var(--px)) calc(10 * var(--px)); max-width: 62ch; font-family: var(--f-lettura); }
+
+/* 10. Le variazioni del karma con la causa, sotto la linea */
+.segni-karma { margin: calc(4 * var(--px)) 0 0; }
+.segni-karma > summary { cursor: pointer; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+
+/* 11. Il bestiario personale: una scheda per specie, larga 160 pixel di gioco (tre per riga nella pagina larga); la figura
+   a 2x (1x per quelle piu' grandi di due tessere per due), in fondo alla sua cornice; la sagoma col punto di domanda */
+.bestiario { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)); margin: calc(4 * var(--px)) 0 0; padding: 0; list-style: none; }
+.bestia { width: min(calc(160 * var(--px)), 100%); margin: 0; padding: calc(4 * var(--px)) calc(5 * var(--px));
+  background: var(--carta-2); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--filo); }
+.bestia.mai { width: min(calc(84 * var(--px)), 100%); }
+.figura-box { position: relative; display: flex; align-items: flex-end; min-height: calc(32 * var(--px)); }
+img.figura { display: block; flex: none; max-width: none; image-rendering: pixelated; }
+.barra-icona img.figura-icona, .specie-tre img.figura-icona { display: inline-block; }
+.sagoma .punto-domanda { position: absolute; left: calc(4 * var(--px)); top: calc(2 * var(--px));
+  font: var(--corpo-2)/calc(20 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.bestia h3 { margin: calc(3 * var(--px)) 0 calc(2 * var(--px)); }
+.bestia.mai h3 { color: var(--spento); }
+.valori-bestia { margin: 0; }
+.valori-bestia > div { display: grid; grid-template-columns: calc(66 * var(--px)) minmax(0, 1fr); column-gap: calc(3 * var(--px)); margin: 0 0 var(--px); }
+.valori-gioco .coppia { white-space: nowrap; }
+.valori-bestia dt { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.valori-bestia dd { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); min-width: 0; overflow-wrap: anywhere; }
+.valori-bestia dd .bollo { vertical-align: top; }
+.valori-gioco { margin: calc(3 * var(--px)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.valori-gioco .etichetta-gioco, .membro-valori .etichetta-gioco { color: var(--inchiostro-scena); }
+.al-compendio { display: inline-block; margin-top: calc(3 * var(--px)); }
+
+/* 14. Il confronto: le partite da mettere accanto, la misura e l'asse; il migliore di ogni misura sul fondo d'oro 36
+   (con il testo per i lettori di schermo: il colore non e' l'unico segno) */
+.scelta-confronto { margin: 0 0 calc(4 * var(--px)); }
+.comandi-confronto { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(3 * var(--px)) calc(10 * var(--px)); margin: calc(4 * var(--px)) 0 0; }
+.comandi-confronto .scelte { margin: 0; }
+.tabella-confronto td.migliore { background: var(--c36); color: var(--c48); }
+.tabella-confronto th[scope="row"] { text-align: left; font-family: var(--f-narrativa); color: var(--inchiostro-scena); }
+/* Le intestazioni di riga (th scope="row": il confronto, il libro mastro, le tabelle della Cronaca dell'Avatar) sono
+   celle della loro riga: in alto, col margine delle td e col filo a puntini fra le righe, non in basso col filo pieno
+   delle intestazioni di colonna (base.css 14, .tabella-scheda th). Una misura su due righe resta accanto al suo valore */
+:is(.tabella-confronto, .libro-mastro, .sezione-cronaca .tabella-scheda) tbody th[scope="row"] {
+  vertical-align: top; padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(2 * var(--px)) 0; background: none; }
+:is(.tabella-confronto, .libro-mastro, .sezione-cronaca .tabella-scheda) tbody tr + tr > th[scope="row"] {
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.riquadro-confronto > summary .riquadro-numero { visibility: hidden; }
+
+/* l'esportazione, sotto i riquadri */
+.esporta { margin: calc(8 * var(--px)) 0 0; padding: calc(4 * var(--px)) calc(7 * var(--px)) calc(5 * var(--px)); }
+.esporta h2 .tessera { vertical-align: top; margin-right: calc(3 * var(--px)); }
+.voci-esporta { margin: calc(3 * var(--px)) 0 0; padding: 0; list-style: none; }
+.voci-esporta li { margin: 0 0 calc(2 * var(--px)); }
+.voci-esporta a { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La «Cronaca dell'Avatar» (cronaca_avatar.php, assets/cronaca_avatar.js): una pagina da leggere e stampare, in
+   colonna, con le tabelle della scheda del personaggio; in stampa via i comandi, e le sezioni non si spezzano a meta'
+   del titolo
+   --------------------------------------------------------------------------------------------------------------- */
+.comandi-cronaca { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(6 * var(--px)); }
+.comandi-cronaca a { margin-top: calc(3 * var(--px)); }
+.cronaca-stampa { max-width: calc(400 * var(--px)); }
+.testa-cronaca { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); margin: 0 0 calc(6 * var(--px)); }
+.testa-cronaca h1 { margin: 0 0 calc(2 * var(--px)); }
+.sotto-cronaca { margin: 0 0 calc(2 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.sezione-cronaca { margin: calc(8 * var(--px)) 0 0; }
+.sezione-cronaca h2 { break-after: avoid; }
+.sezione-cronaca .tabella-scheda { width: 100%; }
+/* sullo schermo la tabella e' larga quanto il suo contenuto: stirata al 100% dividerebbe l'avanzo fra le colonne a
+   frazioni di pixel, e le celle dopo la prima (i numeri allineati a destra) partirebbero a mezzo pixel (regola 2). Il
+   100% resta in stampa. Limite noto: una tabella piu' larga della colonna (le battaglie, i primati sul computer) la
+   stringe il browser, ancora a frazioni. La nota sotto un primato e' nel corpo della tabella, non nei 15 px della nota
+   grigia */
+@media screen { .sezione-cronaca .tabella-scheda { width: auto; } }
+.sezione-cronaca .tabella-scheda .nota-grigia { font-size: inherit; line-height: inherit; }
+/* le tabelle stanno in un riquadro che scorre di lato quando non entrano (il telefono: le battaglie sono larghe il
+   doppio dello schermo), cosi' la pagina resta ferma; in stampa niente riquadro (sotto) */
+.scorre-cronaca { max-width: 100%; overflow-x: auto; }
+.sezione-cronaca .tabella-scheda th[scope="row"] { text-align: left; font-family: var(--f-narrativa); color: var(--inchiostro-scena); }
+/* in breve: voci di 208 pixel di gioco in fila finche' entrano, il nome in 112 e il numero accanto (niente colonne fr ne'
+   testo a destra: il numero comincia sempre a un pixel intero). Dove una voce non entra (il telefono: 208 pixel di
+   gioco sono 416 px a scala 2) la voce e' larga quanto la riga e il numero va a capo sotto il nome, dall'inizio della
+   voce: un'altra posizione intera, e la pagina non scorre di lato */
+.breve-cronaca { display: flex; flex-wrap: wrap; gap: var(--px) calc(10 * var(--px)); margin: 0; }
+.breve-cronaca > div { display: flex; flex-wrap: wrap; align-items: flex-start; width: calc(208 * var(--px)); max-width: 100%;
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.breve-cronaca dt { flex: 0 1 calc(112 * var(--px)); min-width: 0; overflow-wrap: anywhere;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.breve-cronaca dd { flex: 1 1 calc(96 * var(--px)); min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.traguardi-cronaca, .diario-cronaca { margin: 0; padding: 0 0 0 calc(10 * var(--px)); }
+.traguardi-cronaca li, .diario-cronaca li { margin: 0 0 var(--px); }
+.titolo-traguardo { font-family: var(--f-narrativa); font-size: var(--corpo); color: var(--inchiostro-scena); }
+.quando-cronaca { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.piede-cronaca { margin-top: calc(10 * var(--px)); }
+@media print {
+  .comandi-cronaca { display: none; }
+  .cronaca-stampa { max-width: none; }
+  .scorre-cronaca { overflow: visible; }
+  .sezione-cronaca { break-inside: avoid-page; }
+  .sezione-cronaca:has(.diario-cronaca), .sezione-cronaca:has(.traguardi-cronaca) { break-inside: auto; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Gli annali medi: meno di 280 pixel di gioco per i riquadri (il telefono; a scala 3 anche la finestra fino a 960 px
+   circa), dove la riga del codex (258 pixel) non entra: va a capo, il nome accanto alla tessera, sotto conto e barra.
+   La classe annali-medi su .pagina-interna la mette statistiche.js misurando i pixel di gioco
+   --------------------------------------------------------------------------------------------------------------- */
+.annali-medi .codex-riga { grid-template-columns: calc(10 * var(--px)) calc(16 * var(--px)) calc(64 * var(--px)) minmax(0, 1fr);
+  grid-template-areas: "freccia tessera nome nome" ". . conto barra"; row-gap: var(--px); }
+.annali-medi .codex-riga > .barra-fiamma { margin-top: var(--px); }
+.annali-medi .codex-conto { margin-top: 0; }
+.annali-medi :is(.codex-dentro, .voce-codex.futura > p) { margin-left: 0; }
+
+/* il telefono (la pagina stretta) */
+@media (max-width: 700px) {
+  .riquadro { padding-left: calc(5 * var(--px)); padding-right: calc(5 * var(--px)); }
+  /* il bollo sopra il suo testo, che cosi' prende la riga intera */
+  .in-arrivo li { flex-direction: column; gap: var(--px); }
+  .in-arrivo .bollo { margin-top: 0; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Gli annali stretti: meno di 132 pixel di gioco per i riquadri, cioe' 120 o meno per il loro contenuto (il telefono a
+   scala 3, dove un riquadro ne lascia circa 75, nove caratteri del gioco; il telefono di 320 px a scala 2). La classe
+   annali-stretti su .pagina-interna la mette statistiche.js misurando i pixel di gioco, con ogni scala e densita'.
+   Il riquadro stringe il margine, e cio' che nella pagina larga sta accanto a una tessera va sotto e prende la riga
+   intera, invece di uscire dallo schermo
+   --------------------------------------------------------------------------------------------------------------- */
+.annali-stretti .riquadro { padding-left: calc(3 * var(--px)); padding-right: calc(3 * var(--px)); }
+/* le parole piu' lunghe della riga («dall'esperienza», «Resurrezioni») vanno a capo, sillabate dove il browser sa
+   l'italiano, se no dove capita: meglio che fuori dal riquadro. Le tabelle dei numeri scorrono, non si spezzano */
+.annali-stretti :is(.riquadro-corpo, .viandante) { overflow-wrap: anywhere; hyphens: auto; }
+.annali-stretti .tabella-scheda { overflow-wrap: normal; hyphens: manual; }
+/* il nome dell'Avatar nel corpo 8, come i titoli dei riquadri, invece che nel 16 a quattro lettere per riga; il vellum
+   stringe il margine di un pixel per lato (il bollo «ScummVM», 60 pixel, entra anche a 360 px con la scala 3) e, piu'
+   stretto ancora, il bollo va a capo invece di uscire */
+.annali-stretti .viandante h2 { font-size: var(--corpo); line-height: var(--interlinea); }
+/* il titolo della pagina, nel 16, si sillaba invece di spezzarsi dove capita («vianda-nte») */
+.annali-stretti > h1 { hyphens: auto; }
+.annali-stretti .viandante.vellum { padding-left: calc(11 * var(--px)); padding-right: calc(10 * var(--px)); }
+.annali-stretti .viandante-sotto .bollo { white-space: normal; max-width: 100%; }
+/* le cifre: il nome accanto alla tessera, il valore e la nota sotto, larghi quanto la cifra */
+.annali-stretti .cifra { grid-template-areas: "tessera nome" "valore valore"; row-gap: var(--px); }
+.annali-stretti .cifra > .tessera { grid-row: auto; grid-area: tessera; }
+.annali-stretti .cifra dt { grid-area: nome; margin-top: calc(3 * var(--px)); }
+.annali-stretti .cifra dd { grid-area: valore; }
+/* i primati: il valore e i dettagli sotto la tessera; l'albo e il libro della magia senza il cartiglio e il rotolo,
+   che da soli si prenderebbero un terzo della riga */
+.annali-stretti .voce-record { grid-template-areas: "tessera testo" "valore valore" "dettagli dettagli"; }
+.annali-stretti :is(.albo.cartiglio, .libro-annali.rotolo) { padding: 0; }
+.annali-stretti :is(.albo.cartiglio, .libro-annali.rotolo)::before { display: none; }
+/* il codex: freccia e tessera, poi nome, conto e barra uno sotto l'altro, larghi quanto la riga */
+.annali-stretti .codex-riga { grid-template-columns: calc(10 * var(--px)) minmax(0, 1fr);
+  grid-template-areas: "freccia tessera" "nome nome" "conto conto" "barra barra"; row-gap: var(--px); }
+.annali-stretti .codex-nome { margin-top: 0; }
+.annali-stretti .codex-riga > .barra-fiamma { margin-top: 0; }
+/* il libro della magia: le pagine strette quanto il riquadro, i nomi a capo */
+.annali-stretti .pagina-libro { width: min(calc(112 * var(--px)), 100%); }
+.annali-stretti .pagina-libro li { white-space: normal; padding-left: calc(16 * var(--px)); text-indent: calc(-16 * var(--px)); }
+
+@media print {
+  .riquadro > summary::before, .mostra-numeri, .scelta-asse, .calore-controlli, .comandi-annali, .spiega-lettura, .esporta,
+  .scelta-confronto, .comandi-confronto, button.ordina::after, [data-tutte-battaglie] { display: none; }
+  .grafico-numeri[hidden] { display: none !important; }
+}

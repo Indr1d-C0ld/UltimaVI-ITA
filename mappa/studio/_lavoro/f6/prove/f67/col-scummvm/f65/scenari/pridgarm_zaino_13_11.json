@@ -1,0 +1,42 @@
+{
+ "descrizione": "Pridgarm (61) col bit 2 (chiave prestata), a Yew alle 10; fra gli oggetti di Dupre (zaino) la chiave 64/13 e poi la 64/11",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2). La consegna vera di Pridgarm, GIVE 64/11 dal portatore (src/converse/A061_Pridgarm.u6s:14-29), con un'altra chiave 64 nella compagnia: prove sg1 e sg2 rifatte col binario corretto."
+ ],
+ "note": "Come f6/prove/f61/rif-manuale/pridgarm_due_chiavi.json. La 64/13 e' la chiave di Papa' (tolta dal mondo), la 64/11 quella della cella (tolta a Pridgarm). Pridgarm sta a est dell'Avatar.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   234,
+   184,
+   0
+  ]
+ },
+ "bit": {
+  "Pridgarm": [
+   0,
+   2
+  ]
+ },
+ "png": [
+  {
+   "attore": "Pridgarm"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 13,
+   "unico": true,
+   "a": "Dupre",
+   "dove": "zaino"
+  },
+  {
+   "obj": 64,
+   "qualita": 11,
+   "unico": true,
+   "a": "Dupre",
+   "dove": "zaino"
+  }
+ ]
+}

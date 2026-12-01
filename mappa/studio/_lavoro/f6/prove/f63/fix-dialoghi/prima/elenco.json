@@ -1,0 +1,876 @@
+{
+ "descrizione": "Tutte le reazioni del «mondo si accorge di te» nei listati di mod/converse e in traduzione/dialoghi.po: il lotto R1 (F6.2, le imprese: 19 reazioni, da f6/prove/f62/dialoghi/elenco.json), il lotto R2 (F6.3, Skara Brae dopo Quenton: R18-R23, con la facoltativa R23) e il lotto R3 (F6.3, i compagni e Chuckles: R24-R30, R33). Generato da f6/prove/f63/dialoghi/reazioni_f63.py.",
+ "regole": "Ogni reazione esce al piu' una volta per conversazione (il blocco salta oltre le altre) e una volta sola (bit «gia' detto» del PNG che parla), tranne R07 di Nystul, detta a ogni visita. Prima del saluto per Lord British, Anya e Mariah (D17 a), dopo negli altri casi; Geoffrey e Nystul al posto della loro frase di ritorno, con BYE. Niente karma, oggetti o parole chiave nuove. Dopo R31, R12, R13, R14 e R17 le risposte che le smentirebbero hanno una variante coerente dietro lo stesso bit (dopo_la_reazione; D18 a, allargata). Nel lotto R3 i compagni parlano solo se interrogati, dopo il loro saluto, con battute che reggono anche se erano presenti (regola 17); il bit del karma si rispegne a 50 (Dupre, Iolo, Shamino) e a 30 (Chuckles). Dopo R18-R23 le risposte di Skara Brae che le smentirebbero hanno una variante dietro lo stesso bit (dopo_la_reazione).",
+ "reazioni": [
+  {
+   "id": "R01",
+   "png": "Lord British",
+   "npc": 5,
+   "listato": "mod/converse/A005_Lord_British.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "missione_avatar/otto_rune",
+   "condizione": "le otto rune, possedute o in custodia: 242, 244, 245, 248, 249 nella compagnia; Compassione = 243 nella compagnia oppure bit 6 di Ariana (13, runa data; comprende il bit 2, runa riportata); Sacrificio = 246 oppure bit 6 di Selganor (64); Onore = 247 oppure bit 4 di Whitsaber (76, runa riportata)",
+   "condizione_listato": "IF d3:242 d3:0 OBJINPARTY d4:32769 NE d3:244 d3:0 OBJINPARTY d4:32769 NE LAND d3:245 d3:0 OBJINPARTY d4:32769 NE LAND d3:248 d3:0 OBJINPARTY d4:32769 NE LAND d3:249 d3:0 OBJINPARTY d4:32769 NE LAND d3:0 EQ d3:235 d3:1 FLAG LOR EVAL -> JUMP L901 (salta); poi IF d3:243 d3:0 OBJINPARTY d4:32769 NE d3:13 d3:6 FLAG LOR d3:246 d3:0 OBJINPARTY d4:32769 NE d3:64 d3:6 FLAG LOR LAND d3:247 d3:0 OBJINPARTY d4:32769 NE d3:76 d3:4 FLAG LOR LAND EVAL",
+   "bit_gia_detto": {
+    "npc": 5,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\"All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten.\"*\n\n",
+   "it": "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"*\n\n",
+   "fonte": "f6/reazioni.md:392-404; f6/critica_fedelta.md:46-47; PROGETTO_F6.md par. 3.3 (R01), D16 a"
+  },
+  {
+   "id": "R02",
+   "png": "Lord British",
+   "npc": 5,
+   "listato": "mod/converse/A005_Lord_British.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "terra_gargoyle/lingua",
+   "condizione": "l'Avatar sa il gargoyle (variabile 21; nell'originale OBJLIST 0x1c4f)",
+   "condizione_listato": "21 VAR d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 5,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\"I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe.\"*\n\n",
+   "it": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"*\n\n",
+   "fonte": "f6/reazioni.md:492-493"
+  },
+  {
+   "id": "R03",
+   "png": "Lord British",
+   "npc": 5,
+   "listato": "mod/converse/A005_Lord_British.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 40; il bit si rispegne col karma a 50 o piu'",
+   "condizione_listato": "20 VAR d3:40 LT d3:235 d3:3 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 5,
+    "bit": 3
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 50 o piu'",
+   "stato_di": "giocatore",
+   "en": "\"Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt.\"*\n\n",
+   "it": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"*\n\n",
+   "fonte": "f6/reazioni.md:494-495; D14 a (PROGETTO_F6.md par. 3.3, «Il karma basso»)"
+  },
+  {
+   "id": "R04",
+   "png": "Geoffrey",
+   "npc": 7,
+   "listato": "mod/converse/A007_Geoffrey.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "santuari/compassione",
+   "condizione": "bit 0 dell'altare della Compassione (193): ha meditato col mantra giusto",
+   "condizione_listato": "d3:193 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 7,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\"$P! Word hath come that thou hast meditated at the altar of Compassion, under the very noses of the gargoyles. Ten of my best men could not do as much.\"*\n\n\"The survivors at Cove will be glad to hear of it.\"\n",
+   "it": "\"$P! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\"*\n\n\"I superstiti di Cove saranno lieti di saperlo.\"\n",
+   "fonte": "f6/critica_fedelta.md:62-63; src/converse/B094_Compassion.u6s:21, 82-85"
+  },
+  {
+   "id": "R05",
+   "png": "Geoffrey",
+   "npc": 7,
+   "listato": "mod/converse/A007_Geoffrey.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "terra_gargoyle/beh_lem",
+   "condizione": "Beh Lem (164) nella compagnia",
+   "condizione_listato": "d3:164 INPARTY d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 7,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "At the sight of Beh Lem his hand flies to his sword.*\n\n\"A gargoyle?! At thy side?\" Slowly he lowers his hand. \"If he walks with thee, $P, I shall trust thy judgment. But my guards will watch him.\"\n",
+   "it": "Alla vista di Beh Lem porta di scatto la mano alla spada.*\n\n\"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, $P, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\n",
+   "fonte": "f6/reazioni.md:501-503"
+  },
+  {
+   "id": "R06",
+   "png": "Geoffrey",
+   "npc": 7,
+   "listato": "mod/converse/A007_Geoffrey.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 20; il bit si rispegne col karma a 30 o piu'",
+   "condizione_listato": "20 VAR d3:20 LT d3:235 d3:3 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 7,
+    "bit": 3
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 30 o piu'",
+   "stato_di": "giocatore",
+   "en": "\"$P, I have served this crown too long to look away. Whatever thou hast been about, mend it.\"\n",
+   "it": "\"$P, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"\n",
+   "fonte": "f6/critica_fedelta.md:197; D14 a"
+  },
+  {
+   "id": "R07",
+   "png": "Nystul",
+   "npc": 6,
+   "listato": "mod/converse/A006_Nystul.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "libro_profezie/prima_lettura",
+   "condizione": "bit 7 di Mariah (33): ha esaminato il libro; detta a ogni visita",
+   "condizione_listato": "d3:33 d3:7 FLAG",
+   "bit_gia_detto": {
+    "npc": 6,
+    "bit": 1
+   },
+   "ripetuta": "a ogni visita dopo l'impresa (D13 a, eccezione di Nystul); il bit si accende per il sito",
+   "stato_di": "giocatore",
+   "en": "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n",
+   "it": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n",
+   "fonte": "f6/reazioni.md:507-509; src/converse/A033_Mariah.u6s:84-86; traduzione/dialoghi.po:1561-1562"
+  },
+  {
+   "id": "R08",
+   "png": "Mariah",
+   "npc": 33,
+   "listato": "mod/converse/A033_Mariah.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "terra_gargoyle/lingua",
+   "condizione": "l'Avatar sa il gargoyle; solo dopo la prova di magia (bit 5)",
+   "condizione_listato": "21 VAR d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 33,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "She looks up from her books, her eyes shining.*\n\n\"Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!\"*\n\n",
+   "it": "Alza gli occhi dai libri, raggiante.*\n\n\"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"*\n\n",
+   "fonte": "f6/reazioni.md:513-515; src/converse/A033_Mariah.u6s:35"
+  },
+  {
+   "id": "R09",
+   "png": "Anya",
+   "npc": 15,
+   "listato": "mod/converse/A015_Anya.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_compassione",
+   "condizione": "bit 6 di Ariana (runa data) senza il bit 5 (permesso dato da Anya)",
+   "condizione_listato": "d3:13 d3:6 FLAG d3:13 d3:5 FLAG d3:0 EQ LAND d3:235 d3:6 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 15,
+    "bit": 6
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\"Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!\"*\n\n",
+   "it": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"*\n\n",
+   "fonte": "f6/reazioni.md:519-520"
+  },
+  {
+   "id": "R10",
+   "png": "Anya",
+   "npc": 15,
+   "listato": "mod/converse/A015_Anya.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_compassione",
+   "condizione": "bit 6 di Ariana (runa data) e bit 5 di Ariana (permesso mai dato): la runa avuta mentendo",
+   "condizione_listato": "d3:13 d3:6 FLAG d3:13 d3:5 FLAG LAND d3:235 d3:6 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 15,
+    "bit": 6
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "Her smile fades when she sees you.*\n\n\"Ariana says thou didst tell her I had given thee leave to borrow her rune. I gave no such leave, $G.\"*\n\n\"I had thought honesty mattered more to thee.\"",
+   "it": "Il suo sorriso si spegne quando vi vede.*\n\n\"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato, $G.\"*\n\n\"Credevo che l'onestà vi stesse più a cuore.\"",
+   "fonte": "f6/reazioni.md:521-529; mod/converse/A013_Ariana.u6s:155-165; mod/converse/A015_Anya.u6s:175-180"
+  },
+  {
+   "id": "R11",
+   "png": "Cullen",
+   "npc": 25,
+   "listato": "mod/converse/A025_Cullen.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "sherry/si_unisce",
+   "condizione": "Sherry (9) nella compagnia",
+   "condizione_listato": "d3:9 INPARTY d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 25,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\nHe spots Sherry and freezes.*\n\n\"A mouse? In my bakery?!\" He peers closer. \"Wait... is that not Lord British's little friend?\"*\n\n\"Well, just this once. But she keeps her whiskers out of my dough!\"",
+   "it": "\n\nVede Sherry e resta di sasso.*\n\n\"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\"*\n\n\"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"",
+   "fonte": "f6/reazioni.md:534-535"
+  },
+  {
+   "id": "R12",
+   "png": "Nomaan",
+   "npc": 44,
+   "listato": "mod/converse/A044_Nomaan.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_valore",
+   "condizione": "la Runa del Valore (244) nella compagnia",
+   "condizione_listato": "d3:244 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 44,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\nYou show him the Rune of Valour. His eyes widen. \"The Rune of Valour! The very one the rat ran off with!\"*\n\n\"How didst thou... nay, I'll not ask. Keep it, $G: 'tis in worthier hands than mine.\"",
+   "it": "\n\nGli mostrate la Runa del Valore. Spalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\"*\n\n\"Come avete fatto... no, non ve lo chiedo. Tenetela, $G: è in mani più degne delle mie.\"",
+   "fonte": "f6/critica_fedelta.md:108, 179; src/converse/A044_Nomaan.u6s:3, 85, 99-111"
+  },
+  {
+   "id": "R13",
+   "png": "Lenora",
+   "npc": 59,
+   "listato": "mod/converse/A059_Lenora.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_giustizia",
+   "condizione": "la Runa della Giustizia (245) nella compagnia; non se Lenora e' offesa (bit 1)",
+   "condizione_listato": "d3:245 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 59,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"So the Rune of Justice is found at last. Bear it justly, Avatar; and when thy quest is done, remember it was sent here for safekeeping.\"",
+   "it": "\n\n\"Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo.\"",
+   "fonte": "f6/critica_fedelta.md:116, 179; src/converse/A059_Lenora.u6s:38, 42"
+  },
+  {
+   "id": "R14",
+   "png": "Boskin",
+   "npc": 60,
+   "listato": "mod/converse/A060_Boskin.u6s",
+   "lotto": "R1",
+   "facoltativa": true,
+   "impresa": "runa_giustizia",
+   "condizione": "la Runa della Giustizia (245) nella compagnia; non se Boskin non ha ancora parlato (bit 1)",
+   "condizione_listato": "d3:245 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 60,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\nHe grins through the bars. \"So you found it under the plant! Now, about gettin' me out of 'ere...\"",
+   "it": "\n\nSogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"",
+   "fonte": "f6/critica_fedelta.md:124; src/converse/A060_Boskin.u6s:18, 36; l'italiano nel romanesco leggero che la traduzione gli da' ovunque, come \"Dovete tirarmi @fuori de qua\" (traduzione/dialoghi.po, A060_Boskin)"
+  },
+  {
+   "id": "R15",
+   "png": "Gwenno",
+   "npc": 66,
+   "listato": "mod/converse/A066_Gwenno.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_sacrificio/gilda",
+   "condizione": "bit 6 di Selganor (64): nella gilda degli artigiani",
+   "condizione_listato": "d3:64 d3:6 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 66,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"A full member of the guild now! So you learned 'Stones' after all. Iolo will be unbearable about it.\"",
+   "it": "\n\n\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"",
+   "fonte": "f6/critica_fedelta.md:92; src/converse/A066_Gwenno.u6s:6-10, 115; src/converse/A064_Selganor.u6s:158-166"
+  },
+  {
+   "id": "R16",
+   "png": "Conor",
+   "npc": 94,
+   "listato": "mod/converse/A094_Conor.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_umilta",
+   "condizione": "la Runa dell'Umilta' (249) nella compagnia",
+   "condizione_listato": "d3:249 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 94,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\nHe looks a little embarrassed.*\n\n\"Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I.\"",
+   "it": "\n\nSembra un po' imbarazzato.*\n\n\"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"",
+   "fonte": "f6/reazioni.md:549-552; src/converse/A092_Antonio.u6s:62, 103-107"
+  },
+  {
+   "id": "R17",
+   "png": "Marney",
+   "npc": 89,
+   "listato": "mod/converse/A089_Marney.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_spiritualita",
+   "condizione": "la Runa della Spiritualita' (248) nella compagnia",
+   "condizione_listato": "d3:248 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 89,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\nYou show her the rune, and her hand flies to her mouth.*\n\n\"In my own hope chest, all this time! Father hid it where only love would look.\"\n",
+   "it": "\nLe mostrate la runa, e lei si porta una mano alla bocca.*\n\n\"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\n",
+   "fonte": "f6/critica_fedelta.md:179; src/converse/A089_Marney.u6s:69, 83-87; traduzione/dialoghi.po:25788",
+   "nota_f63": "dalla F6.3 il blocco chiude con JUMP L900, oltre R18 (lotto R2): una cosa per volta"
+  },
+  {
+   "id": "R18",
+   "png": "Marney",
+   "npc": 89,
+   "listato": "mod/converse/A089_Marney.u6s",
+   "lotto": "R2",
+   "facoltativa": false,
+   "impresa": "fantasma_quenton/pace",
+   "condizione": "bit 5 di Quenton (91): il fantasma ha trovato pace",
+   "condizione_listato": "d3:91 d3:5 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 89,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\nYou tell her of her father's last words: he is at peace, and he asked you to watch over her.*\n\nShe is quiet for a long moment.*\n\n\"They say it was Michael. Michael, who smiled at me so...\" She wipes her eyes.*\n\n\"Last night I dreamt of father, mending his nets and humming. Thank you, $G.\"\n",
+   "it": "\nLe riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei.*\n\nResta a lungo in silenzio.*\n\n\"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi.*\n\n\"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie, $G.\"\n",
+   "fonte": "f6/reazioni.md:573-577; mod/converse/A091_Quenton.u6s:124 (\"Watch over my Marney\", tradotto \"Vegliate sulla mia Marney\"); src/converse/A089_Marney.u6s:144-150 (Michael)"
+  },
+  {
+   "id": "R19",
+   "png": "Marta",
+   "npc": 85,
+   "listato": "mod/converse/A085_Marta.u6s",
+   "lotto": "R2",
+   "facoltativa": false,
+   "impresa": "fantasma_quenton/pace",
+   "condizione": "bit 5 di Quenton (91): il fantasma ha trovato pace",
+   "condizione_listato": "d3:91 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 85,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\"Have you heard? No more lanterns going out, no more chill in the dining room. I slept the whole night through!\"*\n\n\"Perhaps we needn't move after all.\"\n",
+   "it": "\n\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\"*\n\n\"Forse non dovremo trasferirci, dopotutto.\"\n",
+   "fonte": "f6/reazioni.md:578-579; src/converse/A083_Gideon.u6s:84-86 (le lanterne e la sala da pranzo); src/converse/A085_Marta.u6s:63-65, 79-81"
+  },
+  {
+   "id": "R20",
+   "png": "Gideon",
+   "npc": 83,
+   "listato": "mod/converse/A083_Gideon.u6s",
+   "lotto": "R2",
+   "facoltativa": false,
+   "impresa": "fantasma_quenton/pace",
+   "condizione": "bit 5 di Quenton (91): il fantasma ha trovato pace",
+   "condizione_listato": "d3:91 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 83,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\"So it was old Quen that Marta saw, wandering about. And now he's gone to his rest.\" He raises his mug. \"To you, Quen, old mate.\"\n",
+   "it": "\n\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"\n",
+   "fonte": "f6/reazioni.md:580-581; src/converse/A083_Gideon.u6s:120-130 (Quen, «old mate»)"
+  },
+  {
+   "id": "R21",
+   "png": "Yorl",
+   "npc": 86,
+   "listato": "mod/converse/A086_Yorl.u6s",
+   "lotto": "R2",
+   "facoltativa": false,
+   "impresa": "fantasma_quenton/confronto",
+   "condizione": "bit 5 di Michael (90): l'Avatar l'ha affrontato",
+   "condizione_listato": "d3:90 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 86,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\nHe grips his hook until his knuckles go white.*\n\n\"Michael. I never liked how he looked at the girl. I said we needed a better witness... turns out Quen was the best one.\"\n",
+   "it": "\nStringe il gancio finché le nocche diventano bianche.*\n\n\"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n",
+   "fonte": "f6/reazioni.md:582-583; src/converse/A086_Yorl.u6s:115-123 (il gancio, il testimone)"
+  },
+  {
+   "id": "R22",
+   "png": "Trenton",
+   "npc": 82,
+   "listato": "mod/converse/A082_Trenton.u6s",
+   "lotto": "R2",
+   "facoltativa": false,
+   "impresa": "fantasma_quenton/confronto",
+   "condizione": "bit 5 di Michael (90): l'Avatar l'ha affrontato",
+   "condizione_listato": "d3:90 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 82,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\"I hear it was never gargoyles at all.\" His smile wilts further.*\n\n\"I had half the town searching for them, while the murderer walked our streets. Skara Brae is in your debt.\"\n",
+   "it": "\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più.*\n\n\"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n",
+   "fonte": "f6/reazioni.md:584-586; src/converse/A082_Trenton.u6s:3 (il sorriso appassito); src/converse/A089_Marney.u6s:138-142 (cercava i gargoyle)"
+  },
+  {
+   "id": "R23",
+   "png": "Stivius",
+   "npc": 84,
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "lotto": "R2",
+   "facoltativa": true,
+   "impresa": "fantasma_quenton/confronto",
+   "condizione": "bit 5 di Michael (90): l'Avatar l'ha affrontato",
+   "condizione_listato": "d3:90 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 84,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\"Yeah. Ok. Yeah.\" He will not meet your eyes.*\n\n\"That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah.\"\n",
+   "it": "\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi.*\n\n\"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n",
+   "fonte": "f6/reazioni.md:587-590; src/converse/A083_Gideon.u6s:118 («sampled too much of his own wares»); traduzione/dialoghi.po, A084_Stivius (\"Sì. Ok. Sì.\")"
+  },
+  {
+   "id": "R24",
+   "png": "Dupre",
+   "npc": 2,
+   "listato": "mod/converse/A002_Dupre.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "terra_gargoyle/beh_lem",
+   "condizione": "Beh Lem (164) nella compagnia",
+   "condizione_listato": "d3:164 INPARTY d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 2,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"Just so you know, I sleep with one eye open while our gargoyle friend is around.\"*\n\n\"...Though I'll admit he carries his share of the load.\"",
+   "it": "\n\n\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\"*\n\n\"...Anche se, lo ammetto, porta la sua parte del carico.\"",
+   "fonte": "f6/reazioni.md:595-596; src/converse/A002_Dupre.u6s:38-40 (i gargoyle, «the toughest threat»)"
+  },
+  {
+   "id": "R25",
+   "png": "Iolo",
+   "npc": 4,
+   "listato": "mod/converse/A004_Iolo.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "terra_gargoyle/lingua",
+   "condizione": "l'Avatar sa il gargoyle (variabile 21; nell'originale OBJLIST 0x1c4f)",
+   "condizione_listato": "21 VAR d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 4,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"You know, I've been trying to set some of their words to music. Gargish has a fine rhythm to it, if you don't mind the growling.\"",
+   "it": "\n\n\"Sapete, sto provando a mettere in musica qualche parola della loro lingua. Il gargoyle ha un bel ritmo, se non vi danno fastidio i ringhi.\"",
+   "fonte": "f6/reazioni.md:597-598; src/converse/A004_Iolo.u6s:39-42 (il bardo); traduzione/glossario.md («il gargoyle» per la lingua)"
+  },
+  {
+   "id": "R26",
+   "png": "Shamino",
+   "npc": 3,
+   "listato": "mod/converse/A003_Shamino.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "fuochi_fatui",
+   "condizione": "bit 0 del fuoco fatuo (201): l'Avatar ha parlato con un fuoco fatuo (src/converse/B102_Wisp.u6s:12; slot fisso, provato nell'originale: prova_r26.txt)",
+   "condizione_listato": "d3:201 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 3,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"So the wisps can speak! All my years in the woods, and I never heard one say a word. I'll not pass through Spiritwood the same way again.\"",
+   "it": "\n\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+   "fonte": "f6/critica_fedelta.md:83-84; PROGETTO_F6.md par. 3.3, tabella (R26); src/converse/A003_Shamino.u6s:24, 28, 53-55"
+  },
+  {
+   "id": "R27",
+   "png": "Dupre",
+   "npc": 2,
+   "listato": "mod/converse/A002_Dupre.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 40; il bit si rispegne col karma a 50 o piu'",
+   "condizione_listato": "20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 2,
+    "bit": 2
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 50 o piu'",
+   "stato_di": "giocatore",
+   "en": "\n\n\"I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop.\"",
+   "it": "\n\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
+   "fonte": "f6/reazioni.md:601-602; D14 a (PROGETTO_F6.md par. 3.3, «Il karma basso»)"
+  },
+  {
+   "id": "R28",
+   "png": "Iolo",
+   "npc": 4,
+   "listato": "mod/converse/A004_Iolo.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 40; il bit si rispegne col karma a 50 o piu'",
+   "condizione_listato": "20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 4,
+    "bit": 2
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 50 o piu'",
+   "stato_di": "giocatore",
+   "en": "\n\n\"I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before.\"",
+   "it": "\n\n\"Nell'ultima città ho sentito un menestrello cantare di noi, e non era una canzone lusinghiera. Non mi era mai capitato.\"",
+   "fonte": "f6/reazioni.md:603-604; D14 a"
+  },
+  {
+   "id": "R29",
+   "png": "Shamino",
+   "npc": 3,
+   "listato": "mod/converse/A003_Shamino.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 40; il bit si rispegne col karma a 50 o piu'",
+   "condizione_listato": "20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 3,
+    "bit": 2
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 50 o piu'",
+   "stato_di": "giocatore",
+   "en": "\n\n\"The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to.\"",
+   "it": "\n\n\"Ora le bestie della foresta ci evitano. Loro capiscono, amico mio, anche quando noi facciamo finta di niente.\"",
+   "fonte": "f6/reazioni.md:605-606; src/converse/A003_Shamino.u6s:28, 44 (le creature della foresta); D14 a"
+  },
+  {
+   "id": "R30",
+   "png": "Chuckles",
+   "npc": 10,
+   "listato": "mod/converse/A010_Chuckles.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "karma",
+   "condizione": "karma sotto 20; il bit si rispegne col karma a 30 o piu'",
+   "condizione_listato": "20 VAR d3:20 LT d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 10,
+    "bit": 1
+   },
+   "ripetuta": "una volta; il bit si rispegne col karma a 30 o piu'",
+   "stato_di": "giocatore",
+   "en": "\n\n\"Ho eyo he hum, your halo's gone glum! Your virtue's in the bin, and the scoundrels all grin!\"",
+   "it": "\n\n\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"",
+   "fonte": "f6/reazioni.md:609-610; D14 a (il 20 e' una nostra scelta, PROGETTO_F6.md par. 3.3)"
+  },
+  {
+   "id": "R31",
+   "png": "Aganar",
+   "npc": 39,
+   "listato": "mod/converse/A039_Aganar.u6s",
+   "lotto": "R1",
+   "facoltativa": false,
+   "impresa": "runa_onesta",
+   "condizione": "la Runa dell'Onesta' (242) nella compagnia: Aganar capisce che Beyvin e' morto (D18 a)",
+   "condizione_listato": "d3:242 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 39,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore; cio' che dice tocca il mondo (Aganar sa che Beyvin e' morto)",
+   "en": "\n\nYou show him the Rune of Honesty. For a long moment he says nothing.*\n\n\"I gave that stone into Beyvin's keeping. He would never have parted with it while he lived.\"*\n\n\"So he is gone, and I never knew. Rest well, old friend. Keep it safe, Avatar: 'tis what he would have wanted.\"",
+   "it": "\n\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla.*\n\n\"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\"*\n\n\"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+   "fonte": "f6/reazioni.md:559-566; f6/critica_fedelta.md:179; src/converse/A039_Aganar.u6s:58, 70; mod/converse/A041_Penumbra.u6s:46-56"
+  },
+  {
+   "id": "R32",
+   "png": "Gertan",
+   "npc": 124,
+   "listato": "mod/converse/B025_Gertan.u6s",
+   "lotto": "R1",
+   "facoltativa": true,
+   "impresa": "santuari/compassione",
+   "condizione": "bit 0 dell'altare della Compassione (193): ha meditato col mantra giusto",
+   "condizione_listato": "d3:193 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 124,
+    "bit": 1
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\nHe raises himself painfully on one elbow.*\n\n\"Thou hast spoken the mantra at the very altar where my men fell? Then they did not fall for nothing.\"",
+   "it": "\n\nSi solleva a fatica su un gomito.*\n\n\"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
+   "fonte": "f6/critica_fedelta.md:65-66; src/converse/B025_Gertan.u6s:36-38"
+  },
+  {
+   "id": "R33",
+   "png": "Chuckles",
+   "npc": 10,
+   "listato": "mod/converse/A010_Chuckles.u6s",
+   "lotto": "R3",
+   "facoltativa": false,
+   "impresa": "caccia_chuckles/smith",
+   "condizione": "bit 0 di Smith (132): l'Avatar ha conosciuto il cavallo dell'indizio",
+   "condizione_listato": "d3:132 0 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND",
+   "bit_gia_detto": {
+    "npc": 10,
+    "bit": 2
+   },
+   "ripetuta": "una volta sola",
+   "stato_di": "giocatore",
+   "en": "\n\n\"Ho eyo he hum, so the horse has spoken! Was the clue worth all the boots you've broken?\"*\n\nHe doubles over, helpless with laughter.",
+   "it": "\n\n\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\"*\n\nSi piega in due dalle risate.",
+   "fonte": "f6/reazioni.md:465-466, 607-608; src/converse/B033_Smith.u6s:12; traduzione/dialoghi.po, A010_Chuckles (\"Ehi oh, trallallà\")"
+  }
+ ],
+ "dopo_la_reazione": [
+  {
+   "listato": "mod/converse/A039_Aganar.u6s",
+   "reazione": "R31",
+   "parole": "rune,care",
+   "condizione": "bit 1 di Aganar (39)",
+   "en": "\"I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest.\"",
+   "it": "\"L'avevo affidata a Beyvin, l'uomo più onesto che abbia mai conosciuto. Ora che non c'è più, che serva alla vostra impresa.\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
+  },
+  {
+   "listato": "mod/converse/A039_Aganar.u6s",
+   "reazione": "R31",
+   "parole": "penu",
+   "condizione": "bit 1 di Aganar (39)",
+   "en": "\"I never could see what Beyvin saw in her.\"",
+   "it": "\"Non ho mai capito che cosa ci trovasse Beyvin, in lei.\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
+  },
+  {
+   "listato": "mod/converse/A039_Aganar.u6s",
+   "reazione": "R31",
+   "parole": "beyv",
+   "condizione": "bit 1 di Aganar (39)",
+   "en": "\"Beyvin is gone. Moonglow hath lost its most honest man.\"",
+   "it": "\"Beyvin non c'è più. Moonglow ha perso il suo uomo più onesto.\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
+  },
+  {
+   "listato": "mod/converse/A044_Nomaan.u6s",
+   "reazione": "R12",
+   "parole": "rune",
+   "condizione": "bit 1 di Nomaan (44)",
+   "en": "\"I won it in a tourney once - and now thou hast it. There's a fine @tale about it!\"",
+   "it": "\"Una volta la vinsi in un torneo... e ora ce l'avete voi. C'è una bella @storia in proposito!\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R12"
+  },
+  {
+   "listato": "mod/converse/A044_Nomaan.u6s",
+   "reazione": "R12",
+   "parole": "hole",
+   "condizione": "bit 1 di Nomaan (44)",
+   "en": "\n\n\"To no avail, though. We never saw it again, until thou didst show it me.\"",
+   "it": "\n\n\"Ma fu inutile. Non l'abbiamo più rivista, finché non me l'avete mostrata voi.\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R12"
+  },
+  {
+   "listato": "mod/converse/A059_Lenora.u6s",
+   "reazione": "R13",
+   "parole": "rune",
+   "condizione": "bit 2 di Lenora (59)",
+   "en": "\"A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done.\"",
+   "it": "\"Un @ladro l'ha rubata dalla tomba del nostro precedente Sindaco. Ora ce l'avete voi: fate in modo che torni qui, a impresa compiuta.\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R13"
+  },
+  {
+   "listato": "mod/converse/A060_Boskin.u6s",
+   "reazione": "R14",
+   "parole": "rune",
+   "condizione": "bit 2 di Boskin (60)",
+   "en": "\"You've got it already, ain't you? So what about lettin' me @go?\"",
+   "it": "\"Ce l'avete già, no? E allora, che ne dite de lasciamme @andà?\"",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R14"
+  },
+  {
+   "listato": "mod/converse/A089_Marney.u6s",
+   "reazione": "R17",
+   "parole": "rune",
+   "condizione": "bit 1 di Marney (89)",
+   "en": "\"My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew.\"\n",
+   "it": "\"Mio padre era il custode della runa. L'aveva nascosta nella mia cassa del corredo, e io non l'ho mai saputo.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R17"
+  },
+  {
+   "listato": "mod/converse/A089_Marney.u6s",
+   "reazione": "R18",
+   "parole": "murd,kill,die",
+   "condizione": "bit 2 di Marney (89)",
+   "en": "She rubs her nose with the knuckle of her hand.*\n\n\"It was never the beasts. It was a man, and one I would have trusted.\"*\n\n\"Father went out alone that night. Had @Yorl been with him...\" She does not finish.\n",
+   "it": "Si strofina il naso con la nocca.*\n\n\"Non sono mai state le bestie. E' stato un uomo, uno di cui mi sarei fidata.\"*\n\n\"Quella notte mio padre era uscito da solo. Se @Yorl fosse stato con lui...\" Non finisce la frase.\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R18"
+  },
+  {
+   "listato": "mod/converse/A089_Marney.u6s",
+   "reazione": "R18",
+   "parole": "mich",
+   "condizione": "bit 2 di Marney (89)",
+   "en": "She looks down at her hands.*\n\n\"I used to watch for him from my window. Yorl was right to keep me from him.\"\n",
+   "it": "Si guarda le mani.*\n\n\"Lo aspettavo alla finestra. Yorl faceva bene a tenermi lontana da lui.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R18"
+  },
+  {
+   "listato": "mod/converse/A085_Marta.u6s",
+   "reazione": "R19",
+   "parole": "haun",
+   "condizione": "bit 1 di Marta (85)",
+   "en": "\"I wanted to move from this house as soon as we could. Now that the nights are quiet... we shall see.\"\n",
+   "it": "\"Volevo andarmene da questa casa il prima possibile. Ora che le notti sono tranquille... vedremo.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R19"
+  },
+  {
+   "listato": "mod/converse/A085_Marta.u6s",
+   "reazione": "R19",
+   "parole": "ghos",
+   "condizione": "bit 1 di Marta (85)",
+   "en": "\"It was the scariest thing I ever saw! But it has not come back, not once.\"\n",
+   "it": "\"La cosa più spaventosa che abbia mai visto! Ma non è più tornato, nemmeno una volta.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R19"
+  },
+  {
+   "listato": "mod/converse/A083_Gideon.u6s",
+   "reazione": "R20",
+   "parole": "ghos,dini,lant,spec,scre",
+   "condizione": "bit 1 di Gideon (83)",
+   "en": "\"My Marta doesn't spook that easy. After all, she's woke up next to me all these years.\"*\n\n\"I nearly locked the @cupboard where we keep the wine. But it was old Quen she saw, rest his soul.\"\n",
+   "it": "\"La mia Marta non si spaventa così facilmente. Dopotutto, si è svegliata accanto a me per tutti questi anni.\"*\n\n\"Ho quasi chiuso a chiave la @credenza dove teniamo il vino. Ma era il vecchio Quen, quello che ha visto, pace all'anima sua.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R20"
+  },
+  {
+   "listato": "mod/converse/A086_Yorl.u6s",
+   "reazione": "R21",
+   "parole": "tale",
+   "condizione": "bit 1 di Yorl (86)",
+   "en": "\"You know, 'bout @Marn's pa haunting the @vineyard.\"*\n\n\"I laughed at it, I did. Blamed it on @Stivius' wine.\"*\n\n\"I'll not laugh again.\"\n",
+   "it": "\"Sapete, quella del babbo di @Marn che infesta la @vigna.\"*\n\n\"Ci ridevo sopra, io. Davo la colpa al vino di @Stivius.\"*\n\n\"Non ci riderò più.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R21"
+  },
+  {
+   "listato": "mod/converse/A086_Yorl.u6s",
+   "reazione": "R21",
+   "parole": "stiv",
+   "condizione": "bit 1 di Yorl (86)",
+   "en": "He removes a large hook from his pocket and begins to clean it as he talks.*\n\n\"He's a strange little guy. He swore it was Gargoyles, and the whole town took his word.\"*\n\n\"Never again.\" He flips the hook over and over examining it.\n",
+   "it": "Tira fuori di tasca un grosso gancio e comincia a pulirlo mentre parla.*\n\n\"Quello è un ometto strano. Giurò che erano stati i gargoyle, e tutto il paese gli credette.\"*\n\n\"Mai più.\" Rigira il gancio più e più volte, esaminandolo.\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R21"
+  },
+  {
+   "listato": "mod/converse/A086_Yorl.u6s",
+   "reazione": "R21",
+   "parole": "mich",
+   "condizione": "bit 1 di Yorl (86)",
+   "en": "\"Michael.\" He spits on the ground.*\n\n\"Once one of Mondain's henchmen, always one. I should have thrown him off the pier years ago.\"\n",
+   "it": "\"Michael.\" Sputa per terra.*\n\n\"Chi è stato scagnozzo di Mondain lo resta per sempre. Avrei dovuto buttarlo giù dal molo anni fa.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R21"
+  },
+  {
+   "listato": "mod/converse/A082_Trenton.u6s",
+   "reazione": "R22",
+   "parole": "dela,marn",
+   "condizione": "bit 1 di Trenton (82)",
+   "en": "\"She has run the pier ever since her father, @Quenton, was killed.\"*\n\nHe coughs then clears his throat. \"Not by a gargoyle, as it turns out.\"\n",
+   "it": "\"Manda avanti il molo da quando suo padre, @Quenton, è stato ucciso.\"*\n\nTossisce, poi si schiarisce la voce. \"Non da un gargoyle, a quanto pare.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R22"
+  },
+  {
+   "listato": "mod/converse/A082_Trenton.u6s",
+   "reazione": "R22",
+   "parole": "garg",
+   "condizione": "bit 1 di Trenton (82)",
+   "en": "\"Huge fierce creatures, they are.\"*\n\n\"And yet poor Quenton died without a @scream, and without a gargoyle anywhere near him. I should have seen it sooner.\"\n",
+   "it": "\"Creature enormi e feroci, ecco cosa sono.\"*\n\n\"Eppure il povero Quenton è morto senza @gridare, e senza un gargoyle nei paraggi. Avrei dovuto capirlo prima.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R22"
+  },
+  {
+   "listato": "mod/converse/A082_Trenton.u6s",
+   "reazione": "R22",
+   "parole": "mich",
+   "condizione": "bit 1 di Trenton (82)",
+   "en": "He sniffs the air as if smelling something bad.*\n\n\"A very private sort, and now we know why. I'll thank you not to speak that name to me.\"\n",
+   "it": "Annusa l'aria come se sentisse un cattivo odore.*\n\n\"Un tipo molto riservato, e ora sappiamo perché. Vi sarei grato se quel nome non lo pronunciaste davanti a me.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R22"
+  },
+  {
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "reazione": "R23",
+   "parole": "tale",
+   "condizione": "bit 1 di Stivius (84)",
+   "en": "\"Everyone knows @Quenton's been haunting this town.\"*\n\n\"If I'd been @murdered like him, and everybody blamed the wrong ones... I'd haunt it too. Yeah.\"\n",
+   "it": "\"Lo sanno tutti che @Quenton ha infestato questo paese.\"*\n\n\"Se mi avessero @assassinato come lui, e tutti avessero dato la colpa a quelli sbagliati... anch'io lo infesterei. Sì.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R23"
+  },
+  {
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "reazione": "R23",
+   "parole": "ones,murd",
+   "condizione": "bit 1 di Stivius (84)",
+   "en": "\"It was late one night. I'd come back from my fields... and from my cellar. Yeah.\"*\n\n\"By @Gideon's garden I heard a @noise by the well, and saw some @dark forms hunched there.\"*\n\n\"Wings and red eyes, that's what I told everybody. Truth is, I ran before I looked twice.\"\n",
+   "it": "\"Era notte fonda. Tornavo dai miei campi... e dalla mia cantina. Sì.\"*\n\n\"Vicino al giardino di @Gideon sentii un @rumore al pozzo, e vidi delle @sagome scure accucciate lì.\"*\n\n\"Ali e occhi rossi, così ho raccontato a tutti. La verità è che scappai prima di guardare due volte.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R23"
+  },
+  {
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "reazione": "R23",
+   "parole": "huge,wing,evil,red,eyes",
+   "condizione": "bit 1 di Stivius (84)",
+   "en": "He looks at his feet.*\n\n\"Did I say that? I said a lot of things that night. Yeah.\"\n",
+   "it": "Si guarda i piedi.*\n\n\"Ho detto così? Quella notte ne ho dette tante. Sì.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R23"
+  },
+  {
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "reazione": "R23",
+   "parole": "garg",
+   "condizione": "bit 1 di Stivius (84)",
+   "en": "\"Never saw one up close, truth be told.\"*\n\n\"Them by the well... they were @kneeling, that's all I know.\"\n",
+   "it": "\"A dire il vero, non ne ho mai visto uno da vicino.\"*\n\n\"Quelli vicino al pozzo... stavano @inginocchiati, questo è tutto quello che so.\"\n",
+   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R23"
+  }
+ ]
+}

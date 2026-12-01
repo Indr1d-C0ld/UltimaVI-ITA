@@ -1,0 +1,95 @@
+F6.7, lavoro motore 3 «il bardo canta» (14/10/2026). PROGETTO_F6.md §3.6, decisioni D29 a, D30 a, D51 a; il contratto
+col cronista e' TELEMETRIA.md §10. Materiale privato come il resto di prove/ (schermate col gioco di Origin, salvataggi di
+prova).
+
+Ambiente: Xvfb mio su :73, chiuso per PID alla fine; tutto il resto in
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/m3 (SCRATCH): una copia del binario
+scummvm-it/scummvm, configurazione, salvataggi, XDG e un sito di prova per partita (dati/ copiati, privato/ vuota). Il
+gioco: python3 tools/u6it.py build --out SCRATCH/ul6 (uguale a build/ul6 salvo u6it_msg.tab e u6it_gui.tab: una riga del
+canto ciascuna, piu' quelle dei lavori motore 1 e 2), coi SAVEGAME del banco caricati dallo slot «Salvataggio
+Originale». Mai build/ul6, mai ~/.config/scummvm ne' ~/.local/share/scummvm, mai il sito vero; il cronista solo con
+--sito SCRATCH/sito_cron. Niente commit.
+
+La ripresa. Nei sorgenti non c'era niente del primo tentativo: git diff v2.9.0 era identico a tools/scummvm-it.patch
+rigenerata dal lavoro 2, e nessun file parlava di canto (scummvm-it, scummvm_extra.po, COMODITA.md). Tutto e' scritto
+da capo.
+
+Che cosa c'e' (sorgenti in scummvm-it/, patch tools/scummvm-it.patch = git diff v2.9.0, 97 file):
+  engines/ultima/nuvie/misc/bard_song.h, bard_song.cpp   nuovi (git add -N): il bardo del cronista (bard_song_bard), la
+      lettura e il controllo del file (read_song, parse_song, parse_head, song_char), i minuti di gioco (game_minutes),
+      il canto (bard_song_sing), la memoria della sessione (bard_song_last, bard_song_singer, bard_song_reset)
+  engines/ultima/module.mk                                nuvie/misc/bard_song.o
+  engines/ultima/nuvie/core/timed_event.cpp, .h           bard_play: col canto acceso suona il bardo del cronista (Iolo
+      prima); timed: il canto subito dopo sleep(), cioe' dopo la riga della guardia; il membro singer
+  engines/ultima/nuvie/misc/journal.cpp, .h               journal_folder_file: un file nella cartella del diario
+  engines/ultima/nuvie/misc/live_state.cpp                "canto" e "cantore" in vivo.json
+  engines/ultima/nuvie/script/script.cpp                  bard_song_reset() all'avvio del motore
+  engines/ultima/nuvie/misc/comforts.h, comforts.cpp      la comodita' canto_bardo (purista: spenta; D51 gia' generale)
+  traduzione/scummvm_extra.po                             gui «Bard sings our deeds:», motore «\n%s sings:\n»
+  mappa/studio/COMODITA.md                                la riga della tabella, il conto delle chiavi, l'esempio del file
+      preferenze, il paragrafo «Canto del bardo» con le prove
+  ultima.dat non cambia (nessun Lua).
+
+Dopo la guardia, non prima (diverso da TELEMETRIA.md §10.5, che diceva «subito prima di sleep()»). Misurato nel
+gioco al primo bivacco senza file (schermate/misura_pergamena.png): la pergamena mostra 9 righe sopra quella del
+cursore, e la riga della guardia ne prende fino a quattro piu' la vuota («Sir Thomas monta / di guardia mentre / la
+compagnia / riposa.»). Con la strofa prima della guardia, quindi, gia' una strofa di 5 righe (1 + 5 + 1 + 4 = 11)
+perderebbe «Iolo canta:» e il primo verso: e' un conto, non l'ho fatto girare. Dopo la guardia stanno sempre: «Iolo
+canta:» e al piu' 8 righe sono 9.
+
+Strumenti (qui):
+  svm.sh            copia di ../m2/svm.sh con display :73 e SCRATCH .../f67/m3
+  canto.sh          tutti i casi (file otto gwenno senza ordine ordpur pur d51a d51b nuovo menu cron); il motore con -d1,
+                    cosi' il suo log dice perche' canta o no; l'uscita dell'ultima corsa completa e' canto_esiti.txt
+  scrivi_canto.py   scrive canto_bivacco.txt come il cronista (o crudo, per i file che non tornano), coi minuti di
+                    gioco presi da vivo.json
+  strofe_lunghe.py  le strofe coi nomi piu' lunghi di luoghi.json, composte con le funzioni del cronista
+  ordina.py         riordina la compagnia in OBJLIST (Gwenno prima di Iolo)
+  cronaca.py        le righe della Cronaca e la memoria 'canto' di una copia del sito
+  scenari/          canto_quattro.json (349,479,0 alle 20, Avatar Dupre Shamino Iolo), canto_otto.json (+ Gwenno,
+                    Leodon, Beh Lem, Sherry), canto_gwenno.json (Iolo caduto, Gwenno), canto_senza.json (Iolo caduto),
+                    canto_ordine.json (+ Gwenno, poi ordina.py)
+  schermate/        le schermate che contano (ritagli della pergamena; w_*: della finestra del gioco)
+  cronista/         la Cronaca, il diario in gioco e il log del motore della prova col cronista
+
+Esiti (binario finale sha1 8c4c5be96dbd; canto_esiti.txt, canto_esiti_nuovo.txt e schermate/):
+  file    senza file: la riga di sempre, canto 0. Strofa 201 (5 righe): «Iolo canta:» e le righe dopo la guardia, tutte
+          visibili per il sonno (c_file_2*.png); vivo.json canto 201 cantore 4. La stessa: «already sung». Dal futuro
+          (-1 min) e da 24 h e 1 min: non canta; 24 h esatte e una strofa di una riga: canta. I file che non tornano
+          (riga di 18, '*', «CANTO 0207», 9 righe, riga vuota, senza a capo in fondo, spazio in coda, UTF-8, 5000 byte,
+          una cartella): non canta, il motivo nel log, il gioco non cade. 8 righe coi nomi lunghi e due righe di 17:
+          canta, la a' nel font (c_file_17b.png).
+  otto    compagnia di 8: nove pasti, poi «Iolo canta:» e le 8 righe della strofa lunga, tutte e nove sulla pergamena
+          (c_otto_1c.png, c_otto_1d.png); poi una di 5, cantata.
+  gwenno  «Gwenno canta:», cantore 66.          senza   ne' melodia ne' canto, canto 0 (c_senza_0b.png).
+  ordine  Gwenno prima di Iolo: «Iolo suona una melodia.», «Iolo canta:», cantore 4 (c_ordine_0a.png, c_ordine_1.png).
+  ordpur  lo stesso nella purista: «Gwenno suona una melodia.», nessun canto (c_ordpur_0a.png).
+  pur     preferenze puriste con canto_bardo=no: nessun canto, canto_bardo 0, purista 1, file invariato.
+  d51a    preferenze puriste senza canto_bardo: canto_bardo 0, purista 1, nessun canto, file invariato.
+  d51b    lo stesso con portachiavi=si: canto_bardo 1, Iolo canta, file invariato.
+  nuovo   stile nuovo 640x400: la strofa in italiano nella pergamena dello stile nuovo (w_nuovo_1.png). Nella corsa
+          completa il bivacco e' stato rifiutato per nemici vicini (riposo negato «nemici»); rifatto da solo: canta
+          (canto_esiti_nuovo.txt).
+  menu    decima riga «Il bardo canta le gesta: si'» (w_menu_comodita.png); «Modalita' purista» la spegne
+          (w_menu_purista.png); Salva: preferenze con canto_bardo=no, vivo.json canto_bardo 0 purista 1; nessun canto.
+  cron    il cronista vero (cronista/): primo bivacco senza file; il cronista da' «Sotto le stelle» e scrive CANTO 1;
+          secondo bivacco: Iolo la canta (c_cron_2.png), canto 1 cantore 4, la riga 'canto' rif 4 nella Cronaca
+          («Al bivacco Iolo canta: «Ecco "Sotto le stelle" / per tutti quanti! / avanti, avanti!»»), il file tolto, la
+          riga anche nel diario in gioco; terzo bivacco (cura, il contatore riparte): nessun file, nessuna riga in piu'.
+  build   make -j8 coi file toccati ricompilati: nessun avviso (SCRATCH/make3.log). Patch: git apply --cached --check su
+          un indice di v2.9.0: ok; patch -p1 su git archive v2.9.0 (engines/engine.cpp, engines/ultima,
+          devtools/create_ultima): i 97 file identici a scummvm-it. tools/u6it.py check: 829 messaggi, 211 voci dei menu;
+          msgfmt --check-format su scummvm_extra.po: ok.
+
+Note sulle prove
+  - Dopo sei bivacchi nello stesso posto il gioco dice «Non c'e' abbastanza spazio!» (riposo negato «spazio»): per
+    questo i file che non tornano si provano ognuno da capo, ricaricando il salvataggio.
+  - Un tasto della guardia che arriva al gioco quando il bivacco e' rifiutato mette la modalita' solitaria: canto.sh
+    controlla «solitario» in vivo.json e preme 0 prima del bivacco dopo.
+  - Nel caso cron i «bivacchi riusciti» sono +0 perche' il cronista assorbe e cancella i SEG-*.jsonl: conta l'ora.
+
+Aperti
+  - TELEMETRIA.md §10.5 («Quando»: «subito prima di sleep()») e §10.3 («con Iolo canta: e la guardia la strofa ci sta
+    tutta») vanno allineati all'ordine scelto qui; per il cronista non cambia niente. Non e' un file di questo lavoro.
+  - Il campo facoltativo 'canto' dell'evento 'riposo' (TELEMETRIA.md §10.5) non e' scritto.
+  - tools/README.md (sezione ScummVM) elenca le comodita' fino al diario: mancano la carta e il canto.

@@ -1,0 +1,74 @@
+Le pagine delle botteghe della F6.6 (mappa/studio/PROGETTO_F6.md §3.8; D35 a, D38 a, D39 a), 9 ottobre 2026, sera.
+Materiale privato, come il resto di prove/ (schermate e copie dei dati con testo tradotto da Origin).
+
+Che cosa cambia nel sito (le differenze rispetto a f6/prima_f66_f67/mappa/web/ sono i *.diff qui accanto)
+  web/assets/comune.js     U6.Botteghe, la regola comune alle tre pagine (dopo U6.Agenda, che non cambia):
+                           - quando una bottega e' aperta: il lavoro della voce d'agenda del momento (U6.Agenda, con la
+                             regola del motore: l'originale col giorno della settimana, ScummVM senza finche'
+                             AGENDA_SCUMMVM_COL_GIORNO e' false) contro la 'regola' della bottega ('lavora' coi 'lavori',
+                             'sveglio', 'non_durante' coi 'lavori_vietati'); Dr Cat chiuso «secondo l'agenda» quando
+                             Taynith gli e' vicina (AGENDA_COMPAGNIE, la stessa di prima); le 168 ore della settimana in
+                             un giro solo (agendaOreVoci: le stesse voci di U6.Agenda.voce ora per ora, provato);
+                           - settimana, adesso (aperta o chiusa, quando cambia, il posto del banco in cui riapre),
+                             testoStato («aperta, chiude all'una», «chiusa, apre alle 8», «chiusa secondo l'agenda:
+                             Taynith è con lui»), testoOre («ogni giorno dalle 8 all'una»), testoCompagnia, colGiorno;
+                           - le voci: cosa, cifra, unitario (per mettere in fila i prezzi), note (descrizione, lotti,
+                             contrattazione con spoiler_prezzi, formula, prezzo dei soci con spoiler_soci e scopre_soci,
+                             gratis_se, una volta, scorta, chi paga, colletta, omaggio, nota);
+                           - lo spoiler: vista (piena, anonima, nascosta) e voci (piena, col solo nome, nascoste e
+                             contate), con 'scopre' o 'missione' ('quest/passo', o 'quest'); contesto, da
+                             api.php?azione=personaggi (chi si e' incontrato come i Personaggi, i passi, il motore);
+                           - l'insegna: tesseraHtml, la tessera dell'oggetto dell'insegna da icone.png o dal foglio degli
+                             sprite (classe dal-foglio-sprite), con ripieghi sicuri per nome e le monete d'oro.
+                           Il formato dei dati e' quello scritto nell'intestazione di mappa/strumenti/genera_botteghe.py.
+  web/manuale.php          il sesto libro «Botteghe» (tessera 608, pelle viola 9e/9c/9f); la navigazione non cambia.
+  web/assets/manuale.js    il libro: testata (la partita piu' recente e il suo motore, «adesso», il livello di spoiler
+                           con «Cambialo nelle Preferenze»), i filtri per insegna e per citta' (ricordati nel browser),
+                           per citta' un cartiglio per bottega (insegna, nome o «???», mestiere e citta', ore al banco,
+                           per le agende col giorno anche quelle dell'altro motore, Dr Cat con Taynith, «adesso», il
+                           listino come la tabella della scheda: voce in Pergamena con le note sotto in Lettura, prezzo,
+                           «compra a» in una colonna sua; le note della bottega; con «Tutto» i difetti dell'originale;
+                           «Avete speso qui N monete» dal libro mastro di ScummVM; l'album e la Mappa). La ricerca e'
+                           «dove compro…»: le voci che la contengono (anche al plurale di nomi_oggetti.json, e senza
+                           l'ultima vocale: «frecce» trova la freccia), il prezzo al pezzo piu' basso in cima, sotto chi
+                           la ricompra. In fondo, con «Tutto», i giri di denaro e i difetti; a ogni livello «Che cosa non
+                           c'è» e «Le prove nei due motori» (P-B3). Ancore: #nN, #nc-<citta'>, #n-giri, #n-difetti,
+                           #n-assenti, #n-prove; un'ancora nascosta dai filtri li toglie.
+  web/assets/app.js        lo strato «Botteghe» del rotolo «Mostra», spento di serie (dopo Personaggi, con la nota
+                           sotto a strato acceso): l'insegna (mezza tessera sul cartellino di pergamena col filo nero,
+                           come gli eventi della via) appesa sopra il posto del banco all'ora della carta; chiusa sotto il
+                           retino della carta, nel posto in cui riapre; fino allo zoom 3 un pallino 0a o 08. Il popup:
+                           «Alle 03:00: chiusa, apre alle 8.», Dr Cat «chiusa secondo l'agenda», le ore, le prime quattro
+                           voci, «Il listino nel Manuale», l'album, la posizione. Spoiler come il libro; il velo della
+                           mappa esplorata le copre. Si rifanno con l'ora, il giorno, la regola, il livello, lo zoom,
+                           lo spoiler, il velo e la partita (riletta al piu' una volta al minuto).
+  web/assets/personaggi.js la sezione «Bottega» nella scheda, dopo «Dove e quando»: insegna o mestiere, citta' e posto,
+                           ore al banco, «adesso», le prime sei voci (Voce, Prezzo, Compra a), il listino completo nel
+                           Manuale, «Avete speso qui N monete» (api.php?azione=conteggi, oro_speso, della partita scelta).
+  web/assets/css/pagine/   manuale.css (dorso viola, il sesto dorso, i cartigli, il listino; stretto, cioe' sotto 34em
+                           del corpo 8 = 272 pixel di gioco a ogni scala, una voce per riga col prezzo sotto),
+                           mappa.css (segno-bottega, il retino della chiusa, i pallini), personaggi.css (la sezione).
+  Non toccati: api.php (bastano personaggi e conteggi), inc/, index.php, personaggi.php, i file della F6.7.
+
+Strumenti e prove qui
+  prova_botteghe.py   un botteghe.json di prova: dal prototipo della ricerca (python3 prova_botteghe.py USCITA), o da
+                      quello del generatore coi campi di spoiler del §11 dove ancora mancano (--da FILE USCITA).
+  banco_pagine.py     il banco: copia di mappa/web in scratch, php -S con router e CSP come Apache, il cronista copiato
+                      accanto (prima_f66_f67/ se mappa/cronista.py cambia: la F6.7 lo tocca in parallelo), chromium
+                      senza testa via CDP; il libro mastro scritto nel cubo della cronaca di prova (righe oro_speso).
+  col_pagine.py       il collaudo nel browser (uso nell'intestazione): partita ScummVM e partita originale, tre livelli di
+                      spoiler, computer e telefono (375x812, mobile, densita' 3), Manuale, Mappa, Personaggi, console e
+                      avvisi di PHP. Esiti: esito_col_spoiler.txt (71 controlli su 71, esiti_col_spoiler.json),
+                      esito_col_reale.txt (59 su 59, coi dati del generatore com'e'); --foto: schermate/.
+  botteghe_node.js    U6.Botteghe eseguito in node sui dati veri: le ore di Anya, Le'nard, Dr Cat (con Taynith nell'originale
+                      e in ScummVM), lo spoiler, i prezzi, la settimana in un giro uguale a U6.Agenda.voce in tutte le 168
+                      ore di ogni bottega e di ogni regola. Esito: esito_node.txt (18 su 18).
+  guarda.py           per guardare le pagine mentre si scrivono (prepara, stato, spesa, spoiler, servi, scatta).
+  esito_banco.txt     il banco del cronista (f61/cronista/banco_cronista.py) col sito di oggi: tutto verde tranne F6.5
+                      righe_motori_allineate, che non dipende da queste pagine: converse_interpret.cpp di scummvm-it e'
+                      cambiato alle 21:05 (F6.7) e le righe citate da manuale/motori.json sono da riscrivere
+                      (righe_motori_f65.py --scrivi, poi genera_manuale.py: file della F6.7).
+
+Prove nel gioco: nessuna. P-B3 (il libro di Dr Cat nei due motori) e' del generatore (botteghe.json, «prove», fonte
+f6/prove/f66/generatore/): il libro la mostra quando c'e'.
+Copie, php, chromium e cronisti in scratch, chiusi per PID.

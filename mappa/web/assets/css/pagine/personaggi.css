@@ -1,0 +1,459 @@
+/* Personaggi: l'album dei PNG (PROGETTO_F5.md 5 bis.1; personaggi.php, assets/personaggi.js).
+   Regole di COMPONENTI.md: pixel interi (misure in --px, immagini ingrandite di fattori interi), solo colori della
+   tavolozza (token --cXX e ruoli), niente centrature del browser davanti al testo nei font del gioco.
+   La figurina e' la vista del ritratto del gioco (portrait_view.cpp): 136x96 pixel di gioco di pergamena, il ritratto
+   56x64 a (40, 16), il nome a y 80 centrato a caratteri di 8 (lo scarto --nx lo calcola personaggi.js, come
+   display_name), con lo smusso grigio della finestra dei messaggi (filo nero 00, grigio 14 in alto e a sinistra, come
+   .smusso del Manuale). Le figurine stanno in colonne di 140 pixel di gioco (la vista e lo smusso): con la colonna
+   della pagina di 1480 px ne entrano cinque a 2x (quattro in una finestra di 1280).
+   La vista ha un pixel suo, --pv: il pixel di gioco (--px) se la colonna ne ha 140, se no il numero intero di pixel
+   dello schermo piu' grande con cui ci entra (un telefono di 320-360 px, la scala 3x sul telefono). E' l'eccezione
+   dichiarata della pagina, come --px-cornice del telefono: nella vista (e nella didascalia della figurina) anche il
+   nome in Pergamena sta a 8 e 10 pixel della vista, sempre un numero intero di pixel dello schermo.
+   F5.6B: §7 la compagnia di adesso e la scelta della vista, §8 le conversazioni, §9 la scheda della compagnia, che
+   vale anche sulla Mappa (index.php carica questo foglio per lei: le sue classi sono nomi che la Mappa non usa). */
+
+.sezione-personaggi .pagina-interna { --largo-pagina: 1480px; }
+/* le righe di testo corrente restano leggibili anche nella colonna larga */
+.stato-album, .livello-spoiler, .nota-barre { max-width: 52rem; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   1. Il bosco e il carro della zingara (WOODS.SHP 0 e 1, affiancati come nell'introduzione: intro.lua li fa scorrere
+      insieme, il carro a x 320). Una striscia di --scena-alto righe da --scena-da; dove non entra in larghezza resta a
+      destra il carro, con lo spostamento arrotondato al pixel di gioco
+   --------------------------------------------------------------------------------------------------------------- */
+.bosco { --scena-da: 32; --scena-alto: 160; margin: 0 0 calc(6 * var(--px)); overflow: hidden; max-width: 100%;
+  width: calc(511 * var(--px)); height: calc(var(--scena-alto) * var(--px));
+  border: var(--px) solid var(--orlo); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); background: var(--c00);
+  box-sizing: content-box; }
+.bosco-scena { display: flex; width: calc(511 * var(--px)); margin-top: calc(-1 * var(--scena-da) * var(--px));
+  margin-left: min(0px, calc(100% - 511 * var(--px)));
+  margin-left: min(0px, round(down, 100% - 511 * var(--px), var(--px))); }
+.bosco-scena img { display: block; flex: none; max-width: none; height: calc(200 * var(--px)); image-rendering: pixelated; }
+.bosco-scena img:first-child { width: calc(320 * var(--px)); }
+.bosco-scena img:last-child { width: calc(191 * var(--px)); }
+
+.riga-titolo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); }
+.riga-titolo h1 { margin-bottom: calc(2 * var(--px)); }
+.scelta-partita { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); min-width: 0; max-width: 100%;
+  margin-top: calc(2 * var(--px)); }
+.scelta-partita .etichetta-campo { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena);
+  margin-top: calc(4 * var(--px)); }
+.scelta-partita select { min-width: 0; max-width: 100%; width: auto; }
+.stato-album { margin: 0 0 calc(4 * var(--px)); }
+.stato-album:empty { display: none; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   2. Le barre di completamento: il totale grande, poi i gruppi e le citta' in colonne di 160 pixel di gioco; il nome
+      sopra, la barra e il conto sotto. La barra piccola (6 + il filo) si abbassa di un pixel per stare a meta' della
+      riga del conto (10), senza align-items: center
+   --------------------------------------------------------------------------------------------------------------- */
+.barre-album { margin: 0 0 calc(8 * var(--px)); }
+.barre-album > h2 { margin-bottom: calc(4 * var(--px)); }
+.barra-album { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome nome" "barra conto";
+  column-gap: calc(4 * var(--px)); row-gap: var(--px); align-items: start; }
+.barra-album .nome-barra { grid-area: nome; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena);
+  overflow-wrap: anywhere; }
+.barra-album .barra-fiamma { grid-area: barra; }
+.barra-album .barra-fiamma.piccola { margin-top: var(--px); }
+.barra-album .conto-barra { grid-area: conto; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.barra-album.grande { margin: 0 0 calc(6 * var(--px)); max-width: calc(336 * var(--px)); }
+.barra-album.grande .nome-barra { font-size: var(--corpo-2); line-height: calc(20 * var(--px)); }
+.barra-album.grande .conto-barra { margin-top: calc(-1 * var(--px)); }
+/* il riempimento a pixel di gioco interi: una larghezza in % cadrebbe a mezzo pixel, fuori tavolozza */
+.barre-album .barra-fiamma > span { width: calc(var(--pieno, 0) * 1%); width: round(down, calc(var(--pieno, 0) * 1%), var(--px)); }
+.barre-gruppi, .barre-citta { display: grid; grid-template-columns: repeat(auto-fill, calc(160 * var(--px)));
+  gap: calc(4 * var(--px)) calc(8 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.titolo-citta { margin: calc(6 * var(--px)) 0 calc(3 * var(--px)); }
+.nota-barre { margin: calc(4 * var(--px)) 0 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   3. I comandi dell'album: ordinamento, filtri, ricerca, ritratti
+   --------------------------------------------------------------------------------------------------------------- */
+.elenco-album > h2 { margin-bottom: calc(4 * var(--px)); }
+.comandi-album { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px));
+  margin: 0 0 calc(4 * var(--px)); }
+/* l'etichetta del gruppo a sinistra dei pulsanti, alla loro riga di testo (2 pixel sotto il bordo della faccia) */
+.gruppo-comandi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(3 * var(--px)) calc(5 * var(--px)); min-width: 0; }
+.etichetta-comandi { margin-top: calc(2 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+/* sul telefono piu' stretto con la scala 3x una parola sola non entra nella riga: il pulsante la manda a capo */
+.comandi-album .scelte { min-width: 0; }
+.comandi-album .scelte > button { min-width: 0; max-width: calc(100% - var(--px)); overflow-wrap: anywhere; }
+.filtri-album { gap: 0 calc(10 * var(--px)); }
+.filtri-album .interruttore { margin: calc(2 * var(--px)) 0 0; }
+.cerca-album { display: block; margin: 0; }
+.cerca-album input { width: calc(150 * var(--px)); max-width: 100%; }
+.livello-spoiler { margin: 0 0 calc(6 * var(--px)); }
+.livello-spoiler strong { font-weight: normal; color: var(--inchiostro); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   4. L'album: i gruppi (una citta', l'ordine d'incontro, l'ordine di nome) e le figurine
+   --------------------------------------------------------------------------------------------------------------- */
+.gruppo-album { margin: 0 0 calc(8 * var(--px)); }
+.titolo-gruppo { margin: 0 0 calc(3 * var(--px)); }
+.titolo-gruppo .numero { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+/* il pixel della vista (--pv, vedi in testa): l'album e il corpo della scheda sono contenitori, e la loro larghezza
+   (100cqw) dice quanti pixel dello schermo entrano in 140 pixel della vista. Senza round() o cqw resta --px */
+.album, .scheda-corpo { container-type: inline-size; }
+.figurine, .scheda-testa { --pv: var(--px); }
+@supports (width: round(down, 5px, 2px)) and (width: 1cqw) {
+  .figurine, .scheda-testa { --pv: min(var(--px), max(var(--pixel-schermo, 1px),
+    round(down, calc(100cqw / 140), var(--pixel-schermo, 1px)))); }
+}
+.figurine { display: grid; grid-template-columns: repeat(auto-fill, calc(140 * var(--pv))); gap: calc(6 * var(--pv)) calc(6 * var(--pv));
+  margin: 0; padding: 0; list-style: none; }
+.voce-album { margin: 0; min-width: 0; }
+
+/* la figurina: un pulsante senza l'aspetto dei pulsanti dei moduli (quelli di base.css: faccia, luce, iniziale rossa) */
+.figurina { all: unset; display: block; box-sizing: border-box; width: calc(140 * var(--pv)); }
+button.figurina { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+button.figurina::first-letter { color: inherit; }
+button.figurina:focus-visible { outline: var(--pv) dashed var(--fuoco); outline-offset: var(--pv); }
+button.figurina:hover .riga-nome, button.figurina:focus-visible .riga-nome { color: var(--c04); }
+
+/* la vista del ritratto: 136x96 (piu' 10 per ogni riga in piu' del nome), lo smusso fuori (3 a sinistra e in alto).
+   E' un pezzo dello schermo del gioco, come i ritratti che hanno il fondo di pergamena dipinto: resta pergamena 31 con
+   l'inchiostro 48 anche a lume di candela (i colori scritti coi token della tavolozza, non coi ruoli) */
+.vista { position: relative; display: block; box-sizing: border-box; width: calc(136 * var(--pv));
+  height: calc((86 + 10 * var(--righe, 1)) * var(--pv)); margin: calc(3 * var(--pv)) var(--pv) var(--pv) calc(3 * var(--pv));
+  background: var(--c31);
+  box-shadow: 0 0 0 var(--pv) var(--c00), calc(-1 * var(--pv)) calc(-1 * var(--pv)) 0 calc(2 * var(--pv)) var(--c14); }
+.ritratto-vista { position: absolute; left: calc(40 * var(--pv)); top: calc(16 * var(--pv)); display: block;
+  width: calc(56 * var(--pv)); height: calc(64 * var(--pv)); image-rendering: pixelated; }
+/* senza ritratto (e chi non si e' incontrato): lo sprite rivolto in basso a 3x nel posto del ritratto, scavato come la
+   casella vuota del Diario (fondo 32, 3e in alto e a destra, 39 in basso e a sinistra) */
+.sagoma { background: var(--c32);
+  box-shadow: inset 0 var(--pv) 0 var(--c3e), inset calc(-1 * var(--pv)) 0 0 var(--c3e),
+    inset 0 calc(-1 * var(--pv)) 0 var(--c39), inset var(--pv) 0 0 var(--c39); }
+.sagoma .sprite { position: absolute; left: calc(4 * var(--pv)); top: calc(8 * var(--pv)); display: block;
+  width: calc(48 * var(--pv)); height: calc(48 * var(--pv)); image-rendering: pixelated; }
+/* la tessera di ripiego: .tessera di base.css misura in --px, che qui vale il pixel della vista */
+.sagoma .tessera { position: absolute; left: calc(12 * var(--pv)); top: calc(16 * var(--pv)); --px: var(--pv); --s: 2; }
+/* chi non si e' incontrato, mostrato con lo spoiler «Tutto»: il retino della carta sul ritratto (un pixel si', uno no) */
+.vista .retino { position: absolute; left: calc(40 * var(--pv)); top: calc(16 * var(--pv)); width: calc(56 * var(--pv));
+  height: calc(64 * var(--pv)); background: repeating-conic-gradient(var(--c31) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--pv)) calc(2 * var(--pv)); }
+/* il nome: a y 80 la riga di 8 pixel, nella riga di 10 del carattere (un pixel sopra e uno sotto) */
+.nome-vista { position: absolute; left: 0; top: calc(79 * var(--pv)); width: 100%; }
+.riga-nome { display: block; padding-left: calc(var(--nx, 0) * var(--pv)); font: calc(8 * var(--pv))/calc(10 * var(--pv)) var(--f-pergamena);
+  color: var(--c48); white-space: pre; }
+.vista.ignota .riga-nome { color: var(--c19); }
+.didascalia { display: block; margin: calc(2 * var(--pv)) 0 0 calc(3 * var(--pv)); width: calc(136 * var(--pv));
+  font: calc(8 * var(--pv))/calc(10 * var(--pv)) var(--f-pergamena); color: var(--spento); overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   5. La scheda di un personaggio (dialogo nel rotolo): in testa la vista e accanto nome, luogo, «Guarda», la
+      presentazione e il ritratto personale; sotto le sezioni
+   --------------------------------------------------------------------------------------------------------------- */
+.scheda-personaggio { width: min(760px, calc(100vw - 24px)); }
+.scheda-testa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)) calc(10 * var(--px));
+  margin: 0 0 calc(6 * var(--px)); }
+.scheda-testa > .vista { flex: none; }
+.scheda-testo { flex: 1 1 calc(150 * var(--px)); min-width: 0; }
+.scheda-testo h2 { margin: 0 0 var(--px); overflow-wrap: anywhere; }
+.scheda-testo h2:focus { outline: none; }
+.luogo-scheda { margin: 0 0 calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento);
+  overflow-wrap: anywhere; }
+.guarda { margin: 0 0 calc(3 * var(--px)); }
+.presentazione { margin: 0 0 calc(3 * var(--px)); }
+/* il ritratto personale: com'e' e in che stato, poi i pulsanti (caricarne un altro, tornare all'originale, eliminarlo) */
+.ritratto-personale { margin: calc(3 * var(--px)) 0 calc(2 * var(--px)); }
+.ritratto-personale .pulsanti { justify-content: flex-start; margin: 0 0 calc(2 * var(--px)); }
+/* il ritratto personale al pixel della vista accanto (--pv); lo stato a destra, o sotto se non c'e' posto */
+.stato-ritratto { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)); margin: 0 0 calc(3 * var(--px)); }
+.stato-ritratto > span { flex: 1 1 calc(80 * var(--px)); min-width: 0; }
+.ritratto-piccolo { display: block; flex: none; width: calc(56 * var(--pv, var(--px))); height: calc(64 * var(--pv, var(--px)));
+  margin-left: var(--pv, var(--px)); image-rendering: pixelated; box-shadow: 0 0 0 var(--pv, var(--px)) var(--orlo); }
+/* un pulsante non esce dalla scheda: una parola troppo lunga per la riga (la scala 3x su un telefono stretto) va a capo */
+.ritratto-personale .pulsanti button { min-width: 0; max-width: calc(100% - var(--px)); overflow-wrap: anywhere; }
+.esito-ritratto:empty { display: none; }
+/* un pulsante in attesa della risposta (personaggi.js, aria-disabled: tiene il fuoco): l'aspetto di :disabled di base.css */
+.ritratto-personale button[aria-disabled="true"] {
+  --faccia: var(--c14); --luce: var(--c13); --lampo: var(--c13); --buio: var(--c16); --scritta: var(--c19);
+  --ombra-scritta: transparent; --iniziale: var(--c19); box-shadow: none; transform: none;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, not-allowed; }
+.scheda-testo > .nota-grigia { margin: 0; }
+.sezione-scheda { margin: 0 0 calc(6 * var(--px)); }
+.sezione-scheda > h3 { margin: 0 0 calc(2 * var(--px)); overflow-wrap: anywhere; }
+.sezione-scheda p { margin: 0 0 calc(2 * var(--px)); }
+
+/* l'agenda: l'ora in Pergamena nella prima colonna, abbassata a meta' della riga di lettura (arrotondata al pixel) */
+.agenda { list-style: none; margin: 0 0 calc(2 * var(--px)); padding: 0; display: grid; gap: var(--px); }
+.agenda > li { display: grid; grid-template-columns: calc(40 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; padding: 0 calc(2 * var(--px)); }
+.agenda > li.adesso { background: var(--carta-2); box-shadow: calc(-1 * var(--px)) 0 0 var(--filo); }
+.ora-agenda { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro);
+  margin-top: max(0px, round(down, calc((var(--interlinea-lettura) - var(--interlinea)) / 2), var(--px))); }
+.cosa-agenda { min-width: 0; }
+/* «adesso» e «sulla Mappa» nel testo di lettura: niente bollo ne' tessera in linea, che cadrebbero a mezzo pixel */
+.adesso-agenda { color: var(--inchiostro); }
+.mostra-mappa { white-space: nowrap; }
+
+/* la bottega (F6.6): l'insegna sull'etichetta di pergamena col filo nero (come nel libro «Botteghe» del Manuale), accanto
+   il mestiere in Narrativa e le ore in Lettura; il listino corto come la tabella della scheda (la voce in Pergamena, il
+   prezzo a destra) */
+.testa-bottega-scheda { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(5 * var(--px)); align-items: start;
+  margin: 0 0 calc(2 * var(--px)); }
+.insegna-scheda { display: block; line-height: 0; padding: var(--px); margin: var(--px) 0 0 var(--px); background: var(--c31);
+  box-shadow: 0 0 0 var(--px) var(--c00); }
+.testa-bottega-scheda .insegna-nome { margin: calc(2 * var(--px)) 0 var(--px); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.tessera.dal-foglio-sprite { background-image: var(--img-sprite, url(../../u6/sprite.png));
+  background-size: calc(var(--largo-foglio, 256) * var(--pt)) auto; }
+/* il contenitore ha il corpo dei caratteri del gioco: la domanda qui sotto, in em, segue la scala dei pixel (come nel
+   Manuale: 34em sono 272 pixel di gioco) */
+.foglio-listino-scheda { container-type: inline-size; max-width: calc(280 * var(--px)); font-size: var(--corpo); }
+.listino-scheda { width: 100%; margin: 0 0 calc(3 * var(--px)); }
+.listino-scheda td:first-child { overflow-wrap: anywhere; }
+.listino-scheda :is(th, td).numero { width: calc(64 * var(--px)); white-space: nowrap; }
+.listino-scheda tr.solo-nome td { color: var(--spento); }
+/* stretta (il telefono, la scala 3x): una voce per riga, il prezzo e «compra a» sotto col loro nome, come nel Manuale */
+@container (max-width: 34em) {
+  .listino-scheda, .listino-scheda tbody, .listino-scheda tr, .listino-scheda td, .listino-scheda td.numero { display: block; width: auto; }
+  .listino-scheda thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .listino-scheda tr { padding: var(--px) 0 calc(2 * var(--px)); }
+  .listino-scheda tbody tr + tr > * { background: none; }
+  .listino-scheda tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+  .listino-scheda td { padding: 0; }
+  .listino-scheda td.numero { text-align: left; }
+  .listino-scheda td.numero:empty { display: none; }
+  .listino-scheda td.numero::before { content: attr(data-colonna) ": "; font-family: var(--f-narrativa); color: var(--spento); }
+}
+
+/* le missioni: i passi come nel Diario (l'ankh del font fatto, la casella vuota da fare) */
+.missione-scheda { margin: 0 0 calc(4 * var(--px)); }
+.missione-scheda h4 { margin: 0 0 var(--px); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+.missione-scheda h4 .numero { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.passi { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--px); }
+.passi > li { display: grid; grid-template-columns: calc(10 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px));
+  align-items: start; font-size: .9375rem; line-height: 1.5rem; }
+.passi > li.da-fare { color: var(--spento); }
+.passi .segno { display: block; padding-top: max(0px, round(down, calc((1.5rem - var(--interlinea)) / 2), var(--px))); }
+.segno-fatto { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.casella-vuota { display: block; width: calc(10 * var(--px)); height: calc(10 * var(--px)); background: var(--carta-2);
+  box-shadow: inset 0 var(--px) 0 var(--linea-campo), inset calc(-1 * var(--px)) 0 0 var(--linea-campo),
+    inset 0 calc(-1 * var(--px)) 0 var(--filo), inset var(--px) 0 0 var(--filo); }
+.passi .quando { display: block; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); overflow-wrap: anywhere; }
+
+/* che cosa sai: la barra e il conto accanto */
+.avanzamento { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); margin: calc(2 * var(--px)) 0; max-width: calc(200 * var(--px)); }
+.avanzamento .barra-fiamma { flex: 1 1 auto; }
+.avanzamento .barra-fiamma > span { width: calc(var(--pieno, 0) * 1%); width: round(down, calc(var(--pieno, 0) * 1%), var(--px)); }
+.avanzamento .numero { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+
+/* cio' che aspetta il registro del motore: il bollo in testa alla riga, come .in-arrivo degli Annali */
+.in-arrivo-personaggi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)); color: var(--spento); }
+.in-arrivo-personaggi .bollo { flex: none; margin-top: calc(2 * var(--px)); }
+.in-arrivo-personaggi > span:last-child { flex: 1 1 calc(120 * var(--px)); min-width: 0; }
+
+.appunti-scheda { margin: 0 0 calc(2 * var(--px)); padding-left: calc(10 * var(--px)); }
+.appunti-scheda li { margin: 0 0 var(--px); }
+
+/* le schermate: le miniature dell'Archivio (160x100) col pixel della mezza tessera, un numero intero di pixel dello
+   schermo vicino a 1 px CSS (--pt-mini, come i fotogrammi di archivio.css): sempre nette, a ogni scala e densita' */
+.schermate-scheda { --pt-mini: max(var(--pixel-schermo), round(calc(var(--s-mezza, .5) * var(--px)), var(--pixel-schermo)));
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)); margin: 0 0 calc(2 * var(--px)); padding: 0; list-style: none; }
+.schermate-scheda li { margin: 0; }
+.schermate-scheda a { display: block; text-decoration: none; }
+.schermate-scheda img { display: block; width: calc(160 * var(--pt-mini)); height: calc(100 * var(--pt-mini)); max-width: none;
+  image-rendering: pixelated; box-shadow: 0 0 0 var(--px) var(--orlo); background: var(--c00); }
+.schermate-scheda span { display: block; margin-top: calc(2 * var(--px)); width: calc(160 * var(--pt-mini));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   7. F5.6B. La compagnia di adesso (in cima alla pagina) e la scelta fra l'album e la vista «Conversazioni». Un membro
+      e' una riga della vista della compagnia del gioco (party_view.cpp): lo sprite, il nome, la salute nei colori del
+      motore (avvelenato 6d, sotto 10 il 04, come la colonna della Mappa)
+   --------------------------------------------------------------------------------------------------------------- */
+:root { --pf-critico: var(--c04); --pf-veleno: var(--c6d); }
+:root[data-tema="candela"] { --pf-critico: var(--c0c); --pf-veleno: var(--c0a); }
+.compagnia-adesso { margin: 0 0 calc(8 * var(--px)); }
+.compagnia-adesso > h2 { margin-bottom: calc(3 * var(--px)); }
+.compagnia-adesso > .nota-grigia { margin: calc(2 * var(--px)) 0 0; }
+.membri-adesso { display: flex; flex-wrap: wrap; gap: calc(3 * var(--px)) calc(8 * var(--px)); margin: 0; padding: 0; list-style: none; }
+.membri-adesso > li { margin: 0; }
+.membro-adesso { all: unset; display: flex; align-items: flex-start; gap: calc(4 * var(--px)); box-sizing: border-box;
+  min-height: calc(16 * var(--px)); padding-right: calc(2 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro);
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.membro-adesso::first-letter { color: inherit; }
+.membro-adesso:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: var(--px); }
+.membro-adesso:hover .nome-adesso { color: var(--parola-chiave); }
+.sprite-adesso { display: block; flex: none; width: calc(16 * var(--px)); height: calc(16 * var(--px)); image-rendering: pixelated; }
+/* il nome nella meta' bassa della riga, la salute nella meta' alta, come nel gioco */
+.nome-adesso { margin-top: calc(6 * var(--px)); }
+.salute-adesso { margin-top: calc(-1 * var(--px)); white-space: pre; }
+.membro-adesso[data-salute="veleno"] .salute-adesso { color: var(--pf-veleno); }
+.membro-adesso[data-salute="critica"] .salute-adesso { color: var(--pf-critico); }
+.scelta-vista { margin: 0 0 calc(6 * var(--px)); }
+.pulsanti-compagno { justify-content: flex-start; margin: calc(3 * var(--px)) 0 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   8. Le conversazioni (proposta 21): l'elenco (una riga che apre il testo), il testo come nel rotolo dei messaggi del
+      gioco (righe del PNG nell'inchiostro, le domande dell'Avatar dopo «Voi:», il narratore spento), le parole chiave
+      evidenziate nel colore delle parole chiave con un filo sotto di un pixel di gioco, quelle mai chieste con due
+      fili, le parole cercate su fondo 32. Nella scheda di un personaggio il riassunto, le parole chieste e mai chieste
+      (sigilli: un clic le cerca) e la ricerca
+   --------------------------------------------------------------------------------------------------------------- */
+.registro-conv > h2 { margin-bottom: calc(3 * var(--px)); }
+.spiega-conv { max-width: 52rem; margin: 0 0 calc(4 * var(--px)); }
+.scelta-png-conv select { max-width: calc(180 * var(--px)); }
+.elenco-conv { list-style: none; margin: 0 0 calc(3 * var(--px)); padding: 0; display: grid; gap: calc(2 * var(--px)); }
+.elenco-conv-partita { max-width: 60rem; }
+.voce-conv { margin: 0; min-width: 0; }
+/* il segno di apertura e' la freccia del font del gioco, come le schede che si aprono del Diario (diario.css,
+   .non-cominciate): il triangolo del browser e' un simbolo Unicode (regola 5) e largo 16,9 px sposterebbe il testo a
+   mezzo pixel (regola 2) */
+.voce-conv > details > summary { display: block; list-style: none; padding: var(--px) calc(2 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); overflow-wrap: anywhere; }
+.voce-conv > details > summary::-webkit-details-marker { display: none; }
+.voce-conv > details > summary::before { content: "\2192\0020"; color: var(--inchiostro); }
+.voce-conv > details[open] > summary::before { content: "\2193\0020"; }
+.voce-conv > details > summary:hover { background: var(--carta-2); }
+.voce-conv > details > summary:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: 0; }
+.voce-conv > details[open] > summary { box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--filo); }
+.quando-conv { color: var(--inchiostro-scena); }
+.con-chi { font-weight: normal; color: var(--parola-chiave); }
+.reale-conv { display: block; color: var(--spento); }
+.voce-conv .bollo { margin-left: calc(2 * var(--px)); }
+.testo-conv { padding: calc(3 * var(--px)) calc(2 * var(--px)) calc(2 * var(--px)) calc(8 * var(--px)); }
+.trascrizione, .trovate-conv { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(3 * var(--px));
+  font-family: var(--f-messaggi); font-size: var(--corpo); line-height: var(--interlinea-messaggi); color: var(--inchiostro);
+  max-width: 44rem; }
+.trovate-conv { margin: var(--px) 0 calc(3 * var(--px)) calc(8 * var(--px)); padding-left: calc(4 * var(--px));
+  box-shadow: inset var(--px) 0 0 var(--filo); }
+/* aperto il testo, le righe trovate sono dentro: l'estratto sotto non serve piu' */
+.voce-conv > details[open] + .trovate-conv { display: none; }
+.riga-conv { margin: 0; overflow-wrap: anywhere; }
+.riga-avatar { color: var(--inchiostro-scena); }
+.chi-conv { color: var(--spento); }
+.riga-narratore { color: var(--spento); }
+.trascrizione mark, .trovate-conv mark { background: none; color: inherit; }
+/* il filo sotto e' uno sfondo di un pixel di gioco: un text-decoration cadrebbe a mezzo pixel e sfumerebbe */
+mark.parola-evidenziata { color: var(--parola-chiave); padding-bottom: var(--px);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% var(--px) no-repeat; }
+mark.parola-evidenziata.mai-chiesta { padding-bottom: calc(3 * var(--px));
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% var(--px) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 calc(100% - 2 * var(--px)) / 100% var(--px) no-repeat; }
+mark.cercata { background-color: var(--carta-2); box-shadow: 0 0 0 var(--px) var(--carta-2); }
+.parole-lasciate { margin: calc(3 * var(--px)) 0 0; }
+.riassunto-conv { margin: 0 0 calc(3 * var(--px)); }
+/* le parole chieste e le mai chieste: una riga nei font del gioco per ciascuna, in un blocco suo (non dentro un testo
+   in Lettura, regola 2), l'etichetta in Narrativa larga 96 e accanto l'elenco in Pergamena, che va a capo da se'.
+   Parole e sigilli in fila con stacchi di pixel di gioco: partono tutti da un pixel intero. Le virgole sono della
+   Pergamena; accanto ai sigilli (alti 12, un pixel di fondo sopra il testo) l'etichetta scende di un pixel */
+.parole-png > p { margin: 0 0 calc(2 * var(--px)); }
+.riga-parole { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(2 * var(--px)) calc(6 * var(--px));
+  margin: 0 0 calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.etichetta-parole { flex: none; min-width: calc(96 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.riga-parole:has(.tag) > .etichetta-parole { margin-top: var(--px); }
+.riga-parole > :not(.etichetta-parole) { flex: 1 1 calc(120 * var(--px)); min-width: 0; }
+.elenco-parole { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(4 * var(--px)); margin: 0; padding: 0; list-style: none; }
+.elenco-parole > li { margin: 0; }
+.elenco-parole.chieste > li:not(:last-child)::after { content: ","; }
+/* il sigillo da blocco: in linea starebbe nella riga di testo del suo elemento, a meta' (vertical-align: middle) */
+.parole-mai .tag { display: block; margin: 0; }
+.cerca-conv { display: block; margin: calc(3 * var(--px)) 0; }
+.cerca-conv input { width: calc(180 * var(--px)); max-width: 100%; }
+.pulsanti-conv { justify-content: flex-start; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   9. La scheda della compagnia (proposta 19; U6.Compagno in personaggi.js, anche sulla Mappa). In testa la vista del
+      personaggio del gioco (actor_view.cpp): 136x96 di pergamena 31 con lo smusso della vista del ritratto, il
+      ritratto a (0, 8), il nome centrato a y 0, le righe a x 80 ogni 8 pixel, i quattro pulsanti a y 80. Come la
+      vista dell'album ha il suo pixel --pv; resta pergamena anche a lume di candela (token della tavolozza, non ruoli)
+   --------------------------------------------------------------------------------------------------------------- */
+.scheda-compagno { width: min(640px, calc(100vw - 24px)); }
+.corpo-compagno { container-type: inline-size; }
+.corpo-compagno > h2:focus, .testo-compagno h2:focus { outline: none; }
+.testa-compagno { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)) calc(10 * var(--px));
+  margin: 0 0 calc(6 * var(--px)); }
+.attore { --pv: var(--px); position: relative; flex: none; width: calc(136 * var(--pv)); height: calc(96 * var(--pv));
+  margin: calc(3 * var(--pv)) var(--pv) var(--pv) calc(3 * var(--pv)); }
+@supports (width: round(down, 5px, 2px)) and (width: 1cqw) {
+  .attore { --pv: min(var(--px), max(var(--pixel-schermo, 1px), round(down, calc(100cqw / 140), var(--pixel-schermo, 1px)))); }
+}
+.vista-attore { position: absolute; inset: 0; background: var(--c31); color: var(--c48);
+  box-shadow: 0 0 0 var(--pv) var(--c00), calc(-1 * var(--pv)) calc(-1 * var(--pv)) 0 calc(2 * var(--pv)) var(--c14); }
+.ritratto-attore { position: absolute; left: 0; top: calc(8 * var(--pv)); display: block; width: calc(56 * var(--pv));
+  height: calc(64 * var(--pv)); image-rendering: pixelated; }
+.ritratto-attore.senza-ritratto { background: var(--c32);
+  box-shadow: inset 0 var(--pv) 0 var(--c3e), inset calc(-1 * var(--pv)) 0 0 var(--c3e),
+    inset 0 calc(-1 * var(--pv)) 0 var(--c39), inset var(--pv) 0 0 var(--c39); }
+/* il carattere del gioco ha la riga di 10: il glifo sta dal secondo pixel, quindi ogni riga parte un pixel prima */
+.nome-attore, .riga-attore { position: absolute; font: calc(8 * var(--pv))/calc(10 * var(--pv)) var(--f-pergamena); white-space: pre; }
+.nome-attore { left: calc(var(--nx, 0) * var(--pv)); top: calc(-1 * var(--pv)); }
+.riga-attore { left: calc(80 * var(--pv)); top: calc((var(--y) - 1) * var(--pv)); }
+.pf-attore[data-salute="veleno"] { color: var(--c6d); }
+.pf-attore[data-salute="critica"] { color: var(--c04); }
+.pulsante-attore { all: unset; position: absolute; left: calc(var(--x) * var(--pv)); top: calc(80 * var(--pv));
+  width: calc(16 * var(--pv)); height: calc(16 * var(--pv)); cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.pulsante-attore::first-letter { color: inherit; }
+.pulsante-attore .tessera { --px: var(--pv); display: block; }
+.pulsante-attore:focus-visible { outline: var(--pv) dashed var(--fuoco); outline-offset: 0; }
+.testo-compagno { flex: 1 1 calc(150 * var(--px)); min-width: 0; }
+.testo-compagno h2 { margin: 0 0 var(--px); overflow-wrap: anywhere; }
+.nota-motore { margin: calc(2 * var(--px)) 0 0; }
+.sezione-compagno { margin: 0 0 calc(6 * var(--px)); }
+.sezione-compagno:focus { outline: none; }
+.sezione-compagno > h3 { margin: 0 0 calc(2 * var(--px)); }
+.sezione-compagno p { margin: 0 0 calc(2 * var(--px)); }
+/* come le barre dell'album: il nome sopra, la barra e il conto sotto */
+.barra-compagno { display: grid; grid-template-columns: minmax(0, calc(160 * var(--px))) auto; grid-template-areas: "nome nome" "barra conto";
+  column-gap: calc(4 * var(--px)); row-gap: var(--px); align-items: start; margin: 0 0 calc(3 * var(--px)); }
+.barra-compagno .nome-barra { grid-area: nome; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.barra-compagno .barra-fiamma { grid-area: barra; margin-top: calc(2 * var(--px)); }
+.barra-compagno .numero { grid-area: conto; }
+.barra-compagno .barra-fiamma > span { width: calc(var(--pieno, 0) * 1%); width: round(down, calc(var(--pieno, 0) * 1%), var(--px)); }
+.barra-compagno .numero { color: var(--inchiostro); }
+.barra-compagno.salute-veleno .numero { color: var(--pf-veleno); }
+.barra-compagno.salute-critica .numero { color: var(--pf-critico); }
+.stati-compagno .bollo { margin-right: calc(2 * var(--px)); }
+.stati-compagno .stato-avvelenato { color: var(--pf-veleno); }
+.avviso-compagno { color: var(--pf-critico); }
+.riga-pesi { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); white-space: pre; }
+/* la bambola: il posto in Narrativa, gli oggetti con la tessera a 1x accanto */
+.bambola { list-style: none; margin: 0 0 calc(2 * var(--px)); padding: 0; display: grid; gap: var(--px); }
+.bambola > li { display: grid; grid-template-columns: calc(40 * var(--px)) minmax(0, 1fr); column-gap: calc(4 * var(--px)); align-items: start; }
+.bambola .posto { font: var(--corpo)/calc(16 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.oggetti-posto { display: flex; flex-wrap: wrap; gap: var(--px) calc(8 * var(--px)); min-width: 0;
+  font: var(--corpo)/calc(16 * var(--px)) var(--f-pergamena); }
+.oggetti-posto > .spento { line-height: calc(16 * var(--px)); }
+.oggetto-indossato { display: inline-flex; align-items: flex-start; gap: calc(3 * var(--px)); }
+.tessera-oggetto { display: block; flex: none; width: calc(16 * var(--px)); height: calc(16 * var(--px)); image-rendering: pixelated; }
+.tessera-oggetto.vuota { box-shadow: inset 0 0 0 var(--px) var(--filo); }
+.reagenti-compagno { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--px) calc(10 * var(--px)); }
+.reagenti-compagno > li { display: inline-flex; align-items: flex-start; gap: calc(3 * var(--px));
+  font: var(--corpo)/calc(16 * var(--px)) var(--f-pergamena); }
+.reagenti-compagno .numero { line-height: calc(16 * var(--px)); }
+.azioni-compagno { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(4 * var(--px)) calc(8 * var(--px)); margin: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   6. Il telefono: il bosco piu' basso (dal tetto del carro alle ruote), la ricerca larga, le barre in colonne strette
+   --------------------------------------------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .bosco { --scena-da: 40; --scena-alto: 120; }
+  .scelta-partita { flex: 1 1 100%; }
+  /* la scheda larga quanto lo schermo, meno quattro px per parte: la vista ci entra al pixel di gioco pieno */
+  .scheda-personaggio { width: calc(100vw - 8px); max-width: calc(100vw - 8px); }   /* il browser la terrebbe a 100% - 2em */
+  .scelta-partita select { flex: 1 1 auto; }
+  .cerca-album, .cerca-album input { width: 100%; }
+  /* le barre dei gruppi e delle citta' in due colonne strette, se entrano */
+  .barre-gruppi, .barre-citta { grid-template-columns: repeat(auto-fill, calc(80 * var(--px))); }
+  /* il testo sotto la vista, largo quanto la scheda (con flex-direction: column prenderebbe la larghezza del suo
+     contenuto piu' largo, e usciva dal dialogo) */
+  .scheda-testo { flex-basis: 100%; }
+  /* nella colonna stretta dell'agenda (la scala 3x) «sulla Mappa» puo' andare a capo, invece di uscire dalla scheda */
+  .mostra-mappa { white-space: normal; }
+  /* la scheda della compagnia larga quanto lo schermo, come quella dei personaggi; il testo sotto la vista */
+  .scheda-compagno { width: calc(100vw - 8px); max-width: calc(100vw - 8px); }
+  .testo-compagno { flex-basis: 100%; }
+  .barra-compagno { grid-template-columns: minmax(0, 1fr) auto; }
+  .cerca-conv input { width: 100%; }
+  .scelta-png-conv select { max-width: 100%; }
+}
+
+@media print {
+  .bosco, .comandi-album, .livello-spoiler, .scelta-vista, .compagnia-adesso { display: none; }
+  .vista { box-shadow: 0 0 0 var(--pv, var(--px)) #000000; }   /* 00 */
+}

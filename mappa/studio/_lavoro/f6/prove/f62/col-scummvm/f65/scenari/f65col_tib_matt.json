@@ -1,0 +1,8 @@
+{
+ "descrizione": "Tiberius (mod della F6.5) in bottega alle 10, accanto all'Avatar; Anya 0x03 (conosciuta e la promessa): la parola «matt» deve portare a L100 e accendere il bit 2 di Anya, come nella F6.1",
+ "per": ["collaudo ScummVM F6.5: regressione F6.1 sul Tiberius della F6.5 (A026, L100)"],
+ "ora": "10:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Anya": "0x03"},
+ "png": [{"attore": "Tiberius", "vicino": [1, 0], "lavoro": 144}]
+}

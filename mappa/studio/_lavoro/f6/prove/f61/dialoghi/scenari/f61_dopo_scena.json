@@ -1,0 +1,16 @@
+{
+ "descrizione": "F6.1, il giorno dopo la scena di Matt: alle 10 alla Taverna del Cinghiale Blu, Matt ha sentito (0x03), Anya ha ringraziato ma la torta e' rimasta da parte (0x1f), Ariana accanto alla compagnia",
+ "per": [
+  "F6.1 (PROGETTO_F6.md par. 3.1): Matt che ringrazia a gesti, la torta tenuta da parte (A015 L235), Ariana dopo la scena (A013 L250), di giorno, nei due motori"
+ ],
+ "note": "Di giorno perche' in ScummVM, di sera, la cucina della taverna e' buia e Matt non si trova col cursore. Anya 0x1f: conosciuta, promessa, Tiberius, Kenneth, ringraziamento fatto (bit 4) senza la torta (bit 5 spento), come quando l'Avatar non poteva portarla. Matt 0x03 (la scena, D7). Ariana 0x13 (conosciuta, coraggio, la promessa dell'originale) accanto all'Avatar col lavoro delle 10 (146, prima voce dell'agenda: ScummVM la lascia dove sta).",
+ "ora": "10:00",
+ "compagnia": {"pos": [381, 406, 0], "formazione": [[0, 0], [1, 0], [1, 1], [0, 1]]},
+ "flag": {"Anya": "0x1f", "Ariana": "0x13", "Matt": "0x03", "Kenneth": "0x01"},
+ "png": [
+  {"attore": "Anya"},
+  {"attore": "Matt"},
+  {"attore": "Ariana", "vicino": [-1, 1]}
+ ],
+ "prova": {"schermate": []}
+}

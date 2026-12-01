@@ -1,0 +1,161 @@
+; Quenton - CONVERSE.A elemento 91, NPC 91
+; F3: il fantasma parla dopo Seance e rivela il suo assassino (quest originale incompiuta).
+;   flag 7 di Quenton: Seance lanciato (lo imposta ScummVM; qui anche dal dialogo, con
+;                      incantesimo 58/72 e reagenti nel gruppo)
+;   flag 6 di Quenton: verita' rivelata (abilita l'accusa in A090_Michael)
+;   flag 5 di Quenton: pace trovata, karma gia' assegnato
+;   flag 5 di Michael: Michael affrontato
+    SIDENT 91 "Quenton"
+    SLOOK "a vaporous form hovering before you."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L100
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "A shiver runs up your spine as you feel a chilling draft...\n"
+    ELSE
+    TEXT "The form is that of a man."
+    WAIT
+    TEXT "\n\nHis mouth moves, yet no words can be heard...\n"
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+L000:
+    ASK
+    KEYWORDS "sean,kal"
+    ANSWER
+    JUMP L090
+    KEYWORDS "murd,kill,die,dead"
+    ANSWER
+    TEXT "You speak the word and the spectre responds by pointing a boney hand to his @eye.\n"
+    JUMP L000
+    KEYWORDS "eye"
+    ANSWER
+    TEXT "A wind from behind blows your hair, covering your eyes.\n"
+    JUMP L000
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "A whirlpool of leaves, twigs and stones whips up around you."
+    WAIT
+    TEXT "\n\nYour clothing is yanked by the strong wind forcing you to grip it tightly in your hands.\n"
+    JUMP L000
+    KEYWORDS "marn"
+    ANSWER
+    TEXT "A cool breeze blows through your hair."
+    WAIT
+    TEXT "\n\nYou suddenly smell the scent of a storm approaching.\n"
+    JUMP L000
+    KEYWORDS "how"
+    ANSWER
+    TEXT "The ghostly image shimmers for a moment and then he points a boney finger to his neck.\n"
+    JUMP L000
+    KEYWORDS "who"
+    ANSWER
+    TEXT "The spectre's arm thrusts out, pointing to the @sea.\n"
+    JUMP L000
+    KEYWORDS "sea"
+    ANSWER
+    TEXT "The spectre's arm thrusts again, this time."
+    WAIT
+    TEXT "\n\nThis time you see it points towards the pier.\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "A strong breeze suddenly assaults you with twigs and leaves.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "You hear no answer save the rustle of the leaves on the ground around you.\n"
+    ENDANSWER
+    JUMP L000
+; --- Seance lanciato dal dialogo: servono l'incantesimo e i cinque reagenti --------------
+L090:
+    IF d3:58 d3:72 OBJINPARTY d4:32769 EQ EVAL
+    TEXT "You know no spell that would let the dead speak.\n"
+    JUMP L000
+    ENDIF
+    IF d3:66 d3:0 OBJINPARTY d4:32769 EQ d3:69 d3:0 OBJINPARTY d4:32769 EQ LOR d3:70 d3:0 OBJINPARTY d4:32769 EQ LOR d3:71 d3:0 OBJINPARTY d4:32769 EQ LOR d3:72 d3:0 OBJINPARTY d4:32769 EQ LOR EVAL
+    TEXT "The Seance spell needs blood moss, mandrake root, nightshade, spider silk and sulfurous ash, and you lack some of them.\n"
+    JUMP L000
+    ENDIF
+    DELETE d3:66 d3:0 OBJINPARTY EVAL d3:66 EVAL d3:0 EVAL d3:1 EVAL
+    DELETE d3:69 d3:0 OBJINPARTY EVAL d3:69 EVAL d3:0 EVAL d3:1 EVAL
+    DELETE d3:70 d3:0 OBJINPARTY EVAL d3:70 EVAL d3:0 EVAL d3:1 EVAL
+    DELETE d3:71 d3:0 OBJINPARTY EVAL d3:71 EVAL d3:0 EVAL d3:1 EVAL
+    DELETE d3:72 d3:0 OBJINPARTY EVAL d3:72 EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "You scatter the reagents and intone the words of power: \"Kal Mani Corp!\""
+    WAIT
+    TEXT "\n\n"
+    SETF d3:235 EVAL d3:7 EVAL
+; --- il fantasma parla ---------------------------------------------------------------------
+L100:
+    IF d3:235 d3:6 FLAG EVAL
+    JUMP L110
+    ENDIF
+    TEXT "The vaporous form grows solid, and for the first time you hear a voice, faint as wind over water."
+    WAIT
+    TEXT "\n\n\"At last... one who can hear me. I am Quenton, who fished these waters.\""
+    WAIT
+    TEXT "\n\n\"My daughter @Marney was sick, and her medicine cost more than my nets could earn. I borrowed the gold from @Michael.\""
+    WAIT
+    TEXT "\n\n\"I could not repay him. One night, by the well, he took his payment with a knife across my throat.\""
+    WAIT
+    TEXT "\n\n\"Then he let the town believe the @gargoyles had done it. @Stivius swore to it, and no one looked further.\""
+    WAIT
+    TEXT "\n\n\"Now he circles my daughter like a gull over a catch. Stop him, Avatar. Keep Marney safe, and let me rest.\"\n"
+    SETF d3:235 EVAL d3:6 EVAL
+    JUMP L120
+L110:
+    IF d3:90 d3:5 FLAG EVAL
+    JUMP L115
+    ENDIF
+    TEXT "The ghost of Quenton regards you with hollow eyes. \"Hast thou faced my murderer yet?\"\n"
+    JUMP L120
+L115:
+    IF d3:235 d3:5 FLAG EVAL
+    TEXT "The ghost of Quenton nods to you, calm at last. \"Go well, Avatar. I have found my peace.\"\n"
+    JUMP L120
+    ENDIF
+    TEXT "The ghost of Quenton stands straighter, and something like a smile crosses his face."
+    WAIT
+    TEXT "\n\n\"Thou hast faced Michael. Whatever comes of it, the truth is spoken now, and I can rest.\""
+    WAIT
+    TEXT "\n\n\"Thank thee, Avatar. Watch over my Marney.\"\n"
+    SETF d3:235 EVAL d3:5 EVAL
+    ADDKARMA d3:10 EVAL
+L120:
+    ASK
+    KEYWORDS "mich,murd,kill,knif"
+    ANSWER
+    TEXT "\"Michael. He carries the same knife still. Confront him with what I have told thee, and he will show thee what he is.\"\n"
+    JUMP L120
+    KEYWORDS "marn,daug"
+    ANSWER
+    TEXT "\"She has Yorl and Gideon to watch over her, but Michael is patient. Tell her... tell her I am sorry.\"\n"
+    JUMP L120
+    KEYWORDS "rune,spir"
+    ANSWER
+    TEXT "\"The Rune of Spirituality was in my care. Ask Marney for the poem her mother wrote; it tells where the rune lies.\"\n"
+    JUMP L120
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"No gargoyle. Only a man, and his debt.\"\n"
+    JUMP L120
+    KEYWORDS "stiv"
+    ANSWER
+    TEXT "\"He saw nothing. He never sees anything past the bottom of his cup.\"\n"
+    JUMP L120
+    KEYWORDS "yorl,gide"
+    ANSWER
+    TEXT "\"Good friends, both. They searched for gargoyles because they could not believe it of a neighbour.\"\n"
+    JUMP L120
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "The voice fades into the rustle of the leaves.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"The dead know little of such things.\"\n"
+    ENDANSWER
+    JUMP L120

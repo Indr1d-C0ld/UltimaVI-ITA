@@ -1,0 +1,258 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/app.js	2026-10-09 04:50:38.002835340 +0200
++++ web/assets/app.js	2026-10-09 21:49:12.125372360 +0200
+@@ -10,7 +10,9 @@
+    segnaposto nel DOM); l'Avatar dal vivo con la sua tessera o quella del veicolo, sopra le etichette dei luoghi. Le
+    coordinate come il sestante (con W per l'ovest), e quelle da scrivere nella sfera di cristallo. Sotto circa 1024 px
+    la colonna e' un cassetto in basso. Usa i moduli delle proposte della F5.4 se ci sono: U6.Lune, U6.Sfera,
+-   U6.Sestante, U6.Esplorata, U6.Provviste. */
++   U6.Sestante, U6.Esplorata, U6.Provviste.
++   F6.6 (PROGETTO_F6.md §3.8, D35 a): lo strato «Botteghe» del rotolo «Mostra», spento di serie: le insegne aperte o
++   chiuse all'ora della carta (U6.Botteghe di comune.js, «le botteghe» qui sotto). */
+ (function () {
+   'use strict';
+ 
+@@ -32,9 +34,10 @@
+     personaggi: [1721, 1545, 1785], trama: [607, 603], leggibili: [690], tesori: [619], armi: [554], magia: [936, 596],
+     luoghi_ogg: [630], cibo: [656], uova: [1256, 364], altro: [752, 623]
+   };
+-  var ACCESI_DI_SERIE = { luoghi: true, personaggi: true, trama: true, leggibili: true, tesori: false, armi: false,
+-    magia: false, luoghi_ogg: true, cibo: false, uova: false, altro: false, note: true, disegni: true,
++  var ACCESI_DI_SERIE = { luoghi: true, personaggi: true, botteghe: false, trama: true, leggibili: true, tesori: false,
++    armi: false, magia: false, luoghi_ogg: true, cibo: false, uova: false, altro: false, note: true, disegni: true,
+     calore: false, via: false, esplorata: false };   // gli ultimi tre sono gli strati dalla cronaca (F5.2, F5.4)
++  var ZOOM_INSEGNE = 4;   // le botteghe (F6.6): fino allo zoom 3 un pallino, da qui l'insegna
+   var CONTORNO = '#000000';   // 00, il contorno della via e degli sprite
+   var ORO = '#ffcb14';        // 36, l'anello dell'Avatar dal vivo
+   var ZOOM_OGGETTI = 4, ZOOM_SPRITE = 5, ZOOM_CORNICI = 6;
+@@ -294,6 +297,7 @@
+     else mappa.fitBounds(b);
+     nascondiSotto();
+     costruisciLuoghi();
++    rifaiBotteghe();
+     rifaiPng();
+     ridisegnaStrati(false, true);
+     mostraStrati();
+@@ -450,7 +454,7 @@
+   function dopoOra() {
+     testoOra();
+     var f = firmaOra();
+-    if (f !== oraDisegnata) { oraDisegnata = f; rifaiPng(); cieloScelto(); rifaiRicerca(); }
++    if (f !== oraDisegnata) { oraDisegnata = f; rifaiPng(); rifaiBotteghe(); cieloScelto(); rifaiRicerca(); }
+   }
+ 
+   // la casella e' sotto il velo della mappa esplorata (proposta 4): li' non si disegnano luoghi, personaggi e oggetti
+@@ -480,6 +484,133 @@
+     });
+   }
+ 
++  // --- le botteghe (F6.6, PROGETTO_F6.md §3.8, D35 a; D38 a per lo spoiler) -----------------------------------------
++  // Lo strato «Botteghe» del rotolo «Mostra», spento di serie come armi e tesori. Un segno per bottega di
++  // dati/botteghe.json: l'insegna (U6.Botteghe.tesseraHtml: la tessera della sua merce, da icone.png o dal foglio degli
++  // sprite) appesa sopra il posto del banco all'ora della carta, cioe' nel momento delle agende (quandoCarta: l'ora, il
++  // giorno della settimana dello stato o quello chiesto, la regola del motore dello stato). Aperta: l'insegna piena,
++  // dove sta il bottegaio; chiusa: sotto il retino della carta, nel posto del banco in cui riapre, e il popup dice
++  // quando («apre alle 8»); Dr Cat con Taynith vicina e' chiuso «secondo l'agenda» (U6.Agenda.compagnia). Fino allo
++  // zoom 3 un pallino, verde aperta e grigio chiusa (e il popup lo dice a parole). Lo spoiler come nel libro del
++  // Manuale: con «Nessuno» chi non si e' incontrato ha l'insegna senza il nome; le botteghe 'nascoste' non ci sono; il
++  // velo della mappa esplorata le copre come i luoghi. I dati arrivano la prima volta che lo strato si accende; la
++  // partita (api.php?azione=personaggi: chi si e' incontrato, i passi) si rilegge al piu' una volta al minuto
++  var stratoBotteghe = L.layerGroup();
++  var bott = { dati: null, ctx: U6.Botteghe.contesto(null), promessa: null, partita: null, letta: 0, firma: '', conosciuti: '' };
++  function caricaBotteghe() {
++    if (!bott.promessa) {
++      bott.promessa = json('botteghe').then(function (d) { bott.dati = d && Array.isArray(d.botteghe) ? d : { botteghe: [] }; },
++        function () { bott.dati = { botteghe: [] }; });
++    }
++    if (Date.now() - bott.letta > 60000) {
++      bott.letta = Date.now();
++      bott.partita = api('personaggi').then(function (r) {
++        var prima = bott.ctx;
++        bott.ctx = U6.Botteghe.contesto(r && !r.errore && Array.isArray(r.partite) ? r : null);
++        if (prima.partita !== bott.ctx.partita || JSON.stringify(r && r.conosciuti) !== bott.conosciuti) bott.firma = '';
++        bott.conosciuti = JSON.stringify(r && r.conosciuti);
++      }, function () { /* resta la partita di prima */ });
++    }
++    return Promise.all([bott.promessa, bott.partita, U6.spoilerPronto()]);
++  }
++  function livelloSpoiler() { var v = +U6.spoiler(); return v === 0 || v === 2 ? v : 1; }
++  function trovaPersonaggio(n) { return perNumero[n]; }
++  function spriteBotteghe() {
++    return { tessera: SPRITE.tessera, foglio: SPRITE.foglio, lato: SPRITE.lato, largo: fogli.sprite ? fogli.sprite.naturalWidth : 256 };
++  }
++  // il lato del segno dell'insegna in px CSS (la mezza tessera con un pixel di pergamena e il filo nero), misurato
++  var latoInsegna = { px: 0, lato: 0 };
++  function misuraInsegna() {
++    if (latoInsegna.px === U6.pixel() && latoInsegna.lato) return latoInsegna.lato;
++    var prova = document.createElement('div');
++    prova.className = 'segno-bottega';
++    prova.style.cssText = 'position:absolute;visibility:hidden';
++    prova.innerHTML = U6.tesseraHtml(608, 0.5);
++    document.body.appendChild(prova);
++    latoInsegna = { px: U6.pixel(), lato: prova.getBoundingClientRect().width };
++    document.body.removeChild(prova);
++    return latoInsegna.lato;
++  }
++  // l'insegna appesa sopra la casella del banco: il suo lato basso sul lato alto della casella, centrata, al pixel dello
++  // schermo; fino allo zoom 3 il pallino sulla casella
++  function iconaBottega(s, z) {
++    var chiusa = !!(s.a && !s.a.aperta);
++    if (z < ZOOM_INSEGNE) {
++      return L.divIcon(L.extend({ className: 'segno-bottega-pallino', html: '<span class="pallino" data-colore="' +
++        (chiusa ? 'bottega-chiusa' : 'bottega') + '" aria-hidden="true"></span>' }, ancora(7 * U6.pixel())));
++    }
++    var lato = misuraInsegna(), ps = 1 / densita(), cella = Math.pow(2, z) / 4;
++    return L.divIcon({ className: 'segno-bottega' + (chiusa ? ' chiusa' : ''), iconSize: [lato, lato],
++      iconAnchor: [Math.round(lato / 2 / ps) * ps, Math.round((lato + cella / 2) / ps) * ps],
++      html: U6.Botteghe.tesseraHtml(s.b, bott.dati, 0.5, spriteBotteghe()) });
++  }
++  // lo stato della bottega a parole, all'ora della carta: «Alle 03:00: chiusa, apre alle 8.»
++  function testoBottega(b, a, q, l) {
++    var p = perNumero[b.png], giorno = q.regola === 'dos' && U6.Botteghe.colGiorno(b, p, trovaPersonaggio);
++    // il bottegaio che nel DOS puo' non arrivare lo dice il popup a parte, con dove puo' essere ancora
++    var t = !a ? 'l\'ora non si sa' : U6.Botteghe.testoStato(L.extend({}, a, { nonArriva: null }), q,
++      !!a.compagnia && !(bott.ctx.noto(a.compagnia.con) || l === 2));
++    return 'Alle ' + String(q.ora).padStart(2, '0') + ':00' + (giorno ? ' del ' + q.settimana + 'º giorno della settimana' : '') +
++      (seguoGioco() ? ' (l\'ora del gioco)' : '') + ': ' + t + '.';
++  }
++  // il popup: chi, l'insegna e la citta', aperta o chiusa e quando cambia, le ore al banco, le prime voci del listino,
++  // il listino completo nel Manuale e la scheda nell'album
++  var VOCI_POPUP = 4;
++  function popupBottega(b) {
++    var q = quandoCarta(oraCorrente()), l = livelloSpoiler(), vista = U6.Botteghe.vista(b, l, bott.ctx.noto, bott.ctx.fatto);
++    var p = perNumero[b.png] || null, a = U6.Botteghe.adesso(b, p, q, trovaPersonaggio, stato), ins = U6.Botteghe.insegna(b, bott.dati);
++    var d = a && a.dove || U6.Botteghe.posto(b, p, null) || { x: 0, y: 0, z: livello };
++    var h = '<h3>' + esc(vista === 'anonima' ? '???' : b.nome) + '</h3><div>' +
++      esc((vista !== 'anonima' && b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + ' · ' + b.citta) + '</div>';
++    if (vista === 'anonima') {
++      return h + '<div>' + esc(testoBottega(b, a, q, l)) + '</div><div><small>Non l\'hai ancora incontrato: il listino si vede quando lo conosci ' +
++        '(livello di spoiler «Nessuno»).</small></div>' + rigaPosizione(d.x, d.y, d.z);
++    }
++    h += '<div>' + esc(testoBottega(b, a, q, l)) + '</div>';
++    if (a && a.nonArriva) h += '<div><small>' + esc(maiuscola(U6.Agenda.testoNonArriva(b.nome, 'a ' + a.nonArriva.x + ', ' + a.nonArriva.y))) + '.</small></div>';
++    if (a) h += '<div><small>Al banco ' + esc(U6.Botteghe.testoOre(a.settimana)) + '.</small></div>';
++    if (a && p && U6.Agenda.conGiorno(p.agenda)) h += '<div><small>' + esc(U6.Agenda.spiega(q)) + '</small></div>';
++    var v = U6.Botteghe.voci(b, l, bott.ctx.fatto), prime = v.voci.slice(0, VOCI_POPUP), altre = v.voci.length - prime.length + v.nascoste;
++    if (prime.length) {
++      h += '<ul class="listino-popup">' + prime.map(function (x) {
++        var cifra = x.modo === 'nome' ? '—' : U6.Botteghe.cifra(x.v), n = /^\d+$/.test(cifra) ? U6.Botteghe.monete(cifra) : cifra;
++        return '<li>' + esc(U6.Botteghe.cosa(x.v)) + ': ' + esc(x.v.tipo === 'compra' ? 'la compra a ' + n : n) + '</li>';
++      }).join('') + '</ul>';
++    }
++    if (altre > 0) h += '<div><small>' + (altre === 1 ? 'E un\'altra voce.' : 'E altre ' + altre + ' voci.') + '</small></div>';
++    h += '<p><a href="manuale.php#n' + b.png + '">Il listino nel Manuale</a> · <a href="personaggi.php#png=' + b.png + '">Nell\'album dei personaggi</a></p>';
++    return h + rigaPosizione(d.x, d.y, d.z);
++  }
++  // le insegne del livello all'ora della carta; si rifanno solo se cambia qualcosa (ora, giorno, regola, livello, zoom
++  // piccolo o grande, pixel di gioco, spoiler, velo, partita)
++  function rifaiBotteghe() {
++    if (!accesi.botteghe) {
++      if (bott.firma) { stratoBotteghe.clearLayers(); bott.firma = ''; }
++      return;
++    }
++    if (!bott.dati) { caricaBotteghe().then(rifaiBotteghe); return; }
++    var q = quandoCarta(oraCorrente()), l = livelloSpoiler(), z = mappa.getZoom(), segni = [];
++    bott.dati.botteghe.forEach(function (b) {
++      var vista = U6.Botteghe.vista(b, l, bott.ctx.noto, bott.ctx.fatto);
++      if (vista === 'nascosta') return;
++      var p = perNumero[b.png] || null, a = U6.Botteghe.adesso(b, p, q, trovaPersonaggio, stato), d = a ? a.dove : U6.Botteghe.posto(b, p, null);
++      if (!d || d.z !== livello || velato(d.x, d.y)) return;
++      segni.push({ b: b, vista: vista, a: a, d: d });
++    });
++    var firma = [livello, z < ZOOM_INSEGNE ? 'p' : 'i' + z, U6.pixel(), densita(), l, q.ora, q.settimana, q.regola, bott.ctx.partita].join('|') + '|' +
++      segni.map(function (s) { return s.b.png + ':' + s.vista + ':' + (s.a && s.a.aperta ? 1 : 0) + ':' + s.d.x + ',' + s.d.y; }).join(',');
++    if (firma === bott.firma) return;
++    bott.firma = firma;
++    stratoBotteghe.clearLayers();
++    segni.forEach(function (s) {
++      var nome = s.vista === 'anonima' ? '???' : s.b.nome, chiusa = s.a && !s.a.aperta;
++      L.marker(ll(s.d.x, s.d.y), { icon: iconaBottega(s, z), keyboard: false, zIndexOffset: -500,
++        title: nome + ' · ' + U6.Botteghe.insegna(s.b, bott.dati).nome + (s.a ? (chiusa ? ' · chiusa' : ' · aperta') : '') })
++        .bindPopup(function () { return popupBottega(s.b); })
++        .addTo(stratoBotteghe);
++    });
++  }
++
+   // --- i personaggi all'ora corrente: un GridLayer di canvas nel piano 'png' ------------------------------------------
+   // Fino allo zoom 4 un pallino (0f col nome, a9 senza), dal 5 lo sprite rivolto in basso col contorno 00 di un pixel
+   // della tessera (decisioni 5 e 7); gli attori di piu' tessere (draghi, cavalli) interi, coi loro pezzi. Da vicino
+@@ -682,7 +813,7 @@
+     var z = mappa.getZoom();
+     mappa.getContainer().classList.toggle('etichette-nascoste', z < 3);
+     [[stratoLuoghi, accesi.luoghi], [stratoPng, accesi.personaggi], [stratoOggetti, oggettiAccesi()],
+-      [stratoNote, accesi.note]].forEach(function (s) {
++      [stratoNote, accesi.note], [stratoBotteghe, accesi.botteghe]].forEach(function (s) {
+       if (s[1] && !mappa.hasLayer(s[0])) mappa.addLayer(s[0]);
+       if (!s[1] && mappa.hasLayer(s[0])) mappa.removeLayer(s[0]);
+     });
+@@ -692,6 +823,7 @@
+   // tornano
+   function dopoVelo() {
+     costruisciLuoghi();
++    rifaiBotteghe();
+     ridisegnaStrati(true, true);
+     nascondiSotto();
+   }
+@@ -781,24 +913,31 @@
+     if (k === 'note') return '<span class="segno-legenda senza-cornice"><span class="rombo-nota"></span></span>';
+     if (k === 'disegni') return '<span class="segno-legenda senza-cornice">' + htmlTessera([689], 1) + '</span>';
+     if (k === 'luoghi') return '<span class="segno-legenda senza-cornice solo-pallino"><span class="pallino" data-colore="luoghi"></span></span>';
++    if (k === 'botteghe') return '<span class="segno-legenda senza-cornice">' + htmlTessera([608], 1) + '</span>';
+     var cornice = k !== 'personaggi';
+     return '<span class="segno-legenda' + (cornice ? '' : ' senza-cornice') + '"' + (cornice ? ' style="--colore:' + (COLORI_CAT[k] || COLORI_CAT.altro) + '"' : '') +
+       '>' + htmlTessera(TESSERE_CAT[k] || [623], 1) + '</span>';
+   }
+   function pannelloStrati() {
+-    var voci = [['luoghi', 'Luoghi'], ['personaggi', 'Personaggi']].concat(dati.categorie).concat([['note', 'Le mie note'], ['disegni', 'I miei disegni']]);
++    var voci = [['luoghi', 'Luoghi'], ['personaggi', 'Personaggi'], ['botteghe', 'Botteghe']].concat(dati.categorie)
++      .concat([['note', 'Le mie note'], ['disegni', 'I miei disegni']]);
+     el('strati').innerHTML = voci.map(function (v) {
+-      return '<label class="interruttore"><input type="checkbox" data-strato="' + v[0] + '"' + (accesi[v[0]] ? ' checked' : '') + '>' +
+-        segnoLegenda(v[0]) + '<span class="nome-voce">' + esc(v[1]) + '</span></label>';
++      return '<label class="interruttore"><input type="checkbox" data-strato="' + v[0] + '"' + (accesi[v[0]] ? ' checked' : '') +
++        (v[0] === 'botteghe' ? ' aria-describedby="nota-botteghe"' : '') + '>' + segnoLegenda(v[0]) + '<span class="nome-voce">' + esc(v[1]) + '</span></label>' +
++        // F6.6: le botteghe, che cosa dice il segno (sotto la voce, a strato acceso)
++        (v[0] === 'botteghe' ? '<p id="nota-botteghe" class="nota-grigia opzioni-strato"' + (accesi.botteghe ? '' : ' hidden') + '>All\'ora della carta, ' +
++          'aperte con l\'insegna piena e chiuse sotto il retino (da lontano un pallino verde o grigio). Un clic: quando aprono, e il listino.</p>' : '');
+     }).join('');
+     el('strati').addEventListener('change', function (e) {
+       var k = e.target.dataset.strato;
+       if (!k) return;
+       accesi[k] = e.target.checked;
+       scrivi('accesi', accesi);
++      if (k === 'botteghe') el('nota-botteghe').hidden = !e.target.checked;
+       nascondiSotto();
+       mostraStrati();
+       ridisegnaStrati(false, true);
++      rifaiBotteghe();
+     });
+   }
+ 
+@@ -1213,6 +1352,8 @@
+     dopoOra();
+     aggiornaVivo();
+     aggiornaModuli();
++    // le botteghe: chi si e' incontrato e i passi della partita si rileggono al piu' una volta al minuto
++    if (accesi.botteghe && bott.dati && Date.now() - bott.letta > 60000) caricaBotteghe().then(rifaiBotteghe);
+   }
+   document.addEventListener('u6:vivo', function (e) { if (!el('vivo').checked) mostraStato(e.detail); });
+   // un membro sulla carta: il livello e la vista su di lui (e, nel cassetto, il cassetto chiuso)
+@@ -2367,6 +2508,7 @@
+   mappa.on('zoomend', function () {
+     var z = mappa.getZoom();
+     mostraStrati();
++    rifaiBotteghe();
+     if (zoomPrima === null || pixelVivo(z) !== pixelVivo(zoomPrima) || (z >= ZOOM_CORNICI) !== (zoomPrima >= ZOOM_CORNICI)) aggiornaVivo();
+     zoomPrima = z;
+   });
+@@ -2540,8 +2682,11 @@
+       adattaColonna();
+       mappa.invalidateSize(); marginiPopup(); costruisciLuoghi(); disegnaNote(); cursoreAnkh(); misuraCassetto(); misuraRotolo();
+       disegnaCompagnia(); ridisegnaStrati(true, true, true); aggiornaVivo(true);
++      bott.firma = ''; rifaiBotteghe();
+     });
+   });
++  // F6.6: lo spoiler cambia che cosa si vede delle botteghe
++  document.addEventListener('u6:spoiler', rifaiBotteghe);
+   window.addEventListener('resize', function () { adattaColonna(); cursoreAnkh(); });
+   el('vivo').checked = leggi('vivo', false);
+   el('segui').checked = leggi('segui', false);

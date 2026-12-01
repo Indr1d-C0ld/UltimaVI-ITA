@@ -1,0 +1,55 @@
+mod/converse/B075_Weaponsmith.u6s: Weaponsmith (PNG 174) - modificato, 4778 byte di listato
+mondi provati (28, 0.2 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 0 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 0 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 0 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 0 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 0 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 0 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 0 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 174:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_2/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 174:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_3/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 174:3, karma 75, lavoro 144 (lavora); 0 stati
+  bit_172_1/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1, karma 75, lavoro 144 (lavora); 0 stati
+  gargoyle/144   compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 8 stati
+  dopo1          con i bit di gargoyle/144 dopo --risposte boom,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 174:0+2, karma 75, lavoro 144 (lavora); 3 stati
+  dopo2          con i bit di gargoyle/144 dopo --risposte zu,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 174:0+3, karma 75, lavoro 144 (lavora); 3 stati
+  dopo3          con i bit di gargoyle/144 dopo --risposte boom,y, piu' il bit 1 di Goodscrafter (172): compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1,174:0+2, karma 75, lavoro 144 (lavora); 3 stati
+  dopo4          con i bit di gargoyle/144 dopo --risposte zu,y, piu' il bit 1 di Goodscrafter (172): compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1,174:0+3, karma 75, lavoro 144 (lavora); 3 stati
+  dopo5          con i bit di dopo3 dopo --risposte zu,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1,174:0+2+3, karma 75, lavoro 144 (lavora); 1 stati
+
+Oggetti e oro dati
+  riga  217  boomerang (49) x 1 a Avatar
+             gargoyle/144, dopo2, dopo4; es. --risposte boom,y
+  riga  261  Zu Ylem (91) x 1 a Avatar
+             gargoyle/144, dopo1, dopo3; es. --risposte zu,y
+
+Bit di dialogo
+  riga   35  SETF Weaponsmith (174) bit 0
+             gargoyle/144; es. --risposte (subito)
+  riga  218  SETF Weaponsmith (174) bit 2
+             gargoyle/144, dopo2, dopo4; es. --risposte boom,y
+  riga  262  SETF Weaponsmith (174) bit 3
+             gargoyle/144, dopo1, dopo3; es. --risposte zu,y
+
+Lavoro cambiato
+  riga   24  WORKTYPE Weaponsmith -> 153
+             tutti i mondi tranne gargoyle/144, dopo1, dopo2, dopo3, dopo4, dopo5; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 18-18  "The False Prophet!" the gargoyle screams. "Guards! Guards!"
+  righe 199-200  "To ask you to see me at my shop!"
+  righe 208-209  ."
+  righe 220-229  As you take the boomerang, Shamino speaks.
+  righe 241-242  "To ask that you see me at my shop!"

@@ -1,0 +1,18 @@
+Albero pulito: git archive v2.9.0 + git apply tools/scummvm-it.patch (sha1 de9433634ac7), 9/10/2026
+configure: configure exit 0
+make -j6: make exit 0; file compilati: 860
+avvisi:
+backends/imgui/imgui_widgets.cpp:2102:78: warning: cast from type ‘const char* const*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+backends/imgui/imgui_widgets.cpp:2116:79: warning: cast from type ‘const char*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+backends/imgui/imgui_widgets.cpp:5222:45: warning: cast from type ‘const char*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+backends/imgui/imgui_widgets.cpp:7124:26: warning: cast from type ‘const char*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+backends/imgui/imgui_widgets.cpp:8250:80: warning: cast from type ‘const char* const*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+graphics/macgui/macwindowborder.cpp:138:24: warning: ‘offsets.Graphics::BorderOffsets::upperScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+graphics/macgui/macwindowborder.cpp:138:24: warning: ‘offsets.Graphics::BorderOffsets::lowerScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+graphics/managed_surface.cpp:44:17: warning: ‘Graphics::ManagedSurface& Graphics::ManagedSurface::operator=(const Graphics::ManagedSurface&)’ is deprecated: Use copyFrom() or a move constructor instead [-Wdeprecated-declarations]
+common/formats/prodos.cpp:34:16: warning: ‘char* strncpy(char*, const char*, size_t)’ specified bound 16 equals destination size [-Wstringop-truncation]
+
+binario prima (stesso albero, i 4 file di prima_f65/scummvm.diff): make exit 0, 69 file, avvisi 0
+f23e99d4b769785a59d049d2538e81dc6779ae06  scummvm_dopo
+edd2c2fc640489112340a1ad5b0351765516653c  scummvm_prima
+5a5cd6a77867c25dc6c294bbfee1889038deb3c9  scummvm_pulito

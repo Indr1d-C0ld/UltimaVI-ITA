@@ -1,0 +1,32 @@
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60) - modificato, 2765 byte di listato
+mondi provati (13, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 4 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 4 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 60:0, karma 75, lavoro 144 (lavora); 3 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 60:1, karma 75, lavoro 144 (lavora); 0 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 60:2, karma 75, lavoro 144 (lavora); 4 stati
+  dopo1          con i bit di ricco dopo --risposte grav: compagnia 1,2, oro 5000, tutti gli oggetti, bit 60:0+2, karma 75, lavoro 144 (lavora); 3 stati
+  dopo2          con i bit di base dopo --risposte grav,know,n: compagnia 1,2, oro 5000, bit 60:0+1, karma 75, lavoro 144 (lavora); 0 stati
+
+Bit di dialogo
+  riga   24  CLEARF Boskin (60) bit 1
+             bit_propri, bit_1, dopo2; es. --risposte (subito)
+  riga   40  SETF Boskin (60) bit 0
+             tutti i mondi tranne bit_propri, bit_0, bit_1, dopo1, dopo2; es. --risposte grav
+  riga   45  SETF Boskin (60) bit 2
+             ricco, colletta, compagno, povero, bit_altri, bit_0; es. --risposte (subito)
+  riga  125  SETF Boskin (60) bit 1
+             tutti i mondi tranne bit_propri, bit_1, dopo2; es. --risposte know,n
+
+Karma
+  riga  157  -5
+             tutti i mondi tranne bit_propri, bit_1, dopo2; es. --risposte rele,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

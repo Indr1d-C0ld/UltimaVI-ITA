@@ -1,0 +1,233 @@
+{
+ "R01": {
+  "sid": "A005_Lord_British",
+  "bit": 1,
+  "cond": "d3:242 d3:0 OBJINPARTY d4:32769 NE d3:13 d3:6 FLAG LAND d3:244 d3:0 OBJINPARTY d4:32769 NE LAND d3:245 d3:0 OBJINPARTY d4:32769 NE LAND d3:64 d3:6 FLAG LAND d3:247 d3:0 OBJINPARTY d4:32769 NE d3:76 d3:4 FLAG LOR LAND d3:248 d3:0 OBJINPARTY d4:32769 NE LAND d3:249 d3:0 OBJINPARTY d4:32769 NE LAND",
+  "en": "\"All eight runes of virtue, found again! Not since thy first quest have they answered to a single hand. Britannia hath not forgotten.\"*\n\n",
+  "it": "\"Tutte e otto le rune delle virtù, ritrovate! Dalla vostra prima impresa non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"*\n\n"
+ },
+ "R02": {
+  "sid": "A005_Lord_British",
+  "bit": 2,
+  "cond": "21 VAR",
+  "en": "\"I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe.\"*\n\n",
+  "it": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"*\n\n"
+ },
+ "R03": {
+  "sid": "A005_Lord_British",
+  "bit": 3,
+  "cond": "20 VAR d3:40 LT",
+  "en": "\"Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt.\"*\n\n",
+  "it": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"*\n\n"
+ },
+ "R04": {
+  "sid": "A007_Geoffrey",
+  "bit": 1,
+  "cond": "d3:193 0 FLAG",
+  "en": "\"$P! Word hath come that thou hast prayed at the altar of Compassion, under the very noses of the gargoyles. Ten of my best men could not do as much.\"*\n\n\"The survivors at Cove will be glad to hear of it.\"\n",
+  "it": "\"$P! Mi giunge notizia che avete pregato all'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\"*\n\n\"I superstiti di Cove saranno lieti di saperlo.\"\n"
+ },
+ "R05": {
+  "sid": "A007_Geoffrey",
+  "bit": 2,
+  "cond": "d3:164 INPARTY",
+  "en": "At the sight of Beh Lem his hand flies to his sword.*\n\n\"A gargoyle?! At thy side?\" Slowly he lowers his hand. \"If he walks with thee, $P, I shall trust thy judgment. But my guards will watch him.\"\n",
+  "it": "Alla vista di Beh Lem porta di scatto la mano alla spada.*\n\n\"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, $P, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\n"
+ },
+ "R06": {
+  "sid": "A007_Geoffrey",
+  "bit": 3,
+  "cond": "20 VAR d3:20 LT",
+  "en": "\"$P, reports reach me from the towns of deeds unworthy of the Avatar's company. I pray they are false.\"\n",
+  "it": "\"$P, dalle città mi giungono notizie di azioni indegne della compagnia dell'Avatar. Prego che siano false.\"\n"
+ },
+ "R07": {
+  "sid": "A006_Nystul",
+  "bit": 1,
+  "cond": "d3:33 d3:7 FLAG",
+  "en": "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n",
+  "it": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
+ },
+ "R08": {
+  "sid": "A033_Mariah",
+  "bit": 1,
+  "cond": "21 VAR",
+  "en": "She looks up from her books, her eyes shining.*\n\n\"Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!\"*\n\n",
+  "it": "Alza gli occhi dai libri, raggiante.*\n\n\"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"*\n\n"
+ },
+ "R09": {
+  "sid": "A015_Anya",
+  "bit": 6,
+  "cond": "d3:13 d3:6 FLAG d3:13 d3:5 FLAG d3:0 EQ LAND",
+  "en": "\"Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!\"*\n\n",
+  "it": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"*\n\n"
+ },
+ "R10": {
+  "sid": "A015_Anya",
+  "bit": 6,
+  "cond": "d3:13 d3:6 FLAG d3:13 d3:5 FLAG LAND",
+  "en": "Her smile fades when she sees you.*\n\n\"Ariana says thou didst tell her I had given thee leave to borrow her rune. I gave no such leave, $G.\"*\n\n\"I had thought honesty mattered more to thee.\"",
+  "it": "Il suo sorriso si spegne quando vi vede.*\n\n\"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato, $G.\"*\n\n\"Credevo che l'onestà vi stesse più a cuore.\""
+ },
+ "R11": {
+  "sid": "A025_Cullen",
+  "bit": 1,
+  "cond": "d3:9 INPARTY",
+  "en": "\n\nHe spots Sherry and freezes.*\n\n\"A mouse? In my bakery?!\" He peers closer. \"Wait... is that not Lord British's little friend?\"*\n\n\"Well, just this once. But she keeps her whiskers out of my dough!\"",
+  "it": "\n\nVede Sherry e resta di sasso.*\n\n\"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\"*\n\n\"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\""
+ },
+ "R12": {
+  "sid": "A044_Nomaan",
+  "bit": 1,
+  "cond": "d3:244 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\n\nHis eyes widen. \"The Rune of Valour! The very one the rat ran off with!\"*\n\n\"How didst thou... no, say nothing. I'll make up a finer tale myself. Keep it, $G: 'tis in worthier hands now.\"",
+  "it": "\n\nSpalanca gli occhi. \"La Runa del Valore! Proprio quella che si portò via il ratto!\"*\n\n\"Come avete fatto... no, non ditemi niente: una storia più bella me la invento da me. Tenetela, $G: ora è in mani più degne.\""
+ },
+ "R13": {
+  "sid": "A059_Lenora",
+  "bit": 2,
+  "cond": "d3:245 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\n\n\"I see the Rune of Justice is found at last. I shall not ask how thou didst find it, Avatar. Some things the Hall of Justice is better off not knowing.\"",
+  "it": "\n\n\"Vedo che la Runa della Giustizia è stata ritrovata, finalmente. Non vi chiederò come l'abbiate trovata, Avatar: ci sono cose che la Sala della Giustizia fa meglio a non sapere.\""
+ },
+ "R14": {
+  "sid": "A060_Boskin",
+  "bit": 2,
+  "cond": "d3:245 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\n\nHe grins through the bars. \"So you found it under the plant! Did ya spit on 'Er Ladyship for me?\"",
+  "it": "\n\nSogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E a Sua Signoria, ci avete sputato in faccia per me?\""
+ },
+ "R15": {
+  "sid": "A066_Gwenno",
+  "bit": 1,
+  "cond": "d3:64 d3:6 FLAG",
+  "en": "\n\n\"Selganor tells me you're a full member of the guild now! So you learned 'Stones' after all. Iolo will be unbearable about it.\"",
+  "it": "\n\n\"Selganor mi ha detto che ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\""
+ },
+ "R16": {
+  "sid": "A094_Conor",
+  "bit": 1,
+  "cond": "d3:249 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\n\nHe looks a little embarrassed.*\n\n\"Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I.\"",
+  "it": "\n\nSembra un po' imbarazzato.*\n\n\"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\""
+ },
+ "R17": {
+  "sid": "A089_Marney",
+  "bit": 1,
+  "cond": "d3:248 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\nShe sees the rune and her hand flies to her mouth.*\n\n\"In my own hope chest, all this time! Father hid it where only love would look.\"\n",
+  "it": "\nVede la runa e si porta una mano alla bocca.*\n\n\"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\n"
+ },
+ "R31": {
+  "sid": "A039_Aganar",
+  "bit": 1,
+  "cond": "d3:242 d3:0 OBJINPARTY d4:32769 NE",
+  "en": "\n\nHis eyes fall upon the Rune of Honesty, and for a long moment he says nothing.*\n\n\"I gave that stone into Beyvin's keeping. He would never have parted with it while he lived.\"*\n\n\"So he is gone, and I never knew. Rest well, old friend. Keep it safe, Avatar: 'tis what he would have wanted.\"",
+  "it": "\n\nIl suo sguardo cade sulla Runa dell'Onestà, e per un lungo momento non dice nulla.*\n\n\"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\"*\n\n\"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\""
+ },
+ "R32": {
+  "sid": "B025_Gertan",
+  "bit": 1,
+  "cond": "d3:193 0 FLAG",
+  "en": "\n\nHe raises himself painfully on one elbow.*\n\n\"Word hath come that thou hast prayed at the altar of Compassion, where my men fell. Would that I could have stood beside thee!\"",
+  "it": "\n\nSi solleva a fatica su un gomito.*\n\n\"Mi dicono che avete pregato all'altare della Compassione, là dove sono caduti i miei uomini. Avessi potuto essere al vostro fianco!\""
+ },
+ "R18": {
+  "sid": "A089_Marney",
+  "bit": 2,
+  "cond": "d3:91 d3:5 FLAG",
+  "en": "\nYou tell her of her father's last words: he is at peace, and he asked you to watch over her.*\n\nShe is quiet for a long moment.*\n\n\"They say it was Michael. Michael, who smiled at me so...\" She wipes her eyes.*\n\n\"Last night I dreamt of father, mending his nets and humming. Thank you, $G.\"\n",
+  "it": "\nLe riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei.*\n\nResta a lungo in silenzio.*\n\n\"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi.*\n\n\"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie, $G.\"\n"
+ },
+ "R19": {
+  "sid": "A085_Marta",
+  "bit": 1,
+  "cond": "d3:91 d3:5 FLAG",
+  "en": "\n\"Have you heard? No more lanterns going out, no more chill in the dining room. I slept the whole night through!\"*\n\n\"Perhaps we needn't move after all.\"\n",
+  "it": "\n\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\"*\n\n\"Forse non dovremo trasferirci, dopotutto.\"\n"
+ },
+ "R20": {
+  "sid": "A083_Gideon",
+  "bit": 1,
+  "cond": "d3:91 d3:5 FLAG",
+  "en": "\n\"So it was old Quen that Marta saw, wandering about. And now he's gone to his rest.\" He raises his mug. \"To you, Quen, old mate.\"\n",
+  "it": "\n\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"\n"
+ },
+ "R21": {
+  "sid": "A086_Yorl",
+  "bit": 1,
+  "cond": "d3:90 d3:5 FLAG",
+  "en": "\nHe grips his hook until his knuckles go white.*\n\n\"Michael. I never liked how he looked at the girl. I said we needed a better witness... turns out Quen was the best one.\"\n",
+  "it": "\nStringe il gancio finché le nocche diventano bianche.*\n\n\"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n"
+ },
+ "R22": {
+  "sid": "A082_Trenton",
+  "bit": 1,
+  "cond": "d3:90 d3:5 FLAG",
+  "en": "\n\"I hear it was never gargoyles at all.\" His smile wilts further.*\n\n\"I had half the town searching for them, while the murderer walked our streets. Skara Brae is in your debt.\"\n",
+  "it": "\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più.*\n\n\"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n"
+ },
+ "R23": {
+  "sid": "A084_Stivius",
+  "bit": 1,
+  "cond": "d3:90 d3:5 FLAG",
+  "en": "\n\"Yeah. Ok. Yeah.\" He will not meet your eyes.*\n\n\"That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah.\"\n",
+  "it": "\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi.*\n\n\"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n"
+ },
+ "R24": {
+  "sid": "A002_Dupre",
+  "bit": 1,
+  "cond": "d3:164 INPARTY",
+  "en": "\n\n\"Just so you know, I sleep with one eye open while our gargoyle friend is around.\"*\n\n\"...Though I'll admit he carries his share of the load.\"",
+  "it": "\n\n\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\"*\n\n\"...Anche se, lo ammetto, porta la sua parte di bagagli.\""
+ },
+ "R25": {
+  "sid": "A004_Iolo",
+  "bit": 1,
+  "cond": "21 VAR",
+  "en": "\n\n\"You know, I've been trying to set some of their words to music. Gargish has a fine rhythm to it, if you don't mind the growling.\"",
+  "it": "\n\n\"Sapete, sto provando a mettere in musica qualche parola della loro lingua. Il gargoyle ha un bel ritmo, se non vi danno fastidio i ringhi.\""
+ },
+ "R26": {
+  "sid": "A003_Shamino",
+  "bit": 1,
+  "cond": "d3:201 0 FLAG",
+  "en": "\n\n\"You've spoken with a wisp? I've walked Spiritwood half my life and never heard one say a word. What do they sound like?\"",
+  "it": "\n\n\"Avete parlato con un fuoco fatuo? Ho passato metà della vita a Spiritwood e non ne ho mai sentito uno dire una parola. Che voce hanno?\""
+ },
+ "R27": {
+  "sid": "A002_Dupre",
+  "bit": 2,
+  "cond": "20 VAR d3:40 LT",
+  "en": "\n\n\"I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop.\"",
+  "it": "\n\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\""
+ },
+ "R28": {
+  "sid": "A004_Iolo",
+  "bit": 2,
+  "cond": "20 VAR d3:40 LT",
+  "en": "\n\n\"I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before.\"",
+  "it": "\n\n\"Nell'ultima città ho sentito un menestrello cantare di noi, e non era una canzone lusinghiera. Non mi era mai capitato.\""
+ },
+ "R29": {
+  "sid": "A003_Shamino",
+  "bit": 2,
+  "cond": "20 VAR d3:40 LT",
+  "en": "\n\n\"The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to.\"",
+  "it": "\n\n\"Ora le bestie della foresta ci evitano. Loro capiscono, amico mio, anche quando noi facciamo finta di niente.\""
+ },
+ "R30": {
+  "sid": "A010_Chuckles",
+  "bit": 1,
+  "cond": "20 VAR d3:20 LT",
+  "en": "\n\n\"Ho eyo he hum, your halo's gone glum! Your virtue's in the bin, and the scoundrels all grin!\"",
+  "it": "\n\n\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\""
+ },
+ "R33": {
+  "sid": "A010_Chuckles",
+  "bit": 2,
+  "cond": "d3:132 0 FLAG",
+  "en": "\n\n\"Ho eyo he hum, so the horse has spoken! Was the clue worth all the boots you've broken?\"*\n\nHe doubles over, helpless with laughter.",
+  "it": "\n\n\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\"*\n\nSi piega in due dalle risate."
+ }
+}

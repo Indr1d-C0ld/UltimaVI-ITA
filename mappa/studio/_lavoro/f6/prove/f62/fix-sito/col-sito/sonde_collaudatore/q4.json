@@ -1,0 +1,10 @@
+[
+ {"spoiler": 2, "url": "/personaggi.php#png=5", "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Lord British'", "pausa": 3,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll('#scheda-corpo section'),function(x){var h=x.querySelector('h3');return h&&/Ti ha parlato/.test(h.textContent);})[0];return s?s.innerText:null;})()"},
+ {"spoiler": 0, "url": "/personaggi.php", "pausa": 4, "js": "document.getElementById('stato-album').innerText"},
+ {"spoiler": 2, "url": "/statistiche.php#riquadro-sapere", "pausa": 5, "js": "(function(){var d=document.getElementById('riquadro-sapere');return d?d.innerText.slice(0,600):null;})()"},
+ {"spoiler": 0, "url": "/statistiche.php#riquadro-sapere", "pausa": 5, "js": "(function(){var d=document.getElementById('riquadro-sapere');return d?d.innerText.slice(0,600):null;})()"},
+ {"spoiler": 1, "url": "/diario.php", "pausa": 5, "js": "document.getElementById('cronaca').innerText.slice(0,300)"},
+ {"spoiler": 1, "url": "/traguardi.php", "pausa": 5, "js": "document.getElementById('griglia').innerText.slice(0,200)"},
+ {"spoiler": 1, "url": "/index.php", "pausa": 5, "js": "document.title"}
+]

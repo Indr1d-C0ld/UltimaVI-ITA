@@ -1,0 +1,77 @@
+Il sito delle reazioni della F6.2 (mappa/studio/PROGETTO_F6.md §3.3 parte sito, D12-D19 a, D3 a), 9 ottobre 2026.
+Materiale privato, come il resto di prove/ (copie dei dati del sito e schermate con testo tradotto da Origin).
+
+Che cosa cambia nel progetto
+  mappa/web/dati/reazioni.json   nuovo: le 19 reazioni del lotto R1 che i listati di mod/converse dicono davvero (18 voci,
+                                 R09 e R10 sullo stesso bit di Anya), con PNG, bit «già detto», lotto, tipo, stato_di
+                                 («giocatore» per tutte; per R31 la nota che tocca il mondo), passo del catalogo,
+                                 argomento, riassunto, riga di diario al «tu», battuta italiana (listato + .po), soglia e
+                                 «si rispegne» per il karma, solo_se per R09/R10, fonte con le righe del listato
+  mappa/web/dati/catalogo.json   tre traguardi dopo in_buone_mani: sulla_bocca_di_tutti (15 bit: le imprese del lotto R1
+                                 senza karma e senza Beh Lem, con R14 e R32 che la D12 a rende parte del lotto),
+                                 le_malelingue (segreto: R03, R06), un_gargoyle_a_corte (segreto: R05). Il quarto,
+                                 skara_brae_ricorda, entra da solo quando ci saranno i listati del lotto R2 (F6.3):
+                                 rilanciare dati_f62.py. Le fonti F6.1 di silenzio_matt sono riscritte da dati_f61.py con
+                                 le righe nuove di Anya
+                                 Nota del 9/10/2026 (F6.3): e' entrato con la F6.3. L'ha scritto dati_f62.py, esteso ai
+                                 lotti R2 e R3, dopo sulla_bocca_di_tutti, non segreto, con tutti e sei i bit del lotto
+                                 R2 (R18-R23) e la descrizione riscritta senza anticipare nulla («Senti tutte le voci di
+                                 Skara Brae sul vecchio Quenton, da sua figlia ai compaesani.»); i traguardi del
+                                 catalogo sono passati da 123 a 124 (f6/prove/f63/sito/LEGGIMI.txt)
+  mappa/web/dati/indizi.json     otto_rune: «Lord British, però, vorrà vederle...» con le rune che R01 conta (D16 a);
+                                 le fonti F6.1 con le righe nuove di Anya, Ariana, Whitsaber e del .po
+  mappa/web/dati/album.json      rigenerato: identico a prima della F6.2 (300 coppie), perché genera_album.py toglie i bit
+                                 delle reazioni
+  mappa/strumenti/genera_album.py   bit_delle_reazioni() da reazioni.json, esclusi in bit_accesi(); --uscita FILE
+  mappa/cronista.py              leggi_reazioni(), flag_di(), bit_acceso(), reazioni_di(); in confronta() la riga
+                                 'reazione' (rif l'id) quando il bit «già detto» si accende; memoria 'reazioni' (una riga
+                                 sola anche col karma che si rispegne, R09/R10 col bit 5 di Ariana, senza riga dopo un
+                                 caricamento con la nota senza_riga); memoria_da_stato, fondi_memorie, dividi, completa_memoria
+  mappa/web/api.php              azione=reazioni (le reazioni sentite di una partita, con quando e dove); 'reazioni' nelle
+                                 statistiche (della partita, o l'unione nella carriera)
+  mappa/web/assets/diario.js     tipo 'reazione' in TIPI («Voci», tessera 403 «Guarda», famiglia salmone), il nome di chi
+                                 parla come parola chiave, la battuta sotto la riga
+  mappa/web/assets/personaggi.js «Ti ha parlato di…» nella scheda: le sentite con battuta e data; con «Tutto» anche le
+                                 altre col riassunto; nessuna sezione se non ce ne sono (spoiler 0 e 1)
+  mappa/web/assets/statistiche.js   Annali, riquadro del sapere: «Voci su di te N/18» e l'elenco; con «Tutto» le non sentite
+  f6/prove/f61/cronista/banco_cronista.py   gruppo F6.2 (12 prove), --prima-f62, il bit 6 di Anya fra gli attesi della F6.1
+  f6/prove/f61/cronista/dati_f61.py         tiene la frase della F6.2 nell'indizio di otto_rune (i due generatori si
+                                 rilanciano in qualunque ordine)
+
+Strumenti e prove qui
+  dati_f62.py        il generatore: legge i listati di mod/converse (il blocco IF ... SETF del bit «già detto», anche con la
+                     guardia in un IF sopra, come R01; i TEXT e il .po per la battuta; il CLEARF del karma), si allinea
+                     all'elenco dei dialoghi (../dialoghi/elenco.json), controlla bit, condizioni (contro la bozza
+                     f6/prove/reazioni/reazioni.json: solo avvisi), R09/R10, le rune di R01, i passi del catalogo.
+                       python3 dati_f62.py            che cosa cambierebbe
+                       python3 dati_f62.py --scrivi   scrive reazioni.json, catalogo.json, indizi.json
+                     Se l'agente dei dialoghi sposta le righe: dati_f61.py --scrivi, dati_f62.py --scrivi,
+                     mappa/strumenti/genera_album.py, il banco (si ferma se qualcosa non torna).
+  prima/             cronista, dati del sito, genera_album, i tre js, api.php, banco e dati_f61 di prima della F6.2
+  *.diff             le modifiche rispetto a prima/ (genera_album.py.diff comprende un ritocco della docstring fatto da
+                     un altro lavoro alle 00:28)
+  esito_banco_dopo.txt        storiche 8/8, F6.1 14/14, F6.2 12/12 (cronista e dati di oggi)
+  esito_banco_prima_f62.txt   col cronista e i dati di prima della F6.2: storiche 8/8, F6.2 2/12 (le due che passano
+                              leggono reazioni.json di oggi o l'album, che non cambia); F6.1 13/14 perché le fonti di
+                              prima citano le righe vecchie di Anya
+  col_f62.py         il sito nel browser: copia di mappa/web servita da php -S (router come il .htaccess, CSP di Apache),
+                     cronista vero su stati scritti in vivo.json (R02, R10, R03 spenta e riaccesa, R31, R05), chromium
+                     senza testa; Diario, sei schede dei Personaggi, Annali e Traguardi ai tre livelli di spoiler, console,
+                     avvisi di PHP, api. Esito del 9/10: 120 controlli su 120 (esiti_col.json); --foto: schermate/
+  svm_f62.sh         la ScummVM di scummvm-it (copia del binario, sha1 4d4fd3d31c1a) su una build di prova
+                     (tools/u6it.py build --out, coi listati e il .po delle 00:39) col cronista vero su un sito di prova,
+                     Xvfb :72; uso nell'intestazione (nato da f61/col-scummvm/svm.sh)
+  scenari/f62_lb_lingua_karma.json   scenario del banco: lingua gargoyle, karma 35, Lord British già incontrato
+  gioco/svm_lb_lingua_karma/         la prova: prima visita a Lord British la chiave smarrita (L007, niente reazioni,
+                     come l'originale); seconda visita R02 (flag 5: 0x81 -> 0x85) e il cronista scrive «Lord British sa
+                     che parli la lingua dei gargoyle.»; terza R03 (0x8d), «Lord British ti rimprovera: ...» e il
+                     traguardo «Le malelingue» senza «già compiuto»; quarta nessuna riga; memoria ["R02", "R03"]; le due
+                     righe nel diario in gioco (tasto J). cronaca.txt, diario_gioco.txt, vivo_dopo.json, schermate
+
+Copie, Xvfb, ScummVM, cronisti, php e chromium in scratch: chiusi per PID e cancellati.
+
+Correzione del 9/10 dopo il collaudo del sito (f62/fix-sito/LEGGIMI.txt): in personaggi.js la nota in fondo a «Ti ha
+parlato di…» guarda solo le voci mostrate (il karma non si nomina prima di una reazione al karma sentita; «te lo ripete a
+ogni visita» per R07 di Nystul), la voce senza la preposizione ripetuta («La lingua dei gargoyle»), niente codici R09/R10
+con «Tutto» (la seconda voce «in alternativa alla voce sopra», anche negli Annali). dati_f62.py controlla la forma degli
+argomenti; col_f62.py ha le prove nuove: 163 controlli su 163 (esiti_col.json; quello di prima in f62/fix-sito/prima/).

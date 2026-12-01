@@ -1,0 +1,2469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-U6-Source: voci aggiunte a mano (non estratte dai sorgenti)\n"
+
+#. u6/lang/en/game.lua (printl "PASS")
+msgctxt "motore"
+msgid "Pass!\n"
+msgstr "Passo!\n"
+
+#. usecode/u6_usecode.cpp: Shamino dice "Questo è " + prefisso + nome
+msgctxt "motore"
+msgid "dungeon "
+msgstr "il dungeon "
+
+#. idem
+msgctxt "motore"
+msgid "shrine of "
+msgstr "il santuario "
+
+#. nome del santuario gargoyle (u6_dungeons), preceduto da "il santuario " (glossario: Shrine of X = Santuario della X)
+msgctxt "motore"
+msgid "Control"
+msgstr "del Controllo"
+
+msgctxt "motore"
+msgid "Passion"
+msgstr "della Passione"
+
+msgctxt "motore"
+msgid "Diligence"
+msgstr "della Diligenza"
+
+msgctxt "motore"
+msgid "Tomb of Kings"
+msgstr "la Tomba dei Re"
+
+msgctxt "motore"
+msgid "Ant Mound"
+msgstr "il Formicaio"
+
+msgctxt "motore"
+msgid "Swamp Cave"
+msgstr "la Grotta della Palude"
+
+msgctxt "motore"
+msgid "Spider Cave"
+msgstr "la Grotta dei Ragni"
+
+msgctxt "motore"
+msgid "Cyclops Cave"
+msgstr "la Grotta dei Ciclopi"
+
+msgctxt "motore"
+msgid "Heftimus Cave"
+msgstr "la Grotta di Heftimus"
+
+msgctxt "motore"
+msgid "Heroes' Hole"
+msgstr "il Buco degli Eroi"
+
+msgctxt "motore"
+msgid "Pirate Cave"
+msgstr "la Grotta dei Pirati"
+
+msgctxt "motore"
+msgid "Buccaneer's Cave"
+msgstr "la Grotta dei Bucanieri"
+
+#. core/events.cpp get_target/get_direction
+msgctxt "motore"
+msgid "\nTo "
+msgstr "\nVerso "
+
+#. u6/intro.lua: prima del nome del giocatore
+msgctxt "scena"
+msgid "\"The path of the Avatar lies beneath thy feet, worthy "
+msgstr "\"La via dell'Avatar si apre ai vostri piedi, nobile "
+
+#. u6/intro.lua: dopo il nome
+msgctxt "scena"
+msgid ", the gypsy intones. With a mysterious smile, she passes you the flask of shimmering liquids. \"Drink of these waters and go forth among our people, who shall receive thee in joy!"
+msgstr ", intona la zingara. Con un sorriso arcano, ti porge la fiasca di liquidi scintillanti. \"Bevete queste acque e andate tra la nostra gente, che vi accoglierà con gioia!"
+
+#. u6/ending.lua: tempo di gioco
+msgctxt "scena"
+msgid " year"
+msgstr " anno"
+
+msgctxt "scena"
+msgid " years"
+msgstr " anni"
+
+msgctxt "scena"
+msgid " month"
+msgstr " mese"
+
+msgctxt "scena"
+msgid " months"
+msgstr " mesi"
+
+msgctxt "scena"
+msgid " day"
+msgstr " giorno"
+
+msgctxt "scena"
+msgid " days"
+msgstr " giorni"
+
+msgctxt "scena"
+msgid "and "
+msgstr "e "
+
+#. u6/ending.lua: segue "Thou hast completed Ultima VI: The False"
+msgctxt "scena"
+msgid "Prophet, in"
+msgstr "Profeta, in"
+
+msgctxt "scena"
+msgid "Prophet, in "
+msgstr "Profeta, in "
+
+#. actors/actor.cpp: resurrezione con gruppo pieno (correzione F3)
+msgctxt "motore"
+msgid "%s cannot rejoin the party: it is already full.\n"
+msgstr "%s non può riunirsi a voi: il gruppo è già al completo.\n"
+
+
+#. F4, barra del Karma (gui/widgets/karma_bar.cpp): passaggio a una fascia superiore
+msgctxt "motore"
+msgid "Thy spirit grows lighter. Thy karma: %s.\n"
+msgstr "Il tuo spirito si fa più leggero. Il tuo karma: %s.\n"
+
+#. F4, barra del Karma: passaggio a una fascia inferiore
+msgctxt "motore"
+msgid "A shadow falls upon thy spirit. Thy karma: %s.\n"
+msgstr "Un'ombra cala sul tuo spirito. Il tuo karma: %s.\n"
+
+#. F4, nomi delle fasce del Karma (0-19, 20-39, 40-59, 60-79, 80-99); gli stessi della mappa web
+msgctxt "motore"
+msgid "Path of Shadow"
+msgstr "Via dell'ombra"
+
+msgctxt "motore"
+msgid "Uncertain Road"
+msgstr "Cammino incerto"
+
+msgctxt "motore"
+msgid "Honest Wanderer"
+msgstr "Viandante onesto"
+
+msgctxt "motore"
+msgid "Path of Virtue"
+msgstr "Sentiero della Virtù"
+
+msgctxt "motore"
+msgid "Paragon of Virtue"
+msgstr "Esemplare di Virtù"
+
+#. u6/actor.lua: stato dopo un colpo (actor_hit_msg); forma "Nome: stato", neutra per genere
+msgctxt "motore"
+msgid "\n`%s critical!\n"
+msgstr "\n`%s: in fin di vita!\n"
+
+msgctxt "motore"
+msgid "\n`%s heavily wounded.\n"
+msgstr "\n`%s: ferite gravi.\n"
+
+msgctxt "motore"
+msgid "\n`%s lightly wounded.\n"
+msgstr "\n`%s: ferite leggere.\n"
+
+msgctxt "motore"
+msgid "\n`%s barely wounded.\n"
+msgstr "\n`%s: ferite superficiali.\n"
+
+#. u6/actor.lua: combattimento e trappole; il nome e' di persona o di creatura, frasi neutre per genere
+msgctxt "motore"
+msgid "`%s grazed.\n"
+msgstr "`%s: colpo di striscio.\n"
+
+msgctxt "motore"
+msgid "`%s killed!\n"
+msgstr "`%s muore!\n"
+
+msgctxt "motore"
+msgid "`%s poisoned!\n"
+msgstr "`%s: avvelenamento!\n"
+
+msgctxt "motore"
+msgid "%s poisoned!\n"
+msgstr "`%s: avvelenamento!\n"
+
+msgctxt "motore"
+msgid "`%s dragged under!\n"
+msgstr "`%s sprofonda nel terreno!\n"
+
+msgctxt "motore"
+msgid "`%s regurgitated!\n"
+msgstr "`%s riesce a liberarsi!\n"
+
+msgctxt "motore"
+msgid "`%s is stuck in a web!\n"
+msgstr "`%s si impiglia nella ragnatela!\n"
+
+msgctxt "motore"
+msgid "`%s  has been robbed!\n"
+msgstr "`%s subisce un furto!\n"
+
+msgctxt "motore"
+msgid "A slug dissolves %s's %s!\n"
+msgstr "L'acido di una lumaca distrugge un oggetto di %s: %s!\n"
+
+msgctxt "motore"
+msgid "`%s yells for help!\n"
+msgstr "`%s grida aiuto!\n"
+
+msgctxt "motore"
+msgid "`%s is charmed.\n"
+msgstr "`%s cade sotto l'incantesimo.\n"
+
+msgctxt "motore"
+msgid "\n%s is charmed.\n"
+msgstr "\n`%s cade sotto l'incantesimo.\n"
+
+msgctxt "motore"
+msgid "`%s is paralyzed.\n"
+msgstr "`%s resta immobile.\n"
+
+msgctxt "motore"
+msgid "%s is paralyzed.\n"
+msgstr "`%s resta immobile.\n"
+
+msgctxt "motore"
+msgid "\n`%s broken!\n"
+msgstr "\n`%s va in pezzi!\n"
+
+msgctxt "motore"
+msgid "A ring has vanished!\n"
+msgstr "L'anello è svanito!\n"
+
+msgctxt "motore"
+msgid "A cloak has vanished!\n"
+msgstr "Il mantello è svanito!\n"
+
+#. u6/init.lua: descrizione di un oggetto (look_obj), dopo "Vedete ..." e ". Pesa"
+msgctxt "motore"
+msgid " %.1f stones"
+msgstr " %.1f pietre"
+
+msgctxt "motore"
+msgid " and can do %d point of damage"
+msgstr " e infligge %d punto di danno"
+
+msgctxt "motore"
+msgid " and can do %d points of damage"
+msgstr " e infligge %d punti di danno"
+
+msgctxt "motore"
+msgid ". It can do %d point of damage"
+msgstr ". Infligge %d punto di danno"
+
+msgctxt "motore"
+msgid ". It can do %d points of damage"
+msgstr ". Infligge %d punti di danno"
+
+msgctxt "motore"
+msgid " and can absorb %d point of damage"
+msgstr " e assorbe %d punto di danno"
+
+msgctxt "motore"
+msgid " and can absorb %d points of damage"
+msgstr " e assorbe %d punti di danno"
+
+msgctxt "motore"
+msgid ". It can absorb %d point of damage"
+msgstr ". Assorbe %d punto di danno"
+
+msgctxt "motore"
+msgid ". It can absorb %d points of damage"
+msgstr ". Assorbe %d punti di danno"
+
+#. common/common.lua (direction_string) e misc/u6_misc.cpp (get_direction_name): direzioni
+msgctxt "motore"
+msgid "north"
+msgstr "Nord"
+
+msgctxt "motore"
+msgid "northeast"
+msgstr "nordest"
+
+msgctxt "motore"
+msgid "east"
+msgstr "est"
+
+msgctxt "motore"
+msgid "southeast"
+msgstr "sudest"
+
+msgctxt "motore"
+msgid "south"
+msgstr "sud"
+
+msgctxt "motore"
+msgid "southwest"
+msgstr "sudovest"
+
+msgctxt "motore"
+msgid "west"
+msgstr "ovest"
+
+msgctxt "motore"
+msgid "northwest"
+msgstr "nordovest"
+
+msgctxt "motore"
+msgid "Northeast"
+msgstr "Nordest"
+
+msgctxt "motore"
+msgid "East"
+msgstr "Est"
+
+msgctxt "motore"
+msgid "Southeast"
+msgstr "Sudest"
+
+msgctxt "motore"
+msgid "South"
+msgstr "Sud"
+
+msgctxt "motore"
+msgid "Southwest"
+msgstr "Sudovest"
+
+msgctxt "motore"
+msgid "West"
+msgstr "Ovest"
+
+msgctxt "motore"
+msgid "Northwest"
+msgstr "Nordovest"
+
+msgctxt "motore"
+msgid "nowhere"
+msgstr "nessuna parte"
+
+#. lettere dei punti cardinali: vento nella barra dei comandi (core/weather.cpp), sestante e Localizzazione
+msgctxt "motore/compass"
+msgid "W"
+msgstr "O"
+
+msgctxt "motore/compass"
+msgid "SW"
+msgstr "SO"
+
+msgctxt "motore/compass"
+msgid "NW"
+msgstr "NO"
+
+#. sestante (usecode/u6_usecode.cpp) e Localizzazione (magic/circle_04/locate.lua): "{" e' il segno dei gradi di U6.CH, che nel font italiano e' la ì
+msgctxt "motore"
+msgid "\n%d{%s, %d{%s\n"
+msgstr "\nLat. %d %s, long. %d %s\n"
+
+#. incantesimi (u6/magic/...)
+msgctxt "motore"
+msgid "\nIt shows a charge of %s.\n"
+msgstr "\nContiene una carica di %s.\n"
+
+msgctxt "motore"
+msgid "\nCreate %d food.\n"
+msgstr "\nRazioni di cibo create: %d.\n"
+
+msgctxt "motore"
+msgid "\nIt's an awaken potion.\n"
+msgstr "\nPozione del risveglio.\n"
+
+msgctxt "motore"
+msgid "\nIt's a cure potion.\n"
+msgstr "\nPozione antiveleno.\n"
+
+msgctxt "motore"
+msgid "\nIt's a heal potion.\n"
+msgstr "\nPozione di guarigione.\n"
+
+msgctxt "motore"
+msgid "\nIt's a poison potion.\n"
+msgstr "\nPozione velenosa.\n"
+
+msgctxt "motore"
+msgid "\nIt's a sleep potion.\n"
+msgstr "\nPozione del sonno.\n"
+
+msgctxt "motore"
+msgid "\nIt's a protection potion.\n"
+msgstr "\nPozione di protezione.\n"
+
+msgctxt "motore"
+msgid "\nIt's an invisibility potion.\n"
+msgstr "\nPozione di invisibilità.\n"
+
+msgctxt "motore"
+msgid "\nIt's an xray vision potion.\n"
+msgstr "\nPozione della vista a raggi X.\n"
+
+msgctxt "motore"
+msgid "\nIt's an unknown potion.\n"
+msgstr "\nPozione sconosciuta.\n"
+
+msgctxt "motore"
+msgid "\nIt's magical.\n"
+msgstr "\nHa poteri magici.\n"
+
+msgctxt "motore"
+msgid "\nIt's not magical.\n"
+msgstr "\nNon ha poteri magici.\n"
+
+msgctxt "motore"
+msgid "\nNo trap.\n"
+msgstr "\nNessuna trappola.\n"
+
+msgctxt "motore"
+msgid "\nBlocked\n"
+msgstr "\nC'è un ostacolo\n"
+
+msgctxt "motore"
+msgid "\nNot Possible\n"
+msgstr "\nImpossibile\n"
+
+msgctxt "motore"
+msgid "\nmagically locked!\n"
+msgstr "\nChiusura magica!\n"
+
+msgctxt "motore"
+msgid "Which object:"
+msgstr "Quale oggetto:"
+
+msgctxt "motore"
+msgid "\ncan't carry!\n"
+msgstr "\nTroppo peso!\n"
+
+msgctxt "motore"
+msgid "with: "
+msgstr "con: "
+
+msgctxt "motore"
+msgid "\nIt's full\n"
+msgstr "\nIl bastone non regge altre cariche\n"
+
+msgctxt "motore"
+msgid "none\n\n"
+msgstr "nessuno\n\n"
+
+msgctxt "motore"
+msgid "To phase "
+msgstr "Alla fase "
+
+msgctxt "motore"
+msgid "\nNo foes.\n"
+msgstr "\nNessun nemico.\n"
+
+msgctxt "motore"
+msgid "\nThe corpse is too old!\n"
+msgstr "\nIl cadavere è troppo antico!\n"
+
+msgctxt "motore"
+msgid "Location: "
+msgstr "Luogo: "
+
+msgctxt "motore"
+msgid "On Whom: "
+msgstr "Su chi: "
+
+msgctxt "motore"
+msgid "On What: "
+msgstr "Su cosa: "
+
+msgctxt "motore"
+msgid "Direction-"
+msgstr "Direzione-"
+
+msgctxt "motore"
+msgid "Direction: "
+msgstr "Direzione: "
+
+msgctxt "motore"
+msgid "Where: "
+msgstr "Dove: "
+
+#. nomi degli incantesimi (u6/magic.lua, magic_init): nella pergamena quando si lancia, e nel libro se entrano (glossario.md)
+msgctxt "motore"
+msgid "Create Food"
+msgstr "Crea cibo"
+
+msgctxt "motore"
+msgid "Detect Magic"
+msgstr "Rivela magia"
+
+msgctxt "motore"
+msgid "Detect Trap"
+msgstr "Rivela trappole"
+
+msgctxt "motore"
+msgid "Dispel Magic"
+msgstr "Dissolvi magia"
+
+msgctxt "motore"
+msgid "Douse"
+msgstr "Spegni"
+
+msgctxt "motore"
+msgid "Harm"
+msgstr "Danno"
+
+msgctxt "motore"
+msgid "Heal"
+msgstr "Cura"
+
+msgctxt "motore"
+msgid "Help"
+msgstr "Aiuto"
+
+msgctxt "motore"
+msgid "Ignite"
+msgstr "Accendi"
+
+msgctxt "motore"
+msgid "Light"
+msgstr "Luce"
+
+msgctxt "motore"
+msgid "Infravision"
+msgstr "Infravisione"
+
+msgctxt "motore"
+msgid "Magic Arrow"
+msgstr "Freccia magica"
+
+msgctxt "motore"
+msgid "Poison"
+msgstr "Veleno"
+
+msgctxt "motore"
+msgid "Reappear"
+msgstr "Ricomparsa"
+
+msgctxt "motore"
+msgid "Sleep"
+msgstr "Sonno"
+
+msgctxt "motore"
+msgid "Telekinesis"
+msgstr "Telecinesi"
+
+msgctxt "motore"
+msgid "Trap"
+msgstr "Trappola"
+
+msgctxt "motore"
+msgid "Unlock Magic"
+msgstr "Sblocco magico"
+
+msgctxt "motore"
+msgid "Untrap"
+msgstr "Disinnesco"
+
+msgctxt "motore"
+msgid "Vanish"
+msgstr "Sparizione"
+
+msgctxt "motore"
+msgid "Curse"
+msgstr "Maledizione"
+
+msgctxt "motore"
+msgid "Dispel Field"
+msgstr "Dissolvi campo"
+
+msgctxt "motore"
+msgid "Fireball"
+msgstr "Palla di fuoco"
+
+msgctxt "motore"
+msgid "Great Light"
+msgstr "Grande luce"
+
+msgctxt "motore"
+msgid "Lock"
+msgstr "Blocco magico"
+
+msgctxt "motore"
+msgid "Mass Awaken"
+msgstr "Risveglio di massa"
+
+msgctxt "motore"
+msgid "Mass Sleep"
+msgstr "Sonno di massa"
+
+msgctxt "motore"
+msgid "Peer"
+msgstr "Sguardo lontano"
+
+msgctxt "motore"
+msgid "Protection"
+msgstr "Protezione"
+
+msgctxt "motore"
+msgid "Repel Undead"
+msgstr "Scaccia non morti"
+
+msgctxt "motore"
+msgid "Animate"
+msgstr "Animazione"
+
+msgctxt "motore"
+msgid "Conjure"
+msgstr "Evocazione"
+
+msgctxt "motore"
+msgid "Disable"
+msgstr "Menomazione"
+
+msgctxt "motore"
+msgid "Fire Field"
+msgstr "Campo di fuoco"
+
+msgctxt "motore"
+msgid "Great Heal"
+msgstr "Grande cura"
+
+msgctxt "motore"
+msgid "Locate"
+msgstr "Localizzazione"
+
+msgctxt "motore"
+msgid "Mass Dispel"
+msgstr "Dissolvi di massa"
+
+msgctxt "motore"
+msgid "Poison Field"
+msgstr "Campo velenoso"
+
+msgctxt "motore"
+msgid "Sleep Field"
+msgstr "Campo del sonno"
+
+msgctxt "motore"
+msgid "Wind Change"
+msgstr "Muta vento"
+
+msgctxt "motore"
+msgid "Energy Field"
+msgstr "Campo di energia"
+
+msgctxt "motore"
+msgid "Explosion"
+msgstr "Esplosione"
+
+msgctxt "motore"
+msgid "Insect Swarm"
+msgstr "Sciame di insetti"
+
+msgctxt "motore"
+msgid "Invisibility"
+msgstr "Invisibilità"
+
+msgctxt "motore"
+msgid "Lightning"
+msgstr "Fulmine"
+
+msgctxt "motore"
+msgid "Paralyze"
+msgstr "Paralisi"
+
+msgctxt "motore"
+msgid "Pickpocket"
+msgstr "Borseggio"
+
+msgctxt "motore"
+msgid "Reveal"
+msgstr "Rivelazione"
+
+msgctxt "motore"
+msgid "Seance"
+msgstr "Seduta spiritica"
+
+msgctxt "motore"
+msgid "X-ray"
+msgstr "Vista a raggi X"
+
+msgctxt "motore"
+msgid "Charm"
+msgstr "Ammaliamento"
+
+msgctxt "motore"
+msgid "Clone"
+msgstr "Clonazione"
+
+msgctxt "motore"
+msgid "Confuse"
+msgstr "Confusione"
+
+msgctxt "motore"
+msgid "Flame Wind"
+msgstr "Vento di fiamme"
+
+msgctxt "motore"
+msgid "Hail Storm"
+msgstr "Grandinata"
+
+msgctxt "motore"
+msgid "Mass Protect"
+msgstr "Protezione di massa"
+
+msgctxt "motore"
+msgid "Negate Magic"
+msgstr "Nega magia"
+
+msgctxt "motore"
+msgid "Poison Wind"
+msgstr "Vento velenoso"
+
+msgctxt "motore"
+msgid "Replicate"
+msgstr "Replica"
+
+msgctxt "motore"
+msgid "Web"
+msgstr "Ragnatela"
+
+msgctxt "motore"
+msgid "Chain Bolt"
+msgstr "Catena di fulmini"
+
+msgctxt "motore"
+msgid "Enchant"
+msgstr "Incantamento"
+
+msgctxt "motore"
+msgid "Energy Wind"
+msgstr "Vento di energia"
+
+msgctxt "motore"
+msgid "Fear"
+msgstr "Paura"
+
+msgctxt "motore"
+msgid "Gate Travel"
+msgstr "Viaggio nel portale"
+
+msgctxt "motore"
+msgid "Kill"
+msgstr "Morte"
+
+msgctxt "motore"
+msgid "Mass Curse"
+msgstr "Maledizione di massa"
+
+msgctxt "motore"
+msgid "Mass Invis"
+msgstr "Invisibilità di massa"
+
+msgctxt "motore"
+msgid "Wing Strike"
+msgstr "Colpo d'ala"
+
+msgctxt "motore"
+msgid "Wizard Eye"
+msgstr "Occhio del mago"
+
+msgctxt "motore"
+msgid "Armageddon"
+msgstr "Armageddon"
+
+msgctxt "motore"
+msgid "Death Wind"
+msgstr "Vento di morte"
+
+msgctxt "motore"
+msgid "Eclipse"
+msgstr "Eclissi"
+
+msgctxt "motore"
+msgid "Mass Charm"
+msgstr "Ammaliamento di massa"
+
+msgctxt "motore"
+msgid "Mass Kill"
+msgstr "Morte di massa"
+
+msgctxt "motore"
+msgid "Resurrect"
+msgstr "Resurrezione"
+
+msgctxt "motore"
+msgid "Slime"
+msgstr "Melma"
+
+msgctxt "motore"
+msgid "Summon"
+msgstr "Evocazione demoniaca"
+
+msgctxt "motore"
+msgid "Time Stop"
+msgstr "Ferma tempo"
+
+msgctxt "motore"
+msgid "Tremor"
+msgstr "Terremoto"
+
+#. libro degli incantesimi (views/spell_view.cpp): stanno 12 caratteri, i nomi piu' lunghi si abbreviano
+msgctxt "motore/spellbook"
+msgid "Detect Trap"
+msgstr "Riv. trapp."
+
+msgctxt "motore/spellbook"
+msgid "Dispel Magic"
+msgstr "Diss. magia"
+
+msgctxt "motore/spellbook"
+msgid "Magic Arrow"
+msgstr "Freccia mag."
+
+msgctxt "motore/spellbook"
+msgid "Unlock Magic"
+msgstr "Sblocco mag."
+
+msgctxt "motore/spellbook"
+msgid "Dispel Field"
+msgstr "Diss. campo"
+
+msgctxt "motore/spellbook"
+msgid "Fireball"
+msgstr "P. di fuoco"
+
+msgctxt "motore/spellbook"
+msgid "Lock"
+msgstr "Blocco mag."
+
+msgctxt "motore/spellbook"
+msgid "Mass Awaken"
+msgstr "Risv. di m."
+
+msgctxt "motore/spellbook"
+msgid "Mass Sleep"
+msgstr "Sonno di m."
+
+msgctxt "motore/spellbook"
+msgid "Peer"
+msgstr "Sg. lontano"
+
+msgctxt "motore/spellbook"
+msgid "Repel Undead"
+msgstr "Scaccia n.m."
+
+msgctxt "motore/spellbook"
+msgid "Fire Field"
+msgstr "C. di fuoco"
+
+msgctxt "motore/spellbook"
+msgid "Locate"
+msgstr "Localizzaz."
+
+msgctxt "motore/spellbook"
+msgid "Mass Dispel"
+msgstr "Diss. di m."
+
+msgctxt "motore/spellbook"
+msgid "Poison Field"
+msgstr "C. velenoso"
+
+msgctxt "motore/spellbook"
+msgid "Sleep Field"
+msgstr "C. del sonno"
+
+msgctxt "motore/spellbook"
+msgid "Energy Field"
+msgstr "C. d'energia"
+
+msgctxt "motore/spellbook"
+msgid "Insect Swarm"
+msgstr "Sciame ins."
+
+msgctxt "motore/spellbook"
+msgid "Seance"
+msgstr "Seduta spir."
+
+msgctxt "motore/spellbook"
+msgid "X-ray"
+msgstr "V. a raggi X"
+
+msgctxt "motore/spellbook"
+msgid "Flame Wind"
+msgstr "V. di fiamme"
+
+msgctxt "motore/spellbook"
+msgid "Mass Protect"
+msgstr "Prot. di m."
+
+msgctxt "motore/spellbook"
+msgid "Poison Wind"
+msgstr "V. velenoso"
+
+msgctxt "motore/spellbook"
+msgid "Chain Bolt"
+msgstr "Cat. fulmini"
+
+msgctxt "motore/spellbook"
+msgid "Energy Wind"
+msgstr "V. d'energia"
+
+msgctxt "motore/spellbook"
+msgid "Gate Travel"
+msgstr "Viagg. port."
+
+msgctxt "motore/spellbook"
+msgid "Mass Curse"
+msgstr "Maled. di m."
+
+msgctxt "motore/spellbook"
+msgid "Mass Invis"
+msgstr "Invis. di m."
+
+msgctxt "motore/spellbook"
+msgid "Wizard Eye"
+msgstr "Occhio mago"
+
+msgctxt "motore/spellbook"
+msgid "Death Wind"
+msgstr "V. di morte"
+
+msgctxt "motore/spellbook"
+msgid "Mass Charm"
+msgstr "Ammal. di m."
+
+msgctxt "motore/spellbook"
+msgid "Mass Kill"
+msgstr "Morte di m."
+
+msgctxt "motore/spellbook"
+msgid "Summon"
+msgstr "Evoc. demon."
+
+#. libro degli incantesimi: cerchio (in alto, lo spazio iniziale centra la cifra romana) e "level" (sotto)
+msgctxt "motore"
+msgid "1ST"
+msgstr " I"
+
+msgctxt "motore"
+msgid "2ND"
+msgstr "II"
+
+msgctxt "motore"
+msgid "3RD"
+msgstr "III"
+
+msgctxt "motore"
+msgid "4TH"
+msgstr "IV"
+
+msgctxt "motore"
+msgid "5TH"
+msgstr " V"
+
+msgctxt "motore"
+msgid "6TH"
+msgstr "VI"
+
+msgctxt "motore"
+msgid "7TH"
+msgstr "VII"
+
+msgctxt "motore"
+msgid "8TH"
+msgstr "VIII"
+
+msgctxt "motore"
+msgid "level"
+msgstr "grado"
+
+#. scheda del personaggio (views/actor_view.cpp): colonna larga 8 caratteri
+msgctxt "motore"
+msgid "STR:"
+msgstr "FOR:"
+
+msgctxt "motore"
+msgid "DEX:"
+msgstr "DES:"
+
+msgctxt "motore"
+msgid "Magic"
+msgstr "Magia"
+
+msgctxt "motore"
+msgid "Health"
+msgstr "Salute"
+
+msgctxt "motore"
+msgid "Lev/Exp"
+msgstr "Liv/Esp"
+
+#. inventario (views/inventory_view.cpp, container_view_gump.cpp): pesi in pietre, 8 caratteri
+msgctxt "motore"
+msgid "E:%u/%us"
+msgstr "E:%u/%up"
+
+msgctxt "motore"
+msgid "I:%u/%us"
+msgstr "I:%u/%up"
+
+#. inventario: modo di combattimento del compagno, al massimo 7 caratteri (spazi iniziali per centrare)
+msgctxt "motore"
+msgid "COMMAND"
+msgstr "COMANDO"
+
+msgctxt "motore"
+msgid " FRONT"
+msgstr " FRONTE"
+
+msgctxt "motore"
+msgid "  REAR"
+msgstr "  RETRO"
+
+msgctxt "motore"
+msgid " FLANK"
+msgstr " FIANCO"
+
+msgctxt "motore"
+msgid "BERSERK"
+msgstr " FURIA"
+
+msgctxt "motore"
+msgid "RETREAT"
+msgstr " RITIRO"
+
+msgctxt "motore"
+msgid "ASSAULT"
+msgstr "ASSALTO"
+
+#. modo di combattimento nella finestra dell'equipaggiamento (views/doll_view_gump.cpp, stile nuovo)
+msgctxt "motore"
+msgid "FRONT"
+msgstr "FRONTE"
+
+msgctxt "motore"
+msgid "REAR"
+msgstr "RETRO"
+
+msgctxt "motore"
+msgid "FLANK"
+msgstr "FIANCO"
+
+#. barra dei comandi (gui/widgets/command_bar.cpp): "7-04-0161 Vento:NO" sta in 19 caratteri
+msgctxt "motore"
+msgid " Wind:"
+msgstr " Vento:"
+
+#. nuova barra dei comandi (tasto virgola, gui/widgets/command_bar_new_ui.cpp): font delle conversazioni, 80 pixel
+msgctxt "motore/command"
+msgid "Attack"
+msgstr "Attacca"
+
+msgctxt "motore/command"
+msgid "Cast"
+msgstr "Lancia"
+
+msgctxt "motore/command"
+msgid "Talk"
+msgstr "Parla"
+
+msgctxt "motore/command"
+msgid "Look"
+msgstr "Guarda"
+
+msgctxt "motore/command"
+msgid "Get"
+msgstr "Prendi"
+
+msgctxt "motore/command"
+msgid "Drop"
+msgstr "Posa"
+
+msgctxt "motore/command"
+msgid "Move"
+msgstr "Sposta"
+
+msgctxt "motore/command"
+msgid "Use"
+msgstr "Usa"
+
+msgctxt "motore/command"
+msgid "Rest"
+msgstr "Riposa"
+
+msgctxt "motore/command"
+msgid "Combat mode"
+msgstr "Combattimento"
+
+msgctxt "motore/command"
+msgid "Load/Save"
+msgstr "Carica/Salva"
+
+msgctxt "motore/command"
+msgid "Quick save"
+msgstr "Salva rapido"
+
+msgctxt "motore/command"
+msgid "Quick load"
+msgstr "Carica rapido"
+
+#. scritte sulla mappa per i tasti dei trucchi e dell'audio (keybinding/key_actions.cpp, font delle conversazioni: niente accenti)
+msgctxt "motore"
+msgid "Audio enabled"
+msgstr "Audio attivato"
+
+msgctxt "motore"
+msgid "Audio disabled"
+msgstr "Audio disattivato"
+
+msgctxt "motore"
+msgid "Music enabled"
+msgstr "Musica attivata"
+
+msgctxt "motore"
+msgid "Music disabled"
+msgstr "Musica disattivata"
+
+msgctxt "motore"
+msgid "Sfx enabled"
+msgstr "Effetti sonori attivati"
+
+msgctxt "motore"
+msgid "Sfx disabled"
+msgstr "Effetti sonori disattivati"
+
+msgctxt "motore"
+msgid "Showing eggs"
+msgstr "Generatori visibili"
+
+msgctxt "motore"
+msgid "Eggs invisible"
+msgstr "Generatori nascosti"
+
+msgctxt "motore"
+msgid "Hack move enabled"
+msgstr "Sposta di tutto: attivo"
+
+msgctxt "motore"
+msgid "Hack move disabled"
+msgstr "Sposta di tutto: spento"
+
+msgctxt "motore"
+msgid "Will spawn actors"
+msgstr "I generatori creano creature"
+
+msgctxt "motore"
+msgid "Won't spawn actors"
+msgstr "I generatori non creano creature"
+
+msgctxt "motore"
+msgid "Unlimited casting"
+msgstr "Magia illimitata"
+
+msgctxt "motore"
+msgid "Normal casting"
+msgstr "Magia normale"
+
+msgctxt "motore"
+msgid "No more darkness"
+msgstr "Niente piu' buio"
+
+msgctxt "motore"
+msgid "Normal lighting"
+msgstr "Luce normale"
+
+msgctxt "motore"
+msgid "Pickpocket mode"
+msgstr "Modo borseggio"
+
+msgctxt "motore"
+msgid "Pickpocket disabled"
+msgstr "Borseggio disattivato"
+
+msgctxt "motore"
+msgid "God mode enabled"
+msgstr "Invulnerabile"
+
+msgctxt "motore"
+msgid "God mode disabled"
+msgstr "Vulnerabile"
+
+msgctxt "motore"
+msgid "Ethereal movement"
+msgstr "Movimento etereo"
+
+msgctxt "motore"
+msgid "Normal movement"
+msgstr "Movimento normale"
+
+msgctxt "motore"
+msgid "X-ray mode"
+msgstr "Vista a raggi X"
+
+msgctxt "motore"
+msgid "X-ray mode off"
+msgstr "Vista normale"
+
+msgctxt "motore"
+msgid "Party healed"
+msgstr "Compagnia guarita"
+
+msgctxt "motore"
+msgid "Cheats enabled"
+msgstr "Trucchi attivati"
+
+msgctxt "motore"
+msgid "Cheats disabled"
+msgstr "Trucchi disattivati"
+
+msgctxt "motore"
+msgid "Cheats are disabled"
+msgstr "I trucchi sono disattivati"
+
+#. core/party.cpp: perche' non si puo' riposare o riparare la nave
+msgctxt "motore"
+msgid "\nNot while in Combat mode!"
+msgstr "\nNon durante il combattimento!"
+
+msgctxt "motore"
+msgid "- Not while in Combat!"
+msgstr "- Non in combattimento!"
+
+msgctxt "motore"
+msgid "-Not while in Combat!"
+msgstr "-Non in combattimento!"
+
+msgctxt "motore"
+msgid "-Can not be repaired!"
+msgstr "-Non si può riparare!"
+
+msgctxt "motore"
+msgid "-Only in the wilderness!"
+msgstr "-Solo in terre selvagge!"
+
+msgctxt "motore"
+msgid "\nNot while foes are near!"
+msgstr "\nCi sono nemici vicini!"
+
+msgctxt "motore"
+msgid "- Not while foes are near!"
+msgstr "- Ci sono nemici vicini!"
+
+msgctxt "motore"
+msgid "-Not while foes are near!"
+msgstr "-Ci sono nemici vicini!"
+
+msgctxt "motore"
+msgid "-Not while others are near!"
+msgstr "-C'è gente nei paraggi!"
+
+msgctxt "motore"
+msgid "\nIt's too noisy to sleep here!"
+msgstr "\nC'è troppo rumore per dormire!"
+
+msgctxt "motore"
+msgid "-Not in solo mode!"
+msgstr "-Non in modalità solitaria!"
+
+msgctxt "motore"
+msgid "-Not enough room!"
+msgstr "-Manca lo spazio!"
+
+msgctxt "motore"
+msgid "-Dismount first!"
+msgstr "-Prima smontate!"
+
+#. core/events.cpp, gui/widgets/map_window.cpp, gui/gui_drag_manager.cpp, views/*: spostare e posare
+msgctxt "motore"
+msgid "nobody.\n\n"
+msgstr "nessuno.\n\n"
+
+msgctxt "motore"
+msgid "yourself"
+msgstr "voi"
+
+msgctxt "motore"
+msgid "darkness."
+msgstr "il buio."
+
+msgctxt "motore"
+msgid "\n\nBlocked\n"
+msgstr "\n\nC'è un ostacolo\n"
+
+msgctxt "motore"
+msgid "Out of range\n"
+msgstr "Fuori portata\n"
+
+msgctxt "motore"
+msgid "\n\nOut of range\n"
+msgstr "\n\nFuori portata\n"
+
+msgctxt "motore"
+msgid ".\n\nOut of range!\n\n"
+msgstr ".\n\nFuori portata!\n\n"
+
+msgctxt "motore"
+msgid ".\n\nCan't reach it\n\n"
+msgstr ".\n\nNon ci arrivate\n\n"
+
+msgctxt "motore"
+msgid "Not possible.\n\n"
+msgstr "Impossibile.\n\n"
+
+msgctxt "motore"
+msgid "\n\nblocked\n\n"
+msgstr "\n\nc'è un ostacolo\n\n"
+
+msgctxt "motore"
+msgid ", and "
+msgstr " e "
+
+msgctxt "motore"
+msgid "Party desolidifies!\n\n"
+msgstr "La compagnia diventa eterea!\n\n"
+
+msgctxt "motore"
+msgid "Party solidifies!\n\n"
+msgstr "La compagnia torna solida!\n\n"
+
+#. usecode/u6_usecode.cpp: leve, interruttori, passaggi, porte degli Abissi
+msgctxt "motore"
+msgid "\nSwitch the lever, you hear a noise.\n"
+msgstr "\nTirate la leva: udite un rumore.\n"
+
+msgctxt "motore"
+msgid "\nSwitch the lever, strange, nothing happened.\n"
+msgstr "\nTirate la leva: strano, non accade nulla.\n"
+
+msgctxt "motore"
+msgid "\nOperate the switch, you hear a noise.\n"
+msgstr "\nAzionate l'interruttore: udite un rumore.\n"
+
+msgctxt "motore"
+msgid "\nOperate the switch, strange, nothing happened.\n"
+msgstr "\nAzionate l'interruttore: strano, non accade nulla.\n"
+
+msgctxt "motore"
+msgid "\nOpen the passthrough.\n"
+msgstr "\nAprite il passaggio.\n"
+
+msgctxt "motore"
+msgid "\nClose the passthrough.\n"
+msgstr "\nChiudete il passaggio.\n"
+
+msgctxt "motore"
+msgid "\n\"Thou art not upon a Sacred Quest!\nPassage denied!\"\n\n"
+msgstr "\n\"Non siete in una Sacra Missione!\nNon si passa!\"\n\n"
+
+msgctxt "motore"
+msgid "\nSpawned!\n"
+msgstr "\nCreato!\n"
+
+msgctxt "motore"
+msgid "\nNo effect.\n"
+msgstr "\nNessun effetto.\n"
+
+#. fontana dei desideri (usecode/u6_usecode.cpp): parole accettate oltre a quelle inglesi
+msgctxt "motore/wish"
+msgid "Food"
+msgstr "cibo"
+
+msgctxt "motore/wish"
+msgid "Mutton"
+msgstr "montone"
+
+msgctxt "motore/wish"
+msgid "Wine"
+msgstr "vino"
+
+msgctxt "motore/wish"
+msgid "Fruit"
+msgstr "frutta"
+
+msgctxt "motore/wish"
+msgid "Mead"
+msgstr "idromele"
+
+#. menu del tasto Esc (menus/game_menu_dialog.cpp): pulsanti di 16 caratteri
+msgctxt "gui"
+msgid "Save Game"
+msgstr "Salva partita"
+
+msgctxt "gui"
+msgid "Load Game"
+msgstr "Carica partita"
+
+msgctxt "gui"
+msgid "Video Options"
+msgstr "Opzioni video"
+
+msgctxt "gui"
+msgid "Audio Options"
+msgstr "Opzioni audio"
+
+msgctxt "gui"
+msgid "Input Options"
+msgstr "Opzioni comandi"
+
+msgctxt "gui"
+msgid "Gameplay Options"
+msgstr "Opzioni di gioco"
+
+#. aggiunta: il menu delle comodità di ScummVM, solo Ultima VI (menus/comforts_dialog.cpp)
+msgctxt "gui"
+msgid "Comforts"
+msgstr "Comodità"
+
+msgctxt "gui"
+msgid "Cheats"
+msgstr "Trucchi"
+
+msgctxt "gui"
+msgid "Back to Game"
+msgstr "Torna al gioco"
+
+msgctxt "gui"
+msgid "Quit"
+msgstr "Esci"
+
+#. pulsanti comuni delle finestre (il pulsante si allarga se la scritta non entra)
+msgctxt "gui"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "gui"
+msgid "Save"
+msgstr "Salva"
+
+msgctxt "gui"
+msgid "yes"
+msgstr "sì"
+
+msgctxt "gui"
+msgid "no"
+msgstr "no"
+
+msgctxt "gui"
+msgid "Yes"
+msgstr "Sì"
+
+msgctxt "gui"
+msgid "No"
+msgstr "No"
+
+msgctxt "gui"
+msgid "Enabled"
+msgstr "Attivo"
+
+msgctxt "gui"
+msgid "Disabled"
+msgstr "Inattivo"
+
+msgctxt "gui"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "gui"
+msgid "The following require a restart:"
+msgstr "Richiedono il riavvio:"
+
+#. uscita (core/events.cpp, gui/gui_yes_no_dialog.cpp): S o Y per si'
+msgctxt "gui"
+msgid "Do you want to Quit"
+msgstr "Volete uscire?"
+
+#. Opzioni video (menus/video_dialog.cpp): etichette fino a 32 caratteri, 25 per quelle rientrate
+msgctxt "gui"
+msgid "Fullscreen:"
+msgstr "Schermo intero:"
+
+msgctxt "gui"
+msgid "Non-square pixels:"
+msgstr "Pixel non quadrati:"
+
+msgctxt "gui"
+msgid "Show roofs:"
+msgstr "Mostra i tetti:"
+
+msgctxt "gui"
+msgid "Use new actor dolls:"
+msgstr "Nuove figure nell'inventario:"
+
+msgctxt "gui"
+msgid "Use lighting data from map tiles:"
+msgstr "Luce dalle tessere della mappa:"
+
+msgctxt "gui"
+msgid "Lighting mode:"
+msgstr "Illuminazione:"
+
+msgctxt "gui"
+msgid "none"
+msgstr "nessuna"
+
+msgctxt "gui"
+msgid "smooth"
+msgstr "sfumata"
+
+msgctxt "gui"
+msgid "original"
+msgstr "classica"
+
+msgctxt "gui"
+msgid "Use custom actor tiles:"
+msgstr "Sprite personalizzati:"
+
+msgctxt "gui"
+msgid "default"
+msgstr "standard"
+
+msgctxt "gui"
+msgid "Game style:"
+msgstr "Stile grafico:"
+
+msgctxt "gui"
+msgid "original style"
+msgstr "stile originale"
+
+msgctxt "gui"
+msgid "new style"
+msgstr "stile nuovo"
+
+msgctxt "gui"
+msgid "original+"
+msgstr "originale+"
+
+msgctxt "gui"
+msgid "original+ full map"
+msgstr "orig.+ mappa intera"
+
+msgctxt "gui"
+msgid "Old video graphics:"
+msgstr "Grafica d'epoca:"
+
+#. Opzioni audio (menus/audio_dialog.cpp): etichette fino a 26 caratteri
+msgctxt "gui"
+msgid "Audio:"
+msgstr "Audio:"
+
+msgctxt "gui"
+msgid "Enable music:"
+msgstr "Musica:"
+
+msgctxt "gui"
+msgid "Music volume:"
+msgstr "Volume musica:"
+
+msgctxt "gui"
+msgid "Combat changes music:"
+msgstr "Musica di battaglia:"
+
+msgctxt "gui"
+msgid "Vehicle changes music:"
+msgstr "Musica dei veicoli:"
+
+msgctxt "gui"
+msgid "Conversations stop music:"
+msgstr "Silenzio nei dialoghi:"
+
+msgctxt "gui"
+msgid "Stop music on group change:"
+msgstr "Cambio brano immediato:"
+
+msgctxt "gui"
+msgid "Enable sfx:"
+msgstr "Effetti sonori:"
+
+msgctxt "gui"
+msgid "Sfx volume:"
+msgstr "Volume effetti:"
+
+msgctxt "gui"
+msgid "Enable speech:"
+msgstr "Voci parlate:"
+
+#. Opzioni comandi (menus/input_dialog.cpp): etichette fino a 28 caratteri
+msgctxt "gui"
+msgid "Interface:"
+msgstr "Interfaccia:"
+
+msgctxt "gui"
+msgid "Normal"
+msgstr "Normale"
+
+msgctxt "gui"
+msgid "U7 like"
+msgstr "Come Ultima VII"
+
+msgctxt "gui"
+msgid "ignores obstacles"
+msgstr "ignora ostacoli"
+
+msgctxt "gui"
+msgid "Dragging enabled:"
+msgstr "Trascinamento:"
+
+msgctxt "gui"
+msgid "Direction selects target:"
+msgstr "Direzione sceglie bersaglio:"
+
+msgctxt "gui"
+msgid "Look on left_click:"
+msgstr "Guarda con clic sinistro:"
+
+msgctxt "gui"
+msgid "Walk with left button:"
+msgstr "Cammina con clic sinistro:"
+
+msgctxt "gui"
+msgid "Enable doubleclick:"
+msgstr "Doppio clic:"
+
+msgctxt "gui"
+msgid "Allow free balloon movement:"
+msgstr "Mongolfiera libera:"
+
+msgctxt "gui"
+msgid "Doubleclick opens containers:"
+msgstr "Doppio clic sui contenitori:"
+
+msgctxt "gui"
+msgid "Use new command bar:"
+msgstr "Nuova barra dei comandi:"
+
+msgctxt "gui"
+msgid "Party view targeting:"
+msgstr "Bersagli dalla compagnia:"
+
+#. Opzioni di gioco (menus/gameplay_dialog.cpp): etichette fino a 28 caratteri; "Startup game" sta in 13
+msgctxt "gui"
+msgid "Party formation:"
+msgstr "Formazione:"
+
+msgctxt "gui"
+msgid "standard"
+msgstr "standard"
+
+msgctxt "gui"
+msgid "column"
+msgstr "colonna"
+
+msgctxt "gui"
+msgid "row"
+msgstr "fila"
+
+msgctxt "gui"
+msgid "delta"
+msgstr "cuneo"
+
+msgctxt "gui"
+msgid "Look shows private property:"
+msgstr "Mostra proprietà privata:"
+
+msgctxt "gui"
+msgid "Use text gump:"
+msgstr "Testi in finestra:"
+
+msgctxt "gui"
+msgid "Converse gump:"
+msgstr "Stile dialoghi:"
+
+msgctxt "gui"
+msgid "Default"
+msgstr "Standard"
+
+msgctxt "gui"
+msgid "U7 Style"
+msgstr "Stile U7"
+
+msgctxt "gui"
+msgid "WOU Style"
+msgstr "Stile WOU"
+
+msgctxt "gui"
+msgid "Converse gump has solid bg:"
+msgstr "Sfondo pieno nei dialoghi:"
+
+msgctxt "gui"
+msgid "Show position on web map:"
+msgstr "Posizione sulla mappa web:"
+
+msgctxt "gui"
+msgid "Record game events:"
+msgstr "Registro degli eventi:"
+
+#. Comodità (misc/comforts.cpp, menus/comforts_dialog.cpp): etichette fino a 28 caratteri, come nelle
+#. Opzioni di gioco; chiavi e significato in mappa/studio/COMODITA.md
+msgctxt "gui"
+msgid "Safe pantry:"
+msgstr "Dispensa sicura:"
+
+msgctxt "gui"
+msgid "Party keyring:"
+msgstr "Portachiavi di compagnia:"
+
+msgctxt "gui"
+msgid "Tell missing reagents:"
+msgstr "Quali reagenti mancano:"
+
+msgctxt "gui"
+msgid "Reagents from companions:"
+msgstr "Reagenti dai compagni:"
+
+msgctxt "gui"
+msgid "Clickable accented words:"
+msgstr "Parole accentate cliccabili:"
+
+msgctxt "gui"
+msgid "Date and moons on clocks:"
+msgstr "Data e lune dagli orologi:"
+
+msgctxt "gui"
+msgid "Moongates in combat mode:"
+msgstr "Portali in combattimento:"
+
+#. comodità «diario_gioco» (misc/journal.cpp): il tasto J legge il diario del cronista
+msgctxt "gui"
+msgid "In-game journal (J key):"
+msgstr "Diario nel gioco (tasto J):"
+
+#. F6.7, comodità «mappa_mondo» (gui/widgets/world_map.cpp; PROGETTO_F6.md §3.9, D42 a): il tasto W e la
+#. sfera di cristallo aprono la carta di Britannia, WORLDMAP.BMP. «Carta», non «mappa»: nei dialoghi la
+#. mappa è quella del tesoro a pezzi. Al più 28 caratteri (COMODITA.md)
+msgctxt "gui"
+msgid "Map of Britannia (W key):"
+msgstr "Carta di Britannia (W):"
+
+#. F6.7, comodità «canto_bardo» (misc/bard_song.cpp; PROGETTO_F6.md §3.6, D29 a e D30 a): al bivacco il
+#. bardo della compagnia canta la strofa del cronista (privato/canto_bivacco.txt). Al più 28 caratteri
+#. (COMODITA.md)
+msgctxt "gui"
+msgid "Bard sings our deeds:"
+msgstr "Il bardo canta le gesta:"
+
+#. pulsanti delle Comodità: spegne tutto tranne la dispensa sicura e le parole accentate / riaccende tutto
+msgctxt "gui"
+msgid "Purist mode"
+msgstr "Modalità purista"
+
+msgctxt "gui"
+msgid "All on"
+msgstr "Tutte accese"
+
+msgctxt "gui"
+msgid "Startup game:"
+msgstr "All'avvio:"
+
+msgctxt "gui"
+msgid "Menu Select"
+msgstr "Scelta"
+
+msgctxt "gui"
+msgid "Skip intro:"
+msgstr "Salta introduzione:"
+
+msgctxt "gui"
+msgid "Show console:"
+msgstr "Mostra console:"
+
+msgctxt "gui"
+msgid "Use original cursors:"
+msgstr "Cursori originali:"
+
+#. Trucchi (menus/cheats_dialog.cpp): etichette fino a 18 caratteri
+msgctxt "gui"
+msgid "Cheats:"
+msgstr "Modo trucchi:"
+
+msgctxt "gui"
+msgid "Show eggs:"
+msgstr "Mostra generatori:"
+
+msgctxt "gui"
+msgid "Enable hackmove:"
+msgstr "Sposta di tutto:"
+
+msgctxt "gui"
+msgid "Anyone will join:"
+msgstr "Tutti si uniscono:"
+
+msgctxt "gui"
+msgid "Minimum brightness:"
+msgstr "Luminosità minima:"
+
+#. aiuto dei tasti (tasto H, keybinding/keys.cpp): descrizioni delle azioni di metaengine.cpp;
+#. finestra di ScummVM: niente lettere accentate, il font incorporato non le ha (solo i temi di --themepath)
+msgctxt "gui"
+msgid "Interact via Left Click"
+msgstr "Agisci con il clic sinistro"
+
+msgctxt "gui"
+msgid "Interact via Right Click"
+msgstr "Agisci con il clic destro"
+
+msgctxt "gui"
+msgid "Walk west"
+msgstr "Cammina verso ovest"
+
+msgctxt "gui"
+msgid "Walk east"
+msgstr "Cammina verso est"
+
+msgctxt "gui"
+msgid "Walk north"
+msgstr "Cammina verso nord"
+
+msgctxt "gui"
+msgid "Walk south"
+msgstr "Cammina verso sud"
+
+msgctxt "gui"
+msgid "Walk north-east"
+msgstr "Cammina verso nordest"
+
+msgctxt "gui"
+msgid "Walk south-east"
+msgstr "Cammina verso sudest"
+
+msgctxt "gui"
+msgid "Walk north-west"
+msgstr "Cammina verso nordovest"
+
+msgctxt "gui"
+msgid "Walk south-west"
+msgstr "Cammina verso sudovest"
+
+msgctxt "gui"
+msgid "Look"
+msgstr "Guarda"
+
+msgctxt "gui"
+msgid "Talk"
+msgstr "Parla"
+
+msgctxt "gui"
+msgid "Use"
+msgstr "Usa"
+
+msgctxt "gui"
+msgid "Get"
+msgstr "Prendi"
+
+msgctxt "gui"
+msgid "Move"
+msgstr "Sposta"
+
+msgctxt "gui"
+msgid "Drop"
+msgstr "Posa"
+
+msgctxt "gui"
+msgid "Toggle combat"
+msgstr "Inizia o cessa il combattimento"
+
+msgctxt "gui"
+msgid "Attack"
+msgstr "Attacca"
+
+msgctxt "gui"
+msgid "Multi-use"
+msgstr "Uso multiplo"
+
+msgctxt "gui"
+msgid "Select Command Bar"
+msgstr "Scegli un comando della barra"
+
+msgctxt "gui"
+msgid "Select New Command Bar"
+msgstr "Nuova barra dei comandi"
+
+msgctxt "gui"
+msgid "Doll gump"
+msgstr "Finestra dell'equipaggiamento"
+
+msgctxt "gui"
+msgid "Previous party member"
+msgstr "Compagno precedente"
+
+msgctxt "gui"
+msgid "Next party member"
+msgstr "Compagno successivo"
+
+msgctxt "gui"
+msgid "Home key"
+msgstr "Tasto Inizio"
+
+msgctxt "gui"
+msgid "End key"
+msgstr "Tasto Fine"
+
+msgctxt "gui"
+msgid "Toggle between inventory and actor view"
+msgstr "Alterna inventario e scheda del personaggio"
+
+msgctxt "gui"
+msgid "Party view"
+msgstr "Vista della compagnia"
+
+msgctxt "gui"
+msgid "Party mode"
+msgstr "Tutta la compagnia"
+
+msgctxt "gui"
+msgid "Save menu"
+msgstr "Salva la partita"
+
+msgctxt "gui"
+msgid "Load latest save"
+msgstr "Carica l'ultimo salvataggio"
+
+msgctxt "gui"
+msgid "Quick save"
+msgstr "Salvataggio rapido"
+
+msgctxt "gui"
+msgid "Quick load"
+msgstr "Caricamento rapido"
+
+msgctxt "gui"
+msgid "Show game menu; Cancel action if in middle of action"
+msgstr "Menu del gioco; annulla l'azione in corso"
+
+msgctxt "gui"
+msgid "Toggle Cursor"
+msgstr "Mostra o nascondi il cursore"
+
+msgctxt "gui"
+msgid "Toggle combat strategy"
+msgstr "Cambia strategia di combattimento"
+
+msgctxt "gui"
+msgid "Toggle frames per second display"
+msgstr "Mostra o nascondi i fotogrammi al secondo"
+
+msgctxt "gui"
+msgid "Toggle audio"
+msgstr "Attiva o disattiva l'audio"
+
+msgctxt "gui"
+msgid "Toggle music"
+msgstr "Attiva o disattiva la musica"
+
+msgctxt "gui"
+msgid "Toggle sfx"
+msgstr "Attiva o disattiva gli effetti sonori"
+
+msgctxt "gui"
+msgid "Show/hide original style command bar"
+msgstr "Mostra o nascondi la barra dei comandi originale"
+
+msgctxt "gui"
+msgid "Do action"
+msgstr "Esegui l'azione"
+
+msgctxt "gui"
+msgid "Cancel action"
+msgstr "Annulla l'azione"
+
+msgctxt "gui"
+msgid "Msg scroll up"
+msgstr "Messaggi precedenti"
+
+msgctxt "gui"
+msgid "Msg scroll down"
+msgstr "Messaggi successivi"
+
+msgctxt "gui"
+msgid "Show keys"
+msgstr "Mostra i tasti"
+
+msgctxt "gui"
+msgid "Decrease debug"
+msgstr "Riduci i messaggi di debug"
+
+msgctxt "gui"
+msgid "Increase debug"
+msgstr "Aumenta i messaggi di debug"
+
+msgctxt "gui"
+msgid "Close gumps"
+msgstr "Chiudi le finestre"
+
+msgctxt "gui"
+msgid "Enter ALT code (hold)"
+msgstr "Codice ALT (tenere premuto)"
+
+msgctxt "gui"
+msgid "ALT Code 0"
+msgstr "Codice ALT 0"
+
+msgctxt "gui"
+msgid "ALT Code 1"
+msgstr "Codice ALT 1"
+
+msgctxt "gui"
+msgid "ALT Code 2"
+msgstr "Codice ALT 2"
+
+msgctxt "gui"
+msgid "ALT Code 3"
+msgstr "Codice ALT 3"
+
+msgctxt "gui"
+msgid "ALT Code 4"
+msgstr "Codice ALT 4"
+
+msgctxt "gui"
+msgid "ALT Code 5"
+msgstr "Codice ALT 5"
+
+msgctxt "gui"
+msgid "ALT Code 6"
+msgstr "Codice ALT 6"
+
+msgctxt "gui"
+msgid "ALT Code 7"
+msgstr "Codice ALT 7"
+
+msgctxt "gui"
+msgid "ALT Code 8"
+msgstr "Codice ALT 8"
+
+msgctxt "gui"
+msgid "ALT Code 9"
+msgstr "Codice ALT 9"
+
+msgctxt "gui"
+msgid "Cast"
+msgstr "Lancia un incantesimo"
+
+msgctxt "gui"
+msgid "Rest"
+msgstr "Riposa"
+
+#. aggiunta: il tasto J, il diario del cronista nella pergamena dei messaggi (misc/journal.cpp)
+msgctxt "gui"
+msgid "Read the journal"
+msgstr "Leggi il diario"
+
+#. F6.7, aggiunta: il tasto W, la carta di Britannia (gui/widgets/world_map.cpp), nell'aiuto dei tasti
+msgctxt "gui"
+msgid "Map of Britannia"
+msgstr "Carta di Britannia"
+
+msgctxt "gui"
+msgid "Toggle unlimited casting"
+msgstr "Magia illimitata (trucco)"
+
+msgctxt "gui"
+msgid "Toggle cheats"
+msgstr "Attiva o disattiva i trucchi"
+
+msgctxt "gui"
+msgid "Solo mode as Avatar"
+msgstr "Da solo con l'Avatar"
+
+msgctxt "gui"
+msgid "Solo mode as party member 2"
+msgstr "Da solo con il compagno 2"
+
+msgctxt "gui"
+msgid "Solo mode as party member 3"
+msgstr "Da solo con il compagno 3"
+
+msgctxt "gui"
+msgid "Solo mode as party member 4"
+msgstr "Da solo con il compagno 4"
+
+msgctxt "gui"
+msgid "Solo mode as party member 5"
+msgstr "Da solo con il compagno 5"
+
+msgctxt "gui"
+msgid "Solo mode as party member 6"
+msgstr "Da solo con il compagno 6"
+
+msgctxt "gui"
+msgid "Solo mode as party member 7"
+msgstr "Da solo con il compagno 7"
+
+msgctxt "gui"
+msgid "Solo mode as party member 8"
+msgstr "Da solo con il compagno 8"
+
+msgctxt "gui"
+msgid "Solo mode as party member 9"
+msgstr "Da solo con il compagno 9"
+
+msgctxt "gui"
+msgid "Show stats for Avatar"
+msgstr "Scheda dell'Avatar"
+
+msgctxt "gui"
+msgid "Show stats for party member 2"
+msgstr "Scheda del compagno 2"
+
+msgctxt "gui"
+msgid "Show stats for party member 3"
+msgstr "Scheda del compagno 3"
+
+msgctxt "gui"
+msgid "Show stats for party member 4"
+msgstr "Scheda del compagno 4"
+
+msgctxt "gui"
+msgid "Show stats for party member 5"
+msgstr "Scheda del compagno 5"
+
+msgctxt "gui"
+msgid "Show stats for party member 6"
+msgstr "Scheda del compagno 6"
+
+msgctxt "gui"
+msgid "Show stats for party member 7"
+msgstr "Scheda del compagno 7"
+
+msgctxt "gui"
+msgid "Show stats for party member 8"
+msgstr "Scheda del compagno 8"
+
+msgctxt "gui"
+msgid "Show stats for party member 9"
+msgstr "Scheda del compagno 9"
+
+msgctxt "gui"
+msgid "Show inventory for Avatar"
+msgstr "Inventario dell'Avatar"
+
+msgctxt "gui"
+msgid "Show inventory for party member 2"
+msgstr "Inventario del compagno 2"
+
+msgctxt "gui"
+msgid "Show inventory for party member 3"
+msgstr "Inventario del compagno 3"
+
+msgctxt "gui"
+msgid "Show inventory for party member 4"
+msgstr "Inventario del compagno 4"
+
+msgctxt "gui"
+msgid "Show inventory for party member 5"
+msgstr "Inventario del compagno 5"
+
+msgctxt "gui"
+msgid "Show inventory for party member 6"
+msgstr "Inventario del compagno 6"
+
+msgctxt "gui"
+msgid "Show inventory for party member 7"
+msgstr "Inventario del compagno 7"
+
+msgctxt "gui"
+msgid "Show inventory for party member 8"
+msgstr "Inventario del compagno 8"
+
+msgctxt "gui"
+msgid "Show inventory for party member 9"
+msgstr "Inventario del compagno 9"
+
+msgctxt "gui"
+msgid "Show doll gump for Avatar"
+msgstr "Equipaggiamento dell'Avatar"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 2"
+msgstr "Equipaggiamento del compagno 2"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 3"
+msgstr "Equipaggiamento del compagno 3"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 4"
+msgstr "Equipaggiamento del compagno 4"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 5"
+msgstr "Equipaggiamento del compagno 5"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 6"
+msgstr "Equipaggiamento del compagno 6"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 7"
+msgstr "Equipaggiamento del compagno 7"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 8"
+msgstr "Equipaggiamento del compagno 8"
+
+msgctxt "gui"
+msgid "Show doll gump for party member 9"
+msgstr "Equipaggiamento del compagno 9"
+
+
+#. parole chiave proposte dalla finestra di conversazione (stili U7 e WOU, gui/widgets/converse_gump.cpp) e "look" nei dialoghi (core/converse.cpp): bastano le prime 4 lettere delle chiavi italiane
+msgctxt "motore/keyword"
+msgid "name"
+msgstr "nome"
+
+msgctxt "motore/keyword"
+msgid "job"
+msgstr "lavoro"
+
+msgctxt "motore/keyword"
+msgid "bye"
+msgstr "addio"
+
+msgctxt "motore/keyword"
+msgid "join"
+msgstr "unisciti"
+
+msgctxt "motore/keyword"
+msgid "leave"
+msgstr "lasciaci"
+
+msgctxt "motore/keyword"
+msgid "rune"
+msgstr "runa"
+
+msgctxt "motore/keyword"
+msgid "mantra"
+msgstr "mantra"
+
+msgctxt "motore/keyword"
+msgid "look"
+msgstr "guarda"
+
+#. usecode/u6_usecode.cpp: su quale porta usare la chiave
+msgctxt "motore"
+msgid "On "
+msgstr "Su "
+
+#. keybinding/key_actions.cpp: scritta sulla mappa
+msgctxt "motore"
+msgid "Couldn't toggle fullscreen"
+msgstr "Schermo intero non disponibile"
+
+
+#. Comodità «diario_gioco» (misc/journal.cpp): il tasto J legge privato/diario_gioco.txt del
+#. cronista. Dopo il prompt ">": la prima al più 16 caratteri, per stare su una riga della pergamena
+msgctxt "motore"
+msgid "Read the journal:\n"
+msgstr "Leggi il diario:\n"
+
+#. idem, senza il file (il gioco lanciato senza gioca.sh, o il cronista non l'ha ancora scritto)
+msgctxt "motore"
+msgid "The journal is empty.\n"
+msgstr "Il diario è vuoto.\n"
+
+#. F6.7, comodità «mappa_mondo» (gui/widgets/world_map.cpp): il tasto W, dopo il prompt ">", come il
+#. diario: al più 16 caratteri, per stare su una riga della pergamena
+msgctxt "motore"
+msgid "Read the map:\n"
+msgstr "Leggi la carta:\n"
+
+#. idem, sotto terra (sotterranei e Terra dei Gargoyle): la carta mostra solo la superficie, e lì anche
+#. il sestante «Non si può usare»; nessuna carta, solo questa riga
+msgctxt "motore"
+msgid "Below ground the map is of no use.\n"
+msgstr "Qui sotto la carta non serve.\n"
+
+#. idem, la sfera di cristallo in superficie: invece di «Inserite i gradi seguiti da N, S, E o W.» il punto
+#. si sceglie sulla carta (frecce e Invio, o due clic)
+msgctxt "motore"
+msgid "Choose the place on the map.\n"
+msgstr "Scegliete il punto sulla carta.\n"
+
+#. idem, il titolo sopra la carta, nel font della pergamena: al più 20 caratteri (160 pixel nello stile
+#. originale)
+msgctxt "motore"
+msgid "Map of Britannia"
+msgstr "Carta di Britannia"
+
+#. idem, i gradi del mirino sotto la carta, come il sestante ma senza la virgola, perché stiano nei 20
+#. caratteri anche con due cifre («Lat. 44 N long. 37 O»); in inglese "{" è il segno dei gradi di U6.CH
+msgctxt "motore"
+msgid "%d{%s %d{%s"
+msgstr "Lat. %d %s long. %d %s"
+
+#. F6.7, comodità «canto_bardo» (misc/bard_song.cpp; TELEMETRIA.md §10.5): al bivacco, finiti i pasti,
+#. dopo la riga di chi monta di guardia, il bardo (Iolo, se no Gwenno o Leodon) canta la strofa del
+#. cronista; sotto vengono i versi, senza traduzione. La riga vuota prima, come per la guardia; il nome ha
+#. al più 6 lettere, quindi la riga sta nei 17 caratteri della pergamena
+msgctxt "motore"
+msgid "\n%s sings:\n"
+msgstr "\n%s canta:\n"
+
+#. Comodità «Quali reagenti mancano» e «Reagenti dai compagni» (core/magic.cpp, translate_ctxt
+#. "reagent"): i nomi del glossario, nei messaggi «Mancano i reagenti: ...» e «Reagenti presi da ...»
+msgctxt "motore/reagent"
+msgid "mandrake root"
+msgstr "radice di mandragora"
+
+msgctxt "motore/reagent"
+msgid "nightshade"
+msgstr "belladonna"
+
+msgctxt "motore/reagent"
+msgid "black pearl"
+msgstr "perla nera"
+
+msgctxt "motore/reagent"
+msgid "blood moss"
+msgstr "muschio sanguigno"
+
+msgctxt "motore/reagent"
+msgid "spider silk"
+msgstr "seta di ragno"
+
+msgctxt "motore/reagent"
+msgid "garlic"
+msgstr "aglio"
+
+msgctxt "motore/reagent"
+msgid "ginseng"
+msgstr "ginseng"
+
+msgctxt "motore/reagent"
+msgid "sulfurous ash"
+msgstr "cenere sulfurea"
+
+#. Comodità «Data e lune dagli orologi» (usecode/u6_usecode.cpp, look_clock_date_and_moongates):
+#. i mesi in «Oggi è il 15 luglio dell'anno 161.»
+msgctxt "motore/month"
+msgid "January"
+msgstr "gennaio"
+
+msgctxt "motore/month"
+msgid "February"
+msgstr "febbraio"
+
+msgctxt "motore/month"
+msgid "March"
+msgstr "marzo"
+
+msgctxt "motore/month"
+msgid "April"
+msgstr "aprile"
+
+msgctxt "motore/month"
+msgid "May"
+msgstr "maggio"
+
+msgctxt "motore/month"
+msgid "June"
+msgstr "giugno"
+
+msgctxt "motore/month"
+msgid "July"
+msgstr "luglio"
+
+msgctxt "motore/month"
+msgid "August"
+msgstr "agosto"
+
+msgctxt "motore/month"
+msgid "September"
+msgstr "settembre"
+
+msgctxt "motore/month"
+msgid "October"
+msgstr "ottobre"
+
+msgctxt "motore/month"
+msgid "November"
+msgstr "novembre"
+
+msgctxt "motore/month"
+msgid "December"
+msgstr "dicembre"
+
+#. idem: la virtù della pietra lunare, con la preposizione, in «I portali lunari portano alla
+#. pietra lunare del Valore.»
+msgctxt "motore/moonstone"
+msgid "Honesty"
+msgstr "dell'Onestà"
+
+msgctxt "motore/moonstone"
+msgid "Compassion"
+msgstr "della Compassione"
+
+msgctxt "motore/moonstone"
+msgid "Valor"
+msgstr "del Valore"
+
+msgctxt "motore/moonstone"
+msgid "Justice"
+msgstr "della Giustizia"
+
+msgctxt "motore/moonstone"
+msgid "Sacrifice"
+msgstr "del Sacrificio"
+
+msgctxt "motore/moonstone"
+msgid "Honor"
+msgstr "dell'Onore"
+
+msgctxt "motore/moonstone"
+msgid "Spirituality"
+msgstr "della Spiritualità"
+
+msgctxt "motore/moonstone"
+msgid "Humility"
+msgstr "dell'Umiltà"
+
+#. F6.7 (D47 a): i nomi dei tasti nell'aiuto dei tasti (tasto H; KeyBinder::buildKeyHelp, keybinding/keys.cpp).
+#. msgid = il nome inglese del tasto in ScummVM (backends/keymapper/hardware-input.cpp, defaultKeys); ScummVM non
+#. traduce Home, End, PgUp, PgDn, e il carattere di quella finestra non ha la ù: «Giu'», come la E' del glossario.
+msgctxt "gui/tasto"
+msgid "Up"
+msgstr "Su"
+
+msgctxt "gui/tasto"
+msgid "Down"
+msgstr "Giu'"
+
+msgctxt "gui/tasto"
+msgid "Left"
+msgstr "Sinistra"
+
+msgctxt "gui/tasto"
+msgid "Right"
+msgstr "Destra"
+
+msgctxt "gui/tasto"
+msgid "Home"
+msgstr "Inizio"
+
+msgctxt "gui/tasto"
+msgid "End"
+msgstr "Fine"
+
+msgctxt "gui/tasto"
+msgid "PgUp"
+msgstr "PagSu"
+
+msgctxt "gui/tasto"
+msgid "PgDn"
+msgstr "PagGiu'"
+
+msgctxt "gui/tasto"
+msgid "Return"
+msgstr "Invio"
+
+msgctxt "gui/tasto"
+msgid "KP Enter"
+msgstr "KP Invio"
+
+msgctxt "gui/tasto"
+msgid "Space"
+msgstr "Spazio"
+
+msgctxt "gui/tasto"
+msgid "Left Alt"
+msgstr "Alt sinistro"

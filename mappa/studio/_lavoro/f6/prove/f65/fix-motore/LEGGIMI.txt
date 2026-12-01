@@ -1,0 +1,78 @@
+F6.5, correzione «motore» dopo il collaudo: l'interprete e la scorta del PNG (9/10/2026)
+=========================================================================================
+
+Il difetto (dal collaudo, f6/prove/f62/col-motore)
+--------------------------------------------------
+tools/u6interp.py prendeva la scorta del PNG da «porta» di mappa/web/dati/personaggi.json, che non ha la qualita'
+(il campo 'q' e' la quantita' degli oggetti che si impilano). _voci ne faceva una voce sola di qualita' IGNOTA, che
+rispondeva a qualunque qualita' in HASOBJ, DELETE e GIVE, senza avvisi. Peer (mod/converse/A053_Peer.u6s), «skif»
+tre volte: l'interprete vendeva tre volte la 149/130 (interprete_peer.txt, «prima»). Nel gioco, col binario della
+F6.5 (sha1 f23e99d4b769), la 149/130, poi la 149/131, poi «Mi spiace, vi ho venduto la mia ultima scialuppa.».
+Il difetto e' VERO e l'ho riprodotto con il comando del collaudatore, nei due motori.
+
+La correzione (solo tools/u6interp.py e tools/test_u6interp.py)
+---------------------------------------------------------------
+- inventari_pacchetto() (tools/u6interp.py:259): legge i 69 blocchi OBJBLK di ul6/SAVEGAME (letto, mai scritto;
+  sono identici a LZOBJBLK e LZDNGBLK decompressi, da cui genera_dati.py fa «porta»: controllato, 69 su 69). Per
+  ogni attore, gli oggetti con qualita', quantita' e posto, nell'ordine del file, che e' quello dell'inventario
+  (ObjManager::load_super_chunk, scummvm-it/engines/ultima/nuvie/core/obj_manager.cpp:153-171, accoda con
+  U6LList::add, misc/u6_list.cpp:60-78; il record di loadObj, core/obj_manager.cpp:1496-1538; gli stati 0x08,
+  0x10, 0x18 di core/obj.h:44-47). Il contenuto di un contenitore va al portatore della radice, come borsa. Per chi
+  si impila quantita' = qty + (qualita' << 8) e qualita' 0 (non si confronta mai); per gli altri la quantita' e'
+  qty, 1 se e' 0 (Obj::get_total_qty, core/obj.cpp:278-288).
+- scorta_png(npc) (:302): [(oggetto, qualita', quantita', posto)] senza l'oro, come prima. Se ul6/SAVEGAME non si
+  legge: personaggi.json, con qualita' IGNOTA.
+- Mondo (:635): la scorta e' {(png, oggetto, qualita', posto): quantita'}. Un numero solo (il prototipo della
+  ricerca, World(npc_stock=...)) vale un pezzo di qualita' IGNOTA.
+- _voci (:940): ogni pezzo della scorta con la sua qualita'; IGNOTA risponde ancora a ogni qualita'. Per il PNG,
+  prima la scorta (ordine dell'inventario), poi cio' che riceve.
+- ignota() e avvisa_ignota() (:1029, :1042): l'avviso quando HASOBJ, DELETE, GIVE o OBJINPARTY chiedono una
+  qualita' diversa da 0 e trovano una voce IGNOTA. Si scrive dopo gli eventi dell'istruzione (riassumi vuole
+  'tolti' subito dopo 'del').
+- mondo_dopo e kw_da_json (:2542, :2579): con --salva-mondo la scorta che resta al PNG va nel file ('scorta':
+  {'png', 'voci'}) e vale se la conversazione dopo e' con lo stesso PNG. Prima Peer avrebbe rivenduto la 149/130
+  nella conversazione dopo.
+- Testata del modulo: un punto nuovo in «Il mondo finto» e l'avviso nuovo nell'elenco degli avvisi.
+- tools/test_u6interp.py: la descrizione delle prove nuove.
+
+Le prove nuove in verifica() (tools/u6interp.py:3177 e :3246)
+------------------------------------------------------------
+- scorta_png(53) = 149/3, 149/4, 149/130, 149/131;
+- Peer, «skif» tre volte, col listato di mod/ e con l'originale, --motore dos e scummvm: 149/130, poi 149/131, poi
+  «Sorry, I sold you my last skiff.»; Peer tiene la 3 e la 4; nessun avviso;
+- scorta data come numeri: la 149/130 venduta tre volte, con l'avviso per HASOBJ e GIVE, nei due motori;
+- --salva-mondo dopo una scialuppa, poi --mondo file.json: la 149/131, poi «sold you my last skiff»;
+- Papa': la sua chiave e' la 64/13 del pacchetto, e la perde lui.
+
+Esiti
+-----
+- Il comando del collaudatore (interprete_peer.txt): prima tre volte GIVE 149.130 e «Peer perde 3 atto (149)»;
+  dopo GIVE 149.130, GIVE 149.131, «Sorry, I sold you my last skiff.», Peer -1 149.130 e -1 149.131, nei due motori.
+  Col mondo dello scenario (compagnia 1,2,3,4, l'Avatar con 300 monete, Dupre 30 in borsa) e i tasti del gioco
+  (skif,1,y,skif,1,y,skif,n,bye): stesso percorso, nei due motori, nessun avviso.
+- Nel gioco (svm_fix.py, il caso peer_tre_scialuppe e lo scenario del collaudatore, il banco di ../motore/svm.py,
+  Xvfb :92, binario sha1 f23e99d4b769, che non e' cambiato): esiti/peer_tre_scialuppe_dopo_1. Registro degli
+  eventi: oro -30, «passato» 149 q130; oro -30, «passato» 149 q131; poi «Mi spiace, vi ho venduto la mia ultima
+  scialuppa.». Autosalvataggio: Peer 149/3 e 149/4; l'Avatar 149/131, 149/130 e 240 monete; karma 81. Uguale
+  all'esito del collaudatore e all'interprete.
+- test_u6interp.py: 84 prove, 0 fallite (prima 79, 0 fallite).
+- confronta.py: i rapporti completi (visita senza --risposte) dei 48 listati dei personaggi che portano oggetti,
+  mod e originali, nei due motori, col vecchio interprete (prima/u6interp.py, girato da un albero specchio in
+  scratch) e col nuovo. Cambiano solo i quattro maestri d'ascia, Arty, Peer, Trebor e Fentrissa
+  (rapporti_differenze.txt): i rami «Sorry, I sold you my last ship/skiff» e i loro DECL, che prima erano fra le
+  righe mai eseguite, ora si raggiungono; la visita fa uno o due stati in meno. Gli altri 44 listati danno lo
+  stesso rapporto, tolti i tempi.
+- banco_cronista.py (con --radice in scratch): tutti i gruppi passano, F6.4 11 su 11 (le ricette degli indizi,
+  che usano l'interprete: 100 controlli su 100), F6.5 4 su 4, uscita 0. Al primo giro «manuale_delle_differenze»
+  non tornava: un altro agente stava riscrivendo mappa/manuale/motori.json (19.52.12) e dati/manuale.json
+  (19.52.42) proprio allora; rifatto subito dopo, torna.
+
+Per rifare il confronto col vecchio interprete
+----------------------------------------------
+Il vecchio interprete calcola i percorsi dalla propria cartella, quindi va messo in un albero specchio:
+    S=<scratch>/specchio; mkdir -p $S/tools; for d in src mod mappa ul6; do ln -s /data/claude/ultima6/$d $S/$d; done
+    for f in /data/claude/ultima6/tools/*.py; do ln -s $f $S/tools/; done; rm $S/tools/u6interp.py
+    cp prima/u6interp.py $S/tools/
+    python3 confronta.py $S/tools/u6interp.py <scratch>/rapporti_prima
+    python3 confronta.py /data/claude/ultima6/tools/u6interp.py <scratch>/rapporti_dopo
+(nella prima riga dei rapporti di mod/ lo specchio non scrive «- modificato»: va ignorata, come i tempi).

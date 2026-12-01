@@ -1,0 +1,206 @@
+#### A015_Anya
+
+```
+EN \n\n"Tiberius the healer hath tended Matt since he was a lad. If any knoweth what might be done, 'tis he."
+IT \n\n"Tiberius, il guaritore, ha in cura Matt da quando era ragazzo. Se qualcuno sa che cosa si può fare, è lui."
+
+EN \n\n"By day he keepeth his shop north of here, and of an evening he taketh his supper with us."
+IT \n\n"Di giorno sta nella sua bottega, qui a nord; la sera viene a cena da noi."
+
+EN "My Matt hath lived in silence since he was a boy. Yet he hath felt our Ariana play, and 'twas thy doing."
+IT "Il mio Matt vive nel silenzio da quando era bambino. Eppure ha sentito suonare la nostra Ariana, e il merito è vostro."
+
+EN \n\n"Now he taps out her tunes on the tables while I serve. The customers stare. I think him the happiest man in Britain."
+IT \n\n"Adesso batte le sue melodie sui tavoli mentre servo. I clienti lo guardano strano. Io dico che è l'uomo più felice di Britain."
+
+EN "Thou art still trying for my Matt? Bless thee. Whatever comes of it, I'll not forget thy kindness."
+IT "State ancora cercando un modo per il mio Matt? Che il cielo vi benedica. Comunque vada, non dimenticherò la vostra gentilezza."
+
+EN Anya hurries over, wiping her hands on her apron. Her eyes are red, but she is smiling.\n*\n"I saw it, $G. Mine own Matt, with his hands on that old harpsichord, and our Ariana playing for him."
+IT Anya vi viene incontro asciugandosi le mani nel grembiule. Ha gli occhi rossi, ma sorride.\n*\n"L'ho visto, $G. Il mio Matt, con le mani su quel vecchio clavicembalo, e la nostra Ariana che suonava per lui."
+
+EN \n\n"Thou didst not find a spell. Thou didst find something better."
+IT \n\n"Non avete trovato un incantesimo. Avete trovato qualcosa di meglio."
+
+EN \n\n"And I've baked thee a cake."
+IT \n\n"E vi ho preparato una torta."
+
+EN "Ah, $G! I've kept thy cake for thee."
+IT "Ah, $G! Vi ho tenuto da parte la torta."
+
+EN  "But thou canst carry no more! Come back for it when thy pack is lighter."
+IT  "Ma non riuscireste a portarla! Tornate a prenderla quando lo zaino sarà meno pieno."
+
+EN \n\nShe presses the cake into your hands. "And put away thy gold. Not for this one."
+IT \n\nVi mette la torta fra le mani. "E mettete via l'oro. Questa no."
+
+```
+
+#### A026_Tiberius
+
+```
+[parole] hear,deaf,matt  ->  udit,sord,sent,orec,matt,hear,deaf
+
+EN "Matt, Anya's husband? A good man, and a patient one. He lost his hearing as a boy."
+IT "Matt, il marito di Anya? Un brav'uomo, e paziente. Ha perso l'udito da ragazzo."
+
+EN "So Anya hath asked thee too." Tiberius sighs.
+IT "Dunque Anya l'ha chiesto anche a voi." Tiberius sospira.
+
+EN \n\n"I have tried every spell I know upon him. I can mend wounds, purge poison, even raise the dead; but no spell in all the Compendium giveth back what was lost in childhood."
+IT \n\n"Su di lui ho provato ogni incantesimo che conosco. So chiudere le ferite, purgare i veleni, perfino resuscitare i morti; ma nessun incantesimo del Compendio restituisce ciò che si è perso da bambini."
+
+EN \n\n"And yet..." He rubs his chin. "At the midsummer fair I saw Matt tap his foot when the drummers played. What the ear cannot hear, the bones may yet feel."
+IT \n\n"Eppure..." Si gratta il mento. "Alla fiera di mezza estate ho visto Matt battere il piede al ritmo dei tamburi. Ciò che l'orecchio non sente, forse le ossa lo sentono ancora."
+
+EN \n\n"I am no musician. Ask the bards at the Conservatory: Kenneth knoweth more of music than any man in Britain."
+IT \n\n"Io non sono un musicista. Chiedete ai bardi del Conservatorio: di musica Kenneth ne sa più di chiunque altro a Britain."
+
+```
+
+#### A011_Kenneth
+
+```
+[parole] matt,deaf,hear  ->  matt,sord,udit,sent,orec,deaf,hear
+
+EN "Matt, Ariana's father? He comes to every concert she gives, and watches her hands as though he could hear them."
+IT "Matt, il padre di Ariana? Non manca a un solo concerto della figlia, e le guarda le mani come se potesse sentirle."
+
+EN "Tiberius sent thee? Then here is a bard's secret: music is not only for the ears."
+IT "Vi manda Tiberius? Allora eccovi un segreto da bardo: la musica non è fatta solo per le orecchie."
+
+EN \n\n"Every note is a trembling: of the string, of the wood, of the very air. Lay thy hand upon a harpsichord while it plays, and thou wilt feel each one."
+IT \n\n"Ogni nota è un fremito: della corda, del legno, dell'aria stessa. Posate la mano su un clavicembalo mentre suona, e le sentirete tutte, una per una."
+
+EN \n\n"Let Matt rest his hands upon the case, and the music will run through his fingers."
+IT \n\n"Fate che Matt posi le mani sulla cassa, e la musica gli correrà fra le dita."
+
+EN \n\n"But mark me: 'tis not my playing he longs for. It must be @Ariana who plays for him."
+IT \n\n"Ma badate: non è la mia musica che desidera. Per lui deve suonare @Ariana."
+
+```
+
+#### A013_Ariana
+
+```
+[parole] retu  ->  rest,ripo,rend,retu
+
+[parole] papa,fath,dad,matt  ->  pap,padr,matt,fath,dad
+
+[\n\n] (resta com'e')
+
+EN "Don't forget: tonight at the tavern I'm going to play for Papa!"
+IT "Non dimenticatevelo: stasera alla taverna suono per papà!"
+
+EN Ariana tugs at your sleeve. "Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music."\n*\n"But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?"\n*\n"Do you really think I can do it?" 
+IT Ariana vi tira per la manica. "Il maestro Kenneth mi ha detto cosa gli avete chiesto. Dice che dovrei suonare il clavicembalo per papà, con le sue mani appoggiate sul legno, così lui sente la musica."\n*\n"Ma non sono ancora abbastanza brava! E se sbaglio? E se lui non sente niente?"\n*\n"Pensate davvero che ce la farò?" 
+
+EN She looks down at her shoes. "Maybe when I'm bigger."
+IT Si guarda le scarpe. "Forse quando sarò più grande."
+
+EN She takes a deep breath and nods, very seriously. "All right. I'll do it."
+IT Fa un respiro profondo e annuisce, serissima. "Va bene. Lo farò."
+
+EN \n*\n"Now, before I lose my nerve!"
+IT \n*\n"Adesso, prima che mi passi il coraggio!"
+
+EN \n*\n"Tonight, when I go to help Mama at the tavern, I'll play for Papa. Will you come and listen?"
+IT \n*\n"Stasera, quando vado ad aiutare la mamma alla taverna, suonerò per papà. Venite ad ascoltare?"
+
+EN "You came! Papa's here. I'm going to play for him now."
+IT "Eccovi! Papà è qui. Adesso suono per lui."
+
+EN \n\nAriana takes her father by the hand and leads him to the old harpsichord in the corner. She lays his palms flat upon its wooden case, and sits down to play.
+IT \n\nAriana prende il padre per mano e lo porta al vecchio clavicembalo nell'angolo. Gli posa i palmi aperti sulla cassa di legno, poi si siede a suonare.
+
+EN \n\nShe plays 'Stones', the first song every bard learns: slowly at first, then sure and bright.
+IT \n\nSuona 'Pietre', la prima canzone che ogni bardo impara: piano, all'inizio, poi sicura e limpida.
+
+EN \n\nFor a long moment Matt's face does not change. Then his fingers tremble against the wood, and his lips part.
+IT \n\nPer un lungo istante il volto di Matt resta immobile. Poi le sue dita tremano sul legno, e le labbra gli si schiudono.
+
+EN \n\nHe closes his eyes. His foot begins to tap, out of time at first, then with every note.
+IT \n\nChiude gli occhi. Il piede comincia a battere, prima fuori tempo, poi a ogni nota.
+
+EN \n\nWhen the last note fades, Matt kneels and folds his daughter in his arms. Behind the bar, Anya stands with a tray forgotten in her hands, weeping.
+IT \n\nQuando l'ultima nota si spegne, Matt si inginocchia e stringe a sé la figlia. Dietro il banco Anya è rimasta con un vassoio dimenticato fra le mani, e piange.
+
+EN \n\nMatt looks up at you. He touches his heart, then the harpsichord, then raises his open hand to you: a sign even you can understand.
+IT \n\nMatt alza gli occhi su di voi. Si tocca il cuore, poi il clavicembalo, poi vi tende la mano aperta: un segno che capite anche voi.
+
+EN \n\nAriana wipes her eyes and grins at you. "He felt it! He felt my music!"
+IT \n\nAriana si asciuga gli occhi e vi sorride. "L'ha sentita! Ha sentito la mia musica!"
+
+EN  "And you heard me too, like you promised. I'm a little older now, aren't I?"
+IT  "E mi avete sentita anche voi, come avevate promesso. Adesso sono un po' più grande, vero?"
+
+EN "Papa taps my songs on the tables now. Mama says it drives the customers mad, but she's smiling when she says it."
+IT "Adesso papà batte le mie canzoni sui tavoli. La mamma dice che fa impazzire i clienti, ma quando lo dice sorride."
+
+EN "Papa can't hear. But he always watches me when I play."
+IT "Papà non sente. Però quando suono mi guarda sempre."
+
+EN "You still have the rune! Are you done with it now?" 
+IT "Avete ancora la runa! Avete finito di usarla?" 
+
+EN "Okay. But take good care of it!"
+IT "Va bene. Ma trattatela con cura!"
+
+EN She reaches for it, then frowns. "It's stuck at the bottom of a bag! Take it out first, then give it to me."
+IT Allunga la mano, poi aggrotta la fronte. "Sta in fondo a una borsa! Prima tiratela fuori, poi datemela."
+
+EN She takes the rune in both hands and tucks it carefully back into her pocket. "Thank you for bringing it back. Mama says a borrowed thing should always come home."
+IT Prende la runa con tutte e due le mani e la rimette con cura in tasca. "Grazie di averla riportata. La mamma dice che le cose prese in prestito devono sempre tornare a casa."
+
+EN "I'm looking after the Rune of Compassion again. Do you need it?" 
+IT "Adesso la Runa della Compassione la custodisco di nuovo io. Vi serve ancora?" 
+
+EN "Okay. I'll keep it safe."
+IT "Va bene. La tengo al sicuro io."
+
+EN "Here. Bring it back when you're done, all right?"
+IT "Ecco. Riportatemela quando avete finito, va bene?"
+
+```
+
+#### A014_Matt
+
+```
+EN Matt's face lights up when he sees you. He drums a few notes of Ariana's song on the table, lays his hand over his heart, and bows his head to you.\n
+IT A vedervi, il volto di Matt si illumina. Batte sul tavolo qualche nota della canzone di Ariana, si posa una mano sul cuore e china il capo davanti a voi.\n
+
+```
+
+#### A076_Whitsaber
+
+```
+[parole] retu  ->  rest,ripo,rend,retu
+
+EN "Ah, the Rune of Honor! Hast thou finished thy business with it, Avatar?" 
+IT "Ah, la Runa dell'Onore! Avete finito ciò che dovevate farne, Avatar?" 
+
+EN "Then keep it as long as thy quest requires. Trinsic knows thou wilt return it."
+IT "Allora tenetela finché la vostra impresa lo richiede. Trinsic sa che la riporterete."
+
+EN "Hmm? It seems to be buried in one of thy packs, Avatar. Take it out, and I'll gladly have it back."
+IT "Mmh? Pare sepolta in fondo a una delle vostre borse, Avatar. Tiratela fuori e la riprenderò volentieri."
+
+EN He takes the rune with a little bow. "Thou hast done the honorable thing, as I knew thou wouldst!"
+IT Prende la runa con un piccolo inchino. "Avete fatto la cosa onorevole, come sapevo che avreste fatto!"
+
+EN \n\n"I'll keep it in my house for now, mind. A pedestal in the open square, with gargoyles abroad... well. Shouldst thou need it again, thou hast but to ask."
+IT \n\n"Per ora la terrò in casa mia, badate. Un piedistallo in mezzo alla piazza, con i gargoyle in giro... insomma. Se vi servisse di nuovo, basta chiedere."
+
+EN "The Rune of Honor is safe in my keeping. Dost thou need it again?" 
+IT "La Runa dell'Onore è al sicuro presso di me. Vi serve di nuovo?" 
+
+EN "Then it stays with me."
+IT "Allora resta con me."
+
+EN "Thou art carrying too much, Avatar. Lighten thy load and come back for it."
+IT "Portate troppo peso, Avatar. Alleggeritevi e tornate a prenderla."
+
+EN "Take it, with Trinsic's blessing, and bring it home when thou art done."
+IT "Prendetela, con la benedizione di Trinsic, e riportatela a casa quando avrete finito."
+
+```

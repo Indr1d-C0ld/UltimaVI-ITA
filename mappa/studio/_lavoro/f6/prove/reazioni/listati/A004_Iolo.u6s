@@ -1,0 +1,595 @@
+; Iolo - CONVERSE.A elemento 4, NPC 4
+    SIDENT 4 "Iolo"
+    SLOOK "your old friend Iolo.\n*"
+    SCONVERSE
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "\"Well, $P, do you need @help with something? Or maybe you've got time for a @story, eh?\""
+    IF 20 VAR d3:40 GE EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    ENDIF
+    IF 21 VAR d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"You know, I've been trying to set some of their words to music. Gargish has a fine rhythm to it, if you don't mind the growling.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+    ENDIF
+    IF 20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+L001:
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Iolo's the only name I remember having.\" (He pronounces his name 'Yo-low.')"
+    JUMP L000
+    KEYWORDS "help"
+    ANSWER
+    TEXT "\"If you want me to @gather all our gold together so you can carry it, just say so.\"\n*\n\"Or I could @split it up evenly, if you prefer.\""
+    JUMP L000
+    KEYWORDS "gath,pool"
+    ANSWER
+    JUMP L026
+    KEYWORDS "spli,shar"
+    ANSWER
+    JUMP L031
+    KEYWORDS "hut,home,smit,clue"
+    ANSWER
+    TEXT "\"My hut is in the Deep Forest, south of Yew.\"\n*\n\"My horse Smith lives there.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I've been a crossbow maker for so long, I've gotten weary of it.\"\n\n*\"Hopefully, now that my @apprentice has taken over the shop, I'll be able to spend more time as a @bard.\""
+    JUMP L000
+    KEYWORDS "appr,shop,cros"
+    ANSWER
+    TEXT "\"My shop still sells the finest crossbows in the land.\"\n*\n\"I've done a lot over the years to refine the design, and I trained my apprentice well.\"\n*\n\"I'm sure she'll carry on the tradition in fine fashion.\""
+    JUMP L000
+    KEYWORDS "bard"
+    ANSWER
+    TEXT "\"Yes, it's always been a hobby of mine.\"\n*\n\"Have you heard the piece 'Stones' that I composed some years ago?\" "
+    JUMP L002
+    KEYWORDS "wife,gwen"
+    ANSWER
+    TEXT "\"She's had more time to develop her musical talents than I all these years.\"\n*\n\"But after this @quest I hope to join her in @Minoc and enter the artisan's @guild.\""
+    JUMP L000
+    KEYWORDS "ques"
+    ANSWER
+    TEXT "\"There always seems to be a quest when you come to visit us, doesn't there?\"\n*\n\"Some time you should just drop by for @tea.\""
+    JUMP L000
+    KEYWORDS "tea"
+    ANSWER
+    TEXT "\"All right, make it Frasier's @Folly, then.\""
+    JUMP L000
+    KEYWORDS "fras,foll"
+    ANSWER
+    TEXT "\"A drink worthy enough to greet an old friend.\""
+    JUMP L000
+    KEYWORDS "mino"
+    ANSWER
+    TEXT "\"Not as big as @Britain, but it's a peaceful town.\""
+    JUMP L000
+    KEYWORDS "arti,guil,musi"
+    ANSWER
+    TEXT "\"Though there is still need for the instruments of war, as I grow in years I would now take up those of peace.\""
+    JUMP L000
+    KEYWORDS "brit"
+    ANSWER
+    TEXT "\"You know. Where Mr. @Nose hangs out.\""
+    JUMP L000
+    KEYWORDS "mr,nose,nibs"
+    ANSWER
+    TEXT "\"Remember, he doesn't like people to call him that...\""
+    JUMP L000
+    KEYWORDS "join"
+    ANSWER
+    TEXT "\"I've been with you since we saved you from those @gargoyles, haven't I?\""
+    JUMP L000
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"They're pretty ugly looking, if you ask me...\""
+    JUMP L000
+    KEYWORDS "leav"
+    ANSWER
+    TEXT "\"His nibs, the king, told me I should stay with you constantly.\"\n*\n\"I'll make an exception when you have to relieve yourself, of course.\""
+    JUMP L000
+    KEYWORDS "stor"
+    ANSWER
+    TEXT "\"My favorite one is about the time I had to wake Dupre up for a tournament..."
+    IF d3:2 INPARTY EVAL
+    TEXT "\"\n"
+    WAIT
+    PORTRAIT d3:2 EVAL
+    TEXT "\nDupre cuts in.\n\"Iolo! You promised NEVER to tell anyone about that!\"\n"
+    WAIT
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\"Yes, you're right. I'm sorry.\" He whispers to you, \"Ask me later when he's not around...\""
+    ELSE
+    TEXT "\"\n"
+    WAIT
+    TEXT "\n\"But maybe I shouldn't tell you about that. After all, I did promise...\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"I've still got to tell you that story about Dupre sometime...\"\n"
+    BYE
+    KEYWORDS "spam"
+    ANSWER
+    TEXT "\"Ask Shamino about that.\""
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 ADD EVAL
+    ASK
+    JUMP L001
+    KEYWORDS "humbug"
+    ANSWER
+    IF 3 VAR d3:3 EQ EVAL
+    DECL 9 VAR
+    ASSIGN 20 VAR EVAL
+    JUMP L003
+    ENDIF
+    TEXT "\"Ask Shamino about that.\""
+    JUMP L000
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Ask Shamino about that.\""
+    ENDANSWER
+    JUMP L000
+L002:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Oh, you should get my wife @Gwenno to teach it to you some time.\""
+    JUMP L000
+    ENDANSWER
+    TEXT "\n\"It's one of my favorites.\""
+    JUMP L000
+L003:
+    TEXT "Secret Cheaters Menu!\n1. Get items\n2. Set flags\n3. View npcs\n4. Edit party\n5. Edit player\n"
+    INPUTNUM 0 VAR
+    TEXT "\n"
+    IF 0 VAR d3:1 EQ EVAL
+    JUMP L004
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    JUMP L005
+    ENDIF
+    IF 0 VAR d3:3 EQ EVAL
+    JUMP L008
+    ENDIF
+    IF 0 VAR d3:4 EQ EVAL
+    JUMP L016
+    ENDIF
+    IF 0 VAR d3:5 EQ EVAL
+    JUMP L022
+    ENDIF
+    TEXT "Have a nice day!\n"
+    BYE
+L004:
+    TEXT "Object number?\n"
+    INPUT 0 VAR
+    TEXT "Quality? "
+    INPUT 1 VAR
+    TEXT "Quantity? "
+    INPUT 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+    ENDIF
+    IF d3:1 CANCARRY 0 VAR 2 VAR WEIGHT LT EVAL
+    TEXT "\"That's too heavy for you... But I'll let you have it anyway!\"\n*"
+    ENDIF
+    NEW d3:1 EVAL 0 VAR EVAL 1 VAR EVAL 2 VAR EVAL
+    JUMP L003
+L005:
+    TEXT "\nNpc number? "
+    INPUT 0 VAR
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+L006:
+    TEXT "\n\nM H 2 3 4 5 6 7\n"
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L007:
+    DECL 2 VAR
+    ASSIGN 0 VAR 1 VAR FLAG EVAL
+    TEXT "#2 "
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR d3:8 LT EVAL
+    JUMP L007
+    ENDIF
+    TEXT "\n\n0-7 to toggle, 8 or 9 exits: "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:7 GT EVAL
+    TEXT "\n"
+    JUMP L005
+    ENDIF
+    IF 0 VAR 3 VAR FLAG EVAL
+    CLEARF 0 VAR EVAL 3 VAR EVAL
+    ELSE
+    SETF 0 VAR EVAL 3 VAR EVAL
+    ENDIF
+    JUMP L006
+L008:
+    TEXT "1. Portraits\n2. Inventories\n3. Item search\n4. Set worktype\n"
+    INPUTNUM 0 VAR
+    TEXT "\n"
+    IF 0 VAR d3:1 EQ EVAL
+    JUMP L009
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    JUMP L009
+    ENDIF
+    IF 0 VAR d3:3 EQ EVAL
+    JUMP L013
+    ENDIF
+    IF 0 VAR d3:4 EQ EVAL
+    JUMP L015
+    ENDIF
+    JUMP L003
+L009:
+    TEXT "1. Individuals\n2. View all\n"
+    INPUTNUM 1 VAR
+    TEXT "\n"
+    IF 1 VAR d3:1 EQ EVAL
+    JUMP L010
+    ENDIF
+    IF 1 VAR d3:2 EQ EVAL
+    JUMP L011
+    ENDIF
+    JUMP L008
+L010:
+    TEXT "Npc number? "
+    INPUT 1 VAR
+    TEXT "\n"
+    IF 1 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    IF 0 VAR d3:1 EQ EVAL
+    PORTRAIT 1 VAR EVAL
+    ELSE
+    INVENTORY 1 VAR EVAL
+    ENDIF
+    JUMP L010
+L011:
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+L012:
+    IF 0 VAR d3:1 EQ EVAL
+    PORTRAIT 1 VAR EVAL
+    ELSE
+    INVENTORY 1 VAR EVAL
+    ENDIF
+    TEXT "Npc #1.\n*"
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR d4:189 LT EVAL
+    JUMP L012
+    ENDIF
+    JUMP L008
+L013:
+    TEXT "Object type? "
+    INPUT 0 VAR
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    TEXT "\nPeople that have those:\n"
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+L014:
+    IF 1 VAR 0 VAR d3:0 HASOBJ EVAL
+    TEXT "#1 "
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR d4:189 LT EVAL
+    JUMP L014
+    ENDIF
+    TEXT "\n\n"
+    JUMP L013
+L015:
+    TEXT "Npc number? "
+    INPUT 1 VAR
+    IF 1 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    TEXT "Worktype? "
+    INPUT 2 VAR
+    WORKTYPE 1 VAR EVAL 2 VAR EVAL
+    TEXT "'Tis done!\n"
+    JUMP L015
+L016:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L017:
+    SETNAME 0 VAR d3:1 NPC EVAL
+    TEXT "#2. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 24 VAR LE EVAL
+    JUMP L017
+    ENDIF
+    TEXT "Edit whom? "
+    INPUTNUM 0 VAR
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 SUB EVAL
+    IF 0 VAR 24 VAR GT EVAL
+    JUMP L003
+    ENDIF
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 NPC EVAL
+    SETNAME 0 VAR EVAL
+L018:
+    TEXT "$Y\n"
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 STR EVAL
+    TEXT "1. Str = #1\n"
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 INT EVAL
+    TEXT "2. Int = #1\n"
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 DEX EVAL
+    TEXT "3. Dex = #1\n"
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 LVL EVAL
+    TEXT "4. Lvl = #1\n"
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 EXP EVAL
+    TEXT "5. Exp = #1\n6. Heal up\n7. Get a horse!\n"
+    INPUTNUM 1 VAR
+    IF 1 VAR d3:1 EQ EVAL
+    JUMP L019
+    ENDIF
+    IF 1 VAR d3:2 EQ EVAL
+    JUMP L019
+    ENDIF
+    IF 1 VAR d3:3 EQ EVAL
+    JUMP L019
+    ENDIF
+    IF 1 VAR d3:4 EQ EVAL
+    JUMP L019
+    ENDIF
+    IF 1 VAR d3:5 EQ EVAL
+    JUMP L019
+    ENDIF
+    IF 1 VAR d3:6 EQ EVAL
+    JUMP L020
+    ENDIF
+    IF 1 VAR d3:7 EQ EVAL
+    JUMP L021
+    ENDIF
+    JUMP L003
+L019:
+    TEXT "\nAdd how much? "
+    INPUT 2 VAR
+    IF 1 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 0 VAR 2 VAR STR EVAL
+    ENDIF
+    IF 1 VAR d3:2 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 0 VAR 2 VAR INT EVAL
+    ENDIF
+    IF 1 VAR d3:3 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 0 VAR 2 VAR DEX EVAL
+    ENDIF
+    IF 1 VAR d3:4 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 0 VAR 2 VAR LVL EVAL
+    ENDIF
+    IF 1 VAR d3:5 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 0 VAR 2 VAR EXP EVAL
+    ENDIF
+    JUMP L018
+L020:
+    IF 0 VAR WOUNDED EVAL
+    HEAL 0 VAR EVAL
+    TEXT " Healed! "
+    ENDIF
+    IF 0 VAR POISONED EVAL
+    CURE 0 VAR EVAL
+    TEXT " Cured! "
+    ENDIF
+    JUMP L018
+L021:
+    IF 0 VAR HORSED d3:0 EQ EVAL
+    HORSE 0 VAR EVAL
+    TEXT " Horsed! "
+    ENDIF
+    JUMP L018
+L022:
+    DECL 0 VAR
+    ASSIGN 26 VAR EVAL
+    TEXT "Quest flag = #0\nKarma = #9\n\n1. Set Quest Flag\n2. Add Karma\n3. Subtract Karma\n"
+    INPUTNUM 0 VAR
+    TEXT "\n"
+    IF 0 VAR d3:1 EQ EVAL
+    JUMP L023
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    JUMP L024
+    ENDIF
+    IF 0 VAR d3:3 EQ EVAL
+    JUMP L025
+    ENDIF
+    JUMP L003
+L023:
+    TEXT "Set to what? "
+    INPUTNUM 0 VAR
+    DECL 26 VAR
+    ASSIGN 0 VAR EVAL
+    TEXT "\n"
+    JUMP L022
+L024:
+    TEXT "How much? "
+    INPUT 0 VAR
+    ADDKARMA 0 VAR EVAL
+    DECL 9 VAR
+    ASSIGN 9 VAR 0 VAR ADD EVAL
+    TEXT "\n"
+    JUMP L022
+L025:
+    TEXT "How much? "
+    INPUT 0 VAR
+    SUBKARMA 0 VAR EVAL
+    DECL 9 VAR
+    ASSIGN 9 VAR 0 VAR SUB EVAL
+    TEXT "\n"
+    JUMP L022
+L026:
+    DECL 6 VAR
+    ASSIGN d3:1 EVAL
+    DECL 7 VAR
+    ASSIGN d3:0 EVAL
+L027:
+    IF 6 VAR 23 VAR GT EVAL
+    JUMP L029
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 6 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    IF 5 VAR d3:0 EQ EVAL
+    JUMP L028
+    ENDIF
+    IF d3:1 CANCARRY d3:0 EQ EVAL
+    JUMP L030
+    ENDIF
+    IF 5 VAR d3:1 CANCARRY GT EVAL
+    DECL 5 VAR
+    ASSIGN d3:1 CANCARRY EVAL
+    ENDIF
+    DELETE 6 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    NEW d3:1 EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 7 VAR
+    ASSIGN 7 VAR 5 VAR ADD EVAL
+    IF d3:1 CANCARRY d3:0 EQ EVAL
+    JUMP L027
+    ENDIF
+L028:
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L027
+L029:
+    IF 7 VAR EVAL
+    TEXT "Iolo gathers up everyone's gold and hands it to you."
+    ELSE
+    TEXT "\"None of us are carrying any gold, $G.\""
+    ENDIF
+    JUMP L000
+L030:
+    IF 7 VAR EVAL
+    TEXT "Iolo collects some gold together and hands it to you.\n*\n\"Here, this is all you can carry right now.\""
+    ELSE
+    TEXT "\"You're carrying enough already, I think.\""
+    ENDIF
+    JUMP L000
+L031:
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+    DECL 7 VAR
+    ASSIGN d3:0 EVAL
+L032:
+    IF 6 VAR 23 VAR GT EVAL
+    JUMP L034
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 6 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    IF 5 VAR d3:0 EQ EVAL
+    JUMP L033
+    ENDIF
+    DELETE 6 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 7 VAR
+    ASSIGN 7 VAR 5 VAR ADD EVAL
+L033:
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L032
+L034:
+    IF 7 VAR d3:0 EQ EVAL
+    TEXT "\"But we have no gold, $G!\""
+    JUMP L000
+    ENDIF
+    IF 7 VAR 23 VAR LE EVAL
+    TEXT "\"We don't have enough gold to bother with, $G.\""
+    JUMP L000
+    ENDIF
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+    DECL 8 VAR
+    ASSIGN 7 VAR 23 VAR d3:1 ADD DIV EVAL
+L035:
+    IF 6 VAR 23 VAR GT EVAL
+    JUMP L037
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 8 VAR EVAL
+    DECL 9 VAR
+    ASSIGN 6 VAR d3:0 NPC EVAL
+    IF 5 VAR 9 VAR CANCARRY GT EVAL
+    DECL 5 VAR
+    ASSIGN 9 VAR CANCARRY EVAL
+    ENDIF
+    IF 5 VAR 7 VAR GT EVAL
+    DECL 5 VAR
+    ASSIGN 7 VAR EVAL
+    ENDIF
+    IF 5 VAR d3:0 EQ EVAL
+    JUMP L036
+    ENDIF
+    NEW 9 VAR EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 7 VAR
+    ASSIGN 7 VAR 5 VAR SUB EVAL
+L036:
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L035
+L037:
+    IF 7 VAR d3:0 EQ EVAL
+    TEXT "Iolo gathers everyone's gold together and divides it evenly."
+    JUMP L000
+    ENDIF
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+L038:
+    IF 6 VAR 23 VAR GT EVAL
+    JUMP L040
+    ENDIF
+    DECL 9 VAR
+    ASSIGN 6 VAR d3:0 NPC EVAL
+    DECL 5 VAR
+    ASSIGN 9 VAR CANCARRY EVAL
+    IF 5 VAR 7 VAR GT EVAL
+    DECL 5 VAR
+    ASSIGN 7 VAR EVAL
+    ENDIF
+    IF 5 VAR d3:0 EQ EVAL
+    JUMP L039
+    ENDIF
+    NEW 9 VAR EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 7 VAR
+    ASSIGN 7 VAR 5 VAR SUB EVAL
+    IF 7 VAR d3:0 EQ EVAL
+    JUMP L040
+    ENDIF
+L039:
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L038
+L040:
+    TEXT "Iolo splits up the gold between everyone who has room to carry any."
+    JUMP L000

@@ -1,0 +1,73 @@
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 12 eventi, 4 passi e 4 traguardi.
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 13 in poi è la partita 2 (10 eventi, 5 passi e 1 traguardo).
+cronista: richiesta 1 (nuova) fatta: Dalla partita 1 di Banco nasce la partita 2: gli stati da adesso vanno lì (ultimo stato visto: 7-05-0161 10:20).
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 6 in poi è la partita 2 (1 evento, 0 passi e 0 traguardi).
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 5 eventi, 0 passi e 1 traguardo.
+salvataggi: i nomi dei sotterranei non si sanno ([Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/documenti/banco_dopo/banco_cronista_vjj_u0g7/salvataggi/gioco_sotto/MAP')
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/documenti/banco_dopo/banco_cronista_vjj_u0g7
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.0 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.0 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.1 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.0 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.6 s)
+F6.1      passi_che_chiedono_posseduti   OK  (4 controlli, 0.1 s)
+F6.1      rune_in_momenti_diversi        OK  (8 controlli, 0.0 s)
+F6.1      partita_di_prima               OK  (7 controlli, 0.1 s)
+F6.1      rune_nel_dos                   OK  (3 controlli, 0.0 s)
+F6.1      rune_riportate_fra_due_salvataggi OK  (10 controlli, 0.0 s)
+F6.1      runa_onore_senza_salvataggio   OK  (11 controlli, 0.1 s)
+F6.1      rune_nelle_partite_unite       OK  (3 controlli, 0.0 s)
+F6.1      rune_dopo_la_divisione         OK  (3 controlli, 0.0 s)
+F6.1      il_silenzio_di_matt            OK  (12 controlli, 0.1 s)
+F6.1      le_rune_restituite             OK  (8 controlli, 0.1 s)
+F6.1      dati_del_catalogo              OK  (34 controlli, 0.0 s)
+F6.1      dati_degli_indizi              OK  (101 controlli, 0.0 s)
+F6.1      bit_accesi_dai_listati         OK  (26 controlli, 0.0 s)
+F6.1      fonti_che_esistono             OK  (119 controlli, 0.0 s)
+F6.2      reazione_una_volta             OK  (5 controlli, 0.0 s)
+F6.2      reazione_nel_dos               OK  (2 controlli, 0.0 s)
+F6.2      reazioni_senza_riga            OK  (6 controlli, 0.0 s)
+F6.2      karma_che_si_riaccende         OK  (5 controlli, 0.1 s)
+F6.2      anya_permesso_o_bugia          OK  (4 controlli, 0.1 s)
+F6.2      traguardi_delle_reazioni       OK  (6 controlli, 0.0 s)
+F6.2      reazioni_divise_e_unite        OK  (6 controlli, 1.3 s)
+F6.2      reazione_nel_diario_in_gioco   OK  (2 controlli, 0.1 s)
+F6.2      sito_senza_reazioni            OK  (3 controlli, 0.1 s)
+F6.2      dati_delle_reazioni            NON TORNA  (265 controlli, 0.0 s)
+    NO  R13: mod/converse/A059_Lenora.u6s:27 e' il SETF del bit: 'WAIT' (atteso 'SETF d3:235 EVAL d3:2 EVAL')
+    NO  R14: mod/converse/A060_Boskin.u6s:45 e' il SETF del bit: 'IF d3:245 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND EVAL' (atteso 'SETF d3:235 EVAL d3:2 EVAL')
+F6.2      dati_dei_traguardi_e_dell_indizio NON TORNA  (52 controlli, 1.5 s)
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 59/2 ([('mod/converse/A059_Lenora.u6s', 29)])
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 60/2 ([('mod/converse/A060_Boskin.u6s', 48)])
+F6.2      album_senza_i_bit_delle_reazioni NON TORNA  (36 controlli, 0.3 s)
+    NO  l'album rifatto e' quello del sito
+    NO  coppie PNG/bit: 300, come dopo la F6.1: 305 (atteso 300)
+F6.3      dati_delle_reazioni_r2_r3      OK  (153 controlli, 0.0 s)
+F6.3      dati_dei_traguardi_r2_r3       OK  (14 controlli, 0.0 s)
+F6.3      skara_brae_ricorda_dal_vivo    OK  (7 controlli, 0.1 s)
+F6.3      compagni_e_karma               OK  (8 controlli, 0.1 s)
+F6.3      r2_r3_dopo_un_caricamento      OK  (3 controlli, 0.0 s)
+F6.3      dati_allineati_ai_listati      NON TORNA  (7 controlli, 0.4 s)
+    NO  dati_f62.py: reazioni.json gia' cosi'
+    NO  dati_f62.py: catalogo.json gia' cosi'
+F6.3dos   comincia_il_viaggio_dos        OK  (4 controlli, 0.1 s)
+F6.3dos   riprendi_il_viaggio_dos        OK  (2 controlli, 0.1 s)
+F6.3dos   comincia_il_viaggio_scummvm    OK  (2 controlli, 0.1 s)
+F6.3dos   creata_non_sceglie_la_partita  OK  (6 controlli, 0.2 s)
+F6.3dos   comincia_conta_come_sessione   OK  (3 controlli, 0.0 s)
+F6.3dos   ponte_riconosce_la_creazione   OK  (7 controlli, 0.0 s)
+F6.3dos   due_creazioni_di_fila          OK  (7 controlli, 0.1 s)
+F6.3dos   salvataggi_nei_sotterranei     OK  (5 controlli, 0.2 s)
+F6.3dos   sotterranei_come_ingressi      OK  (28 controlli, 2.1 s)
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      14 prove su 14, 349 controlli su 349
+F6.2      9 prove su 12, 386 controlli su 392
+F6.3      5 prove su 6, 190 controlli su 192
+F6.3dos   9 prove su 9, 64 controlli su 64

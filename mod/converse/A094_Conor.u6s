@@ -1,0 +1,89 @@
+; Conor - CONVERSE.A elemento 94, NPC 94
+; F6.2, il mondo si accorge di te: lotto R1, le imprese (mappa/studio/PROGETTO_F6.md par. 3.3; D12-D19 tutte (a)).
+;   R16 dopo il saluto: la Runa dell'Umilta' (249) nella compagnia, che Lord Antonio da' solo a chi gli fa il nome
+;   di Conor (src/converse/A092_Antonio.u6s:62, 103-107); bit 1 di Conor, una volta sola. Il salto del primo
+;   incontro va a L900, il blocco, come il ritorno.
+    SIDENT 94 "Conor"
+    SLOOK "a stalwart fellow, with a look of placid concentration.\n*"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    IF d3:4 INPARTY EVAL
+    TEXT "You think you see a brief flicker of recognition pass between @Iolo and the fisherman.\n*\nBut before you can be certain, he turns to address you.\n*"
+    ENDIF
+    TEXT "\n\"Good $T. Is there anything I can do for you?\""
+    JUMP L900
+L000:
+    TEXT "\"Hello, $P. It's good to see you again.\""
+L900:
+    IF d3:249 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHe looks a little embarrassed.*\n\n\"Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Oh, forgive me for not introducing myself. I am Conor Starfalcon. And what is your name?\"\n"
+    ASK
+    IF 35 SVAR 25 SVAR EQ EVAL
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    TEXT "\n\"Well met, $G!\""
+    JUMP L001
+    KEYWORDS "iolo"
+    ANSWER
+    TEXT "\"We've met before. But that was many @years ago.\""
+    JUMP L001
+    KEYWORDS "met,befo,many,year,ago"
+    ANSWER
+    TEXT "\"Yes, long ago.\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I am a fisherman. In catching @fish, as in all of life, there is something to be learned.\""
+    JUMP L001
+    KEYWORDS "fish,catc,life,lear"
+    ANSWER
+    TEXT "\"I still have not mastered the @way of the fisherman.\"\n*\n\"But I think perhaps the key to enlightenment lies not so much in the destination as in the road one travels.\""
+    JUMP L001
+    KEYWORDS "mast,way,road,enli,dest,trav"
+    ANSWER
+    TEXT "\"I am satisfied to live here and learn what I can from the fish.\""
+    JUMP L001
+    KEYWORDS "shri"
+    ANSWER
+    TEXT "\"The Shrine of Humility is far to the southeast.\"\n*\n\"I'd be glad to take you there in my @boat, but I'm afraid it is too small to weather the high seas.\""
+    JUMP L001
+    KEYWORDS "boat"
+    ANSWER
+    TEXT "\"It's down at the beach. Feel free to borrow it if you have need.\""
+    JUMP L001
+    KEYWORDS "humb,humi"
+    ANSWER
+    TEXT "\"You seek to find the humblest in New Magincia? That's a difficult task.\"\n*\n\"I'd hate to commend one of my neighbors to you and fail to do justice to the others.\"\n*\n\"The one thing I can tell you for certain is that it isn't me you're looking for.\""
+    JUMP L001
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"The Mantra of Humility is 'lum'. If you seek the @shrine, I hope you find it.\""
+    JUMP L001
+    KEYWORDS "guil,kora"
+    ANSWER
+    TEXT "\"I used to be a guildmaster. But that was long ago.\""
+    JUMP L001
+    KEYWORDS "shie,war"
+    ANSWER
+    TEXT "\"I no longer follow the way of the warrior.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"If I can help you with anything else, let me know.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I can't help you with that.\""
+    ENDANSWER
+    JUMP L001

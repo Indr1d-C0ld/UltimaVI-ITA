@@ -1,0 +1,20 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/manuale.php	2026-09-29 17:42:51.788582417 +0200
++++ web/manuale.php	2026-10-09 21:04:47.897891273 +0200
+@@ -1,7 +1,8 @@
+ <?php
+ // Manuale: il Compendio (PROGETTO_F5.md 5.5). I documenti sono libri sullo scaffale, visti di dorso: il Compendio
+ // tradotto pagina per pagina con la scansione dell'originale, il manuale d'uso, il bestiario, le domande del
+-// Compendio (il quiz anti-copia) e le differenze fra i motori. Il testo lo scrive assets/manuale.js.
++// Compendio (il quiz anti-copia), le differenze fra i motori e (F6.6, PROGETTO_F6.md §3.8, D35 a) le botteghe: chi
++// vende e chi compra, a che prezzo e a che ore, da dati/botteghe.json. Il testo lo scrive assets/manuale.js.
+ require __DIR__ . '/inc/comune.php';
+ 
+ // i libri: documento => titolo sul dorso, tessera dell'etichetta, pelle della rilegatura (i colori in manuale.css)
+@@ -11,6 +12,7 @@
+     'bestiario' => ['Bestiario', 554, 'verde'],            // la spada
+     'quiz' => ['Domande del Compendio', 402, 'blu'],       // "Parla": le domande si fanno parlando
+     'motori' => ['Differenze fra i motori', 409, 'grigio'], // il dischetto del salvataggio
++    'botteghe' => ['Botteghe', 608, 'viola'],              // le monete d'oro
+ ];
+ 
+ testata('manuale');

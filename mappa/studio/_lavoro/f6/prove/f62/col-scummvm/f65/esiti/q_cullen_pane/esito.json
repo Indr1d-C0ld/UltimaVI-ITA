@@ -1,0 +1,720 @@
+{
+ "caso": "q_cullen_pane",
+ "descrizione": "Cullen vende cinque pagnotte all'Avatar (oro e cibo, senza qualita')",
+ "scenario": "f65/motore/scenari/cullen_pane.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 85,
+ "pid_scummvm": 82083,
+ "pid_cronista": 82074,
+ "secondi_tasti": 48.3,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 367,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 368,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 366,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 367,
+    "y": 381,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 367,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 368,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 366,
+    "y": 379,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 367,
+    "y": 381,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "25": "01"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    88,
+    0,
+    1
+   ],
+   -15
+  ],
+  [
+   [
+    128,
+    0,
+    1
+   ],
+   5
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "25": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    128,
+    0,
+    5,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    85,
+    0
+   ]
+  ],
+  "25": []
+ },
+ "tasti": [
+  "t",
+  "Up",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "avanti:3",
+  "sleep:1",
+  "shot:2_saluto",
+  "type:comp",
+  "Return",
+  "sleep:2",
+  "shot:3_chi",
+  "1",
+  "sleep:2",
+  "shot:4_articoli",
+  "1",
+  "sleep:2",
+  "shot:5_prezzo",
+  "space",
+  "sleep:1.5",
+  "type:5",
+  "Return",
+  "sleep:2",
+  "shot:6_pane",
+  "space",
+  "sleep:1.5",
+  "n",
+  "sleep:2",
+  "shot:7_amici",
+  "0",
+  "sleep:2",
+  "avanti:1",
+  "shot:8",
+  "type:bye",
+  "Return",
+  "sleep:2",
+  "shot:9_fine",
+  "space",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 25
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 25,
+     "pos": 876
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 25,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 3
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 25,
+     "a": 1,
+     "obj": 128,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    6,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 25,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 3
+    },
+    1
+   ],
+   [
+    7,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 25,
+     "a": 1,
+     "obj": 128,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    8,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 25,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 3
+    },
+    1
+   ],
+   [
+    9,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 25,
+     "a": 1,
+     "obj": 128,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    10,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 25,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 3
+    },
+    1
+   ],
+   [
+    11,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 25,
+     "a": 1,
+     "obj": 128,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    12,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 25,
+     "a": 1,
+     "obj": 88,
+     "q": 0,
+     "qta": 3
+    },
+    1
+   ],
+   [
+    13,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 25,
+     "a": 1,
+     "obj": 128,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    14,
+    "parola",
+    {
+     "png": 25,
+     "pos": 917
+    },
+    1
+   ],
+   [
+    15,
+    "dialogo_fine",
+    {
+     "png": 25,
+     "domande": 3,
+     "parole": 2,
+     "sec": 44
+    },
+    1
+   ],
+   [
+    16,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 25,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un uomo basso e scuro, coperto di farina bianca."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salve a voi, e che piacere vedervi, amici miei!\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Mentre vi stringe la mano con entusiasmo, nuvole di farina si sollevano dai suoi abiti."
+     },
+     {
+      "chi": "avatar",
+      "testo": "comp",
+      "parola": "comp",
+      "risposta": 1,
+      "chiavi": "comp,buy"
+     },
+     {
+      "chi": "narratore",
+      "testo": "1) Sir Thomas"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2) Dupre"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3) Shamino"
+     },
+     {
+      "chi": "narratore",
+      "testo": "4) Iolo"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chi di voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "1"
+     },
+     {
+      "chi": "narratore",
+      "testo": "1) Pagnotta"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2) Torta"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3) Panini"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Quale articolo?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "1"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Costano 3 monete d'oro al pezzo.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Quanti pezzi ne volete, Sir Thomas?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "5"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ecco a voi: Pagnotta, Sir Thomas.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Vi serve qualcos'altro, Sir Thomas?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "N"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Magari qualcun altro della compagnia, allora?\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "1) Sir Thomas"
+     },
+     {
+      "chi": "narratore",
+      "testo": "2) Dupre"
+     },
+     {
+      "chi": "narratore",
+      "testo": "3) Shamino"
+     },
+     {
+      "chi": "narratore",
+      "testo": "4) Iolo"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Chi di voi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": ""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Come preferite.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": " ",
+      "risposta": 0
+     },
+     {
+      "chi": "png",
+      "testo": "\"Mmm...  ...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\" ...\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"No, di questo non so niente!\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Tornate presto!\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "incontro",
+    "Conosci Cullen a Britain.",
+    "25"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "acquisti",
+    "25",
+    "128",
+    5,
+    15.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "25",
+    "128",
+    5,
+    5.0
+   ],
+   [
+    1,
+    "oro_speso",
+    "25",
+    "1",
+    5,
+    15.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

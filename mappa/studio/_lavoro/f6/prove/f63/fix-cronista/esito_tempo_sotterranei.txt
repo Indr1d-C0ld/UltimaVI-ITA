@@ -1,0 +1,13 @@
+Prova sotterranei_come_ingressi dopo la correzione (CPU con time.process_time(), soglia 0,5 s; parete solo stampata).
+banco_cronista.py --radice <scratch> --solo sotterranei_come_ingressi -v, 9/10/2026.
+
+Macchina scarica (load 5,6 su 8 CPU), tre lanci:
+    ok  la domanda piu' lenta: 29 ms di CPU (a parete, solo misura: 29 ms)    uscita 0
+    ok  la domanda piu' lenta: 29 ms di CPU (a parete, solo misura: 29 ms)    uscita 0
+    ok  la domanda piu' lenta: 34 ms di CPU (a parete, solo misura: 34 ms)    uscita 0
+
+Macchina caricata apposta (16 processi «while 1: pass» miei, timeout 90 s, chiusi per PID; load salito a 9,2), tre lanci:
+    ok  la domanda piu' lenta: 47 ms di CPU (a parete, solo misura: 128 ms)   uscita 0
+    ok  la domanda piu' lenta: 46 ms di CPU (a parete, solo misura: 103 ms)   uscita 0
+    ok  la domanda piu' lenta: 47 ms di CPU (a parete, solo misura: 244 ms)   uscita 0
+Con la soglia di prima (parete < 100 ms) tutti e tre i lanci col carico sarebbero stati NON TORNA, come nel collaudo.

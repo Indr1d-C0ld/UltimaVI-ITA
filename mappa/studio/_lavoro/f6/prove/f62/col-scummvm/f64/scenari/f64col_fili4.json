@@ -1,0 +1,15 @@
+{
+ "descrizione": "Collaudo ScummVM F6.4, «Fili ricuciti» dal vivo: alle 12 nella sala del trono, quattro fili gia' chiusi (Lazeena 19/1, l'artigiano 172/1, Sylaina 147/1, de Hugh 157/1, con i loro passi prima: Artegal 123/0-1, le tre statue, Sin'Vraal 141/0, il bit 4 di Homer); accanto alla compagnia Manrel (fiori affidati, 0x81), Penumbra (gia' incontrata, 0x01), Karina (0x01) e Heftimus (0x00); la Runa dell'Onesta' nella borsa di Dupre, 100 monete all'Avatar",
+ "per": [
+  "F6.4 (PROGETTO_F6.md par. 3.4, D27 a; par. 3.5, D28 a): Manrel dal vivo (5 fili su 6, il traguardo resta chiuso), poi Penumbra e Karina (6 su 6: «Fili ricuciti» dal cronista, una volta); l'obolo a Heftimus («Un cuore grande»); un salvataggio ScummVM e il suo caricamento senza righe ne' karma doppi"
+ ],
+ "note": "Come f64b_a_runa (f6/prove/f64/dialoghi-b/scenari/), con i bit dei quattro fili gia' chiusi e Heftimus accanto. Il bit 4 di Homer col suo bit 0 (gia' conosciuto).",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Manrel": "0x81", "Penumbra": "0x01", "Karina": "0x01", "Lazeena": "0x03", "Artegal": "0x03", "Artigiano": "0x03", "Sylaina": "0x03", "de Hugh": "0x03", "Heftimus": "0x00"},
+ "bit": {"189": [0], "190": [0], "191": [0], "Sin'Vraal": [0], "Homer": [0, 4]},
+ "png": [{"attore": "Manrel", "vicino": [-2, 0]}, {"attore": "Penumbra", "vicino": [2, 0]}, {"attore": "Karina", "vicino": [-2, 2]}, {"attore": "Heftimus", "vicino": [2, 2]}],
+ "monete": [{"a": "Avatar", "quantita": 100, "dove": "zaino"}],
+ "oggetti": [{"obj": 242, "a": "Dupre", "dove": "borsa", "unico": true}],
+ "prova": {"schermate": []}
+}

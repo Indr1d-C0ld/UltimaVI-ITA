@@ -1,0 +1,63 @@
+imprese cantabili: 785
+strofe di un'impresa sola con la minuscola dopo il punto: 0 distinte
+coppie di tipi coi nomi piu' lunghi oltre 8 righe (componi() tiene la piu' importante): 15 su 132
+
+stessa parola nel distico: 21
+    quest runa_valore/nomaan M2: «Di "La Runa del Valore" / canto il valore.» (valore)
+    quest runa_valore/sherry M2: «Di "La Runa del Valore" / canto il valore.» (valore)
+    quest runa_valore/runa M2: «Di "La Runa del Valore" / canto il valore.» (valore)
+    traguardo sulla_bocca_di_tutti T3: «Ecco "Sulla bocca di tutti" / per tutti quanti!» (tutti)
+    traguardo cremazione T1: «Per "Polvere alla polvere" / su il bicchiere!» (polvere)
+    traguardo cremazione T2: «"Polvere alla polvere": / lode al valore!» (polvere)
+    traguardo cremazione T3: «Ecco "Polvere alla polvere" / per tutti quanti!» (polvere)
+    traguardo cremazione T4: «Si canta "Polvere alla polvere" / con gran piacere!» (polvere)
+    traguardo g_png_50 T3: «Ecco "Tutti ti conoscono" / per tutti quanti!» (tutti)
+    traguardo g_png_100 T3: «Ecco "Amico di tutti" / per tutti quanti!» (tutti)
+    traguardo tutti_per_uno T3: «Ecco "Tutti per uno" / per tutti quanti!» (tutti)
+    traguardo specchio_specchio T1: «Per "Specchio, specchio" / su il bicchiere!» (specchio)
+    traguardo specchio_specchio T2: «"Specchio, specchio": / lode al valore!» (specchio)
+    traguardo specchio_specchio T3: «Ecco "Specchio, specchio" / per tutti quanti!» (specchio)
+    traguardo specchio_specchio T4: «Si canta "Specchio, specchio" / con gran piacere!» (specchio)
+    traguardo oltre_l_arcobaleno T1: «Per "Oltre l'arcobaleno, oltre lo specchio" / su il bicchiere!» (oltre)
+    traguardo oltre_l_arcobaleno T2: «"Oltre l'arcobaleno, oltre lo specchio": / lode al valore!» (oltre)
+    traguardo oltre_l_arcobaleno T3: «Ecco "Oltre l'arcobaleno, oltre lo specchio" / per tutti quanti!» (oltre)
+    traguardo oltre_l_arcobaleno T4: «Si canta "Oltre l'arcobaleno, oltre lo specchio" / con gran piacere!» (oltre)
+    traguardo esempio_per_tutti T3: «Ecco "Esempio per tutti" / per tutti quanti!» (tutti)
+    oggetto 57 O2: «Ecco il libro di magia: / che gran magia!» (magia)
+
+parola che fissa il genere: 28
+    quest sherry/chiede_formaggio M1: 'Per "L\'amica di Lord British"'
+    quest sherry/chiede_formaggio M2: 'Di "L\'amica di Lord British"'
+    quest sherry/chiede_formaggio M3: '"L\'amica di Lord British":'
+    quest sherry/chiede_formaggio M4: '"L\'amica di Lord British",'
+    quest sherry/formaggio M1: 'Per "L\'amica di Lord British"'
+    quest sherry/formaggio M2: 'Di "L\'amica di Lord British"'
+    quest sherry/formaggio M3: '"L\'amica di Lord British":'
+    quest sherry/formaggio M4: '"L\'amica di Lord British",'
+    quest sherry/si_unisce M1: 'Per "L\'amica di Lord British"'
+    quest sherry/si_unisce M2: 'Di "L\'amica di Lord British"'
+    quest sherry/si_unisce M3: '"L\'amica di Lord British":'
+    quest sherry/si_unisce M4: '"L\'amica di Lord British",'
+    traguardo piccolo_amico T1: 'Per "Un piccolo amico"'
+    traguardo piccolo_amico T2: '"Un piccolo amico":'
+    traguardo piccolo_amico T3: 'Ecco "Un piccolo amico"'
+    traguardo piccolo_amico T4: 'Si canta "Un piccolo amico"'
+    traguardo g_png_100 T1: 'Per "Amico di tutti"'
+    traguardo g_png_100 T2: '"Amico di tutti":'
+    traguardo g_png_100 T3: 'Ecco "Amico di tutti"'
+    traguardo g_png_100 T4: 'Si canta "Amico di tutti"'
+    traguardo ciclope T1: 'Per "Un occhio solo"'
+    traguardo ciclope T2: '"Un occhio solo":'
+    traguardo ciclope T3: 'Ecco "Un occhio solo"'
+    traguardo ciclope T4: 'Si canta "Un occhio solo"'
+    traguardo linda T1: 'Per "Non di sola carne"'
+    traguardo linda T2: '"Non di sola carne":'
+    traguardo linda T3: 'Ecco "Non di sola carne"'
+    traguardo linda T4: 'Si canta "Non di sola carne"'
+
+parola spezzata col trattino: 5
+    traguardo esperienza_6400 T1: ['Per', '"Seimilaquattroc-', 'ento"']
+    traguardo esperienza_6400 T2: ['"Seimilaquattroc-', 'ento":']
+    traguardo esperienza_6400 T3: ['Ecco', '"Seimilaquattroc-', 'ento"']
+    traguardo esperienza_6400 T4: ['Si canta', '"Seimilaquattroc-', 'ento"']
+    traguardo formiche_25 T2: ['"Disinfestazione-', '":']

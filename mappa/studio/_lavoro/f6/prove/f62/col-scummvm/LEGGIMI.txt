@@ -1,0 +1,62 @@
+Collaudo ScummVM della F6.2 (P-R5, il meccanismo delle reazioni in ScummVM), 9/10/2026, notte.
+Materiale privato come il resto di prove/ (schermate, conversazioni e diari con testo tradotto da Origin).
+
+Ambiente: copia del binario scummvm-it/scummvm (sha1 4d4fd3d31c1a, «ScummVM 2.9.0 (Oct 8 2026 13:51:01)»), una build di
+prova fatta con «tools/u6it.py build --out» in scratch dai listati e dal .po delle 00:39 (diff -rq con build/ul6: nessuna
+differenza), copie della build col SAVEGAME del banco caricato dallo slot «Salvataggio Originale» (--save-slot=1), Xvfb
+:82, configurazione/salvataggi/XDG e un sito di prova INTERO (mappa/web copiata, tessere collegate, privato/ vuota) per
+ogni partita, il cronista vero con --sito sulla copia. Processi chiusi per PID, scratch cancellato. Nessun file del
+progetto toccato.
+
+Strumenti (si rilanciano da qui; le copie vanno in .../scratchpad/f62/col-scummvm/svm)
+  svm.sh        come f62/dialoghi/svm.sh (xvfb, binario, prepara NOME SCENARIO, cron, avvia, k, vivo, ferma, cronstop,
+                chiudi), display :82, con il sito di prova intero per php -S
+  pagine.sh     PREFISSO AZIONE...: le pergamene dei messaggi dopo ogni azione, in fila (attenzione: un prefisso gia'
+                usato rimette in fila anche i ritagli vecchi)
+  cronaca.py    SITO [--tutto]: le righe del diario della partita, i traguardi, la memoria 'reazioni' (sola lettura)
+  conv.py       le righe dei CONV-*.json di una cartella
+  col_svm.py    SCRATCH_SVM [NOME...] [--foto]: i siti delle partite nel browser senza testa (php -S 8882, CDP 9482),
+                ai tre livelli di spoiler: Diario, schede «Ti ha parlato di…», Annali «Voci su di te», Traguardi, console,
+                avvisi di PHP, api reazioni e statistiche. Esito: 312 controlli su 312 (esiti_col_svm.json)
+  col_bocca.py  il sito della partita «bocca» (esiti_col_bocca.json)
+  scenari/      f62col_matt_r09 (la scena di Matt con la runa di Ariana gia' data), f62col_lb_custodia (R01 coi bit
+                della custodia, Lord British gia' incontrato), f62col_karma_ritorno (karma 55 e tre specchi da rompere),
+                f62col_bocca (quattordici voci gia' sentite, manca R02)
+
+Partite ed esiti (cronache/, registro/NOME/{SEG-*.jsonl, conversazioni.jsonl, conversazioni.txt}, diario_gioco/,
+schermate/gioco/, schermate/sito/). Le conversazioni sono quelle assorbite dal cronista (tabella conversazioni): la copia
+continua dei CONV-*.json in scratch ne perde qualcuna per la corsa col cronista, che le cancella.
+  corte    (dialoghi/scenari/f62_corte): Lord British R01 (otto rune nello zaino senza i bit), R02, R03, poi niente
+           (0x8f); Geoffrey R04, R05, R06, poi la frase di sempre (0x8f); Nystul R07 due volte (0x83). Cronista: sette
+           righe 'reazione', una per reazione (Nystul una sola volta), Le malelingue dopo R03, Un gargoyle a corte dopo
+           R05; diario in gioco (J) con le righe nuove.
+  citta_a  (f62_citta_a): Aganar R31 con la runa nella borsa di Dupre, poi «beyvin», «runa», «penumbra» al passato,
+           seconda visita senza reazione; Nomaan R12 al primo incontro (e seconda visita senza); Lenora R13; Boskin R14
+           romanesca; Gwenno R15; Conor R16. Sei righe 'reazione'.
+  citta_b  (f62_citta_b): Marney R17, Gertan R32 al primo incontro (nome non detto: il bit 0 resta spento, come
+           l'originale), Cullen R11 con Sherry, Mariah R08 prima del saluto; seconde visite di tutti e quattro senza
+           reazione. Quattro righe; J con le righe nuove.
+  anya_p / anya_m (banco anya_runa_permesso / anya_runa_mentendo): R09 / R10, poi niente (0x41); il cronista le distingue.
+  matt     (banco matt_scena, regressione F6.1): la scena (81 -> 86, Matt 0x03), Anya grazie e torta (91, 0x3f, torta
+           131 all'Avatar), «marito» dopo; Comodita' si apre; salvataggio normale slot 2 «Partita salvata» e
+           ricaricamento «Partita caricata», flag uguali; registro: caricamento originale, karma +5 png 13 e png 15,
+           scambio 131, salvataggio slot 2, caricamento slot 2; cronista: musica, grazie, Musica nelle mani, Promessa
+           mantenuta; nessuna riga 'reazione'.
+  mattr    (scenari/f62col_matt_r09): la scena; Anya al primo colloquio i grazie e la torta e NESSUNA reazione; al
+           secondo R09 (0x7f); al terzo niente. Una riga R09.
+  rune     (banco rune_borsa, regressione F6.1): Ariana «restituire» «s» dalla borsa di Dupre (86, 0x45), Whitsaber
+           «runa» «s» dalla borsa di Iolo (91, 0x11); In buone mani, Parola d'onore, memoria oggetti [74, 87, 243, 247].
+  cust     (scenari/f62col_lb_custodia): R01 con cinque rune e le altre tre in custodia (Ariana 6, Selganor 6,
+           Whitsaber 4): detta, una riga.
+  shubin   (banco uovo_borsa_shubin, regressione F5.7/F6): «uovo» «s», uovo tolto dalla borsa di Dupre, 86, bit 1;
+           registro: tolto a 2, karma +5 png 153; passo torta/shubin.
+  s30      (f62_soglie_30): karma 30, Lord British resta 0x89, Geoffrey 0x81; nessuna reazione, nessuna riga.
+  kr       (scenari/f62col_karma_ritorno): uno specchio rotto (55 -> 45), salvataggio slot 2; un altro (35), Lord
+           British R03 (0x89), riga e Le malelingue; caricato lo slot 2 (45, 0x81), specchio rotto di nuovo (35), R03
+           risentita nel gioco (0x89): NESSUNA seconda riga (memoria 'reazioni').
+  bocca    (scenari/f62col_bocca): quattordici voci gia' sentite al caricamento (in memoria senza riga); R02 dal vivo:
+           la riga e «Sulla bocca di tutti» sbloccato dal vivo; Annali «Voci su di te 15/18» e l'elenco, le schede di
+           Aganar, Gertan, Anya senza data, di Lord British con R02 datata.
+Banco del cronista (rilanciato in sola lettura, --radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12.
+
+Esito: nessun difetto della F6.2 riprodotto in ScummVM.

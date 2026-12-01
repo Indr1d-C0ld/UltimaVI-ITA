@@ -1,0 +1,188 @@
+/* Quaderno (quaderno.php, assets/quaderno.js): la pergamena da scrivere (PROGETTO_F5.md 5.5).
+   A sinistra il catalogo: il calamaio per una pagina nuova, la ricerca col pulsante "Guarda", i tipi come pulsanti
+   del gioco con la riga blu sotto la scelta, i tag come sigilli di ceralacca e l'elenco scritto come le righe della
+   cronaca (la tessera del tipo, il colore della nota a sinistra, il titolo nel carattere dei messaggi, sotto la data).
+   A destra il foglio nel rotolo: il testo nel carattere di lettura su righe di pergamena, il cursore in inchiostro.
+   Componenti e token vengono da base.css (guida in mappa/studio/COMPONENTI.md): qui solo la disposizione. */
+
+.pagina-quaderno { display: grid; grid-template-columns: minmax(0, max(20rem, calc(196 * var(--px)))) minmax(0, 1fr); }
+/* al piu' meta' pagina (in pixel di gioco interi, cosi' il foglio parte a x intera): conta solo alla scala 3x sotto i
+   1240 px circa, dove i 588 px del catalogo lascerebbero al foglio meno dei suoi comandi */
+.pagina-quaderno { grid-template-columns: minmax(0, min(max(20rem, calc(196 * var(--px))), round(down, 50%, var(--px)))) minmax(0, 1fr); }
+
+/* ------------------------------------------------------------------------------------------------ il catalogo */
+.catalogo { overflow: auto; overscroll-behavior: contain; padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(12 * var(--px));
+  border-right: var(--px) solid var(--filo); }
+.catalogo > * { margin-bottom: calc(5 * var(--px)); }
+.testa-catalogo { display: flex; align-items: center; gap: calc(6 * var(--px)); flex-wrap: wrap; }
+/* un pulsante del gioco con l'etichetta accanto (e non sotto, come nella barra dei comandi) */
+.comando.in-riga { flex-direction: row; gap: calc(4 * var(--px)); }
+.comando.in-riga > .pulsante { margin-bottom: var(--px); }
+/* alla scala 3x sul telefono va a capo: allineata a sinistra, perche' centrata (il testo dei pulsanti lo e') la
+   prima riga cadrebbe a mezzo pixel */
+.comando.in-riga .etichetta { padding: 0; white-space: normal; text-align: left; }
+
+.non-salvati { border-color: var(--parola-chiave); overflow-wrap: anywhere; }   /* anche i titoli senza spazi */
+.non-salvati strong { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--parola-chiave); }
+.non-salvati ul { margin: var(--px) 0 0; padding-left: 1.25em; }
+
+/* la ricerca: il pulsante "Guarda" del gioco fa da etichetta del campo */
+.cerca { display: flex; align-items: center; gap: calc(4 * var(--px)); }
+.cerca > .pulsante:hover { --faccia: var(--luce); }
+.cerca > .pulsante:active { transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.cerca > input { flex: 1; min-width: 0; caret-color: var(--inchiostro); }
+
+/* i tipi: pulsanti del gioco, la scelta con la riga blu 09 sotto (data-scelto); i nomi nel suggerimento, per i
+   lettori di schermo e, quello scelto, in testa all'elenco (#tipo-scelto): sotto i pulsanti non entrerebbero */
+.filtro-tipi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(2 * var(--px)) calc(6 * var(--px)); }
+.filtro-tipi .comando .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+
+.catalogo h2 { margin: calc(6 * var(--px)) 0 calc(3 * var(--px)); }
+.nuvola-tag { line-height: 0; }
+.nuvola-tag > .nota-grigia { line-height: 1.5rem; }
+
+/* il conteggio in Pergamena e il tipo scelto in Narrativa, col filo di fiamma sotto, aprono l'elenco */
+.conteggio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 calc(6 * var(--px));
+  margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); padding-bottom: var(--px); font: var(--corpo)/var(--interlinea) var(--f-pergamena);
+  color: var(--spento); background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.tipo-scelto { font-family: var(--f-narrativa); color: var(--inchiostro-scena); }
+
+/* l'elenco come le righe della cronaca: ogni riga e' un pulsante (non quello dei moduli: qui niente faccia salmone) */
+.elenco-appunti { list-style: none; margin: 0; padding: 0; }
+.elenco-appunti > li { margin: 0; }
+.elenco-appunti > li.vuoto { padding: calc(4 * var(--px)) 0; }
+.elenco-appunti .voce { --colore-nota: var(--nota-oro);
+  display: grid; grid-template-columns: var(--tessera) minmax(0, 1fr); column-gap: calc(4 * var(--px)); align-items: start;
+  width: 100%; max-width: none; margin: 0; padding: calc(3 * var(--px)) calc(3 * var(--px)) calc(4 * var(--px)) calc(5 * var(--px));
+  font: inherit; color: var(--inchiostro); text-align: left; text-shadow: none; transform: none;
+  /* a sinistra il colore della nota (2 pixel di gioco), sotto una riga punteggiata di filo */
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x;
+  box-shadow: inset calc(2 * var(--px)) 0 0 var(--colore-nota); }
+.elenco-appunti .voce::first-letter { color: inherit; }
+.elenco-appunti .voce:hover { background-color: var(--carta-2); }
+.elenco-appunti .voce:focus-visible { outline-offset: calc(-1 * var(--px)); }
+/* l'appunto aperto: la riga evidenziata, chiusa dal filo, con sotto la riga blu 09 della scelta (come il comando
+   scelto nella barra del gioco). Sul fondo 32 la riga blu fa 4,0:1; a lume di candela, sull'8e, e' il filo 39 a fare
+   4,0:1 (il blu li' ne fa 2,7) */
+.elenco-appunti .voce[aria-current] { background-color: var(--carta-2);
+  box-shadow: inset calc(2 * var(--px)) 0 0 var(--colore-nota), inset 0 calc(-1 * var(--px)) 0 var(--c09),
+    inset 0 0 0 var(--px) var(--filo); }
+.voce > .segno { grid-row: 1 / span 3; line-height: 0; }
+.voce > span:not(.segno) { grid-column: 2; display: block; }
+.voce > span.voce-brano { display: -webkit-box; }   /* il brano al piu' in due righe */
+.voce-titolo { font-family: var(--f-messaggi); font-size: var(--corpo); line-height: var(--interlinea-messaggi); overflow-wrap: anywhere; }
+.voce-brano { margin-top: var(--px); color: var(--spento); font-size: .9375rem; line-height: 1.5rem; overflow-wrap: anywhere;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.voce-piede { margin-top: var(--px); font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); overflow-wrap: anywhere; }
+.voce-tag { color: var(--parola-chiave); }
+/* a lume di candela la riga evidenziata e' 8e, dove il rosso 0c dei tag fa solo 4,35:1: li' vanno nel salmone 40
+   (5,73:1), che resta della famiglia del rosso */
+:root[data-tema="candela"] .elenco-appunti .voce:is(:hover, [aria-current]) .voce-tag { color: var(--c40); }
+
+.pulsanti.esporta { justify-content: flex-start; margin-top: calc(8 * var(--px)); }
+
+/* -------------------------------------------------------------------------------------------------- il foglio */
+.foglio-area { overflow: auto; overscroll-behavior: contain; padding: calc(6 * var(--px)) calc(8 * var(--px)) calc(10 * var(--px)); }
+/* il rotolo: righe di al piu' 62 caratteri circa (5.3) piu' la cornice (13 + 14 pixel di gioco). Centrato con un
+   margine arrotondato al pixel dello schermo: con "auto" un avanzo dispari lo metterebbe a mezzo pixel, e con lui
+   il titolo, Scrivi, Leggi ed Elimina */
+.foglio { display: flex; flex-direction: column; gap: calc(4 * var(--px)); max-width: calc(36rem + 27 * var(--px)); min-height: 100%;
+  margin: 0; margin-left: max(0px, round(down, (100% - 36rem - 27 * var(--px)) / 2, var(--pixel-schermo))); }
+.riga-foglio { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(4 * var(--px)) calc(6 * var(--px)); }
+.titolo-foglio { width: 100%; padding: calc(2 * var(--px)) var(--px) calc(3 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); background: transparent;
+  caret-color: var(--inchiostro); }
+/* il colore della nota: il campione a sinistra nella tendina (lo imposta quaderno.js da U6.COLORI_NOTE) */
+.colore-foglio { --colore-nota: var(--nota-oro); flex: none; padding-left: calc(14 * var(--px));
+  background-image: linear-gradient(var(--colore-nota), var(--colore-nota)),
+    linear-gradient(var(--inchiostro), var(--inchiostro)), linear-gradient(var(--inchiostro), var(--inchiostro)),
+    linear-gradient(var(--inchiostro), var(--inchiostro));
+  background-size: calc(7 * var(--px)) calc(7 * var(--px)), calc(5 * var(--px)) var(--px), calc(3 * var(--px)) var(--px), var(--px) var(--px);
+  background-position: left calc(4 * var(--px)) top 50%, right calc(4 * var(--px)) top 50%,
+    right calc(5 * var(--px)) top calc(50% + var(--px)), right calc(6 * var(--px)) top calc(50% + 2 * var(--px)); }
+/* i tag prendono il posto che resta; se ne resterebbe troppo poco (scala 3x sul telefono) la tendina va a capo */
+.tag-foglio { flex: 1 1 6rem; min-width: 0; caret-color: var(--inchiostro); }
+/* i disegni si leggono soltanto (si modificano sulla mappa): campi spenti, niente righe da scrivere */
+.foglio :is(input, textarea, select):disabled { color: var(--spento); cursor: inherit; }
+.foglio .testo-foglio:disabled { background: none; }
+.foglio .testo-foglio:disabled::placeholder { color: transparent; }
+.riga-modo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: calc(2 * var(--px)) calc(6 * var(--px)); }
+.info-appunto { flex: 1 1 16rem; margin: 0; }
+.riga-modo > .modo { flex: 0 1 auto; padding-bottom: calc(3 * var(--px)); }   /* stretto, Leggi va sotto Scrivi */
+
+/* il testo: carattere di lettura sulle righe della pergamena (una riga 32, o 8e a lume di candela, sotto ogni riga
+   di testo: le righe scorrono col testo), cursore in inchiostro */
+.testo-foglio, .anteprima { flex: 1 1 auto; min-height: calc(12 * var(--interlinea-lettura)); width: 100%;
+  font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: var(--interlinea-lettura);
+  color: var(--inchiostro); overflow-wrap: anywhere; }
+.testo-foglio { padding: calc(2 * var(--px)) calc(2 * var(--px)) 0; caret-color: var(--inchiostro); box-shadow: none;
+  background: linear-gradient(transparent calc(var(--interlinea-lettura) - var(--px)), var(--carta-2) 0)
+    0 calc(2 * var(--px)) / 100% var(--interlinea-lettura) repeat-y local; }
+.anteprima { padding: calc(2 * var(--px)) calc(2 * var(--px)) 0; }
+.anteprima p { margin: 0 0 calc(2 * var(--px)); }
+.anteprima h3 { color: var(--inchiostro-scena); margin: calc(6 * var(--px)) 0 calc(3 * var(--px)); padding-bottom: var(--px);
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.anteprima h4 { color: var(--inchiostro-scena); margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+.anteprima h5 { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro); margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+.anteprima > :first-child { margin-top: 0; }
+.anteprima ul { margin: 0 0 calc(2 * var(--px)); padding-left: 1.5em; }
+.anteprima li::marker { color: var(--filo); }
+.anteprima .tag-in-linea { text-decoration: underline dotted; text-underline-offset: .15em; }
+
+.piede-foglio { justify-content: flex-end; margin: 0; }
+.stato-salvataggio { margin-right: auto; font-family: var(--f-messaggi); font-size: var(--corpo); line-height: var(--interlinea-messaggi);
+  color: var(--spento); }
+.stato-salvataggio.errore { color: var(--parola-chiave); font-family: var(--f-lettura); font-size: .9375rem; line-height: 1.5rem; }
+/* mentre salva: l'ankh che gira, il cursore dei messaggi del gioco (fermo con prefers-reduced-motion, base.css) */
+.stato-salvataggio.in-corso::after { content: "\E000\E001\E002\E003"; display: inline-block; width: 1em; overflow: hidden;
+  white-space: nowrap; vertical-align: bottom; margin-left: .5em; font-family: var(--f-pergamena); color: var(--inchiostro);
+  animation: ankh-gira-indent .8s steps(4) infinite; }
+
+/* nessun appunto aperto: la mano con la pietra lunare (intro_3-06, a 1 pixel di gioco) e il cartiglio con l'aiuto */
+.foglio-vuoto { display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--px)); max-width: 46rem;
+  margin: calc(16 * var(--px)) auto; container-type: inline-size; }
+.foglio-vuoto .illustrazione { flex: none; width: calc(114 * var(--px)); height: calc(134 * var(--px)); max-width: none;
+  image-rendering: pixelated; }
+.foglio-vuoto .cartiglio { flex: 1 1 18rem; }
+/* alla scala 3x la figura (342 px) e un cartiglio che si legga vogliono 540 px: sotto, la figura va via come sul
+   telefono (a 1x e 2x, dove il foglio sta accanto al catalogo, il posto c'e' sempre) */
+@container (width < 540px) { :root[data-scala="3"] .foglio-vuoto .illustrazione { display: none; } }
+
+/* -------------------------------------------------------------------------- una colonna sola (tablet, telefono) */
+@media (max-width: 880px) {
+  /* il catalogo sopra e il foglio sotto: con un appunto aperto il catalogo prende al piu' un terzo abbondante
+     dell'altezza della pagina (in pixel di gioco interi: il foglio sotto partirebbe a y frazionaria e il suo testo
+     nei caratteri del gioco sfumerebbe); senza, tutta quella che gli serve (sotto resta l'aiuto) */
+  .pagina-quaderno { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .pagina-quaderno:has(#foglio:not([hidden])) { grid-template-rows: auto minmax(0, 1fr); }
+  .pagina-quaderno:has(#foglio:not([hidden])) .catalogo {
+    max-height: calc((100vh - var(--alto-testata) - var(--basso-cornice) - var(--alto-barra)) * .38);
+    max-height: calc((100dvh - var(--alto-testata) - var(--basso-cornice) - var(--alto-barra)) * .38);
+    max-height: round(down, (100dvh - var(--alto-testata) - var(--basso-cornice) - var(--alto-barra)) * .38, var(--px)); }
+  .catalogo { border-right: 0; border-bottom: var(--px) solid var(--filo); padding-bottom: calc(6 * var(--px)); }
+  .foglio-area { padding: calc(4 * var(--px)) calc(4 * var(--px)) calc(8 * var(--px)); }
+  /* i sigilli in una riga che scorre, cosi' l'elenco resta a portata */
+  .catalogo h2#t-tag { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .nuvola-tag { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: calc(2 * var(--px)) calc(2 * var(--px)) calc(3 * var(--px)); }
+  .nuvola-tag > .tag { flex: none; }
+  .foglio-vuoto { margin: calc(2 * var(--px)) auto 0; }
+  .foglio-vuoto .illustrazione { display: none; }
+}
+@media (max-width: 700px) {
+  .testo-foglio, .anteprima { min-height: calc(8 * var(--interlinea-lettura)); }
+  .voce-data .secolo, .voce-data .virgola { display: none; }
+  /* sul telefono, senza un appunto aperto, tutto il posto va al catalogo */
+  .pagina-quaderno:not(:has(#foglio:not([hidden]))) .foglio-area { display: none; }
+}
+
+/* --------------------------------------------------------------------------------------------------- stampa */
+/* i campi non vanno sulla carta (base.css): prima della stampa quaderno.js copia il titolo intero in .titolo-stampa
+   e, in modo Scrivi, il testo nell'anteprima (.per-stampa); sullo schermo restano i campi */
+@media screen { .titolo-stampa, .anteprima.per-stampa { display: none; } }
+@media print {
+  .pagina-quaderno { display: block; }
+  .catalogo, .riga-modo, .tag-foglio, .colore-foglio, .piede-foglio, .foglio-vuoto { display: none; }
+  .titolo-stampa { margin: 0; padding: calc(2 * var(--px)) var(--px) calc(3 * var(--px));
+    font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+}

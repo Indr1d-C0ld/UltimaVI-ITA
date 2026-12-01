@@ -1,0 +1,36 @@
+mod/converse/B027_Sasha.u6s: Sasha (PNG 126) - modificato, 3255 byte di listato
+mondi provati (11, 15.5 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 176 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 176 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 18 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 276 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 176 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 152 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 68 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 176 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 176 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 176 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 176 stati
+
+Oggetti e oro tolti
+  riga  180  moneta d'oro (88) x 40 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso; es. --risposte heal,y
+  riga  305  moneta d'oro (88) x 15 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso; es. --risposte cure,y
+
+Servizi
+  riga  181  HEAL Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso; es. --risposte heal,y
+  riga  203  HEAL Avatar, Dupre
+             colletta, povero; es. --risposte heal,1,y
+  riga  306  CURE Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero, karma_basso; es. --risposte cure,y
+  riga  330  CURE Avatar, Dupre
+             colletta, povero; es. --risposte cure,1,y
+
+Bit di dialogo
+  riga   21  SETF Sasha (126) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

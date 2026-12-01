@@ -1,0 +1,69 @@
+--- prima/personaggi.js	2026-10-09 00:42:19.785061247 +0200
++++ /data/claude/ultima6/mappa/web/assets/personaggi.js	2026-10-09 03:46:57.543024721 +0200
+@@ -1020,9 +1020,22 @@
+       '<p class="nota-grigia">' + plurale(n, 'cosa scoperta', 'cose scoperte') + ' su ' + tot + ': i segni che il suo dialogo lascia nei flag ' +
+       'del gioco (il primo è l\'incontro), letti dall\'ultimo stato che il diario ha visto.</p>';
+   }
++  // F6.2: l'argomento di reazioni.json e' scritto per gli Annali, dopo «ti ha parlato» («della lingua dei gargoyle»);
++  // sotto il titolo «Ti ha parlato di…» la voce va senza la preposizione e con l'articolo («La lingua dei gargoyle»).
++  // dati_f62.py controlla che ogni argomento cominci con «di» o con una sua forma articolata
++  var DI_ARTICOLATA = { "dell'": "l'", 'della ': 'la ', 'delle ': 'le ', 'dello ': 'lo ', 'degli ': 'gli ', 'dei ': 'i ',
++    'del ': 'il ', 'di ': '', "d'": '' };
++  function temaDi(argomento) {
++    var s = String(argomento || ''), m = /^(dell'|della |delle |dello |degli |dei |del |di |d')/.exec(s);
++    return maiuscola(m ? DI_ARTICOLATA[m[1]] + s.slice(m[1].length) : s);
++  }
+   // F6.2: «Ti ha parlato di…». Con «Nessuno» e «Prudente» solo le reazioni sentite (una non sentita non si mostra prima
+   // del suo momento), e niente sezione se non ce ne sono; con «Tutto» anche le altre, col riassunto e senza la battuta.
+-  // Delle due reazioni sullo stesso bit (R09 e R10) resta fuori quella che non si puo' piu' sentire
++  // Delle due reazioni sullo stesso bit (R09 e R10) resta fuori quella che non si puo' piu' sentire; con «Tutto», se
++  // non ne hai sentita nessuna, la seconda sta subito sotto la prima e dice che ne sentirai una sola.
++  // La nota in coda dice come si ripetono le voci che la scheda mostra, e solo quelle (non annuncia niente prima del
++  // suo momento): una volta sola; il richiamo per il karma basso di nuovo se ci riparli col karma risalito (il CLEARF
++  // della visita col karma a 'si_rispegne' o piu') e poi ricade; a ogni visita le voci 'sempre' (R07 di Nystul, D13 a)
+   function testoReazioni(v) {
+     var tutte = reazioniDi[v.id] || [], tutto = livelloSpoiler() === 2;
+     var dette = tutte.filter(function (x) { return sentite[x.id]; });
+@@ -1031,18 +1044,36 @@
+     var html = dette.length ? '<ul class="reazioni-scheda">' + dette.map(function (x) {
+       var q = sentite[x.id] || {}, d = String(q.gioco || '').split(' ');
+       var quando = q.gioco && d.length === 2 ? 'il ' + U6.dataGioco(d[0], d[1]) : q.reale ? 'il ' + U6.dataReale(q.reale) : '';
+-      return '<li><strong>' + esc(maiuscola(x.argomento)) + '</strong>' + (quando ? ' <span class="nota-grigia">· ' + esc(quando) + '</span>' : '') +
++      return '<li><strong>' + esc(temaDi(x.argomento)) + '</strong>' + (quando ? ' <span class="nota-grigia">· ' + esc(quando) + '</span>' : '') +
+         (x.battuta ? '<blockquote class="presentazione">' + esc(x.battuta) + '</blockquote>' : '') + '</li>';
+     }).join('') + '</ul>' : '<p class="nota-grigia">Non ti ha ancora detto niente di te.</p>';
+     if (tutto && altre.length) {
++      var ordinate = [];
++      altre.forEach(function (x) {
++        if (ordinate.indexOf(x) >= 0) return;
++        ordinate.push(x);
++        altre.forEach(function (y) { if (y !== x && y.alternativa === x.id && ordinate.indexOf(y) < 0) ordinate.push(y); });
++      });
+       html += '<p class="nota-grigia">Ancora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):</p>' +
+-        '<ul class="reazioni-scheda reazioni-da-sentire">' + altre.map(function (x) {
+-          return '<li class="nota-grigia">' + esc(x.riassunto || maiuscola(x.argomento)) +
+-            (x.alternativa ? ' <span>(l\'una o l\'altra: ' + esc(x.id) + ' o ' + esc(x.alternativa) + ')</span>' : '') + '</li>';
++        '<ul class="reazioni-scheda reazioni-da-sentire">' + ordinate.map(function (x, i) {
++          var coppia = x.alternativa && i > 0 && ordinate[i - 1].id === x.alternativa;
++          return '<li class="nota-grigia">' + esc(x.riassunto || temaDi(x.argomento)) +
++            (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirai una sola)</span>' : '') + '</li>';
+         }).join('') + '</ul>';
+     }
+-    return html + '<p class="nota-grigia">Ciò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola' +
+-      (tutte.some(function (x) { return x.tipo === 'karma'; }) ? ', e quando il karma scende, di nuovo dopo che è risalito' : '') + '.</p>';
++    var mostrate = tutto ? dette.concat(altre) : dette;
++    var sempre = mostrate.filter(function (x) { return x.sempre; });
++    var karma = mostrate.filter(function (x) { return !x.sempre && x.tipo === 'karma'; });
++    var una = mostrate.filter(function (x) { return !x.sempre && x.tipo !== 'karma'; });
++    var quelle = sempre.map(function (x) { return 'quella ' + x.argomento; }).join(' e '), frasi = [];
++    if (una.length) frasi.push('te lo dice una volta sola' + (sempre.length ? ', tranne ' + quelle + ', che ti ripete a ogni visita' : ''));
++    else if (sempre.length) frasi.push(karma.length ? quelle + ' te la ripete a ogni visita' : 'te lo ripete a ogni visita');
++    if (karma.length) {
++      frasi.push('il richiamo per il karma basso' + (frasi.length ? ', invece,' : '') + ' te lo rifà se ci riparli col karma risalito' +
++        (tutto && karma[0].si_rispegne ? ' (a ' + karma[0].si_rispegne + ' o più)' : '') + ' e poi il karma ricade');
++    }
++    return html + '<p class="nota-grigia">Ciò che il mondo dice di te e delle tue imprese: ' + frasi[0] + '.' +
++      (frasi[1] ? ' ' + maiuscola(frasi[1]) + '.' : '') + '</p>';
+   }
+   function soloLettere(s) { return U6.normalizza(s).replace(/[^a-z0-9]+/g, ''); }
+   function senzaAccenti(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''); }

@@ -1,0 +1,6 @@
+{
+ "id": "otto_rune",
+ "testo": "Hai avuto fra le mani tutte le otto rune delle virtù.",
+ "condizione": {"tipo": "posseduti", "obj": [242, 243, 244, 245, 246, 247, 248, 249], "min": 8},
+ "fonte": "src/converse/A013_Ariana.u6s:121; src/converse/A064_Selganor.u6s:165; src/converse/A092_Antonio.u6s:107; le altre cinque sono oggetti della mappa (mappa/web/dati/oggetti_0.json, mappa/web/dati/oggetti_2.json); F6: «possedute almeno una volta» (cronista.py, posseduti_n con la memoria 'oggetti'), perché le rune dell'Onore e della Compassione si possono restituire"
+}

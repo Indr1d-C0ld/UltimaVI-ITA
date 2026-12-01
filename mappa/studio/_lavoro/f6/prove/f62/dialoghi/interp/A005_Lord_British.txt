@@ -1,0 +1,85 @@
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5) - modificato, 7830 byte di listato
+mondi provati (43, 4.7 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 13 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 13 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 13 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 13 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 13 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 13 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 13 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 20 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 13 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 13 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1, karma 75, lavoro 144 (lavora); 13 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:2, karma 75, lavoro 144 (lavora); 13 stati
+  bit_3          compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:3, karma 75, lavoro 144 (lavora); 13 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7, karma 75, lavoro 144 (lavora); 32 stati
+  bit_13_6       compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6, karma 75, lavoro 144 (lavora); 13 stati
+  bit_64_6       compagnia 1,2, oro 5000, tutti gli oggetti, bit 64:6, karma 75, lavoro 144 (lavora); 13 stati
+  bit_76_4       compagnia 1,2, oro 5000, tutti gli oggetti, bit 76:4, karma 75, lavoro 144 (lavora); 13 stati
+  karma_39       compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 13 stati
+  karma_40       compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 13 stati
+  karma_49       compagnia 1,2, oro 5000, tutti gli oggetti, karma 49, lavoro 144 (lavora); 13 stati
+  karma_50       compagnia 1,2, oro 5000, tutti gli oggetti, karma 50, lavoro 144 (lavora); 13 stati
+  gargoyle       compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 13 stati
+  dopo1          con i bit di bit_propri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+2+7, karma 75, lavoro 144 (lavora); 32 stati
+  dopo2          con i bit di bit_altri dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,13:6,64:6,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo3          con i bit di bit_1 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+7, karma 75, lavoro 144 (lavora); 32 stati
+  dopo4          con i bit di bit_2 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:2+7, karma 75, lavoro 144 (lavora); 32 stati
+  dopo5          con i bit di bit_3 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:3+7, karma 75, lavoro 144 (lavora); 32 stati
+  dopo6          con i bit di bit_13_6 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,13:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo7          con i bit di bit_64_6 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,64:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo8          con i bit di bit_76_4 dopo --risposte end,cent,wiza: compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:7,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo9          con i bit di bit_propri dopo --risposte (subito), piu' il bit 6 di Ariana (13): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+2+7,13:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo10         con i bit di bit_propri dopo --risposte (subito), piu' il bit 6 di Selganor (64): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+2+7,64:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo11         con i bit di bit_propri dopo --risposte (subito), piu' il bit 4 di Whitsaber (76): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+2+7,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo12         con i bit di bit_1 dopo --risposte end,cent,wiza, piu' il bit 6 di Ariana (13): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+7,13:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo13         con i bit di bit_1 dopo --risposte end,cent,wiza, piu' il bit 6 di Selganor (64): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+7,64:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo14         con i bit di bit_1 dopo --risposte end,cent,wiza, piu' il bit 4 di Whitsaber (76): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+7,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo15         con i bit di bit_2 dopo --risposte end,cent,wiza, piu' il bit 6 di Ariana (13): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:2+7,13:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo16         con i bit di bit_2 dopo --risposte end,cent,wiza, piu' il bit 6 di Selganor (64): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:2+7,64:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo17         con i bit di bit_2 dopo --risposte end,cent,wiza, piu' il bit 4 di Whitsaber (76): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:2+7,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo18         con i bit di bit_3 dopo --risposte end,cent,wiza, piu' il bit 6 di Ariana (13): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:3+7,13:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo19         con i bit di bit_3 dopo --risposte end,cent,wiza, piu' il bit 6 di Selganor (64): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:3+7,64:6, karma 75, lavoro 144 (lavora); 32 stati
+  dopo20         con i bit di bit_3 dopo --risposte end,cent,wiza, piu' il bit 4 di Whitsaber (76): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:3+7,76:4, karma 75, lavoro 144 (lavora); 32 stati
+  dopo21         con i bit di dopo2 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 5:1+7,13:6,64:6,76:4, karma 75, lavoro 144 (lavora); 32 stati
+
+Oggetti e oro tolti
+  riga  304  libro (151) x 1 da Avatar
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte wiza,y
+
+Oggetti e oro dati
+  riga   70  chiave (64) x 1 a Avatar
+             base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte end,cent,wiza
+  riga  305  gemma (77) x 20 a Avatar
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte wiza,y
+
+Servizi
+  riga  323  HEAL Avatar, Dupre
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte heal
+  riga  326  CURE Avatar, Dupre
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte heal
+
+Bit di dialogo
+  riga   17  SETF Lord British (5) bit 0
+             tutti i mondi; es. --risposte (subito)
+  riga   71  SETF Lord British (5) bit 7
+             base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte end,cent,wiza
+  riga  111  CLEARF Lord British (5) bit 3
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte (subito)
+  riga  118  SETF Lord British (5) bit 1
+             bit_7, dopo2, dopo4, dopo5, dopo6, dopo7, dopo8, dopo15, dopo16, dopo17, dopo18, dopo19, dopo20; es. --risposte (subito)
+  riga  194  SETF Lord British (5) bit 5
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte moon
+
+Avvisi
+  riga  304  DELETE libro (151) con qualita' 75 da Avatar: in ScummVM prende il primo che trova, di qualunque qualita' (CI:690-702, actors/actor.cpp:846), in questo mondo quello con qualita' 0; nell'originale solo quello con qualita' 75 (in questo mondo 1). Prove A bis, sd1, sg1 (prove_dos_f60.md §2.6, prove/f61/rif-interprete); D52
+             tutti i mondi tranne base, ricco, solo, colletta, compagno, povero, karma_basso, bit_altri, poco_peso, bit_1, bit_2, bit_3, bit_13_6, bit_64_6, bit_76_4, karma_39, karma_40, karma_49, karma_50, gargoyle; es. --risposte wiza,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 105-108  "I see thou hath misplaced thy key to the castle." * "Here is another.
+  righe 123-125  "I am told thou canst now speak the tongue of the gargoyles. Learn wha
+  righe 128-129  "Troubling tales of thy deeds have reached this court. The people look
+  righe 215-216  "Please take good care of my little friend."
+  righe 292-295  "Thou art carrying too much for me to reward thee properly..."
+  righe 416-518  "What valued item canst one find near the spawning grounds of Hydras?"

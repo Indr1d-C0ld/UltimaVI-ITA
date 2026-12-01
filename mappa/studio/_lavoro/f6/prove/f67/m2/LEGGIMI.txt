@@ -1,0 +1,93 @@
+F6.7, lavoro motore 2 «la carta di Britannia» (14/10/2026, ripresa del tentativo interrotto). Materiale privato come il
+resto di prove/ (schermate con la grafica e i testi di Origin, salvataggi di prova).
+
+Ambiente: Xvfb mio su :72, chiuso per PID alla fine; tutto il resto in
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/m2 (SCRATCH): una copia del binario
+scummvm-it/scummvm (sha1 finale cff3a6053053), configurazione, salvataggi e XDG per ogni partita, un sito di prova per
+partita (dati/ copiati, privato/ vuota). Il gioco: python3 tools/u6it.py build --out SCRATCH/ul6 (uguale a build/ul6 salvo
+u6it_msg.tab, +5 righe della carta, e u6it_gui.tab, +2 della carta e +12 «gui/tasto» del lavoro 1), coi SAVEGAME del banco
+caricati dallo slot «Salvataggio Originale». Mai build/ul6, mai ~/.config/scummvm ne' ~/.local/share/scummvm, mai il sito
+vero, niente cronista. Niente commit.
+
+La ripresa. Il tentativo interrotto (prima_f67_ripresa/albero_con_m2_a_meta.diff) aveva scritto gui/widgets/world_map.h e
+.cpp (fuori dalla patch: non c'era il git add -N) e toccato key_actions.cpp/.h, keys.cpp, metaengine.cpp, comforts.cpp/.h,
+u6_usecode.cpp/.h; mancavano module.mk, i testi, le prove. Tenuto: il tasto W (azione WORLD_MAP), la comodita'
+mappa_mondo, crystal_ball_look() separata dal calcolo dei gradi, la vista come widget con lock_input. Corretto o rifatto:
+  - un Common::Rect costruito con destra e basso a 0: alla prima W il gioco cadeva (assert isValidRect);
+  - sotto terra la carta della superficie senza segno, e la sfera che faceva scegliere sulla carta anche li': ora W dice
+    una riga e la sfera chiede i gradi come nell'originale (sotto, «Sotto terra»);
+  - il mirino magenta (si perde sulla palude viola e sulle strade rosse): ora nero; il commento diceva che nella carta non
+    c'e' nessun colore EGA salvo bianco e nero, ma ci sono anche l'azzurro 11 e il rosso 12;
+  - i gradi sotto la carta col formato del sestante, che con due cifre non stanno nei 160 pixel: ora una voce a parte;
+  - WORLDMAP.BMP letta con U6Lzw e controllata (lunghezza, 128x128), il mirino tagliato ai bordi della carta.
+Copia dei due file del tentativo: SCRATCH/prima/world_map.{h,cpp}.
+
+Che cosa c'e' (sorgenti in scummvm-it/, patch tools/scummvm-it.patch = git diff v2.9.0, md5 1176a8269e74, 95 file):
+  engines/ultima/nuvie/gui/widgets/world_map.h, world_map.cpp   nuovi (git add -N): load_picture (:88-104),
+      WorldMap::show (W, :106-123), WorldMap::choose (sfera, :125-132), open (:134-170), il costruttore con la pausa del
+      mondo (:172-198), Display (:209-258), finish (:277-302), tasti (:306-375), mouse (:377-408); mirino nero :62,
+      limiti della sfera :67-68, testi :70-76
+  engines/ultima/module.mk:310                                   nuvie/gui/widgets/world_map.o
+  engines/ultima/nuvie/keybinding/key_actions.cpp:450-455, .h:88  ActionWorldMap: spenta o durante un comando, tasto sconosciuto
+  engines/ultima/nuvie/keybinding/keys.cpp:127                    azione WORLD_MAP
+  engines/ultima/nuvie/metaengine.cpp:183-185                     W nella mappa dei tasti e nell'aiuto
+  engines/ultima/nuvie/misc/comforts.h:67, comforts.cpp:67-70     la comodita' mappa_mondo (purista: spenta; D51 gia' generale)
+  engines/ultima/nuvie/usecode/u6_usecode.cpp:1618-1624, :1663-1682, .h:183-185   la sfera: WorldMap::choose dopo il tiro;
+      crystal_ball_look, lo stesso calcolo dei gradi battuti
+  traduzione/scummvm_extra.po:1732-1737 e :2044-2047 (gui), :2257-2285 (motore)
+  ultima.dat non cambia (md5 bccffddca5d7): nessun Lua.
+
+Sotto terra. La carta mostra solo la superficie; nei sotterranei il sestante «Non si puo' usare», nella Terra dei Gargoyle
+ha gradi suoi a due caselle; la sfera sotto terra guarda il livello in cui si e' con un quarto del passo. La cosa piu'
+fedele e' non mostrare la carta: W scrive «Leggi la carta:» «Qui sotto la carta non serve.» e il prompt; la sfera chiede i
+gradi come nell'originale.
+
+Strumenti (qui):
+  svm.sh      copia di ../m1/svm.sh: display :72, SCRATCH .../f67/m2
+  carta.sh    tutti i casi (sup sot garg pur d51a d51b nuovo grande mirino mirino_nuovo tasti menu ferita); scrive le
+              schermate in SCRATCH/foto; l'uscita dell'ultima corsa completa e' carta_esiti.txt
+  scenari/    carta_superficie.json (sala del trono, sfera a terra a est), carta_sotterraneo.json (83,90,1),
+              carta_gargoyle.json (146,128,5), carta_magia.json (piu' un libro degli incantesimi impugnato)
+  schermate/  le schermate che contano (ritagli della finestra del gioco; z_* ingranditi)
+Per le prove della sfera carta.sh mette a 45 l'INT dell'Avatar nella copia del salvataggio (OBJLIST 0xb01), cosi' il tiro
+che ferisce non scatta; il caso «ferita» la lascia a 16.
+
+Esiti (binario finale; carta_esiti.txt e schermate/):
+  1. sup, stile originale, compagnia a 303,352: W apre la carta in tutta la finestra della mappa (160x160), titolo
+     «Carta di Britannia», sotto «Lat. 1 N long. 1 O»; la compagnia lampeggia sul castello (z_sup_lampeggio.png).
+     5 frecce a destra e 2 in giu': «Lat. 1 S long. 4 E»; Invio: «Lat. 1 S, long. 4 E» nella pergamena e il prompt.
+     Esc, W due volte, tasto destro, clic fuori dalla carta: chiudono, solo il prompt. Due clic sullo stesso punto: il
+     primo sposta il mirino («Lat. 26 S long. 23 E»), il secondo vale Invio. Ora e posizione in vivo.json uguali prima,
+     dopo 12 s con la carta aperta e alla fine (09:00, 303,352,0).
+     Sfera: «Usa-sfera di cristallo», «Scegliete il punto sulla carta.»; 2 a sinistra e 3 in su, Invio: «Lat. 4 N, long.
+     3 O», l'occhio del mago su 280,328 (lo stesso dei gradi battuti 4N e 3W: x = -3*8+304 = 280, y = -4*8+360 = 328),
+     Esc, «Fatto»; nel registro un uso «sfera_vista». Sfera ed Esc sulla carta: solo il prompt.
+  2. sot (83,90,1): W «Leggi la carta:» «Qui sotto la carta non serve.»; la sfera «Inserite i gradi seguiti da N, S, E o
+     W.»; «10n» e «5w» compaiono nella risposta (la W non e' rubata), l'occhio del mago, «Fatto».
+  3. garg (146,128,5): W la stessa riga; la sfera chiede i gradi.
+  4. pur (preferenze della purista con mappa_mondo=no): W «cosa?»; la sfera in superficie chiede i gradi.
+  5. d51a (preferenze tutte puriste senza mappa_mondo, come le scriveva il motore di prima): mappa_mondo 0 e purista 1 in
+     vivo.json, W «cosa?», file invariato. d51b (lo stesso con portachiavi=si): mappa_mondo 1, W apre la carta, file
+     invariato.
+  6. nuovo (video/game_style=new, 640x400) e grande (original+_full_map, 640x400): la carta di 256 pixel (due a grado) nel
+     riquadro con la cornice grigia al centro della finestra, i gradi sotto; Invio e la sfera come al punto 1. Nello stile
+     nuovo la pergamena dei messaggi e' in inglese («Read the map:», ma anche «Use-» e «Done», che non sono della carta:
+     MsgScrollNewUI::display_string sposta gli a capo finali in testa al testo dopo, prima che MsgScroll traduca); in
+     original+_full_map e' la pergamena classica, in italiano.
+  7. mirino e mirino_nuovo (il colore, PROGETTO_F6.md §4.2): nero, si vede sul castello, sul pixel bianco 43,27 (uno dei
+     19 con l'indice 255), sulla palude viola 46,7 e sul mare 70,60, nei due stili (z_mirino_due.png). Prima, su un
+     modello (schermate/modello_colori.png: magenta, giallo, nero, giallo e nero, magenta e nero, rosso, ognuno su un
+     pixel bianco, il deserto, la palude, il mare, il castello e un quadratino azzurro), il magenta si perdeva sulla
+     palude e sulle strade, il giallo sul deserto e sui bianchi.
+  8. tasti (carta_magia.json): aiuto dei tasti con «w - Carta di Britannia» dopo «j - Leggi il diario» e nessun'altra riga
+     con la w (Meta+w e' un trucco, non elencato); W durante «Guarda-»: «Guarda-cosa?», come J; dialogo con Dupre:
+     «dite:wow» (il primo tasto dopo il saluto va perso anche se e' una «a», provato: non dipende dalla W); «c» e W:
+     «Lancia-Wis»; dopo dialogo e incantesimo W apre la carta.
+  9. menu: nona riga «Carta di Britannia (W): si'»; «Modalita' purista» la mette a «no»; Salva: preferenze con
+     mappa_mondo=no, vivo.json mappa_mondo 0 e purista 1, W «cosa?».
+ 10. ferita (INT 16): sei usi della sfera; quando il tiro ferisce («ferite superficiali», uso «sfera_ferita») la carta
+     non si apre, altrimenti si' (nell'ultima corsa 2 ferite su 6). Il tiro resta prima della carta.
+ 11. Patch: git apply --cached --check su un indice di v2.9.0 intero: ok; applicata con patch -p1 su git archive v2.9.0
+     (engines/engine.cpp, engines/ultima, devtools/create_ultima), i 95 file sono identici a scummvm-it. make -j8 coi sei
+     .cpp toccati ricompilati: nessun avviso (make_finale.log; patch_apply.log). python3 tools/u6it.py check: ok, 828 messaggi,
+     210 voci dei menu; msgfmt --check-format su scummvm_extra.po: ok.

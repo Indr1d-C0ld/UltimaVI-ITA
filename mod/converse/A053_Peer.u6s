@@ -1,0 +1,252 @@
+; Peer - CONVERSE.A elemento 53, NPC 53
+; F5.7: nella colletta di gruppo il totale tornava a 400 monete (codice copiato dai guaritori)
+;   invece del prezzo dell'atto (200 o 30, tabella L010): ora riparte dal prezzo, come Arty
+;   (A028_Arty.u6s, ASSIGN d2@L011 9 VAR DATA). revisione.md, voce 1.
+    SIDENT 53 "Peer"
+    SLOOK "a tall, muscled man with a wide grin."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    IF d3:235 0 FLAG EVAL
+    TEXT "He squints at you. \"We've met, haven't we?\""
+    ELSE
+    TEXT "\"Hello,\" he says, lumbering over to you and extending a large hand."
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    WAIT
+    TEXT "\n\n\"What can I do for ya?\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"@Peer.\""
+    JUMP L000
+    KEYWORDS "peer"
+    ANSWER
+    TEXT "\"My father was a @sailor, but couldn't spell.\" He laughs out loud."
+    JUMP L000
+    KEYWORDS "sail,fath"
+    ANSWER
+    TEXT "\"And his father before him.\""
+    JUMP L000
+    KEYWORDS "buy"
+    ANSWER
+    IF d3:235 d3:149 d3:0 HASOBJ d3:0 EQ EVAL
+    TEXT "\"You bought my last craft!\""
+    JUMP L000
+    ENDIF
+    TEXT "\"I sell "
+    IF d3:235 d3:149 d2@L011 d3:0 DATA HASOBJ d3:235 d3:149 d2@L011 d3:1 DATA HASOBJ LOR EVAL
+    TEXT "@ships"
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+    ELSE
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    ENDIF
+    IF d3:235 d3:149 d2@L011 d3:2 DATA HASOBJ d3:235 d3:149 d2@L011 d3:3 DATA HASOBJ LOR d3:0 EQ EVAL
+    TEXT ".\""
+    JUMP L000
+    ENDIF
+    IF 1 VAR EVAL
+    TEXT " and "
+    ENDIF
+    TEXT "@skiffs.\""
+    JUMP L000
+    KEYWORDS "ship"
+    ANSWER
+    IF d3:235 d3:149 d2@L011 d3:0 DATA HASOBJ EVAL
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L001
+    ENDIF
+    IF d3:235 d3:149 d2@L011 d3:1 DATA HASOBJ EVAL
+    DECL 9 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L001
+    ENDIF
+    TEXT "\"Sorry, I sold you my last ship.\""
+    JUMP L000
+    KEYWORDS "skif"
+    ANSWER
+    IF d3:235 d3:149 d2@L011 d3:2 DATA HASOBJ EVAL
+    DECL 9 VAR
+    ASSIGN d3:2 EVAL
+    JUMP L001
+    ENDIF
+    IF d3:235 d3:149 d2@L011 d3:3 DATA HASOBJ EVAL
+    DECL 9 VAR
+    ASSIGN d3:3 EVAL
+    JUMP L001
+    ENDIF
+    TEXT "\"Sorry, I sold you my last skiff.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    IF d3:235 d3:149 d3:0 HASOBJ d3:0 EQ EVAL
+    TEXT "\"I used to sell ships and skiffs.\""
+    WAIT
+    TEXT "\n\n\"But you bought them all!\""
+    JUMP L000
+    ENDIF
+    TEXT "\"I sell "
+    IF d3:235 d3:149 d2@L011 d3:0 DATA HASOBJ d3:235 d3:149 d2@L011 d3:1 DATA HASOBJ LOR EVAL
+    TEXT "@ships"
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+    ELSE
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    ENDIF
+    IF d3:235 d3:149 d2@L011 d3:2 DATA HASOBJ d3:235 d3:149 d2@L011 d3:3 DATA HASOBJ LOR d3:0 EQ EVAL
+    TEXT ".\""
+    JUMP L000
+    ENDIF
+    IF 1 VAR EVAL
+    TEXT " and "
+    ENDIF
+    TEXT "@skiffs.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"So long friend.\" He lumbers back to his work.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"That's a puzzler.\""
+    JUMP L000
+    ENDANSWER
+L001:
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L004
+    ENDIF
+L002:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L003:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2) $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L003
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L006
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L002
+    ENDIF
+L004:
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+    DECL 4 VAR
+    ASSIGN d2@L010 9 VAR DATA EVAL
+    SETNAME 3 VAR EVAL
+    TEXT "$N turns to $Y. \"It'll cost you #4 gold for the deed. Interested?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR CANCARRY d3:88 d2@L010 9 SVAR DATA WEIGHT ADD d3:149 d3:1 WEIGHT LT EVAL
+    TEXT "\"You look pretty full to me, $Y.\""
+    JUMP L000
+    ENDIF
+    IF 3 VAR d3:88 OBJCOUNT d2@L010 9 VAR DATA LT EVAL
+    JUMP L007
+    ELSE
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d2@L010 9 VAR DATA EVAL
+    JUMP L005
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    JUMP L006
+    ENDANSWER
+L005:
+    GIVE d3:149 EVAL d2@L011 9 VAR DATA EVAL d3:235 EVAL 3 VAR EVAL
+    TEXT "\"Excellent!\" After accepting the gold, $N hands $Y the deed."
+    DECL 5 VAR
+    ASSIGN d3:1 EVAL
+    WAIT
+    TEXT "\n\n"
+    JUMP L006
+L006:
+    IF 5 VAR EVAL
+    TEXT "\"Sail her straight.\""
+    ELSE
+    TEXT "\"You'll ne'er find a better craft.\""
+    ENDIF
+    JUMP L000
+L007:
+    IF 23 VAR d3:0 EQ EVAL
+    TEXT "\"Thou hast not enough gold.\""
+    JUMP L000
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d2@L010 9 VAR DATA EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+L008:
+    IF 6 VAR 23 VAR GT EVAL
+    TEXT "\"Thy party hast not enough gold.\""
+    JUMP L000
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 6 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    IF 5 VAR 1 VAR LT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR 5 VAR ADD EVAL
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L008
+    ELSE
+    TEXT "Your party takes up a collection to purchase the vessel."
+    DECL 1 VAR
+    ASSIGN d2@L010 9 VAR DATA EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN 6 VAR EVAL
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L009
+    ENDIF
+L009:
+    IF 6 VAR 4 VAR EQ EVAL
+    DELETE 6 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 1 VAR EVAL
+    WAIT
+    TEXT "\n\n"
+    JUMP L005
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 6 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DELETE 6 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 6 VAR
+    ASSIGN 6 VAR d3:1 ADD EVAL
+    JUMP L009
+L010:
+    DATA "\xc8\x00\xc8\x00\x1e\x00\x1e\x00"
+L011:
+    DATA "\x03\x00\x04\x00\x82\x00\x83\x00"

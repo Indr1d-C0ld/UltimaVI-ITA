@@ -1,0 +1,44 @@
+Correzione del sito delle reazioni (F6.2) dopo il collaudo del sito (f62/col-sito), 9 ottobre 2026.
+Materiale privato, come il resto di prove/.
+
+I cinque difetti del collaudo, verificati e rifatti con le stesse prove del collaudatore:
+  1. personaggi.js, nota in fondo a «Ti ha parlato di…»: nominava il karma per tutte le reazioni del personaggio, anche
+     non sentite (Lord British con la sola R02; Geoffrey senza R06) -> ora la nota guarda solo le voci che la scheda
+     mostra (le sentite; con «Tutto» anche le altre): «te lo dice una volta sola», e la frase sul richiamo per il karma
+     basso solo se una reazione al karma è mostrata («te lo rifà se ci riparli col karma risalito e poi il karma
+     ricade»; con «Tutto» anche la soglia di 'si_rispegne': «(a 50 o più)», listato A005:110-111, A007:46-47).
+  2. personaggi.js, Nystul: «una volta sola» anche per R07, che si ripete a ogni visita ('sempre', D13 a,
+     mod/converse/A006_Nystul.u6s:3-5, 69-73) -> «te lo ripete a ogni visita»; con voci miste «tranne quella …, che
+     ti ripete a ogni visita».
+  3. app.js, Mappa: TIPI_EVENTO senza 'reazione' (titolo «Reazione», tessera 691) -> VERO, ma app.js non è un file
+     di quest'area: la correzione va fatta da chi ha app.js (app.js:1799-1805, aggiungere reazione: ['Voci', 403],
+     come diario.js:36). Non toccato.
+  4. personaggi.js, Anya con «Tutto»: i codici R09/R10 nel testo -> niente codici; la seconda delle due voci sullo
+     stesso bit sta subito sotto la prima con «(in alternativa alla voce sopra: ne sentirai una sola)». Lo stesso
+     negli Annali (statistiche.js), dove le due voci comparivano senza dire che contano una voce sola.
+  5. personaggi.js, «Ti ha parlato di… / Della lingua dei gargoyle» -> il titolo resta quello di PROGETTO_F6.md:395 e
+     della D19 a, la voce perde la preposizione e tiene l'articolo (temaDi: «La lingua dei gargoyle», «Il libro che
+     hai portato a Mariah», «Beh Lem, il gargoyle che viaggia con te»). L'argomento resta com'è per gli Annali
+     («Lord British ti ha parlato della lingua dei gargoyle»); dati_f62.py ora si ferma se un argomento del piano non
+     comincia con «di» o una sua forma articolata.
+
+File toccati: mappa/web/assets/personaggi.js, mappa/web/assets/statistiche.js, f62/sito/dati_f62.py (solo il
+controllo, i dati non cambiano: «già così»), f62/sito/col_f62.py (le prove nuove: voce senza preposizione, nota e
+karma, «a ogni visita», niente codici R..). I diff qui accanto (*.diff) contro prima/ (le copie di prima della
+correzione, con l'esiti_col.json di prima).
+
+Prove (esiti qui):
+  col-sito/            copie del collaudatore (col_sito_f62.py, sonda.py, scenario2.py con le sole porte cambiate:
+                       8892/9492 e 8893/9493) e il mio scenario3.py (R02, R04, R07; le due di Anya da sentire).
+    esito_col_sito_prima.txt / esiti_prima.json   prima della correzione: 126 ok, gli stessi 5 NO del collaudatore
+    esito_col_sito_dopo.txt  / esiti_dopo.json    dopo: 131 controlli su 131
+    sonde/r2_prima.json, r2_dopo.json             la sonda q2 del collaudatore su scenario2 (Anya, Lord British 0/1/2,
+                                                  Annali), prima e dopo
+    sonde/r3_fix.json                             scenario3, q3_fix: Lord British, Geoffrey, Nystul, Anya ai tre livelli
+    sonde/r5_prima.json                           la Mappa (q5): il segno con la tessera 691 e i popup «Reazione»
+  esito_col_f62_dopo.txt               col_f62.py del sito con le prove nuove: 163 controlli su 163
+  esito_col_f62_coi_js_di_prima.txt    le stesse prove sui js di prima: 19 NO (le prove nuove vedono i difetti)
+  esito_banco_dopo.txt                 banco del cronista: storiche 8/8, F6.1 14/14, F6.2 12/12
+  schermate/                           Lord British e Anya con «Tutto», Nystul con «Nessuno», Anya dopo
+
+Copie in scratch, php e chromium chiusi dagli script; scratch cancellato.

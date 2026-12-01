@@ -1,0 +1,32 @@
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10) - modificato, 2859 byte di listato
+mondi provati (17, 0.2 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 16 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 16 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 16 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 16 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 16 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 16 stati
+  karma_basso    compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 16 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 8 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 16 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 10:1, karma 75, lavoro 144 (lavora); 16 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 10:2, karma 75, lavoro 144 (lavora); 16 stati
+  bit_132_0      compagnia 1,2, oro 5000, tutti gli oggetti, bit 132:0, karma 75, lavoro 144 (lavora); 16 stati
+  karma_19       compagnia 1,2, oro 5000, tutti gli oggetti, karma 19, lavoro 144 (lavora); 16 stati
+  karma_20       compagnia 1,2, oro 5000, tutti gli oggetti, karma 20, lavoro 144 (lavora); 16 stati
+  karma_29       compagnia 1,2, oro 5000, tutti gli oggetti, karma 29, lavoro 144 (lavora); 16 stati
+  karma_30       compagnia 1,2, oro 5000, tutti gli oggetti, karma 30, lavoro 144 (lavora); 16 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 10:2,132:0, karma 75, lavoro 144 (lavora); 16 stati
+
+Bit di dialogo
+  riga   16  CLEARF Chuckles (10) bit 1
+             tutti i mondi tranne karma_basso, karma_19, karma_20, karma_29; es. --risposte (subito)
+  riga   21  SETF Chuckles (10) bit 2
+             bit_altri, bit_132_0; es. --risposte (subito)
+  riga   27  SETF Chuckles (10) bit 1
+             karma_basso, karma_19; es. --risposte (subito)
+  riga   35  SETF Chuckles (10) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

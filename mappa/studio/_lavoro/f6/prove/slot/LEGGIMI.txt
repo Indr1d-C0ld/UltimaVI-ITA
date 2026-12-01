@@ -1,0 +1,26 @@
+Slot «Salvataggio Originale» di ScummVM, parte S (F6.0b, D48a) - prove dell'8/10/2026
+
+Strumenti (si rifanno da capo, le copie vanno in scratch):
+  python3 prepara.py SCRATCH        copie di build/ul6 con i SAVEGAME di prova (varianti nel docstring)
+  Xvfb :76 &; ./avvia.sh VARIANTE --save-slot=1     ScummVM sulla copia, tutto in SCRATCH (anche XDG)
+  python3 confronta.py SCRATCH/sito_V/vivo.json SCRATCH/gioco_V/SAVEGAME
+                                    vivo.json contro il lettore dei salvataggi (mappa/salvataggi.py, riassunto())
+  k.sh, shot.sh                     tasti e schermate su :76
+  segv.c                            gcc -shared -fPIC -o segv.so segv.c; LD_PRELOAD=segv.so: traccia
+                                    di un crollo senza gdb (addr2line -f -C -e scummvm OFFSET)
+
+Esiti (schermate in schermate/):
+  pacchetto   carica all'avvio; posizione, data, ora, karma 81, gargoyle 0, Avatar, ritratto,
+              compagnia, posizioni, 256 flag, inventari dei 4: tutto uguale al lettore dei salvataggi (A_pacchetto)
+  ritocco     tutto uguale (306,354; 7-09-0161 15:37; karma 42; gargoyle 1; runa 247 all'Avatar,
+              243 nella borsa di Dupre); Beh Lem parla scorrevole (B_ritocco, B_behlem_2)
+  a partita aperta, OBJLIST tolto, slot 1 dal menu di ScummVM: messaggio d'errore, mondo intatto,
+              caricamenti e ramo invariati, nessun evento (B_errore_gmm, B_dopo_errore); OBJLIST
+              rimesso: caricato, caricamenti 2, ramo 2, un evento caricamento originale:1
+  ritocco0    0x1c4f=0, 0x1c5f=1: gargoyle 0, Beh Lem «non riuscite a capirlo» (C_behlem)
+  minuscole   savegame/objblkaa...: carica, tutto uguale
+  manca_aa, manca_ei, manca_objlist, corto_objlist, troppi_cc all'avvio: messaggio in italiano
+              (E_messaggi), poi uscita 0. Prima della correzione di ~Game: uscita 139 dopo OK
+              (telemetry_shutdown dentro Script::~Script leggeva il Game gia' cancellato)
+  dopo ritocco, nuovo salvataggio ScummVM (slot 2): 0x1c5f=1 nel file; ricaricato, gargoyle 1 e
+              Beh Lem scorrevole (G_behlem_slot2)

@@ -1,0 +1,60 @@
+; Geoffrey - CONVERSE.A elemento 7, NPC 7
+    SIDENT 7 "Geoffrey"
+    SLOOK "a tall, handsome man."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:5 d3:7 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Thou hadst best speak to Lord British before aught else.\"\n"
+    BYE
+L000:
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L001
+    ENDIF
+    SETF d3:235 EVAL d3:7 EVAL
+    TEXT "\"I'm glad to see thee, $P. Perhaps thou canst prevail where others could not.\""
+    WAIT
+    TEXT "\n\n\"I sent a party of ten to recapture the Shrine of Compassion from the gargoyles.\""
+    WAIT
+    TEXT "\n\n\"Alas, they failed dismally.\""
+    WAIT
+    TEXT "\n\"The survivors are recuperating in the town of Cove.\""
+    WAIT
+    TEXT "\n\n\"Thou wouldst do well to speak with them first.\""
+    WAIT
+    TEXT "\n\"Mayhap they learned something which might aid thee.\""
+    WAIT
+    TEXT "\n\n\"I must confess I fear the worst.\""
+    WAIT
+    TEXT "\n\n\"The gargoyles are such powerful foes, and they are spreading so fast...\""
+    WAIT
+    TEXT "\n\n\"Perhaps the end of the realm is nigh.\""
+    WAIT
+    TEXT "\n\n\"Good luck, and my prayers go with thee.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+L001:
+    IF 20 VAR d3:20 GE EVAL
+    CLEARF d3:235 EVAL d3:3 EVAL
+    ENDIF
+    IF d3:193 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"$P! Word hath come that thou hast prayed at the altar of Compassion, under the very noses of the gargoyles. Ten of my best men could not do as much.\"*\n\n\"The survivors at Cove will be glad to hear of it.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    BYE
+    ENDIF
+    IF d3:164 INPARTY d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    TEXT "At the sight of Beh Lem his hand flies to his sword.*\n\n\"A gargoyle?! At thy side?\" Slowly he lowers his hand. \"If he walks with thee, $P, I shall trust thy judgment. But my guards will watch him.\"\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    BYE
+    ENDIF
+    IF 20 VAR d3:20 LT d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"$P, reports reach me from the towns of deeds unworthy of the Avatar's company. I pray they are false.\"\n"
+    SETF d3:235 EVAL d3:3 EVAL
+    BYE
+    ENDIF
+    TEXT "\"Best not waste time talking...\""
+    WAIT
+    TEXT "\n\n\"Who knows what acts of villainy the gargoyles are comitting even as we speak?\"*\n\n\"I hope you've had a chance to visit Cove and speak with Gertan.\"\n"
+    BYE

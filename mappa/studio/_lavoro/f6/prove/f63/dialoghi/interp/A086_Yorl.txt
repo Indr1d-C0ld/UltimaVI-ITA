@@ -1,0 +1,23 @@
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86) - modificato, 7076 byte di listato
+mondi provati (12, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 1 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 86:0, karma 75, lavoro 144 (lavora); 1 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 86:1, karma 75, lavoro 144 (lavora); 1 stati
+  bit_90_5       compagnia 1,2, oro 5000, tutti gli oggetti, bit 90:5, karma 75, lavoro 144 (lavora); 1 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 86:0+1,90:5, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   21  SETF Yorl (86) bit 0
+             tutti i mondi tranne bit_propri, bit_0, dopo1; es. --risposte (subito)
+  riga   34  SETF Yorl (86) bit 1
+             bit_altri, bit_90_5; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 314-318  "That doesn't concern me. Ask another."

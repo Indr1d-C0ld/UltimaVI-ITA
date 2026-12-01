@@ -1,0 +1,17 @@
+{
+ "descrizione": "F6.2, le citta' delle rune (1): alle 9 nella sala del trono, accanto alla compagnia Aganar, Nomaan, Lenora, Boskin, Gwenno e Conor; la Runa dell'Onesta' nella borsa di Dupre, le altre nello zaino dell'Avatar; l'Avatar nella gilda di Selganor",
+ "per": ["F6.2 (PROGETTO_F6.md par. 3.3): R31 di Aganar con la runa in una borsa (nell'originale OBJINPARTY guarda nelle borse) e le sue risposte al passato; R12 di Nomaan al primo incontro; R13 di Lenora; R14 di Boskin; R15 di Gwenno; R16 di Conor"],
+ "note": "Come f0_dieci della F6.1 (f6/prove/f61/col-dos/scenari): i personaggi spostati accanto alla compagnia col loro inventario. Aganar, Lenora, Boskin, Conor gia' conosciuti (0x01; Boskin col bit 1 spento: ha gia' parlato); Nomaan sconosciuto (chiede il nome). Selganor 0x40 (bit 6: gilda e runa data).",
+ "ora": "09:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Aganar": "0x01", "Nomaan": "0x00", "Lenora": "0x01", "Boskin": "0x01", "Conor": "0x01", "Selganor": "0x40"},
+ "png": [
+  {"attore": "Lord British"}, {"attore": "Geoffrey"}, {"attore": "Nystul"}, {"attore": "Chuckles"},
+  {"attore": "Aganar", "vicino": [-2, 0]}, {"attore": "Nomaan", "vicino": [2, 0]},
+  {"attore": "Lenora", "vicino": [-2, 2]}, {"attore": "Boskin", "vicino": [2, 2]},
+  {"attore": "Gwenno", "vicino": [-2, 4]}, {"attore": "Conor", "vicino": [2, 4]}
+ ],
+ "rune": {"a": "Avatar", "dove": "zaino", "uniche": true, "quali": [244, 245, 248, 249]},
+ "oggetti": [{"obj": 242, "a": "Dupre", "dove": "borsa", "unico": true}],
+ "prova": {"schermate": [{"nome": "borsa_dupre", "tasti": ["F2", "sleep:1.5", "Tab", "Return"]}]}
+}

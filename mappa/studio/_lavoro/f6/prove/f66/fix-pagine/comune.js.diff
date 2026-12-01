@@ -1,0 +1,275 @@
+--- /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/fix-pagine/prima_fix/comune.js	2026-10-09 22:56:48.620841183 +0200
++++ web/assets/comune.js	2026-10-14 01:42:29.960672618 +0200
+@@ -397,9 +397,11 @@
+   //   botteghe dei PNG gia' incontrati (delle altre l'insegna e la citta', «???» al posto del nome, niente listino) e
+   //   nessuna voce di livello 1 o 2; con «Prudente» le botteghe ordinarie, le voci di livello 1 col solo nome e quelle di
+   //   livello 2 nascoste e contate; con «Tutto» ogni cosa, anche i giri di denaro (D39 a). Una voce (o una bottega) con
+-  //   il suo passo, 'scopre' o in mancanza 'missione' ('quest/passo' del catalogo, o 'quest': basta un suo passo), si
+-  //   scopre col passo compiuto, a ogni livello, come nel Diario. Una voce che non dice il livello ha quello della
+-  //   bottega (che genera_botteghe.py scrive solo quando e' il piu' basso delle sue voci: e' lo stesso).
++  //   il suo passo, 'scopre' o 'missione' ('quest/passo' del catalogo, o 'quest': basta un suo passo), si scopre a ogni
++  //   livello, come nel Diario, appena uno dei due e' compiuto: 'missione' non viene mai prima di 'scopre', ma nel DOS un
++  //   passo legato a un oggetto puo' non scattare mai (l'inventario si legge solo ai salvataggi: il libro di Snilwit
++  //   preso e venduto fra due salvataggi da' 'libro_snilwit/venduto' senza 'libro_snilwit/libro'). Una voce che non dice
++  //   il livello ha quello della bottega (che genera_botteghe.py scrive solo quando e' il piu' basso delle sue voci).
+   // Il formato dei dati e' nell'intestazione di mappa/strumenti/genera_botteghe.py («Il file»).
+   var BOTTEGA_DORME = 0x91;
+   // i servizi e gli altri tipi di voce, a parole
+@@ -496,12 +498,14 @@
+     return r;
+   }
+   function bottegaOra(h) { return h === 0 ? 'a mezzanotte' : h === 1 ? 'all\'una' : h === 12 ? 'a mezzogiorno' : 'alle ' + h; }
+-  // «chiude all'una», «apre alle 8», «apre alle 12 del 4º giorno della settimana» (r di bottegaAdesso)
++  // «chiude all'una», «apre alle 8», «apre alle 12 del 4º giorno della settimana» (r di bottegaAdesso): il giorno si
++  // dice quando il cambio e' fra 24 ore o piu' (fra 24 ore esatte l'ora e' la stessa di adesso: Mandrake, nel DOS, alle
++  // 00:00 del 1º giorno «chiude a mezzanotte del 2º»)
+   function bottegaTestoCambio(r) {
+     if (!r) return '';
+     if (!r.cambia) return r.aperta ? 'non chiude mai' : 'in questa settimana non apre';
+     var c = r.cambia;
+-    return (r.aperta ? 'chiude ' : 'apre ') + bottegaOra(c.ora) + (c.tra > 24 ? ' del ' + c.settimana + 'º giorno della settimana' : '');
++    return (r.aperta ? 'chiude ' : 'apre ') + bottegaOra(c.ora) + (c.tra >= 24 ? ' del ' + c.settimana + 'º giorno della settimana' : '');
+   }
+   // lo stato a parole (r di bottegaAdesso, q il momento): «aperta, chiude all'una», «chiusa, apre alle 8», e per Dr Cat
+   // «chiusa secondo l'agenda: Taynith è con lui; apre a mezzogiorno» (anonimo: «a quest'ora non è solo», per lo spoiler;
+@@ -527,12 +531,69 @@
+       return !!x && agendaConGiorno(x.agenda);
+     });
+   }
+-  // le ore al banco a parole («ogni giorno dalle 8 all'una»), dal lavoro dell'agenda (s di bottegaSettimana)
++  // i tratti [inizio, fine) delle ore vere di un giro di n ore (la fine puo' passare n: il tratto gira); null se tutte
++  // vere (come in agendaTestoOre, che resta com'e' per chi la usa)
++  function bottegaTratti(v) {
++    var n = v.length, r = [], i, j;
++    if (v.every(Boolean)) return null;
++    for (i = 0; i < n; i++) {
++      if (!v[i] || v[(i + n - 1) % n]) continue;
++      for (j = i; v[j % n]; j++) { /* fino alla prima ora falsa */ }
++      r.push([i, j]);
++    }
++    return r;
++  }
++  function bottegaUnisci(parti) { return parti.length > 1 ? parti.slice(0, -1).join(', ') + ' e ' + parti[parti.length - 1] : parti[0] || ''; }
++  function bottegaDa(h) { return h === 0 ? 'da mezzanotte' : h === 1 ? 'dall\'una' : h === 12 ? 'da mezzogiorno' : 'dalle ' + h; }
++  // le ore di un giorno (24 vero/falso, girando la mezzanotte) a parole: «dalle 8 alle 11 e dalle 13 alle 20», «a ogni
++  // ora», «mai»
++  function bottegaTestoGiorno(v) {
++    var t = bottegaTratti(v);
++    if (t === null) return 'a ogni ora';
++    if (!t.length) return 'mai';
++    return bottegaUnisci(t.map(function (x) { return bottegaDa(x[0]) + ' ' + bottegaOra(x[1] % 24); }));
++  }
++  // «il 7º giorno», «il 2º, il 4º e il 6º giorno» (giorni 1-7)
++  function bottegaGiorni(lista) {
++    return bottegaUnisci(lista.map(function (g) { return 'il ' + g + 'º'; })) + ' giorno';
++  }
++  // chiusa al piu' tante ore al giorno, le ore si dicono al contrario: «sempre, tranne dalle 22 alle 23» (Arturos), non
++  // «ogni giorno dalle 23 alle 22»
++  var BOTTEGA_CHIUSA_BREVE = 4;
++  // Le ore al banco a parole, dal lavoro dell'agenda (s di bottegaSettimana):
++  // - uguali ogni giorno: «ogni giorno dalle 8 all'una», «sempre, tranne dalle 22 alle 23»;
++  // - diverse da un giorno all'altro, ma senza tratti che passano la mezzanotte fra due giorni e con al piu' tre modi di
++  //   aprire: il modo dei piu' giorni e gli altri fra parentesi, «ogni giorno dalle 8 alle 11 e dalle 13 alle 20 (il 7º
++  //   giorno della settimana dalle 8 alle 11 e dalle 13 alle 19)» (Thindle nel DOS, che il 7º giorno alle 19 va a cena);
++  // - se no la settimana di fila (agendaTestoOre): «da mezzogiorno del 2º giorno della settimana a mezzanotte del 4º, …»
++  //   (Mandrake nel DOS: tre tratti lunghi, che si leggono meglio cosi').
+   function bottegaTestoOre(s) {
+-    var n = s.lavoro.filter(Boolean).length;
++    var v = s.lavoro, n = v.filter(Boolean).length, giorni = [], uguali = true, g, h;
+     if (!n) return 'mai, secondo l\'agenda';
+     if (n === 168) return 'a ogni ora';
+-    return agendaTestoOre(s.lavoro);
++    for (g = 0; g < 7; g++) giorni.push(v.slice(g * 24, g * 24 + 24));
++    for (g = 1; g < 7; g++) for (h = 0; h < 24; h++) if (giorni[g][h] !== giorni[0][h]) uguali = false;
++    if (uguali) {
++      var chiuse = giorni[0].map(function (x) { return !x; });
++      if (chiuse.filter(Boolean).length <= BOTTEGA_CHIUSA_BREVE) return 'sempre, tranne ' + bottegaTestoGiorno(chiuse);
++      return 'ogni giorno ' + bottegaTestoGiorno(giorni[0]);
++    }
++    var modi = {}, ordine = [], attraversa = false;
++    for (g = 0; g < 7; g++) {
++      var t = bottegaTestoGiorno(giorni[g]);
++      if (!modi[t]) { modi[t] = []; ordine.push(t); }
++      modi[t].push(g + 1);
++      // un tratto che passa la mezzanotte fra questo giorno e il seguente: per giorni non si dice bene
++      if (v[g * 24 + 23] && v[(g * 24 + 24) % 168]) attraversa = true;
++    }
++    if (attraversa || ordine.length > 3) return agendaTestoOre(v);
++    ordine.sort(function (a, b) { return modi[b].length - modi[a].length || modi[a][0] - modi[b][0]; });
++    var altri = ordine.slice(1).map(function (k) {
++      return k === 'mai' ? 'non ' + bottegaGiorni(modi[k]) : bottegaGiorni(modi[k]) + ' ' + k;
++    });
++    var primo = ordine[0], testa = primo === 'mai' ? 'solo ' : primo === 'a ogni ora' ? 'a ogni ora' : 'ogni giorno ' + primo;
++    if (primo === 'mai') return (testa + altri.join('; ')).replace(/º giorno/, 'º giorno della settimana');
++    return testa + ' (' + altri.join('; ').replace(/º giorno/, 'º giorno della settimana') + ')';
+   }
+   // le ore della compagnia a parole («secondo l'agenda Taynith gli sta vicino dalle 20 del 5º giorno …, e allora il
+   // bancone è chiuso»); anonimo: senza il nome (lo spoiler), vero o falso o una funzione del numero di chi gli sta vicino;
+@@ -543,6 +604,81 @@
+     var senza = typeof anonimo === 'function' ? !!anonimo(s.c.con) : !!anonimo;
+     return 'secondo l\'agenda ' + (senza ? s.c.anonimo : s.c.nome) + ' gli sta vicino ' + agendaTestoOre(s.ore) + ', e allora ' + s.c.chiude;
+   }
++  // --- dove: chi viaggia ---
++  // Il luogo in cui cade una casella, con la regola dell'album (genera_album.py, zona(): la stessa del cronista e della
++  // pagina Personaggi): il recinto del castello di Lord British prima di tutto, poi la zona di un luogo di
++  // dati/luoghi.json, un disco di 80 caselle per le dodici citta' e di 20 per gli altri luoghi, la piu' vicina in
++  // proporzione. soloCitta: solo le dodici citta' (niente castello, niente luoghi minori: il giro e la citta' di chi
++  // viaggia, che non deve cambiare fra la Gilda dei Ladri e Buccaneer's Den). { nome, arrivo («a Trinsic») } o null
++  // fuori da ogni zona
++  var BOTTEGA_CITTA_EN = ['Britain', 'Trinsic', 'Yew', 'Minoc', 'Moonglow', 'Jhelom', 'Skara Brae', 'New Magincia',
++    "Buc's Den", 'Cove', 'Paws', "Serpent's Hold"];
++  var BOTTEGA_CASTELLO = { nome: 'Castello di Lord British', arrivo: 'nel Castello di Lord British', x0: 281, y0: 336, x1: 333, y1: 391, z: 0 };
++  function bottegaLuogoDi(d, luoghi, soloCitta) {
++    if (!d || typeof d.x !== 'number') return null;
++    var c = BOTTEGA_CASTELLO, z = d.z || 0, migliore = null, dist = Infinity;
++    if (!soloCitta && z === c.z && d.x >= c.x0 && d.x <= c.x1 && d.y >= c.y0 && d.y <= c.y1) return { nome: c.nome, arrivo: c.arrivo };
++    (Array.isArray(luoghi) ? luoghi : []).forEach(function (l) {
++      var citta = l && BOTTEGA_CITTA_EN.indexOf(l.en) >= 0;
++      if (!l || l.z !== z || (soloCitta && !citta)) return;
++      var r = Math.hypot(l.x - d.x, l.y - d.y) / (citta ? 80 : 20);
++      if (r <= 1 && r < dist) { migliore = l; dist = r; }
++    });
++    return migliore ? { nome: String(migliore.nome), arrivo: String(migliore.arrivo || 'a ' + migliore.nome) } : null;
++  }
++  // In quale citta' sta il banco nella settimana, con la regola (s di bottegaSettimana, o null: la calcola): le tappe
++  // [{ nome, arrivo, i (l'ora della settimana in cui ci arriva, (giorno - 1) * 24 + ora) }], in ordine dal 1º giorno,
++  // contando solo le ore al banco; una sola tappa con i null se il banco resta sempre nella stessa citta'; [] senza
++  // agenda o senza ore al banco. Le citta' sono le dodici (bottegaLuogoDi con soloCitta); fuori da ogni citta' vale quella
++  // della bottega. Gli zingari nel DOS: Yew dal 2º giorno, Trinsic dal 4º, Britain dal 6º (le voci [12, 2], [12, 4],
++  // [12, 6] delle agende); in ScummVM finche' non segue il giorno, sempre a Britain
++  function bottegaGiro(b, p, regola, trova, luoghi, s) {
++    s = s || bottegaSettimana(b, p, regola, trova);
++    if (!s.voci) return [];
++    var dove = function (i) {
++      var x = bottegaLuogoDi(bottegaPosto(b, p, s.voci[i]), luoghi, true);
++      return x || { nome: String(b.citta || ''), arrivo: b.citta ? 'a ' + b.citta : 'fuori città' };
++    };
++    var k = 167, tappe = [], ultima, i;
++    while (k >= 0 && !s.lavoro[k]) k--;
++    if (k < 0) return [];
++    ultima = dove(k).nome;
++    for (i = 0; i < 168; i++) {
++      if (!s.lavoro[i]) continue;
++      var x = dove(i);
++      if (x.nome !== ultima) { tappe.push({ nome: x.nome, arrivo: x.arrivo, i: i }); ultima = x.nome; }
++    }
++    if (!tappe.length) { var f = dove(k); return [{ nome: f.nome, arrivo: f.arrivo, i: null }]; }
++    return tappe;
++  }
++  // il giro a parole: «a Yew da mezzogiorno del 2º giorno della settimana, a Trinsic da mezzogiorno del 4º e a Britain
++  // da mezzogiorno del 6º»; uguale ogni giorno, «ogni giorno a Britain da mezzogiorno e a Paws dalle 20» (Taynith con la
++  // regola di ScummVM senza il giorno); una tappa sola, «sempre a Britain»; '' senza tappe
++  function bottegaTestoGiro(giro) {
++    if (!giro || !giro.length) return '';
++    if (giro.length === 1 && giro[0].i === null) return 'sempre ' + giro[0].arrivo;
++    var m = giro.length / 7, ognuno = giro.length % 7 === 0;
++    for (var k = m; ognuno && k < giro.length; k++) {
++      ognuno = giro[k].nome === giro[k % m].nome && giro[k].i === giro[k % m].i + 24 * Math.floor(k / m);
++    }
++    if (ognuno) {
++      return 'ogni giorno ' + bottegaUnisci(giro.slice(0, m).map(function (t) { return t.arrivo + ' ' + bottegaDa(t.i % 24); }));
++    }
++    return bottegaUnisci(giro.map(function (t) {
++      return t.arrivo + ' ' + bottegaDa(t.i % 24) + ' del ' + (Math.floor(t.i / 24) + 1) + 'º';
++    })).replace(/º/, 'º giorno della settimana');
++  }
++  // i luoghi del giro (nomi, senza ripetizioni), o senza giro la sola citta' della bottega. Con una tappa sola e' la sua
++  // citta': per tutte le botteghe e' quella della bottega, salvo chi viaggia nel DOS con la regola di ScummVM senza il
++  // giorno (gli zingari sempre a Britain, Mandrake sempre a Trinsic)
++  function bottegaCitta(b, giro) {
++    var n = [];
++    (giro || []).forEach(function (t) { if (t.nome && n.indexOf(t.nome) < 0) n.push(t.nome); });
++    return n.length ? n : [String(b.citta || '')];
++  }
++  // la bottega viaggia, cioe' il suo banco cambia luogo con l'agenda (il giro con la regola ha piu' di una tappa)?
++  function bottegaViaggia(giro) { return !!giro && giro.length > 1; }
++
+   // --- le voci ---
+   function bottegaMonete(n) { return +n === 1 ? '1 moneta' : n + ' monete'; }
+   function bottegaMinimo(v) { return Array.isArray(v.prezzi) && v.prezzi.length ? Math.min.apply(null, v.prezzi) : null; }
+@@ -587,20 +723,28 @@
+   // in parole (il libro di Dr Cat: la formula dice anche il peso), il prezzo dei soci con la sua condizione
+   // (spoiler_soci e scopre_soci: con «Prudente» se ne dice solo che c'e', con «Nessuno» niente, finche' il passo non e'
+   // compiuto), chi paga, la colletta, la scorta, l'omaggio, la nota
++  // La contrattazione (prezzi, dal primo all'ultimo) a parole: «si contratta: cala di 3 monete alla volta, fino a 21 (30,
++  // 27, 24, 21)», o solo «si contratta» se spoiler_prezzi la nasconde fino a «Tutto» (Le'nard con «Prudente»: si vede il
++  // primo prezzo e che si contratta, il minimo solo con «Tutto»: botteghe.md:510-516)
++  function bottegaContratta(v, tutto) {
++    var p = v.prezzi, passo = p[0] - p[1], uguale = p.length > 2 && passo > 0;
++    if (!(tutto || !(+v.spoiler_prezzi >= 2))) return 'si contratta';
++    for (var i = 2; i < p.length && uguale; i++) if (p[i - 1] - p[i] !== passo) uguale = false;
++    return 'si contratta' + (uguale ? ': cala di ' + bottegaMonete(passo) + ' alla volta,' : ',') + ' fino a ' + bottegaMinimo(v) +
++      ' (' + p.join(', ') + ')';
++  }
+   function bottegaNote(v, l, fatto) {
+-    var t = [], tutto = l >= 2;
++    var t = [], tutto = l >= 2, contratta = Array.isArray(v.prezzi) && v.prezzi.length > 1;
+     if (v.descrizione) t.push(String(v.descrizione).replace(/\.\s*$/, ''));
+     if (+v.per > 1) t.push(+v.per === 12 ? 'la dozzina' : 'ogni ' + v.per);
+     // al_pezzo: si sceglie quanti (pezzi, o lotti)
+     if (v.al_pezzo) t.push(+v.per === 12 ? 'quante dozzine si vuole' : +v.per > 1 ? 'quanti lotti si vuole' : 'quanti pezzi si vuole');
+     if (v.per_persona) t.push('a persona');
+-    if (Array.isArray(v.prezzi) && v.prezzi.length > 1) {
+-      t.push(tutto || !(+v.spoiler_prezzi >= 2) ? 'si contratta, fino a ' + bottegaMinimo(v) + ' (' + v.prezzi.join(', ') + ')' : 'si contratta');
+-    }
++    if (contratta) t.push(bottegaContratta(v, tutto));
+     if (v.formula) t.push(String(v.formula));
+     if (typeof v.prezzo_min === 'number' && typeof v.prezzo === 'number') t.push('sotto ' + v.prezzo_min + ' rifiuta');
+     var soci = typeof v.prezzo_soci === 'number', sSoci = soci ? +(v.spoiler_soci || 0) : 0;
+-    if (soci && (tutto || !sSoci || bottegaScoperta(v.scopre_soci || v.missione, fatto))) {
++    if (soci && (tutto || !sSoci || bottegaScoperta(v.scopre_soci, fatto) || bottegaScoperta(v.missione, fatto))) {
+       t.push('per i soci ' + v.prezzo_soci + (v.condizione ? ': ' + String(v.condizione).replace(/^prezzo dei soci:\s*/i, '') : ''));
+     } else if (soci && l === 1 && sSoci === 1) {
+       t.push('c\'è un prezzo più basso, che si scopre più avanti');
+@@ -619,19 +763,26 @@
+     else if (v.paga === 'portatore') t.push('paga chi porta l\'oggetto');
+     if (v.colletta) t.push('se non basta, la compagnia fa la colletta');
+     if (v.omaggio) t.push('in omaggio ' + bottegaTesto(v.omaggio));
+-    if (v.nota) t.push(String(v.nota).replace(/\.\s*$/, ''));
++    // la nota di una contrattazione: se la racconta («Contrattabile: a ogni no cala di 3 monete, fino a 9 in meno») la
++    // pagina la dice gia' da se' (e con «Prudente» ne darebbe il minimo); se i prezzi sono nascosti fino a «Tutto», la
++    // nota resta nascosta con loro
++    if (v.nota && !(contratta && (/contratt/i.test(String(v.nota)) || (!tutto && +v.spoiler_prezzi >= 2)))) {
++      t.push(String(v.nota).replace(/\.\s*$/, ''));
++    }
+     return t;
+   }
+   // --- lo spoiler ---
+   // la missione e' compiuta? m: 'quest/passo' o 'quest' (basta un suo passo); fatto(m) lo dice la pagina
+   function bottegaScoperta(m, fatto) { return !!m && typeof fatto === 'function' && !!fatto(String(m)); }
++  // una voce o una bottega x si scopre col passo di 'scopre' o con quello di 'missione': basta uno dei due compiuto
++  function bottegaSiScopre(x, fatto) { return !!x && (bottegaScoperta(x.scopre, fatto) || bottegaScoperta(x.missione, fatto)); }
+   // Che cosa si vede di una bottega col livello l (0, 1, 2): 'piena', 'anonima' (con «Nessuno», di chi non si e'
+   // incontrato: insegna e citta', «???», niente listino) o 'nascosta'. Lo 'spoiler' di una bottega e' il piu' basso delle
+   // sue voci (genera_botteghe.py): con 2 (Wanda) si vede solo con «Tutto»; con 1 e «Nessuno» solo se l'hai incontrato
+   // (le sue voci restano nascoste). noto(png) e fatto(passo) li dice la pagina
+   function bottegaVista(b, l, noto, fatto) {
+     var s = +b.spoiler || 0;
+-    if (s && bottegaScoperta(b.scopre || b.missione, fatto)) s = 0;
++    if (s && bottegaSiScopre(b, fatto)) s = 0;
+     if (l >= 2) return 'piena';
+     var conosciuto = typeof noto === 'function' ? !!noto(+b.png) : true;
+     if (s >= 2) return 'nascosta';
+@@ -641,10 +792,10 @@
+   // Le voci che si vedono di una bottega 'piena': { voci: [{ v, modo: 'piena' | 'nome' }], nascoste: quante no }
+   function bottegaVoci(b, l, fatto) {
+     var sb = +b.spoiler || 0, out = [], nascoste = 0;
+-    if (sb && bottegaScoperta(b.scopre || b.missione, fatto)) sb = 0;
++    if (sb && bottegaSiScopre(b, fatto)) sb = 0;
+     (Array.isArray(b.voci) ? b.voci : []).forEach(function (v) {
+       var s = v.spoiler === undefined || v.spoiler === null ? sb : +v.spoiler || 0;
+-      if (s && bottegaScoperta(v.scopre || v.missione, fatto)) s = 0;
++      if (s && bottegaSiScopre(v, fatto)) s = 0;
+       if (l >= 2 || !s) out.push({ v: v, modo: 'piena' });
+       else if (s === 1 && l === 1) out.push({ v: v, modo: 'nome' });
+       else nascoste++;
+@@ -709,7 +860,8 @@
+   var Botteghe = { lavori: bottegaLavori, apreCol: bottegaApreCol, settimana: bottegaSettimana, adesso: bottegaAdesso,
+     posto: bottegaPosto, ora: bottegaOra, colGiorno: bottegaColGiorno, testoCambio: bottegaTestoCambio,
+     testoStato: bottegaTestoStato, testoOre: bottegaTestoOre, testoCompagnia: bottegaTestoCompagnia, monete: bottegaMonete, cifra: bottegaCifra, unitario: bottegaUnitario,
+-    cosa: bottegaCosa, note: bottegaNote, scoperta: bottegaScoperta, vista: bottegaVista, voci: bottegaVoci,
++    cosa: bottegaCosa, note: bottegaNote, scoperta: bottegaScoperta, siScopre: bottegaSiScopre, vista: bottegaVista, voci: bottegaVoci,
++    luogoDi: bottegaLuogoDi, giro: bottegaGiro, testoGiro: bottegaTestoGiro, citta: bottegaCitta, viaggia: bottegaViaggia,
+     contesto: bottegaContesto, insegna: bottegaInsegna, tessere: bottegaTessere, tesseraHtml: bottegaTesseraHtml };
+ 
+   // --- preferenze del visitatore (PROGETTO_F5.md 5.6) ----------------------------------------------------

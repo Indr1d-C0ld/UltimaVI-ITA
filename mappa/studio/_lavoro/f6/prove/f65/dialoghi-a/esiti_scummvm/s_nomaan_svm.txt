@@ -1,0 +1,35 @@
+prova: s_nomaan
+scenario: f65a_nomaan
+binario_sha1: f23e99d4b769
+tasti: ['t', 'Right', 'Return', 'sleep:2', 'avanti:3', 'type:Thomas', 'Return', 'sleep:2', 'avanti:2', 'type:munizioni', 'Return', 'sleep:3', 'type:1', 'sleep:3', 'type:1', 'sleep:2', 'avanti:1', 'sleep:1', 'shot:domanda', 'type:12', 'sleep:1', 'shot:risposta', 'Return', 'sleep:2', 'avanti:3', 'type:ciao', 'Return', 'sleep:2', 'avanti:3']
+karma: [81, 81]
+flag_vivo: {1: '00', 2: '00', 44: '01'}
+karma_salvato: 81
+flag_salvati: {1: '0x00', 2: '0x00', 44: '0x01'}
+compagnia_cambia: [[[55, 0, 1], 144], [[88, 0, 1], -48]]
+inventari_salvati: {1: [(55, 0, 144, 0), (43, 0, 0, 0), (87, 0, 0, 0), (74, 0, 0, 0), (88, 0, 52, 0)], 2: [(188, 0, 0, 0), (89, 0, 12, 1), (88, 0, 30, 1), (117, 0, 1, 0), (129, 0, 6, 0), (120, 0, 0, 0), (43, 0, 0, 0), (27, 0, 0, 0), (22, 0, 0, 0), (12, 0, 0, 0), (3, 0, 0, 0)], 44: []}
+autosalvataggio: ultima6.000
+battute:
+  narratore: Vedete un uomo biondo, dalle spalle larghe e dal volto severo, senza un sorriso.
+  png: "Sono Nomaan. Qual è il vostro nome, milord?"
+  avatar: thomas
+  narratore: Fa un rigido inchino. "Lieto di conoscervi, milord."
+  avatar: munizioni
+  narratore: 1) Sir Thomas
+  narratore: 2) Dupre
+  narratore: 3) Shamino
+  narratore: 4) Iolo
+  png: "Chi di voi?"
+  avatar: 1
+  narratore: 1) Frecce
+  narratore: 2) Dardi
+  png: "Di che tipo?"
+  avatar: 1
+  png: "Vendo frecce soltanto a dozzine."
+  png: "Sir Thomas, quante dozzine ne volete?"
+  avatar: 12
+  png: "Eccellente!"
+  narratore: Intascato l'oro di Sir Thomas, Nomaan consegna 144 frecce.
+  png: "In che altro posso servirvi?"
+  avatar: ciao
+  png: "Buona giornata a voi, milord."

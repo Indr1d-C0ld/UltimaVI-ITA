@@ -1,0 +1,152 @@
+=== mod_A053_Peer_dos.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 43 stati
+32,35d31
+<   righe 46-48  DECL
+<   righe 51-52  ."
+<   righe 65-72  "Sorry, I sold you my last ship."
+<   righe 79-86  "Sorry, I sold you my last skiff."
+37,38d32
+<   righe 100-102  DECL
+<   righe 105-106  ."
+=== mod_A053_Peer_scummvm.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 43 stati
+32,35d31
+<   righe 46-48  DECL
+<   righe 51-52  ."
+<   righe 65-72  "Sorry, I sold you my last ship."
+<   righe 79-86  "Sorry, I sold you my last skiff."
+37,38d32
+<   righe 100-102  DECL
+<   righe 105-106  ."
+=== mod_A072_Trebor_dos.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 43 stati
+32,35d31
+<   righe 38-40  DECL
+<   righe 43-44  ."
+<   righe 57-64  "Sorry, I sold you my last ship."
+<   righe 71-78  "Sorry, I sold you my last skiff."
+37,38d32
+<   righe 92-94  DECL
+<   righe 97-98  ."
+=== mod_A072_Trebor_scummvm.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 43 stati
+32,35d31
+<   righe 38-40  DECL
+<   righe 43-44  ."
+<   righe 57-64  "Sorry, I sold you my last ship."
+<   righe 71-78  "Sorry, I sold you my last skiff."
+37,38d32
+<   righe 92-94  DECL
+<   righe 97-98  ."
+=== src_A028_Arty_dos.txt
+23c23
+<   solo/146       compagnia 1, oro 5000, karma 75, lavoro 146, motore originale; 44 stati
+---
+>   solo/146       compagnia 1, oro 5000, karma 75, lavoro 146, motore originale; 43 stati
+58,62d57
+<   righe 58-60  DECL
+<   righe 63-64  .
+<   righe 68-69  the deed to a
+<   righe 83-90  The man shakes his head and spreads his hands as if to say "sorry."
+<   righe 101-108  The man shakes his head and spreads his hands as if to say "sorry."
+=== src_A028_Arty_scummvm.txt
+23c23
+<   solo/146       compagnia 1, oro 5000, karma 75, lavoro 146; 44 stati
+---
+>   solo/146       compagnia 1, oro 5000, karma 75, lavoro 146; 43 stati
+58,62d57
+<   righe 58-60  DECL
+<   righe 63-64  .
+<   righe 68-69  the deed to a
+<   righe 83-90  The man shakes his head and spreads his hands as if to say "sorry."
+<   righe 101-108  The man shakes his head and spreads his hands as if to say "sorry."
+=== src_A053_Peer_dos.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 43 stati
+44,47d43
+<   righe 43-45  DECL
+<   righe 48-49  ."
+<   righe 62-69  "Sorry, I sold you my last ship."
+<   righe 76-83  "Sorry, I sold you my last skiff."
+49,50d44
+<   righe 97-99  DECL
+<   righe 102-103  ."
+=== src_A053_Peer_scummvm.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 43 stati
+44,47d43
+<   righe 43-45  DECL
+<   righe 48-49  ."
+<   righe 62-69  "Sorry, I sold you my last ship."
+<   righe 76-83  "Sorry, I sold you my last skiff."
+49,50d44
+<   righe 97-99  DECL
+<   righe 102-103  ."
+=== src_A072_Trebor_dos.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 43 stati
+46,49d45
+<   righe 35-37  DECL
+<   righe 40-41  ."
+<   righe 54-61  "Sorry, I sold you my last ship."
+<   righe 68-75  "Sorry, I sold you my last skiff."
+51,52d46
+<   righe 89-91  DECL
+<   righe 94-95  ."
+=== src_A072_Trebor_scummvm.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 44 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 43 stati
+46,49d45
+<   righe 35-37  DECL
+<   righe 40-41  ."
+<   righe 54-61  "Sorry, I sold you my last ship."
+<   righe 68-75  "Sorry, I sold you my last skiff."
+51,52d46
+<   righe 89-91  DECL
+<   righe 94-95  ."
+=== src_B022_Fentrissa_dos.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 46 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora), motore originale; 44 stati
+34,37d33
+<   righe 45-46  @ships."
+<   righe 49-50  @skiffs."
+<   righe 60-67  "Sorry, I sold you my last one."
+<   righe 74-81  "Sorry, I sold you my last one."
+39,40d34
+<   righe 89-90  "I have @ships for sale, but I sold you my last @skiff."
+<   righe 93-94  "I sold you my last @ship, but I still have some @skiffs left."
+=== src_B022_Fentrissa_scummvm.txt
+5c5
+<   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 46 stati
+---
+>   solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 44 stati
+34,37d33
+<   righe 45-46  @ships."
+<   righe 49-50  @skiffs."
+<   righe 60-67  "Sorry, I sold you my last one."
+<   righe 74-81  "Sorry, I sold you my last one."
+39,40d34
+<   righe 89-90  "I have @ships for sale, but I sold you my last @skiff."
+<   righe 93-94  "I sold you my last @ship, but I still have some @skiffs left."

@@ -1,0 +1,18 @@
+--- /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/fix-pagine/prima_fix/personaggi.js	2026-10-09 22:56:48.572841580 +0200
++++ web/assets/personaggi.js	2026-10-09 23:01:49.314326080 +0200
+@@ -995,9 +995,13 @@
+     var vista = U6.Botteghe.vista(b, l, conosciuto, fattoMissione);
+     if (vista === 'nascosta') return '';
+     var ins = U6.Botteghe.insegna(b, bottDati), q = momentoAdesso(), p = png[v.id] || null;
+-    var s = U6.Botteghe.settimana(b, p, q.regola, trovaPng), html = '<div class="testa-bottega-scheda"><span class="insegna-scheda">' +
++    // chi viaggia (gli zingari, Mandrake: il banco cambia citta' con l'agenda) ha le citta' e il giro della settimana
++    var s = U6.Botteghe.settimana(b, p, q.regola, trovaPng), giro = U6.Botteghe.giro(b, p, q.regola, trovaPng, luoghi, s);
++    var viaggia = U6.Botteghe.viaggia(giro), citta = U6.Botteghe.citta(b, giro);
++    var html = '<div class="testa-bottega-scheda"><span class="insegna-scheda">' +
+       U6.Botteghe.tesseraHtml(b, bottDati, 1, spriteBott) + '</span><div><p class="insegna-nome">' + esc(b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + '</p>' +
+-      '<p>' + esc(b.citta + (b.luogo ? ', ' + b.luogo : '')) + '. Al banco ' + esc(U6.Botteghe.testoOre(s)) + '.</p></div></div>';
++      '<p>' + esc((citta.length > 1 ? citta.slice(0, -1).join(', ') + ' e ' + citta[citta.length - 1] : citta[0] || '') + (b.luogo ? ', ' + b.luogo : '')) +
++      '. Al banco ' + esc(U6.Botteghe.testoOre(s)) + '.' + (viaggia ? ' Viaggia ' + esc(U6.Botteghe.testoGiro(giro)) + '.' : '') + '</p></div></div>';
+     var a = q.ora !== null ? U6.Botteghe.adesso(b, p, q, trovaPng, stato && stato.stato) : null;
+     if (a) {
+       var t = U6.Botteghe.testoStato(a, q, !!a.compagnia && !(conosciuto(a.compagnia.con) || l === 2));

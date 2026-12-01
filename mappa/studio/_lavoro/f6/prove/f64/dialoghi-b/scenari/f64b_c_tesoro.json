@@ -1,0 +1,13 @@
+{
+ "descrizione": "F6.4b (C): alle 12 nella sala del trono, accanto alla compagnia Sylaina (0x01), de Hugh (0x01), Koranada (0x01) e Manrel (0x81); la tavola d'argento nella borsa di Dupre, 100 monete all'Avatar, Sin'Vraal conosciuto (bit 0), niente fiori ne' Runa dell'Onesta'",
+ "per": ["F6.4: la verita' a Sylaina (+5, bit 1) e il dono pagato dall'Avatar; de Hugh che rinuncia (+2, bit 1) e Koranada che lo nota; Manrel senza fiori ne' runa ('lo spero', niente karma)"],
+ "note": "La tavola d'argento 389 unica (tolta dal tesoro), nella borsa di Dupre; Sionnach lontano (all'agenda, a 152,219). Le 100 monete esatte all'Avatar, nello zaino.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Sylaina": "0x01", "de Hugh": "0x01", "Koranada": "0x01", "Manrel": "0x81"},
+ "bit": {"Sin'Vraal": [0]},
+ "png": [{"attore": "Sylaina", "vicino": [-2, 0]}, {"attore": "de Hugh", "vicino": [2, 0]}, {"attore": "Koranada", "vicino": [-2, 2]}, {"attore": "Manrel", "vicino": [2, 2]}],
+ "monete": [{"a": "Avatar", "quantita": 100, "dove": "zaino"}],
+ "oggetti": [{"obj": 389, "a": "Dupre", "dove": "borsa", "unico": true}],
+ "prova": {"schermate": []}
+}

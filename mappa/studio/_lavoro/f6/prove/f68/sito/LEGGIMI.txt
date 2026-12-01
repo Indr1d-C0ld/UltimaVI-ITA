@@ -1,0 +1,48 @@
+F6.8, lavoro «rifiniture del sito e degli strumenti» (14/10/2026). Materiale privato come il resto di prove/. Niente
+commit; non toccati il sito pubblicato (/data/html/u6mappa), build/ul6, i salvataggi veri, la configurazione di ScummVM,
+scummvm-it/, i listati. Ripreso dopo il riavvio della macchina: i file del lavoro erano uguali alle copie di
+f6/prima_f68/ (nessun tentativo a meta'); botteghe.md non aveva copia, la sua e' qui (botteghe_prima.md).
+
+Che cosa e' cambiato (i file di prima: f6/prima_f68/, e botteghe_prima.md qui)
+  mappa/web/assets/comune.js     i commenti delle agende (:151-153, :183-184, :392-393) e il testo di agendaSpiega per la
+                                 regola 'scummvm' («In questa ScummVM ...», senza «per ora»; esce solo con
+                                 AGENDA_SCUMMVM_COL_GIORNO a false); il commento di :387 rimanda al docstring di
+                                 genera_botteghe.py. Il numero delle righe non cambia: le citazioni di comune.js (:164 in
+                                 motori.json, :266-282, :142-381 ...) restano giuste
+  mappa/strumenti/estrai_grafica.py   la 697 (il liuto) in ICONE['diario'], e AGGIUNTE: le tessere entrate in ICONE quando le
+                                 righe fisse erano piene non vanno fra le fisse (che non si muovono) ma restano dove le mette
+                                 un'altra sezione, o in una riga propria per ultime («righe_aggiunte»); :963 dice 257
+  mappa/web/assets/statistiche.js     nel libro mastro il nome di chi ha una bottega porta a manuale.php#nN, se
+                                 U6.Botteghe.vista la mostra al livello (Wanda solo con «Tutto»), con una frase nella nota;
+                                 l'economia fra i riquadri che si ridisegnano quando cambia lo spoiler
+  mappa/web/assets/traguardi.js  :2 dice 257 (248 della F5 e 9 della F6.6)
+  mappa/studio/COMPONENTI.md     la tabella «Livello di spoiler» (Statistiche col libro mastro; Manuale «Botteghe»; Mappa,
+                                 strato «Botteghe»; la regola comune), e al §5 bis «Botteghe» con le classi nuove
+  mappa/studio/_lavoro/f6/botteghe.md   §8 (la riga del libro di Dr Cat e la lista delle prove) e §15: P-B3 fatta; §10: il
+                                 libro mastro fatto. Il numero delle righe non cambia
+  tools/u6interp.py              con --motore dos NEW di 0 pezzi di un oggetto che si impila non crea nulla (e non lascia
+                                 l'evento); con le regole di Nuvie come prima. Docstring e due prove nuove in verifica()
+  tools/test_u6interp.py         il docstring dice la prova nuova; le prove stanno in u6interp.verifica(), che il test chiama
+
+Le prove
+  test_u6interp.log        tools/test_u6interp.py: 86 prove su 86, i 271 listati girano (fra le nuove: NEW di 0 monete e
+                           la colletta di Fentrissa col listato originale, nell'originale Iolo -50 e Shamino a 0 come in
+                           f66/col-listino/dos/esiti/cl_fentrissa/oro.txt, in Nuvie anche Shamino +1 come in
+                           f66/fix-generatore/esiti/fx_fentrissa_2226_1)
+  prova_sito.py, prova_sito.txt, esiti.json, schermate/   la copia del sito (banco_pagine.py della F6.6, php -S
+                           127.0.0.1:8968, chromium senza testa CDP 9568, scratch .../scratchpad/f68/sito/cv) con il
+                           cronista di oggi: 36 prove su 36. U6.Agenda e agendaSpiega (anche nella scheda di Karina e nel
+                           popup della sua bottega sulla Mappa); il libro mastro ai tre livelli (Anya e Dr Cat collegati,
+                           Wanda solo con «Tutto», Lord British no), il livello cambiato nella pagina, il collegamento che
+                           apre il cartiglio #n15 in vista; Mappa, Diario, Personaggi, Manuale, Annali nei due motori con
+                           la console pulita; php senza avvisi. Processi chiusi per PID (chromium per gruppo)
+  confronta_icone.py, esito_icone.txt   estrai_grafica.py di prima e di oggi in scratch: icone.png identico al byte,
+                           icone.json diverso solo nel gruppo 'diario' (+697), in 'righe_aggiunte' (0) e nella nota; due
+                           esecuzioni identiche. Contro il sito: righe fisse uguali, ogni tessera coi suoi pixel; ma
+                           rigenerando oggi 51 tessere cambierebbero posto, con lo script di prima come con questo, perche'
+                           dal 6/10 i traguardi usano anche 1577, 1609 e 1705. Per questo icone.png e icone.json del sito
+                           NON sono rigenerati
+  esito_banco_cronista.txt banco_cronista.py --radice (scratch): tutto verde tranne due prove F6.5
+                           (righe_motori_allineate, manuale_e_catalogo_concordi): esito_righe_motori.txt mostra che
+                           vengono dal lavoro sul motore della F6.8 (converse_interpret.cpp, +14 righe) e dal listato nuovo
+                           mod/converse/B022_Fentrissa.u6s, non da questo lavoro

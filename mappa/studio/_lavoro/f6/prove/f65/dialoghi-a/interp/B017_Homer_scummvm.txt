@@ -1,0 +1,74 @@
+mod/converse/B017_Homer.u6s: Homer (PNG 116) - modificato, 5546 byte di listato
+mondi provati (24, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 7 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 7 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 4 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 4 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:1, karma 75, lavoro 144 (lavora); 1 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:2, karma 75, lavoro 144 (lavora); 2 stati
+  bit_4          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:4, karma 75, lavoro 144 (lavora); 0 stati
+  bit_5          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:5, karma 75, lavoro 144 (lavora); 2 stati
+  bit_6          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:6, karma 75, lavoro 144 (lavora); 7 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:7, karma 75, lavoro 144 (lavora); 4 stati
+  dopo1          con i bit di ricco dopo --risposte cave: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:6+7, karma 75, lavoro 144 (lavora); 7 stati
+  dopo2          con i bit di bit_1 dopo --risposte y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:5+7, karma 75, lavoro 144 (lavora); 2 stati
+  dopo3          con i bit di bit_1 dopo --risposte n: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:1+7, karma 75, lavoro 144 (lavora); 1 stati
+  dopo4          con i bit di bit_2 dopo --risposte n: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:2+7, karma 75, lavoro 144 (lavora); 2 stati
+  dopo5          con i bit di bit_4 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:4+7, karma 75, lavoro 144 (lavora); 0 stati
+  dopo6          con i bit di bit_5 dopo --risposte y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:4+5+7, karma 75, lavoro 144 (lavora); 0 stati
+  dopo7          con i bit di bit_6 dopo --risposte y,n: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:2+6+7, karma 75, lavoro 144 (lavora); 2 stati
+  dopo8          con i bit di bit_6 dopo --risposte y,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:5+6+7, karma 75, lavoro 144 (lavora); 2 stati
+  dopo9          con i bit di bit_6 dopo --risposte y,y,n: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:1+6+7, karma 75, lavoro 144 (lavora); 1 stati
+  dopo10         con i bit di dopo8 dopo --risposte y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 116:4+5+6+7, karma 75, lavoro 144 (lavora); 0 stati
+
+Oggetti e oro tolti
+  riga  200  mantello di tempesta (81) x 1 da Avatar
+             bit_5, dopo2, dopo8; es. --risposte y,y
+
+Oggetti e oro dati
+  riga  205  mantello di tempesta (81) x 1 a Homer (il PNG)
+             bit_5, dopo2, dopo8; es. --risposte y,y
+
+GIVE (da chi a chi)
+  riga  252  pezzo di mappa (408): Homer -> Avatar
+             bit_2, bit_6, dopo1, dopo4, dopo7; es. --risposte y
+
+Bit di dialogo
+  riga   20  CLEARF Homer (116) bit 7
+             tutti i mondi; es. --risposte (subito)
+  riga   22  SETF Homer (116) bit 7
+             tutti i mondi tranne base, solo; es. --risposte (subito)
+  riga   31  CLEARF Homer (116) bit 2
+             bit_2, dopo4, dopo7; es. --risposte (subito)
+  riga   36  CLEARF Homer (116) bit 1
+             bit_1, dopo3, dopo9; es. --risposte (subito)
+  riga   55  SETF Homer (116) bit 0
+             base, ricco, solo, colletta, compagno, povero, bit_altri, bit_6, bit_7, dopo1; es. --risposte name,name
+  riga  164  SETF Homer (116) bit 6
+             ricco, colletta, compagno, povero, bit_altri, bit_6, bit_7, dopo1; es. --risposte cave
+  riga  207  SETF Homer (116) bit 4
+             bit_5, dopo2, dopo8; es. --risposte y,y
+  riga  239  SETF Homer (116) bit 2
+             bit_2, bit_6, dopo1, dopo4, dopo7; es. --risposte n
+  riga  262  SETF Homer (116) bit 1
+             bit_1, bit_2, bit_6, dopo1, dopo3, dopo4, dopo7, dopo9; es. --risposte n
+  riga  266  SETF Homer (116) bit 5
+             bit_1, bit_2, bit_6, dopo1, dopo3, dopo4, dopo7, dopo9; es. --risposte y
+
+Karma
+  riga  187  -10
+             bit_5, dopo2, dopo8; es. --risposte y,n
+  riga  206  +10
+             bit_5, dopo2, dopo8; es. --risposte y,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  206  +10: con i bit Homer (116) 4+5+7 non si raggiunge piu': una volta sola
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 195-196  You have no storm cloak to give him.
+  righe 202-203  You have no storm cloak to give him.
+  righe 221-222  "Best count again. You need eight pieces before I'll bargain with you.

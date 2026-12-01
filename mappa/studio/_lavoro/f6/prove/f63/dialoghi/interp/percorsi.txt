@@ -1,0 +1,1244 @@
+
+### MA1 Marney: Quenton in pace e la Runa della Spiritualita' nella compagnia: esce solo R17 (la runa prima)
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   30  "I recognize you from before." She winks at you.
+       
+       
+       You show her the rune, and her hand flies to her mouth.*
+       
+       "In my own hope chest, all this time! Father hid it where only love would look."
+   36    SETF Marney (89) bit 1
+   44  "What can I do for you?"
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ma1.json
+
+### MA2 la visita dopo: R18, poi «murd» e «mich» nella variante, «rune» nella variante della F6.2
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0+1,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   30  "I recognize you from before." She winks at you.
+       
+       
+       You tell her of her father's last words: he is at peace, and he asked you to watch over her.*
+       
+       She is quiet for a long moment.*
+       
+       "They say it was Michael. Michael, who smiled at me so..." She wipes her eyes.*
+       
+       "Last night I dreamt of father, mending his nets and humming. Thank you, milord."
+   41    SETF Marney (89) bit 2
+   44  "What can I do for you?"
+
+> murd
+  138  She rubs her nose with the knuckle of her hand.*
+       
+       "It was never the beasts. It was a man, and one I would have trusted."*
+       
+       "Father went out alone that night. Had @Yorl been with him..." She does not finish.
+
+> mich
+  182  She looks down at her hands.*
+       
+       "I used to watch for him from my window. Yorl was right to keep me from him."
+
+> rune
+  111  "My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew."
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ma2.json
+
+### MA3 la visita dopo: niente; le varianti restano
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0+1+2,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   30  "I recognize you from before." She winks at you.
+       
+       
+       "What can I do for you?"
+
+> kill
+  138  She rubs her nose with the knuckle of her hand.*
+       
+       "It was never the beasts. It was a man, and one I would have trusted."*
+       
+       "Father went out alone that night. Had @Yorl been with him..." She does not finish.
+
+> mich
+  182  She looks down at her hands.*
+       
+       "I used to watch for him from my window. Yorl was right to keep me from him."
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0
+
+### MA4 il primo incontro con Quenton in pace, senza la runa: R18 subito dopo il saluto
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, bit 90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   22  "Hello milord, welcome to my home."
+       
+       Her eyes are as blue as the ocean and her movements as rythmic as the tide.
+   27    SETF Marney (89) bit 0
+   40  You tell her of her father's last words: he is at peace, and he asked you to watch over her.*
+       
+       She is quiet for a long moment.*
+       
+       "They say it was Michael. Michael, who smiled at me so..." She wipes her eyes.*
+       
+       "Last night I dreamt of father, mending his nets and humming. Thank you, milord."
+   41    SETF Marney (89) bit 2
+   44  "What can I do for you?"
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+2
+
+### MA5 solo Michael affrontato (Quenton non ancora in pace): niente, «mich» e «murd» originali
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, bit 89:0,90:5, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   30  "I recognize you from before." She winks at you.
+       
+       
+       "What can I do for you?"
+
+> mich
+  185  Her eyes brighten at the mention of his name. "He is a very handsome man."
+       
+       "I see him only occasionally when he comes into town."
+       
+       She looks absently out the window. "Yorl would never let me see him though."
+
+> murd
+  141  She rubs her nose with the knuckle of her hand.
+       
+       "I can not see why those beasts would kill him, but perhaps it was just unfortunate."
+       
+       "Still, I can't see why he was at the inn that late."
+       
+       "Had he been drinking, @Yorl would have been with him."
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0
+
+### MA6 nessuna impresa: il dialogo originale
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, bit 89:0, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   30  "I recognize you from before." She winks at you.
+       
+       
+       "What can I do for you?"
+
+> mich
+  185  Her eyes brighten at the mention of his name. "He is a very handsome man."
+       
+       "I see him only occasionally when he comes into town."
+       
+       She looks absently out the window. "Yorl would never let me see him though."
+
+> bye
+  229  "I am sorry that I wept. It is not your fault. Goodbye."
+  230    [BYE]
+
+In tutto: karma +0
+
+### MT1 Marta: Quenton in pace: R19, poi «haun» e «ghos» nelle varianti
+mod/converse/A085_Marta.u6s: Marta (PNG 85)
+compagnia 1,2, oro 5000, bit 90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a rather plump woman with darting eyes.]
+   13  "Hello. How are you this morning?"
+       
+       "Have you heard? No more lanterns going out, no more chill in the dining room. I slept the whole night through!"*
+       
+       "Perhaps we needn't move after all."
+   29    SETF Marta (85) bit 1
+   32    [ritratto: Marta]
+   33  "What is it you need?"
+
+> haun
+   79  "I wanted to move from this house as soon as we could. Now that the nights are quiet... we shall see."
+
+> ghos
+  100  "It was the scariest thing I ever saw! But it has not come back, not once."
+
+> bye
+  107  "Goodbye."
+  108    [BYE]
+
+In tutto: karma +0; bit Marta (85) 1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/mt1.json
+
+### MT2 la visita dopo: niente; le varianti restano
+mod/converse/A085_Marta.u6s: Marta (PNG 85)
+compagnia 1,2, oro 5000, bit 85:1,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a rather plump woman with darting eyes.]
+   13  "Hello. How are you this morning?"
+   32    [ritratto: Marta]
+   33  "What is it you need?"
+
+> haun
+   79  "I wanted to move from this house as soon as we could. Now that the nights are quiet... we shall see."
+
+> bye
+  107  "Goodbye."
+  108    [BYE]
+
+In tutto: karma +0
+
+### MT3 senza Quenton in pace: originale
+mod/converse/A085_Marta.u6s: Marta (PNG 85)
+compagnia 1,2, oro 5000, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a rather plump woman with darting eyes.]
+   13  "Hello. How are you this morning?"
+   32    [ritratto: Marta]
+   33  "What is it you need?"
+
+> haun
+   82  "I want to move from this house as soon as we can."
+
+> ghos
+  103  "It was the scariest thing I ever saw! I'm sure it's still lurking about somewhere..."
+
+> bye
+  107  "Goodbye."
+  108    [BYE]
+
+In tutto: karma +0
+
+### GI1 Gideon: primo incontro con Quenton in pace: R20 dopo il benvenuto, «ghos» e «scre» nella variante
+mod/converse/A083_Gideon.u6s: Gideon (PNG 83)
+compagnia 1,2, oro 5000, bit 90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a man bent over with age. An old brown tunic hangs loosely on him.]
+   14  He looks at you, then looks over his shoulder and shouts to someone behind him.
+       
+       "There, I told you, Marta. New people, new food for our souls."
+       
+       He turns back to you. "Welcome to the @Haunting @Inn."
+       
+       "Come and sit, for you must have many @tales."
+   26    SETF Gideon (83) bit 0
+   35  "So it was old Quen that Marta saw, wandering about. And now he's gone to his rest." He raises his mug. "To you, Quen, old mate."
+   36    SETF Gideon (83) bit 1
+
+> ghos
+  111  "My Marta doesn't spook that easy. After all, she's woke up next to me all these years."*
+       
+       "I nearly locked the @cupboard where we keep the wine. But it was old Quen she saw, rest his soul."
+
+> scre
+  111  "My Marta doesn't spook that easy. After all, she's woke up next to me all these years."*
+       
+       "I nearly locked the @cupboard where we keep the wine. But it was old Quen she saw, rest his soul."
+
+> bye
+  284  "Come back, dear souls."
+  285    [BYE]
+
+In tutto: karma +0; bit Gideon (83) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/gi1.json
+
+### GI2 il ritorno: niente; la stanza (y) e il risveglio tornano al ciclo senza ripassare il blocco
+mod/converse/A083_Gideon.u6s: Gideon (PNG 83)
+compagnia 1,2, oro 5000, bit 83:0+1,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a man bent over with age. An old brown tunic hangs loosely on him.]
+   14  "Is it you, Avatar?" he says, leaning close and staring you in the eyes.
+       
+       "Of course it is! Welcome back, traveler."
+
+> room
+  294  "8 gold for a room and a meal. Interested?" 
+
+> y
+  302    - Avatar perde 8 moneta d'oro (88)
+  303  You sleep in a comfortable bed...
+  304    SLEEP 
+  305  You wake rested and eat a large breakfast.
+       
+       "Good morning, my friends."
+
+> ghos
+  111  "My Marta doesn't spook that easy. After all, she's woke up next to me all these years."*
+       
+       "I nearly locked the @cupboard where we keep the wine. But it was old Quen she saw, rest his soul."
+
+> bye
+  284  "Come back, dear souls."
+  285    [BYE]
+
+In tutto: karma +0
+inventari: Avatar -8 moneta d'oro (88)
+
+### GI3 il ritorno con Quenton in pace e R20 non ancora detta: R20 dopo il «bentornato»
+mod/converse/A083_Gideon.u6s: Gideon (PNG 83)
+compagnia 1,2, oro 5000, bit 83:0,90:5,91:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a man bent over with age. An old brown tunic hangs loosely on him.]
+   14  "Is it you, Avatar?" he says, leaning close and staring you in the eyes.
+       
+       "Of course it is! Welcome back, traveler."
+       
+       "So it was old Quen that Marta saw, wandering about. And now he's gone to his rest." He raises his mug. "To you, Quen, old mate."
+   36    SETF Gideon (83) bit 1
+
+> bye
+  284  "Come back, dear souls."
+  285    [BYE]
+
+In tutto: karma +0; bit Gideon (83) 0+1
+
+### GI4 senza Quenton in pace: originale
+mod/converse/A083_Gideon.u6s: Gideon (PNG 83)
+compagnia 1,2, oro 5000, bit 83:0,90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a man bent over with age. An old brown tunic hangs loosely on him.]
+   14  "Is it you, Avatar?" he says, leaning close and staring you in the eyes.
+       
+       "Of course it is! Welcome back, traveler."
+
+> ghos
+  114  "My Marta doesn't spook that easy. After all, she's woke up next to me all these years."
+       
+       "At first I thought maybe I should lock the @cupboard where we keep the wine."
+       
+       "But I don't think my Marta's been nippin'. I wish I knew what she saw."
+
+> bye
+  284  "Come back, dear souls."
+  285    [BYE]
+
+In tutto: karma +0
+
+### YO1 Yorl: Michael affrontato: R21, poi «tale», «stiv», «mich» nelle varianti, «they» originale
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Good morning, friend." He extends a huge hand which resembles a slab of meat.
+   21    SETF Yorl (86) bit 0
+   33  He grips his hook until his knuckles go white.*
+       
+       "Michael. I never liked how he looked at the girl. I said we needed a better witness... turns out Quen was the best one."
+   34    SETF Yorl (86) bit 1
+   36  "What do ya need?"
+
+> tale
+  103  "You know, 'bout @Marn's pa haunting the @vineyard."*
+       
+       "I laughed at it, I did. Blamed it on @Stivius' wine."*
+       
+       "I'll not laugh again."
+
+> stiv
+  134  He removes a large hook from his pocket and begins to clean it as he talks.*
+       
+       "He's a strange little guy. He swore it was Gargoyles, and the whole town took his word."*
+       
+       "Never again." He flips the hook over and over examining it.
+
+> mich
+  299  "Michael." He spits on the ground.*
+       
+       "Once one of Mondain's henchmen, always one. I should have thrown him off the pier years ago."
+
+> they
+  157  "@Gideon and @Stivius."
+       
+       "They came to my house before dawn and told me that Quen had been killed by @gargoyles."
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0; bit Yorl (86) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/yo1.json
+
+### YO2 la visita dopo (ritorno): niente
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 86:0+1,90:5, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Ah!" He rumbles up to you with a large, bloody hook.
+       
+       You feel like bolting, but then he drops it in a pocket on his apron and extends a bloody hand.
+       
+       He smells strongly of fish.
+       
+       "What do ya need?"
+
+> stiv
+  134  He removes a large hook from his pocket and begins to clean it as he talks.*
+       
+       "He's a strange little guy. He swore it was Gargoyles, and the whole town took his word."*
+       
+       "Never again." He flips the hook over and over examining it.
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0
+
+### YO3 senza Michael affrontato: originale
+mod/converse/A086_Yorl.u6s: Yorl (PNG 86)
+compagnia 1,2, oro 5000, bit 86:0, karma 75, lavoro 144 (lavora)
+
+   11    [Vedete: a huge, imposing man adorned in a leather apron.]
+   13  "Ah!" He rumbles up to you with a large, bloody hook.
+       
+       You feel like bolting, but then he drops it in a pocket on his apron and extends a bloody hand.
+       
+       He smells strongly of fish.
+       
+       "What do ya need?"
+
+> tale
+  106  "You know, 'bout @Marn's pa haunting the @vineyard."
+       
+       He leans closer wiping his hands on his apron.
+       
+       "I think @Stivius has been drinkin' his profits."
+
+> stiv
+  137  He removes a large hook from his pocket and begins to clean it as he talks.
+       
+       "He's a strange little guy. They say he's the only one who saw Quen murdered."
+       
+       "I wish we'd had a better witness." He flips the hook over and over examining it.
+       
+       "Still, those Gargoyles would frighten any man."
+       
+       "'Specially one as small as him."
+
+> mich
+  302  "I don't much care for that one. He used to be one of Mondain's henchmen."
+       
+       "I'd plot a course 'round him if I were you."
+
+> bye
+  312  He slaps a hand on your back "Good fortune, and may the wind be at your back."
+  313    [BYE]
+
+In tutto: karma +0
+
+### TR1 Trenton: primo incontro con Michael affrontato: R22, poi «dela», «garg», «mich» nelle varianti
+mod/converse/A082_Trenton.u6s: Trenton (PNG 82)
+compagnia 1,2, oro 5000, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tall, rather well dressed man with a wilted smile.]
+   14  "Yes?" he asks, reaching over and removing something invisible from your shoulder.
+       
+       "I hear it was never gargoyles at all." His smile wilts further.*
+       
+       "I had half the town searching for them, while the murderer walked our streets. Skara Brae is in your debt."
+   27    SETF Trenton (82) bit 1
+
+> dela
+   89  "She has run the pier ever since her father, @Quenton, was killed."*
+       
+       He coughs then clears his throat. "Not by a gargoyle, as it turns out."
+
+> garg
+  130  "Huge fierce creatures, they are."*
+       
+       "And yet poor Quenton died without a @scream, and without a gargoyle anywhere near him. I should have seen it sooner."
+
+> mich
+  189  He sniffs the air as if smelling something bad.*
+       
+       "A very private sort, and now we know why. I'll thank you not to speak that name to me."
+
+> scre
+  139  "Many believe if he had screamed, someone in the @inn would have heard him."
+
+> bye
+  196  "Goodbye."
+  197    SETF Trenton (82) bit 0
+  198    [BYE]
+
+In tutto: karma +0; bit Trenton (82) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/tr1.json
+
+### TR2 il ritorno: niente
+mod/converse/A082_Trenton.u6s: Trenton (PNG 82)
+compagnia 1,2, oro 5000, bit 82:0+1,90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tall, rather well dressed man with a wilted smile.]
+   14  Recognizing you, his smile flickers a moment. "You have come back. Well?"
+
+> garg
+  130  "Huge fierce creatures, they are."*
+       
+       "And yet poor Quenton died without a @scream, and without a gargoyle anywhere near him. I should have seen it sooner."
+
+> bye
+  196  "Goodbye."
+  197    SETF Trenton (82) bit 0
+  198    [BYE]
+
+In tutto: karma +0; bit Trenton (82) 0+1
+
+### TR3 il ritorno con R22 non ancora detta: R22 dopo «Eccovi di nuovo qui»
+mod/converse/A082_Trenton.u6s: Trenton (PNG 82)
+compagnia 1,2, oro 5000, bit 82:0,90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tall, rather well dressed man with a wilted smile.]
+   14  Recognizing you, his smile flickers a moment. "You have come back. Well?"
+       
+       "I hear it was never gargoyles at all." His smile wilts further.*
+       
+       "I had half the town searching for them, while the murderer walked our streets. Skara Brae is in your debt."
+   27    SETF Trenton (82) bit 1
+
+> bye
+  196  "Goodbye."
+  197    SETF Trenton (82) bit 0
+  198    [BYE]
+
+In tutto: karma +0; bit Trenton (82) 0+1
+
+### TR4 senza Michael affrontato: originale
+mod/converse/A082_Trenton.u6s: Trenton (PNG 82)
+compagnia 1,2, oro 5000, bit 82:0, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tall, rather well dressed man with a wilted smile.]
+   14  Recognizing you, his smile flickers a moment. "You have come back. Well?"
+
+> dela
+   92  "She has run the pier ever since her father, @Quenton, was attacked by a @gargoyle."
+       
+       He coughs then clears his throat.
+
+> garg
+  133  "Huge fierce creatures, they are."
+       
+       "Quenton didn't even have time to @scream before one of those beasts had killed him."
+
+> mich
+  192  "He is a very private sort. I've never been to his abode."
+       *
+       "He lives east of here, along the road to Britain."
+
+> bye
+  196  "Goodbye."
+  197    SETF Trenton (82) bit 0
+  198    [BYE]
+
+In tutto: karma +0; bit Trenton (82) 0
+
+### ST1 Stivius: primo incontro con Michael affrontato: R23, poi le quattro varianti
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84)
+compagnia 1,2, oro 5000, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tiny little man with wild eyes.]
+   14  "Yeah. Ok. Yeah."
+       He looks you up and down and then claps his hands together. "Yeah. Ok. Yeah."
+   25    SETF Stivius (84) bit 0
+   31  "What can I do you for?"
+       
+       "Yeah. Ok. Yeah." He will not meet your eyes.*
+       
+       "That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah."
+   36    SETF Stivius (84) bit 1
+
+> tale
+   63  "Everyone knows @Quenton's been haunting this town."*
+       
+       "If I'd been @murdered like him, and everybody blamed the wrong ones... I'd haunt it too. Yeah."
+
+> murd
+   74  "It was late one night. I'd come back from my fields... and from my cellar. Yeah."*
+       
+       "By @Gideon's garden I heard a @noise by the well, and saw some @dark forms hunched there."*
+       
+       "Wings and red eyes, that's what I told everybody. Truth is, I ran before I looked twice."
+
+> huge
+  149  He looks at his feet.*
+       
+       "Did I say that? I said a lot of things that night. Yeah."
+
+> garg
+  166  "Never saw one up close, truth be told."*
+       
+       "Them by the well... they were @kneeling, that's all I know."
+
+> knee
+  175  "You know, on their knees."
+
+> bye
+  197  "Come back if you get thirsty."
+  198    [BYE]
+
+In tutto: karma +0; bit Stivius (84) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/st1.json
+
+### ST2 il ritorno: niente
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84)
+compagnia 1,2, oro 5000, bit 84:0+1,90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tiny little man with wild eyes.]
+   14  "Back for some more wine?"
+
+> garg
+  166  "Never saw one up close, truth be told."*
+       
+       "Them by the well... they were @kneeling, that's all I know."
+
+> bye
+  197  "Come back if you get thirsty."
+  198    [BYE]
+
+In tutto: karma +0
+
+### ST3 il ritorno con R23 non ancora detta: R23 (il salto del ritorno va a L900)
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84)
+compagnia 1,2, oro 5000, bit 84:0,90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tiny little man with wild eyes.]
+   14  "Back for some more wine?"
+       
+       "Yeah. Ok. Yeah." He will not meet your eyes.*
+       
+       "That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah."
+   36    SETF Stivius (84) bit 1
+
+> bye
+  197  "Come back if you get thirsty."
+  198    [BYE]
+
+In tutto: karma +0; bit Stivius (84) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/st3.json
+
+### ST4 primo incontro con R23 e una compera di vino: dopo la compera (JUMP L001) R23 non si ripete
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84)
+compagnia 1,2, oro 200, bit 90:5, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tiny little man with wild eyes.]
+   14  "Yeah. Ok. Yeah."
+       He looks you up and down and then claps his hands together. "Yeah. Ok. Yeah."
+   25    SETF Stivius (84) bit 0
+   31  "What can I do you for?"
+       
+       "Yeah. Ok. Yeah." He will not meet your eyes.*
+       
+       "That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah."
+   36    SETF Stivius (84) bit 1
+
+> buy
+   53  "Yeah. Maybe you want to buy some."
+       *
+       1. Avatar
+       2. Dupre
+       "Which of you?" 
+
+> 1
+  243  1. White Wine
+       2. Red Wine
+       3. Dry Wine
+       4. Sweet Wine
+       5. Skara Red
+       6. Skara Dry
+       "Which item?" 
+
+> 1
+  264  Stivius smiles at Avatar. "For White Wine it will cost you 10 gold. Interested?" 
+
+> y
+  279    - Avatar perde 10 moneta d'oro (88)
+  280    + Avatar riceve 1 vino (115)
+  281  "Excellent!" After accepting Avatar's gold, Stivius hands over the wine.
+       
+       1. White Wine
+       2. Red Wine
+       3. Dry Wine
+       4. Sweet Wine
+       5. Skara Red
+       6. Skara Dry
+       "Which item?" 
+
+> 0
+  298  "Enjoy your White Wine."
+       
+       "What can I do you for?"
+
+> bye
+  197  "Come back if you get thirsty."
+  198    [BYE]
+
+In tutto: karma +0; bit Stivius (84) 0+1
+inventari: Avatar -10 moneta d'oro (88); Avatar +1 vino (115)
+
+### ST5 senza Michael affrontato: originale
+mod/converse/A084_Stivius.u6s: Stivius (PNG 84)
+compagnia 1,2, oro 5000, bit 84:0, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a tiny little man with wild eyes.]
+   14  "Back for some more wine?"
+
+> tale
+   66  "Everyone knows that @Quenton haunts this town."
+       
+       "If I had been @murdered by those evil ones...but that's just gossip."
+
+> murd
+   77  "It was late one night and I had just returned from my fields."
+       
+       "'Course my path takes me right by @Gideon's garden."
+       "I heard a @noise by the well and saw some @dark forms hunched there."
+       
+       "They had huge wings and @evil red eyes."
+       
+       "I ran like the wind to my doorway. I was sure I was dead."
+
+> huge
+  152  His eyes widen. "@Gargoyles they were!"
+       
+       "Must'a been ten or @twelve of 'em."
+
+> garg
+  169  "Yes. Big, ugly, snarling beasts."
+       "'Course, they were @kneeling when I saw 'em."
+
+> bye
+  197  "Come back if you get thirsty."
+  198    [BYE]
+
+In tutto: karma +0
+
+### DU1 Dupre: Beh Lem nella compagnia e karma 30: esce solo R24
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+       
+       "Just so you know, I sleep with one eye open while our gargoyle friend is around."*
+       
+       "...Though I'll admit he carries his share of the load."
+   22    SETF Dupre (2) bit 1
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/du1.json
+
+### DU2 la visita dopo: R27
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, bit 2:0+1, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+       
+       "I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop."
+   28    SETF Dupre (2) bit 2
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/du2.json
+
+### DU3 la visita dopo: niente
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, bit 2:0+1+2, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+
+> garg
+   63  "They may be the toughest threat we've ever faced.
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1+2
+
+### DU4 karma 49: niente, il bit 2 resta
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, bit 2:0+1+2, karma 49, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/du4.json
+
+### DU5 karma 50: CLEARF del bit 2, niente
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, bit 2:0+1+2, karma 50, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+   17    CLEARF Dupre (2) bit 2
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/du5.json
+
+### DU6 karma 39: R27 di nuovo
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4,164, oro 5000, bit 2:0+1, karma 39, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+       
+       "I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop."
+   28    SETF Dupre (2) bit 2
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0+1+2
+
+### DU7 senza Beh Lem, karma 75: niente
+mod/converse/A002_Dupre.u6s: Dupre (PNG 2)
+compagnia 1,2,3,4, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a ruggedly handsome man, wearing a gleaming suit of armor.]
+   14    SETF Dupre (2) bit 0
+   15  "Yes, Avatar?"
+   17    CLEARF Dupre (2) bit 2
+
+> bye
+   79  "Yes, enough chit chat. Let's go find some action!"
+   80    [BYE]
+
+In tutto: karma +0; bit Dupre (2) 0
+
+### SH1 Shamino: il fuoco fatuo (bit 0 di 201) e karma 30: esce solo R26
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 201:0, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+       
+       "So the wisps can speak! All my years in the woods, and I never heard one say a word. I'll not pass through Spiritwood the same way again."
+   24    SETF Shamino (3) bit 1
+
+> wisp
+   81  "I know little of their nature. I believe there are some @mages who have investigated them, however."
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0; bit Shamino (3) 1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/sh1.json
+
+### SH2 la visita dopo: R29
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 3:1,201:0, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+       
+       "The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to."
+   30    SETF Shamino (3) bit 2
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0; bit Shamino (3) 1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/sh2.json
+
+### SH3 la visita dopo: niente
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 3:1+2,201:0, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0
+
+### SH4 karma 49: niente; 50: CLEARF; 39: R29 di nuovo
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 3:1+2,201:0, karma 49, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/sh4.json
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 3:1+2,201:0, karma 50, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+   19    CLEARF Shamino (3) bit 2
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0; bit Shamino (3) 1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/sh5.json
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, bit 3:1,201:0, karma 39, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+       
+       "The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to."
+   30    SETF Shamino (3) bit 2
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0; bit Shamino (3) 1+2
+
+### SH5 senza fuoco fatuo, karma 75: niente
+mod/converse/A003_Shamino.u6s: Shamino (PNG 3)
+compagnia 1,2,3,4, oro 5000, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: a quiet man, who almost seems to be a creature of the forest.]
+   17  "Yes, my friend?"
+   19    CLEARF Shamino (3) bit 2
+
+> bye
+  105  "A pleasure."
+  106    [BYE]
+
+In tutto: karma +0; bit Shamino (3) nessuno
+
+### IO1 Iolo: il gargoyle e karma 30: esce solo R25
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+       
+       "You know, I've been trying to set some of their words to music. Gargish has a fine rhythm to it, if you don't mind the growling."
+   22    SETF Iolo (4) bit 1
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/io1.json
+
+### IO2 la visita dopo: R28
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, bit 4:0+1, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+       
+       "I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before."
+   28    SETF Iolo (4) bit 2
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/io2.json
+
+### IO3 la visita dopo: niente; «story» e «garg» originali
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, bit 4:0+1+2, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+
+> story
+  112  "My favorite one is about the time I had to wake Dupre up for a tournament..."
+  116    [ritratto: Dupre]
+  117  Dupre cuts in.
+       "Iolo! You promised NEVER to tell anyone about that!"
+  119    [ritratto: Iolo]
+  120  "Yes, you're right. I'm sorry." He whispers to you, "Ask me later when he's not around..."
+
+> garg
+  104  "They're pretty ugly looking, if you ask me..."
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1+2
+
+### IO4 karma 49: niente; 50: CLEARF; 39: R28 di nuovo
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, bit 4:0+1+2, karma 49, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/io4.json
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, bit 4:0+1+2, karma 50, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+   17    CLEARF Iolo (4) bit 2
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/io5.json
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, bit 4:0+1, karma 39, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+       
+       "I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before."
+   28    SETF Iolo (4) bit 2
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0+1+2
+
+### IO5 nessuna impresa, karma 75: niente
+mod/converse/A004_Iolo.u6s: Iolo (PNG 4)
+compagnia 1,2,3,4, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: your old friend Iolo.]
+   14    SETF Iolo (4) bit 0
+   15  "Well, Avatar, do you need @help with something? Or maybe you've got time for a @story, eh?"
+   17    CLEARF Iolo (4) bit 2
+
+> bye
+  129  "I've still got to tell you that story about Dupre sometime..."
+  130    [BYE]
+
+In tutto: karma +0; bit Iolo (4) 0
+
+### CH1 Chuckles: Smith conosciuto (bit 0 di 132) e karma 15: esce solo R33
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 132:0, karma 15, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+       
+       "Ho eyo he hum, so the horse has spoken! Was the clue worth all the boots you've broken?"*
+       
+       He doubles over, helpless with laughter.
+   21    SETF Chuckles (10) bit 2
+
+> name
+   34  "Why, I'm Chuckles the @jester, of course! You've @heard of me haven't you? Sure you have!"
+   35    SETF Chuckles (10) bit 0
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Chuckles (10) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ch1.json
+
+### CH2 la visita dopo: R30
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 10:0+2,132:0, karma 15, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+       
+       "Ho eyo he hum, your halo's gone glum! Your virtue's in the bin, and the scoundrels all grin!"
+   27    SETF Chuckles (10) bit 1
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Chuckles (10) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ch2.json
+
+### CH3 la visita dopo: niente
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 10:0+1+2,132:0, karma 15, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0
+
+### CH4 karma 29: niente; 30: CLEARF; 19: R30 di nuovo
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 10:0+1+2,132:0, karma 29, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ch4.json
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 10:0+1+2,132:0, karma 30, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+   16    CLEARF Chuckles (10) bit 1
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Chuckles (10) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/dialoghi/mondi/ch5.json
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, bit 10:0+2,132:0, karma 19, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+       
+       "Ho eyo he hum, your halo's gone glum! Your virtue's in the bin, and the scoundrels all grin!"
+   27    SETF Chuckles (10) bit 1
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Chuckles (10) 0+1+2
+
+### CH5 nessuna impresa, karma 75: niente
+mod/converse/A010_Chuckles.u6s: Chuckles (PNG 10)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a carefree fellow in a ludicrous costume.]
+   14  "Ho eyo he hum, I've got a @clue! It's important, and just for you!"
+   16    CLEARF Chuckles (10) bit 1
+
+> bye
+  148  "I did my best, did I amuse you? If not, I hope I did confuse you."
+       
+       "Did you enjoy my jokes?" 
+
+> n
+  156  "Really? I'll just have to try harder, then!"
+       
+       "Why is Dupre like a horseshoe?"
+
+(in attesa di una parola)
+
+In tutto: karma +0; bit Chuckles (10) nessuno

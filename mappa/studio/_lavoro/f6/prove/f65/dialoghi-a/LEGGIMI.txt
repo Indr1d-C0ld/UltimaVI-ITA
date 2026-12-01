@@ -1,0 +1,133 @@
+F6.5, lavoro «consegne, Charlotte, Mortude» (dialoghi-a). 9 ottobre 2026, pomeriggio.
+Materiale privato come il resto di prove/ (listati, schermate e salvataggi con testo di Origin tradotto).
+Progetto: mappa/studio/PROGETTO_F6.md par. 3.7 punti 1, 3, 4; par. 2.2 regola 2; D31 (a), D33 (a), D34 (a), D52 (a).
+
+Che cosa e' stato fatto
+  Sette listati in mod/converse, ciascuno col commento F6.5 in testa (copie identiche in listati/):
+    A075_Sandy        (c'era, F3) l'uovo di drago 417: OBJCOUNT del portatore (riga 39), DELETE dal portatore (40),
+                      riconta (41), solo se e' sceso NEW a Sandy (45) e il bit 2 (46). Se non scende: la sua risposta
+                      del "no" ("Allora temo di non potervi essere di grande aiuto.", 42) e le domande.
+    A035_Ephemerides  (c'era, F3) la Lente gargoyle 396, dopo la spiegazione: OBJCOUNT (157), DELETE (158), riconta
+                      (159), NEW a lui (163) e il bit 7 (164). Il NEW serve: a L003, con la spada di vetro, la rida' col
+                      GIVE dal proprio zaino, e il GIVE dell'originale non crea nulla. Se non scende: la sua frase dell'originale
+                      "Quando mi porterete una spada di vetro..." (160-161), con "\n\n" davanti (voce nuova del .po).
+    A061_Pridgarm     (nuovo in mod) la chiave della cella 64/11, col bit 2: DELETE dal portatore (38), controllo con un
+                      nuovo OBJINPARTY(64,11) (39: la 64/11 e' unica nel salvataggio del pacchetto), NEW a lui (40),
+                      "Obbligato", CLEARF 2 (42), +7 (43). Senza chiave e se il controllo fallisce: le sue righe
+                      dell'originale "Be', cosi' non mi serve a niente..." (L005, 46-51). Il ramo «dov'e'?» ci arriva
+                      con JUMP dopo l'ASK (36), al posto dell'IF/ELSE: niente IF annidati. In ScummVM vale solo col
+                      binario della D52 (sotto).
+    B017_Homer        (nuovo in mod) il mantello di tempesta 81, col bit 5: OBJCOUNT (199), DELETE (200), riconta
+                      (201), NEW a Homer (205), +10 (206), bit 4 (207). Se non scende: "Non avete nessun mantello di
+                      tempesta da dargli." (202-203), la riga dell'originale. Il karma una volta sola come
+                      nell'originale (col bit 4 congeda subito).
+    B057_Morchella    (nuovo in mod) lo scudo magico 16: OBJCOUNT (105), DELETE (106), riconta (107), NEW a lei (113),
+                      bit 7 (114), il pezzo di mappa 405 al portatore come nell'originale (115). Se non scende: le sue
+                      righe per chi non ha lo scudo (108-111) e le domande.
+    A095_Charlotte    (nuovo in mod) il ciclo della lana: etichetta L015 sull'IF che guarda il membro (148) e, dopo il
+                      passo al membro dopo, "IF 0 VAR 23 VAR LE / JUMP L015" (159-160), come il ciclo di L010 della
+                      stoffa. Nessun testo nuovo.
+    B002_Mortude      (nuovo in mod) SETF del bit 0 alla chiave del nome (22).
+  Il conto (OBJCOUNT prima e dopo) e non un nuovo OBJINPARTY per uovo, lente, mantello e scudo: nel salvataggio del
+  pacchetto le uova 417 sono 10, i mantelli 81 e gli scudi 16 tre ciascuno (banco.Salvataggio.trova); un'altra copia
+  nella compagnia non deve far fallire la consegna. Per la chiave 64/11, unica, OBJINPARTY con la qualita'.
+  Il facoltativo (4): le domande di Anya e Nomaan col nome del giocatore, solo traduzione (nessun listato):
+    A015_Anya   "Chiedo 4 monete d'oro per razione. Quante ne volete, $Y?" -> "... per razione, $Y. Quante ne volete?"
+    A044_Nomaan "Quante dozzine ne volete, $Y?" -> "$Y, quante dozzine ne volete?"
+  Con il nome prima, per ogni colonna d'inizio e ogni nome restano almeno 5 colonne per la somma; prima, con un nome
+  corto a inizio riga, 1 sola (verifica_nomi.txt).
+  traduzione/dialoghi.po: 1 voce nuova (Ephemerides, sopra), 2 traduzioni cambiate (Anya, Nomaan), una voce di
+  Pridgarm ("Obbligato") spostata di posto nel blocco del suo listato (l'ordine del listato nuovo). Scritto da
+  po_f65a.py --progetto sotto flock alle 16:33, con la copia dei listati nello stesso lucchetto; il controllo finale
+  dice "3 di 3 presenti; riscritto identico byte per byte" (po_esito.txt). Nessuna voce tolta o ritradotta d'altri.
+  Bit: nessun bit nuovo salvo il bit 0 di Mortude (il "conosciuto", D34). Le consegne scrivono i bit dell'originale,
+  negli stessi versi di src/ (bit_dopo.txt: Sandy 2, Ephemerides 7, Pridgarm 2 SETF e CLEARF, Homer 4, Morchella 7);
+  il bit 0 di Mortude, prima e dopo, fuori da B002_Mortude non lo usa nessuno (bit_prima.txt, bit_dopo.txt).
+
+Strumenti (si rilanciano da qui)
+  po_f65a.py        le voci di questo lavoro in dialoghi.po, sotto "flock traduzione/.dialoghi.lock", sul modello di
+                    po_f64a.py; RITRADUCI cambia solo le traduzioni elencate se sono ancora quelle attese; --verifica
+                    rilegge il catalogo; --radice DIR per una copia di prova
+  bit_f65a.py       i bit dei sette PNG su tutti i listati, i JSON del sito, il Lua e il C++ (bit_prima.txt prima della
+                    copia dei listati in mod/, bit_dopo.txt dopo); --radice DIR
+  interp_f65a.sh    i percorsi con tools/u6interp.py coi due motori (interp/percorsi.txt) e i rapporti completi
+                    (interp/<listato>_<motore>.txt); RADICE per una copia di prova
+  verifica_nomi.py  l'a capo delle due domande col nome, per ogni colonna e nome (verifica_nomi.txt)
+  scenari_f65a.py   scrive scenari/*.json (32 scenari del banco: f65a_<chi>_<caso>)
+  prepara_f65a.py   genera il SAVEGAME di uno scenario con banco.py e, con --annida OBJ@ATTORE, sposta l'oggetto in una
+                    borsa nuova dentro la prima borsa (la borsa nella borsa, che il banco non fa)
+  prova_svm.py, prove_svm.sh   una prova intera in ScummVM (copia del binario, slot «Salvataggio Originale», autosalvataggio,
+                    vivo.json, conversazioni registrate), sul modello di f6/prove/f65/motore/svm.py
+  svm.sh, svm_chiedi.py, vai.py, freccia.png   da f6/prove/f64/dialoghi-a/, con lo scratch f65/dialoghi-a
+
+Prove (esiti reali)
+  Interprete (interp/percorsi.txt; rapporti interp/*_scummvm.txt, tutti con uscita 0):
+    Sandy uovo nello zaino o in borsa: DELETE da Dupre, NEW a Sandy, bit 2; con un uovo all'Avatar e uno nella borsa
+    di Dupre prende all'Avatar (OBJINPARTY), il conto dell'Avatar scende, consegna riuscita. Ephemerides: lente dalla
+    borsa, NEW, bit 7; la visita dopo con la spada: L003, lente 396 e 394 all'Avatar, bit 6. Pridgarm: +7 e bit 2
+    spento con la 64/11 in borsa; con la 64/13 nello zaino prima, nell'originale (e nel modello di ScummVM dell'interprete,
+    gia' aggiornato alla D52) prende la 64/11; senza: «dov'e'?», «Be', cosi' non mi serve...», karma 0. Homer +10 e
+    bit 4, la visita dopo congeda; senza: la riga, niente karma. Morchella: scudo dalla borsa, 405 a Dupre; senza: le
+    righe. Charlotte: la lana a Dupre, all'Avatar e a Dupre (sceglie 2), a Iolo terzo nella compagnia 1,2,4 (vende
+    Iolo), a nessuno ("non vedo lana"). Mortude: bit 0, poi il saluto di ritorno.
+    Nei rapporti automatici le righe del fallimento (dopo il riconto) non le raggiunge nessun mondo, come atteso; gli
+    avvisi sono quelli della D52 (DELETE con qualita') e "GIVE: Ephemerides non ha la lente" nei mondi col solo bit 7
+    (lo zaino del PNG dal pacchetto). "Karma una volta sola": Homer "con i bit 4+5+7 non si raggiunge piu'".
+  Strumenti: qa.py 0 errori, i 13 avvisi di prima; build --out senza avvisi; roundtrip.py 200/0; reloc_test.py 400/0;
+  test_build.py TUTTO OK; test_u6interp.py 79 prove, 0 fallite, i 270 listati girano. Build --out dal progetto vero
+  (con i listati di dialoghi-b gia' in mod/): CONVERSE.A e .B identici a quelli della build delle prove
+  (md5_build_prove.txt).
+  Misure (misure/, prima la build vera della F6.4, dopo la build --out del progetto): Morchella 1721 -> 1872, Ephemerides
+  5053 -> 5179, Sandy 2243 -> 2337, Homer 5653 -> 5737, Pridgarm 2612 -> 2641, Charlotte 2992 -> 3005, Mortude
+  1604 -> 1610 (+503 byte); Anya e Nomaan invariati. Nessun dialogo oltre 9700 byte, il piu' lungo resta Gideon (8648).
+  ScummVM (copia di scummvm-it/scummvm delle 15:17, sha1 f23e99d4b769, il binario con la correzione della D52 che e'
+  anche lo "scummvm_dopo" dell'agente del motore; slot «Salvataggio Originale», gli stessi scenari; esiti in
+  esiti_scummvm/ con le battute dalle conversazioni registrate, karma e flag dall'autosalvataggio, gli inventari dei PNG
+  e la compagnia prima e dopo dal vivo.json; schermate/scummvm/). 34 prove:
+    Sandy zaino, borsa, borsa nella borsa: 75 = 0x04, l'uovo a Sandy; senza: 0x00. Ephemerides zaino, borsa, borsa
+    nella borsa: 0x80, la lente a lui; senza: 0x00; il seguito (eph_seguito: bit 7, la lente nel suo zaino, la spada
+    all'Avatar): L003, 0xc0, all'Avatar 394 e 396, la spada sparita. Pridgarm zaino, borsa, borsa nella borsa e la
+    64/13 prima della 64/11: 88, 0x01, la 64/11 a lui e la 64/13 resta a Dupre; senza: 81, 0x05. Homer zaino, borsa,
+    borsa nella borsa, indossato: 91, 0x31, il mantello a Homer; senza: la riga, 0x21. Morchella zaino, borsa, borsa
+    nella borsa, impugnato: 0x80, lo scudo a lei, il 405 al portatore; senza: 0x00. Charlotte compagno, due, borsa:
+    vende Dupre, +10 monete; senza: niente. Mortude: 0x01 e «E adesso che c'e'?». Anya e Nomaan: «...Quante ne
+    volete?" 12» e «...quante dozzine ne volete?" 12» sulla riga della domanda, l'Avatar da 100 a 52.
+    Col binario della F6.4 (sha1 4d4fd3d31c1a, senza la D52), per confronto: Pridgarm con la chiave in borsa riesce
+    (88); con la 64/13 nello zaino e la 64/11 nella borsa no: il DELETE toglie la 64/11 (la borsa viene prima nella
+    lista), ma il controllo OBJINPARTY(64,11) trova la 64/13, quindi «Be', cosi' non mi serve a niente», karma 81, bit
+    2 acceso e la chiave della cella persa (s_prid_due_prima). E' il caso della D52 (c): col binario nuovo riesce.
+    La prima prova del seguito di Ephemerides (s_eph_spada) non ha valore per la seconda conversazione: alle 16
+    Ephemerides gironzola (lavoro 143) e dopo il primo colloquio non era piu' a destra dell'Avatar; per questo c'e'
+    eph_seguito.
+
+Scelte da sapere (e da far approvare)
+  - Nessuna battuta nuova: le righe del fallimento sono righe dell'originale dello stesso personaggio (per Ephemerides la
+    stessa frase con "\n\n" davanti, che il builder vuole in una voce sola). Il fallimento, coi due binari di oggi, non
+    capita (sopra); con il binario della F6.4 capita solo a Pridgarm, con un'altra chiave 64 nella compagnia.
+  - Sandy, come nell'originale, con un altro uovo nella compagnia lo chiede di nuovo e se lo prende, senza premio (il
+    bit 2 e' gia' acceso): non e' un difetto delle consegne.
+  - Ephemerides, Pridgarm, Homer e Morchella si tengono l'oggetto (NEW), come col GIVE dell'originale; Ephemerides ne ha
+    bisogno per ridare la lente a L003, Pridgarm per riprestare la chiave a L002.
+
+Che cosa andrebbe cambiato negli altri file (non miei)
+  - traduzione/bug_originali.md: righe 144 (Mortude: corretto nella F6.5, mod/converse/B002_Mortude.u6s:22) e 145
+    (Charlotte: corretto, A095_Charlotte.u6s:148-160) e la riga 189 delle consegne (corrette, provate nei due motori
+    con l'oggetto nello zaino, in borsa, nella borsa nella borsa, indossato o impugnato); una sezione «Corretti in
+    F6.5»; Anya e Nomaan (la somma che andava a capo) fra le correzioni della traduzione.
+  - tools/README.md, «Correzioni fatte»: la voce F6.5 per le consegne, Charlotte e Mortude; in «Domande con un numero»
+    le due domande col nome di Anya e Nomaan, ora col nome prima.
+  - mappa/studio/PROGETTO_F6.md: par. 3.7 punti 1, 3, 4 fatti; par. 2.3 il bit 0 di Mortude; par. 2.4 le misure
+    (sopra); par. 4.2 la pila d'oro nuova (in testa, per le monete di un dialogo); par. 5.0 lo stato.
+  - mappa/web/dati/album.json: il bit 0 di Mortude c'e' gia' (311 coppie, scritto alle 16:36 da un'altra sessione):
+    genera_album.py --uscita in scratch, dopo la copia dei listati, da' un file identico byte per byte.
+  - mappa/web/dati/indizi.json cita righe di traduzione/dialoghi.po (25 riferimenti): la voce nuova di Ephemerides
+    (5 righe a 8817) sposta di 5 tutte le righe dopo (A040 Manrel in poi); vanno rifatte coi dati_f6x.py --scrivi,
+    che le calcolano, insieme a quelle che sposteranno gli altri lavori della F6.5.
+  - L'agente del motore prova Pridgarm su build/ul6 (il listato originale col GIVE); con la build vera della F6.5 il
+    listato di Pridgarm e' quello col DELETE: i suoi casi pridgarm_* andrebbero rifatti su quella build.
+
+Processi e copie
+  Xvfb :71 (la socket e il lucchetto di un Xvfb :71 morto, PID 1901126, li ho tolti prima di avviare il mio) e
+  ScummVM solo miei, chiusi per PID. Build, copie del gioco, del binario e della radice di prova in scratch
+  (.../scratchpad/f65/dialoghi-a), cancellate alla fine. Nessun SAVEGAME vero, nessuna configurazione di ScummVM,
+  nessun file del sito toccato; build/ul6 non rifatta. Niente commit.

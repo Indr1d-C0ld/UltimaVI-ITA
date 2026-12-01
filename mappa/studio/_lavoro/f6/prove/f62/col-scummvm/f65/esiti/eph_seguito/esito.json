@@ -1,0 +1,638 @@
+{
+ "caso": "eph_seguito",
+ "descrizione": "Ephemerides col bit 7 e la lente nel suo zaino, spada di vetro all'Avatar: L003",
+ "scenario": "f65/dialoghi-a/scenari/f65a_eph_seguito.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 68,
+ "pid_scummvm": 51739,
+ "pid_cronista": 51733,
+ "secondi_tasti": 24.7,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 954,
+    "y": 404,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 955,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 953,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 954,
+    "y": 406,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 954,
+    "y": 404,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 954,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 953,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 955,
+    "y": 405,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "35": "c0"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    48,
+    0,
+    1
+   ],
+   -1
+  ],
+  [
+   [
+    394,
+    0,
+    1
+   ],
+   1
+  ],
+  [
+   [
+    396,
+    0,
+    1
+   ],
+   1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "35": "0xc0"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    394,
+    0,
+    0,
+    0
+   ],
+   [
+    396,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "35": []
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:10",
+  "type:ciao",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    3,
+    "dialogo_inizio",
+    {
+     "png": 35
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "tolto",
+     "png": 35,
+     "a": 1,
+     "obj": 48,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "passato",
+     "png": 35,
+     "a": 1,
+     "obj": 396,
+     "q": 0,
+     "qta": 1,
+     "da": 35
+    },
+    1
+   ],
+   [
+    6,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 35,
+     "a": 1,
+     "obj": 394,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    7,
+    "parola",
+    {
+     "png": 35,
+     "pos": 3883
+    },
+    1
+   ],
+   [
+    8,
+    "dialogo_fine",
+    {
+     "png": 35,
+     "domande": 1,
+     "parole": 1,
+     "sec": 18
+    },
+    1
+   ],
+   [
+    9,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 35,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un uomo solenne, intento a spolverare e lucidare di continuo gli oggetti della sua bottega."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ah, mi avete portato una spada di vetro! Lasciate che prenda la vostra lente...\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Si fruga goffamente nelle tasche."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Oh no! Pare che abbia perso la lente!\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Scherzavo... Eccola qui. Ora fonderò la spada di vetro e cercherò di colarne una lente per voi.\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Lo guardate lavorare, tutto concentrato sul suo compito. Alla fine dichiara che il lavoro è riuscito."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ecco la vostra lente, e il duplicato. Non vi chiedo nulla: la sfida era già ricompensa sufficiente.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Non so a che cosa vi servano queste lenti, ma vi auguro buona fortuna!\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "ciao",
+      "parola": "ciao",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Arrivederci, milord. Parlare con voi è stato un piacere.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 16:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "quest",
+    "La richiesta del veggente: L'astronomo Ephemerides ha tenuto la Lente gargoyle per ricavarne una copia concava: gli serve una spada di vetro. (già compiuto prima del diario)",
+    "lenti/ephemerides"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "quest",
+    "La richiesta del veggente: Hai una spada di vetro da portare a Ephemerides. (già compiuto prima del diario)",
+    "lenti/spada"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "traguardo",
+    "Traguardo sbloccato: Fragile come il vetro (già compiuto prima del diario).",
+    "spada_di_vetro"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "oggetto",
+    "Ottieni: Lente di Britannia.",
+    "394"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "oggetto",
+    "Ottieni: Lente gargoyle.",
+    "396"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "quest",
+    "La richiesta del veggente: Il Fabbricante di lenti ha ridato forma alla Lente del Vortice, la Lente gargoyle.",
+    "lenti/lente_riparata"
+   ],
+   [
+    1,
+    "7-04-0161 16:00",
+    "quest",
+    "La richiesta del veggente: Ephemerides ha fuso la spada di vetro nella Lente di Britannia e ti ha restituito la Lente gargoyle.",
+    "lenti/lente_britannia"
+   ],
+   [
+    1,
+    "7-04-0161 16:02",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 16:02",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 2 minuti in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "lenti",
+    "ephemerides",
+    "7-04-0161 16:00"
+   ],
+   [
+    1,
+    "lenti",
+    "lente_britannia",
+    "7-04-0161 16:00"
+   ],
+   [
+    1,
+    "lenti",
+    "lente_riparata",
+    "7-04-0161 16:00"
+   ],
+   [
+    1,
+    "lenti",
+    "spada",
+    "7-04-0161 16:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 16:00"
+   ],
+   [
+    1,
+    "spada_di_vetro",
+    "7-04-0161 16:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87, 394, 396]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "oggetti_dati",
+    "35",
+    "48",
+    1,
+    1.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "35",
+    "394",
+    1,
+    1.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "35",
+    "396",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

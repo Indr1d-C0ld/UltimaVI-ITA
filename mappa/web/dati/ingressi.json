@@ -1,0 +1,679 @@
+{
+ "_nota": "Ingressi riconosciuti per i traguardi di tipo «profondita» e «traversata» (contratto F5.2, punti A e B; traguardi_verificati.md 1.2, 2.1, 2.2). Ogni voce: id (quello delle condizioni), nome, x/y/z della prima apertura, sotterraneo (vero solo per i sette grandi sotterranei delle virtu', qualita' 1-7 della tabella u6_dungeons di u6_usecode.cpp: quelli di cui Shamino dice «dungeon», per discese_con_shamino), qualita' dell'apertura (grotte e buche; 0 per le scale), fondo (il livello piu' profondo raggiungibile a piedi, riempimento di MAP/CHUNKS con la passabilita' di TILEFLAG; in scialuppa le Fogne arrivano al 4), rete (gli ingressi le cui aperture si raggiungono a piedi dalla discesa, senza passare dalla superficie ne' dalla Terra dei Gargoyle: e' cosi' che una traversata e' possibile) e passaggi: tutte le aperture dell'ingresso, ciascuna con x/y/z dell'oggetto (obj 326 grotta, 308 buca, 305 scala a pioli in discesa) e ax/ay/az dell'arrivo. L'arrivo e' la traduzione del motore: dalla superficie (x & 7) | (x >> 2 & 0xF8), lo stesso per y, e z 1 (use_ladder, u6_usecode.cpp:492-493; enter_dungeon, 2553-2554); dalla Terra dei Gargoyle (z 5) stesse x e y e z 4 (2559-2562). RICONOSCIMENTO: c'e' una discesa dall'ingresso quando z passa da 0 a 1 (o da 5 a 4) e la nuova posizione e' entro 2 caselle da un arrivo, con l'ultima posizione di prima entro 3 caselle dalla sua apertura; la profondita' e' lo z piu' alto (1-4) toccato finche' dura la discesa (per i santuari gargoyle vale 4 gia' all'arrivo). La discesa finisce tornando a z 0 o a z 5, a un caricamento o a un teletrasporto. La risalita chiude una traversata quando z passa da 1 a 0 e la nuova posizione e' entro 2 caselle da un'apertura di superficie di un altro ingresso: le scale in salita del livello 1 riportano esattamente sulle aperture (la qualita' della scala sceglie il chunk, use_ladder, 496-498). Sono esclusi, perche' nessun traguardo li usa: la grotta della Tomba dei Re (127,77,5) e quella di Hythloth dal lato gargoyle (220,218,5), e la buca della Grotta dei Pirati, che si apre solo scavando a 707,835,0 (arrivo 179,211,1).",
+ "ingressi": [
+  {
+   "id": "deceit",
+   "nome": "Deceit",
+   "x": 964,
+   "y": 306,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 1,
+   "fondo": 4,
+   "rete": [
+    "deceit"
+   ],
+   "passaggi": [
+    {
+     "x": 964,
+     "y": 306,
+     "z": 0,
+     "obj": 326,
+     "ax": 244,
+     "ay": 74,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "despise",
+   "nome": "Despise",
+   "x": 365,
+   "y": 265,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 2,
+   "fondo": 3,
+   "rete": [
+    "buco_eroi",
+    "despise",
+    "grotta_heftimus"
+   ],
+   "passaggi": [
+    {
+     "x": 365,
+     "y": 265,
+     "z": 0,
+     "obj": 326,
+     "ax": 93,
+     "ay": 65,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "destard",
+   "nome": "Destard",
+   "x": 284,
+   "y": 657,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 3,
+   "fondo": 4,
+   "rete": [
+    "destard"
+   ],
+   "passaggi": [
+    {
+     "x": 284,
+     "y": 657,
+     "z": 0,
+     "obj": 326,
+     "ax": 68,
+     "ay": 161,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "nome": "Wrong",
+   "x": 500,
+   "y": 81,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 4,
+   "fondo": 4,
+   "rete": [
+    "covetous",
+    "wrong"
+   ],
+   "passaggi": [
+    {
+     "x": 500,
+     "y": 81,
+     "z": 0,
+     "obj": 326,
+     "ax": 124,
+     "ay": 17,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "covetous",
+   "nome": "Covetous",
+   "x": 627,
+   "y": 113,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 5,
+   "fondo": 4,
+   "rete": [
+    "covetous",
+    "wrong"
+   ],
+   "passaggi": [
+    {
+     "x": 627,
+     "y": 113,
+     "z": 0,
+     "obj": 326,
+     "ax": 155,
+     "ay": 25,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "shame",
+   "nome": "Shame",
+   "x": 234,
+   "y": 409,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 6,
+   "fondo": 4,
+   "rete": [
+    "shame"
+   ],
+   "passaggi": [
+    {
+     "x": 234,
+     "y": 409,
+     "z": 0,
+     "obj": 326,
+     "ax": 58,
+     "ay": 97,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "hythloth",
+   "nome": "Hythloth",
+   "x": 948,
+   "y": 930,
+   "z": 0,
+   "sotterraneo": true,
+   "qualita": 7,
+   "fondo": 4,
+   "rete": [
+    "hythloth"
+   ],
+   "passaggi": [
+    {
+     "x": 948,
+     "y": 930,
+     "z": 0,
+     "obj": 326,
+     "ax": 236,
+     "ay": 234,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "formicaio",
+   "nome": "Formicaio",
+   "x": 867,
+   "y": 187,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 13,
+   "fondo": 4,
+   "rete": [
+    "formicaio"
+   ],
+   "passaggi": [
+    {
+     "x": 867,
+     "y": 187,
+     "z": 0,
+     "obj": 308,
+     "ax": 219,
+     "ay": 43,
+     "az": 1
+    },
+    {
+     "x": 835,
+     "y": 195,
+     "z": 0,
+     "obj": 308,
+     "ax": 211,
+     "ay": 51,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "grotta_ciclopi",
+   "nome": "Grotta dei Ciclopi",
+   "x": 185,
+   "y": 436,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 16,
+   "fondo": 3,
+   "rete": [
+    "grotta_ciclopi"
+   ],
+   "passaggi": [
+    {
+     "x": 185,
+     "y": 436,
+     "z": 0,
+     "obj": 326,
+     "ax": 41,
+     "ay": 108,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "grotta_ragni",
+   "nome": "Grotta dei Ragni",
+   "x": 92,
+   "y": 250,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 15,
+   "fondo": 2,
+   "rete": [
+    "grotta_ragni"
+   ],
+   "passaggi": [
+    {
+     "x": 92,
+     "y": 250,
+     "z": 0,
+     "obj": 326,
+     "ax": 20,
+     "ay": 58,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "grotta_bucanieri",
+   "nome": "Grotta dei Bucanieri",
+   "x": 564,
+   "y": 594,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 20,
+   "fondo": 4,
+   "rete": [
+    "grotta_bucanieri"
+   ],
+   "passaggi": [
+    {
+     "x": 564,
+     "y": 594,
+     "z": 0,
+     "obj": 326,
+     "ax": 140,
+     "ay": 146,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "grotta_heftimus",
+   "nome": "Grotta di Heftimus",
+   "x": 132,
+   "y": 857,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 17,
+   "fondo": 3,
+   "rete": [
+    "buco_eroi",
+    "despise",
+    "grotta_heftimus"
+   ],
+   "passaggi": [
+    {
+     "x": 132,
+     "y": 857,
+     "z": 0,
+     "obj": 326,
+     "ax": 36,
+     "ay": 209,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "buco_eroi",
+   "nome": "Buco degli Eroi",
+   "x": 348,
+   "y": 809,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 18,
+   "fondo": 3,
+   "rete": [
+    "buco_eroi",
+    "despise",
+    "grotta_heftimus"
+   ],
+   "passaggi": [
+    {
+     "x": 348,
+     "y": 809,
+     "z": 0,
+     "obj": 326,
+     "ax": 84,
+     "ay": 201,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "grotta_palude",
+   "nome": "Grotta della Palude",
+   "x": 611,
+   "y": 363,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 14,
+   "fondo": 1,
+   "rete": [
+    "grotta_palude"
+   ],
+   "passaggi": [
+    {
+     "x": 611,
+     "y": 363,
+     "z": 0,
+     "obj": 326,
+     "ax": 155,
+     "ay": 91,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "fogne",
+   "nome": "Fogne di Britain",
+   "x": 291,
+   "y": 347,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 2,
+   "rete": [
+    "fogne"
+   ],
+   "passaggi": [
+    {
+     "x": 291,
+     "y": 347,
+     "z": 0,
+     "obj": 305,
+     "ax": 75,
+     "ay": 83,
+     "az": 1
+    },
+    {
+     "x": 323,
+     "y": 347,
+     "z": 0,
+     "obj": 305,
+     "ax": 83,
+     "ay": 83,
+     "az": 1
+    },
+    {
+     "x": 291,
+     "y": 379,
+     "z": 0,
+     "obj": 305,
+     "ax": 75,
+     "ay": 91,
+     "az": 1
+    },
+    {
+     "x": 323,
+     "y": 379,
+     "z": 0,
+     "obj": 305,
+     "ax": 83,
+     "ay": 91,
+     "az": 1
+    },
+    {
+     "x": 340,
+     "y": 433,
+     "z": 0,
+     "obj": 305,
+     "ax": 84,
+     "ay": 105,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "cripte",
+   "nome": "Cripte di Moonglow",
+   "x": 868,
+   "y": 347,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 4,
+   "rete": [
+    "cripte"
+   ],
+   "passaggi": [
+    {
+     "x": 868,
+     "y": 347,
+     "z": 0,
+     "obj": 305,
+     "ax": 220,
+     "ay": 83,
+     "az": 1
+    },
+    {
+     "x": 942,
+     "y": 521,
+     "z": 0,
+     "obj": 305,
+     "ax": 238,
+     "ay": 129,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "biblioteca",
+   "nome": "Biblioteca del Lycaeum",
+   "x": 891,
+   "y": 435,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 4,
+   "rete": [
+    "biblioteca"
+   ],
+   "passaggi": [
+    {
+     "x": 891,
+     "y": 435,
+     "z": 0,
+     "obj": 305,
+     "ax": 219,
+     "ay": 107,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "stonegate",
+   "nome": "Stonegate",
+   "x": 605,
+   "y": 285,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 4,
+   "rete": [
+    "stonegate"
+   ],
+   "passaggi": [
+    {
+     "x": 605,
+     "y": 285,
+     "z": 0,
+     "obj": 305,
+     "ax": 149,
+     "ay": 69,
+     "az": 1
+    },
+    {
+     "x": 609,
+     "y": 285,
+     "z": 0,
+     "obj": 305,
+     "ax": 153,
+     "ay": 69,
+     "az": 1
+    },
+    {
+     "x": 605,
+     "y": 289,
+     "z": 0,
+     "obj": 305,
+     "ax": 149,
+     "ay": 73,
+     "az": 1
+    },
+    {
+     "x": 609,
+     "y": 289,
+     "z": 0,
+     "obj": 305,
+     "ax": 153,
+     "ay": 73,
+     "az": 1
+    },
+    {
+     "x": 607,
+     "y": 287,
+     "z": 0,
+     "obj": 305,
+     "ax": 151,
+     "ay": 71,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "isola_sutek",
+   "nome": "Isola di Sutek",
+   "x": 787,
+   "y": 948,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 2,
+   "rete": [
+    "isola_sutek"
+   ],
+   "passaggi": [
+    {
+     "x": 787,
+     "y": 948,
+     "z": 0,
+     "obj": 305,
+     "ax": 195,
+     "ay": 236,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "isola_pugnale",
+   "nome": "Isola del Pugnale",
+   "x": 930,
+   "y": 210,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 1,
+   "rete": [
+    "isola_pugnale"
+   ],
+   "passaggi": [
+    {
+     "x": 930,
+     "y": 210,
+     "z": 0,
+     "obj": 305,
+     "ax": 234,
+     "ay": 50,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "cantina_skara_brae",
+   "nome": "Cantina di Skara Brae",
+   "x": 73,
+   "y": 539,
+   "z": 0,
+   "sotterraneo": false,
+   "qualita": 0,
+   "fondo": 1,
+   "rete": [
+    "cantina_skara_brae"
+   ],
+   "passaggi": [
+    {
+     "x": 73,
+     "y": 539,
+     "z": 0,
+     "obj": 305,
+     "ax": 17,
+     "ay": 131,
+     "az": 1
+    }
+   ]
+  },
+  {
+   "id": "santuario_controllo",
+   "nome": "Santuario del Controllo",
+   "x": 67,
+   "y": 42,
+   "z": 5,
+   "sotterraneo": false,
+   "qualita": 9,
+   "fondo": 4,
+   "rete": [
+    "santuario_controllo"
+   ],
+   "passaggi": [
+    {
+     "x": 67,
+     "y": 42,
+     "z": 5,
+     "obj": 326,
+     "ax": 67,
+     "ay": 42,
+     "az": 4
+    }
+   ]
+  },
+  {
+   "id": "santuario_passione",
+   "nome": "Santuario della Passione",
+   "x": 188,
+   "y": 42,
+   "z": 5,
+   "sotterraneo": false,
+   "qualita": 10,
+   "fondo": 4,
+   "rete": [
+    "santuario_passione"
+   ],
+   "passaggi": [
+    {
+     "x": 188,
+     "y": 42,
+     "z": 5,
+     "obj": 326,
+     "ax": 188,
+     "ay": 42,
+     "az": 4
+    }
+   ]
+  },
+  {
+   "id": "santuario_diligenza",
+   "nome": "Santuario della Diligenza",
+   "x": 108,
+   "y": 218,
+   "z": 5,
+   "sotterraneo": false,
+   "qualita": 11,
+   "fondo": 4,
+   "rete": [
+    "santuario_diligenza"
+   ],
+   "passaggi": [
+    {
+     "x": 108,
+     "y": 218,
+     "z": 5,
+     "obj": 326,
+     "ax": 108,
+     "ay": 218,
+     "az": 4
+    }
+   ]
+  }
+ ]
+}

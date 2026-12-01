@@ -1,0 +1,12 @@
+[
+ {
+  "nome": "fx_fentrissa",
+  "scenario": "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/col-listino/scenari/cl_fentrissa.json",
+  "tasti": ["t", "Right", "Return", "sleep:2", "shot:1_parla", "space", "sleep:1.5", "avanti:2", "shot:2_saluto",
+            "type:nave", "Return", "sleep:2", "shot:3_chi", "1", "sleep:2", "shot:4_prezzo", "s", "sleep:2",
+            "shot:5_colletta", "avanti:3", "sleep:1", "shot:6", "type:ciao", "Return", "sleep:2", "shot:7_fine",
+            "space", "sleep:2"],
+  "attori": [1, 2, 3, 4, 121],
+  "descrizione": "Fentrissa: nave da 350, colletta che non basta (Avatar 100, Dupre 100, Shamino senza monete, Iolo 50); attesi Iolo 0 e, solo in ScummVM, Shamino 1"
+ }
+]

@@ -1,0 +1,11 @@
+# carattere<TAB>byte: le lettere accentate occupano glifi che il gioco non usa
+# (le rune dei libri usano la meta' alta del font, quindi non cambiano)
+# é usa il glifo che Origin aveva gia disegnato a 0x7c ("|"): il motore DOS lo stampa,
+# ScummVM solo con la correzione a is_print (scummvm-it/). Nel DOS "%" e "^x" sono comandi.
+# ì usa "{": il DOS lo stampa, ScummVM lo scartava (comando FM-Towns), corretto in scummvm-it/.
+à	0x5b
+è	0x5d
+é	0x7c
+ì	0x7b
+ò	0x5f
+ù	0x3d

@@ -1,0 +1,36 @@
+mod/converse/B002_Mortude.u6s: Mortude (PNG 101) - modificato, 1414 byte di listato
+mondi provati (19, 0.7 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 28 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 28 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 13 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 58 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 28 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 14 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 28 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 28 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 28 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 2 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 2 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 2 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 2 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 2 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 2 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 2 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 101:0, karma 75, lavoro 144 (lavora); 28 stati
+
+Oggetti e oro tolti
+  riga  129  moneta d'oro (88) x 5 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144; es. --risposte buy,y
+
+Oggetti e oro dati
+  riga  130  corda (284) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144; es. --risposte buy,y
+
+Bit di dialogo
+  riga   22  SETF Mortude (101) bit 0
+             tutti i mondi; es. --risposte name
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

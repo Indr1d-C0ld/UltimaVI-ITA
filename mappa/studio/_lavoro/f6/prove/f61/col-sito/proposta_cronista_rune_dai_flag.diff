@@ -1,0 +1,30 @@
+--- cronista.py	2026-10-08 20:11:38.348523193 +0200
++++ /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/col-sito/cronista_corretto/cronista.py	2026-10-08 21:39:51.114305014 +0200
+@@ -217,6 +217,9 @@
+ VEICOLI = {412: 'sulla nave', 414: 'sulla scialuppa', 415: 'sulla zattera', 423: 'sulla mongolfiera'}
+ # oggetti che meritano una riga di diario la prima volta che entrano nella compagnia
+ OGGETTI_CHIAVE = set(range(242, 250)) | {57, 59, 62, 73, 74, 87, 394, 396} | set(range(400, 409))
++# F6.1: i flag che dicono che una runa e' passata dalla compagnia (data da Ariana, 13/6; riportata ad Ariana, 13/2, e a
++# Whitsaber, 76/4: mod/converse/A013_Ariana.u6s:161, 253; mod/converse/A076_Whitsaber.u6s:196)
++RUNE_DAI_FLAG = {243: ((13, 6), (13, 2)), 247: ((76, 4),)}
+ # pietre lunari al loro santuario all'inizio del gioco (SAVEGAME/OBJLIST originale, 0x1c1b)
+ PIETRE_INIZIALI = [(935, 262, 0), (503, 358, 0), (159, 942, 0), (295, 38, 0), (831, 166, 0), (327, 822, 0),
+                    (23, 22, 1), (919, 934, 0)]
+@@ -2764,9 +2767,14 @@
+                 self.evento(s, 'veicolo', 'Sali %s.' % VEICOLI.get(s['veicolo'], 'su un mezzo'))
+             else:
+                 self.evento(s, 'veicolo', 'Torni a terra.')
+-        # oggetti chiave (dopo un caricamento, in memoria senza riga)
+-        if s.get('inventario') is not None:
+-            for o in sorted({o[0] for o in s['inventario']} & OGGETTI_CHIAVE):
++        # oggetti chiave (dopo un caricamento, in memoria senza riga). Le rune che si restituiscono per dialogo (F6.1)
++        # contano anche dai flag, che il ponte DOS legge dal vivo mentre l'inventario arriva solo ai salvataggi: una
++        # runa presa e riportata fra due salvataggi la compagnia l'ha avuta (RUNE_DAI_FLAG)
++        flag = s.get('_flag') or []
++        dai_flag = {o for o, prove in RUNE_DAI_FLAG.items()
++                    if any(n < len(flag) and flag[n] & (1 << b) for n, b in prove)}
++        if s.get('inventario') is not None or dai_flag:
++            for o in sorted(({o[0] for o in s.get('inventario') or []} & OGGETTI_CHIAVE) | dai_flag):
+                 if o not in self.mem['oggetti']:
+                     self.mem['oggetti'].append(o)
+                     if not caricato:

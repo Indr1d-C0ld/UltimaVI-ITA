@@ -1,0 +1,51 @@
+{
+ "descrizione": "Lord British col bit 7, alle 9 al trono; l'Avatar con la chiave del castello 64/1 e il solo libro 151/70",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY 151/75 con un altro libro (mod/converse/A005_Lord_British.u6s:283-285)"
+ ],
+ "note": "La 64/1 nel mondo non c'e': la da' Lord British. Il libro 151/70 (Snilwit) tolto dal mondo.",
+ "ora": "09:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "compagnia": {
+  "pos": [
+   307,
+   349,
+   0
+  ]
+ },
+ "bit": {
+  "Lord British": [
+   0,
+   7
+  ]
+ },
+ "png": [
+  {
+   "attore": "Lord British"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 1,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 151,
+   "qualita": 70,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

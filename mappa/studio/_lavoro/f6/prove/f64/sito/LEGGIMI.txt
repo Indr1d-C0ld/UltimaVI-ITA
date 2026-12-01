@@ -1,0 +1,123 @@
+Il sito dei fili e dell'obolo (F6.4; mappa/studio/PROGETTO_F6.md §3.4 «Nel portale», §3.5 «Nel sito», §2.3, D20-D28
+tutte a), 9 ottobre 2026. Materiale privato, come il resto di prove/ (copie dei dati del sito e schermate con testo
+tradotto da Origin).
+
+Che cosa cambia nel progetto
+  mappa/web/dati/catalogo.json   le sei piccole missioni secondarie, dall'ordine 115, subito dopo rune_restituite:
+                                 colomba_di_cove «La Colomba di Cove» (115: Lazeena 19/0, Artegal 123/1, Lazeena 19/1),
+                                 troppo_tardi «Troppo tardi?» (116: l'artigiano 172/0, le tre statue 189-191/0,
+                                 l'artigiano 172/1), fiori_per_beyvin «I fiori per Beyvin» (117: Manrel 40/7, 40/1),
+                                 carta_di_nathaniel «La carta di Nathaniel» (118: Sylaina 147/0, il tesoro come lo legge il
+                                 listato, una di 389 e 116/4, Sylaina 147/1), demone_del_deserto «Il demone del deserto»
+                                 (119: de Hugh 157/0, Sin'Vraal 141/0, de Hugh 157/1), due_sorelle «Le due sorelle» (120:
+                                 Karina 134/0, Penumbra 41/4, Karina 134/1); 17 passi, ognuno con stato_di del §2.3 (mondo
+                                 per 123/1, 19/1, 172/1 e 157/1; Lazeena 19/1 con stato_nota: anche il karma del
+                                 giocatore). Due traguardi dopo «Un gargoyle a corte»: fili_ricuciti «Fili ricuciti»
+                                 (missioni, tutte dei sei bit che chiudono) e un_cuore_grande «Un cuore grande» (virtù,
+                                 bit 1 di Heftimus), non segreti, con descrizioni senza nomi ne' soluzioni. Da 32 a 38
+                                 missioni (20 secondarie), da 167 a 184 passi, da 124 a 126 traguardi del catalogo
+  mappa/web/dati/indizi.json     17 indizi a tre livelli, subito prima di quelli della F6.1 (che dati_f61.py tiene in
+                                 coda): il vago senza nomi di persona, il chiaro, l'esplicito con le parole italiane da
+                                 scrivere (controllate sul .po) e il karma che dà il listato; il posto dall'agenda
+                                 (personaggi.json) con le ore da sveglio. Manrel: il vago e il chiaro non nominano la runa
+                                 ne' la cripta («una prova che nella tomba ci siete stati davvero»), l'esplicito sì.
+                                 Karina: la settimana degli zingari con la regola delle agende del sito (Yew dal 2º al 4º
+                                 giorno, Trinsic dal 4º al 6º, Britain dal 6º al 2º della settimana dopo; i giorni dal 1º
+                                 del mese; chi viene da lontano può non arrivare; in ScummVM sempre a Britain), e il posto
+                                 è Karina stessa, senza casella fissa: il Diario la mette dove la manda U6.Agenda
+  mappa/web/dati/album.json      rigenerato (genera_album.py): 310 coppie PNG/bit, cioè le 300 di prima più i dieci bit
+                                 nuovi (19/1, 123/0, 123/1, 172/1, 40/1, 147/1, 157/1, 41/4, 134/1, 47/1); in più il
+                                 «lavoro» dell'artigiano (172) è cambiato: vedi «Aperto» sotto
+  mappa/web/dati/reazioni.json   riscritto da dati_f62.py nell'ordine di rigenerazione: solo le fonti di R13 e R14, perché
+                                 le varianti di Lenora e Boskin (agente B, decisione del 9/10) spostano le righe; e in
+                                 catalogo.json la fonte di «Sulla bocca di tutti», per lo stesso motivo
+  mappa/studio/traguardi_verificati.md   una nota datata alla riga 11: 156 traguardi (126 + 30), 38 missioni, 184 passi.
+                                 controlla_traguardi.py non cambia: i suoi conteggi sono dei 248 di traguardi_nuovi.json,
+                                 e dice «tutto torna»
+  f6/prove/f61/cronista/banco_cronista.py   il gruppo F6.4 (dieci prove) e --prima-f64; fuori dal gruppo, due ritocchi
+                                 necessari perché F6.2 e F6.3 restino verdi con i dati nuovi: la prova dell'album della F6.2
+                                 conta a parte i bit dei fili (300 + i bit della F6.4 accesi dai listati), quella dei
+                                 traguardi della F6.3 lascia fuori i due della F6.4 (banco_cronista.py.diff)
+  il cronista                    non cambia: le condizioni nuove sono flag, tutte, una e oggetto, che conosce già
+
+Strumenti e prove qui
+  dati_f64.py        il generatore. Legge i listati della build (mod/converse se c'è, se no src/converse), il .po,
+                     personaggi.json e luoghi.json; una missione entra solo se i listati accendono tutti i suoi bit
+                     (quelli nuovi solo da mod/converse), «Fili ricuciti» solo con tutte e sei, «Un cuore grande» col
+                     SETF in A047_Heftimus. Le fonti citano i SETF (con il karma del blocco), le righe KEYWORDS che ci
+                     portano (risalendo dai JUMP) e le righe del .po; le parole che un indizio fa scrivere devono
+                     rispondere alle chiavi italiane (si ferma e dice le chiavi che ci sono). Avvisa se un listato della
+                     F6.4 accende un bit che il sito non conosce, e se gli elenchi degli agenti dei dialoghi
+                     (f64/dialoghi-a, dialoghi-b/elenco.json) nominano bit diversi dal piano. RICETTE: le prove degli
+                     indizi espliciti per il banco (u6interp sul listato con le parole del .po).
+                       python3 dati_f64.py              che cosa cambierebbe
+                       python3 dati_f64.py --scrivi     scrive catalogo.json e indizi.json
+                       python3 dati_f64.py --parole     anche le parole chiave nuove dei listati toccati
+                       --mod DIR --po FILE --web DIR --elenco F...   altri listati, .po, sito, elenchi
+                     Si rilancia con dati_f61.py e dati_f62.py in qualunque ordine (provato dal banco su tre ordini).
+                     Dopo un ritocco ai listati o al .po: dati_f61.py --scrivi, dati_f62.py --scrivi, dati_f64.py
+                     --scrivi, mappa/strumenti/genera_album.py, il banco del cronista.
+  agenda_node.js     carica mappa/web/assets/comune.js con node e un DOM finto e stampa U6.Agenda.voce per ogni PNG,
+                     ora e giorno, nelle due regole: il banco lo confronta con agenda_voce() di dati_f64.py
+  col_f64.py         il sito nel browser (nato da f63/sito/col_f63.py): copia di mappa/web servita da php -S (router come
+                     il .htaccess, CSP di Apache), il cronista vero su stati scritti in vivo.json, chromium senza testa;
+                     porte 8884 e 9484. Diario («Cosa fare adesso» e «Missioni») ai tre livelli, Karina nell'originale e in
+                     ScummVM, Traguardi, nove schede dei Personaggi, Annali, Mappa, console, avvisi di PHP, api.
+                       python3 col_f64.py SCRATCH [--dati DIR] [--esiti FILE] [--foto]
+  prima/             catalogo, indizi, album, traguardi_generali, banco_cronista.py, controlla_traguardi.py e
+                     traguardi_verificati.md di prima della F6.4 (le copie di f6/prima_f64/ dove ci sono)
+  *.diff             banco_cronista.py e traguardi_verificati.md rispetto a prima/
+  esito_banco_prima.txt      il banco nuovo sui dati di prima (prima di rigenerare): storiche 8/8, F6.1 14/14, F6.2
+                     9/12 e F6.3 5/6 (i listati di Lenora e Boskin già cambiati dall'agente B, i dati non ancora
+                     rigenerati), F6.4 1/10 (passa solo ricette_degli_indizi, che legge i listati)
+  esito_banco_prima_f64.txt  con --prima-f64 (i dati del sito di prima della F6.4): F6.4 2/10
+  esito_banco_dopo.txt       dopo: storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 9/9, F6.4 10/10
+  esiti_col.json     l'esito di col_f64.py sui dati veri; schermate/ le foto (--foto)
+
+Esiti (9/10/2026, tarda mattina; listati di mod/converse delle 10:17-10:23 e .po delle 10:25)
+  dati_f64.py     6 missioni su 6, 2 traguardi su 2, 17 indizi, nessun avviso. Rilanciati senza --scrivi dopo la
+                  scrittura, dati_f61.py, dati_f62.py e dati_f64.py dicono «gia' cosi'» per tutti i loro file;
+                  genera_album.py rifà lo stesso album
+  agende          agenda_voce() di dati_f64.py e U6.Agenda.voce di comune.js (node): 59136 confronti su 176 PNG, nessuna
+                  differenza; nel browser, per Karina, 336 ore, nessuna differenza
+  ricette         19 ricette nei due motori (u6interp sui listati con le parole e i tasti italiani del .po): i bit si
+                  accendono col karma detto (+5 Lazeena, l'artigiano, Sylaina; +2 Manrel, de Hugh, Karina, Heftimus) e
+                  non si accendono dove l'indizio dice che non basta (senza Artegal, senza le statue, senza la runa,
+                  con dei fiori nella compagnia, senza il tesoro, senza il nome di Sin'Vraal, senza il saluto, meno di
+                  10 monete, la seconda elemosina); la bugia a Karina costa 2
+  banco           storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 9/9, F6.4 10/10 (700 controlli)
+  controlla_traguardi.py   «tutto torna»
+  col_f64.py      189 controlli su 189: console pulita in Diario, Traguardi, Personaggi, Annali e Mappa ai tre livelli;
+                  nessun avviso di PHP. Con «Nessuno» niente indizi; con «Prudente» il vago e, a richiesta, il chiaro
+                  (Manrel senza runa ne' cripta); con «Tutto» i tre livelli, il passo e la fonte; Karina «alle 10 del
+                  3º giorno della settimana sta a Britain» in ScummVM, a Yew, Trinsic, Britain e di nuovo Yew il 3, il 5,
+                  il 7 e il 10 luglio nell'originale; «Fili ricuciti» a 0/6 e poi sbloccato, «Un cuore grande» sbloccato;
+                  le schede coi bit nuovi e le missioni
+
+Aperto (al primo resoconto; i primi due punti sono chiusi dalla correzione del pomeriggio, f6/prove/f64/fix-sito/)
+  - [CHIUSO dalla correzione] genera_album.py, presentazione(): prende il primo ramo della risposta a «job», e nel listato nuovo
+    dell'artigiano (mod/converse/B073_Goodscrafter.u6s, la risposta «job») il primo ramo è la variante dopo la chiusura.
+    L'album dice ora «"Essere un artigiano." "E avere di nuovo un motivo per fabbricare manufatti."» (era «Ma non avere
+    più motivo, ormai, di fabbricare manufatti.»): nella scheda dei Personaggi anticipa la chiusura di «Troppo tardi?»
+    e contraddice il gioco. Va corretto in genera_album.py (saltare il ramo di un IF sui bit del PNG stesso, cioè
+    presentarlo come nella partita nuova) oppure nel listato (il testo di sempre prima della variante); poi
+    genera_album.py e il banco.
+  - [CHIUSO dalla correzione] Gli elenchi degli agenti dei dialoghi non c'erano ancora: quando ci saranno, dati_f64.py
+    li confronta (solo avvisi). Arrivati, davano un avviso a torto sul 40/7: corretto il confronto.
+  - Se i listati o il .po cambiano ancora, l'ordine di rigenerazione qui sopra; il banco lo vede (dati_f64.py «gia'
+    cosi'», generatori in qualunque ordine, ricette).
+  - Il sito non è pubblicato: aspettano catalogo.json, indizi.json, album.json e reazioni.json di W:dati/.
+
+Copie, php, chromium e cronisti in scratch: chiusi e cancellati.
+
+Correzione dopo i collaudi (9 ottobre 2026, pomeriggio; tutto in f6/prove/f64/fix-sito/LEGGIMI.txt)
+  dati_f64.py     i passi colomba_di_cove/lazeena e due_sorelle/karina valgono anche col bit di chiusura (una di 19/0 e
+                  19/1, di 134/0 e 134/1: la chiusura non chiede il nome); il luogo di «Le due sorelle» è «Fra gli
+                  zingari» (senza Moonglow); il posto dell'indizio colomba_di_cove/artegal senza il PNG (la riga «Dove»
+                  diceva «Da Artegal»), con png_fonte per la fonte; confronta_elenchi() conosce anche i bit
+                  dell'originale che le condizioni leggono (niente piu' avviso sul 40/7) e confronta lo stato (§2.3)
+  genera_album.py presentazione() salta il ramo di un IF sul bit del PNG stesso: l'artigiano torna come prima
+  banco           gruppo F6.4 a 11 prove: chiusure_senza_nome, il luogo con le parole vietate della sintesi, il «Dove»
+                  che nomina solo chi il chiaro dice, il «lavoro» dell'album come prima della F6.4, dati_f64.py senza
+                  avvisi
+

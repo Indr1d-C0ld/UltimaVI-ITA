@@ -1,0 +1,35 @@
+F6.9, backup notturno (15/10/2026). Materiale delle prove di tools/backup.py e tools/backup_ripristina.py.
+Documentazione: tools/README.md, sezione «Backup»; una riga in mappa/LEGGIMI.md («Sicurezza»).
+
+File
+  banco_backup.py       41 prove su sorgenti finte nello scratch (non tocca i dati veri); esito in banco_backup.log
+  verifica_filtri.py    i filtri di rsync e backup.escluso() danno lo stesso elenco sul progetto vero (rsync --dry-run)
+  prova_ripristino.sh   un'istantanea vera di ~/backup-u6 ripristinata nello scratch; esito in prova_ripristino.log
+  backup_vero_1.log     il primo backup vero (2026-10-15_133820), a video
+  backup_vero_2.log     il secondo (2026-10-15_135054, --silenzioso: a video niente) e le sue righe del registro
+
+Esiti (15/10/2026)
+  banco_backup.py       41 prove, 41 superate
+  verifica_filtri.py    53.966 voci sia per rsync sia per Python, 0 voci che dovevano restare fuori (un primo giro
+                        aveva visto una differenza: un file nato fra i due elenchi, mappa/studio/_lavoro/f6/prove/f69/
+                        campagna/scatti/p05.png, scritto in quel momento dal lavoro della campagna; il secondo giro, 0)
+  backup vero 1         uscita 0; 1,3 GB, 51.235 file, 469 s con la macchina carica (load 55-68: rsync con nice 10 e
+                        ionice -c2 -n7 cede il passo). Un primo tentativo e' stato fermato da un `timeout 900` della
+                        prova stessa: e' rimasto .in-corso-…, il giro dopo l'ha rinominato .incompleta, l'ha usato come
+                        seconda base di --link-dest (176 MB copiati, il resto collegato) e poi tolto. Da li' e' nata la
+                        gestione di SIGTERM/SIGHUP (prova 3b del banco). Avvisi: quello dell'incompleta e un rsync 24
+                        (file spariti durante la copia: gli altri lavori scrivevano nel progetto).
+                        Database: 8 con l'API di backup (privato/cronaca.sqlite, quello della campagna, 6 delle prove),
+                        privato/appunti.sqlite (www-data, il resto vecchio) come byte; appunti/appunti.sqlite come byte.
+  backup vero 2         uscita 0; 25 s, 25 MB nuovi (261 file cambiati), md5 di 3 MB riletti e il resto ripreso
+  --verifica            2026-10-15_135054: 51.474 file riletti, 0 differenze
+  prova_ripristino.sh   0 prove fallite: istantanea contro il manifesto (51.235 file, 0 differenze); ripristino dentro
+                        il progetto rifiutato; ripristino nello scratch riletto (0 differenze); confronto con gli
+                        originali: 51.231 uguali, 23 cambiati dopo il backup, 171 nuovi dopo, 1.259 esclusi apposta,
+                        0 errori; build --out dal ripristino uguale al byte a quella dal progetto; SAVEGAME e CONFIG.U6
+                        nel ripristino; la patch del ripristino (103 file, 85 da v2.9.0) si applica a v2.9.0 pulita e
+                        da' esattamente i sorgenti ripristinati; git fsck del repository ripristinato pulito.
+                        (git apply segnala due righe con «space before tab» nella patch, alle righe 209 e 442: righe
+                        dei Lua che ripetono l'indentazione di quelle originali di ScummVM; non riguarda il backup.)
+
+Crontab: aggiunte due righe (commento e comando, 04:47), il resto uguale a mappa/studio/_lavoro/f6/prima_f69/crontab.txt.

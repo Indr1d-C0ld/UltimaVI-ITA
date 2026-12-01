@@ -1,0 +1,16 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'quest', "La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba.", 'runa_onesta/chiave_cripta']
+  diario [1, '7-04-0161 10:00', 'quest', 'I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin.', 'fiori_per_beyvin/fiori']
+  diario [1, '7-04-0161 10:01', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:01', 'resoconto', 'Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.', 'sessione:1']
+  passi:
+    [1, 'fiori_per_beyvin', 'fiori', '7-04-0161 10:00']
+    [1, 'runa_onesta', 'chiave_cripta', '7-04-0161 10:00']
+  traguardi: ['g_primi_passi']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'oggetti_ricevuti', '40', '139', 1, 1.0]
+    [1, 'oggetti_ricevuti', '40', '64', 1, 1.0]

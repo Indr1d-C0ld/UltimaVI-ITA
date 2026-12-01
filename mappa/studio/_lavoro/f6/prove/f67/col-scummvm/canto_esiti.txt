@@ -1,0 +1,127 @@
+file 1, senza file:
+    bivacchi riusciti: +1; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt) 
+    ora 04:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 2, strofa valida 201:
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 201 
+    ora 12:00 canto 201 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 3, la stessa strofa 201 di nuovo:
+    bivacchi riusciti: +1; log: Nuvie: the song 201 was already sung 
+    ora 13:00 canto 201 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 4, dal futuro (202, un minuto avanti):
+    bivacchi riusciti: +1; log: Nuvie: the song 202 is not sung: its deeds are in the future of this game 
+    ora 14:00 canto 201 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 5, di 24 ore e un minuto fa (203):
+    bivacchi riusciti: +1; log: Nuvie: the song 203 is not sung: its deeds are older than a day 
+    ora 15:00 canto 201 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 6, di 24 ore esatte (204):
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 204 
+    ora 16:00 canto 204 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file: ScummVM ancora vivo? si
+file 7, una riga di 18 (205):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: a line blank, longer than 17 or with spaces at its ends 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 8, un asterisco (206):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: a character the scroll does not print 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 9, testata CANTO 0207:
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: the first line is not CANTO <n> <gm> 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 10, 9 righe (208):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: not 1 to 8 lines 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 11, una riga vuota (209):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: a line blank, longer than 17 or with spaces at its ends 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 12, senza a capo in fondo (210):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: the last line is not closed 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 13, uno spazio in coda (211):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: a line blank, longer than 17 or with spaces at its ends 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 14, le accentate in UTF-8 (212):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is not sung: a character the scroll does not print 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 15, 5000 byte (213):
+    bivacchi riusciti: +1; log: Nuvie: the song /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt is too long Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt) 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 16, una cartella al posto del file:
+    bivacchi riusciti: +1; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_file/privato/canto_bivacco.txt) 
+    ora 21:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 16b, una sola riga di strofa (215), canta:
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 215 
+    ora 21:00 canto 215 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+file 17, 8 righe coi nomi lunghi, due di 17 (214):
+      CANTO 214 78145675
+      Ecco il Santuario
+      della Giustizia!
+      Ride ogni cuore.
+      All'Avatar ora
+      sorride la Runa
+      della
+      Spiritualità
+      e batte il cuore.
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 214 
+    ora 04:00 canto 214 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+otto: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4, 66, 113, 164, 9]
+otto 1, 8 pasti e la strofa di 8 righe (301):
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 301 
+    ora 04:00 canto 301 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4, 66, 113, 164, 9]
+otto 2, la strofa di 5 righe (302):
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 302 
+    ora 12:00 canto 302 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4, 66, 113, 164, 9]
+gwenno: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 66]
+    bivacchi riusciti: +1; log: Nuvie: Gwenno sang the song 401 
+    ora 04:00 canto 401 cantore 66 canto_bardo 1 purista 0 compagnia [1, 2, 3, 66]
+senza: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3]
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3]
+    compagnia [1, 2, 3, 4, 66] -> [1, 66, 2, 3, 4] (Sir Thomas, Gwenno, Dupre, Shamino, Iolo)
+ordine: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 66, 2, 3, 4]
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 401 
+    ora 04:00 canto 401 cantore 4 canto_bardo 1 purista 0 compagnia [1, 66, 2, 3, 4]
+    compagnia [1, 2, 3, 4, 66] -> [1, 66, 2, 3, 4] (Sir Thomas, Gwenno, Dupre, Shamino, Iolo)
+ordpur: ora 20:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 66, 2, 3, 4]
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 66, 2, 3, 4]
+    file preferenze invariato
+pur: ora 20:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+    file preferenze invariato
+d51a: ora 20:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+    file preferenze invariato
+d51b: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 401 
+    ora 04:00 canto 401 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    file preferenze invariato
+nuovo, stile nuovo a 640x400, la strofa di 5 righe (501):
+    bivacchi riusciti: +0; log: 
+    ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+menu: dopo «Modalita' purista» e «Salva»: ora 20:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]; preferenze: dispensa_sicura=si portachiavi=no reagenti_mancanti=no reagenti_compagnia=no parole_accentate=si ora_lune=no portali_combattimento=no diario_gioco=no mappa_mondo=no canto_bardo=no posizione_mappa_web=si 
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+cron 1, il primo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_cron/privato/canto_bivacco.txt) 
+    ora 04:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    il file: CANTO 1 78146160|Ecco "Sotto le|stelle"|per tutti quanti!|avanti, avanti!|
+cron 2, il secondo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: Iolo sang the song 1 
+    ora 12:00 canto 1 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    il file: tolto
+cron 3, il terzo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/col-scummvm/sito_cron/privato/canto_bivacco.txt) 
+    ora 20:00 canto 1 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    riposo 12; il file: nessuno
+    la Cronaca:
+         1 p1 7-04-0161 20:00 partita   rif=None  Comincia il diario di Sir Thomas.
+         2 p1 7-04-0161 20:00 sessione  rif=None  Riprendi il viaggio (ScummVM).
+         3 p1 7-04-0161 20:00 traguardo rif=g_primi_passi Traguardo sbloccato: Il ritorno.
+         4 p1 7-05-0161 04:00 traguardo rif=accampamento Traguardo sbloccato: Sotto le stelle.
+         5 p1 7-05-0161 04:32 canto     rif=4     Al bivacco Iolo canta: «Ecco "Sotto le stelle" / per tutti quanti! / avanti, avanti!»
+         6 p1 7-05-0161 20:00 sessione  rif=None  Chiudi il gioco dopo 1 min.
+         7 p1 7-05-0161 20:00 resoconto rif=sessione:1 Resoconto della sessione: 1 min, 1 giorno in Britannia, 2 traguardi.
+      memoria 0 canto_seq 1
+      memoria 1 canto {"attesa": [], "cantate": ["traguardo:accampamento"], "modelli": ["T3"], "attiva": null, "cantata": 1}
+FINE-CANTO

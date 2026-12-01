@@ -1,0 +1,425 @@
+{
+ "caso": "tib_matt",
+ "descrizione": "Tiberius della F6.5, ramo di Matt (F6.1): «matt» con il bit 1 di Anya",
+ "scenario": "f62/col-scummvm/f65/scenari/f65col_tib_matt.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 62,
+ "pid_scummvm": 72187,
+ "pid_cronista": 72140,
+ "secondi_tasti": 20.1,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 354,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 352,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 353,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 354,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "15": "07",
+  "26": "00"
+ },
+ "compagnia_cambia": [],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "15": "0x07",
+  "26": "0x00"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "15": [],
+  "26": []
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:matt",
+  "Return",
+  "sleep:2",
+  "shot:2_matt",
+  "avanti:5",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 26
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 26,
+     "pos": 155
+    },
+    1
+   ],
+   [
+    4,
+    "parola",
+    {
+     "png": 26,
+     "pos": 713
+    },
+    1
+   ],
+   [
+    5,
+    "dialogo_fine",
+    {
+     "png": 26,
+     "domande": 2,
+     "parole": 2,
+     "sec": 16
+    },
+    1
+   ],
+   [
+    6,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 26,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un uomo corpulento in abito da monaco."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute a voi, figlioli miei. Che cosa posso fare per voi, oggi?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "matt",
+      "parola": "matt",
+      "risposta": 1,
+      "chiavi": "udit,sord,sent,orec,matt,hear,deaf"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Dunque Anya l'ha chiesto anche a voi.\" Tiberius sospira."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Su di lui ho provato ogni incantesimo che conosco. So chiudere le ferite, purgare i veleni, perfino resuscitare i morti; ma nessun incantesimo del Compendio restituisce ciò che si è perso da bambini.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Eppure...\" Si gratta il mento. \"Una sera alla taverna, mentre un trovatore suonava il tamburo, ho visto Matt battere il piede a tempo. Ciò che l'orecchio non sente, forse le ossa lo sentono ancora.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Io non sono un musicista. Chiedete ai bardi del Conservatorio: di musica Kenneth ne sa più di chiunque altro a Britain.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,no,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Andate in pace, figlioli miei.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "Il silenzio di Matt: Hai promesso ad Anya di cercare un modo per ridare l'udito a Matt. (già compiuto prima del diario)",
+    "silenzio_matt/promessa"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "Il silenzio di Matt: Tiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma una sera alla taverna ha visto Matt battere il piede al tamburo di un trovatore, e ti ha mandato dai bardi.",
+    "silenzio_matt/tiberius"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "silenzio_matt",
+    "promessa",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "silenzio_matt",
+    "tiberius",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": []
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

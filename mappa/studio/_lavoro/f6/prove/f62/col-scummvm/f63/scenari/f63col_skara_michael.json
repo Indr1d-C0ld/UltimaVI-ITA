@@ -1,0 +1,21 @@
+{
+ "descrizione": "Skara Brae con Michael affrontato (bit 0 e 5) e il fantasma di Quenton non ancora in pace (solo bit 0), alle 10 nella piazza; i sei paesani del lotto R2 fermi accanto alla compagnia, tutti mai incontrati",
+ "per": [
+  "collaudo ScummVM della F6.3: i primi incontri dei sei paesani; con Michael affrontato e Quenton senza pace R21, R22, R23 si', R18, R19, R20 no; col cronista tre righe e «Skara Brae ricorda Quenton» a 3/6"
+ ],
+ "note": "Come f63col_skara6.json, con i flag dei sei a 0x00 e Quenton senza il bit 5 (come f63/dialoghi/scenari/f63_skara_michael.json nell'originale).",
+ "ora": "10:00",
+ "compagnia": {"pos": [85, 513, 0]},
+ "flag": {"Marney": "0x00", "Marta": "0x00", "Gideon": "0x00", "Yorl": "0x00", "Trenton": "0x00", "Stivius": "0x00"},
+ "bit": {"Quenton": [0], "Michael": [0, 5]},
+ "spegni": {"Quenton": [5]},
+ "png": [
+  {"attore": "Marney", "vicino": [-2, 0], "lavoro": 0},
+  {"attore": "Marta", "vicino": [2, 0], "lavoro": 0},
+  {"attore": "Gideon", "vicino": [0, 2], "lavoro": 0},
+  {"attore": "Yorl", "vicino": [0, -2], "lavoro": 0},
+  {"attore": "Trenton", "vicino": [-2, 2], "lavoro": 0},
+  {"attore": "Stivius", "vicino": [2, 2], "lavoro": 0}
+ ],
+ "prova": {"schermate": []}
+}

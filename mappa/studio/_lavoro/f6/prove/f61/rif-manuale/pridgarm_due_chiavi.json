@@ -1,0 +1,21 @@
+{
+ "descrizione": "Pridgarm (61) col bit 2 (chiave prestata), a Yew alle 10; nella borsa di Dupre una chiave 64 qualunque (qualita' 13) e la chiave della cella (64, qualita' 11)",
+ "per": [
+  "F6.1, rifinitura «motori e manuale»: in ScummVM la consegna originale di Pridgarm (GIVE dal portatore) prende da una borsa? E prende la chiave giusta se nella compagnia c'e' un'altra chiave 64? (f6/prove_dos_f60.md §7, aperti)"
+ ],
+ "note": "Come scenari/consegna_pridgarm.json, piu' la chiave 64/13 (quella di Papa', tolta dal mondo) messa per prima nella borsa di Dupre. src/converse/A061_Pridgarm.u6s:14-28: OBJINPARTY 64/11, GIVE 64/11 dal portatore, spegne il bit 2, 7 di karma. Si legge in vivo.json quale chiave resta a Dupre.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [234, 184, 0]
+ },
+ "bit": {
+  "Pridgarm": [0, 2]
+ },
+ "png": [
+  {"attore": "Pridgarm"}
+ ],
+ "oggetti": [
+  {"obj": 64, "qualita": 13, "unico": true, "a": "Dupre", "dove": "borsa"},
+  {"obj": 64, "qualita": 11, "unico": true, "a": "Dupre", "dove": "borsa"}
+ ]
+}

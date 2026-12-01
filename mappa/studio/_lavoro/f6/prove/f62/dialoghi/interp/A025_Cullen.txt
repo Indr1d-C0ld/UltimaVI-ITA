@@ -1,0 +1,53 @@
+mod/converse/A025_Cullen.u6s: Cullen (PNG 25) - modificato, 2919 byte di listato
+mondi provati (20, 4.8 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 185 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 223 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 282 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 401 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 212 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 175 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 223 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 223 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 185 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 1 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 1 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 1 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 1 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 1 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 1 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 1 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 1 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 1 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 25:0, karma 75, lavoro 144 (lavora); 223 stati
+  bit_1/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 25:1, karma 75, lavoro 144 (lavora); 223 stati
+
+Oggetti e oro tolti
+  riga  174  moneta d'oro (88) x 1/3/5 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte buy,1,1
+  riga  327  sacco di farina (167) x 1 da Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte sell,y
+
+Oggetti e oro dati
+  riga  175  pagnotta (128) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte buy,1,1
+  riga  175  torta (131) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte buy,2,1
+  riga  175  panini (130) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, poco_peso/144, bit_0/144, bit_1/144; es. --risposte buy,3,1
+  riga  210  pagnotta (128) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,1,20
+  riga  210  torta (131) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,2,20
+  riga  210  panini (130) x 1 a Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte buy,3,20
+  riga  328  moneta d'oro (88) x 5 a Avatar, Dupre, Shamino, Iolo
+             ricco/144, colletta/144, compagno/144, povero/144, bit_propri/144, bit_altri/144, bit_0/144, bit_1/144; es. --risposte sell,y
+
+Bit di dialogo
+  riga   27  SETF Cullen (25) bit 0
+             tutti i mondi tranne bit_propri/144, bit_propri/0, bit_0/144; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 37-39  He spots Sherry and freezes.* "A mouse? In my bakery?!" He peers close
+  righe 191-194  "But thou canst not carry any $1s!"
+  righe 335-340  "Sorry, you haven't any flour."

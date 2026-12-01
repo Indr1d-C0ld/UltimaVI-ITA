@@ -1,0 +1,3186 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-U6-Source: lotto 01: A002_Dupre A003_Shamino A004_Iolo A006_Nystul A008_Tholden A009_Sherry A010_Chuckles A011_Kenneth A012_Nan A013_Ariana A014_Matt A015_Anya A016_Gwenneth\n"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A002_Dupre|nome"
+msgid "Dupre"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A002_Dupre|aspetto"
+msgid "a ruggedly handsome man, wearing a gleaming suit of armor.\n*"
+msgstr "un uomo dal fascino rude, chiuso in una scintillante armatura.\n*"
+
+msgctxt "A002_Dupre"
+msgid "\"Yes, $P?\""
+msgstr "\"Sì, $P?\""
+
+msgctxt "A002_Dupre"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A002_Dupre"
+msgid "\"It's Dupre - sounds like dew pray, remember?\""
+msgstr "\"Dupre, si pronuncia come 'du prè', ricordate?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A002_Dupre"
+msgid "\"Why, questing, of course! We've been on many a @quest together, you and I.\""
+msgstr "\"Ma andare in cerca d'avventure, naturalmente! Ne abbiamo vissute tante di @imprese insieme, voi e io.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "ques"
+msgstr "impr,avve,ques"
+
+#. risposta a: ques
+msgctxt "A002_Dupre"
+msgid "\"Yes, you've gone on some really fine ones.\"\n*\n\"When you're not around I have to settle for rescuing @damsels, finding @grails, and the like.\""
+msgstr "\"Sì, e ne avete compiute di davvero splendide.\"\n*\n\"Quando non ci siete devo accontentarmi di salvare @damigelle, trovare @graal e cose del genere.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "resc,dams"
+msgstr "salv,dami,resc,dams"
+
+#. risposta a: resc,dams
+msgctxt "A002_Dupre"
+msgid "\"It could be worse.\"\n*\n\"Some of them are pretty eager to show their @gratitude, if you know what I mean...\""
+msgstr "\"Poteva andarmi peggio.\"\n*\n\"Alcune sono piuttosto ansiose di mostrare la loro @gratitudine, se capite cosa intendo...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "eage,grat,know,mean"
+msgstr "grat,ansi,capi,inte,eage,know,mean"
+
+#. risposta a: eage,grat,know,mean
+msgctxt "A002_Dupre"
+msgid "\"Wink wink, nudge nudge, say no more...\""
+msgstr "\"Occhiolino, gomitata, non aggiungo altro...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "find,grai"
+msgstr "graa,trov,find,grai"
+
+#. risposta a: find,grai
+msgctxt "A002_Dupre"
+msgid "\"That's right.\"\n*\n\"Lord British likes to keep grails around to use at his @banquets, but he's always losing them.\""
+msgstr "\"Proprio così.\"\n*\n\"A Lord British piace tenere dei graal a portata di mano per i suoi @banchetti, ma li perde di continuo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "lord,brit,banq"
+msgstr "banc,lord,brit,banq"
+
+#. risposta a: lord,brit,banq
+msgctxt "A002_Dupre"
+msgid "\"He'll throw us a fine feast if you can deal with the @gargoyle invasion somehow.\""
+msgstr "\"Ci offrirà un bel festino, se in qualche modo riuscirete a venire a capo dell'invasione dei @gargoyle.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "garg,inva"
+msgstr "garg,inva"
+
+#. risposta a: garg,inva
+#. u6-fix: nell'originale mancavano le virgolette di chiusura
+#, u6-fix
+msgctxt "A002_Dupre"
+msgid "\"They may be the toughest threat we've ever faced."
+msgstr "\"Forse sono la minaccia più dura che abbiamo mai affrontato.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "join"
+msgstr "unis,segu,join"
+
+#. risposta a: join
+msgctxt "A002_Dupre"
+msgid "\"I've been with you since the start of this quest, haven't I?\""
+msgstr "\"Sono con voi dall'inizio di questa impresa, o no?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "leav"
+msgstr "lasc,vatt,leav"
+
+#. risposta a: leav
+msgctxt "A002_Dupre"
+msgid "\"Lord British gave me strict orders not to leave your side until this quest is complete.\"\n*\n\"Besides, you know how I hate to miss a good quest.\""
+msgstr "\"Lord British mi ha dato ordini severi di non lasciarvi finché questa impresa non sarà compiuta.\"\n*\n\"E poi sapete quanto detesto perdermi una bella impresa.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "duck"
+msgstr "anat,papa,duck"
+
+#. risposta a: duck
+msgctxt "A002_Dupre"
+msgid "\"Please, let's not talk about ducks...\""
+msgstr "\"Vi prego, non parliamo di anatre...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A002_Dupre"
+msgid "\"Yes, enough chit chat. Let's go find some action!\"\n"
+msgstr "\"Sì, basta chiacchiere. Andiamo in cerca d'azione!\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A002_Dupre|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A002_Dupre"
+msgid "\"Ask Iolo about that.\""
+msgstr "\"Chiedetelo a Iolo.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A003_Shamino|nome"
+msgid "Shamino"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A003_Shamino|aspetto"
+msgid "a quiet man, who almost seems to be a creature of the forest.\n*"
+msgstr "un uomo silenzioso, che sembra quasi una creatura della foresta.\n*"
+
+msgctxt "A003_Shamino"
+msgid "\"Yes, my friend?\""
+msgstr "\"Sì, amico mio?\""
+
+msgctxt "A003_Shamino"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A003_Shamino"
+msgid "\"Shamino Salle' Dacil.\""
+msgstr "\"Shamino Salle' Dacil.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A003_Shamino"
+msgid "\"I help my @friends when they need it.\"\n*\n\"The rest of my time I prefer to spend exploring the @woods.\""
+msgstr "\"Aiuto i miei @amici quando ne hanno bisogno.\"\n*\n\"Il resto del tempo preferisco passarlo a esplorare i @boschi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "frie"
+msgstr "amic,frie"
+
+#. risposta a: frie
+msgctxt "A003_Shamino"
+msgid "\"Though we have spent much time apart between your several visits to our realm, still I consider you one of my closest friends.\""
+msgstr "\"Benché siamo stati a lungo lontani, tra una vostra visita e l'altra al nostro reame, vi considero ancora tra i miei amici più cari.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "wood,expl"
+msgstr "bosc,espl,wood,expl"
+
+#. risposta a: wood,expl
+msgctxt "A003_Shamino"
+msgid "\"I prefer the Deep @Forest.\"\n*\n\"Spiritwood isn't as dense, and it has those strange @wisps everywhere.\""
+msgstr "\"Preferisco la @Foresta Profonda.\"\n*\n\"Spiritwood non è altrettanto fitta, ed è piena di quegli strani @fuochi fatui.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "deep,fore"
+msgstr "fore,prof,deep"
+
+#. risposta a: deep,fore
+msgctxt "A003_Shamino"
+msgid "\"It is @home to me.\"\n\n*\"I love walking in the dark shadows of the trees, and studying the nature of the forest @creatures.\""
+msgstr "\"Per me è @casa.\"\n\n*\"Amo camminare nell'ombra fitta degli alberi e studiare la natura delle @creature della foresta.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "home"
+msgstr "casa,dimo,home"
+
+#. risposta a: home
+msgctxt "A003_Shamino"
+msgid "\"A home needs not @walls to make it so.\""
+msgstr "\"Una casa non ha bisogno di @mura per essere tale.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "wall"
+msgstr "mura,muri,pare,wall"
+
+#. risposta a: wall
+msgctxt "A003_Shamino"
+msgid "\"When folk ask why I have no walls in my home, I ask where are the @trees in theirs!\" He smiles."
+msgstr "\"Quando la gente mi chiede perché la mia casa non abbia mura, io chiedo dove siano gli @alberi nella loro!\" Sorride."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "tree"
+msgstr "albe,tree"
+
+#. risposta a: tree
+msgctxt "A003_Shamino"
+msgid "\"In many ways they are the lifesblood of the realm. Without trees, we could not long endure.\""
+msgstr "\"Per molti versi sono la linfa vitale del reame. Senza alberi non potremmo resistere a lungo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "crea"
+msgstr "crea,anim"
+
+#. risposta a: crea
+msgctxt "A003_Shamino"
+msgid "\"Those that dwell in the woods have lives of their own, more interesting to me than the ways of townfolk.\"\n*\n\"There is much to be learned from the animals, if you will but listen.\"\n"
+msgstr "\"Chi vive nei boschi ha una vita tutta sua, per me più interessante delle abitudini della gente di città.\"\n*\n\"C'è molto da imparare dagli animali, se solo si sa ascoltarli.\"\n"
+
+#. risposta a: crea
+msgctxt "A003_Shamino"
+msgid "\nDupre says \"Now Shamino's going on about talking to animals... The whole world's going batty!\""
+msgstr "\nDupre dice \"Adesso Shamino ci racconta che parla con gli animali... Tutto il mondo sta ammattendo!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "wisp"
+msgstr "fuoc,fatu,wisp"
+
+#. risposta a: wisp
+msgctxt "A003_Shamino"
+msgid "\"I know little of their nature. I believe there are some @mages who have investigated them, however.\""
+msgstr "\"So poco della loro natura. Credo però che alcuni @maghi li abbiano studiati.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "mage"
+msgstr "magh,mago,mage"
+
+#. risposta a: mage
+msgctxt "A003_Shamino"
+msgid "\"Perhaps one of the members of the council could tell you more.\""
+msgstr "\"Forse uno dei membri del Consiglio potrebbe dirvi di più.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "garg"
+msgstr "garg"
+
+#. risposta a: garg
+msgctxt "A003_Shamino"
+msgid "\"I feel that Lord @British does not understand their true nature.\""
+msgstr "\"Sento che Lord @British non comprende la loro vera natura.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "lord,brit"
+msgstr "lord,brit"
+
+#. risposta a: lord,brit
+msgctxt "A003_Shamino"
+msgid "\"I know him better than you might think.\""
+msgstr "\"Lo conosco meglio di quanto possiate immaginare.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "join"
+msgstr "unis,segu,join"
+
+#. risposta a: join
+msgctxt "A003_Shamino"
+msgid "\"I'll follow you wherever you might choose to lead - you know that.\""
+msgstr "\"Vi seguirò ovunque decidiate di guidarmi, lo sapete.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "leav"
+msgstr "lasc,vatt,leav"
+
+#. risposta a: leav
+msgctxt "A003_Shamino"
+msgid "\"I feel you need my guidance through the wild parts of Britannia. I'd best stay with you.\""
+msgstr "\"Sento che avete bisogno della mia guida nelle terre selvagge di Britannia. Meglio che resti con voi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A003_Shamino"
+msgid "\"A pleasure.\"\n"
+msgstr "\"Un piacere.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A003_Shamino|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A003_Shamino"
+msgid "\"Ask Dupre about that.\""
+msgstr "\"Chiedetelo a Dupre.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A004_Iolo|nome"
+msgid "Iolo"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A004_Iolo|aspetto"
+msgid "your old friend Iolo.\n*"
+msgstr "il vostro vecchio amico Iolo.\n*"
+
+msgctxt "A004_Iolo"
+msgid "\"Well, $P, do you need @help with something? Or maybe you've got time for a @story, eh?\""
+msgstr "\"Allora, $P, vi serve @aiuto per qualcosa? O magari avete tempo per una @storia, eh?\""
+
+msgctxt "A004_Iolo"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A004_Iolo"
+msgid "\"Iolo's the only name I remember having.\" (He pronounces his name 'Yo-low.')"
+msgstr "\"Iolo è l'unico nome che ricordi di aver mai avuto.\" (Lo pronuncia 'Iò-lo'.)"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "help"
+msgstr "aiut,help"
+
+#. risposta a: help
+msgctxt "A004_Iolo"
+msgid "\"If you want me to @gather all our gold together so you can carry it, just say so.\"\n*\n\"Or I could @split it up evenly, if you prefer.\""
+msgstr "\"Se volete che @raccolga tutto il nostro oro perché lo portiate voi, basta dirlo.\"\n*\n\"Oppure posso @dividerlo in parti uguali, se preferite.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "gath,pool"
+msgstr "racc,riun,gath,pool"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "spli,shar"
+msgstr "divi,spar,spli,shar"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "hut,home,smit,clue"
+msgstr "capa,casa,smit,cava,indi,hut,home,clue"
+
+#. risposta a: hut,home,smit,clue
+msgctxt "A004_Iolo"
+msgid "\"My hut is in the Deep Forest, south of Yew.\"\n*\n\"My horse Smith lives there.\""
+msgstr "\"La mia capanna è nella Foresta Profonda, a sud di Yew.\"\n*\n\"Là vive il mio cavallo Smith.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A004_Iolo"
+msgid "\"I've been a crossbow maker for so long, I've gotten weary of it.\"\n\n*\"Hopefully, now that my @apprentice has taken over the shop, I'll be able to spend more time as a @bard.\""
+msgstr "\"Ho costruito balestre così a lungo che ormai ne sono stufo.\"\n\n*\"Spero, ora che la mia @apprendista ha rilevato la bottega, di poter dedicare più tempo alla mia arte di @bardo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "appr,shop,cros"
+msgstr "appr,bott,nego,bale,shop,cros"
+
+#. risposta a: appr,shop,cros
+msgctxt "A004_Iolo"
+msgid "\"My shop still sells the finest crossbows in the land.\"\n*\n\"I've done a lot over the years to refine the design, and I trained my apprentice well.\"\n*\n\"I'm sure she'll carry on the tradition in fine fashion.\""
+msgstr "\"La mia bottega vende ancora le migliori balestre del paese.\"\n*\n\"In tutti questi anni ho fatto molto per perfezionarne il disegno, e ho istruito bene la mia apprendista.\"\n*\n\"Sono sicuro che porterà avanti la tradizione come si deve.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "bard"
+msgstr "bard"
+
+#. risposta a: bard
+msgctxt "A004_Iolo"
+msgid "\"Yes, it's always been a hobby of mine.\"\n*\n\"Have you heard the piece 'Stones' that I composed some years ago?\" "
+msgstr "\"Sì, è sempre stata la mia passione.\"\n*\n\"Avete mai sentito 'Pietre', il brano che composi qualche anno fa?\" "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "wife,gwen"
+msgstr "mogl,gwen,wife"
+
+#. risposta a: wife,gwen
+msgctxt "A004_Iolo"
+msgid "\"She's had more time to develop her musical talents than I all these years.\"\n*\n\"But after this @quest I hope to join her in @Minoc and enter the artisan's @guild.\""
+msgstr "\"In tutti questi anni lei ha avuto più tempo di me per coltivare il suo talento musicale.\"\n*\n\"Ma dopo questa @impresa spero di raggiungerla a @Minoc e di entrare nella @gilda degli artigiani.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "ques"
+msgstr "impr,ques"
+
+#. risposta a: ques
+msgctxt "A004_Iolo"
+msgid "\"There always seems to be a quest when you come to visit us, doesn't there?\"\n*\n\"Some time you should just drop by for @tea.\""
+msgstr "\"Sembra che ci sia sempre un'impresa in corso quando venite a trovarci, non è vero?\"\n*\n\"Una volta o l'altra dovreste passare solo per un @tè.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "tea"
+msgstr "te,tea"
+
+#. risposta a: tea
+msgctxt "A004_Iolo"
+msgid "\"All right, make it Frasier's @Folly, then.\""
+msgstr "\"E va bene, allora facciamo una @Follia di Frasier.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "fras,foll"
+msgstr "foll,fras"
+
+#. risposta a: fras,foll
+msgctxt "A004_Iolo"
+msgid "\"A drink worthy enough to greet an old friend.\""
+msgstr "\"Una bevanda degna di accogliere un vecchio amico.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "mino"
+msgstr "mino"
+
+#. risposta a: mino
+msgctxt "A004_Iolo"
+msgid "\"Not as big as @Britain, but it's a peaceful town.\""
+msgstr "\"Non è grande come @Britain, ma è una città tranquilla.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "arti,guil,musi"
+msgstr "gild,arti,musi,guil"
+
+#. risposta a: arti,guil,musi
+msgctxt "A004_Iolo"
+msgid "\"Though there is still need for the instruments of war, as I grow in years I would now take up those of peace.\""
+msgstr "\"Benché ci sia ancora bisogno degli strumenti di guerra, con l'avanzare degli anni vorrei ormai dedicarmi a quelli di pace.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "brit"
+msgstr "brit"
+
+#. risposta a: brit
+msgctxt "A004_Iolo"
+msgid "\"You know. Where Mr. @Nose hangs out.\""
+msgstr "\"Lo sapete. Dove bazzica il Signor @Naso.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "mr,nose,nibs"
+msgstr "naso,sign,mr,nose,nibs"
+
+#. risposta a: mr,nose,nibs
+msgctxt "A004_Iolo"
+msgid "\"Remember, he doesn't like people to call him that...\""
+msgstr "\"Ricordate, non gli piace che lo chiamino così...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "join"
+msgstr "unis,segu,join"
+
+#. risposta a: join
+msgctxt "A004_Iolo"
+msgid "\"I've been with you since we saved you from those @gargoyles, haven't I?\""
+msgstr "\"Sono con voi da quando vi abbiamo tirato fuori dai guai con quei @gargoyle, no?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "garg"
+msgstr "garg"
+
+#. risposta a: garg
+msgctxt "A004_Iolo"
+msgid "\"They're pretty ugly looking, if you ask me...\""
+msgstr "\"Sono bruttini forte, se volete il mio parere...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "leav"
+msgstr "lasc,vatt,leav"
+
+#. risposta a: leav
+msgctxt "A004_Iolo"
+msgid "\"His nibs, the king, told me I should stay with you constantly.\"\n*\n\"I'll make an exception when you have to relieve yourself, of course.\""
+msgstr "\"Sua Signoria il re mi ha ordinato di starvi accanto in ogni momento.\"\n*\n\"Farò un'eccezione quando dovrete fare i vostri bisogni, s'intende.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "stor"
+msgstr "stor"
+
+#. risposta a: stor
+msgctxt "A004_Iolo"
+msgid "\"My favorite one is about the time I had to wake Dupre up for a tournament..."
+msgstr "\"La mia preferita è quella volta che dovetti svegliare Dupre per un torneo..."
+
+#. risposta a: stor
+msgctxt "A004_Iolo"
+msgid "\"\n"
+msgstr ""
+
+#. risposta a: stor
+msgctxt "A004_Iolo"
+msgid "\nDupre cuts in.\n\"Iolo! You promised NEVER to tell anyone about that!\"\n"
+msgstr "\nDupre lo interrompe.\n\"Iolo! Avevi promesso di non raccontarlo MAI a nessuno!\"\n"
+
+#. risposta a: stor
+msgctxt "A004_Iolo"
+msgid "\n\"Yes, you're right. I'm sorry.\" He whispers to you, \"Ask me later when he's not around...\""
+msgstr "\n\"Sì, hai ragione. Scusami.\" Poi vi sussurra: \"Chiedetemelo più tardi, quando lui non c'è...\""
+
+#. risposta a: stor
+msgctxt "A004_Iolo"
+msgid "\n\"But maybe I shouldn't tell you about that. After all, I did promise...\""
+msgstr "\n\"Ma forse non dovrei raccontarvela. Dopotutto, l'ho promesso...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A004_Iolo"
+msgid "\"I've still got to tell you that story about Dupre sometime...\"\n"
+msgstr "\"Prima o poi devo raccontarvi quella storia su Dupre...\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "spam"
+msgstr "spam"
+
+#. risposta a: spam
+msgctxt "A004_Iolo"
+msgid "\"Ask Shamino about that.\""
+msgstr "\"Chiedetelo a Shamino.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "humbug"
+msgstr "humbug"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "*"
+msgstr "*"
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A004_Iolo|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A004_Iolo|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"Oh, you should get my wife @Gwenno to teach it to you some time.\""
+msgstr "\"Oh, dovreste farvelo insegnare da mia moglie @Gwenno, prima o poi.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\n\"It's one of my favorites.\""
+msgstr "\n\"Lo adoro: è uno dei miei preferiti.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Secret Cheaters Menu!\n1. Get items\n2. Set flags\n3. View npcs\n4. Edit party\n5. Edit player\n"
+msgstr "Menu segreto dei bari!\n1. Oggetti\n2. Flag\n3. Vedi PNG\n4. Modifica compagnia\n5. Modifica giocatore\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Have a nice day!\n"
+msgstr "Buona giornata!\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Object number?\n"
+msgstr "Numero oggetto?\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Quality? "
+msgstr "Qualità? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Quantity? "
+msgstr "Quantità? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"That's too heavy for you... But I'll let you have it anyway!\"\n*"
+msgstr "\"Troppo pesante per voi... Ma ve lo lascio prendere lo stesso!\"\n*"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\nNpc number? "
+msgstr "\nNumero PNG? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\n\nM H 2 3 4 5 6 7\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "#2 "
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\n\n0-7 to toggle, 8 or 9 exits: "
+msgstr "\n\n0-7 per cambiare, 8 o 9 per uscire: "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "1. Portraits\n2. Inventories\n3. Item search\n4. Set worktype\n"
+msgstr "1. Ritratti\n2. Inventari\n3. Cerca oggetto\n4. Imposta lavoro\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "1. Individuals\n2. View all\n"
+msgstr "1. Singoli\n2. Vedi tutti\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Npc number? "
+msgstr "Numero PNG? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Npc #1.\n*"
+msgstr "PNG #1.\n*"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Object type? "
+msgstr "Tipo oggetto? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\nPeople that have those:\n"
+msgstr "\nChi li possiede:\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "#1 "
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Worktype? "
+msgstr "Lavoro? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "'Tis done!\n"
+msgstr "Fatto!\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "#2. $Y\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Edit whom? "
+msgstr "Chi modificare? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "$Y\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "1. Str = #1\n"
+msgstr "1. For: #1\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "2. Int = #1\n"
+msgstr "2. Int: #1\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "3. Dex = #1\n"
+msgstr "3. Des: #1\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "4. Lvl = #1\n"
+msgstr "4. Liv: #1\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "5. Exp = #1\n6. Heal up\n7. Get a horse!\n"
+msgstr "5. Esp: #1\n6. Risana\n7. Dammi un cavallo!\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\nAdd how much? "
+msgstr "\nQuanto aggiungere? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid " Healed! "
+msgstr " Risanato! "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid " Cured! "
+msgstr " Disintossicato! "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid " Horsed! "
+msgstr " In sella! "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Quest flag = #0\nKarma = #9\n\n1. Set Quest Flag\n2. Add Karma\n3. Subtract Karma\n"
+msgstr "Flag missione: #0\nKarma: #9\n\n1. Imposta flag missione\n2. Aggiungi karma\n3. Togli karma\n"
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Set to what? "
+msgstr "Nuovo valore? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "How much? "
+msgstr "Quanto? "
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Iolo gathers up everyone's gold and hands it to you."
+msgstr "Iolo raccoglie l'oro di tutti e ve lo consegna."
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"None of us are carrying any gold, $G.\""
+msgstr "\"Nessuno di noi ha dell'oro, $G.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Iolo collects some gold together and hands it to you.\n*\n\"Here, this is all you can carry right now.\""
+msgstr "Iolo raccoglie un po' d'oro e ve lo consegna.\n*\n\"Ecco, per ora non potete portarne di più.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"You're carrying enough already, I think.\""
+msgstr "\"Mi sa che portate già abbastanza peso.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"But we have no gold, $G!\""
+msgstr "\"Ma non abbiamo oro, $G!\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "\"We don't have enough gold to bother with, $G.\""
+msgstr "\"Abbiamo troppo poco oro perché valga la pena dividerlo, $G.\""
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Iolo gathers everyone's gold together and divides it evenly."
+msgstr "Iolo raccoglie l'oro di tutti e lo divide in parti uguali."
+
+#. risposta a: n
+msgctxt "A004_Iolo"
+msgid "Iolo splits up the gold between everyone who has room to carry any."
+msgstr "Iolo divide l'oro fra tutti quelli che hanno spazio per portarne."
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A006_Nystul|nome"
+msgid "Nystul"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A006_Nystul|aspetto"
+msgid "a concerned looking mage."
+msgstr "un mago dall'aria preoccupata."
+
+msgctxt "A006_Nystul"
+msgid "\n"
+msgstr ""
+
+msgctxt "A006_Nystul"
+msgid "\"Hail to thee $G, and well met.\""
+msgstr "\"Salute a voi, $G. Lieto di incontrarvi.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"'Twas I who learned of thy peril through my mystic arts, so that aid might be sent unto thee.\""
+msgstr "\n\n\"Fui io a scoprire con le mie arti mistiche il pericolo che correvate, perché vi si potesse mandare aiuto.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Iolo, I saw that thou didst find a book.\""
+msgstr "\n\n\"Iolo, ho visto che avete trovato un libro.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Might I examine it?\""
+msgstr "\n\n\"Potrei esaminarlo?\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"I no longer have the book, milord.\" replies Iolo."
+msgstr "\n\n\"Non ho più il libro, milord\", risponde Iolo."
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"That is too bad. I had hoped thou might take it to Mariah and have her translate it.\""
+msgstr "\n\n\"Peccato. Speravo che lo portaste a Mariah perché lo traducesse.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Certainly, milord. Perhaps thou canst make better sense of it than I.\" says Iolo."
+msgstr "\n\n\"Certamente, milord. Forse voi ne capirete più di me\", dice Iolo."
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Strange...\""
+msgstr "\n\n\"Strano...\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"This has a picture on its cover of a gargoyle standing with one foot on the chest of a slain human.\""
+msgstr "\n\n\"Sulla copertina c'è l'immagine di un gargoyle che poggia un piede sul petto di un umano ucciso.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"This is interesting.\""
+msgstr "\n\n\"Interessante.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"It's written in a language I know not.\""
+msgstr "\n\n\"Ed è scritto in una lingua che non conosco.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Take it to Mariah at the Lycaeum, the finest scribe on the great Council of Wizards.\""
+msgstr "\n\n\"Portatelo a Mariah, al Lycaeum: è la migliore scriba del grande Consiglio dei Maghi.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\" She has studied many languages, and perhaps she can decipher this book for thee.\""
+msgstr "\n\n\"Ha studiato molte lingue, e forse potrà decifrarvi questo libro.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"One more thing, Avatar...\""
+msgstr "\n\n\"Un'ultima cosa, Avatar...\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"I noticed that thou didst arrive through a red gateway.\""
+msgstr "\n\n\"Ho visto che vi ha condotto qui un portale rosso.\""
+
+msgctxt "A006_Nystul"
+msgid "\n\n\"Dost thou have the stone that opened the gate?\" "
+msgstr "\n\n\"Avete la pietra che ha aperto il portale?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A006_Nystul|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A006_Nystul|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A006_Nystul"
+msgid "\"From whence could it have come? The gargoyles, perhaps?\""
+msgstr "\"Da dove potrebbe venire? Dai gargoyle, forse?\""
+
+#. risposta a: y
+msgctxt "A006_Nystul"
+msgid "\n\n\"Best ask Lord British about it.\""
+msgstr "\n\n\"Meglio chiederne a Lord British.\""
+
+#. risposta a: y
+msgctxt "A006_Nystul"
+msgid "\n\n\"I believe he has some knowledge of such items.\""
+msgstr "\n\n\"Credo che sappia qualcosa di oggetti simili.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A006_Nystul|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A006_Nystul"
+msgid "\"Such items are quite rare.\""
+msgstr "\"Oggetti simili sono assai rari.\""
+
+#. risposta a: n
+msgctxt "A006_Nystul"
+msgid "\n\n\"Indeed, the only one I have ever seen is that which Lord British himself possesses.\""
+msgstr "\n\n\"Anzi, l'unico che abbia mai visto è quello in possesso di Lord British in persona.\""
+
+#. risposta a: n
+msgctxt "A006_Nystul"
+msgid "\"Hast thou gone to the Lycaeum and shown Mariah the book? 'Tis most important.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+msgstr "\"Avete già portato il libro a Mariah, al Lycaeum? La cosa è della massima importanza.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A008_Tholden|nome"
+msgid "Tholden"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A008_Tholden|aspetto"
+msgid "a preoccupied man holding a ledger under one arm.\n*"
+msgstr "un uomo indaffarato, con un registro sotto il braccio.\n*"
+
+msgctxt "A008_Tholden"
+msgid "\"Records to keep, festivals to plan, I'm so busy... But I can spare you a moment, $G.\""
+msgstr "\"Registri da tenere, feste da organizzare, sono così occupato... Ma un momento per voi lo trovo, $G.\""
+
+msgctxt "A008_Tholden"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A008_Tholden"
+msgid "\"I am Tholden von Bazillius, Chancellor to Lord @British.\"\n*\n\"In my younger days, I was known as 'The @Werecat of the Wine Cellar'...\""
+msgstr "\"Sono Tholden von Bazillius, Cancelliere di Lord @British.\"\n*\n\"In gioventù mi chiamavano 'il @Gatto Mannaro della Cantina'...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "were,cat,wine,cell,youn"
+msgstr "gatt,mann,cant,giov,vino,were,cat,wine,cell,youn"
+
+#. risposta a: were,cat,wine,cell,youn
+msgctxt "A008_Tholden"
+msgid "\"I could tell you stories... But there's no time for that now.\""
+msgstr "\"Ne avrei di storie da raccontarvi... Ma ora non c'è tempo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "lord,brit"
+msgstr "lord,brit"
+
+#. risposta a: lord,brit
+msgctxt "A008_Tholden"
+msgid "\"A fine ruler indeed. 'Tis a pleasure to keep his kingdom running smoothly for him.\""
+msgstr "\"Un ottimo sovrano, invero. Mandare avanti il suo regno senza intoppi è per me un piacere.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A008_Tholden"
+msgid "\"All the little details of governing, all the paperwork falls on my shoulders.\"\n*\n\"Someone must do it, and yet I miss the days when I was a carefree adventurer.\""
+msgstr "\"Tutti i piccoli dettagli del governo, tutte le scartoffie ricadono sulle mie spalle.\"\n*\n\"Qualcuno deve pur farlo, eppure rimpiango i giorni in cui ero un avventuriero spensierato.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "rune,mant,comp"
+msgstr "run,mant,comp"
+
+#. risposta a: rune,mant,comp
+msgctxt "A008_Tholden"
+msgid "\"The rune and mantra of Compassion are in the keeping of the bards at the @Conservatory.\"\n*\n\"I entrusted them with the rune due to their compassionate nature.\"\n*\n\"As for the other runes - they are no longer together, as they were when the @Codex was recovered.\"\n*\n\"Since then, they have become scattered throughout the land. Each was sent to a town near its shrine.\"\n*\n\"If thou dost ask the lords of each of these towns, they should be able to tell thee more.\"\n*\n\"The towns are Moonglow, Jhelom, Yew, Minoc, Trinsic, Skara Brae, and New Magincia.\""
+msgstr "\"La runa e il mantra della Compassione sono custoditi dai bardi del @Conservatorio.\"\n*\n\"Affidai loro la runa per la loro indole compassionevole.\"\n*\n\"Quanto alle altre rune, non sono più riunite come quando fu recuperato il @Codex.\"\n*\n\"Da allora si sono sparse per il paese. Ciascuna fu mandata in una città vicina al suo santuario.\"\n*\n\"Se chiederete ai signori di ciascuna città, sapranno dirvi di più.\"\n*\n\"Le città sono Moonglow, Jhelom, Yew, Minoc, Trinsic, Skara Brae e New Magincia.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "code"
+msgstr "code"
+
+#. risposta a: code
+msgctxt "A008_Tholden"
+msgid "\"'Tis the greatest treasure in all the realm.\""
+msgstr "\"Il più grande tesoro di tutto il reame.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "cons"
+msgstr "cons"
+
+#. risposta a: cons
+msgctxt "A008_Tholden"
+msgid "\"'Twas founded by Lord British.\""
+msgstr "\"Lo fondò Lord British.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A008_Tholden"
+msgid "Tholden goes down on one knee and kisses your hand. "
+msgstr "Tholden si inginocchia e vi bacia la mano. "
+
+#. risposta a: bye
+msgctxt "A008_Tholden"
+msgid "Tholden bows deeply. "
+msgstr "Tholden fa un profondo inchino. "
+
+#. risposta a: bye
+msgctxt "A008_Tholden"
+msgid "\"I hope I have been of assistance, $G.\"\n"
+msgstr "\"Spero di esservi stato d'aiuto, $G.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A008_Tholden|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A008_Tholden"
+msgid "\"I cannot help thee with that.\""
+msgstr "\"Su questo non posso aiutarvi.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A009_Sherry|nome"
+msgid "Sherry"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A009_Sherry|aspetto"
+msgid "a cute little mouse."
+msgstr "una graziosa topolina."
+
+msgctxt "A009_Sherry"
+msgid "\n"
+msgstr ""
+
+msgctxt "A009_Sherry"
+msgid "\"Squeak, squeak, @squeak!\""
+msgstr "\"Squit, squit, @squit!\""
+
+msgctxt "A009_Sherry"
+msgid "\n\n\"Talking to a mouse?\" says Dupre."
+msgstr "\n\n\"Parlate con un topo?\" dice Dupre."
+
+msgctxt "A009_Sherry"
+msgid "\n\n\"Methinks you're starting to imagine things...\""
+msgstr "\n\n\"Mi sa che cominciate a immaginarvi le cose...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "sque"
+msgstr "squi,sque"
+
+#. risposta a: sque
+msgctxt "A009_Sherry"
+msgid "\"Squeak @squirk?\""
+msgstr "\"Squit @zirp?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "squi,nitt,fibl"
+msgstr "zirp,nitt,fibl,squi"
+
+#. risposta a: squi,nitt,fibl
+msgctxt "A009_Sherry"
+msgid "\"Squeeeeek!\""
+msgstr "\"Squiiiiit!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "cat,meow,boo"
+msgstr "gatt,miao,miag,buh,cat,meow,boo"
+
+#. risposta a: cat,meow,boo
+msgctxt "A009_Sherry"
+msgid "\"Eeeek!\""
+msgstr "\"Iiiiik!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A009_Sherry"
+msgid "\"I am Lord @British's friend, @Sherry.\""
+msgstr "\"Sono @Sherry, l'amica di Lord @British.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "lord,brit"
+msgstr "lord,brit"
+
+#. risposta a: lord,brit
+msgctxt "A009_Sherry"
+msgid "\"He reads me bedtime @stories every night.\""
+msgstr "\"Ogni sera mi legge le @storie della buonanotte.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "bed,stor,nigh"
+msgstr "stor,fiab,lett,nott,buon,bed,nigh"
+
+#. risposta a: bed,stor,nigh
+msgctxt "A009_Sherry"
+msgid "\"He knows the one about @Hubert the Lion by Heart!\""
+msgstr "\"Sa a memoria quella di @Uberto il Leone!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "hube,lion"
+msgstr "uber,leon,hube,lion"
+
+#. risposta a: hube,lion
+msgctxt "A009_Sherry"
+msgid "\"That's my favorite story.\""
+msgstr "\"La mia storia preferita!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "sher"
+msgstr "sher"
+
+#. risposta a: sher
+msgctxt "A009_Sherry"
+msgid "\"Pleased to meet you!\""
+msgstr "\"Piacere di conoscervi!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "help,rune,mous,hole,join"
+msgstr "aiut,run,topo,tana,buco,unis,segu,help,mous,hole,join"
+
+#. risposta a: help,rune,mous,hole,join
+msgctxt "A009_Sherry"
+msgid "\"Give me some @cheese and ask me again.\""
+msgstr "\"Datemi un po' di @formaggio e richiedetemelo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "kerc,bles,gesh,snee,dust"
+msgstr "etci,salu,star,polv,kerc,bles,gesh,snee,dust"
+
+#. risposta a: kerc,bles,gesh,snee,dust
+msgctxt "A009_Sherry"
+msgid "\"I wish people would clean up under their beds and cabinets...\""
+msgstr "\"Vorrei che la gente pulisse sotto i letti e gli armadi...\""
+
+#. risposta a: kerc,bles,gesh,snee,dust
+msgctxt "A009_Sherry"
+msgid "\n\n\"Dust mice are no friends of mine!\""
+msgstr "\n\n\"I topi di polvere non sono amici miei!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "chee"
+msgstr "form,chee"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A009_Sherry"
+msgid "\"Nitters @fiblik.\""
+msgstr "\"Nitters @fiblik.\""
+
+#. risposta a: bye
+msgctxt "A009_Sherry"
+msgid "\"Come visit me again soon!\""
+msgstr "\"Tornate presto a trovarmi!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "\"Kerchew!\""
+msgstr "\"Etciù!\""
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "The mouse wiggles its whiskers at you."
+msgstr "La topolina muove i baffi verso di voi."
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "\"Do you have any cheese?\" "
+msgstr "\"Avete del formaggio?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A009_Sherry|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\"Oh, that's too bad.\""
+msgstr "\"Oh, che peccato.\""
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\n\"I don't smell any cheese!\""
+msgstr "\n\"Non sento odore di formaggio!\""
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\n\"Can I have some?\" "
+msgstr "\n\"Me ne date un po'?\" "
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\"Well, you're no fun.\""
+msgstr "\"Uffa, che guastafeste.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"Thank you very much!\""
+msgstr "\"Grazie mille!\""
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"I can help you! Do you want me to come with you?\" "
+msgstr "\"Posso aiutarvi! Volete che venga con voi?\" "
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\"Ok.\""
+msgstr "\"D'accordo.\""
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"Great!\"\n"
+msgstr "\"Evviva!\"\n"
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"Boats make me seasick.\""
+msgstr "\"Le barche mi fanno venire il mal di mare.\""
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"With that many people I'd get trampled!\""
+msgstr "\"Con tutta quella gente finirei calpestata!\""
+
+#. risposta a: y
+msgctxt "A009_Sherry"
+msgid "\"Travelling with you is fun! I hope we find some more cheese soon.\""
+msgstr "\"Viaggiare con voi è divertente! Spero che troviamo presto dell'altro formaggio.\""
+
+#. risposta a: lord,brit
+msgctxt "A009_Sherry"
+msgid "\"He used to read me bedtime @stories every night.\""
+msgstr "\"Ogni sera mi leggeva le @storie della buonanotte.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A009_Sherry|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A009_Sherry"
+msgid "\"I can slip through openings that are too small for you to fit through!\""
+msgstr "\"Posso infilarmi in aperture troppo strette per voi!\""
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "\"You're funny!\""
+msgstr "\"Mi fate ridere!\""
+
+#. risposta a: *
+msgctxt "A009_Sherry"
+msgid "\"Oh, goodbye. Does this mean you want me to go home now?\" "
+msgstr "\"Oh, arrivederci. Vuol dire che volete che torni a casa, adesso?\" "
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\"Okay.\"\n"
+msgstr "\"Va bene.\"\n"
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\"I'm not leaving until we get out of this thing!\""
+msgstr "\"Non me ne vado finché non usciamo da questo coso!\""
+
+#. risposta a: n
+msgctxt "A009_Sherry"
+msgid "\n\"All right. Now I can hear my bedtime stories again!\"\n*\n\"I'll leave my stuff with you in case you need it.\"\n"
+msgstr "\n\"D'accordo. Così potrò di nuovo ascoltare le mie storie della buonanotte!\"\n*\n\"Vi lascio la mia roba, nel caso vi serva.\"\n"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A010_Chuckles|nome"
+msgid "Chuckles"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A010_Chuckles|aspetto"
+msgid "a carefree fellow in a ludicrous costume.\n*"
+msgstr "un tipo spensierato in un costume ridicolo.\n*"
+
+msgctxt "A010_Chuckles"
+msgid "\"Ho eyo he hum, I've got a @clue! It's important, and just for you!\""
+msgstr "\"Ehi oh, trallallà, ho un @indizio qua! Importante è davvero, e a voi toccherà!\""
+
+msgctxt "A010_Chuckles"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A010_Chuckles"
+msgid "\"Why, I'm Chuckles the @jester, of course! You've @heard of me haven't you? Sure you have!\""
+msgstr "\"Ma sono Chuckles il @giullare, è ovvio! Avete @sentito parlare di me, vero? Ma certo che sì!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "hear"
+msgstr "sent,udit,hear"
+
+#. risposta a: hear
+msgctxt "A010_Chuckles"
+msgid "\"You've heard a word? Why that's @absurd!\""
+msgstr "\"Avete sentito dire? Che @assurdo, da morire!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A010_Chuckles"
+msgid "\"To @jape, to jeer, to prance, to frolic! To keep this place unmelancholic!\"\n*\n\"I practice @tomfoolery for Lord @British - or anyone else who passes too close.\""
+msgstr "\"@Burlare, sbeffeggiare, saltellare, folleggiare! Perché qui la malinconia non abbia a regnare!\"\n*\n\"Faccio lo @sciocco per Lord @British, o per chiunque mi passi troppo vicino.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "jape"
+msgstr "burl,jape"
+
+#. risposta a: jape
+msgctxt "A010_Chuckles"
+msgid "\"And @jeer!\""
+msgstr "\"E @sbeffeggiare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "jeer"
+msgstr "sbef,jeer"
+
+#. risposta a: jeer
+msgctxt "A010_Chuckles"
+msgid "\"And @prance! To dance a Corybantic dance!\""
+msgstr "\"E @saltellare! Una danza coribantica da danzare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "pran,danc"
+msgstr "salt,danz,ball,pran,danc"
+
+#. risposta a: pran,danc
+msgctxt "A010_Chuckles"
+msgid "\"Jeer and prance! Prance and @frolic!\""
+msgstr "\"Sbeffeggiare e saltellare! Saltellare e @folleggiare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "frol"
+msgstr "foll,frol"
+
+#. risposta a: frol
+msgctxt "A010_Chuckles"
+msgid "\"I lurch 'round like an @alcoholic!\""
+msgstr "\"E come un @ubriaco barcollare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "tom"
+msgstr "scio,tom"
+
+#. risposta a: tom
+msgctxt "A010_Chuckles"
+msgid "\"'Cause Dick and Harry both called in sick.\""
+msgstr "\"Perché Tizio e Caio si son dati malati.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "lord,brit"
+msgstr "lord,brit"
+
+#. risposta a: lord,brit
+msgctxt "A010_Chuckles"
+msgid "\"Call him Mr. @Nose... But don't tell him I said so!\""
+msgstr "\"Chiamatelo Signor @Naso... Ma non ditegli che ve l'ho detto io!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "mr,nose"
+msgstr "naso,sign,mr,nose"
+
+#. risposta a: mr,nose
+msgctxt "A010_Chuckles"
+msgid "\"Shhh! Don't let him know I told you!\""
+msgstr "\"Sssst! Non fategli sapere che ve l'ho detto!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "clue"
+msgstr "indi,clue"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "hint"
+msgstr "drit,sugg,hint"
+
+#. risposta a: hint
+msgctxt "A010_Chuckles"
+msgid "\"If hints were mints and mints were hints, think what a @world it would be!\""
+msgstr "\"Se le dritte fossero mentine e le mentine fossero dritte, pensate che @mondo sarebbe!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "ques,ches"
+msgstr "impr,forz,cass,ques,ches"
+
+#. risposta a: ques,ches
+msgctxt "A010_Chuckles"
+msgid "\"A quest, a chest, oh what a @jest!\""
+msgstr "\"Un'impresa, un forziere: che @scherzo, che piacere!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "jest"
+msgstr "sche,giul,jest"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "teac,prea"
+msgstr "inse,pred,teac,prea"
+
+#. risposta a: teac,prea
+msgctxt "A010_Chuckles"
+msgid "\"To teach, to preach, what waste of @speech!\""
+msgstr "\"Insegnare, predicare: quanto @fiato da sprecare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "mint,worl,spee,lurc,alco,word,absu,done"
+msgstr "assu,ubri,barc,mond,ment,fiat,paro,fini,mint,worl,spee,lurc,alco,word,absu,done"
+
+#. risposta a: mint,worl,spee,lurc,alco,word,absu,done
+msgctxt "A010_Chuckles"
+msgid "\"I just said @that!\""
+msgstr "\"L'avevo detto io, @appunto!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "that"
+msgstr "appu,that"
+
+#. risposta a: that
+msgctxt "A010_Chuckles"
+msgid "\"You just said '@that!'\""
+msgstr "\"Avete detto '@appunto'!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "nyst"
+msgstr "nyst"
+
+#. risposta a: nyst
+msgctxt "A010_Chuckles"
+msgid "\"Oh, he's no @fun.\""
+msgstr "\"Oh, lui non è per niente @divertente.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "fun"
+msgstr "dive,fun"
+
+#. risposta a: fun
+msgctxt "A010_Chuckles"
+msgid "\"I'll show you fun before I'm @done!\""
+msgstr "\"Vi divertirete, oh sì, prima che @finisca qui!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A010_Chuckles"
+msgid "\"Ho ho, hee hee, thou art funnier than me! To ask a jester of $Z!\""
+msgstr "\"Oh oh, ih ih, fate più ridere voi di me! Chiedere a un giullare di $Z, ma perché?\""
+
+#. risposta a: *
+msgctxt "A010_Chuckles"
+msgid "\"Yes, it's crucial to your @quest. Do you want to know what it is?\" "
+msgstr "\"Sì, è cruciale per la vostra @impresa. Volete sapere cos'è?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A010_Chuckles|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"Perhaps I don't want to tell you!\""
+msgstr "\"Forse non ve lo voglio dire!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A010_Chuckles|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\"Perhaps I'll tell you anyway!\""
+msgstr "\"Forse ve lo dirò lo stesso!\""
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\n\n\"Do you think I will?\" "
+msgstr "\n\n\"Pensate che ve lo dirò?\" "
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"How foolish of you to think so! "
+msgstr "\"Che sciocchezza pensarlo! "
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\"Congratulations! You're exactly right! "
+msgstr "\"Congratulazioni! Avete proprio ragione! "
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "I won't tell you the clue...\"\n"
+msgstr "Non vi dirò l'indizio...\"\n"
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\n\"But I will give you this @hint that may lead you to it...\"\n*\n\"Search the @chest in @Nystul's room.\""
+msgstr "\n\"Però vi darò questa @dritta, che potrà condurvi all'indizio...\"\n*\n\"Frugate nel @forziere nella stanza di @Nystul.\""
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\"Have you heard the one about the nun, the dragon, and the drunken penguin?\" "
+msgstr "\"Conoscete quella della suora, del drago e del pinguino ubriaco?\" "
+
+#. risposta a: n
+msgctxt "A010_Chuckles"
+msgid "\"That's too bad... Neither have I!\""
+msgstr "\"Peccato... Neanch'io!\""
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"Good! Maybe you can @teach it to me someday!\""
+msgstr "\"Bene! Magari un giorno potrete @insegnarmela!\""
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"I did my best, did I amuse you? If not, I hope I did confuse you.\"\n"
+msgstr "\"Ho dato il meglio, vi ho rallegrato? Se no, spero almeno d'avervi frastornato.\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Did you enjoy my jokes?\" "
+msgstr "\n\"Vi sono piaciute le mie battute?\" "
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Really? I'll just have to try harder, then!\"\n"
+msgstr "\n\"Davvero? Allora dovrò impegnarmi di più!\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Why is Dupre like a horseshoe?\"\n"
+msgstr "\n\"Perché Dupre è come un ferro di cavallo?\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"It's because they both have the letter 'r'\nin them!\"\n"
+msgstr "\n\"Perché in tutti e due c'è\nla lettera 'r'!\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"You did? Then I'll tell you another one!\"\n"
+msgstr "\"Davvero? Allora ve ne racconto un'altra!\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Riddle me this: Do you know what the goose said to the avatar?\" "
+msgstr "\n\"Indovinate un po': sapete che cosa disse l'oca all'Avatar?\" "
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\"No, no, no, that's not how it works! You're supposed to say you don't, so I can tell you!\"\n"
+msgstr "\"No, no, no, non funziona così! Dovete dire di no, così posso dirvelo io!\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Let's try it again.\"\n*"
+msgstr "\n\"Riproviamo.\"\n*"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"It said 'ankh ankh!'\"\n"
+msgstr "\n\"Disse 'ankh ankh!'\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"What did you think of that one?\"\n"
+msgstr "\n\"Che ne dite di questa?\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Well, who asked you, anyway?\"\n"
+msgstr "\n\"Beh, e chi ve l'ha chiesto?\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Oh, that's right, I did!\"\n"
+msgstr "\n\"Ah già, io!\"\n"
+
+#. risposta a: y
+msgctxt "A010_Chuckles"
+msgid "\n\"Hee hee, ho ho, to spread good cheer I go! Come talk to me again and I'll give you another show!\"\n"
+msgstr "\n\"Ih ih, oh oh, a portare allegria me ne vo! Tornate a parlarmi e un altro spettacolo vi darò!\"\n"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A011_Kenneth|nome"
+msgid "Kenneth"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A011_Kenneth|aspetto"
+msgid "a lively bard with laughter in his eyes.\n*"
+msgstr "un bardo vivace, con il riso negli occhi.\n*"
+
+msgctxt "A011_Kenneth"
+msgid "\"Welcome, $G! I am Sir Kenneth, and I'd gladly play a @song for thee.\""
+msgstr "\"Salute, $G! Sono Sir Kenneth, e suonerei volentieri una @canzone per voi.\""
+
+msgctxt "A011_Kenneth"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A011_Kenneth"
+msgid "\"@Kenneth's my name - don't wear it out.\""
+msgstr "\"Mi chiamo @Kenneth, non consumatemelo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "ken"
+msgstr "ken"
+
+#. risposta a: ken
+msgctxt "A011_Kenneth"
+msgid "\"I asked you not to wear it out! It's the only name I've got.\""
+msgstr "\"Vi avevo chiesto di non consumarmelo! Non ne ho altri, di nomi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "job,teac,lear"
+msgstr "lavo,mest,inse,impa,job,teac,lear"
+
+#. risposta a: job,teac,lear
+msgctxt "A011_Kenneth"
+msgid "\"My @wife and I teach young bards the arts of composition, performance, and improvisation.\"\n*\n\"We also give @concerts on occasion.\""
+msgstr "\"Mia @moglie e io insegniamo ai giovani bardi l'arte della composizione, dell'esecuzione e dell'improvvisazione.\"\n*\n\"Di tanto in tanto teniamo anche dei @concerti.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "perf,impr,compo,conc"
+msgstr "conc,esec,impr,perf"
+
+#. risposta a: perf,impr,compo,conc
+msgctxt "A011_Kenneth"
+msgid "\"Bards must be well versed in such matters.\""
+msgstr "\"Un bardo deve essere ben versato in queste cose.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "wife"
+msgstr "mogl,wife"
+
+#. risposta a: wife
+msgctxt "A011_Kenneth"
+msgid "\"Her name is Nan. Whatever you do, don't say anything to her about @spiders...\""
+msgstr "\"Si chiama Nan. Qualunque cosa facciate, non parlatele di @ragni...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "nan,spid"
+msgstr "ragn,nan,spid"
+
+#. risposta a: nan,spid
+msgctxt "A011_Kenneth"
+msgid "\"She has quite an @imagination. Sometimes she lets it carry her away.\""
+msgstr "\"Ha una @fantasia piuttosto vivace. A volte se ne lascia trascinare.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "imag"
+msgstr "fant,imma,imag"
+
+#. risposta a: imag
+msgctxt "A011_Kenneth"
+msgid "\"Usually it doesn't give her any trouble.\""
+msgstr "\"Di solito non le dà alcun fastidio.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "comp"
+msgstr "comp"
+
+#. risposta a: comp
+msgctxt "A011_Kenneth"
+msgid "\"Yes, I know of the @Rune and @Mantra of Compassion.\""
+msgstr "\"Sì, conosco la @Runa e il @Mantra della Compassione.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "mant"
+msgstr "mant"
+
+#. risposta a: mant
+msgctxt "A011_Kenneth"
+msgid "\"I've been trying to work the Mantra of Compassion into a song - but I don't know what '@mu' means.\""
+msgstr "\"Sto cercando di mettere in musica il Mantra della Compassione, ma non so che cosa significhi '@mu'.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "mu"
+msgstr "mu"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "rune"
+msgstr "run,rune"
+
+#. risposta a: rune
+msgctxt "A011_Kenneth"
+msgid "\"@Ariana has the rune, and they could hardly have found a sweeter child to give it to.\""
+msgstr "\"La runa ce l'ha @Ariana, e difficilmente avrebbero potuto affidarla a una bambina più dolce.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "aria,swee,chil"
+msgstr "aria,bamb,dolc,swee,chil"
+
+#. risposta a: aria,swee,chil
+msgctxt "A011_Kenneth"
+msgid "\"Once in a great while a student comes along with such a gift for learning that one need but offer a little guidance and step back to watch them learn.\"\n*\n\"To have such students is the most rewarding part of a teacher's job, and Ariana is one such.\""
+msgstr "\"Molto di rado capita un allievo così portato per lo studio che basta offrirgli un po' di guida e farsi da parte a guardarlo imparare.\"\n*\n\"Avere allievi simili è la parte più gratificante del mestiere di maestro, e Ariana è una di loro.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "song,music"
+msgstr "canz,suon,melo,song,music"
+
+#. risposta a: song,music
+msgctxt "A011_Kenneth"
+msgid "Kenneth plays a delightful little melody for you."
+msgstr "Kenneth suona per voi una deliziosa melodia."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A011_Kenneth"
+msgid "\"Until we meet again.\"\n"
+msgstr "\"Fino al nostro prossimo incontro.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A011_Kenneth"
+msgid "\"I like the confused look on your face too much to ruin it by telling you.\""
+msgstr "\"Mi piace troppo la vostra faccia confusa per rovinarla spiegandovelo.\""
+
+#. risposta a: *
+msgctxt "A011_Kenneth"
+msgid "\"Dost thou know what it means?\" "
+msgstr "\"Voi sapete che cosa significa?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A011_Kenneth|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A011_Kenneth"
+msgid "\"Nobody I know does either.\""
+msgstr "\"Non lo sa nessuno di quelli che conosco.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A011_Kenneth|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A011_Kenneth"
+msgid "\"Tell me, what does it mean?\"\n"
+msgstr "\"Ditemi, che cosa significa?\"\n"
+
+#. risposta a: y
+msgctxt "A011_Kenneth"
+msgid "\n\"Hmmmm... No, I don't think that's it.\""
+msgstr "\n\"Hmmmm... No, non credo che sia così.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A012_Nan|nome"
+msgid "Nan"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A012_Nan|aspetto"
+msgid "a nervous young bard.\n*"
+msgstr "una giovane barda dall'aria nervosa.\n*"
+
+msgctxt "A012_Nan"
+msgid "\"I would play for thee, but I'm worried about my lute.\""
+msgstr "\"Suonerei per voi, ma sono in pensiero per il mio liuto.\""
+
+msgctxt "A012_Nan"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A012_Nan"
+msgid "\"I am Lady Nan.\""
+msgstr "\"Sono Lady Nan.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A012_Nan"
+msgid "\"Why, making @music, of course.\""
+msgstr "\"Ma fare @musica, naturalmente.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "musi"
+msgstr "musi"
+
+#. risposta a: musi
+msgctxt "A012_Nan"
+msgid "\"With my @lute.\""
+msgstr "\"Col mio @liuto.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "play,worr,lute,musi"
+msgstr "liut,suon,pens,play,worr,lute,musi"
+
+#. risposta a: play,worr,lute,musi
+msgctxt "A012_Nan"
+msgid "\"Every time I pick up my lute, @spiders crawl out of it.\"\n*\n\"There must be hundreds of them nesting in there!\""
+msgstr "\"Ogni volta che prendo in mano il liuto, ne escono strisciando dei @ragni.\"\n*\n\"Devono essercene centinaia, annidati là dentro!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "spid,nest,craw,hund"
+msgstr "ragn,nido,anni,cent,stri,spid,nest,craw,hund"
+
+#. risposta a: spid,nest,craw,hund
+msgctxt "A012_Nan"
+msgid "\"I hate spiders! They're creepy, ugly, disgusting things! Why won't they leave me alone?\""
+msgstr "\"Odio i ragni! Sono bestiacce viscide, brutte e disgustose! Perché non mi lasciano in pace?\""
+
+#. risposta a: spid,nest,craw,hund
+msgctxt "A012_Nan"
+msgid "\n\nIolo says to her, \"Now, now, my dear. Have you forgotten about the @gloves I gave you?\""
+msgstr "\n\nIolo le dice: \"Su, su, mia cara. Ti sei scordata dei @guanti che ti ho regalato?\""
+
+#. risposta a: spid,nest,craw,hund
+msgctxt "A012_Nan"
+msgid "\n\n\"Oh, yes. Perhaps if I wore those I could play...\""
+msgstr "\n\n\"Oh, già. Forse, se li indossassi, riuscirei a suonare...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "glov"
+msgstr "guan,glov"
+
+#. risposta a: glov
+msgctxt "A012_Nan"
+msgid "\"Iolo gave them to me for my birthday.\""
+msgstr "\"Me li ha regalati Iolo per il mio compleanno.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "comp"
+msgstr "comp"
+
+#. risposta a: comp
+msgctxt "A012_Nan"
+msgid "\"Yes, I know of the @Rune and @Mantra of Compassion.\""
+msgstr "\"Sì, conosco la @Runa e il @Mantra della Compassione.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "mant"
+msgstr "mant"
+
+#. risposta a: mant
+msgctxt "A012_Nan"
+msgid "\"The Mantra of Compassion is 'mu.' Is that a spider on your shoulder?\"\n*\n\"No, 'tis just a trick of the light.\""
+msgstr "\"Il Mantra della Compassione è 'mu'. Quello sulla vostra spalla è un ragno?\"\n*\n\"No, è solo un gioco di luce.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "rune"
+msgstr "run,rune"
+
+#. risposta a: rune
+msgctxt "A012_Nan"
+msgid "\"'Twas given to our most promising student, young @Ariana.\""
+msgstr "\"Fu affidata alla nostra allieva più promettente, la giovane @Ariana.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "aria"
+msgstr "aria"
+
+#. risposta a: aria
+msgctxt "A012_Nan"
+msgid "\"She's very talented. She'll go far, if the spiders don't get her...\""
+msgstr "\"Ha molto talento. Farà strada, se i ragni non se la mangiano...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A012_Nan"
+msgid "\"Fare thee well, and watch thy step! The spiders are lurking everywhere.\"\n"
+msgstr "\"Addio, e guardate dove mettete i piedi! I ragni sono in agguato dappertutto.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A012_Nan|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A012_Nan"
+msgid "\"I cannot help thee with that.\""
+msgstr "\"Su questo non posso aiutarvi.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A013_Ariana|nome"
+msgid "Ariana"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A013_Ariana|aspetto"
+msgid "a cute little girl with short hair.\n*"
+msgstr "una graziosa bambina dai capelli corti.\n*"
+
+msgctxt "A013_Ariana"
+msgid "\"My parents told me never to talk to strangers. What's your name?\"\n"
+msgstr "\"I miei genitori mi hanno detto di non parlare mai con gli sconosciuti. Come vi chiamate?\"\n"
+
+msgctxt "A013_Ariana"
+msgid "\n\"Ok. Now I can talk to you!\""
+msgstr "\n\"Va bene. Adesso posso parlarvi!\""
+
+msgctxt "A013_Ariana"
+msgid "\"Oh, hello again.\""
+msgstr "\"Oh, siete di nuovo voi! Salve.\""
+
+msgctxt "A013_Ariana"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A013_Ariana"
+msgid "She curtsies gracefully. \"Ariana is my name.\""
+msgstr "Fa una graziosa riverenza. \"Mi chiamo Ariana.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A013_Ariana"
+msgid "\"I'm learning to be a @bard. I like to @play the harpsichord best.\""
+msgstr "\"Sto imparando a fare la @barda. Mi piace soprattutto @suonare il clavicembalo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "bard"
+msgstr "bard"
+
+#. risposta a: bard
+msgctxt "A013_Ariana"
+msgid "\"I want to be a bard when I grow up. They have more @fun than anybody!\""
+msgstr "\"Da grande voglio fare la barda. I bardi si @divertono più di tutti!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "comp"
+msgstr "comp"
+
+#. risposta a: comp
+msgctxt "A013_Ariana"
+msgid "\"They taught me all about compassion. They say it's very important for bards.\""
+msgstr "\"Mi hanno insegnato tutto sulla compassione. Dicono che per un bardo è importantissima.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "mant"
+msgstr "mant"
+
+#. risposta a: mant
+msgctxt "A013_Ariana"
+msgid "\"I can't remember it now... And @Kenneth just taught it to me last week...\"\n*\n\"Wait, I know! It's 'mo!'\"\n*\n\"Or maybe it was 'om'... Or 'mu,' or 'um'... It was something like that.\""
+msgstr "\"Adesso non me lo ricordo... Eppure @Kenneth me l'ha insegnato proprio la settimana scorsa...\"\n*\n\"Aspettate, lo so! Fa 'mo'!\"\n*\n\"O forse era 'om'... O 'mu', o 'um'... Era qualcosa del genere.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "rune"
+msgstr "run,rune"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "song,music,play,harp"
+msgstr "suon,canz,musi,clav,song,music,play,harp"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "fun"
+msgstr "dive,fun"
+
+#. risposta a: fun
+msgctxt "A013_Ariana"
+msgid "\"Oh yes, lots of it!\""
+msgstr "\"Oh sì, un sacco!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "ken"
+msgstr "ken"
+
+#. risposta a: ken
+msgctxt "A013_Ariana"
+msgid "\"He's my teacher.\""
+msgstr "\"Lui è il mio maestro.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A013_Ariana"
+msgid "\"See you later.\"\n"
+msgstr "\"A più tardi.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A013_Ariana"
+msgid "\"What do you mean?\""
+msgstr "\"Cosa volete dire?\""
+
+#. risposta a: *
+msgctxt "A013_Ariana"
+msgid "\"I've been studying to be a bard since I was this many.\" She holds up three fingers.\n*\n\"I'd like to play something for you, but I'm not good enough yet.\"\n*\nShe looks away for a moment, then turns back to you, blushing slightly.\n*\n\"Will you come back to hear my music when I am older, if you can?\" "
+msgstr "\"Studio per diventare barda da quando avevo tanti anni così.\" Alza tre dita.\n*\n\"Vorrei suonare qualcosa per voi, ma non sono ancora abbastanza brava.\"\n*\nDistoglie lo sguardo per un momento, poi torna a voltarsi verso di voi, arrossendo appena.\n*\n\"Tornerete a sentire la mia musica quando sarò più grande, se potete?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A013_Ariana|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A013_Ariana"
+msgid "The little girl sniffles, seeming suddenly on the verge of tears.\n\n*\"I'm sorry,\" she says, \"I shouldn't have asked.\" She turns her back, as if ashamed to face you.\n"
+msgstr "La bambina tira su col naso, all'improvviso sull'orlo delle lacrime.\n\n*\"Scusate\", dice, \"non avrei dovuto chiederlo.\" Vi volta le spalle, come se si vergognasse di guardarvi.\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A013_Ariana|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "The little girl's face breaks out into a smile bright enough to light up the whole room.\n*\n\"Really? I would like that very much.\""
+msgstr "Il viso della bambina si apre in un sorriso così radioso da illuminare tutta la stanza.\n*\n\"Davvero? Mi farebbe tanto piacere.\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"I already gave it to you, silly. I hope you can figure out how to use it.\""
+msgstr "\"Ma ve l'ho già data, che smemoratezza! Spero che riusciate a capire come usarla.\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"I have the Rune of Compassion. Isn't it pretty?\" She reaches into her pocket and takes it out to show you.*\n\n\"Do you need it for something?\" "
+msgstr "\"Ho la Runa della Compassione. Non è bella?\" Infila la mano in tasca e la tira fuori per mostrarvela.*\n\n\"Vi serve per qualcosa?\" "
+
+#. risposta a: n
+msgctxt "A013_Ariana"
+msgid "\"Ok.\""
+msgstr "\"Va bene.\""
+
+#. risposta a: n
+msgctxt "A013_Ariana"
+msgid "\n\"Are you on an important quest?\" "
+msgstr "\n\"State compiendo un'impresa importante?\" "
+
+#. risposta a: n
+msgctxt "A013_Ariana"
+msgid "\"I'd best hold onto it then. I was told to look after it carefully.\""
+msgstr "\"Allora è meglio che la tenga io. Mi hanno detto di custodirla con cura.\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"I'm not supposed to let anyone else have it. But if you truly need it...\"\n*\n\"I don't know what I should do.\"\n*\n\"I know! My parents run the Blue Boar Tavern. Go ask them if you can borrow the rune.\"\n*\n\"If they say 'tis okay, I'll give it to you.\""
+msgstr "\"Non dovrei darla a nessuno. Ma se vi serve davvero...\"\n*\n\"Non so cosa dovrei fare.\"\n*\n\"Ho trovato! I miei genitori gestiscono la Taverna del Cinghiale Blu. Andate a chiedere a loro se potete prendere in prestito la runa.\"\n*\n\"Se dicono che va bene, ve la darò.\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"Hi! Did you get permission from my parents to borrow the rune?\""
+msgstr "\"Eccovi! Avete avuto il permesso dai miei genitori per prendere in prestito la runa?\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"Oh, you're carrying too much right now. You'd better come back for it later.\""
+msgstr "\"Oh, adesso portate troppe cose. Fareste meglio a tornare a prenderla più tardi.\""
+
+#. risposta a: y
+msgctxt "A013_Ariana"
+msgid "\"Then here you are.\" She hands you the rune. \"I wish you the best of luck on your quest.\""
+msgstr "\"Allora eccola.\" Vi porge la runa. \"Vi auguro tanta fortuna per la vostra impresa.\""
+
+#. risposta a: n
+msgctxt "A013_Ariana"
+msgid "\"Well, if you get their permission later, let me know.\""
+msgstr "\"Beh, se più tardi avrete il loro permesso, fatemelo sapere.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A014_Matt|nome"
+msgid "Matt"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A014_Matt|aspetto"
+msgid "a gaunt fellow, with eyes that take in everything and reveal nothing.\n"
+msgstr "un tipo scarno, con occhi che osservano tutto e non rivelano nulla.\n"
+
+msgctxt "A014_Matt"
+msgid "When you address him, the man replies with gestures that appear to be some kind of sign language.\n*\nWhen he sees that you can't understand him, he shrugs his shoulders and returns to his duties."
+msgstr "Quando gli rivolgete la parola, l'uomo risponde con gesti che sembrano una specie di linguaggio dei segni.\n*\nQuando vede che non lo capite, alza le spalle e torna alle sue faccende."
+
+msgctxt "A014_Matt"
+msgid "\n\nDupre puts his hand on your shoulder and whispers\n*\n\"Matt here had a most unfortunate accident as a child, and it left him deaf and dumb.\n*\nI'd suggest you ask his wife instead, $P.\""
+msgstr "\n\nDupre vi posa una mano sulla spalla e sussurra\n*\n\"Il nostro Matt ha avuto un bruttissimo incidente da bambino, che lo ha lasciato sordomuto.\n*\nVi suggerirei di chiedere piuttosto a sua moglie, $P.\""
+
+msgctxt "A014_Matt"
+msgid "\n"
+msgstr ""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A015_Anya|nome"
+msgid "Anya"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A015_Anya|aspetto"
+msgid "a buxom woman who looks hard working, yet contented."
+msgstr "una donna formosa, dall'aria laboriosa ma serena."
+
+msgctxt "A015_Anya"
+msgid "\n"
+msgstr ""
+
+msgctxt "A015_Anya"
+msgid "\"I'm sorry, $G, but I've just an hour to myself today.\""
+msgstr "\"Mi dispiace, $G, ma oggi ho giusto un'ora tutta per me.\""
+
+msgctxt "A015_Anya"
+msgid "\n\n\"I'll gladly talk with thee later.\"\n"
+msgstr "\n\n\"Parlerò volentieri con voi più tardi.\"\n"
+
+msgctxt "A015_Anya"
+msgid "\"Good $T, $G, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?\""
+msgstr "\"Salute a voi, $G: vi do il benvenuto alla Taverna del Cinghiale Blu. Siete qui per @affari o per @piacere?\""
+
+msgctxt "A015_Anya"
+msgid "\"Anything else I can do for thee?\""
+msgstr "\"Posso fare altro per voi?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A015_Anya"
+msgid "\"I am Anya.\""
+msgstr "\"Sono Anya.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "gyps"
+msgstr "zing,gyps"
+
+#. risposta a: gyps
+msgctxt "A015_Anya"
+msgid "\"They pass by Britain occasionally. I believe they travel on the King's @Way.\""
+msgstr "\"Passano da Britain di tanto in tanto. Credo che viaggino lungo la @Via del Re.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "king,way"
+msgstr "via,stra,king,way"
+
+#. risposta a: king,way
+msgctxt "A015_Anya"
+msgid "\"The King's Way is the oldest road in Britain.\""
+msgstr "\"La Via del Re è la strada più antica di Britain.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "job,work"
+msgstr "lavo,mest,job,work"
+
+#. risposta a: job,work
+msgctxt "A015_Anya"
+msgid "\"I run this tavern to support my @family. The hours are long, but my husband offers what help he can.\""
+msgstr "\"Gestisco questa taverna per mantenere la mia @famiglia. Le ore sono lunghe, ma mio marito mi aiuta come può.\""
+
+#. risposta a: job,work
+msgctxt "A015_Anya"
+msgid "\n\n\"We make enough to pay for my daughter's schooling, so 'tis all worthwhile.\""
+msgstr "\n\n\"Guadagniamo abbastanza da pagare gli studi di mia figlia, perciò ne vale la pena.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "fami,supp"
+msgstr "fami,supp"
+
+#. risposta a: fami,supp
+msgctxt "A015_Anya"
+msgid "\"My husband @Matt, and my daughter @Ariana.\""
+msgstr "\"Mio marito @Matt e mia figlia @Ariana.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "husb,matt"
+msgstr "mari,matt,husb"
+
+#. risposta a: husb,matt
+msgctxt "A015_Anya"
+msgid "\"He had an accident as a child which left him deaf and dumb, but I love him all the same.\""
+msgstr "\"Da bambino ebbe un incidente che lo lasciò sordomuto, ma io lo amo lo stesso.\""
+
+#. risposta a: husb,matt
+msgctxt "A015_Anya"
+msgid "\n\n\"I only @wish he could hear our daughter play, just once.\""
+msgstr "\n\n\"Il mio unico @desiderio è che possa sentire nostra figlia suonare, anche una volta sola.\""
+
+#. risposta a: husb,matt
+msgctxt "A015_Anya"
+msgid "\n\n\"But 'twill ne'er come to pass. He lives in a world of eternal silence.\""
+msgstr "\n\n\"Ma non accadrà mai. Vive in un mondo di eterno silenzio.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "acci,deaf,dumb,wish,sile"
+msgstr "inci,sord,muto,desi,sile,acci,deaf,dumb,wish"
+
+#. risposta a: acci,deaf,dumb,wish,sile
+msgctxt "A015_Anya"
+msgid "Her face brightens suddenly. \"You have the look of one who practices the art of magic.\""
+msgstr "D'improvviso il suo viso si illumina. \"Avete l'aspetto di chi pratica l'arte della magia.\""
+
+#. risposta a: acci,deaf,dumb,wish,sile
+msgctxt "A015_Anya"
+msgid "\n\n\"Perhaps thou couldst find some spell that might restore my husband's hearing!\""
+msgstr "\n\n\"Forse potreste trovare un incantesimo capace di ridare l'udito a mio marito!\""
+
+#. risposta a: acci,deaf,dumb,wish,sile
+msgctxt "A015_Anya"
+msgid "\n\n\"I know 'tis a lot to ask, but wilt thou try?\" "
+msgstr "\n\n\"So che è molto da chiedere, ma ci proverete?\" "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "daug,aria"
+msgstr "figl,aria,daug"
+
+#. risposta a: daug,aria
+msgctxt "A015_Anya"
+msgid "\"Ariana is the light of my life. Seems she had scarce learned to walk when she first showed a gift for music.\""
+msgstr "\"Ariana è la luce della mia vita. Sapeva appena camminare quando mostrò per la prima volta il suo dono per la musica.\""
+
+#. risposta a: daug,aria
+msgctxt "A015_Anya"
+msgid "\n\n\"She studies now with the @bards at the Conservatory.\""
+msgstr "\n\n\"Ora studia con i @bardi del Conservatorio.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "musi,bard,cons"
+msgstr "musi,bard,cons"
+
+#. risposta a: musi,bard,cons
+msgctxt "A015_Anya"
+msgid "\"Bless their hearts for teaching her well. She'll be no tavern wench when she grows older.\""
+msgstr "\"Siano benedetti per come la istruiscono. Da grande non farà la sguattera di taverna.\""
+
+#. risposta a: musi,bard,cons
+msgctxt "A015_Anya"
+msgid "\n\n\"Perhaps she'll even be court musician to Lord British some day...\""
+msgstr "\n\n\"Magari un giorno diventerà persino musicista di corte di Lord British...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "mant"
+msgstr "mant"
+
+#. risposta a: mant
+msgctxt "A015_Anya"
+msgid "\"Thou shouldst ask my daughter of that. Methinks the bards have taught her of it.\""
+msgstr "\"Dovreste chiederlo a mia figlia. Credo che i bardi gliel'abbiano insegnato.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "rune,comp,perm,borr"
+msgstr "run,comp,perm,pres,borr"
+
+#. risposta a: rune,comp,perm,borr
+msgctxt "A015_Anya"
+msgid "\"I already gave thee my permission to borrow the rune!\""
+msgstr "\"Vi ho già dato il permesso di prendere in prestito la runa!\""
+
+#. risposta a: rune,comp,perm,borr
+msgctxt "A015_Anya"
+msgid "\n\"Do thou be careful not to lose the stone or let any harm befall it. Ariana would never forgive herself.\""
+msgstr "\n\"Badate di non perdere la pietra e che non le accada nulla di male. Ariana non se lo perdonerebbe mai.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "plea"
+msgstr "piac,sval,plea"
+
+#. risposta a: plea
+msgctxt "A015_Anya"
+msgid "\"'Tis good to talk with thee again. Things have been slow around here since the @gypsies left.\""
+msgstr "\"Che piacere parlare di nuovo con voi. Da queste parti le cose vanno a rilento da quando se ne sono andati gli @zingari.\""
+
+#. risposta a: plea
+msgctxt "A015_Anya"
+msgid "\"Good! Perhaps thou might stay and talk with me a while, before I'm back about my work.\""
+msgstr "\"Bene! Forse potreste fermarvi a chiacchierare un po' con me, prima che torni al lavoro.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "cake"
+msgstr "tort,cake"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "mead"
+msgstr "idro,mead"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "ale"
+msgstr "birr,ale"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "wine"
+msgstr "vino,wine"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "rati"
+msgstr "razi,rati"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A015_Anya"
+msgid "\"Come back any time.\"\n"
+msgstr "\"Tornate quando volete.\"\n"
+
+#. risposta a: bye
+msgctxt "A015_Anya"
+msgid "\"Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve...\""
+msgstr "\"Beh, è ora che torni al lavoro. Piatti da lavare, cibo da cucinare, bevande da servire...\""
+
+#. risposta a: bye
+msgctxt "A015_Anya"
+msgid "\n\n\"I thank thee for stopping by to brighten my day with thy conversation. Do thou come again.\"\n"
+msgstr "\n\n\"Grazie di avermi rallegrato la giornata con la vostra conversazione. Tornate a trovarmi.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "y,buy,sell,busi"
+msgstr "si,affa,acqu,bere,beve,mang,y,buy,sell,busi"
+
+#. risposta a: y,buy,sell,busi
+msgctxt "A015_Anya"
+msgid "\"Wouldst thou like @ale, @mead, @wine, @rations, or perhaps a @cake?\""
+msgstr "\"Posso offrirvi @birra, @idromele, @vino, @razioni o magari una @torta?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\"I cannot help thee with that.\""
+msgstr "\"Su questo non posso aiutarvi.\""
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\"Ah, twas the proudest moment of my life when they awarded my dear little Ariana the Rune of Compassion.\""
+msgstr "\"Ah, fu il giorno più fiero della mia vita, quando assegnarono la Runa della Compassione alla mia cara piccola Ariana.\""
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\n\n\"They said she was the most promising student they'd ever had at the Conservatory.\""
+msgstr "\n\n\"Dissero che era l'allieva più promettente che il Conservatorio avesse mai avuto.\""
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\n\n\"I'm sure she would show thee the rune, if thou wouldst care to see it.\""
+msgstr "\n\n\"Di certo ve la mostrerebbe, la runa, se voleste vederla.\""
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\"Thou dost wish to borrow the Rune of Compassion from my daughter?\" She pauses a while in thought."
+msgstr "\"Volete prendere in prestito la Runa della Compassione da mia figlia?\" Resta un po' a riflettere."
+
+#. risposta a: *
+msgctxt "A015_Anya"
+msgid "\n\n\"Very well--thou dost have an honest face. I grant thee my permission.\""
+msgstr "\n\n\"E sia: avete un volto onesto. Vi do il mio permesso.\""
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A015_Anya|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A015_Anya"
+msgid "\"Oh, thank you, $G!\""
+msgstr "\"Oh, grazie, $G!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A015_Anya|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "Her look of hope changes to one of sorrow as she looks down at the floor to hide her embarrassment."
+msgstr "Il suo sguardo pieno di speranza si fa triste, e lei abbassa gli occhi a terra per nascondere l'imbarazzo."
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\n\n\"I'm sorry to have bothered thee,\" she says. \"I'm sure thou hast more important things to do.\""
+msgstr "\n\n\"Scusate il disturbo\", dice. \"Di certo avete cose più importanti da fare.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "#2. $Y\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"Which of you?\" "
+msgstr "\"Chi di voi?\" "
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"That'll be #1 crowns, $Y. Wouldst thou like some?\" "
+msgstr "\"Sono #1 coron/a\\e, $Y. Ne gradite?\" "
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"I'm sorry, but you don't have enough gold.\""
+msgstr "\"Mi dispiace, ma non avete abbastanza oro.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"You don't have room to carry it.\""
+msgstr "\"Non avete posto per portarlo.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"Fine!\" After accepting $Y's gold, $N hands over the purchase."
+msgstr "\"Bene!\" Preso l'oro di $Y, $N consegna quanto acquistato."
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"Enjoy your $1.\""
+msgstr "\"$1 per voi! Alla salute.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "$N asks $Y, \"It'll be 8 gold for the cake. Is that alright?\" "
+msgstr "$N chiede a $Y: \"La torta costa 8 monete d'oro. Va bene?\" "
+
+#. risposta a: y
+msgctxt "A015_Anya"
+msgid "$N gives $Y the cake."
+msgstr "$N dà la torta a $Y."
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"I hope thou dost enjoy it!\""
+msgstr "\"Spero che vi piaccia!\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"My price is 4 gold for each ration. How many do you want, $Y?\" "
+msgstr "\"Chiedo 4 monete d'oro per razione. Quante ne volete, $Y?\" "
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"You haven't any room in your pack.\""
+msgstr "\"Non avete più posto nello zaino.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "$N hands the rations to $Y."
+msgstr "$N consegna le razioni a $Y."
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "She hands $Y #9 mutton ration\\s."
+msgstr "Consegna a $Y #9 razion/e\\i di montone."
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"That's all you can carry.\""
+msgstr "\"Non potete portarne di più.\""
+
+#. risposta a: n
+msgctxt "A015_Anya"
+msgid "\"That's all you can afford.\""
+msgstr "\"Non potete permettervene di più.\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A015_Anya|tabella"
+msgid "Mead"
+msgstr "Idromele"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A015_Anya|tabella"
+msgid "Ale"
+msgstr "Birra"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A015_Anya|tabella"
+msgid "Wine"
+msgstr "Vino"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "A016_Gwenneth|nome"
+msgid "Gwenneth"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "A016_Gwenneth|aspetto"
+msgid "a petite woman with flowing brown hair."
+msgstr "una donna minuta dai lunghi capelli castani."
+
+msgctxt "A016_Gwenneth"
+msgid "\n"
+msgstr ""
+
+msgctxt "A016_Gwenneth"
+msgid "\"Iolo!"
+msgstr "\"Iolo!"
+
+msgctxt "A016_Gwenneth"
+msgid " And thy companions as well!\""
+msgstr " E anche i vostri compagni!\""
+
+msgctxt "A016_Gwenneth"
+msgid "\""
+msgstr ""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"I heard rumors that you were in town!\""
+msgstr "\n\n\"Avevo sentito dire che eravate in città!\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\nIolo greets his former apprentice warmly."
+msgstr "\n\nIolo saluta calorosamente la sua ex apprendista."
+
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"How goes business, Gwenneth?\""
+msgstr "\n\n\"Come vanno gli affari, Gwenneth?\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Very well, very well indeed. Sir Geoffrey himself just placed quite a large order!\""
+msgstr "\n\n\"Bene, benissimo davvero. Sir Geoffrey in persona ha appena fatto un'ordinazione bella grossa!\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Much demand for bows these days, what with the @gargoyles!\""
+msgstr "\n\n\"Gli archi vanno a ruba di questi tempi, con tutti questi @gargoyle!\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\nTurning to you, Gwenneth says, \"And what can I do for Iolo's friend"
+msgstr "\n\nVoltandosi verso di voi, Gwenneth dice: \"Gli amici di Iolo sono amici miei! Che cosa posso fare per voi"
+
+msgctxt "A016_Gwenneth"
+msgid "s"
+msgstr "altri"
+
+msgctxt "A016_Gwenneth"
+msgid " this fine $T?\""
+msgstr " quest'oggi?\""
+
+msgctxt "A016_Gwenneth"
+msgid "\"I recongize thee! Thou art Iolo's friend, $P!\""
+msgstr "\"Vi riconosco! Voi siete $P, di cui Iolo parla sempre!\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"What can I do for thee this fine $T?\""
+msgstr "\n\n\"Che cosa posso fare per voi, quest'oggi?\""
+
+msgctxt "A016_Gwenneth"
+msgid "\"Hello again. What can I do for thee this fine $T?\""
+msgstr "\"Salve di nuovo. Che cosa posso fare per voi, quest'oggi?\""
+
+msgctxt "A016_Gwenneth"
+msgid "\n\"What'll it be next?\""
+msgstr "\n\"E ora che cosa vi serve?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "buy"
+msgstr "comp,acqu,buy"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "sell"
+msgstr "vend,sell"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "A016_Gwenneth"
+msgid "\"What a strange question. I'm Gwenneth, of course.\""
+msgstr "\"Che domanda strana. Sono Gwenneth, naturalmente.\""
+
+#. risposta a: name
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Just ask Iolo!\""
+msgstr "\n\n\"Chiedete pure a Iolo!\""
+
+#. risposta a: name
+msgctxt "A016_Gwenneth"
+msgid "\"But dost thou not know Iolo?\""
+msgstr "\"Ma non conoscete Iolo?\""
+
+#. risposta a: name
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Well, I am his former aprrentice, Gwenneth.\""
+msgstr "\n\n\"Ebbene, io sono la sua ex apprendista, Gwenneth.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "A016_Gwenneth"
+msgid "\"Once was I Iolo's apprentice, but then he decided to retire.\""
+msgstr "\"Un tempo ero l'apprendista di Iolo, ma poi lui decise di ritirarsi.\""
+
+#. risposta a: job
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Now 'tis my shop, and I craft the bows sold here!\""
+msgstr "\n\n\"Ora la bottega è mia, e gli archi che vendo qui li costruisco io!\""
+
+#. risposta a: job
+#. u6-fix: nell'originale una barra rovesciata spuria precedeva le virgolette di apertura
+#, u6-fix
+msgctxt "A016_Gwenneth"
+msgid "\n\n\\\"'Course, 'tis still called @Iolo's Bows, out of respect for the master.\""
+msgstr "\n\n\"Certo, si chiama ancora 'Archi di @Iolo', per rispetto verso il maestro.\""
+
+#. risposta a: job
+msgctxt "A016_Gwenneth"
+msgid "\n\nAt this, Iolo blushes humbly."
+msgstr "\n\nA queste parole, Iolo arrossisce con modestia."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "garg"
+msgstr "garg"
+
+#. risposta a: garg
+msgctxt "A016_Gwenneth"
+msgid "\"I hear from the soldiers that the gargoyles are fierce opponents.\""
+msgstr "\"I soldati dicono che i gargoyle sono avversari feroci.\""
+
+#. risposta a: garg
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Some gargoyles move like the wind itself, and can strike you like lightning bolts!\""
+msgstr "\n\n\"Certi gargoyle si muovono come il vento stesso e vi colpiscono come fulmini!\""
+
+#. risposta a: garg
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"The gargoyles also have a strange and terrible @weapon.\""
+msgstr "\n\n\"I gargoyle hanno anche un'@arma strana e terribile.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "weap"
+msgstr "arma,armi,weap"
+
+#. risposta a: weap
+msgctxt "A016_Gwenneth"
+msgid "\"'Tis called a boomerang, and it is a most bizarre ranged weapon.\""
+msgstr "\"Si chiama boomerang, ed è un'arma da lancio assai bizzarra.\""
+
+#. risposta a: weap
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"It flies out to strike its target, then returns to the hand that threw it!\""
+msgstr "\n\n\"Vola a colpire il bersaglio, poi torna nella mano che l'ha lanciata!\""
+
+#. risposta a: weap
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Against such magic the soldiers chose to arm themselves with good, stout Britannian bows!\""
+msgstr "\n\n\"Contro una simile magia, i soldati hanno scelto di armarsi di buoni, robusti archi britannici!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "iolo"
+msgstr "iolo"
+
+#. risposta a: iolo
+msgctxt "A016_Gwenneth"
+msgid "She smiles. \"I would not wish to speak of Iolo amongst his friends.\""
+msgstr "Sorride. \"Non vorrei parlare di Iolo davanti ai suoi amici.\""
+
+#. risposta a: iolo
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"I might embarass him!\""
+msgstr "\n\n\"Potrei metterlo in imbarazzo!\""
+
+#. risposta a: iolo
+msgctxt "A016_Gwenneth"
+msgid "\"Nay, I really would not wish to speak of my master behind his back.\""
+msgstr "\"No, davvero non vorrei parlare del mio maestro alle sue spalle.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "arro,bolt"
+msgstr "frec,dard,arro,bolt"
+
+#. risposta a: arro,bolt
+msgctxt "A016_Gwenneth"
+msgid "\"Aye, usually do I carry those in stock.\""
+msgstr "\"Sì, di solito ne ho in bottega.\""
+
+#. risposta a: arro,bolt
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"But there has been a shortage of late, because of the @gargoyle war.\""
+msgstr "\n\n\"Ma di recente scarseggiano, per via della guerra coi @gargoyle.\""
+
+#. risposta a: arro,bolt
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Go see Lynn the Fletcher, over to the north.\""
+msgstr "\n\n\"Andate da Lynn, che fabbrica frecce, più a nord.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "lynn"
+msgstr "lynn"
+
+#. risposta a: lynn
+msgctxt "A016_Gwenneth"
+msgid "\"Lynn is a fine fletcher, and usually keeps me supplied with @arrows and @bolts.\""
+msgstr "\"Lynn lavora bene, e di solito mi rifornisce di @frecce e @dardi.\""
+
+#. risposta a: lynn
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"I've none left in stock, though, since the soldiers bought them all.\""
+msgstr "\n\n\"Ma non me ne restano più: i soldati hanno comprato tutto.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "trip"
+msgstr "trip"
+
+#. risposta a: trip
+msgctxt "A016_Gwenneth"
+msgid "\"I fear I had but one triple crossbow for sale.\""
+msgstr "\"Temo di aver avuto una sola balestra tripla da vendere.\""
+
+#. risposta a: trip
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Come back in six months and I may have another.\""
+msgstr "\n\n\"Tornate fra sei mesi e forse ne avrò un'altra.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "A016_Gwenneth"
+msgid "\"Farewell, all of you.\""
+msgstr "\"Addio a tutti voi.\""
+
+#. risposta a: bye
+msgctxt "A016_Gwenneth"
+msgid "\"Farewell to thee!\""
+msgstr "\"Addio a voi!\""
+
+#. risposta a: bye
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Iolo, I'll see thee again soon with thy share of this month's profits!\""
+msgstr "\n\n\"Iolo, verrò presto a trovarvi con la vostra parte dei guadagni di questo mese!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "*"
+msgstr "*"
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\"Beg pardon?\""
+msgstr "\"Prego?\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\"Ah, I see thou art a discerning buyer.\""
+msgstr "\"Ah, vedo che avete occhio per la merce.\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"The triple-crossbow is a marvel to behold.\""
+msgstr "\n\n\"La balestra tripla è una meraviglia a vedersi.\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"This enchanted weapon fires three bolts at once!\""
+msgstr "\n\n\"Quest'arma incantata scaglia tre dardi alla volta!\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Normally, I would not offer it for sale.\""
+msgstr "\n\n\"Di solito non la metterei in vendita.\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"But, because thy cause is important, I will allow thee--and thee only!--to buy it.\""
+msgstr "\n\n\"Ma, poiché la vostra causa è importante, permetterò a voi - e soltanto a voi! - di comprarla.\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"But I fear I must charge 400 gold for it.\""
+msgstr "\n\n\"Temo però di doverla far pagare 400 monete d'oro.\""
+
+#. risposta a: *
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Dost thou wish to buy this weapon?\" "
+msgstr "\n\n\"Volete comprare quest'arma?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "A016_Gwenneth|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\"But thou cannot carry it!\""
+msgstr "\"Ma non potete portarla!\""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\"But thou cannot afford it!\""
+msgstr "\"Ma non potete permettervela!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "A016_Gwenneth|parole"
+msgid "n"
+msgstr "n"
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"It will be here, waiting for thee, if thou hast a need for it.\""
+msgstr "\"Resterà qui ad aspettarvi, se ne avrete bisogno.\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Sorry, none of you has anything I need.\""
+msgstr "\"Spiacente, nessuno di voi ha qualcosa che mi serva.\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Aye, $Y has something of interest...\""
+msgstr "\"Sì, $Y ha qualcosa di interessante...\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "#1) $Y\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Which of you?\" "
+msgstr "\"Chi di voi?\" "
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "#0) "
+msgstr ""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Which item?\" "
+msgstr "\"Quale oggetto?\" "
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Will you take #7 gold for that $0, $Y?\" "
+msgstr "\"$0: vi offro #7 monet/a\\e d'oro, $Y. Accettate?\" "
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Perhaps some other time, then.\""
+msgstr "\"Magari un'altra volta, allora.\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Perhaps something else then?\""
+msgstr "\"Magari qualcos'altro, allora?\""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\"Done!\" $N hands $Y #7 gold pieces and takes the $0."
+msgstr "\"Affare fatto!\" $0 passa di mano: $N dà a $Y #7 monet/a\\e d'oro."
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\"Changed your mind, eh?\""
+msgstr "\"Cambiato idea, eh?\""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "#2) $Y\n"
+msgstr ""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "#0) $0\n"
+msgstr ""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\"That $1 costs #1 gold.\""
+msgstr "\"$1? Costa #1 monet/a\\e d'oro.\""
+
+#. risposta a: y
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"Interested, $Y?\" "
+msgstr "\n\n\"Vi interessa, $Y?\" "
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"But 'twould make thee o'erburdened, $Y!\""
+msgstr "\"Ma sarebbe troppo peso per voi, $Y!\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Excellent!\"\n\nAfter accepting $Y's gold, $N hands over the $1."
+msgstr "\"Eccellente!\"\n\nPreso l'oro di $Y, $N consegna la merce: $1."
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"But thou hast not enough gold, $Y!\""
+msgstr "\"Ma non avete abbastanza oro, $Y!\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"Thou hast not enough gold, $Y.\""
+msgstr "\"Non avete abbastanza oro, $Y.\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\n\nShe winks at Iolo. \"But I think I can trust thee with credit, just this once!\""
+msgstr "\n\nFa l'occhiolino a Iolo. \"Ma credo di potervi fare credito, solo per questa volta!\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\"I'm sorry, $Y, but I cannot offer more credit, even to thee.\""
+msgstr "\"Mi dispiace, $Y, ma non posso farvi altro credito, nemmeno a voi.\""
+
+#. risposta a: n
+msgctxt "A016_Gwenneth"
+msgid "\n\n\"The @gargoyle wars make my wares much in demand!\""
+msgstr "\n\n\"Con la guerra dei @gargoyle la mia merce va a ruba!\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A016_Gwenneth|tabella"
+msgid "Bow"
+msgstr "Arco"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A016_Gwenneth|tabella"
+msgid "Crossbow"
+msgstr "Balestra"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A016_Gwenneth|tabella"
+msgid "Sling"
+msgstr "Fionda"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "A016_Gwenneth|tabella"
+msgid "Magic Bow"
+msgstr "Arco magico"
+

@@ -1,0 +1,41 @@
+{
+ "0": {
+  "missioni": {},
+  "adesso": {},
+  "console": []
+ },
+ "1": {
+  "missioni": {},
+  "adesso": {},
+  "console": []
+ },
+ "2": {
+  "missioni": {
+   "La Colomba di Cove": {
+    "testo": "La Colomba di Cove\n\nsecondaria · Britain e Cove\n\nLazeena, la cantastorie della Taverna del Cinghiale Blu, si fa chiamare la Colomba e viene da Cove. Nelle sue rime canta del suo Artegal, partito per il Santuario della Compassione e mai tornato.\n\n0/3\nDa fare:\nHai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba.\nDa fare:\nA Cove, sentito il nome di Lazeena, il ferito senza nome ha ritrovato per un attimo la memoria: è Artegal, e chiede che la sua Colomba sappia che è vivo.\nDa fare:\nHai portato a Lazeena la notizia che Artegal è vivo, e lei ha cantato una strofa di sollievo.",
+    "completa": false
+   },
+   "Le due sorelle": {
+    "testo": "Le due sorelle\n\nsecondaria · Fra gli zingari\n\nKarina, la giovane figlia di Zoltan, re degli zingari, ama la vita sulla strada ma sente la mancanza della sorella, e chiede a chi incontra se ne ha notizie.\n\n0/3\nDa fare:\nHai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella.\nDa fare:\nPenumbra, la sorella di Karina, ti ha affidato un saluto per lei.\nDa fare:\nHai portato a Karina il saluto di Penumbra.",
+    "completa": false
+   }
+  },
+  "adesso": {
+   "colomba_di_cove": {
+    "testo": "La Colomba di Cove\n\nnon ancora cominciata\n\nProssimo passo: Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba.\n\nAlla Taverna del Cinghiale Blu una cantastorie in rima aspetta qualcuno che non torna.\nLazeena, la cantastorie della Taverna del Cinghiale Blu di Britain, canta in rima: chiedetele il nome e fatevi cantare le sue rime.\nAlla Taverna del Cinghiale Blu, nella parte orientale di Britain (verso 382,402; dalle 10 all'una, poi dorme), chiedete a Lazeena «nome», poi «rima»: canta del suo Artegal, partito per il Santuario della Compassione e mai tornato.\n\nDove:\nA Britain. Da Lazeena, dalle 10 all'una (alle 12 sta a Britain). Sulla Mappa\n\nFonte: mod/converse/A019_Lazeena.u6s:30 (SETF 0); mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/A019_Lazeena.u6s:25, 38 (parole); traduzione/dialoghi.po:4597, 4627 («nome», «rima»); mappa/web/dati/personaggi.json (agenda di Lazeena)",
+    "nuova": true,
+    "chiarisci": false
+   },
+   "due_sorelle": {
+    "testo": "Le due sorelle\n\nnon ancora cominciata\n\nProssimo passo: Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella.\n\nFra gli zingari della Via del Re una ragazza sente la mancanza della sorella.\nKarina, la figlia di Zoltan, viaggia con gli zingari fra Yew, Trinsic e Britain: chiedetele della sorella.\nGli zingari cambiano posto a mezzogiorno, secondo il giorno della settimana: nell'originale stanno a Yew (verso 255,167) dal 2º al 4º giorno, a Trinsic (verso 433,739) dal 4º al 6º giorno e a Britain (verso 382,415) dal 6º al 2º giorno della settimana dopo. Il 1º, l'8, il 15 e il 22 di ogni mese sono il 1º giorno della settimana. Non aspettateli sul posto al mezzogiorno del cambio: nell'originale chi viene da così lontano, se la compagnia è già lì, può non arrivare. In ScummVM, per ora, il giorno non conta: stanno sempre a Britain. Chiedete a Karina «nome», poi «sorella»: si chiama Penumbra, e Karina vi chiede se ne avete notizie. Se dite di sì senza averla mai incontrata, Karina se ne accorge, e il karma scende di 2 ogni volta.\n\nDove:\nDa Karina (alle 12 del 4º giorno della settimana sta a Britain). In ScummVM, per ora, il giorno della settimana non conta. Sulla Mappa\n\nFonte: mod/converse/B035_Karina.u6s:89 (SETF 0); mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); mod/converse/B035_Karina.u6s:21, 43 (parole); traduzione/dialoghi.po:37467, 37517 («nome», «sorella»); mappa/web/dati/personaggi.json (agenda di Karina); mappa/web/assets/comune.js:178-319 (U6.Agenda: la regola dell'originale col giorno della settimana, ScummVM che non lo guarda finché la F6.7 non lo fa seguire, chi viene da lontano che può non arrivare)",
+    "nuova": true,
+    "chiarisci": false
+   }
+  },
+  "console": []
+ },
+ "artigiano_0": {
+  "nome": "Artigiano",
+  "presentazione": "\"Essere un artigiano.\" \"Ma non avere più motivo, ormai, di fabbricare manufatti.\""
+ }
+}

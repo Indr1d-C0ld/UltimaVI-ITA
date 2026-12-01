@@ -1,0 +1,457 @@
+### Catena di Matt, una conversazione dopo l'altra (--salva-mondo)
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   17    [Vedete: a buxom woman who looks hard working, yet contented.]
+   19  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> wish
+   85  Her face brightens suddenly. "You have the look of one who practices the art of magic."
+       
+       "Perhaps thou couldst find some spell that might restore my husband's hearing!"
+       
+       "I know 'tis a lot to ask, but wilt thou try?" 
+
+> y
+  185  "Oh, thank you, milord!"
+  186    SETF Anya (15) bit 1
+  188  "Tiberius the healer hath tended Matt since he was a lad. If any knoweth what might be done, 'tis he."
+       
+       "By day he keepeth his shop north of here, and of an evening he taketh his supper with us."
+
+> wish
+  473  "Thou art still trying for my Matt? Bless thee. Whatever comes of it, I'll not forget thy kindness."
+
+> husb
+   71  "He had an accident as a child which left him deaf and dumb, but I love him all the same."
+       
+       "I only @wish he could hear our daughter play, just once."
+       
+       "But 'twill ne'er come to pass. He lives in a world of eternal silence."
+
+> bye
+  154  "Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve..."
+       
+       "I thank thee for stopping by to brighten my day with thy conversation. Do thou come again."
+  157    SETF Anya (15) bit 0
+  158    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m1.json
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11)
+compagnia 1,2, oro 5000, bit 15:0+1, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a lively bard with laughter in his eyes.]
+   14  "Welcome, milord! I am Sir Kenneth, and I'd gladly play a @song for thee."
+   15    SETF Kenneth (11) bit 0
+
+> matt
+   24  "Matt, Ariana's father? He comes to every concert she gives, and watches her hands as though he could hear them."
+
+> bye
+   79  "Until we meet again."
+   80    [BYE]
+
+In tutto: karma +0; bit Kenneth (11) 0
+mod/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2, oro 5000, bit 15:0+1, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a rotund man in monk's robes.]
+   17  "Greetings, my children. What can I do for thee today?"
+
+> hear
+  429  "So Anya hath asked thee too." Tiberius sighs.
+       
+       "I have tried every spell I know upon him. I can mend wounds, purge poison, even raise the dead; but no spell in all the Compendium giveth back what was lost in childhood."
+       
+       "And yet..." He rubs his chin. "One evening at the tavern, when a troubadour beat his drum, I saw Matt tap his foot in time. What the ear cannot hear, the bones may yet feel."
+       
+       "I am no musician. Ask the bards at the Conservatory: Kenneth knoweth more of music than any man in Britain."
+  436    SETF Anya (15) bit 2
+
+> bye
+   68  "Go in peace, my children."
+   73    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m2.json
+mod/converse/A011_Kenneth.u6s: Kenneth (PNG 11)
+compagnia 1,2, oro 5000, bit 15:0+1+2, karma 75, lavoro 144 (lavora)
+
+   12    [Vedete: a lively bard with laughter in his eyes.]
+   14  "Welcome, milord! I am Sir Kenneth, and I'd gladly play a @song for thee."
+   15    SETF Kenneth (11) bit 0
+
+> deaf
+  102  "Tiberius sent thee? Then here is a bard's secret: music is not only for the ears."
+       
+       "Every note is a trembling: of the string, of the wood, of the very air. Lay thy hand upon a harpsichord while it plays, and thou wilt feel each one."
+       
+       "Let Matt rest his hands upon the case, and the music will run through his fingers."
+       
+       "But mark me: 'tis not my playing he longs for. It must be @Ariana who plays for him."
+  109    SETF Anya (15) bit 3
+
+> bye
+   79  "Until we meet again."
+   80    [BYE]
+
+In tutto: karma +0; bit Kenneth (11) 0, Anya (15) 0+1+2+3
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m3.json
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 11:0,15:0+1+2+3, karma 75, lavoro 146
+
+   28    [Vedete: a cute little girl with short hair.]
+   36  "My parents told me never to talk to strangers. What's your name?"
+
+> name
+   38  "Ok. Now I can talk to you!"
+   39    SETF Ariana (13) bit 0
+  171  Ariana tugs at your sleeve. "Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music."
+       *
+       "But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?"
+       *
+       "Do you really think I can do it?" 
+
+> n
+  184  She looks down at her shoes. "Maybe when I'm bigger."
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +0; bit Ariana (13) 0
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 11:0,15:0+1+2+3, karma 75, lavoro 146
+
+   28    [Vedete: a cute little girl with short hair.]
+   36  "My parents told me never to talk to strangers. What's your name?"
+
+> name
+   38  "Ok. Now I can talk to you!"
+   39    SETF Ariana (13) bit 0
+  171  Ariana tugs at your sleeve. "Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music."
+       *
+       "But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?"
+       *
+       "Do you really think I can do it?" 
+
+> y
+  189  She takes a deep breath and nods, very seriously. "All right. I'll do it."
+  190    SETF Ariana (13) bit 1
+  196  *
+       "Tonight, when I go to help Mama at the tavern, I'll play for Papa. Will you come and listen?"
+
+> papa
+  177  "Don't forget: tonight at the tavern I'm going to play for Papa!"
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +0; bit Ariana (13) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m4.json
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 11:0,13:0+1,15:0+1+2+3, karma 75, lavoro 144 (lavora)
+
+   28    [Vedete: a cute little girl with short hair.]
+   42  "Oh, hello again."
+       
+       "You came! Papa's here. I'm going to play for him now."
+       
+       Ariana takes her father by the hand and leads him to the old harpsichord in the corner. She lays his palms flat upon its wooden case, and sits down to play.
+       
+       She plays 'Stones', the first song every bard learns: slowly at first, then sure and bright.
+       
+       For a long moment Matt's face does not change. Then his fingers tremble against the wood, and his lips part.
+       
+       He closes his eyes. His foot begins to tap, out of time at first, then with every note.
+       
+       When the last note fades, Matt kneels and folds his daughter in his arms. Behind the bar, Anya stands with a tray forgotten in her hands, weeping.
+       
+       Matt looks up at you. He touches his heart, then the harpsichord, then raises his open hand to you: a sign even you can understand.
+  213    SETF Matt (14) bit 1
+  214    SETF Matt (14) bit 0
+  215    karma +5
+  217  Ariana wipes her eyes and grins at you. "He felt it! He felt my music!"
+
+> papa
+  224  "Papa taps my songs on the tables now. Mama says it drives the customers mad, but she's smiling when she says it."
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +5; bit Matt (14) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m5.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 11:0,13:0+1,14:0+1,15:0+1+2+3, karma 80, lavoro 144 (lavora), portata 1
+
+   17    [Vedete: a buxom woman who looks hard working, yet contented.]
+   19  Anya hurries over, wiping her hands on her apron. Her eyes are red, but she is smiling.
+       *
+       "I saw it, milord. Mine own Matt, with his hands on that old harpsichord, and our Ariana playing for him."
+       
+       "Thou didst not find a spell. Thou didst find something better."
+  479    SETF Anya (15) bit 4
+  480    karma +5
+  482  "And I've baked thee a cake." "But thou canst carry no more! Come back for it when thy pack is lighter."
+
+> husb
+  468  "My Matt hath lived in silence since he was a boy. Yet he hath felt our Ariana play, and 'twas thy doing."
+       
+       "Now he taps out her tunes on the tables while I serve. The customers stare. I think him the happiest man in Britain."
+
+> wish
+  468  "My Matt hath lived in silence since he was a boy. Yet he hath felt our Ariana play, and 'twas thy doing."
+       
+       "Now he taps out her tunes on the tables while I serve. The customers stare. I think him the happiest man in Britain."
+
+> bye
+  151  "Come back any time."
+  152    [BYE]
+
+In tutto: karma +5; bit Anya (15) 0+1+2+3+4
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m6.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 11:0,13:0+1,14:0+1,15:0+1+2+3+4, karma 85, lavoro 144 (lavora), portata 2000
+
+   17    [Vedete: a buxom woman who looks hard working, yet contented.]
+   19  "Ah, milord! I've kept thy cake for thee."
+  491    + Avatar riceve 1 torta (131)
+  492    SETF Anya (15) bit 5
+  493  She presses the cake into your hands. "And put away thy gold. Not for this one."
+
+> bye
+  151  "Come back any time."
+  152    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1+2+3+4+5
+inventari: Avatar +1 torta (131)
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/dialoghi/mondi/m7.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, oggetti 1:131, bit 11:0,13:0+1,14:0+1,15:0+1+2+3+4+5, karma 85, lavoro 144 (lavora), portata 2000
+
+   17    [Vedete: a buxom woman who looks hard working, yet contented.]
+   19  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  151  "Come back any time."
+  152    [BYE]
+
+In tutto: karma +0
+mod/converse/A014_Matt.u6s: Matt (PNG 14)
+compagnia 1,2, oro 5000, oggetti 1:131, bit 11:0,13:0+1,14:0+1,15:0+1+2+3+4+5, karma 85, lavoro 144 (lavora), portata 2000
+
+    7    [Vedete: a gaunt fellow, with eyes that take in everything and reveal nothing.]
+   23  Matt's face lights up when he sees you. He drums a few notes of Ariana's song on the table, lays his hand over his heart, and bows his head to you.
+   24    [BYE]
+
+In tutto: karma +0
+### Rune: restituzione dalla borsa (motore originale), riprestito, seconda restituzione senza karma
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, oggetti 2:243 in borsa, bit 13:0+6, karma 75, lavoro 146, motore originale
+
+   28    [Vedete: a cute little girl with short hair.]
+   42  "Oh, hello again."
+
+> rune
+  234  "You still have the rune! Are you done with it now?" 
+
+> y
+  245    - Dupre perde 1 Runa della Compassione (243) (da una borsa)
+  249    + Ariana riceve 1 Runa della Compassione (243)
+  250  She takes the rune in both hands and tucks it carefully back into her pocket. "Thank you for bringing it back. Mama says a borrowed thing should always come home."
+  252    karma +5
+  253    SETF Ariana (13) bit 2
+
+> rune
+  257  "I'm looking after the Rune of Compassion again. Do you need it?" 
+
+> y
+  270    GIVE Runa della Compassione (243) da Ariana a Avatar
+  270    - Ariana perde 1 Runa della Compassione (243)
+  271  "Here. Bring it back when you're done, all right?"
+
+> rune
+  234  "You still have the rune! Are you done with it now?" 
+
+> y
+  245    - Avatar perde 1 Runa della Compassione (243)
+  249    + Ariana riceve 1 Runa della Compassione (243)
+  250  She takes the rune in both hands and tucks it carefully back into her pocket. "Thank you for bringing it back. Mama says a borrowed thing should always come home."
+
+> rune
+  257  "I'm looking after the Rune of Compassion again. Do you need it?" 
+
+> n
+  261  "Okay. I'll keep it safe."
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +5; bit Ariana (13) 0+2+6
+inventari: Dupre -1 Runa della Compassione (243); Ariana +1 Runa della Compassione (243)
+mod/converse/A076_Whitsaber.u6s: Whitsaber (PNG 76)
+compagnia 1,2, oro 5000, oggetti 2:247 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   23    [Vedete: a balding but distinguished man.]
+   26  "Welcome, Avatar!"
+
+> rune
+  175  "Ah, the Rune of Honor! Hast thou finished thy business with it, Avatar?" 
+
+> y
+  186    - Dupre perde 1 Runa dell'Onore (247) (da una borsa)
+  190    + Whitsaber riceve 1 Runa dell'Onore (247)
+  191  He takes the rune with a little bow. "Thou hast done the honorable thing, as I knew thou wouldst!"
+       
+       "It shall stay in my house for now, ready for thee: who knows when the Avatar may need it again?"
+  195    karma +5
+  196    SETF Whitsaber (76) bit 4
+
+> retu
+  200  "The Rune of Honor is safe in my keeping. Dost thou need it again?" 
+
+> y
+  213    GIVE Runa dell'Onore (247) da Whitsaber a Avatar
+  213    - Whitsaber perde 1 Runa dell'Onore (247)
+  214  "Take it, with Trinsic's blessing, and bring it home when thou art done."
+
+> rune
+  175  "Ah, the Rune of Honor! Hast thou finished thy business with it, Avatar?" 
+
+> y
+  186    - Avatar perde 1 Runa dell'Onore (247)
+  190    + Whitsaber riceve 1 Runa dell'Onore (247)
+  191  He takes the rune with a little bow. "Thou hast done the honorable thing, as I knew thou wouldst!"
+       
+       "It shall stay in my house for now, ready for thee: who knows when the Avatar may need it again?"
+
+> bye
+  100  "Good morning, Avatar. Return again when thou hast more time to chat!"
+  102    [BYE]
+
+In tutto: karma +5; bit Whitsaber (76) 4
+inventari: Dupre -1 Runa dell'Onore (247); Whitsaber +1 Runa dell'Onore (247)
+### Casi limite: permesso in sospeso (M8), runa avuta mentendo (R5), zaino pieno
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 13:0+5+7,15:3, karma 75, lavoro 146
+
+   28    [Vedete: a cute little girl with short hair.]
+  148  "Hi! Did you get permission from my parents to borrow the rune?"
+
+> n
+  166  "Well, if you get their permission later, let me know."
+       
+       Ariana tugs at your sleeve. "Master Kenneth told me what you asked him. He says I should play the harpsichord for Papa, with Papa's hands on the wood, so he can feel the music."
+       *
+       "But I'm not good enough yet! What if I make a mistake? What if he doesn't feel anything?"
+       *
+       "Do you really think I can do it?" 
+
+> y
+  189  She takes a deep breath and nods, very seriously. "All right. I'll do it."
+  190    SETF Ariana (13) bit 1
+  196  *
+       "Tonight, when I go to help Mama at the tavern, I'll play for Papa. Will you come and listen?"
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +0; bit Ariana (13) 0+1+5+7
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 13:0+1+5+7,15:3, karma 75, lavoro 144 (lavora)
+
+   28    [Vedete: a cute little girl with short hair.]
+  148  "Hi! Did you get permission from my parents to borrow the rune?"
+
+> y
+  156  "Then here you are." She hands you the rune. "I wish you the best of luck on your quest."
+  158    karma -10
+  160    CLEARF Ariana (13) bit 7
+  161    SETF Ariana (13) bit 6
+  162    GIVE Runa della Compassione (243) da Ariana a Avatar
+  162    - Ariana perde 1 Runa della Compassione (243)
+  171  "You came! Papa's here. I'm going to play for him now."
+       
+       Ariana takes her father by the hand and leads him to the old harpsichord in the corner. She lays his palms flat upon its wooden case, and sits down to play.
+       
+       She plays 'Stones', the first song every bard learns: slowly at first, then sure and bright.
+       
+       For a long moment Matt's face does not change. Then his fingers tremble against the wood, and his lips part.
+       
+       He closes his eyes. His foot begins to tap, out of time at first, then with every note.
+       
+       When the last note fades, Matt kneels and folds his daughter in his arms. Behind the bar, Anya stands with a tray forgotten in her hands, weeping.
+       
+       Matt looks up at you. He touches his heart, then the harpsichord, then raises his open hand to you: a sign even you can understand.
+  213    SETF Matt (14) bit 1
+  214    SETF Matt (14) bit 0
+  215    karma +5
+  217  Ariana wipes her eyes and grins at you. "He felt it! He felt my music!"
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma -5; bit Ariana (13) 0+1+5+6, Matt (14) 0+1
+inventari: Avatar +1 Runa della Compassione (243); Ariana -1 Runa della Compassione (243)
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, oggetti 2:243, bit 13:0+5+6, karma 75, lavoro 146
+
+   28    [Vedete: a cute little girl with short hair.]
+   42  "Oh, hello again."
+
+> rune
+  234  "You still have the rune! Are you done with it now?" 
+
+> y
+  245    - Dupre perde 1 Runa della Compassione (243)
+  249    + Ariana riceve 1 Runa della Compassione (243)
+  250  She takes the rune in both hands and tucks it carefully back into her pocket. "Thank you for bringing it back. Mama says a borrowed thing should always come home."
+  252    karma +5
+  253    SETF Ariana (13) bit 2
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +5; bit Ariana (13) 0+2+5+6
+inventari: Dupre -1 Runa della Compassione (243); Ariana +1 Runa della Compassione (243)
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13)
+compagnia 1,2, oro 5000, bit 13:0+2+6, karma 75, lavoro 146, portata 0
+
+   28    [Vedete: a cute little girl with short hair.]
+   42  "Oh, hello again."
+
+> rune
+  257  "I'm looking after the Rune of Compassion again. Do you need it?" 
+
+> y
+  267  "Oh, you're carrying too much right now. You'd better come back for it later."
+
+> bye
+   92  "See you later."
+   93    [BYE]
+
+In tutto: karma +0
+mod/converse/A076_Whitsaber.u6s: Whitsaber (PNG 76)
+compagnia 1,2, oro 5000, oggetti 76:247, bit 76:0+4, karma 75, lavoro 144 (lavora), portata 0
+
+   23    [Vedete: a balding but distinguished man.]
+   26  "Welcome back, Avatar!"
+
+> rune
+  200  "The Rune of Honor is safe in my keeping. Dost thou need it again?" 
+
+> y
+  210  "Thou art carrying too much, Avatar. Lighten thy load and come back for it."
+
+> bye
+  100  "Good morning, Avatar. Return again when thou hast more time to chat!"
+  102    [BYE]
+
+In tutto: karma +0

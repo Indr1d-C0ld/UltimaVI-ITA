@@ -1,0 +1,106 @@
+{
+ "descrizione": "Correzione dei dialoghi F6.2 (fix-dialoghi), prova ScummVM: come cd_citta1 del collaudo DOS (f62/col-dos/scenari/cd_citta1.json), ma Lenora non offesa (0x01) e Boskin che ha gia' parlato (0x01), cosi' R13 e R14 escono alla prima conversazione",
+ "per": [
+  "F6.2 fix-dialoghi: R12, R13, R14 e subito dopo «runa» (Nomaan anche «tana») in ScummVM"
+ ],
+ "ora": "09:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "flag": {
+  "Aganar": "0x00",
+  "Nomaan": "0x01",
+  "Lenora": "0x01",
+  "Boskin": "0x01",
+  "Conor": "0x00",
+  "Selganor": "0x40"
+ },
+ "png": [
+  {
+   "attore": "Lord British"
+  },
+  {
+   "attore": "Geoffrey"
+  },
+  {
+   "attore": "Nystul"
+  },
+  {
+   "attore": "Chuckles"
+  },
+  {
+   "attore": "Aganar",
+   "vicino": [
+    -2,
+    0
+   ]
+  },
+  {
+   "attore": "Nomaan",
+   "vicino": [
+    2,
+    0
+   ]
+  },
+  {
+   "attore": "Lenora",
+   "vicino": [
+    -2,
+    2
+   ]
+  },
+  {
+   "attore": "Boskin",
+   "vicino": [
+    2,
+    2
+   ]
+  },
+  {
+   "attore": "Conor",
+   "vicino": [
+    -2,
+    4
+   ]
+  }
+ ],
+ "unisci": [
+  "Gwenno"
+ ],
+ "oggetti": [
+  {
+   "obj": 242,
+   "a": "Iolo",
+   "dove": "borsa",
+   "unico": true
+  },
+  {
+   "obj": 244,
+   "a": "Dupre",
+   "dove": "zaino",
+   "unico": true
+  },
+  {
+   "obj": 245,
+   "a": "Avatar",
+   "dove": "zaino",
+   "unico": true
+  },
+  {
+   "obj": 249,
+   "a": "Shamino",
+   "dove": "borsa",
+   "unico": true
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

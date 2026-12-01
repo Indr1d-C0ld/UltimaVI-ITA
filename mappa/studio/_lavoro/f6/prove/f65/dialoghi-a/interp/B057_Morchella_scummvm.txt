@@ -1,0 +1,32 @@
+mod/converse/B057_Morchella.u6s: Morchella (PNG 156) - modificato, 1759 byte di listato
+mondi provati (9, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 4 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 4 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 4 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 4 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 156:7, karma 75, lavoro 144 (lavora); 2 stati
+
+Oggetti e oro tolti
+  riga  106  scudo magico (16) x 1 da Avatar, Dupre
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte shie,y
+
+Oggetti e oro dati
+  riga  113  scudo magico (16) x 1 a Morchella (il PNG)
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte shie,y
+
+GIVE (da chi a chi)
+  riga  115  pezzo di mappa (405): Morchella -> Avatar; Morchella -> Dupre
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte shie,y
+
+Bit di dialogo
+  riga   28  SETF Morchella (156) bit 0
+             tutti i mondi; es. --risposte name
+  riga  114  SETF Morchella (156) bit 7
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte shie,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 108-111  "If I had a Silver Serpent shield, I'd give it to @Caradon."

@@ -1,0 +1,19 @@
+da correggere: B048_Sylaina '\nHow much do you give her? ' '\nQuanto le date? ' -> '\nQuanto oro le date? '
+da correggere: A041_Penumbra '\n\nHow much do you give her? ' '\n\nQuanto le date? ' -> '\n\nQuanto oro le date? '
+--- prima
++++ dopo
+@@ -10643,5 +10643,5 @@
+ msgctxt "A041_Penumbra"
+ msgid "\n\nHow much do you give her? "
+-msgstr "\n\nQuanto le date? "
++msgstr "\n\nQuanto oro le date? "
+ 
+ #. risposta a: y
+@@ -41148,5 +41148,5 @@
+ msgctxt "B048_Sylaina"
+ msgid "\nHow much do you give her? "
+-msgstr "\nQuanto le date? "
++msgstr "\nQuanto oro le date? "
+ 
+ #. risposta a: y
+scritto /data/claude/ultima6/traduzione/dialoghi.po (righe cambiate: 10645, 41150)

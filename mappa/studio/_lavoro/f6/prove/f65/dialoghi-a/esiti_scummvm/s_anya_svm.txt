@@ -1,0 +1,28 @@
+prova: s_anya
+scenario: f65a_anya
+binario_sha1: f23e99d4b769
+tasti: ['t', 'Left', 'Left', 'Return', 'sleep:2', 'avanti:3', 'type:razioni', 'Return', 'sleep:3', 'type:1', 'sleep:3', 'shot:domanda', 'type:12', 'sleep:1', 'shot:risposta', 'Return', 'sleep:2', 'avanti:3', 'type:ciao', 'Return', 'sleep:2', 'avanti:3']
+karma: [81, 81]
+flag_vivo: {1: '00', 2: '00', 15: '01'}
+karma_salvato: 81
+flag_salvati: {1: '0x00', 2: '0x00', 15: '0x01'}
+compagnia_cambia: [[[88, 0, 1], -48], [[129, 0, 1], 12]]
+inventari_salvati: {1: [(129, 0, 12, 0), (43, 0, 0, 0), (87, 0, 0, 0), (74, 0, 0, 0), (88, 0, 52, 0)], 2: [(188, 0, 0, 0), (89, 0, 12, 1), (88, 0, 30, 1), (117, 0, 1, 0), (129, 0, 6, 0), (120, 0, 0, 0), (43, 0, 0, 0), (27, 0, 0, 0), (22, 0, 0, 0), (12, 0, 0, 0), (3, 0, 0, 0)], 15: []}
+autosalvataggio: ultima6.000
+battute:
+  narratore: Vedete una donna formosa, dall'aria laboriosa ma serena.
+  png: "Salute a voi, milord: vi do il benvenuto alla Taverna del Cinghiale Blu. Siete qui per affari o per piacere?"
+  avatar: razioni
+  narratore: 1. Sir Thomas
+  narratore: 2. Dupre
+  narratore: 3. Shamino
+  narratore: 4. Iolo
+  png: "Chi di voi?"
+  avatar: 1
+  png: "Chiedo 4 monete d'oro per razione, Sir Thomas. Quante ne volete?"
+  avatar: 12
+  narratore: Anya consegna le razioni a Sir Thomas.
+  png: "Posso fare altro per voi?"
+  avatar: ciao
+  png: "Beh, è ora che torni al lavoro. Piatti da lavare, cibo da cucinare, bevande da servire..."
+  png: "Grazie di avermi rallegrato la giornata con la vostra conversazione. Tornate a trovarmi."

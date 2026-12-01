@@ -1,0 +1,59 @@
+{
+ "descrizione": "Manrel alle 10 al lavoro, bit 0; Manrel porta la chiave 64/14 e poi la sua 64/12",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): GIVE 64/12 da Manrel (mod/converse/A040_Manrel.u6s:118-127)"
+ ],
+ "note": "La 64/14 (una chiave del castello) e' messa a Manrel prima della sua 64/12. La compagnia a ovest di Manrel, con la formazione che lascia libera la sua casella.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   930,
+   540,
+   0
+  ],
+  "formazione": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    -1
+   ]
+  ]
+ },
+ "bit": {
+  "Manrel": [
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Manrel"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 14,
+   "unico": true,
+   "a": "Manrel",
+   "dove": "zaino"
+  },
+  {
+   "obj": 64,
+   "qualita": 12,
+   "unico": true,
+   "a": "Manrel",
+   "dove": "zaino"
+  }
+ ]
+}

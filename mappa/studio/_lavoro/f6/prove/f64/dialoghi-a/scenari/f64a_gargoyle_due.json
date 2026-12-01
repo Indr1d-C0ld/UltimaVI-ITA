@@ -1,0 +1,47 @@
+{
+ "descrizione": "Troppo tardi? senza la terza statua: come f64a_gargoyle, ma solo i bit 0 di Mondain e Minax",
+ "per": [
+  "F6.4 (PROGETTO_F6.md par. 3.4): con due statue su tre niente chiusura: 'help' ha la risposta originale, 'cont' quella di '*'"
+ ],
+ "note": "Senza il bit 0 di Exodus (191).",
+ "ora": "12:00",
+ "gargoyle": 1,
+ "compagnia": {
+  "pos": [
+   112,
+   138,
+   5
+  ]
+ },
+ "bit": {
+  "189": [
+   0
+  ],
+  "190": [
+   0
+  ]
+ },
+ "flag": {
+  "Artigiano": "0x01"
+ },
+ "png": [
+  {
+   "attore": "Artigiano",
+   "vicino": [
+    0,
+    -2
+   ]
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 76,
+   "a": "Avatar",
+   "dove": "zaino",
+   "unico": true
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

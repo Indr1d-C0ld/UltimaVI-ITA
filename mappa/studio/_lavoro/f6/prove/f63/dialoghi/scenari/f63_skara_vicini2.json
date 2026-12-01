@@ -1,0 +1,51 @@
+{
+ "descrizione": "Skara Brae dopo Quenton (Quenton bit 0 e 5, Michael bit 0 e 5), alle 10 nella piazza, con Gideon e Yorl accanto alla compagnia (per ScummVM: nell'originale Gideon e' nella locanda e Yorl al molo, provati al loro posto con skara_brae_quenton)",
+ "per": [
+  "F6.3 (par. 3.3, lotto R2): Gideon R20 e Yorl R21 con le varianti, gia' conosciuti"
+ ],
+ "note": "Gideon e Yorl gia' conosciuti (0x01), 'vicino' alla compagnia come in f63_skara_vicini.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   85,
+   513,
+   0
+  ]
+ },
+ "flag": {
+  "Gideon": "0x01",
+  "Yorl": "0x01"
+ },
+ "bit": {
+  "Quenton": [
+   0,
+   5
+  ],
+  "Michael": [
+   0,
+   5
+  ]
+ },
+ "png": [
+  {
+   "attore": "Gideon",
+   "vicino": [
+    -2,
+    0
+   ]
+  },
+  {
+   "attore": "Yorl",
+   "vicino": [
+    2,
+    0
+   ]
+  },
+  {
+   "attore": "Trenton"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

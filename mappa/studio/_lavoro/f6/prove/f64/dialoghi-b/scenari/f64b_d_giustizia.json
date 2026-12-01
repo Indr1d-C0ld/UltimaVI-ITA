@@ -1,0 +1,11 @@
+{
+ "descrizione": "F6.4b (D): alle 12 nella sala del trono, accanto alla compagnia Lenora (0x01) e Boskin (0x01, ha gia' parlato); la Runa della Giustizia nello zaino dell'Avatar",
+ "per": ["F6.4 (decisione del 9/10/2026): R13 di Lenora e poi 'liberare' con la variante; R14 di Boskin e poi 'andare' e 'bugia' con le varianti, senza patto, senza karma, senza il bit 1"],
+ "note": "Come f62_citta_a: Lenora e Boskin gia' conosciuti, Boskin col bit 1 spento. La runa 245 unica.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Lenora": "0x01", "Boskin": "0x01"},
+ "png": [{"attore": "Lenora", "vicino": [-2, 0]}, {"attore": "Boskin", "vicino": [2, 0]}],
+ "rune": {"a": "Avatar", "dove": "zaino", "uniche": true, "quali": [245]},
+ "prova": {"schermate": []}
+}

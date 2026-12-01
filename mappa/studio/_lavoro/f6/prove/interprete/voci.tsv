@@ -1,0 +1,470 @@
+png	nome	dialogo	tipo	merce	porta	servizi	prezzo	dettaglio	paga	lavori	mondi	righe	nota
+4	Iolo	A004_Iolo	scambio_oro				5000	colletta	membro	144	base,colletta,flag_altri,flag_propri,oggetti,poco_peso	462,463	
+4	Iolo	A004_Iolo	scambio_oro				5000	per_persona,colletta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	501,540,569	
+15	Anya	A015_Anya	vende	torta			8		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	295,296	
+15	Anya	A015_Anya	vende	idromele			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	226,227	
+15	Anya	A015_Anya	vende	birra			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	226,227	
+15	Anya	A015_Anya	vende	vino			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	226,227	
+15	Anya	A015_Anya	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	411,412	
+16	Gwenneth	A016_Gwenneth	vende	balestra tripla			400		avatar	144	base,flag_altri,oggetti,solo	184,185	
+16	Gwenneth	A016_Gwenneth	vende	arco			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	430,431	
+16	Gwenneth	A016_Gwenneth	vende	balestra			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	430,431	
+16	Gwenneth	A016_Gwenneth	vende	fionda			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	430,431	
+16	Gwenneth	A016_Gwenneth	vende	arco magico			300		membro	144	base,flag_altri,flag_propri,oggetti,solo	430,431	
+16	Gwenneth	A016_Gwenneth	compra		arco		15			144	colletta,flag_altri,flag_propri,oggetti,povero	333,334	
+16	Gwenneth	A016_Gwenneth	compra		balestra		20			144	colletta,flag_altri,flag_propri,oggetti,povero	333,334	
+16	Gwenneth	A016_Gwenneth	compra		fionda		5			144	colletta,flag_altri,flag_propri,oggetti,povero	333,334	
+16	Gwenneth	A016_Gwenneth	compra		arco magico		150			144	colletta,flag_altri,flag_propri,oggetti,povero	333,334	
+17	Peyton	A017_Peyton	servizio			sleep	8	per_persona,colletta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	59,117,126	
+18	Max	A018_Max	vende	pugnale			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	lancia			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	spada			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	spadone			90		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	giubba imbottita			25		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	cotta di maglia			60		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	scudo curvo			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	elmo di ferro			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	armatura di cuoio			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	vende	armatura a piastre			120		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	316,317	
+18	Max	A018_Max	compra		pugnale		5			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		lancia		10			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		spada		25			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		spadone		45			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		giubba imbottita		12			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		cotta di maglia		30			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		scudo curvo		10			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		elmo di ferro		10			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		armatura di cuoio		20			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+18	Max	A018_Max	compra		armatura a piastre		60			144	colletta,flag_altri,flag_propri,oggetti,povero	212,213	
+20	Fyodor	A020_Fyodor	vende	stoffa			20		membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	170,171	
+20	Fyodor	A020_Fyodor	vende	rocchetto di filo			5		membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	170,171	
+20	Fyodor	A020_Fyodor	compra		balla di lana		8			146	colletta,flag_altri,flag_propri,oggetti,povero	284,285	
+22	Efram	A022_Efram	vende	torcia			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	fiasca d'olio			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	gemma			20	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	zaino			10	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	borsa			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	pala			15	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+22	Efram	A022_Efram	vende	barile di polvere			30	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	207,208	
+23	Rufus	A023_Rufus	vende	ferri di cavallo			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	118,119	
+25	Cullen	A025_Cullen	vende	pagnotta			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	166,167,202	a volte piu' merce per lo stesso prezzo (omaggio): [(60, 21), (150, 51)]
+25	Cullen	A025_Cullen	vende	torta			5	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	166,167,202	a volte piu' merce per lo stesso prezzo (omaggio): [(100, 21), (250, 51)]
+25	Cullen	A025_Cullen	vende	panini			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	166,167,202	a volte piu' merce per lo stesso prezzo (omaggio): [(20, 21), (50, 51)]
+25	Cullen	A025_Cullen	compra		sacco di farina		5			144	colletta,flag_altri,flag_propri,oggetti,povero	319,320	
+26	Tiberius	A026_Tiberius	servizio			heal	30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158	
+26	Tiberius	A026_Tiberius	servizio			cure	10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	281	
+26	Tiberius	A026_Tiberius	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	394	
+26	Tiberius	A026_Tiberius	servizio			resurrect	400	colletta	membro	144	colletta	373,382	
+26	Tiberius	A026_Tiberius	gratis			heal	0			144	colletta,povero	181	
+26	Tiberius	A026_Tiberius	gratis			cure	0			144	colletta,povero	304	
+27	Wilbur	A027_Wilbur	servizio			horse	75		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	153	
+28	Arty	A028_Arty	atto	atto di proprietà navale			300	colletta	membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	197,205,261,270	
+28	Arty	A028_Arty	atto	atto di proprietà navale			40	colletta	membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	197,205,261,270	
+29	Lynn	A029_Lynn	vende	freccia			4	al_pezzo,per 12	membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	120,121	
+29	Lynn	A029_Lynn	vende	dardo			3	al_pezzo,per 12	membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	120,121	
+30	Terri	A030_Terri	compra		pepita d'oro		10	al_pezzo		0,144	colletta,flag_altri,flag_propri,oggetti,povero	119,120	
+35	Ephemerides	A035_Ephemerides	vende	sestante			30		membro	0,144	base,colletta,flag_altri,flag_propri,oggetti	257,258	
+35	Ephemerides	A035_Ephemerides	vende	telescopio			40		membro	0,144	base,colletta,flag_altri,flag_propri,oggetti	257,258	
+35	Ephemerides	A035_Ephemerides	vende	sfera di cristallo			50		membro	0,144	base,colletta,flag_altri,flag_propri,oggetti	257,258	
+36	Xiao	A036_Xiao	vende	libro di magia			60		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	407,408	
+36	Xiao	A036_Xiao	vende	perla nera			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	testa d'aglio			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	radice di ginseng			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	radice di mandragora			6	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	fungo di belladonna			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	filo di seta di ragno			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	pizzico di cenere sulfurea			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	326,327	
+36	Xiao	A036_Xiao	vende	incantesimo «Rivela magia» (1° cerchio)			25		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Dissolvi magia» (1° cerchio)			25		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Luce» (1° cerchio)			25		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Infravisione» (2° cerchio)			50		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Ricomparsa» (2° cerchio)			50		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Telecinesi» (2° cerchio)			50		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Sparizione» (2° cerchio)			50		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Dissolvi campo» (3° cerchio)			75		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Grande luce» (3° cerchio)			75		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Sguardo lontano» (3° cerchio)			75		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Animazione» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Campo di fuoco» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Localizzazione» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Dissolvi di massa» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Campo velenoso» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Campo del sonno» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Muta vento» (4° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Campo di energia» (5° cerchio)			125		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Invisibilità» (5° cerchio)			125		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Rivelazione» (5° cerchio)			125		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Vista a raggi X» (5° cerchio)			125		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Clonazione» (6° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Nega magia» (6° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Replica» (6° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Paura» (7° cerchio)			175		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Viaggio nel portale» (7° cerchio)			175		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Occhio del mago» (7° cerchio)			175		membro	144	colletta,flag_altri,flag_propri,oggetti	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Vento di morte» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Eclissi» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Ammaliamento di massa» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Morte di massa» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Melma» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Evocazione demoniaca» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Ferma tempo» (8° cerchio)			200		membro	144	flag_altri	233,234	
+36	Xiao	A036_Xiao	vende	incantesimo «Terremoto» (8° cerchio)			200		membro	144	flag_altri	233,234	
+37	Dargoth	A037_Dargoth	servizio			heal	30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	162	
+37	Dargoth	A037_Dargoth	servizio			cure	10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	269	
+37	Dargoth	A037_Dargoth	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	364	
+37	Dargoth	A037_Dargoth	servizio			resurrect	400	colletta	membro	144	colletta	343,352	
+38	Rob	A038_Rob	vende	formaggio			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	200,201	
+38	Rob	A038_Rob	vende	idromele			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	129,130	
+38	Rob	A038_Rob	vende	birra			7		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	129,130	
+38	Rob	A038_Rob	vende	vino			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	129,130	
+38	Rob	A038_Rob	vende	pagnotta			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	304,305	
+41	Penumbra	A041_Penumbra	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	128	
+41	Penumbra	A041_Penumbra	consulto				5		avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	99	
+41	Penumbra	A041_Penumbra	consulto				5		avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	255	
+44	Nomaan	A044_Nomaan	vende	arco			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	clava			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	balestra			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	pugnale			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	fiasca d'olio			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	lancia			15		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	scudo chiodato			25		membro	144	base,colletta,flag_altri,flag_propri,oggetti	367,368	
+44	Nomaan	A044_Nomaan	vende	freccia			4	al_pezzo,per 12	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	452,453	
+44	Nomaan	A044_Nomaan	vende	dardo			3	al_pezzo,per 12	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	452,453	
+44	Nomaan	A044_Nomaan	compra		arco		15			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		clava		5			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		balestra		20			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		pugnale		5			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		fiasca d'olio		1			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		lancia		7			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+44	Nomaan	A044_Nomaan	compra		scudo chiodato		12			144	colletta,flag_altri,flag_propri,oggetti,povero	267,268	
+47	Heftimus	A047_Heftimus	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	25	
+47	Heftimus	A047_Heftimus	consulto				20		avatar	144	base,flag_altri,flag_propri,oggetti,solo	121	
+47	Heftimus	A047_Heftimus	consulto				10		avatar	144	base,flag_altri,flag_propri,oggetti,solo	113	
+51	Arvin	A051_Arvin	vende	panini			2		membro	137,142	base,colletta,flag_altri,flag_propri,oggetti,solo	202,203	
+51	Arvin	A051_Arvin	vende	idromele			4		membro	137,142	base,colletta,flag_altri,flag_propri,oggetti,solo	133,134	
+51	Arvin	A051_Arvin	vende	birra			3		membro	137,142	base,colletta,flag_altri,flag_propri,oggetti,solo	133,134	
+51	Arvin	A051_Arvin	vende	vino			6		membro	137,142	base,colletta,flag_altri,flag_propri,oggetti,solo	133,134	
+51	Arvin	A051_Arvin	vende	porzione di carne			4	al_pezzo	membro	137,142	base,colletta,flag_altri,flag_propri,oggetti,solo	317,318	
+52	Martin	A052_Martin	servizio			sleep	5	per_persona	avatar	144	base,flag_altri,flag_propri,oggetti,solo	69	
+53	Peer	A053_Peer	atto	atto di proprietà navale			200	colletta	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	172,180,236,245	
+53	Peer	A053_Peer	atto	atto di proprietà navale			30	colletta	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	172,180,236,245	
+54	Ben	A054_Ben	vende	tronco di tasso			5		membro	143	base,colletta,flag_altri,flag_propri,oggetti,solo	183,184	
+55	Le'nard	A055_Le_nard	vende	calzoni					membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	109,110	
+55	Le'nard	A055_Le_nard	vende	tunica					membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	109,110	
+55	Le'nard	A055_Le_nard	vende	abito					membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	109,110	
+55	Le'nard	A055_Le_nard	compra		rocchetto di filo		8			144	colletta,flag_altri,flag_propri,oggetti,povero	200,201	
+56	Andrea	A056_Andrea	vende	costolette			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	299,300	
+56	Andrea	A056_Andrea	vende	idromele			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	231,232	
+56	Andrea	A056_Andrea	vende	birra			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	231,232	
+56	Andrea	A056_Andrea	vende	vino			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	231,232	
+56	Andrea	A056_Andrea	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	401,402	
+57	Utomo	A057_Utomo	vende	clava			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	pugnale			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	lancia			12		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	ascia da lancio			12		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	ascia a due mani			45		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	elmo d'ottone			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	armatura di cuoio			35		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	elmo di cuoio			7		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	cotta ad anelli			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	vende	stivali da palude			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	382,383	
+57	Utomo	A057_Utomo	compra		clava		5			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		pugnale		5			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		lancia		6			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		ascia da lancio		6			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		ascia a due mani		22			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		elmo d'ottone		10			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		armatura di cuoio		17			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		elmo di cuoio		3			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		cotta ad anelli		20			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+57	Utomo	A057_Utomo	compra		stivali da palude		5			144	colletta,flag_altri,flag_propri,oggetti,povero	278,279	
+58	Nicodemus	A058_Nicodemus	vende	libro di magia			45		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	369,370	
+58	Nicodemus	A058_Nicodemus	vende	bastone			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	438,439	
+58	Nicodemus	A058_Nicodemus	vende	ciuffo di muschio sanguigno			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	288,289	
+58	Nicodemus	A058_Nicodemus	vende	testa d'aglio			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	288,289	
+58	Nicodemus	A058_Nicodemus	vende	radice di ginseng			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	288,289	
+58	Nicodemus	A058_Nicodemus	vende	filo di seta di ragno			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	288,289	
+58	Nicodemus	A058_Nicodemus	vende	pizzico di cenere sulfurea			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	288,289	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Rivela trappole» (1° cerchio)			20		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Sonno» (2° cerchio)			40		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Sblocco magico» (2° cerchio)			40		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Disinnesco» (2° cerchio)			40		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Blocco magico» (3° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Sonno di massa» (3° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Protezione» (3° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Scaccia non morti» (3° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Evocazione» (4° cerchio)			80		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Sciame di insetti» (5° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Ammaliamento» (6° cerchio)			120		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Confusione» (6° cerchio)			120		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Protezione di massa» (6° cerchio)			120		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Ragnatela» (6° cerchio)			120		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Incantamento» (7° cerchio)			140		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+58	Nicodemus	A058_Nicodemus	vende	incantesimo «Invisibilità di massa» (7° cerchio)			140		membro	144	colletta,flag_altri,flag_propri,oggetti	206,207	
+65	Tara	A065_Tara	servizio			heal	30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	166	
+65	Tara	A065_Tara	servizio			cure	10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	287	
+65	Tara	A065_Tara	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	396	
+65	Tara	A065_Tara	servizio			resurrect	400	colletta	membro	144	colletta	375,384	
+65	Tara	A065_Tara	gratis			heal	0			144	colletta,povero	189	
+65	Tara	A065_Tara	gratis			cure	0			144	colletta,povero	312	
+68	Michelle	A068_Michelle	vende	cesto			10	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	169,170	
+68	Michelle	A068_Michelle	vende	alveare			15	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	169,170	
+68	Michelle	A068_Michelle	consulto				300	colletta	avatar	144	colletta,flag_altri,flag_propri,oggetti	300,307	
+69	Aaron	A069_Aaron	lavorazione	asse di tasso	tronco di tasso		5		avatar	144	colletta,flag_altri,flag_propri,oggetti	73,74,78	
+70	Dale	A070_Dale	vende	calice			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	203,204	
+70	Dale	A070_Dale	vende	vasetto da miele			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	203,204	
+70	Dale	A070_Dale	vende	specchio			85		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	203,204	
+71	James	A071_James	vende	pugnale			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	mazza			35		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	main gauche			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	stella del mattino			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	spada			35		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	camaglio			15		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	cotta di maglia			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	cotta ad anelli			35		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	corazza a scaglie			70		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	vende	elmo alato			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti	324,325	
+71	James	A071_James	compra		pugnale		5			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		mazza		17			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		main gauche		10			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		stella del mattino		20			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		spada		17			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		camaglio		7			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		cotta di maglia		25			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		cotta ad anelli		17			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		corazza a scaglie		35			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+71	James	A071_James	compra		elmo alato		10			144	colletta,flag_altri,flag_propri,oggetti,povero	224,225	
+72	Trebor	A072_Trebor	atto	atto di proprietà navale			250	colletta	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	175,183,239,248	
+72	Trebor	A072_Trebor	atto	atto di proprietà navale			20	colletta	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	175,183,239,248	
+74	Doris	A074_Doris	servizio			sleep	5	per_persona,colletta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	99,140,149	
+77	Lawrence	A077_Lawrence	vende	grappolo d'uva			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	190,191	
+77	Lawrence	A077_Lawrence	vende	idromele			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	120,121	
+77	Lawrence	A077_Lawrence	vende	birra			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	120,121	
+77	Lawrence	A077_Lawrence	vende	vino			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	120,121	
+77	Lawrence	A077_Lawrence	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	296,297	
+78	Harold	A078_Harold	vende	ferri di cavallo			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	76,77	
+79	Brandon	A079_Brandon	vende	mazza			35		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	main gauche			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	spada			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	ascia a due mani			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	martello a due mani			55		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	spadone			75		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	elmo di ferro			15		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	scudo a mandorla			25		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	armatura magica			350		membro	144	base,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	elmo magico			200		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	vende	armatura a piastre			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	340,341	
+79	Brandon	A079_Brandon	compra		mazza		17			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		main gauche		10			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		spada		20			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		ascia a due mani		25			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		martello a due mani		27			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		spadone		37			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		elmo di ferro		7			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		scudo a mandorla		12			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		armatura magica		175			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+79	Brandon	A079_Brandon	compra		elmo magico		100			144	colletta,flag_altri,flag_propri,oggetti,povero	240,241	
+80	Immanuelle	A080_Immanuelle	servizio			horse	60		membro	143	base,colletta,flag_altri,flag_propri,oggetti,solo	176	
+81	Tobatha	A081_Tobatha	servizio			heal	30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	180	
+81	Tobatha	A081_Tobatha	servizio			cure	10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	299	
+81	Tobatha	A081_Tobatha	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	412	
+81	Tobatha	A081_Tobatha	servizio			resurrect	400	colletta	membro	144	colletta	391,400	
+81	Tobatha	A081_Tobatha	gratis			heal	0			144	colletta,povero	203	
+81	Tobatha	A081_Tobatha	gratis			cure	0			144	colletta,povero	322	
+83	Gideon	A083_Gideon	servizio			sleep	4	per_persona	avatar	144	base,flag_altri,flag_propri,oggetti,solo	282	
+84	Stivius	A084_Stivius	vende	vino			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+84	Stivius	A084_Stivius	vende	vino			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+84	Stivius	A084_Stivius	vende	vino			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+84	Stivius	A084_Stivius	vende	vino			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+84	Stivius	A084_Stivius	vende	vino			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+84	Stivius	A084_Stivius	vende	vino			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	244,245	
+87	Dezana	A087_Dezana	servizio			heal	30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	243	
+87	Dezana	A087_Dezana	servizio			cure	10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	348	
+87	Dezana	A087_Dezana	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	439	
+87	Dezana	A087_Dezana	servizio			resurrect	400	colletta	membro	144	colletta	418,427	
+88	Horance	A088_Horance	vende	libro di magia			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	556,557	
+88	Horance	A088_Horance	vende	perla nera			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	ciuffo di muschio sanguigno			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	radice di mandragora			5	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	fungo di belladonna			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	filo di seta di ragno			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	pizzico di cenere sulfurea			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	471,472	
+88	Horance	A088_Horance	vende	incantesimo «Danno» (1° cerchio)			30		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Freccia magica» (2° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Veleno» (2° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Trappola» (2° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Sblocco magico» (2° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Maledizione» (3° cerchio)			90		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Palla di fuoco» (3° cerchio)			90		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Menomazione» (4° cerchio)			120		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Esplosione» (5° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Fulmine» (5° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Paralisi» (5° cerchio)			150		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Vento di fiamme» (6° cerchio)			180		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Grandinata» (6° cerchio)			180		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Vento velenoso» (6° cerchio)			180		membro	144	colletta,flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Catena di fulmini» (7° cerchio)			210		membro	144	flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Vento di energia» (7° cerchio)			210		membro	144	flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Morte» (7° cerchio)			210		membro	144	flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Maledizione di massa» (7° cerchio)			210		membro	144	flag_altri,flag_propri,oggetti	387,388	
+88	Horance	A088_Horance	vende	incantesimo «Colpo d'ala» (7° cerchio)			210		membro	144	flag_altri,flag_propri,oggetti	387,388	
+95	Charlotte	A095_Charlotte	vende	stoffa			25		membro	144,146	base,colletta,flag_altri,flag_propri,oggetti	252,253	
+95	Charlotte	A095_Charlotte	lavorazione	panno di seta	rocchetto di seta		10		avatar	144,146	flag_altri,flag_propri,oggetti	120,121,125	
+95	Charlotte	A095_Charlotte	compra		balla di lana		10			144,146	colletta,flag_altri,flag_propri,oggetti,povero	196,197	
+96	Dunbar	A096_Dunbar	vende	pesce			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	206,207	
+96	Dunbar	A096_Dunbar	vende	idromele			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	137,138	
+96	Dunbar	A096_Dunbar	vende	birra			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	137,138	
+96	Dunbar	A096_Dunbar	vende	vino			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	137,138	
+96	Dunbar	A096_Dunbar	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	319,320	
+98	Aurendir	A098_Aurendir	vende	balla di lana			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	152,153	
+100	Thindle	B001_Thindle	vende	stoffa			15		membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	148,149	
+100	Thindle	B001_Thindle	compra		rocchetto di filo		6			146	colletta,flag_altri,flag_propri,oggetti,povero	243,244	
+101	Mortude	B002_Mortude	vende	corda			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	123,124	
+102	Marissa	B003_Marissa	vende	tunica			15		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	189,190	
+102	Marissa	B003_Marissa	vende	abito			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	189,190	
+102	Marissa	B003_Marissa	vende	calzoni			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	189,190	
+102	Marissa	B003_Marissa	lavorazione	involucro di seta	panno di seta		75		avatar	144	flag_altri,flag_propri,oggetti	117,118,126	
+102	Marissa	B003_Marissa	compra		stoffa		20			144	colletta,flag_altri,flag_propri,oggetti,povero	285,286	
+103	Arbeth	B004_Arbeth	vende	rocchetto di filo			3		membro	146	base,colletta,flag_altri,flag_propri,oggetti,solo	246,247	
+103	Arbeth	B004_Arbeth	compra		balla di lana		10			146	colletta,flag_altri,flag_propri,oggetti,povero	347,348	
+103	Arbeth	B004_Arbeth	lavorazione	rocchetto di seta	filo di seta di ragno		20		membro	146	colletta,flag_altri,flag_propri,oggetti	191,192,199	
+104	Grison	B005_Grison	vende	sacco di farina			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	132,133	
+104	Grison	B005_Grison	compra		sacco di grano		3			144	colletta,flag_altri,flag_propri,oggetti,povero	226,227	
+105	Dorin	B006_Dorin	vende	balla di lana			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	137,138	
+107	Hendle	B008_Hendle	vende	prosciutto			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+107	Hendle	B008_Hendle	vende	prosciutto			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+107	Hendle	B008_Hendle	vende	porzione di carne			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+107	Hendle	B008_Hendle	vende	carne			6		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+107	Hendle	B008_Hendle	vende	carne			8		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+107	Hendle	B008_Hendle	vende	costolette			9		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	164,165	
+108	Ubermon	B009_Ubermon	vende	secchio di latte			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	135,136	
+108	Ubermon	B009_Ubermon	vende	formaggio			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	135,136	
+109	Timothy	B010_Timothy	servizio			sleep	5	per_persona	avatar	144	base,flag_altri,flag_propri,oggetti,solo	73	
+110	Dr_ Cat	B011_Dr__Cat	vende	secchio di latte			5		membro	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	285,286	
+110	Dr_ Cat	B011_Dr__Cat	vende	idromele			3		membro	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	217,218	
+110	Dr_ Cat	B011_Dr__Cat	vende	birra			2		membro	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	217,218	
+110	Dr_ Cat	B011_Dr__Cat	vende	vino			5		membro	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	217,218	
+110	Dr_ Cat	B011_Dr__Cat	vende	porzione di carne			3	al_pezzo	membro	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	403,404	
+110	Dr_ Cat	B011_Dr__Cat	consulto						avatar	144,147	base,colletta,flag_altri,flag_propri,oggetti,poco_peso,solo	555	prezzi diversi: [1, 2, 3, 5, 10, 20, 50]
+110	Dr_ Cat	B011_Dr__Cat	paga							144,147	base,colletta,flag_altri,oggetti,poco_peso,solo	563	prezzi diversi: [1, 2, 3, 5, 10, 20, 50]
+110	Dr_ Cat	B011_Dr__Cat	compra		libro		200			144,147	colletta,flag_altri,flag_propri,oggetti,povero	618,620	
+112	Elad	B013_Elad	paga				5			0,144	base,colletta,flag_altri,oggetti,povero,solo	160	
+115	Budo	B016_Budo	vende	torcia			5	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 3; a volte piu' merce per lo stesso prezzo (omaggio): [(3, 1), (6, 2), (9, 3)]
+115	Budo	B016_Budo	vende	fiasca d'olio			5	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 3; a volte piu' merce per lo stesso prezzo (omaggio): [(3, 1), (6, 2), (9, 3)]
+115	Budo	B016_Budo	vende	grimaldello			7	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 5; a volte piu' merce per lo stesso prezzo (omaggio): [(5, 1), (10, 2), (15, 3)]
+115	Budo	B016_Budo	vende	gemma			15	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 9; a volte piu' merce per lo stesso prezzo (omaggio): [(9, 1), (18, 2), (27, 3)]
+115	Budo	B016_Budo	vende	zaino			10	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 6; a volte piu' merce per lo stesso prezzo (omaggio): [(6, 1), (12, 2), (18, 3)]
+115	Budo	B016_Budo	vende	borsa			5	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 3; a volte piu' merce per lo stesso prezzo (omaggio): [(3, 1), (6, 2), (9, 3)]
+115	Budo	B016_Budo	vende	pala			20	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 12; a volte piu' merce per lo stesso prezzo (omaggio): [(12, 1), (24, 2), (36, 3)]
+115	Budo	B016_Budo	vende	barile di polvere			40	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	318,319	con un bit del PNG acceso: 24; a volte piu' merce per lo stesso prezzo (omaggio): [(24, 1), (48, 2), (72, 3)]
+118	Shawn	B019_Shawn	vende	prosciutto			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	168,169	
+118	Shawn	B019_Shawn	vende	idromele			5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	115,116	
+118	Shawn	B019_Shawn	vende	birra			3		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	115,116	
+118	Shawn	B019_Shawn	vende	vino			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	115,116	
+118	Shawn	B019_Shawn	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	273,274	
+119	Petroph	B020_Petroph	servizio			sleep	6	per_persona	avatar	144	base,flag_altri,flag_propri,oggetti,solo	59	
+120	Enrik	B021_Enrik	vende	giubba imbottita			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	armatura di cuoio			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	elmo di cuoio			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	clava			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	pugnale			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	main gauche			25		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	fiasca d'olio			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	vende	ascia da lancio			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti	332,333	
+120	Enrik	B021_Enrik	compra		clava		5			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		pugnale		5			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		main gauche		12			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		fiasca d'olio		2			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		ascia da lancio		10			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		giubba imbottita		10			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		armatura di cuoio		20			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+120	Enrik	B021_Enrik	compra		elmo di cuoio		5			144	colletta,flag_altri,flag_propri,oggetti,povero	232,233	
+121	Fentrissa	B022_Fentrissa	atto	atto di proprietà navale			350	colletta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	153,201,206	
+121	Fentrissa	B022_Fentrissa	atto	atto di proprietà navale			25	colletta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	153,201,206	
+126	Sasha	B027_Sasha	servizio			heal	40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	166	
+126	Sasha	B027_Sasha	servizio			cure	15		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	291	
+126	Sasha	B027_Sasha	gratis			heal	0			144	colletta,povero	189	
+126	Sasha	B027_Sasha	gratis			cure	0			144	colletta,povero	316	
+128	Rudyom	B029_Rudyom	vende	libro di magia			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	360,361	
+128	Rudyom	B029_Rudyom	vende	ciuffo di muschio sanguigno			3	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	testa d'aglio			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	radice di ginseng			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	fungo di belladonna			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	filo di seta di ragno			2	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	pizzico di cenere sulfurea			1	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	274,275	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Crea cibo» (1° cerchio)			20		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Spegni» (1° cerchio)			20		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Cura» (1° cerchio)			20		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Accendi» (1° cerchio)			20		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Risveglio di massa» (3° cerchio)			60		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Grande cura» (4° cerchio)			80		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Borseggio» (5° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Seduta spiritica» (5° cerchio)			100		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+128	Rudyom	B029_Rudyom	vende	incantesimo «Resurrezione» (8° cerchio)			160		membro	144	colletta,flag_altri,flag_propri,oggetti	188,189	
+133	Zoltan	B034_Zoltan	consulto				2		avatar	144	base,colletta,flag_propri,oggetti,solo	151	
+133	Zoltan	B034_Zoltan	consulto				10		avatar	144	base,flag_propri,oggetti,solo	168	
+133	Zoltan	B034_Zoltan	consulto					offerta	avatar	144	base,colletta,flag_propri,oggetti,solo	193	
+133	Zoltan	B034_Zoltan	vende	ciuffo di muschio sanguigno			3	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+133	Zoltan	B034_Zoltan	vende	testa d'aglio			2	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+133	Zoltan	B034_Zoltan	vende	radice di ginseng			1	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+133	Zoltan	B034_Zoltan	vende	fungo di belladonna			1	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+133	Zoltan	B034_Zoltan	vende	filo di seta di ragno			2	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+133	Zoltan	B034_Zoltan	vende	pizzico di cenere sulfurea			3	al_pezzo	membro	144	base,colletta,flag_propri,oggetti,solo	269,270	
+134	Karina	B035_Karina	consulto				1		avatar	144	base,colletta,flag_propri,oggetti,solo	114	
+135	Kador	B036_Kador	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	105	
+136	Taynith	B037_Taynith	consulto				6		avatar	144	base,flag_propri,oggetti,solo	129	
+136	Taynith	B037_Taynith	consulto				2		avatar	144	base,colletta,flag_propri,oggetti,solo	113	
+137	Blaine	B038_Blaine	consulto				5		avatar	144	base,colletta,flag_propri,oggetti,solo	79	
+137	Blaine	B038_Blaine	consulto				1		avatar	144	base,colletta,flag_propri,oggetti,solo	62	
+138	Arturos	B039_Arturos	consulto				75		avatar	144	base,flag_altri,flag_propri,oggetti,solo	50	
+138	Arturos	B039_Arturos	consulto				2		avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	100	
+138	Arturos	B039_Arturos	atto	pezzo di mappa					avatar	144	base,flag_altri,flag_propri,oggetti,solo	256,266	
+139	Andreas	B040_Andreas	consulto				25		avatar	144	base,flag_altri,flag_propri,oggetti,solo	211	
+139	Andreas	B040_Andreas	consulto				7		avatar	144	base,flag_altri,flag_propri,oggetti,solo	231	
+139	Andreas	B040_Andreas	consulto				10		avatar	144	base,flag_altri,oggetti,solo	171	
+140	Wanda	B041_Wanda	consulto				15		avatar	144	base,flag_altri,oggetti,solo	152	
+146	Glen	B047_Glen	lavorazione	Urna delle Ceneri	cadavere		15		avatar	144	flag_altri,flag_propri,oggetti	126,127,128	
+148	Stephanie	B049_Stephanie	servizio			heal	25		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	163	
+148	Stephanie	B049_Stephanie	servizio			cure	5		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	290	
+148	Stephanie	B049_Stephanie	gratis			resurrect	0			144	flag_altri,flag_propri,oggetti	408	
+148	Stephanie	B049_Stephanie	servizio			resurrect	350	colletta	membro	144	colletta	387,396	
+148	Stephanie	B049_Stephanie	gratis			heal	0			144	colletta,povero	188	
+148	Stephanie	B049_Stephanie	gratis			cure	0			144	povero	320	
+149	Faren	B050_Faren	vende	vino			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+149	Faren	B050_Faren	vende	vino			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+149	Faren	B050_Faren	vende	vino			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+149	Faren	B050_Faren	vende	vino			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+149	Faren	B050_Faren	vende	vino			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+149	Faren	B050_Faren	vende	vino			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	158,159	
+150	Zeke	B051_Zeke	vende	vasetto di miele			10		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	126,127	
+150	Zeke	B051_Zeke	compra		vasetto da miele		7			144	colletta,flag_altri,flag_propri,oggetti,povero	228,229	
+152	Gherick	B053_Gherick	vende	alabarda			100		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	martello			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	stella del mattino			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	ascia da lancio			15		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	ascia a due mani			50		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	scudo nero			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	pavese			40		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	corazza a scaglie			75		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	collare chiodato			20		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	elmo chiodato			25		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	vende	scudo chiodato			30		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	383,384	
+152	Gherick	B053_Gherick	compra		alabarda		33			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		martello		6			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		stella del mattino		13			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		ascia da lancio		5			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		ascia a due mani		16			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		scudo nero		10			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		pavese		13			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		corazza a scaglie		25			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		collare chiodato		6			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+152	Gherick	B053_Gherick	compra		elmo chiodato		8			144	colletta,flag_altri,flag_propri,oggetti,povero	282,283	
+154	Amanda	B055_Amanda	vende	panini			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	208,209	
+154	Amanda	B055_Amanda	vende	idromele			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	138,139	
+154	Amanda	B055_Amanda	vende	birra			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	138,139	
+154	Amanda	B055_Amanda	vende	vino			4		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	138,139	
+154	Amanda	B055_Amanda	vende	porzione di carne			4	al_pezzo	membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	323,324	
+163	Finn	B064_Finn	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	123	
+180	Mandrake	B081_Mandrake	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	206	
+180	Mandrake	B081_Mandrake	consulto					offerta	avatar	144	base,colletta,flag_altri,flag_propri,oggetti,solo	257	
+187	Linda	B088_Linda	vende	sacco di grano			2		membro	144	base,colletta,flag_altri,flag_propri,oggetti,solo	103,104	

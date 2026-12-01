@@ -1,0 +1,50 @@
+{
+ "descrizione": "Fentrissa: nave da 350 con la colletta che basta: Avatar 100, Dupre 100, Shamino 100, Iolo 100",
+ "note": "La regressione: la colletta che basta non passa da L011. Attesi Avatar, Dupre e Shamino a 0, Iolo a 50 (paga il resto), l'atto 149/1 all'Avatar, «Sail her straight.».",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.8, la colletta di Fentrissa corretta (mod/converse/B022_Fentrissa.u6s, L011 con LE): prova nell'originale e in ScummVM"
+ ],
+ "png": [
+  {
+   "attore": "Fentrissa",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Shamino",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 100,
+   "dove": "zaino"
+  }
+ ]
+}

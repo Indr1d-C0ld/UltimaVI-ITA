@@ -1,0 +1,64 @@
+Prove del lavoro «rifinitura motori e manuale» (F6.1), 8 ottobre 2026. Materiale privato, come il resto di prove/.
+
+Servono a due righe di mappa/manuale/motori.json: «consegne-borsa» (in ScummVM la consegna prende l'oggetto
+da una borsa?) e «qualita-oggetti» (in ScummVM la consegna vera di Pridgarm prende la chiave giusta, se nella
+compagnia c'e' un'altra chiave 64?). Fino a oggi tutte e due le cose le diceva solo il codice
+(«La consegna originale di Pridgarm in ScummVM» e «ScummVM, il resto»).
+
+Come. La ScummVM di scummvm-it (copia in scratch del binario scummvm-it/scummvm delle 13:51, sha1 4d4fd3d31c1a…),
+su un Xvfb mio (display :73), con config, salvataggi, XDG e vivo.json in scratch e --extrapath scummvm-it/dati,
+avviata con prove/prove_dos/scummvm.sh (PROVE_DOS_SCRATCH e PROVE_DOS_DISPLAY puntati alla mia cartella e
+al mio display). La partita e' un SAVEGAME del banco di prova (prove/banco/banco.py genera … --gioco, copia
+di build/ul6), caricato dallo slot «Salvataggio Originale» (--save-slot=1). Pridgarm sta a est dell'Avatar:
+t, freccia destra, Invio; Invio dopo la descrizione; alla domanda «Avete finito con la chiave?» la s.
+Il listato: src/converse/A061_Pridgarm.u6s:14-29 (OBJINPARTY 64/11, GIVE 64/11 dal portatore, CLEARF del
+bit 2, 7 di karma). Gli oggetti della compagnia letti in vivo.json, come [obj, qualita', quantita', attore,
+impugnato], borse comprese, nell'ordine dell'inventario. ~/.config/scummvm, ~/.local/share/scummvm e
+build/ul6/SAVEGAME non toccati; processi chiusi per PID (ScummVM e Xvfb); copie in scratch cancellate.
+
+1. svm_pridgarm_una_chiave/ (scenario del banco consegna_pridgarm): la chiave 64/11 nella borsa di Dupre,
+   e nessun'altra chiave 64 nella compagnia; Pridgarm col bit 2 (flag 0x05).
+   Prima: Dupre [188 borsa], [89 x12], [88 x30], [64, 11], …; karma 81.
+   «"Obbligato", dice il taciturno carceriere riprendendosi la chiave.» (p1_dopo.png)
+   Dopo: nessuna chiave 64 nella compagnia (la borsa ha ancora pepite e monete), karma 88, flag di
+   Pridgarm 0x01 (bit 2 spento). In ScummVM la consegna con GIVE prende l'oggetto dalla borsa.
+   Nell'originale, con la stessa preparazione, la chiave resta nella borsa e il karma arriva lo stesso
+   (prova c3, tre volte).
+
+2. svm_pridgarm_due_chiavi/ (scenario pridgarm_due_chiavi.json, qui): nella borsa di Dupre prima la chiave
+   64/13 (quella di Papa', tolta dal mondo) e poi la 64/11.
+   Prima: [64, 13, 0, 2, 0], [64, 11, 0, 2, 0]; karma 81; flag 0x05.
+   Stessa risposta di Pridgarm (parla3.png).
+   Dopo: resta [64, 11, 0, 2, 0], cioe' la chiave della cella; e' uscita la 64/13. Karma 88, flag 0x01.
+   In ScummVM la consegna vera di Pridgarm non guarda la qualita': prende la prima chiave 64 del portatore,
+   da' il premio, e la chiave della cella resta al giocatore. Conferma col listato vero quello che le prove
+   sd1 e sd2 avevano visto con un listato di prova e che il codice dice
+   (scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:703-720, GIVE; actors/actor.cpp:841-859 e
+   746-764, inventory_del_object e inventory_get_object con match_quality false). L'originale confronta la
+   qualita' (prova A bis), ma il GIVE dell'originale da una borsa non prende nulla.
+
+3. svm_shubin_uovo_borsa/ (scenario del banco uovo_borsa_shubin; ripresa del lavoro, 8/10/2026 sera, stesso
+   binario, sha1 4d4fd3d31c1a, stesso display :73): l'uovo di drago 417 nella borsa di Dupre, Shubin col bit 1
+   spento. Il listato vero, mod/converse/B054_Shubin.u6s:103-115 (OBJINPARTY 417, DELETE dal portatore,
+   karma +5, bit 1). Shubin sta a nord-est dell'Avatar: t, freccia su, freccia destra, Invio; due Invio;
+   «uovo», «s».
+   Prima: nell'inventario principale di Dupre niente uovo (s1_inv_dupre.png: borsa, pozione, carne, …),
+   in vivo.json [417, 0, 0, 2, 0] subito dopo il contenuto della borsa; karma 81; flag di Shubin 0x00.
+   «"Oh, grazie, grazie, grazie!"» (s5_dato.png). Di nuovo «uovo», «s»: «"Oh, non prendete in giro il
+   vecchio Shubin, milord!"» (s6_ancora.png), cioe' OBJINPARTY non trova piu' uova.
+   Dopo: nessun uovo nella compagnia, karma 86, flag di Shubin 0x02. In ScummVM DELETE dal portatore prende
+   da una borsa un oggetto che non si impila, come nell'originale (prova A1).
+
+Non provato qui: che cosa riceve Pridgarm in ScummVM (vivo.json elenca solo la compagnia; dal codice GIVE crea
+comunque in chi riceve un oggetto con la qualita' del listato, la 64/11).
+Il GIVE di Pridgarm nell'originale con due chiavi 64 fuori dalla borsa non e' provato qui, ma altrove lo stesso giorno
+(nota della correzione «rifiniture», 8/10/2026 sera): prove g1 (tre volte) e g2 (due volte) col listato vero, in
+../rif-interprete/ (prova_give.sh, salvataggi/g1_1..g1_3, g2_1, g2_2), rifatte la sera la g1 dal collaudo
+(../col-rifiniture/salvataggi/g1_1) e la g2 dalla correzione (../fix-rifiniture/salvataggi/g2_1). In tutti e due
+gli ordini Dupre tiene la 64/13 e Pridgarm ha la 64/11, karma 81->88, bit 2 spento: nell'originale la qualita' e'
+provata per OBJINPARTY, DELETE e anche per GIVE (mappa/manuale/motori.json, riga qualita-oggetti).
+
+File: pridgarm_due_chiavi.json (lo scenario: python3 banco.py genera
+/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f61/rif-manuale/pridgarm_due_chiavi.json --out CARTELLA --gioco;
+il punto 3 usa lo scenario uovo_borsa_shubin del banco, cosi' com'e');
+in ciascuna cartella vivo_prima.json, vivo_dopo.json e le schermate ritagliate sulla finestra del gioco.

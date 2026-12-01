@@ -1,0 +1,23 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La mappa strappata: Hai mantenuto la parola: Homer ha avuto il suo mantello di tempesta. (già compiuto prima del diario) [mappa_strappata/mantello]
+     4 7-04-0161 12:00 quest      La carta di Nathaniel: Hai conosciuto Sylaina, la vedova del pirata Nathaniel. (già compiuto prima del diario) [carta_di_nathaniel/sylaina]
+     5 7-04-0161 12:00 quest      La carta di Nathaniel: Hai trovato il tesoro del Capitano Hawkins, dove portava anche la carta di Nathaniel. (già compiuto prima del diario) [carta_di_nathaniel/tesoro]
+     6 7-04-0161 12:00 traguardo  Traguardo sbloccato: Parola di pirata (già compiuto prima del diario). [parola_di_pirata]
+     7 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     8 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il mantello di tempesta (già compiuto prima del diario). [mantello_di_tempesta]
+     9 7-04-0161 12:00 quest      La carta di Nathaniel: Hai detto a Sylaina dove portava la carta di suo marito: al tesoro del Capitano Hawkins. [carta_di_nathaniel/verita]
+    10 7-04-0161 12:00 sessione   Chiudi il gioco dopo 2 min. [None]
+    11 7-04-0161 12:00 resoconto  Resoconto della sessione: 2 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi', 'mantello_di_tempesta', 'parola_di_pirata']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    carta_di_nathaniel/sylaina [7-04-0161 12:00]
+    carta_di_nathaniel/tesoro [7-04-0161 12:00]
+    carta_di_nathaniel/verita [7-04-0161 12:00]
+    mappa_strappata/mantello [7-04-0161 12:00]
+  conteggi karma e oro:
+    karma dialogo 147 n=1 somma=5.0
+    oro_speso 147 1 n=1 somma=20.0

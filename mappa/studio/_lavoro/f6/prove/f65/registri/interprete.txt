@@ -1,0 +1,563 @@
+interprete_f65.sh, 09/10/2026 16:34; tools/u6interp.py sha1 b321629b5d36
+
+=================== A026_Tiberius --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  360    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  431    RESURRECT Dupre
+  431    - Dupre perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A026_Tiberius --motore dos --mondo corpo_oro --risposte y
+> y
+  360    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  360    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  431    RESURRECT Avatar
+  431    - Avatar perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A026_Tiberius --motore dos --mondo colletta_corpo --risposte y
+> y
+  419    - Avatar perde 60 moneta d'oro (88)
+  419    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  419    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  410    - Iolo perde 125 moneta d'oro (88)
+  431    RESURRECT Dupre
+  431    - Dupre perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A037_Dargoth --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  306    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  377    RESURRECT Dupre
+  377    - Dupre perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A037_Dargoth --motore dos --mondo corpo_oro --risposte y
+> y
+  306    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  306    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  377    RESURRECT Avatar
+  377    - Avatar perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A037_Dargoth --motore dos --mondo colletta_corpo --risposte y
+> y
+  365    - Avatar perde 60 moneta d'oro (88)
+  365    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  365    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  356    - Iolo perde 125 moneta d'oro (88)
+  377    RESURRECT Dupre
+  377    - Dupre perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A065_Tara --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  340    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  409    RESURRECT Dupre
+  409    - Dupre perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A065_Tara --motore dos --mondo corpo_oro --risposte y
+> y
+  340    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  340    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  409    RESURRECT Avatar
+  409    - Avatar perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A065_Tara --motore dos --mondo colletta_corpo --risposte y
+> y
+  397    - Avatar perde 60 moneta d'oro (88)
+  397    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  397    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  388    - Iolo perde 125 moneta d'oro (88)
+  409    RESURRECT Dupre
+  409    - Dupre perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A081_Tobatha --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  354    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  425    RESURRECT Dupre
+  425    - Dupre perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A081_Tobatha --motore dos --mondo corpo_oro --risposte y
+> y
+  354    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  354    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  425    RESURRECT Avatar
+  425    - Avatar perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A081_Tobatha --motore dos --mondo colletta_corpo --risposte y
+> y
+  413    - Avatar perde 60 moneta d'oro (88)
+  413    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  413    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  404    - Iolo perde 125 moneta d'oro (88)
+  425    RESURRECT Dupre
+  425    - Dupre perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A087_Dezana --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  383    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  452    RESURRECT Dupre
+  452    - Dupre perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A087_Dezana --motore dos --mondo corpo_oro --risposte y
+> y
+  383    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  383    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  452    RESURRECT Avatar
+  452    - Avatar perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A087_Dezana --motore dos --mondo colletta_corpo --risposte y
+> y
+  440    - Avatar perde 60 moneta d'oro (88)
+  440    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  440    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  431    - Iolo perde 125 moneta d'oro (88)
+  452    RESURRECT Dupre
+  452    - Dupre perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== B049_Stephanie --motore dos --mondo base --oro 1:0,2:0 --borsa 2:88x350 --oggetti 2:339.3 --risposte y
+> y
+  352    - Dupre perde 350 moneta d'oro (88) (da una borsa)
+  421    RESURRECT Dupre
+  421    - Dupre perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -350 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== B049_Stephanie --motore dos --mondo corpo_oro --risposte y
+> y
+  352    - Avatar perde 350 moneta d'oro (88) (65 dal corpo che porta)
+  352    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  421    RESURRECT Avatar
+  421    - Avatar perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -350 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== B049_Stephanie --motore dos --mondo colletta_corpo --risposte y
+> y
+  409    - Avatar perde 60 moneta d'oro (88)
+  409    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  409    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  400    - Iolo perde 75 moneta d'oro (88)
+  421    RESURRECT Dupre
+  421    - Dupre perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -75 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A075_Sandy --motore dos --mondo base --borsa 2:417 --risposte y
+> y
+   40    - Dupre perde 1 uovo di drago (417) (da una borsa)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+
+=================== A075_Sandy --motore dos --mondo base --risposte y
+> y
+In tutto: karma +0
+
+=================== A035_Ephemerides --motore dos --mondo base --borsa 2:396 --risposte lens
+> lens
+  158    - Dupre perde 1 Lente gargoyle (396) (da una borsa)
+  163    + Ephemerides riceve 1 Lente gargoyle (396)
+  164    SETF Ephemerides (35) bit 7
+In tutto: karma +0; bit Ephemerides (35) 7
+inventari: Dupre -1 Lente gargoyle (396); Ephemerides +1 Lente gargoyle (396)
+
+=================== A035_Ephemerides --motore dos --mondo base --risposte lens
+> lens
+In tutto: karma +0
+
+=================== A061_Pridgarm --motore dos --mondo base --borsa 2:64.11 --bit 61:2 --risposte y
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+
+=================== A061_Pridgarm --motore dos --mondo base --bit 61:2 --risposte y
+> y
+In tutto: karma +0
+
+=================== B017_Homer --motore dos --mondo base --borsa 2:81 --bit 116:5 --risposte y,y
+> y
+> y
+  200    - Dupre perde 1 mantello di tempesta (81) (da una borsa)
+  205    + Homer riceve 1 mantello di tempesta (81)
+  206    karma +10
+  207    SETF Homer (116) bit 4
+In tutto: karma +10; bit Homer (116) 4+5
+inventari: Dupre -1 mantello di tempesta (81); Homer +1 mantello di tempesta (81)
+
+=================== B017_Homer --motore dos --mondo base --bit 116:5 --risposte y,y
+> y
+> y
+In tutto: karma +0; bit Homer (116) 5
+
+=================== B057_Morchella --motore dos --mondo base --borsa 2:16 --risposte shie,y
+> shie
+   97  "That be quite a prize there, matey. Will ye trade it to me for a bit o' map?" 
+> y
+  106    - Dupre perde 1 scudo magico (16) (da una borsa)
+  113    + Morchella riceve 1 scudo magico (16)
+  114    SETF Morchella (156) bit 7
+  115    - Morchella perde 1 pezzo di mappa (405)
+In tutto: karma +0; bit Morchella (156) 7
+inventari: Dupre -1 scudo magico (16); Dupre +1 pezzo di mappa (405); Morchella +1 scudo magico (16); Morchella -1 pezzo di mappa (405)
+
+=================== B057_Morchella --motore dos --mondo base --risposte shie,y
+> shie
+> y
+In tutto: karma +0
+
+=================== A061_Pridgarm --motore dos --mondo base --borsa 2:64.13,2:64.11 --bit 61:2 --risposte y
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+
+=================== A026_Tiberius --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  360    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  431    RESURRECT Dupre
+  431    - Dupre perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A026_Tiberius --motore scummvm --mondo corpo_oro --risposte y
+> y
+  360    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  360    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  431    RESURRECT Avatar
+  431    - Avatar perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A026_Tiberius --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  419    - Avatar perde 60 moneta d'oro (88)
+  419    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  419    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  410    - Iolo perde 125 moneta d'oro (88)
+  431    RESURRECT Dupre
+  431    - Dupre perde 1 cadavere (339.3)
+  431    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A037_Dargoth --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  306    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  377    RESURRECT Dupre
+  377    - Dupre perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A037_Dargoth --motore scummvm --mondo corpo_oro --risposte y
+> y
+  306    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  306    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  377    RESURRECT Avatar
+  377    - Avatar perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A037_Dargoth --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  365    - Avatar perde 60 moneta d'oro (88)
+  365    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  365    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  356    - Iolo perde 125 moneta d'oro (88)
+  377    RESURRECT Dupre
+  377    - Dupre perde 1 cadavere (339.3)
+  377    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A065_Tara --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  340    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  409    RESURRECT Dupre
+  409    - Dupre perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A065_Tara --motore scummvm --mondo corpo_oro --risposte y
+> y
+  340    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  340    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  409    RESURRECT Avatar
+  409    - Avatar perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A065_Tara --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  397    - Avatar perde 60 moneta d'oro (88)
+  397    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  397    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  388    - Iolo perde 125 moneta d'oro (88)
+  409    RESURRECT Dupre
+  409    - Dupre perde 1 cadavere (339.3)
+  409    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A081_Tobatha --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  354    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  425    RESURRECT Dupre
+  425    - Dupre perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A081_Tobatha --motore scummvm --mondo corpo_oro --risposte y
+> y
+  354    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  354    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  425    RESURRECT Avatar
+  425    - Avatar perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A081_Tobatha --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  413    - Avatar perde 60 moneta d'oro (88)
+  413    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  413    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  404    - Iolo perde 125 moneta d'oro (88)
+  425    RESURRECT Dupre
+  425    - Dupre perde 1 cadavere (339.3)
+  425    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A087_Dezana --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x400 --oggetti 2:339.3 --risposte y
+> y
+  383    - Dupre perde 400 moneta d'oro (88) (da una borsa)
+  452    RESURRECT Dupre
+  452    - Dupre perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A087_Dezana --motore scummvm --mondo corpo_oro --risposte y
+> y
+  383    - Avatar perde 400 moneta d'oro (88) (65 dal corpo che porta)
+  383    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  452    RESURRECT Avatar
+  452    - Avatar perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -400 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== A087_Dezana --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  440    - Avatar perde 60 moneta d'oro (88)
+  440    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  440    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  431    - Iolo perde 125 moneta d'oro (88)
+  452    RESURRECT Dupre
+  452    - Dupre perde 1 cadavere (339.3)
+  452    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -125 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== B049_Stephanie --motore scummvm --mondo base --oro 1:0,2:0 --borsa 2:88x350 --oggetti 2:339.3 --risposte y
+> y
+  352    - Dupre perde 350 moneta d'oro (88) (da una borsa)
+  421    RESURRECT Dupre
+  421    - Dupre perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Dupre -350 moneta d'oro (88); Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== B049_Stephanie --motore scummvm --mondo corpo_oro --risposte y
+> y
+  352    - Avatar perde 350 moneta d'oro (88) (65 dal corpo che porta)
+  352    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  421    RESURRECT Avatar
+  421    - Avatar perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -350 moneta d'oro (88); Avatar -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Shamino
+
+=================== B049_Stephanie --motore scummvm --mondo colletta_corpo --risposte y
+> y
+  409    - Avatar perde 60 moneta d'oro (88)
+  409    - Dupre perde 215 moneta d'oro (88) (65 dal corpo che porta)
+  409    !! DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+  400    - Iolo perde 75 moneta d'oro (88)
+  421    RESURRECT Dupre
+  421    - Dupre perde 1 cadavere (339.3)
+  421    Shamino torna in fondo alla compagnia
+In tutto: karma +0
+inventari: Avatar -60 moneta d'oro (88); Dupre -215 moneta d'oro (88); Dupre -1 cadavere (339.3); Iolo -75 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+
+=================== A075_Sandy --motore scummvm --mondo base --borsa 2:417 --risposte y
+> y
+   40    - Dupre perde 1 uovo di drago (417) (da una borsa)
+   45    + Sandy riceve 1 uovo di drago (417)
+   46    SETF Sandy (75) bit 2
+In tutto: karma +0; bit Sandy (75) 2
+inventari: Dupre -1 uovo di drago (417); Sandy +1 uovo di drago (417)
+
+=================== A075_Sandy --motore scummvm --mondo base --risposte y
+> y
+In tutto: karma +0
+
+=================== A035_Ephemerides --motore scummvm --mondo base --borsa 2:396 --risposte lens
+> lens
+  158    - Dupre perde 1 Lente gargoyle (396) (da una borsa)
+  163    + Ephemerides riceve 1 Lente gargoyle (396)
+  164    SETF Ephemerides (35) bit 7
+In tutto: karma +0; bit Ephemerides (35) 7
+inventari: Dupre -1 Lente gargoyle (396); Ephemerides +1 Lente gargoyle (396)
+
+=================== A035_Ephemerides --motore scummvm --mondo base --risposte lens
+> lens
+In tutto: karma +0
+
+=================== A061_Pridgarm --motore scummvm --mondo base --borsa 2:64.11 --bit 61:2 --risposte y
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)
+
+=================== A061_Pridgarm --motore scummvm --mondo base --bit 61:2 --risposte y
+> y
+In tutto: karma +0
+
+=================== B017_Homer --motore scummvm --mondo base --borsa 2:81 --bit 116:5 --risposte y,y
+> y
+> y
+  200    - Dupre perde 1 mantello di tempesta (81) (da una borsa)
+  205    + Homer riceve 1 mantello di tempesta (81)
+  206    karma +10
+  207    SETF Homer (116) bit 4
+In tutto: karma +10; bit Homer (116) 4+5
+inventari: Dupre -1 mantello di tempesta (81); Homer +1 mantello di tempesta (81)
+
+=================== B017_Homer --motore scummvm --mondo base --bit 116:5 --risposte y,y
+> y
+> y
+In tutto: karma +0; bit Homer (116) 5
+
+=================== B057_Morchella --motore scummvm --mondo base --borsa 2:16 --risposte shie,y
+> shie
+   97  "That be quite a prize there, matey. Will ye trade it to me for a bit o' map?" 
+> y
+  106    - Dupre perde 1 scudo magico (16) (da una borsa)
+  113    + Morchella riceve 1 scudo magico (16)
+  114    SETF Morchella (156) bit 7
+  115    - Morchella perde 1 pezzo di mappa (405)
+In tutto: karma +0; bit Morchella (156) 7
+inventari: Dupre -1 scudo magico (16); Dupre +1 pezzo di mappa (405); Morchella +1 scudo magico (16); Morchella -1 pezzo di mappa (405)
+
+=================== B057_Morchella --motore scummvm --mondo base --risposte shie,y
+> shie
+> y
+In tutto: karma +0
+
+=================== A061_Pridgarm --motore scummvm --mondo base --borsa 2:64.13,2:64.11 --bit 61:2 --risposte y
+> y
+   38    - Dupre perde 1 chiave (64.11) (da una borsa)
+   40    + Pridgarm riceve 1 chiave (64.11)
+   42    CLEARF Pridgarm (61) bit 2
+   43    karma +7
+In tutto: karma +7; bit Pridgarm (61) nessuno
+inventari: Dupre -1 chiave (64.11); Pridgarm +1 chiave (64.11)

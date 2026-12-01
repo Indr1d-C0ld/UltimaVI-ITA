@@ -1,0 +1,63 @@
+{
+ "descrizione": "La scena di Matt con la runa di Ariana gia' data col permesso: 19:30 alla Taverna del Cinghiale Blu, Ariana 0x53 (coraggio detto, runa data), la Runa della Compassione nello zaino dell'Avatar",
+ "per": [
+  "F6.2, collaudo ScummVM (P-R5): Anya prima i blocchi di Matt (grazie e torta), R09 solo alla visita dopo, poi niente (D17 a, mod/converse/A015_Anya.u6s:39-52)"
+ ],
+ "note": "Da matt_scena del banco, con il bit 6 di Ariana (runa data col permesso: R09) e la runa 243 unica all'Avatar, come anya_runa_permesso.",
+ "ora": "19:30",
+ "compagnia": {
+  "pos": [
+   381,
+   406,
+   0
+  ],
+  "formazione": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "flag": {
+  "Anya": "0x0f",
+  "Ariana": "0x53",
+  "Matt": "0x00"
+ },
+ "png": [
+  {
+   "attore": "Ariana"
+  },
+  {
+   "attore": "Anya"
+  },
+  {
+   "attore": "Matt"
+  },
+  {
+   "attore": "Tiberius"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ },
+ "oggetti": [
+  {
+   "obj": 243,
+   "a": "Avatar",
+   "dove": "zaino",
+   "unico": true
+  }
+ ]
+}

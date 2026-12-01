@@ -1,0 +1,13 @@
+Prova a secco, 14/10/2026: righe_motori_f65.py e righe_motori_f67.py girati con --scrivi su COPIE di
+mappa/manuale/motori.json in scratch (mai sul file vero), coi sorgenti di scummvm-it di questo lavoro.
+Che cosa cambierebbero, citazione per citazione (prima -> dopo); i testi mostrati non cambiano.
+
+== righe_motori_f65.py (esce con 0)
+  resurrezione, campo _fonte: it/engines/ultima/nuvie/core/converse_interpret.cpp:744 -> 758
+  consegne-borsa, campo _fonte: it/engines/ultima/nuvie/core/converse_interpret.cpp:690 -> 704
+  qualita-oggetti, campo _fonte: it/engines/ultima/nuvie/core/converse_interpret.cpp:1639-1656 -> 1653-1670; src/converse/B022_Fentrissa.u6s:153 -> 165
+
+== righe_motori_f67.py (esce con 0)
+  strumenti, campo _fonte: it/engines/ultima/nuvie/keybinding/keys.cpp:1100-1122 -> 1114-1136
+  finestra-testo, campo _fonte: it/engines/ultima/nuvie/views/view_manager.cpp:404 -> 405; it/engines/ultima/nuvie/views/scroll_widget_gump.cpp:177-181 -> 177-182; it/engines/ultima/nuvie/views/scroll_view_gump.cpp:119-143 -> 119-144; it/engines/ultima/nuvie/views/sign_view_gump.cpp:126-133 -> 126-135
+  diario-gioco, campo _fonte: it/engines/ultima/nuvie/views/view_manager.cpp:415-420 -> 416-423; it/engines/ultima/nuvie/views/scroll_widget_gump.cpp:177-181 -> 177-182; it/engines/ultima/nuvie/views/scroll_view_gump.cpp:119-143 -> 119-144

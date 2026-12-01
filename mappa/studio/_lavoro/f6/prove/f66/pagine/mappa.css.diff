@@ -1,0 +1,24 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/css/pagine/mappa.css	2026-10-01 02:28:36.461431492 +0200
++++ web/assets/css/pagine/mappa.css	2026-10-09 21:10:47.944855986 +0200
+@@ -579,6 +579,21 @@
+ .segno-evento-via { box-sizing: border-box; padding: var(--px); border: var(--px) solid var(--c00); background: var(--c31); line-height: 0; }
+ .segno-evento-via > .tessera { display: block; }
+ 
++/* le botteghe (F6.6, app.js «le botteghe»): l'insegna, la mezza tessera della sua merce su un cartellino di pergamena 31
++   col contorno nero 00 come gli eventi della via (la misura la prende app.js da un cartellino di prova), appesa sopra il
++   posto del banco. Chiusa: sotto il retino della carta, un pixel di gioco si' e uno no (lo stato lo dicono anche il
++   suggerimento e il popup). Da lontano il pallino: 0a aperta, 08 chiusa */
++.segno-bottega { box-sizing: border-box; padding: var(--px); border: var(--px) solid var(--c00); background: var(--c31); line-height: 0; }
++.segno-bottega > .tessera { display: block; }
++.segno-bottega.chiusa::after { content: ""; position: absolute; inset: 0;
++  background: repeating-conic-gradient(var(--c31) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
++.segno-bottega-pallino { background: none; border: 0; }
++.segno-bottega-pallino .pallino { display: block; margin: 0; }
++.pallino[data-colore="bottega"] { --colore: var(--c0a); }          /* 0a */
++.pallino[data-colore="bottega-chiusa"] { --colore: var(--c08); }   /* 08 */
++.leaflet-popup-content .listino-popup { margin: calc(2 * var(--px)) 0 var(--px); }
++#nota-botteghe { margin-top: calc(-2 * var(--px)); }
++
+ /* ---------------------------------------------------------------------------------------------------------------
+    8. Il cassetto: sotto circa 1024 px e sui tablet in verticale (la stessa condizione di app.js). La carta prende tutta
+       la larghezza; la colonna e' un cassetto in basso, sopra la barra delle sezioni del telefono, con l'orlo di fiamma

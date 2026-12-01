@@ -1,0 +1,21 @@
+F6.8, collaudo del sito (verificatore, 14-15/10/2026). Materiale privato; niente commit; nessun file del progetto toccato.
+Scratch: /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-sito (cv/ la copia del sito).
+
+collaudo_sito.py, collaudo_sito.txt, esiti_collaudo.json, schermate/
+    copia del sito (banco_pagine.py della F6.6, php -S 127.0.0.1:8984, chromium senza testa CDP 9584), cronista di oggi:
+    45 prove su 45. Agende (regola 'dos' anche per ScummVM, «Come nell'originale», la regola 'scummvm' senza «per ora»);
+    libro mastro ai tre livelli con un atto comprato da Fentrissa (Fentrissa e Anya collegate, Lord British no, il clic
+    apre #n121 in vista); Manuale «Botteghe», Fentrissa ai tre livelli (listino 25/350, il difetto «corretto nella
+    versione italiana» solo con «Tutto», nel cartiglio e in «I difetti dell'originale»); Diario DOS con un canto vero
+    del cronista (imprese di Paws + bivacco): riga e filtro «Canti» con la tessera 697 a [0,144] di icone.json, non
+    «mancante» (schermate/diario_canto.png); Mappa, Diario, Traguardi, Personaggi, Annali, Manuale nei due motori con
+    la console pulita; php senza avvisi. Processi chiusi per PID (chromium per gruppo).
+classi_componenti.py
+    le classi della sezione «Botteghe» di COMPONENTI.md contro i .js e i .css: tutte esistono nei .js; .con-compra e
+    .sezione-bottega stanno nella tabella ma non hanno regole nei fogli (e non sono fra le «senza regole»); i falsi
+    allarmi «md» e «nota-grigia» sono dello script (nomi di file e citazione).
+controlla_botteghe.txt   genera_botteghe.py --controlla: tutto torna (83 botteghe, 450 voci)
+controlla_traguardi.txt  controlla_traguardi: tutto torna (257 traguardi)
+test_u6interp.log        86 prove, 0 fallite
+esito_banco_cronista.txt banco del cronista (--radice in scratch, 15/10): verde tranne F6.5 righe_motori_allineate e
+                         manuale_e_catalogo_concordi (motori.json da riallineare: lo fa chi chiude)

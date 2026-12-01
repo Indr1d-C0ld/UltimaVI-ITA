@@ -1,0 +1,27 @@
+Correzione «sito» della F6.1 dopo il collaudo (8 ottobre 2026, a tarda sera). Materiale privato come il resto di prove/.
+
+I quattro difetti del collaudo e che cosa e' cambiato
+  1-3. Una runa presa e riportata fra due salvataggi
+       non contava fra le «possedute almeno una volta». Ora mappa/cronista.py ha
+       RUNE_DAI_FLAG e oggetti_chiave_di(). Mettono nella memoria 'oggetti' (in confronta() e in memoria_da_stato())
+       anche le rune che i bit dicono passate dalla compagnia: la 243 col bit 6 di Ariana (data) o col bit 2 (ripresa),
+       la 247 col bit 4 di Whitsaber (ripresa). Ne seguono posseduti_n(), otto_rune, g_rune_4, g_rune_8 e la fila delle
+       rune della pagina Traguardi. In piu':
+         - il passo runa_onore/runa ora e' {"tipo": "posseduti", "obj": [247], "min": 1}. Niente condizione 'flag':
+           personaggi.js (flagNellaCondizione) legherebbe il passo a Whitsaber, che non e' chi da' la runa;
+         - g_runa_1 («La prima runa») e' 'posseduti' come g_rune_4 e g_rune_8. Altrimenti «Metà del cammino»
+           segnerebbe 1/4 con «La prima runa» ancora chiusa.
+  2.   La sintesi di rune_restituite non dice piu' dove sia la Runa dell'Onore, ne' chi la custodisca. Lo stesso vale per
+       l'indizio vago di rune_restituite/onore (prima: «A Trinsic si confida...»). Li scrive dati_f61.py.
+  4.   La fonte del traguardo conservatorio la scrive dati_f61.py, con le righe di oggi del SETF 0 di Kenneth e di
+       Ariana in mod/converse.
+
+Prove (esiti reali in questa cartella)
+  svm_D/     La stessa partita D nella ScummVM di scummvm-it (copia del binario, sha1 4d4fd3d31c1a, slot «Salvataggio
+             Originale»), con il cronista vero. Lo stesso diario, nell'ordine naturale; nessun «Ottieni» doppio.
+  Banco del cronista (../cronista/banco_cronista.py): storiche 8 su 8, F6.1 14 su 14 (345 controlli). Ci sono due
+  prove nuove, rune_riportate_fra_due_salvataggi e runa_onore_senza_salvataggio, e controlli nuovi sui dati. Con il
+  cronista delle 20:11 e i dati di prima della correzione, le prove nuove non tornano.
+
+Scratch: /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/fix-sito, cancellata alla
+fine. Ogni processo e' stato chiuso per PID: ScummVM, Xvfb :92, cronista, php, chromium.

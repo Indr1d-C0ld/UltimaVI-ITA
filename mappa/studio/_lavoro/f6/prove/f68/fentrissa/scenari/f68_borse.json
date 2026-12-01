@@ -1,0 +1,56 @@
+{
+ "descrizione": "Fentrissa: nave da 350, l'oro anche nelle borse: Avatar 60, Dupre 40 nella borsa, Shamino 30, Iolo 25 sciolte e 50 nella borsa",
+ "note": "La colletta non basta (205 su 350): OBJCOUNT conta e DELETE toglie anche nelle borse, NEW rende le monete sciolte. Con la mod: Avatar 60, Dupre 40, Shamino 30, Iolo 75, in tutto 205; con l'originale Iolo a 0.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.8, la colletta di Fentrissa corretta (mod/converse/B022_Fentrissa.u6s, L011 con LE): prova nell'originale e in ScummVM"
+ ],
+ "png": [
+  {
+   "attore": "Fentrissa",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 60,
+   "dove": "zaino"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 40,
+   "dove": "borsa"
+  },
+  {
+   "a": "Shamino",
+   "quantita": 30,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 25,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 50,
+   "dove": "borsa",
+   "esatte": false
+  }
+ ]
+}

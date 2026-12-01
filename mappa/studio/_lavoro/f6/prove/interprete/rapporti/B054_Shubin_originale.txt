@@ -1,0 +1,40 @@
+src/converse/B054_Shubin.u6s: Shubin (PNG 153), 1818 byte di listato
+mondi provati (10, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 32 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 32 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 32 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 37 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 20 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 37 stati
+  poco_peso      compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 32 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 153:7, karma 75, lavoro 144 (lavora); 20 stati
+
+Oggetti e oro tolti
+  riga   94  uovo di drago (417) x 0/1 da Avatar
+             tutti i mondi tranne base, solo, poco_peso; es. --risposte drag,y
+
+Oggetti e oro dati
+  riga  111  panini (130) x 1 a Avatar
+             tutti i mondi tranne bit_propri, bit_7; es. --risposte thin,y
+
+Bit di dialogo
+  riga   22  SETF Shubin (153) bit 0
+             tutti i mondi; es. --risposte name
+  riga  112  SETF Shubin (153) bit 7
+             tutti i mondi tranne bit_propri, bit_7; es. --risposte thin,y
+
+Karma
+  riga   95  +5
+             tutti i mondi tranne base, solo, poco_peso; es. --risposte drag,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga   95  +5: il percorso non accende nessun bit: si ripete a ogni conversazione
+
+Avvisi
+  riga   94  DELETE chiede 1 uovo di drago (417) a Avatar e ne toglie 0: lo porta qualcun altro della compagnia
+             compagno; es. --risposte drag,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

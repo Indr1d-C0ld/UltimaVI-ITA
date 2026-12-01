@@ -1,0 +1,1315 @@
+
+### LB1 Lord British: le otto rune, il gargoyle e karma 30 insieme: esce solo R01 (priorita')
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:7,13:6,64:6, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  117  "All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten."*
+  118    SETF Lord British (5) bit 1
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/lb1.json
+
+### LB0 le otto rune nello zaino, senza i bit di Ariana e Selganor (come lo scenario lb_otto_rune): R01
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249,1:243,1:246, bit 5:7, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  117  "All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten."*
+  118    SETF Lord British (5) bit 1
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+
+### LB2 la visita dopo: R02
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+7,13:6,64:6, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  123  "I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe."*
+  124    SETF Lord British (5) bit 2
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/lb2.json
+
+### LB3 la visita dopo: R03
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+2+7,13:6,64:6, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  128  "Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt."*
+  129    SETF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+3+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/lb3.json
+
+### LB4 la visita dopo: niente
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+2+3+7,13:6,64:6, karma 30, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+3+7
+
+### LB5 karma risalito a 49: niente, il bit 3 resta
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+2+3+7,13:6,64:6, karma 49, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+3+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/lb5.json
+
+### LB6 karma a 50: CLEARF del bit 3, niente reazione
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+2+3+7,13:6,64:6, karma 50, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/lb6.json
+
+### LB7 karma di nuovo a 39: R03 di nuovo
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:0+1+2+7,13:6,64:6, karma 39, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  128  "Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt."*
+  129    SETF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+2+3+7
+
+### LB8 l'Onore in custodia da Whitsaber (bit 4), senza la 247: R01
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:248,1:249, bit 5:7,13:6,64:6,76:4, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  117  "All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten."*
+  118    SETF Lord British (5) bit 1
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+
+### LB9 la Compassione riportata ad Ariana (bit 6 e 2), senza la 243 nella compagnia: R01
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:7,13:2+6,64:6, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  117  "All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten."*
+  118    SETF Lord British (5) bit 1
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+
+### LB10 manca l'Umilta' (249): niente
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248, bit 5:7,13:6,64:6, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+7
+
+### LB11 manca la Compassione (ne' 243 ne' bit 6 di Ariana): niente
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:7,64:6, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+7
+
+### LB12 manca il Sacrificio (ne' 246 ne' bit 6 di Selganor): niente
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249, bit 5:7,13:6, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+7
+
+### LB13 manca l'Onore (ne' 247 ne' bit 4 di Whitsaber): niente
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:248,1:249, bit 5:7,13:6,64:6, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+7
+
+### LB14 le rune nelle borse di Dupre, motore originale: R01
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,2:242 in borsa,2:244 in borsa,2:245 in borsa,2:247 in borsa,2:248 in borsa,2:249 in borsa, bit 5:7,13:6,64:6, karma 75, lavoro 144 (lavora), motore originale
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  117  "All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten."*
+  118    SETF Lord British (5) bit 1
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+
+### LB14b le otto rune ma R01 gia' detta (bit 1), karma 75: niente, nessuna reazione
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1,1:242,1:244,1:245,1:247,1:248,1:249,1:243,1:246, bit 5:1+7, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+1+7
+
+### LB15 la chiave smarrita, col gargoyle: la chiave nuova e nessuna reazione (bit 2 spento)
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, bit 5:7, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  106  "I see thou hath misplaced thy key to the castle."
+       *
+       "Here is another."
+  107    + Avatar riceve 1 chiave (64.1)
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+7
+inventari: Avatar +1 chiave (64.1)
+
+### LB16 la prima visita, col gargoyle e karma 10: il Compendio, nessuna reazione
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, karma 10, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+   21  "Avatar! 'Tis good to see thee again. Much hath happened since thou last departed our realm."
+       
+       "But I must make sure 'tis truly thee."*
+       
+       "Only the true Avatar would know what was contained in the Compendium I sent."*
+   35    RAND 1..10 -> 1
+  367  "What doth trolls lack?"
+
+> bye
+  537  "Find thy Compendium, then come speak with me again."
+  538    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0
+
+### LB17 dopo R02, «rep» e «name» e il ciclo: la reazione non si ripete
+mod/converse/A005_Lord_British.u6s: Lord British (PNG 5)
+compagnia 1,2, oro 5000, oggetti 1:64.1, bit 5:7, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: the noble ruler of Britannia.]
+   17    SETF Lord British (5) bit 0
+  111    CLEARF Lord British (5) bit 3
+  123  "I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe."*
+  124    SETF Lord British (5) bit 2
+  132  "Good morning, Avatar. What wouldst thou speak of?"
+
+> name
+  138  "I am Lord British, as thou knowest well."
+
+> job
+  145  "Thanks to thee, I sit once more upon the throne of Britannia."
+       
+       "Though 'tis a heavy burden in such @troubled times as these."
+
+> bye
+  262  "May fortune favor thee."
+  263    [BYE]
+
+In tutto: karma +0; bit Lord British (5) 0+2+7
+
+### GE1 Geoffrey: altare, Beh Lem e karma 15 insieme: R04 e BYE
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:7,193:0, karma 15, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Avatar! Word hath come that thou hast meditated at the altar of Compassion, under the very noses of the gargoyles. Ten of my best men could not do as much."*
+       
+       "The survivors at Cove will be glad to hear of it."
+   51    SETF Geoffrey (7) bit 1
+   52    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 1+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ge1.json
+
+### GE2 la visita dopo: R05 e BYE
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+7,193:0, karma 15, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  At the sight of Beh Lem his hand flies to his sword.*
+       
+       "A gargoyle?! At thy side?" Slowly he lowers his hand. "If he walks with thee, Avatar, I shall trust thy judgment. But my guards will watch him."
+   56    SETF Geoffrey (7) bit 2
+   57    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 1+2+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ge2.json
+
+### GE3 la visita dopo: R06 e BYE
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+2+7,193:0, karma 15, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Avatar, I have served this crown too long to look away. Whatever thou hast been about, mend it."
+   61    SETF Geoffrey (7) bit 3
+   62    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 1+2+3+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ge3.json
+
+### GE4 la visita dopo: la frase di sempre
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+2+3+7,193:0, karma 15, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Best not waste time talking..."
+       
+       "Who knows what acts of villainy the gargoyles are comitting even as we speak?"*
+       
+       "I hope you've had a chance to visit Cove and speak with Gertan."
+   67    [BYE]
+
+In tutto: karma +0
+
+### GE5 karma 29: la frase di sempre, il bit 3 resta
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+2+3+7,193:0, karma 29, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Best not waste time talking..."
+       
+       "Who knows what acts of villainy the gargoyles are comitting even as we speak?"*
+       
+       "I hope you've had a chance to visit Cove and speak with Gertan."
+   67    [BYE]
+
+In tutto: karma +0
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ge5.json
+
+### GE6 karma 30: CLEARF del bit 3 e la frase di sempre
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+2+3+7,193:0, karma 30, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   47    CLEARF Geoffrey (7) bit 3
+   64  "Best not waste time talking..."
+       
+       "Who knows what acts of villainy the gargoyles are comitting even as we speak?"*
+       
+       "I hope you've had a chance to visit Cove and speak with Gertan."
+   67    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 1+2+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ge6.json
+
+### GE7 karma 19: R06 di nuovo
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2,164, oro 5000, bit 5:7,7:1+2+7,193:0, karma 19, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Avatar, I have served this crown too long to look away. Whatever thou hast been about, mend it."
+   61    SETF Geoffrey (7) bit 3
+   62    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 1+2+3+7
+
+### GE8 il primo incontro con l'altare gia' meditato: l'introduzione originale, nessuna reazione
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2, oro 5000, bit 5:7,193:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   23    SETF Geoffrey (7) bit 7
+   24  "I'm glad to see thee, Avatar. Perhaps thou canst prevail where others could not."
+       
+       "I sent a party of ten to recapture the Shrine of Compassion from the gargoyles."
+       
+       "Alas, they failed dismally."
+       "The survivors are recuperating in the town of Cove."
+       
+       "Thou wouldst do well to speak with them first."
+       "Mayhap they learned something which might aid thee."
+       
+       "I must confess I fear the worst."
+       
+       "The gargoyles are such powerful foes, and they are spreading so fast..."
+       
+       "Perhaps the end of the realm is nigh."
+       
+       "Good luck, and my prayers go with thee."
+   43    SETF Geoffrey (7) bit 0
+   44    [BYE]
+
+In tutto: karma +0; bit Geoffrey (7) 0+7
+
+### GE9 prima di Lord British: «parla prima con Lord British»
+mod/converse/A007_Geoffrey.u6s: Geoffrey (PNG 7)
+compagnia 1,2, oro 5000, bit 193:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a tall, handsome man.]
+   12  "Thou hadst best speak to Lord British before aught else."
+   18    [BYE]
+
+In tutto: karma +0
+
+### NY1 Nystul, Mariah ha esaminato il libro: R07 e BYE
+mod/converse/A006_Nystul.u6s: Nystul (PNG 6)
+compagnia 1,2, oro 5000, bit 6:7,33:7, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a concerned looking mage.]
+    9  "Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she."
+       *
+       "There is naught else I can help thee with at this time."
+   71    SETF Nystul (6) bit 1
+   72    [BYE]
+
+In tutto: karma +0; bit Nystul (6) 1+7
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ny1.json
+
+### NY2 la visita dopo: R07 di nuovo (D13 a, l'eccezione)
+mod/converse/A006_Nystul.u6s: Nystul (PNG 6)
+compagnia 1,2, oro 5000, bit 6:1+7,33:7, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a concerned looking mage.]
+    9  "Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she."
+       *
+       "There is naught else I can help thee with at this time."
+   71    SETF Nystul (6) bit 1
+   72    [BYE]
+
+In tutto: karma +0; bit Nystul (6) 1+7
+
+### NY3 senza il libro esaminato: il sollecito originale
+mod/converse/A006_Nystul.u6s: Nystul (PNG 6)
+compagnia 1,2, oro 5000, bit 6:7, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a concerned looking mage.]
+    9  "Hast thou gone to the Lycaeum and shown Mariah the book? 'Tis most important."
+       *
+       "There is naught else I can help thee with at this time."
+   75    [BYE]
+
+In tutto: karma +0
+
+### NY4 il primo incontro, col libro gia' esaminato: l'introduzione originale
+mod/converse/A006_Nystul.u6s: Nystul (PNG 6)
+compagnia 1,2, oro 5000, bit 33:7, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a concerned looking mage.]
+   14    SETF Nystul (6) bit 7
+   15  "Hail to thee milord, and well met."
+       
+       "'Twas I who learned of thy peril through my mystic arts, so that aid might be sent unto thee."
+       
+       "Iolo, I saw that thou didst find a book."
+       
+       "Might I examine it?"
+   23    [ritratto: Iolo]
+   25  "I no longer have the book, milord." replies Iolo.
+   27    [ritratto: Nystul]
+   28  "That is too bad. I had hoped thou might take it to Mariah and have her translate it."
+       
+       "One more thing, Avatar..."
+       
+       "I noticed that thou didst arrive through a red gateway."
+       
+       "Dost thou have the stone that opened the gate?" 
+
+> y
+   54  "From whence could it have come? The gargoyles, perhaps?"
+       
+       "Best ask Lord British about it."
+       
+       "I believe he has some knowledge of such items."
+   65    SETF Nystul (6) bit 0
+   67    [BYE]
+
+In tutto: karma +0; bit Nystul (6) 0+7
+
+### MR1 Mariah col gargoyle, dopo la prova di magia: R08 prima del saluto
+mod/converse/A033_Mariah.u6s: Mariah (PNG 33)
+compagnia 1,2, oro 5000, bit 33:5, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a freckled young lady with an enchanting smile.]
+   12  She looks up from her books, her eyes shining.*
+       
+       "Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!"*
+   13    SETF Mariah (33) bit 1
+   15  "Good morning, milord, can I help thee?"
+
+> bye
+   65  "Fare thee well."
+   66    [BYE]
+
+In tutto: karma +0; bit Mariah (33) 1+5
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/mr1.json
+
+### MR2 la visita dopo: niente
+mod/converse/A033_Mariah.u6s: Mariah (PNG 33)
+compagnia 1,2, oro 5000, bit 33:1+5, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a freckled young lady with an enchanting smile.]
+   15  "Good morning, milord, can I help thee?"
+
+> bye
+   65  "Fare thee well."
+   66    [BYE]
+
+In tutto: karma +0
+
+### MR3 prima della prova di magia: la domanda, nessuna reazione
+mod/converse/A033_Mariah.u6s: Mariah (PNG 33)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a freckled young lady with an enchanting smile.]
+   99  "I'm sorry to put you to the trouble, but I'm only supposed to help those who know the ways of magic."
+       *
+       "So I have to ask you a question to test you..."
+       *
+  101    RAND 1..5 -> 1
+  118  "What does the magic syllable 'Zu' mean?"
+
+> bye
+  192  "I'd suggest you find a Compendium to study, then come talk to me again."
+  193    [BYE]
+
+In tutto: karma +0
+
+### AN1 Anya alla taverna, runa data col permesso: R09, poi il saluto
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:6, karma 75, lavoro 144 (lavora)
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!"*
+   50    SETF Anya (15) bit 6
+   52  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  169  "Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve..."
+       
+       "I thank thee for stopping by to brighten my day with thy conversation. Do thou come again."
+  172    SETF Anya (15) bit 0
+  173    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+6
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/an1.json
+
+### AN2 la visita dopo: niente
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:6,15:0+6, karma 75, lavoro 144 (lavora)
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  166  "Come back any time."
+  167    [BYE]
+
+In tutto: karma +0
+
+### AN3 runa avuta mentendo (bit 5 e 6 di Ariana): R10, niente benvenuto
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:5+6, karma 75, lavoro 144 (lavora)
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  Her smile fades when she sees you.*
+       
+       "Ariana says thou didst tell her I had given thee leave to borrow her rune. I gave no such leave, milord."*
+       
+       "I had thought honesty mattered more to thee."
+   45    SETF Anya (15) bit 6
+
+> bye
+  169  "Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve..."
+       
+       "I thank thee for stopping by to brighten my day with thy conversation. Do thou come again."
+  172    SETF Anya (15) bit 0
+  173    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+6
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/an3.json
+
+### AN4 la visita dopo: niente (ne' R09 ne' R10)
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:5+6,15:0+6, karma 75, lavoro 144 (lavora)
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  166  "Come back any time."
+  167    [BYE]
+
+In tutto: karma +0
+
+### AN5 fuori dalla taverna: l'ora per se', BYE
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:6, karma 75, lavoro 145 (dorme)
+
+(il PNG dorme: nel gioco non risponde, «No response»)
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "I'm sorry, milord, but I've just an hour to myself today."
+       
+       "I'll gladly talk with thee later."
+   35    [BYE]
+
+In tutto: karma +0
+
+### AN6 Matt ha sentito la musica (bit 1 di Matt) e la runa data: prima i grazie di Matt (L230), R09 dopo
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:6,14:1, karma 75, lavoro 144 (lavora), portata 2000
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  Anya hurries over, wiping her hands on her apron. Her eyes are red, but she is smiling.
+       *
+       "I saw it, milord. Mine own Matt, with his hands on that old harpsichord, and our Ariana playing for him."
+       
+       "Thou didst not find a spell. Thou didst find something better."
+  494    SETF Anya (15) bit 4
+  495    karma +5
+  497  "And I've baked thee a cake."
+  506    + Avatar riceve 1 torta (131)
+  507    SETF Anya (15) bit 5
+  508  She presses the cake into your hands. "And put away thy gold. Not for this one."
+
+> bye
+  169  "Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve..."
+       
+       "I thank thee for stopping by to brighten my day with thy conversation. Do thou come again."
+  172    SETF Anya (15) bit 0
+  173    [BYE]
+
+In tutto: karma +5; bit Anya (15) 0+4+5
+inventari: Avatar +1 torta (131)
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/an6.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, oggetti 1:131, bit 13:6,14:1,15:0+4+5, karma 80, lavoro 144 (lavora), portata 2000
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!"*
+   50    SETF Anya (15) bit 6
+   52  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  166  "Come back any time."
+  167    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+4+5+6
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/an7.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, oggetti 1:131, bit 13:6,14:1,15:0+4+5+6, karma 80, lavoro 144 (lavora), portata 2000
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  166  "Come back any time."
+  167    [BYE]
+
+In tutto: karma +0
+
+### AN8 la torta non portata (bit 4 senza 5): prima la torta (L235), R09 dopo
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, bit 13:6,14:1,15:1+2+3+4, karma 75, lavoro 144 (lavora), portata 2000
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Ah, milord! I've kept thy cake for thee."
+  506    + Avatar riceve 1 torta (131)
+  507    SETF Anya (15) bit 5
+  508  She presses the cake into your hands. "And put away thy gold. Not for this one."
+
+> bye
+  169  "Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve..."
+       
+       "I thank thee for stopping by to brighten my day with thy conversation. Do thou come again."
+  172    SETF Anya (15) bit 0
+  173    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1+2+3+4+5
+inventari: Avatar +1 torta (131)
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/an8.json
+mod/converse/A015_Anya.u6s: Anya (PNG 15)
+compagnia 1,2, oro 5000, oggetti 1:131, bit 13:6,14:1,15:0+1+2+3+4+5, karma 75, lavoro 144 (lavora), portata 2000
+
+   23    [Vedete: a buxom woman who looks hard working, yet contented.]
+   25  "Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!"*
+   50    SETF Anya (15) bit 6
+   52  "Good morning, milord, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?"
+
+> bye
+  166  "Come back any time."
+  167    [BYE]
+
+In tutto: karma +0; bit Anya (15) 0+1+2+3+4+5+6
+
+### CU1 Cullen con Sherry: R11
+mod/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1,2,9, oro 5000, karma 75, lavoro 144 (lavora)
+
+   19    [Vedete: a short, dark man, covered in white flour.]
+   22  "Hello there
+   27    SETF Cullen (25) bit 0
+   29  , my friends!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+       
+       He spots Sherry and freezes.*
+       
+       "A mouse? In my bakery?!" He peers closer. "Wait... is that not Lord British's little friend?"*
+       
+       "Well, just this once. But she keeps her whiskers out of my dough!"
+   39    SETF Cullen (25) bit 1
+
+> bye
+   70  "Come again soon!"
+   71    [BYE]
+
+In tutto: karma +0; bit Cullen (25) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/cu1.json
+
+### CU2 la visita dopo: niente
+mod/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1,2,9, oro 5000, bit 25:0+1, karma 75, lavoro 144 (lavora)
+
+   19    [Vedete: a short, dark man, covered in white flour.]
+   22  "Hello again, my friends!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+
+> bye
+   70  "Come again soon!"
+   71    [BYE]
+
+In tutto: karma +0
+
+### CU3 senza Sherry: niente
+mod/converse/A025_Cullen.u6s: Cullen (PNG 25)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   19    [Vedete: a short, dark man, covered in white flour.]
+   22  "Hello there
+   27    SETF Cullen (25) bit 0
+   29  , my friends!"
+       
+       As he shakes your hand enthusiastically, clouds of flour fly off his clothes.
+
+> bye
+   70  "Come again soon!"
+   71    [BYE]
+
+In tutto: karma +0; bit Cullen (25) 0
+
+### AG1 Aganar, la Runa dell'Onesta' nella compagnia: R31; poi le tre risposte al passato
+mod/converse/A039_Aganar.u6s: Aganar (PNG 39)
+compagnia 1,2, oro 5000, oggetti 1:242, bit 39:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a gentleman with an air of leadership about him.]
+   12  "Good morning, Avatar. Is there ought else I can aid thee with?"
+       
+       You show him the Rune of Honesty. For a long moment he says nothing.*
+       
+       "I gave that stone into Beyvin's keeping. He would never have parted with it while he lived."*
+       
+       "So he is gone, and I never knew. Rest well, old friend. Keep it safe, Avatar: 'tis what he would have wanted."
+   25    SETF Aganar (39) bit 1
+
+> rune
+   71  "I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest."
+
+> penu
+   83  "I never could see what Beyvin saw in her."
+
+> beyv
+   91  "Beyvin is gone. Moonglow hath lost its most honest man."
+
+> bye
+   98  "Until next we meet, then."
+   99    [BYE]
+
+In tutto: karma +0; bit Aganar (39) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ag1.json
+
+### AG2 la visita dopo, anche senza la runa: niente reazione, le risposte al passato
+mod/converse/A039_Aganar.u6s: Aganar (PNG 39)
+compagnia 1,2, oro 5000, bit 39:0+1, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a gentleman with an air of leadership about him.]
+   12  "Good morning, Avatar. Is there ought else I can aid thee with?"
+
+> beyv
+   91  "Beyvin is gone. Moonglow hath lost its most honest man."
+
+> care
+   71  "I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest."
+
+> bye
+   98  "Until next we meet, then."
+   99    [BYE]
+
+In tutto: karma +0
+
+### AG3 la runa nella borsa di Dupre, motore originale, primo incontro: R31 dopo il saluto
+mod/converse/A039_Aganar.u6s: Aganar (PNG 39)
+compagnia 1,2, oro 5000, oggetti 2:242 in borsa, karma 75, lavoro 144 (lavora), motore originale
+
+   10    [Vedete: a gentleman with an air of leadership about him.]
+   12  "Thou art the Avatar! I saw thy portrait in Lord British's castle."
+       
+       "If there be any assistance I can offer, thou needst but ask it."
+   20    SETF Aganar (39) bit 0
+   24  You show him the Rune of Honesty. For a long moment he says nothing.*
+       
+       "I gave that stone into Beyvin's keeping. He would never have parted with it while he lived."*
+       
+       "So he is gone, and I never knew. Rest well, old friend. Keep it safe, Avatar: 'tis what he would have wanted."
+   25    SETF Aganar (39) bit 1
+
+> bye
+   98  "Until next we meet, then."
+   99    [BYE]
+
+In tutto: karma +0; bit Aganar (39) 0+1
+
+### AG4 senza la runa: niente, e le risposte originali
+mod/converse/A039_Aganar.u6s: Aganar (PNG 39)
+compagnia 1,2, oro 5000, bit 39:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a gentleman with an air of leadership about him.]
+   12  "Good morning, Avatar. Is there ought else I can aid thee with?"
+
+> rune
+   74  "I had it once, but I entrusted it to @Beyvin's care, as he is the most honest man I know."
+       *
+       "He lives with @Penumbra."
+
+> penu
+   86  "I can't imagine what Beyvin sees in her!"
+
+> beyv
+   94  "Haven't seen him around lately. Penumbra should be able to tell you where to find him."
+
+> bye
+   98  "Until next we meet, then."
+   99    [BYE]
+
+In tutto: karma +0
+
+### NO1 Nomaan, la Runa del Valore, al ritorno: R12
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, bit 44:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+       
+       You show him the Rune of Valour. His eyes widen. "The Rune of Valour! The very one the rat ran off with!"*
+       
+       "How didst thou... nay, I'll not ask. Keep it, milord: 'tis in worthier hands than mine."
+   31    SETF Nomaan (44) bit 1
+
+> bye
+  129  "A fine morning to you, milord."
+  130    [BYE]
+
+In tutto: karma +0; bit Nomaan (44) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/no1.json
+
+### NO2 la visita dopo: niente
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, bit 44:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+
+> bye
+  129  "A fine morning to you, milord."
+  130    [BYE]
+
+In tutto: karma +0
+
+### NO3 il primo incontro (chiede il nome), con la runa: R12 dopo il saluto
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "I am Nomaan. What is thy name, milord?"
+
+> Avatar
+   23  He bows stiffly. "Well met, milord."
+   24    SETF Nomaan (44) bit 0
+   30  You show him the Rune of Valour. His eyes widen. "The Rune of Valour! The very one the rat ran off with!"*
+       
+       "How didst thou... nay, I'll not ask. Keep it, milord: 'tis in worthier hands than mine."
+   31    SETF Nomaan (44) bit 1
+
+> bye
+  129  "A fine morning to you, milord."
+  130    [BYE]
+
+In tutto: karma +0; bit Nomaan (44) 0+1
+
+### NO4 durante la rissa (lavoro 153): BYE
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, bit 44:0, karma 75, lavoro 153
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Can't you see there's a lovely brawl going on? Talk to me tomorrow."
+   13    [BYE]
+
+In tutto: karma +0
+
+### LE1 Lenora, la Runa della Giustizia: R13
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome again, worthy Avatar, to my hall."
+       
+       "So the Rune of Justice is found at last. Bear it justly, Avatar; and when thy quest is done, remember it was sent here for safekeeping."
+   27    SETF Lenora (59) bit 2
+
+> bye
+  100  "May you find that which thou deservest on thy quest."
+  101    [BYE]
+
+In tutto: karma +0; bit Lenora (59) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/le1.json
+
+### LE2 la visita dopo: niente
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0+2, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome again, worthy Avatar, to my hall."
+
+> bye
+  100  "May you find that which thou deservest on thy quest."
+  101    [BYE]
+
+In tutto: karma +0
+
+### LE3 Lenora offesa (bit 1): niente, il bit 2 resta spento
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Well, Avatar. I graciously grant thee another interview."
+       
+       "I certainly hope thou wilt be more respectful this time."
+
+> bye
+  100  "May you find that which thou deservest on thy quest."
+  101    [BYE]
+
+In tutto: karma +0
+
+### BO1 Boskin (facoltativa), la Runa della Giustizia: R14
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+       
+       He grins through the bars. "So you found it under the plant! Now, about gettin' me out of 'ere..."
+   45    SETF Boskin (60) bit 2
+
+> bye
+  104  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  107    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/bo1.json
+
+### BO2 la visita dopo: niente
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0+2, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> bye
+  104  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  107    [BYE]
+
+In tutto: karma +0
+
+### BO3 il primo incontro («Who's there?»): R14 dopo
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "Who's there?" the thief calls insolently.
+
+> Avatar
+   35  The thief's tone becomes more respectful as he recognizes you.
+       
+       "'Strewth, it's the Avatar!"
+       
+       "You've got to get me @out of 'ere, milord!"
+   40    SETF Boskin (60) bit 0
+   44  He grins through the bars. "So you found it under the plant! Now, about gettin' me out of 'ere..."
+   45    SETF Boskin (60) bit 2
+
+> bye
+  104  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  107    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+2
+
+### BO4 Boskin non ha ancora parlato (bit 1): chiude prima, niente R14
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+   13    RAND 0..2 -> 0
+   19  "All right, I give up."
+       
+       "The rune is 'idden under a potted plant at the Slaughtered Lamb."
+       
+       "Now go away and leave me alone."
+   24    CLEARF Boskin (60) bit 1
+   25    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+   13    RAND 0..2 -> 2
+   14  "I ain't talkin' to you, you're just like all the rest!"
+       
+       "I'll never crack, no matter 'ow many times you come back!"
+   17    [BYE]
+
+In tutto: karma +0
+
+### GW1 Gwenno, nella gilda di Selganor: R15
+mod/converse/A066_Gwenno.u6s: Gwenno (PNG 66)
+compagnia 1,2, oro 5000, bit 64:6, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a plainly dressed bard.]
+    8    SETF Gwenno (66) bit 0
+   12  "Hello, Avatar."
+       
+       "A full member of the guild now! So you learned 'Stones' after all. Iolo will be unbearable about it."
+   17    SETF Gwenno (66) bit 1
+
+> bye
+  102  "Nice talking with you."
+  103    [BYE]
+
+In tutto: karma +0; bit Gwenno (66) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/gw1.json
+
+### GW2 la visita dopo: niente
+mod/converse/A066_Gwenno.u6s: Gwenno (PNG 66)
+compagnia 1,2, oro 5000, bit 64:6,66:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a plainly dressed bard.]
+    8    SETF Gwenno (66) bit 0
+   12  "Hello, Avatar."
+
+> bye
+  102  "Nice talking with you."
+  103    [BYE]
+
+In tutto: karma +0; bit Gwenno (66) 0+1
+
+### GW3 Gwenno nella compagnia: R15 dopo il suo saluto da compagna
+mod/converse/A066_Gwenno.u6s: Gwenno (PNG 66)
+compagnia 1,2,66, oro 5000, bit 64:6, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a plainly dressed bard.]
+    8    SETF Gwenno (66) bit 0
+   10  "Is there something you needed to know?"
+       
+       "A full member of the guild now! So you learned 'Stones' after all. Iolo will be unbearable about it."
+   17    SETF Gwenno (66) bit 1
+
+> bye
+  102  "Nice talking with you."
+  103    [BYE]
+
+In tutto: karma +0; bit Gwenno (66) 0+1
+
+### GW4 senza la gilda: niente
+mod/converse/A066_Gwenno.u6s: Gwenno (PNG 66)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a plainly dressed bard.]
+    8    SETF Gwenno (66) bit 0
+   12  "Hello, Avatar."
+
+> bye
+  102  "Nice talking with you."
+  103    [BYE]
+
+In tutto: karma +0; bit Gwenno (66) 0
+
+### MA1 Marney, la Runa della Spiritualita', al ritorno: R17
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   20  "I recognize you from before." She winks at you.
+       
+       
+       You show her the rune, and her hand flies to her mouth.*
+       
+       "In my own hope chest, all this time! Father hid it where only love would look."
+   26    SETF Marney (89) bit 1
+   28  "What can I do for you?"
+
+> bye
+  198  "I am sorry that I wept. It is not your fault. Goodbye."
+  199    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/ma1.json
+
+### MA2 la visita dopo: niente
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0+1, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   20  "I recognize you from before." She winks at you.
+       
+       
+       "What can I do for you?"
+
+> bye
+  198  "I am sorry that I wept. It is not your fault. Goodbye."
+  199    [BYE]
+
+In tutto: karma +0
+
+### MA3 il primo incontro: R17 dopo il benvenuto
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   12  "Hello milord, welcome to my home."
+       
+       Her eyes are as blue as the ocean and her movements as rythmic as the tide.
+   17    SETF Marney (89) bit 0
+   25  You show her the rune, and her hand flies to her mouth.*
+       
+       "In my own hope chest, all this time! Father hid it where only love would look."
+   26    SETF Marney (89) bit 1
+   28  "What can I do for you?"
+
+> bye
+  198  "I am sorry that I wept. It is not your fault. Goodbye."
+  199    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1
+
+### CO1 Conor, la Runa dell'Umilta', al ritorno: R16
+mod/converse/A094_Conor.u6s: Conor (PNG 94)
+compagnia 1,2, oro 5000, oggetti 1:249, bit 94:0, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a stalwart fellow, with a look of placid concentration.]
+   18  "Hello, Avatar. It's good to see you again."
+       
+       He looks a little embarrassed.*
+       
+       "Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I."
+   23    SETF Conor (94) bit 1
+
+> bye
+   83  "If I can help you with anything else, let me know."
+   84    [BYE]
+
+In tutto: karma +0; bit Conor (94) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/co1.json
+
+### CO2 la visita dopo: niente
+mod/converse/A094_Conor.u6s: Conor (PNG 94)
+compagnia 1,2, oro 5000, oggetti 1:249, bit 94:0+1, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a stalwart fellow, with a look of placid concentration.]
+   18  "Hello, Avatar. It's good to see you again."
+
+> bye
+   83  "If I can help you with anything else, let me know."
+   84    [BYE]
+
+In tutto: karma +0
+
+### CO3 il primo incontro con Iolo: lo sguardo, il saluto, R16
+mod/converse/A094_Conor.u6s: Conor (PNG 94)
+compagnia 1,2,4, oro 5000, oggetti 1:249, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a stalwart fellow, with a look of placid concentration.]
+   13  You think you see a brief flicker of recognition pass between @Iolo and the fisherman.
+       *
+       But before you can be certain, he turns to address you.
+       *
+       "Good morning. Is there anything I can do for you?"
+       
+       He looks a little embarrassed.*
+       
+       "Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I."
+   23    SETF Conor (94) bit 1
+
+> bye
+   83  "If I can help you with anything else, let me know."
+   84    [BYE]
+
+In tutto: karma +0; bit Conor (94) 1
+
+### GT1 Gertan (facoltativa), l'altare meditato, al ritorno: R32
+mod/converse/B025_Gertan.u6s: Gertan (PNG 124)
+compagnia 1,2, oro 5000, bit 124:0,193:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a burly man, who looks a little healthier than the other patients.]
+   19  "Tis good to see thee again, Avatar."
+       
+       He raises himself painfully on one elbow.*
+       
+       "Thou hast spoken the mantra at the very altar where my men fell? Then they did not fall for nothing."
+   24    SETF Gertan (124) bit 1
+
+> bye
+   71  "May thy efforts meet with more success than mine!"
+   72    [BYE]
+
+In tutto: karma +0; bit Gertan (124) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/dialoghi/mondi/gt1.json
+
+### GT2 la visita dopo: niente
+mod/converse/B025_Gertan.u6s: Gertan (PNG 124)
+compagnia 1,2, oro 5000, bit 124:0+1,193:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a burly man, who looks a little healthier than the other patients.]
+   19  "Tis good to see thee again, Avatar."
+
+> bye
+   71  "May thy efforts meet with more success than mine!"
+   72    [BYE]
+
+In tutto: karma +0
+
+### GT3 il primo incontro (chiede il nome): R32 dopo
+mod/converse/B025_Gertan.u6s: Gertan (PNG 124)
+compagnia 1,2, oro 5000, bit 193:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a burly man, who looks a little healthier than the other patients.]
+   11  "Good (cough) day, milord. What is thy name?"
+
+> Avatar
+   13  "I am called Gertan. My fellows and I are recovering from a fierce @battle."
+   15    SETF Gertan (124) bit 0
+   23  He raises himself painfully on one elbow.*
+       
+       "Thou hast spoken the mantra at the very altar where my men fell? Then they did not fall for nothing."
+   24    SETF Gertan (124) bit 1
+
+> bye
+   71  "May thy efforts meet with more success than mine!"
+   72    [BYE]
+
+In tutto: karma +0; bit Gertan (124) 0+1

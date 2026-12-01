@@ -1,0 +1,25 @@
+Prove della ricerca «il motore» della F7 (15/10/2026). Il resoconto e' in ../../motore.md, §5.
+Tutte fatte in scratch (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f7/motore),
+su copie; qui restano solo gli script e gli esiti in testo (niente file del gioco).
+
+1. enet_prova.cpp -> esito_enet.txt
+   L'ENet che ScummVM 2.9 porta con se' (scummvm-it/backends/networking/enet/source, ENet 1.3.17), compilato
+   da solo con le definizioni di config.mk:280, ospite e cliente nello stesso processo, solo su 127.0.0.1,
+   porta scelta dal sistema e chiusa all'uscita. Comando:
+     SRC=/data/claude/ultima6/scummvm-it/backends/networking/enet/source
+     D="-DHAS_GETADDRINFO -DHAS_GETNAMEINFO -DHAS_GETHOSTBYADDR_R -DHAS_GETHOSTBYNAME_R -DHAS_POLL -DHAS_FCNTL \
+        -DHAS_INET_PTON -DHAS_INET_NTOP -DHAS_MSGHDR_FLAGS -DHAS_SOCKLEN_T"
+     g++ -O1 $D -iquote $SRC enet_prova.cpp $SRC/{callbacks,compress,host,list,packet,peer,protocol,unix}.cpp -o prova
+   (-iquote e non -I: la cartella ha un suo time.h che nasconderebbe quello di sistema.)
+
+2. Senza schermo (esito_senzaschermo_log.txt). Il binario scummvm-it/scummvm di oggi, con
+   SDL_VIDEODRIVER=dummy e SDL_AUDIODRIVER=dummy, una copia di build/ul6 col SAVEGAME del punto 04 della
+   campagna, configurazione, savepath, XDG e U6_LIVE_STATE/U6_TELEMETRIA/U6_PREFERENZE in scratch,
+   --save-slot=1 (il Salvataggio Originale). Esito: parte, carica, scrive vivo.json (Rinaldo, 16:42, 7-04-0161, la
+   compagnia al suo posto) e il segmento del registro con il «caricamento»; in 20 secondi senza tasti usa
+   il 3,4% di un core e l'ora di gioco non si muove. Con autosave_period=15 scrive l'autosalvataggio
+   (slot 0) in scratch. Chiuso con kill del suo PID.
+
+3. diff_stato.py -> esito_diff_stato.txt
+   Quanti byte cambiano fra due SAVEGAME (pacchetto -> punto 01, punto 01 -> punto 04), per zona di
+   OBJLIST e per blocco OBJBLK.

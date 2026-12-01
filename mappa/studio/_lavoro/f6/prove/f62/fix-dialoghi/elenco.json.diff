@@ -1,0 +1,95 @@
+--- a/elenco.json
++++ b/elenco.json
+@@ -1,6 +1,6 @@
+ {
+  "descrizione": "F6.2, lotto R1 del «mondo si accorge di te»: le 19 reazioni delle imprese (17 e le facoltative R14 e R32, D12 a), come stanno nei listati di mod/converse e in traduzione/dialoghi.po. Generato da f6/prove/f62/dialoghi/reazioni_f62.py.",
+- "regole": "Ogni reazione esce al piu' una volta per conversazione (il blocco salta oltre le altre) e una volta sola (bit «gia' detto» del PNG che parla), tranne R07 di Nystul, detta a ogni visita. Prima del saluto per Lord British, Anya e Mariah (D17 a), dopo negli altri casi; Geoffrey e Nystul al posto della loro frase di ritorno, con BYE. Niente karma, oggetti o parole chiave nuove.",
++ "regole": "Ogni reazione esce al piu' una volta per conversazione (il blocco salta oltre le altre) e una volta sola (bit «gia' detto» del PNG che parla), tranne R07 di Nystul, detta a ogni visita. Prima del saluto per Lord British, Anya e Mariah (D17 a), dopo negli altri casi; Geoffrey e Nystul al posto della loro frase di ritorno, con BYE. Niente karma, oggetti o parole chiave nuove. Dopo R31, R12, R13, R14 e R17 le risposte che le smentirebbero hanno una variante coerente dietro lo stesso bit (dopo_la_reazione; D18 a, allargata).",
+  "reazioni": [
+   {
+    "id": "R01",
+@@ -383,27 +383,78 @@
+    "fonte": "f6/critica_fedelta.md:65-66; src/converse/B025_Gertan.u6s:36-38"
+   }
+  ],
+- "aganar_dopo_R31": [
++ "dopo_la_reazione": [
+   {
+-   "parole": "rune",
++   "listato": "mod/converse/A039_Aganar.u6s",
++   "reazione": "R31",
++   "parole": "rune,care",
+    "condizione": "bit 1 di Aganar (39)",
+    "en": "\"I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest.\"",
+    "it": "\"L'avevo affidata a Beyvin, l'uomo più onesto che abbia mai conosciuto. Ora che non c'è più, che serva alla vostra impresa.\"",
+-   "nota": "non e' una reazione: la risposta di sempre al passato, dopo R31"
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
+   },
+   {
++   "listato": "mod/converse/A039_Aganar.u6s",
++   "reazione": "R31",
+    "parole": "penu",
+    "condizione": "bit 1 di Aganar (39)",
+    "en": "\"I never could see what Beyvin saw in her.\"",
+    "it": "\"Non ho mai capito che cosa ci trovasse Beyvin, in lei.\"",
+-   "nota": "non e' una reazione: la risposta di sempre al passato, dopo R31"
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
+   },
+   {
++   "listato": "mod/converse/A039_Aganar.u6s",
++   "reazione": "R31",
+    "parole": "beyv",
+    "condizione": "bit 1 di Aganar (39)",
+    "en": "\"Beyvin is gone. Moonglow hath lost its most honest man.\"",
+    "it": "\"Beyvin non c'è più. Moonglow ha perso il suo uomo più onesto.\"",
+-   "nota": "non e' una reazione: la risposta di sempre al passato, dopo R31"
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R31"
++  },
++  {
++   "listato": "mod/converse/A044_Nomaan.u6s",
++   "reazione": "R12",
++   "parole": "rune",
++   "condizione": "bit 1 di Nomaan (44)",
++   "en": "\"I won it in a tourney once - and now thou hast it. There's a fine @tale about it!\"",
++   "it": "\"Una volta la vinsi in un torneo... e ora ce l'avete voi. C'è una bella @storia in proposito!\"",
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R12"
++  },
++  {
++   "listato": "mod/converse/A044_Nomaan.u6s",
++   "reazione": "R12",
++   "parole": "hole",
++   "condizione": "bit 1 di Nomaan (44)",
++   "en": "\n\n\"To no avail, though. We never saw it again, until thou didst show it me.\"",
++   "it": "\n\n\"Ma fu inutile. Non l'abbiamo più rivista, finché non me l'avete mostrata voi.\"",
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R12"
++  },
++  {
++   "listato": "mod/converse/A059_Lenora.u6s",
++   "reazione": "R13",
++   "parole": "rune",
++   "condizione": "bit 2 di Lenora (59)",
++   "en": "\"A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done.\"",
++   "it": "\"Un @ladro l'ha rubata dalla tomba del nostro precedente Sindaco. Ora ce l'avete voi: fate in modo che torni qui, a impresa compiuta.\"",
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R13"
++  },
++  {
++   "listato": "mod/converse/A060_Boskin.u6s",
++   "reazione": "R14",
++   "parole": "rune",
++   "condizione": "bit 2 di Boskin (60)",
++   "en": "\"You've got it already, ain't you? So what about lettin' me @go?\"",
++   "it": "\"Ce l'avete già, no? E allora, che ne dite de lasciamme @andà?\"",
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R14"
++  },
++  {
++   "listato": "mod/converse/A089_Marney.u6s",
++   "reazione": "R17",
++   "parole": "rune",
++   "condizione": "bit 1 di Marney (89)",
++   "en": "\"My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew.\"\n",
++   "it": "\"Mio padre era il custode della runa. L'aveva nascosta nella mia cassa del corredo, e io non l'ho mai saputo.\"\n",
++   "nota": "non e' una reazione: la risposta di sempre, detta come chi ha gia' detto R17"
+   }
+  ]
+ }
+\ Manca newline alla fine del file

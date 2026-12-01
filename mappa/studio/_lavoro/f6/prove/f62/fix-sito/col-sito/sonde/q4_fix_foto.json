@@ -1,0 +1,26 @@
+[
+ {
+  "spoiler": 2,
+  "url": "/personaggi.php#png=5",
+  "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Lord British'",
+  "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll(\"#scheda-corpo section\"),function(x){var h=x.querySelector(\"h3\");return h&&/Ti ha parlato/.test(h.textContent);})[0];if(s)s.scrollIntoView({block:'start'});return s?s.innerText.length:null;})()",
+  "foto": "lb_tutto_fix.png"
+ },
+ {
+  "spoiler": 2,
+  "url": "/personaggi.php#png=15",
+  "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Anya'",
+  "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll(\"#scheda-corpo section\"),function(x){var h=x.querySelector(\"h3\");return h&&/Ti ha parlato/.test(h.textContent);})[0];if(s)s.scrollIntoView({block:'start'});return s?s.innerText.length:null;})()",
+  "foto": "anya_tutto_fix.png"
+ },
+ {
+  "spoiler": 0,
+  "url": "/personaggi.php#png=6",
+  "attesa": "document.getElementById('scheda-nome') && document.getElementById('scheda-nome').textContent==='Nystul'",
+  "pausa": 2.5,
+  "js": "(function(){var s=[].filter.call(document.querySelectorAll(\"#scheda-corpo section\"),function(x){var h=x.querySelector(\"h3\");return h&&/Ti ha parlato/.test(h.textContent);})[0];if(s)s.scrollIntoView({block:'start'});return s?s.innerText.length:null;})()",
+  "foto": "nystul_0_fix.png"
+ }
+]

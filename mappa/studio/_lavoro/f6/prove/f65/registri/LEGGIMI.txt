@@ -1,0 +1,138 @@
+F6.5, REGISTRI (agente dei registri, 9/10/2026, pomeriggio; display :74)
+=====================================================================
+
+Che cosa e' stato fatto
+-----------------------
+1. mappa/manuale/motori.json, tre righe (le altre 17 intatte, confrontate con f6/prima_f65/mappa/manuale/motori.json):
+   - «consegne-borsa» riscritta: le cinque consegne dell'originale (Sandy, Ephemerides, Pridgarm, Homer, Morchella)
+     nell'originale davano il premio e lasciavano l'oggetto nella borsa; con la mod lo tolgono con DELETE dal portatore,
+     controllano e solo allora danno il premio. Niente piu' «tiratelo fuori». Fonti: le righe dei listati di oggi.
+   - «qualita-oggetti» riscritta: ScummVM ora guarda la qualita' in DELETE, GIVE e OBJINPARTY (D52 a), con la prova
+     fatta qui (sotto, sg1-sg3) e il codice della patch; la nota sulla chiave in borsa dice l'originale e la mod.
+   - «resurrezione» nuova, subito dopo «nono»: nell'originale gratis per chi porta il corpo e ha le monete (P-B5);
+     con la mod si paga nei due motori, l'oro del corpo paga per primo (D32 a, D53 a).
+   Le tre righe le scrive righe_motori_f65.py (testi a mano nello script, numeri di riga cercati nei listati e nei
+   sorgenti con un'ancora sul contenuto). Poi mappa/strumenti/genera_manuale.py: in web/dati/manuale.json cambia solo
+   «motori» (uso, compendio e quiz uguali; incantesimi.json uguale al byte; le scansioni non riscritte).
+   Ogni riga ha un campo «_nota_f65»: le prove nel gioco delle correzioni dei dialoghi sono degli agenti dei dialoghi
+   e del collaudo, ancora in corso quando le righe sono state scritte.
+
+2. Catalogo e indizi (mappa/web/dati/): nessuna voce diceva che una consegna lascia l'oggetto nella borsa, che va
+   tirato fuori o che la resurrezione e' gratis (controllato con una ricerca su tutto web/dati e manuale/, e ora dal
+   generatore e dal banco). Dipendevano invece dalla forma della consegna le FONTI delle voci scritte a mano delle
+   cinque consegne («GIVE dal portatore», righe di src/ o righe vecchie di mod/), e la descrizione della condizione
+   manuale di runa_giustizia/chiave_resa («GIVE della chiave 64/11»). In piu' la F6.5 ha spostato le righe di
+   A075_Sandy e A035_Ephemerides, che altre voci citano per altro. Le scrive ora dati_f65.py (25 campi: 13 del
+   catalogo, 12 degli indizi; elenco sotto), dai listati di mod/converse; i testi letti dal giocatore non cambiano.
+   dati_f65.py si rilancia come gli altri tre, in qualunque ordine:
+       python3 mappa/studio/_lavoro/f6/prove/f65/registri/dati_f65.py [--scrivi] [--web DIR] [--mod DIR]
+   Si ferma se un listato non ha la forma nuova (DELETE dal portatore, controllo, premio dopo il controllo, nessun
+   GIVE dell'oggetto dal portatore) o se nel sito c'e' una frase vietata (FRASI_VIETATE).
+   Campi scritti: catalogo torta/uovo, torta/sandy, lenti/ephemerides, lenti/spada, lenti/lente_britannia,
+   missione_avatar/strumenti, runa_giustizia/chiave_resa (fonte e condizione.descrizione), mappa_strappata/mantello,
+   mappa_strappata/pezzo_405, traguardi studiosi_lycaeum, occhi_sul_cielo, parola_di_pirata; indizi torta/uovo,
+   torta/sandy, lenti/ephemerides, lenti/spada, lenti/lente_britannia, missione_avatar/strumenti,
+   runa_giustizia/chiave_resa, mappa_strappata/mantello, mappa_strappata/pezzo_405, mappa_strappata/whitsaber,
+   mappa_strappata/pezzo_402, mappa_strappata/pezzo_403.
+
+3. Rilanciati nell'ordine: dati_f61.py --scrivi (scritto: le righe di Tiberius spostate dal commento della F6.5),
+   dati_f62.py --scrivi (gia' cosi'), dati_f64.py --scrivi (scritto: le righe del .po spostate dalle voci nuove di
+   Ephemerides e Pridgarm, e la fonte del tesoro di Sylaina che ora cita mod/converse/B017_Homer.u6s:207),
+   dati_f65.py --scrivi (25 campi), di nuovo i quattro senza --scrivi: tutti «gia' cosi'». genera_album.py: 311
+   coppie PNG/bit; l'album cambia solo per Mortude, bit [] -> [0] (D34 a, il listato dei dialoghi-a).
+
+4. Banco del cronista (f6/prove/f61/cronista/banco_cronista.py): gruppo nuovo F6.5 (dati_f65_allineati,
+   consegne_nelle_fonti, niente_borsa_ne_gratis, manuale_delle_differenze); generatori_in_qualunque_ordine (F6.4)
+   con dati_f65.py dentro i tre ordini; le due prove dell'album (F6.2 e F6.4) contano anche il bit 0 di Mortude
+   (BIT_F65), come gia' i bit dei fili.
+
+Prove, con gli esiti
+--------------------
+- banco_prima.txt (15:04-15:07): NON TORNA una prova, generatori_in_qualunque_ordine, «e sono quelli del sito».
+  Non era un difetto: mentre girava l'agente dei dialoghi-b aveva appena scritto A026_Tiberius (15:06), e
+  dati_f61.py dava le righe nuove (34 -> 46, 442 -> 455), unica differenza (rifatto a mano nei tre ordini).
+- banco_dopo.txt (16:41-16:44, dopo tutto): uscita 0; storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 9/9,
+  F6.4 11/11 (747 controlli), F6.5 4/4 (57 controlli).
+- banco_f65_coi_dati_di_prima.txt: le quattro prove F6.5 con catalogo, indizi e manuale di f6/prima_f65 (--web
+  copia): consegne_nelle_fonti e manuale_delle_differenze NON TORNANO (15 + 1 controlli), come devono.
+- prova_qualita_scummvm.sh (ScummVM, copia del binario scummvm-it/scummvm delle 15:17, sha1 f23e99d4b769; Xvfb :74;
+  salvataggio originale del banco dallo slot 1; Pridgarm col listato della build vera delle 14:17, cioe' col GIVE 64/11
+  dell'originale; due chiavi 64 a Dupre, bit 2 di Pridgarm acceso):
+    sg1 (64/13 poi 64/11), due volte: prima [[64,13],[64,11]], dopo [[64,13]], karma 81 -> 88
+    sg2 (64/11 poi 64/13): prima [[64,11],[64,13]], dopo [[64,13]], karma 81 -> 88
+    sg3 (la sola 64/13): «Be', e dov'e'?», dopo [[64,13]], karma 81
+  Col binario dell'8/10 la sg1 lasciava la 64/11 (f6/prove/f61/rif-interprete). vivo.json prima e dopo in
+  salvataggi/, schermate in schermate/.
+- interprete_f65.sh -> interprete.txt (tools/u6interp.py di oggi, --motore dos e scummvm, 58 conversazioni):
+  i sei guaritori pagano 400 (Stephanie 350) dal portatore anche dalla borsa, 400 con 65 dal corpo (corpo_oro),
+  colletta di 400 con 65 del morto (colletta_corpo), sempre RESURRECT; le cinque consegne con l'oggetto nella borsa
+  di Dupre: DELETE dalla borsa, NEW al personaggio, premio; senza l'oggetto nessun premio; Pridgarm con 64/13 e 64/11
+  nella borsa prende la 64/11 nei due motori.
+
+Aperti
+------
+- Le prove nel gioco delle correzioni dei dialoghi (consegne e resurrezione) non sono mie: le righe lo dicono in
+  «_nota_f65». Se il collaudo cambia i listati, rilanciare righe_motori_f65.py --scrivi, genera_manuale.py,
+  dati_f65.py --scrivi e il banco (che lo segnala da solo: dati_f65_allineati, consegne_nelle_fonti).
+- mappa/LEGGIMI.md, «Rigenerare», non nomina dati_f65.py (non e' un mio file).
+- PROGETTO_F6.md par. 3.11: le righe consegne-borsa e qualita-oggetti sono «da riscrivere con la F6.5», e la
+  resurrezione e' fra le cose «da non scrivere»: ora sono scritte (20 righe in motori.json).
+- «Di casa a Paws» (catalogo) non conta Mortude (101), il cui nome non si accendeva mai: ora si accende (D34 a).
+
+Correzione «registri» dopo il collaudo (9/10/2026, sera; display :93)
+----------------------------------------------------------------------
+Tre difetti segnalati dai collaudatori, tutti veri, tutti nei documenti (il motore e i listati vanno bene).
+
+1. I maestri d'ascia mancavano fra i dialoghi toccati dalla D52 a. Arty, Peer, Trebor e Fentrissa vendono gli atti di
+   proprieta' con GIVE 149 e la qualita' presa da una tabella DATA (src/converse/A028_Arty.u6s:205,
+   mod/converse/A053_Peer.u6s:180, mod/converse/A072_Trebor.u6s:183, src/converse/B022_Fentrissa.u6s:153): la prima
+   ricerca aveva guardato solo le qualita' scritte per esteso. Una ricerca su tutti i listati (DELETE, GIVE e
+   OBJINPARTY con una qualita' diversa da 0) non trova altri dialoghi oltre a quelli gia' elencati.
+   Corretti: traduzione/bug_originali.md:130 (la colonna ScummVM da «aperto» a «corretto nella F6.5», con le prove
+   dell'agente del motore e i maestri d'ascia; nella colonna del difetto il maestro d'ascia, in quella dell'originale che i
+   maestri d'ascia li' non sono provati) e il _fonte di «qualita-oggetti» (maestri_ascia() in righe_motori_f65.py
+   legge riga del GIVE e qualita' dalla tabella). Nella colonna ScummVM di «qualita-oggetti» una frase per il
+   giocatore: prima della correzione il maestro d'ascia che vendeva una scialuppa perdeva l'atto di una nave.
+2. consegne-borsa diceva «premio a 207» per Homer (e' SETF 4; il premio e' l'ADDKARMA 10 a 206) e «premio a 114» per
+   Morchella (e' SETF 7; il pezzo di mappa e' il GIVE 405 a 115). Ora ogni consegna si dice con le parole del catalogo
+   (forma_consegna()), e righe_motori_f65.py si ferma se dati_f65.py non scrive lo stesso testo nel sito.
+3. resurrezione e consegne-borsa erano ferme a prima delle prove nel gioco: tolti i due «_nota_f65», la colletta in
+   ScummVM e' «provata il 9 ottobre 2026», le colonne dicono le prove originale e ScummVM, i _fonte citano dialoghi-a,
+   dialoghi-b, col-dos e la r4 rifatta; qualita-oggetti cita le prove dell'agente del motore (f65/motore/LEGGIMI.txt
+   par. 3, esiti/tabella.txt) e le chiamate di match_quality (:699, :712, :1076-1082) al posto delle righe dei case.
+
+Rilanciati: righe_motori_f65.py --scrivi (cambiano solo le tre righe), mappa/strumenti/genera_manuale.py (in
+web/dati/manuale.json cambia solo «motori»; incantesimi.json uguale, sorgenti ferme dal 24/9 e dall'8/10), i quattro
+dati_f6x.py senza --scrivi (tutti «gia' cosi'»). Nessun listato, nessun .po, nessun bit: niente build, niente album.
+
+Banco del cronista: due prove nuove nel gruppo F6.5.
+- righe_motori_allineate: righe_motori_f65.py senza --scrivi non cambierebbe nulla.
+- manuale_e_catalogo_concordi: ogni consegna detta come nel catalogo, il premio col suo nome e la sua riga dentro
+  l'intervallo citato, niente «premio a N», niente «_nota_f65», la colletta provata, i quattro GIVE 149 citati.
+  Col motori.json di prima della correzione (copia in fix/motori_prima_della_correzione.json) 28 controlli su 39
+  non tornano (fix/banco_nuova_prova_col_manuale_di_prima.txt).
+
+Prove, esiti reali
+- fix/banco_prima.txt (19:46): uscita 0, tutte le prove (F6.5 4/4).
+- r4_tiberius_colletta in ScummVM (lo script del collaudo, f6/prove/f62/col-registri/svm/prova_svm.sh, con le mie
+  cartelle; build di prova dei listati di oggi sotto flock, CONVERSE.A c37088684caf..., uguale a quella di
+  dialoghi-a e col-dos; binario f23e99d4b769; Xvfb :93): prima Avatar 100, Dupre 65/q0 (il corpo) e 30/q0, Iolo 300,
+  Shamino caduto; sullo schermo «La compagnia fa una colletta per il compagno caduto» ... «E i morti tornano in
+  vita!»; dopo Avatar 0, Dupre 0, Iolo 95, Shamino nella compagnia senza monete: -400. fix/esiti_r4_svm/.
+- peer_scialuppa e peer_tre_scialuppe in ScummVM (casi e scenari del collaudo del motore, fix/svm_fix.py, build
+  vera delle 14:17, dove Peer e' quello di oggi; binario f23e99d4b769): una scialuppa a 30 monete, Peer resta con
+  149/3, 149/4, 149/131 e l'Avatar ha la 149/130; con tre «skif» vende la 130, poi la 131, poi «Mi spiace, vi ho
+  venduto la mia ultima scialuppa», Peer resta con 149/3 e 149/4. Come il collaudo col binario corretto e con quello
+  dell'albero pulito. fix/esiti/ (tabella.txt).
+- fix/banco_dopo.txt (20:01, dopo tutto): uscita 0; storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.3dos 9/9,
+  F6.4 11/11, F6.5 6/6 (98 controlli).
+
+Da cambiare in file non miei
+- f6/prove/f65/motore/LEGGIMI.txt par. 3 e il commento di scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp
+  :1639-1649: aggiungere i maestri d'ascia (GIVE 149 con la qualita' da una tabella). Il commento vive anche nella
+  patch: toccarlo vuol dire ricompilare e rifare tools/scummvm-it.patch; se ne cambia il numero di righe, rilanciare
+  righe_motori_f65.py --scrivi e genera_manuale.py (righe_motori_allineate lo segnala).
+- traduzione/bug_originali.md, righe 144 (Mortude), 145 (Charlotte), 189 (consegne), 190 (resurrezione) e una
+  sezione «Corretti in F6.5»: sono ancora «da correggere nella F6.5»; li ho lasciati a chi chiude (non sono difetti
+  segnalati a me). A :189 la frase «In ScummVM la forma DELETE per lui riesce solo correggendo il motore» ora e'
+  fatta.

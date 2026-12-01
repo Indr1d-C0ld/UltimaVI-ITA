@@ -1,0 +1,66 @@
+{
+ "descrizione": "Skara Brae con Michael affrontato ma il fantasma non ancora in pace: Quenton bit 0, 6 (verita' rivelata) e 7 (seduta), Michael bit 0 e 5; alle 10 nella piazza, i paesani al loro posto",
+ "per": [
+  "F6.3 (par. 3.3, lotto R2): Yorl R21, Trenton R22, Stivius R23 si', Marney R18, Marta R19, Gideon R20 no (vogliono il bit 5 di Quenton)"
+ ],
+ "note": "Come skara_brae_quenton del banco, ma Quenton senza il bit 5 (mod/converse/A091_Quenton.u6s:125): chi affronta Michael e non torna dal fantasma. Marney, Marta e Stivius 'vicino' alla compagnia (gia' conosciuti, 0x01), come f63_skara_vicini; Trenton accanto, al posto dell'agenda.",
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   85,
+   513,
+   0
+  ]
+ },
+ "bit": {
+  "Quenton": [
+   0,
+   6,
+   7
+  ],
+  "Michael": [
+   0,
+   5
+  ]
+ },
+ "png": [
+  {
+   "attore": "Marney",
+   "vicino": [
+    -2,
+    0
+   ]
+  },
+  {
+   "attore": "Marta",
+   "vicino": [
+    2,
+    0
+   ]
+  },
+  {
+   "attore": "Stivius",
+   "vicino": [
+    0,
+    2
+   ]
+  },
+  {
+   "attore": "Gideon"
+  },
+  {
+   "attore": "Yorl"
+  },
+  {
+   "attore": "Trenton"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ },
+ "flag": {
+  "Marney": "0x01",
+  "Marta": "0x01",
+  "Stivius": "0x01"
+ }
+}

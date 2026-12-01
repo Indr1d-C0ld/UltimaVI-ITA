@@ -1,0 +1,190 @@
+{
+ "nota": "Fette nell'ordine del CSS (alto, destra, basso, sinistra), in pixel di gioco. La pergamena 31 e' trasparente: il fondo lo mette l'elemento (31, o 8f a lume di candela), senza fill; restano opachi solo i puntini di pergamena chiusi nella fiamma («pergamena_opaca» ne conta i pixel). Solo border-image-repeat: repeat. «css» e' la cornice, «fondo.css» il fondo: dipinto nel rettangolo rientrato di «fondo.rientri», non esce dalla sagoma (serve quando l'elemento posa su un fondo diverso dal suo, come il rotolo sulla mappa; su pergamena uguale basta background-color). «fondo.dentro_scoperti» sono i pixel di dentro fuori dal rettangolo: li' si vede la pagina. Le variabili: --px, il pixel di gioco; --fondo, il colore dell'elemento. Le misure: le tessere dei lati sono centrate e cadono a pixel interi solo se larghezza e altezza dell'elemento (il riquadro del bordo) sono multipli interi di --px e, divise per --px, hanno la parita' dell'immagine su quell'asse, scritta in «parita'»; se no, con --px 2 o piu', a ogni giunto fra angolo e lato una colonna (o riga) resta larga mezzo pixel di gioco. Non conta la parita' dei px: con --px 2 la cornice (297, dispari) vuole 594 px, il cartiglio (290, pari) 580 o 584 ma non 582. «css_larghezza» da' la larghezza piu' grande che sta nel contenitore e rispetta la regola (round() di CSS); per l'altezza, se e' fissata, la stessa formula con la misura al posto di 100%; se la decide il contenuto, va portata alla parita' giusta per costruzione o dallo script. «fasi»: la cornice e' provata a tutte le misure con la parita' giusta: per ogni asse tutte le fasi del repeat, combinate negli angoli («combinazioni_provate»). A un giunto un pixel di pergamena puo' restare chiuso nella fiamma (un buco: a lume di candela un punto scuro), o la pergamena opaca toccare un canale aperto (un puntino: un punto chiaro). «resa_opaca» e' la pergamena resa opaca perche' sarebbe un buco piu' spesso che un puntino, contando il buco il doppio; «buchi_rimasti» sono i pixel che restano buchi in qualche misura, «puntini» quelli di pergamena opaca che in qualche misura toccano il dentro o il fuori; col fondo 31 non si vedono. «con_varco» conta (al piu') le combinazioni in cui una rientranza del fuori tocca un canale del dentro: non cambia quello che si vede, e il rettangolo del fondo resta fuori dal fuori della sagoma in ogni misura. Il tratto di ogni lato e' scelto perche' ripetuto si ricucia come nell'originale (vedi estrai_grafica.py); in «origine» il primo e l'ultimo pixel di ogni tratto (x per i lati orizzontali, y per i verticali) nell'immagine sorgente.",
+ "cornice": {
+  "file": "cornice.png",
+  "larghezza": 297,
+  "altezza": 191,
+  "fette": [
+   16,
+   16,
+   16,
+   16
+  ],
+  "lato_orizzontale": 265,
+  "lato_verticale": 159,
+  "ripetizione": "repeat",
+  "parita": {
+   "larghezza": "dispari",
+   "altezza": "dispari"
+  },
+  "css_larghezza": "box-sizing: border-box; width: calc(var(--px) + round(down, 100% - var(--px), 2 * var(--px)));",
+  "css": "border-style: solid; border-color: transparent; border-width: calc(16 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px)); border-image: url(u6/cornice.png) 16 16 16 16 / calc(16 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px)) repeat; image-rendering: pixelated;",
+  "fondo": {
+   "rientri": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pixel_fuori": 0,
+   "dentro_scoperti": 0,
+   "css": "background: var(--fondo);"
+  },
+  "pergamena_opaca": 138,
+  "fasi": {
+   "combinazioni_provate": 94486,
+   "con_varco": 0,
+   "resa_opaca": 1,
+   "buchi_rimasti": 35,
+   "puntini": 25
+  },
+  "origine": {
+   "fonte": "ul6/PAPER.BMP, con la meta' bassa del lato destro capovolta e la meta' destra del bordo basso specchiata (ritagli.py); x e y dei tratti su questa base",
+   "alto": "PAPER.BMP 21-285 (giunto 0.50)",
+   "basso": "PAPER.BMP 27-291 (giunto 0.00)",
+   "sinistra": "PAPER.BMP 24-182 (giunto 0.25)",
+   "destra": "PAPER.BMP 20-178 (giunto 0.00)"
+  }
+ },
+ "rotolo": {
+  "file": "rotolo.png",
+  "larghezza": 143,
+  "altezza": 77,
+  "fette": [
+   13,
+   11,
+   12,
+   9
+  ],
+  "lato_orizzontale": 123,
+  "lato_verticale": 52,
+  "ripetizione": "repeat",
+  "parita": {
+   "larghezza": "dispari",
+   "altezza": "dispari"
+  },
+  "css_larghezza": "box-sizing: border-box; width: calc(var(--px) + round(down, 100% - var(--px), 2 * var(--px)));",
+  "css": "border-style: solid; border-color: transparent; border-width: calc(13 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px)); border-image: url(u6/rotolo.png) 13 11 12 9 / calc(13 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px)) repeat; image-rendering: pixelated;",
+  "fondo": {
+   "rientri": [
+    0,
+    6,
+    0,
+    6
+   ],
+   "pixel_fuori": 520,
+   "dentro_scoperti": 0,
+   "css": "background: linear-gradient(var(--fondo), var(--fondo)) calc(6 * var(--px)) 0 / calc(100% - 12 * var(--px)) 100% no-repeat border-box;"
+  },
+  "pergamena_opaca": 0,
+  "fasi": {
+   "combinazioni_provate": 14352,
+   "con_varco": 0,
+   "resa_opaca": 0,
+   "buchi_rimasti": 0,
+   "puntini": 0
+  },
+  "origine": {
+   "fonte": "ul6/NEWMAGIC.BMP, righe 0-77",
+   "alto": "NEWMAGIC.BMP 9-131 (giunto 0.25)",
+   "basso": "NEWMAGIC.BMP 9-131 (giunto 0.25)",
+   "sinistra": "NEWMAGIC.BMP 13-64 (giunto 0.25)",
+   "destra": "NEWMAGIC.BMP 13-64 (giunto 0.25)"
+  },
+  "cappuccio_alto": 13,
+  "fascia": 52,
+  "cappuccio_basso": 12
+ },
+ "cartiglio": {
+  "file": "cartiglio.png",
+  "larghezza": 290,
+  "altezza": 79,
+  "fette": [
+   7,
+   8,
+   5,
+   7
+  ],
+  "lato_orizzontale": 275,
+  "lato_verticale": 67,
+  "ripetizione": "repeat",
+  "parita": {
+   "larghezza": "pari",
+   "altezza": "dispari"
+  },
+  "css_larghezza": "box-sizing: border-box; width: round(down, 100%, 2 * var(--px));",
+  "css": "border-style: solid; border-color: transparent; border-width: calc(7 * var(--px)) calc(8 * var(--px)) calc(5 * var(--px)) calc(7 * var(--px)); border-image: url(u6/cartiglio.png) 7 8 5 7 / calc(7 * var(--px)) calc(8 * var(--px)) calc(5 * var(--px)) calc(7 * var(--px)) repeat; image-rendering: pixelated;",
+  "fondo": {
+   "rientri": [
+    4,
+    4,
+    4,
+    2
+   ],
+   "pixel_fuori": 592,
+   "dentro_scoperti": 105,
+   "css": "background: linear-gradient(var(--fondo), var(--fondo)) calc(2 * var(--px)) calc(4 * var(--px)) / calc(100% - 6 * var(--px)) calc(100% - 8 * var(--px)) no-repeat border-box;"
+  },
+  "pergamena_opaca": 40,
+  "fasi": {
+   "combinazioni_provate": 41200,
+   "con_varco": 237,
+   "resa_opaca": 0,
+   "buchi_rimasti": 30,
+   "puntini": 22
+  },
+  "origine": {
+   "fonte": "angoli e lati orizzontali da ul6/END.SHP 10 (forme/end-10.png), lati verticali da due cartigli ciascuno (forme/blocks-NN.png, end-10.png)",
+   "alto": "END.SHP 10 28-302 (giunto 0.50)",
+   "basso": "END.SHP 10 11-285 (giunto 0.50)",
+   "sinistra": "END.SHP 10 14-44, BLOCKS.SHP 3 18-53 (giunto 0.50)",
+   "destra": "BLOCKS.SHP 2 17-40, BLOCKS.SHP 3 19-61 (giunto 0.25)"
+  }
+ },
+ "vellum": {
+  "file": "vellum.png",
+  "larghezza": 236,
+  "altezza": 86,
+  "fette": [
+   7,
+   7,
+   8,
+   8
+  ],
+  "lato_orizzontale": 221,
+  "lato_verticale": 71,
+  "ripetizione": "repeat",
+  "parita": {
+   "larghezza": "pari",
+   "altezza": "pari"
+  },
+  "css_larghezza": "box-sizing: border-box; width: round(down, 100%, 2 * var(--px));",
+  "css": "border-style: solid; border-color: transparent; border-width: calc(7 * var(--px)) calc(7 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px)); border-image: url(u6/vellum.png) 7 7 8 8 / calc(7 * var(--px)) calc(7 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px)) repeat; image-rendering: pixelated;",
+  "fondo": {
+   "rientri": [
+    5,
+    5,
+    5,
+    4
+   ],
+   "pixel_fuori": 524,
+   "dentro_scoperti": 167,
+   "css": "background: linear-gradient(var(--fondo), var(--fondo)) calc(4 * var(--px)) calc(5 * var(--px)) / calc(100% - 9 * var(--px)) calc(100% - 10 * var(--px)) no-repeat border-box;"
+  },
+  "pergamena_opaca": 72,
+  "fasi": {
+   "combinazioni_provate": 35086,
+   "con_varco": 1561,
+   "resa_opaca": 0,
+   "buchi_rimasti": 44,
+   "puntini": 28
+  },
+  "origine": {
+   "fonte": "ul6/VELLUM1.SHP 0 (forme/vellum1-00.png)",
+   "alto": "VELLUM1.SHP 0 18-238 (giunto 0.50)",
+   "basso": "VELLUM1.SHP 0 37-257 (giunto 0.50)",
+   "sinistra": "VELLUM1.SHP 0 10-80 (giunto 0.00)",
+   "destra": "VELLUM1.SHP 0 11-81 (giunto 0.00)"
+  }
+ }
+}

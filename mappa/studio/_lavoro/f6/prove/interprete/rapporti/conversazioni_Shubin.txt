@@ -1,0 +1,55 @@
+mod/converse/B054_Shubin.u6s: Shubin (PNG 153)
+compagnia 1,2, oro 5000, oggetti 2:417, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: a man with a wide bottom. His voice is almost like a woman's.]
+   17  "Ooh, you look so thin! Here, have a bite of bread."
+       He gives you a @roll; it is still warm from the oven.
+
+> drag
+   82  "Have you one with you?" 
+
+> y
+  111  "Oh, thank you, thank you, thank you!"
+  112    - Dupre perde 1 uovo di drago (417)
+  113    karma +5
+  114    SETF Shubin (153) bit 1
+
+> drag
+   82  "Have you one with you?" 
+
+> y
+   98  "Oh, do not tease old Shubin so, milord!"
+
+(in attesa di una parola)
+
+In tutto: karma +5; bit Shubin (153) 1
+inventari: Dupre -1 uovo di drago (417)
+
+src/converse/B054_Shubin.u6s: Shubin (PNG 153)
+compagnia 1,2, oro 5000, oggetti 2:417, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a man with a wide bottom. His voice is almost like a woman's.]
+    5  "Ooh, you look so thin! Here, have a bite of bread."
+       He gives you a @roll; it is still warm from the oven.
+
+> drag
+   70  "Have you one with you?" 
+
+> y
+   93  "Oh, thank you, thank you, thank you!"
+   94    - Avatar perde 0 uovo di drago (417)
+   94    !! DELETE chiede 1 uovo di drago (417) a Avatar e ne toglie 0: lo porta qualcun altro della compagnia
+   95    karma +5
+
+> drag
+   70  "Have you one with you?" 
+
+> y
+   93  "Oh, thank you, thank you, thank you!"
+   94    - Avatar perde 0 uovo di drago (417)
+   94    !! DELETE chiede 1 uovo di drago (417) a Avatar e ne toglie 0: lo porta qualcun altro della compagnia
+   95    karma +5
+
+(in attesa di una parola)
+
+In tutto: karma +10

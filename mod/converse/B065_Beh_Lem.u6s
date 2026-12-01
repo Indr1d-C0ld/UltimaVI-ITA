@@ -1,0 +1,353 @@
+; Beh Lem - CONVERSE.B elemento 65, NPC 164
+; F5.7: con la compagnia piena (L009-L011) l'ultimo compagno che non sia Dupre, Shamino o Iolo
+;   annunciava "tornero' in superficie" ma restava, e Beh Lem diceva di non potersi unire: il
+;   LEAVE stava dentro l'IF dei tre compagni storici, dopo il JUMP, e non veniva mai eseguito
+;   (l'unico IF annidato dei 200 listati). Ora l'IF dei tre si chiude subito e il LEAVE segue,
+;   dopo SETNAME (il nome si prende finche' e' ancora nella compagnia); se il LEAVE fallisce
+;   (nave) si prova il compagno prima, come voleva il codice. bug_originali.md, F5.6.
+    SIDENT 164 "Beh Lem"
+    SLOOK "a small, light-skinned gargoyle."
+    SCONVERSE
+    WAIT
+    IF d3:235 INPARTY EVAL
+    TEXT "\n\"To ask how I can help, mighty $P,\" Beh Lem asks."
+    JUMP L004
+    ENDIF
+    IF 21 VAR EVAL
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L003
+    ENDIF
+    TEXT "\nThe gargoyle greets you enthusiastically, but you can't understand him!"
+    WAIT
+    TEXT "\n\nSeeing your confusion, he switches to the human language. It's obviously a strain for him."
+    WAIT
+    TEXT "\n\n\"Hello. I little human @speak.\""
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+L000:
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    IF 0 VAR d3:5 LT EVAL
+    JUMP L002
+    ENDIF
+    WAIT
+    IF d3:2 INPARTY EVAL
+    PORTRAIT d3:2 EVAL
+    SETNAME d3:2 EVAL
+    JUMP L001
+    ENDIF
+    IF d3:4 INPARTY EVAL
+    PORTRAIT d3:4 EVAL
+    SETNAME d3:4 EVAL
+    JUMP L001
+    ELSE
+    JUMP L002
+    ENDIF
+L001:
+    TEXT "\n\n$Y speaks. \"$P, let's away from here.\""
+    WAIT
+    TEXT "\n\n\"There's naught of use this creature can tell us. Agreed?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "The confused gargoyle waves good-bye.\n"
+    BYE
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"As you wish, $G.\""
+    PORTRAIT d3:235 EVAL
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    ENDANSWER
+L002:
+    TEXT "\n"
+    ASK
+    KEYWORDS "john,capt"
+    ANSWER
+    TEXT "\"Captain John friend. He come here. I wait here.\""
+    JUMP L000
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"No name. I Beh Lem.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I wait here. @Captain John come.\""
+    JUMP L000
+    KEYWORDS "spea,huma,litt,lang,read"
+    ANSWER
+    TEXT "\"@Captain John teach I human speak,\" the gargoyle says haltingly."
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "The confused gargoyle waves good-bye.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "The gargoyle shrugs."
+    JUMP L000
+    ENDANSWER
+L003:
+    TEXT "\n"
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    TEXT "\"To greet you, human. To recognize you as the False @Prophet!\""
+    WAIT
+    JUMP L004
+    ENDIF
+    TEXT "\"Good $T, my friend"
+    IF 23 VAR EVAL
+    TEXT "s"
+    ENDIF
+    TEXT ". To have met @Valkadesh yet?\""
+    JUMP L004
+L004:
+    TEXT "\n"
+    ASK
+    KEYWORDS "capt,john,frie"
+    ANSWER
+    TEXT "\"To know Captain John! To help him and @Valkedesh in their work,\" the youngster says proudly."
+    JUMP L004
+    KEYWORDS "true"
+    ANSWER
+    TEXT "\"To not receive a true name until I have proved myself @worthy.\""
+    JUMP L004
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To be called Beh Lem, which means 'just one.' To have not yet received a @true name.\""
+    JUMP L004
+    KEYWORDS "wort,prov"
+    ANSWER
+    TEXT "\"To not deserve a name yet. But to get one someday, just like my father @Valkadesh!\""
+    JUMP L004
+    KEYWORDS "job"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    TEXT "\"To be here to help you, noble $P.\""
+    ELSE
+    TEXT "\"To be here to wait for Captain @John.\""
+    ENDIF
+    JUMP L004
+    KEYWORDS "fath,scho,valk"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    JUMP L006
+    ELSE
+    TEXT "\"To very much respect Valkadesh my father.\""
+    WAIT
+    TEXT "\n\n\"To want to be a scholar someday just like him!\"\n"
+    WAIT
+    JUMP L005
+    ENDIF
+    KEYWORDS "dire"
+    ANSWER
+    TEXT "\"To ask what directions were unclear?\""
+    JUMP L004
+    KEYWORDS "join"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    DPRINT d2@L012 d3:3 EVAL
+    JUMP L004
+    ELSE
+    JUMP L008
+    ENDIF
+    KEYWORDS "sacr"
+    ANSWER
+    TEXT "\"To not know much about that. But to be sure that @Valkadesh would know!\""
+    JUMP L004
+    KEYWORDS "cont,dili,pass"
+    ANSWER
+    TEXT "\"To be one of our guiding @principles.\""
+    JUMP L004
+    KEYWORDS "prin"
+    ANSWER
+    TEXT "\"To be surprised that you don't know that!\""
+    WAIT
+    TEXT "\n\n\"To have three guiding principles - @control, @diligence, and @passion.\""
+    WAIT
+    TEXT "\n\n\"To be the basis of all gargoyle beliefs.\""
+    JUMP L004
+    KEYWORDS "fals,prop"
+    ANSWER
+    TEXT "\"To be feared by everybody - everybody except me and @Valkadesh, my father!\""
+    JUMP L004
+    KEYWORDS "guid"
+    ANSWER
+    JUMP L007
+    KEYWORDS "leav"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    TEXT "\"To wish to stay with you!\"\n*\n\"To not leave until there is peace between our races!\""
+    JUMP L004
+    ELSE
+    DPRINT d2@L012 d3:3 EVAL
+    JUMP L004
+    ENDIF
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"May "
+    IF d3:235 INPARTY d3:0 EQ EVAL
+    TEXT "y"
+    ENDIF
+    TEXT "our persistence and precision lead to success!\""
+    WAIT
+    TEXT "\n"
+    SETF d3:235 EVAL 0 EVAL
+    IF 9 VAR d3:1 EQ EVAL
+    TEXT "\nDuring your absence, $9 decided to head for the surface, to inform Lord British of your progress."
+    WAIT
+    TEXT "\n"
+    ENDIF
+    BYE
+    KEYWORDS "lava,pits"
+    ANSWER
+    TEXT "\"To be in danger from the lava! To stay far away!\""
+    JUMP L004
+    KEYWORDS "moun"
+    ANSWER
+    TEXT "\"To walk clockwise around the mountains from Hythloth to reach my father's @house.\""
+    JUMP L004
+    KEYWORDS "hous"
+    ANSWER
+    TEXT "\"To find the house of Valkadesh my father through the pass east of the @Hall.\""
+    JUMP L004
+    KEYWORDS "hall,know"
+    ANSWER
+    IF d3:76 d3:0 OBJINPARTY d3:1 EQ EVAL
+    TEXT "\"To find the Hall of Knowledge to the south of the city.\""
+    ELSE
+    TEXT "\"To avoid the Hall! To talk to @Valkadesh first!\""
+    ENDIF
+    JUMP L004
+    KEYWORDS "all,ever"
+    ANSWER
+    JUMP L007
+    KEYWORDS "no"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    JUMP L006
+    ELSE
+    DPRINT d2@L012 d3:3 EVAL
+    ENDIF
+    JUMP L004
+    KEYWORDS "yes"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Good! To know that he very much wanted to speak with you.\""
+    ELSE
+    DPRINT d2@L012 d3:3 EVAL
+    ENDIF
+    JUMP L004
+    KEYWORDS "*"
+    ANSWER
+    DPRINT d2@L012 d3:0 d3:4 RAND EVAL
+    JUMP L004
+    ENDANSWER
+L005:
+    TEXT "\n\"To wish to meet Valkadesh?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF d3:164 INPARTY EVAL
+    JUMP L006
+    ELSE
+    TEXT "\"To go with you and @guide you there!\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L008
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Oh.\" The little gargoyle seems saddened."
+    JUMP L004
+    ENDANSWER
+L006:
+    TEXT "\"To wish @directions to the house of Valkadesh?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    JUMP L007
+    ENDANSWER
+    TEXT "\n\"Then to not understand you.\""
+    JUMP L004
+L007:
+    TEXT "\"To go from the entrance to Hythloth westward, following the @mountains.\""
+    WAIT
+    TEXT "\n\n\"Then to turn north, at the @Hall of Knowledge.\""
+    WAIT
+    TEXT "\n\n\"To walk east along the mountains until you come to a narrow pass.\""
+    WAIT
+    TEXT "\n\n\"To find the @house of Valkadesh through the pass!\""
+    WAIT
+    TEXT "\n\n\"To see it at 40 degrees south, 65 degrees east by the sextant.\""
+    WAIT
+    TEXT "\n\n\"But to take care! To avoid the @lava pits and the @Hall of Knowledge!\""
+    WAIT
+    TEXT "\n\n\"To understand these @directions?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Good!\""
+    JUMP L004
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"To ask what was unclear?\""
+    JUMP L004
+    ENDANSWER
+L008:
+    DECL 7 VAR
+    ASSIGN d3:235 JOIN EVAL
+    IF 7 VAR EVAL
+    JUMP L009
+    ENDIF
+    TEXT "The little gargoyle eagerly joins your group."
+    JUMP L004
+L009:
+    DECL 8 VAR
+    ASSIGN 24 VAR d3:1 ADD EVAL
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+L010:
+    IF 8 VAR d3:2 LT EVAL
+    TEXT "\"To wish very much to join you. But to not have enough room in your party for another.\""
+    JUMP L004
+    ENDIF
+    DECL 6 VAR
+    ASSIGN 8 VAR d3:1 NPC EVAL
+    IF 6 VAR d3:4 EQ 6 VAR d3:3 EQ LOR 6 VAR d3:2 EQ LOR EVAL
+    DECL 8 VAR
+    ASSIGN 8 VAR d3:1 SUB EVAL
+    JUMP L010
+    ENDIF
+    SETNAME 6 VAR EVAL
+    DECL 9 SVAR
+    ASSIGN 34 SVAR EVAL
+    IF 6 VAR LEAVE EVAL
+    DECL 8 VAR
+    ASSIGN 8 VAR d3:1 SUB EVAL
+    JUMP L010
+    ENDIF
+    IF 6 VAR NPCNEARBY EVAL
+    PORTRAIT 6 VAR EVAL
+    TEXT "$9 speaks. \"$G, I'll return to the surface and let everyone know of our progress.\""
+    WAIT
+    TEXT "\n\n"
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L011
+    ELSE
+    DECL 9 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L011
+    ENDIF
+L011:
+    PORTRAIT d3:235 EVAL
+    IF d3:235 JOIN EVAL
+    TEXT "\"To not be able to join you right now. To ask again later, perhaps.\"\n"
+    BYE
+    ELSE
+    TEXT "The little gargoyle eagerly joins your group."
+    JUMP L004
+    ENDIF
+L012:
+    DATA "\"To know nothing about that.\"\x00\"To be young. To think you should ask someone older.\"\x00\"To truly wish I could help you with that.\"\x00\"To not understand what you mean by $Z.\"\x00\"To not have enough experience to answer that.\"\x00"

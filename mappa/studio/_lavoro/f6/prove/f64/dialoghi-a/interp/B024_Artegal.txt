@@ -1,0 +1,20 @@
+mod/converse/B024_Artegal.u6s: Artegal (PNG 123) - modificato, 487 byte di listato
+mondi provati (9, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 123:1, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   45  SETF Artegal (123) bit 0
+             tutti i mondi tranne bit_propri, bit_1; es. --risposte laze
+  riga   46  SETF Artegal (123) bit 1
+             tutti i mondi tranne bit_propri, bit_1; es. --risposte laze
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 27-31  KEYWORDS "*"

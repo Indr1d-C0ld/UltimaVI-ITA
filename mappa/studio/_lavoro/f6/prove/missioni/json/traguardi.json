@@ -1,0 +1,38 @@
+[
+{
+ "id": "musica_nelle_mani",
+ "titolo": "Musica nelle mani",
+ "descrizione": "Fai sentire a Matt, sordo da bambino, la musica di sua figlia.",
+ "categoria": "virtù",
+ "segreto": true,
+ "condizione": {"tipo": "flag", "npc": 14, "bit": 1},
+ "fonte": "mod/converse/A013_Ariana.u6s (L211: SETF 1 di Matt)"
+},
+{
+ "id": "promessa_mantenuta",
+ "titolo": "Promessa mantenuta",
+ "descrizione": "Prometti ad Ariana di tornare ad ascoltarla, e ascoltala suonare per suo padre.",
+ "categoria": "virtù",
+ "segreto": true,
+ "condizione": {"tipo": "tutte", "di": [{"tipo": "flag", "npc": 13, "bit": 4}, {"tipo": "flag", "npc": 14, "bit": 1}]},
+ "fonte": "src/converse/A013_Ariana.u6s:75-77 (bit 4); mod/converse/A013_Ariana.u6s (L211: SETF 1 di Matt)"
+},
+{
+ "id": "parola_d_onore",
+ "titolo": "Parola d'onore",
+ "descrizione": "Riporta a Lord Whitsaber la Runa dell'Onore, quando non ti serve più.",
+ "categoria": "virtù",
+ "segreto": false,
+ "condizione": {"tipo": "flag", "npc": 76, "bit": 4},
+ "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s (L200: SETF 4)"
+},
+{
+ "id": "in_buone_mani",
+ "titolo": "In buone mani",
+ "descrizione": "Restituisci ad Ariana la Runa della Compassione.",
+ "categoria": "virtù",
+ "segreto": false,
+ "condizione": {"tipo": "flag", "npc": 13, "bit": 2},
+ "fonte": "mod/converse/A013_Ariana.u6s (L230: SETF 2)"
+}
+]

@@ -1,0 +1,54 @@
+mod/converse/A061_Pridgarm.u6s: Pridgarm (PNG 61) - modificato, 2340 byte di listato
+mondi provati (9, 0.3 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 16 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 21 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 16 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 21 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 21 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 21 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 21 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 61:2, karma 75, lavoro 144 (lavora); 1 stati
+
+Oggetti e oro tolti
+  riga   38  chiave (64) x 1 da Avatar
+             bit_propri, bit_2; es. --risposte y
+  riga  136  pergamena (152) x 1 da Avatar, Dupre
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte perm,y
+
+Oggetti e oro dati
+  riga  171  chiave (64) x 1 a Avatar
+             base, solo, compagno; es. --risposte cell,y
+  riga  174  chiave (64) x 1 a Avatar
+             base, solo, compagno; es. --risposte cell,y
+  riga  177  chiave (64) x 1 a Avatar
+             base, solo, compagno; es. --risposte cell,y
+  riga  180  chiave (64) x 1 a Avatar
+             base, solo, compagno; es. --risposte cell,y
+
+GIVE (da chi a chi)
+  riga  137  chiave (64): Pridgarm -> Avatar (tolti 0, creati 1); Pridgarm -> Avatar; Pridgarm -> Dupre (tolti 0, creati 1); Pridgarm -> Dupre
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte perm,y
+
+Bit di dialogo
+  riga   87  SETF Pridgarm (61) bit 0
+             tutti i mondi tranne bit_propri, bit_2; es. --risposte name
+  riga  138  SETF Pridgarm (61) bit 2
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte perm,y
+
+Karma
+  riga  139  -5
+             ricco, colletta, compagno, povero, bit_altri; es. --risposte perm,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga   43  ADDKARMA +7: mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Avvisi
+  riga  137  GIVE: Pridgarm non ha chiave (64), e ScummVM lo crea lo stesso per Avatar
+             ricco, colletta, povero, bit_altri; es. --risposte perm,y,perm,y
+  riga  137  GIVE: Pridgarm non ha chiave (64), e ScummVM lo crea lo stesso per Dupre
+             compagno; es. --risposte perm,y,perm,y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 34-36  "Well, where is it?"
+  righe 40-44  "Much obliged," the taciturn jailer says as he takes the key.

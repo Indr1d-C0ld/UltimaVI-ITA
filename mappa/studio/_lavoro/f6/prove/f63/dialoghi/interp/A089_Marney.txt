@@ -1,0 +1,28 @@
+mod/converse/A089_Marney.u6s: Marney (PNG 89) - modificato, 5352 byte di listato
+mondi provati (15, 0.1 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 1 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:0, karma 75, lavoro 144 (lavora); 1 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:1, karma 75, lavoro 144 (lavora); 1 stati
+  bit_2          compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:2, karma 75, lavoro 144 (lavora); 1 stati
+  bit_91_5       compagnia 1,2, oro 5000, tutti gli oggetti, bit 91:5, karma 75, lavoro 144 (lavora); 1 stati
+  dopo1          con i bit di ricco dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:0+1, karma 75, lavoro 144 (lavora); 1 stati
+  dopo2          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:0+1,91:5, karma 75, lavoro 144 (lavora); 1 stati
+  dopo3          con i bit di dopo2 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 89:0+1+2,91:5, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   27  SETF Marney (89) bit 0
+             tutti i mondi tranne bit_propri, bit_0, dopo1, dopo2, dopo3; es. --risposte (subito)
+  riga   36  SETF Marney (89) bit 1
+             tutti i mondi tranne base, solo, bit_propri, bit_1, dopo1, dopo2, dopo3; es. --risposte (subito)
+  riga   41  SETF Marney (89) bit 2
+             dopo2; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 233-233  As you ask this, she begins to cry.Gathering her strength she looks at

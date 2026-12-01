@@ -1,0 +1,49 @@
+mod/converse/B076_Foodmaker.u6s: Foodmaker (PNG 175) - modificato, 2606 byte di listato
+mondi provati (30, 0.0 s):
+  base/143       compagnia 1,2, oro 5000, karma 75, lavoro 143 (gironzola); 0 stati
+  ricco/143      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  solo/143       compagnia 1, oro 5000, karma 75, lavoro 143 (gironzola); 0 stati
+  colletta/143   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  compagno/143   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 143 (gironzola); 0 stati
+  povero/143     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  bit_propri/143 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 143 (gironzola); 0 stati
+  bit_altri/143  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 143 (gironzola); 0 stati
+  poco_peso/143  compagnia 1,2, oro 5000, karma 75, lavoro 143 (gironzola), portata 10; 0 stati
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 0 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 0 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 0 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 0 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 0 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 0 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 0 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 175:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_172_1/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1, karma 75, lavoro 144 (lavora); 0 stati
+  gargoyle/144   compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+
+Oggetti e oro dati
+  riga  171  braciole equine (135) x 5 a Avatar
+             gargoyle/144; es. --risposte bye,y
+
+Bit di dialogo
+  riga  162  SETF Foodmaker (175) bit 0
+             gargoyle/144; es. --risposte bye
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 16-16  "The False Prophet!" the gargoyle shouts. "Begone, begone!"
+  righe 33-33  "To welcome you back, False Prophet!"
+  righe 67-68  "The goodscrafter? To have cooked his first meal in a month!" the huge
+  righe 113-147  "Yes, yes! To offer you this finely roasted @meat!"
+  righe 150-151  SETF
+  righe 158-160  DECL
+  righe 176-177  $Y

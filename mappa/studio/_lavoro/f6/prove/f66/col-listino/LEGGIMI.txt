@@ -1,0 +1,24 @@
+F6.6, collaudo del listino (web/dati/botteghe.json contro i listati). 9 ottobre 2026, sera.
+Materiale privato come il resto di prove/ (listati, schermate e OBJLIST contengono testo e dati di Origin). Nessun file
+del progetto toccato; build/ul6, ul6/SAVEGAME e la configurazione di ScummVM non toccati; niente commit.
+
+Campione: Dr Cat, i sette guaritori, i quattro maestri d'ascia, le sei locande, e 25 botteghe a caso fra le altre
+(seme 20261009): Amanda, Andrea, Arvin, Aurendir, Blaine, Cullen, Dale, Elad, Faren, Glen, Hendle, Immanuelle,
+James, Kador, Lynn, Nicodemus, Nomaan, Rob, Rudyom, Rufus, Stivius, Ubermon, Wanda, Zeke, Zoltan. Traghetti: nessun
+dialogo prende oro per un passaggio (ricerca su tutti i listati): la voce «assenti» e' giusta.
+
+File
+  scheletro.py               le righe di un listato che contano per il listino (oro, oggetti, lavoro, bit, tabelle)
+  prova_controlla_col.py     --controlla su una COPIA del progetto in scratch (lo strumento gira da li' e calcola da
+                             solo la radice); sei listati ritoccati; esito in prova_controlla_col.log (PROVA RIUSCITA)
+  scenari/cl_*.json          cinque salvataggi di prova, il PNG accanto alla compagnia
+
+Difetti del listino trovati (scenari cl_*)
+  cl_tib_29       Avatar ferito con 29 monete, karma 81, «cura», «s»: «Vi guarirò senza compenso», PF 10 -> 90, monete
+                  29 -> 29. Il listino: «gratis a chi non ha monete».
+  cl_drcat_sfida  Dr Cat, bit 2 spento (libro mai venduto), «sfida»: «Credo di avere il tempo per una partitina veloce
+                  a Nim...», si gioca. Il listino: il gioco solo dopo aver venduto il libro.
+  cl_fentrissa    nave da 350, Avatar 100, Dupre 100, Shamino 0, Iolo 50: «siete a corto di 100 monete», e Iolo resta
+                  con 0 (oro in tutto 250 -> 200).
+  cl_wanda        la sosta nel carro due volte con un «ciao» in mezzo: 100 -> 70. Il listino: «una volta sola».
+  cl_kador        «seduto», «ciao», la ciotola, «n»: karma 81 -> 76, bit 7 del cane ancora acceso (0x81).

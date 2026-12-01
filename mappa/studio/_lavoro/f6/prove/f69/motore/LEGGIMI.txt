@@ -1,0 +1,111 @@
+F6.9, lavoro «il pulsante Salva dello slot Salvataggio Originale» (15/10/2026)
+=====================================================================
+Una delle cose rimaste della F6 (mappa/studio/PROGETTO_F6.md:853). Scratch:
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/motore (tmpfs: cio' che conta e' copiato
+in esiti/). Display :72 (Xvfb mio, chiuso per PID). Copie dei file di prima in prima/ (metaengine.cpp,
+tools/scummvm-it.patch, tools/README.md, traduzione/bug_originali.md). Nessun commit.
+
+IL DIFETTO
+----------
+Dalla F6.8 lo slot 1 di Ultima VI, «Salvataggio Originale», e' protetto: Nuvie::MetaEngine::listSaves lo segna «protetto da
+scrittura» (scummvm-it/engines/ultima/nuvie/metaengine.cpp:53-79) e NuvieEngine::saveGameState lo rifiuta
+(scummvm-it/engines/ultima/nuvie/nuvie.cpp:318-327). Se pero' nello slot 1 c'e' un file di ScummVM fatto prima della
+F6.8, le finestre dei salvataggi rileggono la voce dal file con querySaveMetaInfos e la mettono AL POSTO di quella di
+listSaves: scummvm-it/gui/saveload-dialog.cpp:657-659 (elenco, updateSelection) e :1172-1174 (griglia, updateSaves).
+Il descrittore letto dal file non e' protetto (scummvm-it/engines/savestate.cpp:47-60: protetto e non cancellabile e'
+solo lo slot dei salvataggi automatici), e il segno di listSaves va perso. Cosi' Salva restava acceso nell'elenco
+(:662-663 e :692) e nella griglia la casella dello slot 1 restava cliccabile (:1215-1220). Nella F6.8 era stato visto
+solo nell'elenco (f68/motore-b/LEGGIMI.txt:55-58): la prova qui sotto mostra che c'era anche nella griglia (col
+binario di prima il clic sullo slot 1 apre «Inserisci una descrizione per la posizione 1»). Il salvataggio era
+comunque rifiutato alla fine, con «Autorizzazione di scrittura negata (Salvataggio Originale)».
+
+LA CORREZIONE
+-------------
+scummvm-it/engines/ultima/metaengine.cpp:245-258, in UltimaMetaEngine::querySaveMetaInfos: se il descrittore e' valido
+(c'e' un file), lo slot e' Ultima::Nuvie::ORIGINAL_SAVE_SLOT (1, nuvie/metaengine.h:31-33) e il gioco e' ultima6 o
+ultima6_enh (getGameId del bersaglio, come listSaves a :224), il descrittore si segna protetto da scrittura.
+Gli altri giochi di Ultima (Ultima 8, Remorse, Regret, Martian Dreams, Savage Empire, Ultima 1 e 4) e gli altri slot
+non cambiano: il ramo di Ultima 8 sopra (:233-243) e' quello di prima, e la condizione guarda il gioco.
+Senza file il descrittore resta non valido, e le finestre tengono quello di listSaves (protetto e non cancellabile,
+come dalla F6.8): non ho aggiunto nulla per quel caso, che funzionava gia'.
+
+Una scelta diversa dal testo del compito: il compito diceva di segnarlo anche «non cancellabile». Non l'ho fatto,
+perche' la F6.8 lascia apposta Elimina su un vecchio salvataggio nello slot 1 (commento di listSaves,
+nuvie/metaengine.cpp:57-59; f68/motore-b/LEGGIMI.txt:57-58): caricare lo slot 1 preferisce il file di ScummVM
+(nuvie.cpp:295-300), e cancellarlo e' l'unico modo, dentro ScummVM, di riavere il Salvataggio Originale. Elimina cancella solo
+il file di ScummVM (MetaEngine::removeSaveState, engines/metaengine.cpp:444-450), mai il SAVEGAME. Se si vuole anche
+Elimina spento basta aggiungere desc.setDeletableFlag(false) a :256: ma allora il vecchio file si toglie solo a mano.
+
+Compilazione: make -j8 in scummvm-it, ricompilati solo engines/ultima/metaengine.o e base/version.o, nessun avviso
+(esiti/make.log); make -n dopo non ha altro. Binario nuovo sha1 8b6b6e7ad972 (prima 28bee249a35a).
+Nessun Lua toccato: ultima.dat non cambia.
+
+PATCH E ALBERO PULITO
+---------------------
+tools/scummvm-it.patch = git diff v2.9.0: 103 file (prima 102; in piu' engines/ultima/metaengine.cpp, l'unica
+differenza col file di prima, 26 righe), md5 ccff269792c9 (prima 9e9aa0199f25). Nessun file nuovo, quindi nessun
+git add -N (dati/ resta fuori dall'indice). Albero pulito: git archive v2.9.0, git apply della patch (solo i due avvisi
+di spazi delle righe Lua di sempre: esiti/pulito_apply.log), i 103 file identici a scummvm-it (cmp); configure
+--disable-all-engines --enable-engine=ultima,ultima6 --enable-release, make -j8 di tutto: rc 0, nove avvisi, nessuno
+in engines/ (esiti/pulito_avvisi.txt: backends/imgui 5, common/formats/prodos 1, graphics/macgui 2,
+graphics/managed_surface 1, gli stessi della F6.8). Binario pulito sha1 ad92b673ae4a.
+
+PROVE NEL GIOCO
+---------------
+Script: prova.sh e svm.sh di questa cartella (svm.sh e' la copia di f68/motore-b/svm.sh con display :72, scratch
+f69/motore e «ferma» che aspetta l'uscita del processo). Gioco: python3 tools/u6it.py build --out SCRATCH/ul6, copie
+con il SAVEGAME del punto 4 della campagna (f6/prove/campagna/punti/04-castello-fine-puntata-1, posizione 306,350),
+configurazione, salvataggi e XDG in scratch, --extrapath scummvm-it/dati, interfaccia in italiano. Il vecchio
+salvataggio dello slot 1 (esiti/slot_vecchio.sav, md5 ac4d53559e07) e' un salvataggio di ScummVM fatto sul punto 1
+(f6/prove/campagna/punti/01-castello, posizione 315,373) nello slot 2 e copiato come ultima6.001: lo slot non e'
+scritto nel file (nuvie/save/save_game.cpp: lo slot si ricava dal nome del file), quindi e' uguale a uno fatto
+nello slot 1 prima della F6.8. Registro dei fatti: esiti/prove.txt; schermate (ritagli della finestra) in
+esiti/schermate/<caso>.png. La macchina era molto carica (load 45-76): attese lunghe negli script.
+
+  dos (binario nuovo, nessun file nello slot 1, il SAVEGAME del punto 4): esiti/schermate/dos.png
+    - Salva, elenco: slot 1 «Salvataggio Originale» con Salva ed Elimina spenti; slot 2 con Salva acceso. Premuto Salva sullo
+      slot 1: non succede nulla.
+    - Salva, griglia: clic sullo slot 1, non succede nulla.
+    - Carica, elenco: slot 1 con Carica acceso ed Elimina spento; caricato: «Partita caricata», vivo.json 306 350 0
+      (il Salvataggio Originale, come prima).
+    - Gli altri slot: salvato nello slot 2 («Partita salvata», nasce ultima6.002); da Carica lo slot 2 ha Elimina
+      acceso, confermato, il file sparisce.
+  vecchio (binario nuovo, il vecchio salvataggio nello slot 1): esiti/schermate/vecchio.png
+    - Salva, elenco: slot 1 col suo nome (2026-10-15 / 13:16:08) e Salva SPENTO (era il difetto); Elimina acceso;
+      slot 2 con Salva acceso. Premuto Salva sullo slot 1: non succede nulla. md5 del file uguale (ac4d53559e07).
+    - Salva, griglia: clic sullo slot 1, non succede nulla (nessuna finestra del nome). md5 uguale.
+    - Carica, elenco: slot 1 con Carica ed Elimina accesi; caricato: vivo.json 315 373 0, cioe' il file di ScummVM,
+      come prima (nuvie.cpp:295-300).
+    - Elimina sullo slot 1, confermato: il file sparisce, lo slot torna «1. Salvataggio Originale» con Elimina spento; poi in
+      Salva lo slot 1 ha Salva spento.
+  prima (binario di prima 28bee249a35a, il vecchio salvataggio nello slot 1): esiti/schermate/prima.png
+    - Salva, elenco: slot 1 con Salva ACCESO; premuto, la finestra si chiude con «Autorizzazione di scrittura negata
+      (Salvataggio Originale)». md5 uguale.
+    - Salva, griglia: clic sullo slot 1, si apre «Inserisci una descrizione per la posizione 1» (chiusa con Esc).
+  pulito (binario dell'albero pulito ad92b673ae4a, il vecchio salvataggio nello slot 1): esiti/schermate/pulito.png
+    - come «vecchio»: elenco con Salva spento sullo slot 1 (premuto, nulla) e acceso sullo slot 2; griglia, il clic
+      sullo slot 1 non fa nulla. md5 uguale.
+  senza (binario nuovo, gioco senza SAVEGAME, avvio con --save-slot=2 dal vecchio salvataggio copiato come
+    ultima6.002): esiti/schermate/senza.png
+    - Salva, elenco: slot 1 «Salvataggio Originale» con Salva ed Elimina spenti; griglia: clic sullo slot 1, nulla.
+    - Carica, elenco: slot 1 con Carica acceso ed Elimina spento; caricato: «Il percorso non esiste (Salvataggio Originale:
+      SAVEGAME/OBJBLKAA)», come dalla F6.8.
+
+Non provato: gli altri giochi di Ultima (i loro file non sono su questa macchina; la condizione guarda il gioco, letto
+dal codice) e il launcher (la finestra Carica del launcher passa per lo stesso querySaveMetaInfos, ma in Carica il
+segno «protetto» non spegne nulla: Carica resta acceso, e Elimina segue il segno «cancellabile», che non cambia).
+
+DOCUMENTI
+---------
+  - traduzione/bug_originali.md:134 (lo slot «Salvataggio Originale»): una frase sulla F6.9, dopo la F6.8.
+  - tools/README.md:179-191 (lo slot e' protetto: anche il vecchio salvataggio, metaengine.cpp, prove anche qui) e
+    :256 (la patch tocca 103 file, in piu' della F6.8 engines/ultima/metaengine.cpp).
+
+APERTI
+------
+  - Elimina resta acceso su un vecchio salvataggio nello slot 1 (scelta spiegata sopra): da confermare con l'utente.
+  - mappa/studio/PROGETTO_F6.md:853 dice ancora il difetto aperto, e la riga partita-dos del Manuale
+    (mappa/manuale/motori.json) non cita la F6.9: non sono file miei. Nessuna riga di engines/ultima/metaengine.cpp e'
+    citata col numero nel Manuale (solo «UltimaMetaEngine::listSaves»), quindi i riallineatori delle righe non ne hanno
+    bisogno per questo file.
+  - La build vera (build/ul6) e il binario installato non li tocca questo lavoro.

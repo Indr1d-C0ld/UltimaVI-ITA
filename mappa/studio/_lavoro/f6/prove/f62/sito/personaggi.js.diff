@@ -1,0 +1,83 @@
+404c404,408
+<    il giocatore ha letto: non dipendono dallo spoiler. */
+---
+>    il giocatore ha letto: non dipendono dallo spoiler.
+>    F6.2: «Ti ha parlato di…» (il mondo si accorge di te, PROGETTO_F6.md §3.3): nella scheda le reazioni che quel
+>    personaggio ti ha detto (dati/reazioni.json; sentite secondo il cronista, api.php?azione=reazioni, o secondo i flag
+>    dell'ultimo stato), con la battuta e quando; con «Tutto» anche quelle che non hai ancora sentito, col riassunto e senza
+>    la battuta. I bit «già detto» non contano in «Che cosa sai di…»: genera_album.py li toglie dall'album. */
+459a464,466
+>   // F6.2: le reazioni di dati/reazioni.json per PNG (in ordine di file) e quelle sentite nella partita: id -> {reale,
+>   // gioco} dalla cronaca (api.php?azione=reazioni), o {} se lo dicono solo i flag dell'ultimo stato
+>   var reazioniDi = {}, sentite = {};
+594a602,614
+>   // F6.2: le reazioni sentite. Il cronista le ricorda anche dopo che un bit del karma si e' rispento; i flag dell'ultimo
+>   // stato le danno anche a una partita che il cronista della F6.2 non ha ancora visto (due reazioni sullo stesso bit,
+>   // R09 e R10 di Anya, si distinguono con 'solo_se', come nel cronista)
+>   function calcolaSentite(r) {
+>     sentite = {};
+>     ((r && Array.isArray(r.reazioni)) ? r.reazioni : []).forEach(function (x) { if (x && x.id) sentite[x.id] = x; });
+>     Object.keys(reazioniDi).forEach(function (n) {
+>       reazioniDi[n].forEach(function (x) {
+>         if (sentite[x.id] || !bitAcceso(x.npc, x.bit)) return;
+>         if ((x.solo_se || []).every(function (c) { return bitAcceso(c.npc, c.bit) === !!c.acceso; })) sentite[x.id] = {};
+>       });
+>     });
+>   }
+1002a1023,1046
+>   // F6.2: «Ti ha parlato di…». Con «Nessuno» e «Prudente» solo le reazioni sentite (una non sentita non si mostra prima
+>   // del suo momento), e niente sezione se non ce ne sono; con «Tutto» anche le altre, col riassunto e senza la battuta.
+>   // Delle due reazioni sullo stesso bit (R09 e R10) resta fuori quella che non si puo' piu' sentire
+>   function testoReazioni(v) {
+>     var tutte = reazioniDi[v.id] || [], tutto = livelloSpoiler() === 2;
+>     var dette = tutte.filter(function (x) { return sentite[x.id]; });
+>     var altre = tutte.filter(function (x) { return !sentite[x.id] && !(x.alternativa && sentite[x.alternativa]); });
+>     if (!dette.length && !(tutto && altre.length)) return '';
+>     var html = dette.length ? '<ul class="reazioni-scheda">' + dette.map(function (x) {
+>       var q = sentite[x.id] || {}, d = String(q.gioco || '').split(' ');
+>       var quando = q.gioco && d.length === 2 ? 'il ' + U6.dataGioco(d[0], d[1]) : q.reale ? 'il ' + U6.dataReale(q.reale) : '';
+>       return '<li><strong>' + esc(maiuscola(x.argomento)) + '</strong>' + (quando ? ' <span class="nota-grigia">· ' + esc(quando) + '</span>' : '') +
+>         (x.battuta ? '<blockquote class="presentazione">' + esc(x.battuta) + '</blockquote>' : '') + '</li>';
+>     }).join('') + '</ul>' : '<p class="nota-grigia">Non ti ha ancora detto niente di te.</p>';
+>     if (tutto && altre.length) {
+>       html += '<p class="nota-grigia">Ancora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):</p>' +
+>         '<ul class="reazioni-scheda reazioni-da-sentire">' + altre.map(function (x) {
+>           return '<li class="nota-grigia">' + esc(x.riassunto || maiuscola(x.argomento)) +
+>             (x.alternativa ? ' <span>(l\'una o l\'altra: ' + esc(x.id) + ' o ' + esc(x.alternativa) + ')</span>' : '') + '</li>';
+>         }).join('') + '</ul>';
+>     }
+>     return html + '<p class="nota-grigia">Ciò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola' +
+>       (tutte.some(function (x) { return x.tipo === 'karma'; }) ? ', e quando il karma scende, di nuovo dopo che è risalito' : '') + '.</p>';
+>   }
+1089a1134
+>       (testoReazioni(v) ? sezione('Ti ha parlato di…', testoReazioni(v)) : '') +
+1684c1729,1732
+<         return r;
+---
+>         // F6.2: le reazioni sentite della stessa partita (un'api.php di prima, o una cronaca illeggibile: valgono i flag)
+>         if (!r.partita) return [r, null];
+>         return U6.api('reazioni', null, { partita: r.partita }).then(function (x) { return [r, x && !x.errore ? x : null]; },
+>           function () { return [r, null]; });
+1694c1742
+<       var cambiata = !stato || stato.partita !== r[0].partita;
+---
+>       var cambiata = !stato || stato.partita !== r[0][0].partita;
+1696c1744
+<       stato = r[0];
+---
+>       stato = r[0][0];
+1698a1747
+>       calcolaSentite(r[0][1]);
+1721a1771
+>           calcolaSentite(null);
+1729c1779,1780
+<   Promise.all([U6.dati('album'), U6.dati('personaggi'), U6.dati('catalogo'), U6.dati('luoghi'), U6.spoilerPronto()])
+---
+>   Promise.all([U6.dati('album'), U6.dati('personaggi'), U6.dati('catalogo'), U6.dati('luoghi'), U6.spoilerPronto(),
+>     U6.dati('reazioni').catch(function () { return null; })])
+1730a1782,1786
+>       // F6.2: le reazioni per PNG (reazioni.json c'e' dalla F6.2: senza, la scheda non ha «Ti ha parlato di…»)
+>       reazioniDi = {};
+>       ((r[5] && Array.isArray(r[5].reazioni)) ? r[5].reazioni : []).forEach(function (x) {
+>         if (x && x.id && typeof x.npc === 'number') (reazioniDi[x.npc] = reazioniDi[x.npc] || []).push(x);
+>       });

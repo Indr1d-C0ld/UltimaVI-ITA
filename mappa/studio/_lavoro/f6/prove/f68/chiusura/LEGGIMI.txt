@@ -1,0 +1,34 @@
+F6.8, CHIUSURA (15/10/2026) - e con lei la chiusura della F6
+=============================================================
+Materiale privato come il resto di prove/. Niente commit; non toccati il sito pubblicato, la campagna, ~/.config/scummvm,
+~/.local/share/scummvm. Riassunto in mappa/studio/PROGETTO_F6.md §4.12 («Riprovato alla chiusura») e §5.0.
+
+Ordine seguito
+  1. build vera: python3 tools/u6it.py build (10:37). build.log; md5_build_{prima,dopo}.txt (cambiano solo CONVERSE.B e
+     u6it_gui.tab); md5_savegame_{prima,dopo}.txt (SAVEGAME, 70 file, e CONFIG.U6: uguali). Una build --out in scratch
+     subito dopo: identica (riga in fondo a build.log). qa.log, roundtrip.log, test_build.log, test_u6interp.log, check.log.
+  2. ScummVM: git_diff_ora.diff = tools/scummvm-it.patch (md5 9e9aa0199f25, 102 file); make_n.txt (solo le guardie
+     della configurazione, nessuna compilazione); ultima.dat (04:55 del 14/10) piu' recente dei Lua (04:54), md5
+     9a0dfb4b0ea6 come alla F6.7. modifiche_motore_f68.diff: il cambio della sola F6.8, file per file (16 file), contro
+     l'albero di prima (v2.9.0 + f6/prima_f68/scummvm.diff).
+  3. Manuale: righe_f65.log, righe_f67.log (--scrivi), righe_motori_f68.py (--scrivi, righe_f68.log), genera_manuale.log.
+     Cambia solo «motori» di web/dati/manuale.json; incantesimi.json identico. I tre script rilanciati: «gia' cosi'».
+  4. Dati del sito: controlla_botteghe_prima.log (tutto torna), poi la frase sulla moneta di ScummVM tolta dalla voce
+     fentrissa_colletta di mappa/manuale/botteghe_correzioni.json (controlla_botteghe_mezzo.log: «difetti cambiati»),
+     genera_botteghe.log, controlla_botteghe.log (tutto torna: cambia solo quel testo); controlla_traguardi.log (tutto
+     torna); banco_cronista.log (tutti i gruppi, F6.8 compreso, 2271 controlli, rc 0).
+  5. Documenti: PROGETTO_F6.md, traduzione/bug_originali.md, mappa/LEGGIMI.md, tools/README.md, mappa/studio/COMODITA.md,
+     mappa/studio/TELEMETRIA.md, f6/prove/campagna/LEGGIMI.md.
+
+Strumenti
+  righe_motori_f68.py         le tre righe nuove di motori.json (partita-dos, oro-reso, pergamena-stile-nuovo) e i
+                              ritocchi di salvare e parole, con le righe dei sorgenti cercate per ancora (uso nel docstring)
+  citazioni_ferme.py          le citazioni percorso:riga di engines/ultima rimaste ferme mentre il codice si spostava
+  citazioni_ferme_brevi.py    lo stesso per le citazioni brevi dei documenti (N:..., core/..., nuvie.cpp:...)
+  citazioni_spostate.py       prima versione del controllo (tutte le righe cambiate, anche quelle gia' riallineate)
+  Gli ultimi tre vogliono VECCHIO, l'albero di prima della F6.8, che sta nello scratch e si rifa' cosi':
+    git -C scummvm-it archive v2.9.0 engines/ultima | tar -x -C VECCHIO
+    cd VECCHIO && git init -q . && git apply --include='engines/ultima/*' .../f6/prima_f68/scummvm.diff
+
+prima/                        le copie dei file toccati dalla chiusura, prese prima di toccarli (motori.json, manuale.json,
+                              incantesimi.json, botteghe_correzioni.json, botteghe.json, i documenti)

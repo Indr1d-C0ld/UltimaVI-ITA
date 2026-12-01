@@ -1,0 +1,171 @@
+{
+ "prova": "s_char_borsa",
+ "scenario": "f65a_char_borsa",
+ "binario_sha1": "f23e99d4b769",
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:lana",
+  "Return",
+  "sleep:2",
+  "avanti:1",
+  "s",
+  "sleep:2",
+  "avanti:2",
+  "s",
+  "sleep:2",
+  "avanti:2",
+  "type:ciao",
+  "Return",
+  "sleep:2",
+  "avanti:2"
+ ],
+ "autosave_period": 57,
+ "karma": [
+  81,
+  81
+ ],
+ "flag_vivo": {
+  "1": "00",
+  "2": "00",
+  "95": "00"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    88,
+    0,
+    2
+   ],
+   10
+  ],
+  [
+   [
+    190,
+    0,
+    2
+   ],
+   -1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "2": "0x00",
+  "95": "0x00"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "2": [
+   [
+    88,
+    0,
+    10,
+    0
+   ],
+   [
+    188,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    12,
+    1
+   ],
+   [
+    88,
+    0,
+    30,
+    1
+   ],
+   [
+    117,
+    0,
+    1,
+    0
+   ],
+   [
+    129,
+    0,
+    6,
+    0
+   ],
+   [
+    120,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "95": []
+ },
+ "battute": [
+  "narratore: Vedete una giovane donna graziosa, con gli occhi bassi.",
+  "png: \"Salute a voi, milord.\"",
+  "avatar: lana",
+  "png: \"Avete della lana da vendere?\"",
+  "avatar: S",
+  "png: \"Sì, Dupre, vi comprerò della lana...\"",
+  "png: \"Accettate 10 corone d'oro per una balla di lana, Dupre?\"",
+  "avatar: S",
+  "png: \"Affare fatto!\" Charlotte dà a Dupre 10 monete d'oro e prende la lana.",
+  "avatar: ciao",
+  "png: \"Addio, milord!\""
+ ]
+}

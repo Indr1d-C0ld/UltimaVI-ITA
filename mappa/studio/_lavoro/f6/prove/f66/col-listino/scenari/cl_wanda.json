@@ -1,0 +1,35 @@
+{
+ "descrizione": "Wanda: la sosta nel carro (15) due volte, con un «ciao» in mezzo; l'Avatar ha 100 monete",
+ "note": "src/converse/B041_Wanda.u6s:90-102 (CLEARF del bit 7 a «bye»), 135-153. Il listino dice «una volta sola».",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.6, collaudo del listino (col-listino): una voce di web/dati/botteghe.json confrontata col gioco"
+ ],
+ "png": [
+  {
+   "attore": "Wanda",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  }
+ ]
+}

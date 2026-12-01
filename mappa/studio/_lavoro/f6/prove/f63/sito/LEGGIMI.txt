@@ -1,0 +1,84 @@
+Il sito delle reazioni dei lotti R2 e R3 (F6.3; mappa/studio/PROGETTO_F6.md §3.3 parte sito, D12-D19 a, D19 a),
+9 ottobre 2026. Materiale privato, come il resto di prove/ (copie dei dati del sito con testo tradotto da Origin).
+
+Che cosa cambia nel progetto
+  f6/prove/f62/sito/dati_f62.py   esteso ai lotti R2 e R3: un generatore solo per i tre lotti (niente dati_f63.py: due
+                                  script che scrivono gli stessi tre file avrebbero un ordine). Legge gli elenchi dei
+                                  dialoghi della F6.2 (f62/dialoghi/elenco.json) e della F6.3 (f63/dialoghi/elenco.json),
+                                  uniti (a parita' di id vale l'ultimo; --elenco F1 F2 per altri); si ferma se argomento,
+                                  riga di diario o riassunto sono al «voi»; le fonti dei traguardi dicono la fase
+                                  («F6.2», «F6.3», «F6.2 e F6.3»). Nel piano:
+                                    R24  argomento «di Beh Lem, il gargoyle che viaggia con te», come R05 (la bozza
+                                         aveva «del vostro compagno gargoyle», al «voi»);
+                                    R29  argomento «delle bestie che evitano la compagnia» (era «che vi evitano»);
+                                    R18  argomento «di suo padre, che ha trovato pace» (era «delle ultime parole di suo
+                                         padre»: le parole gliele riferisce l'Avatar, «ti ha parlato» rovesciava le
+                                         parti);
+                                    R3   in ordine di personaggio (Dupre R24 R27, Shamino R26 R29, Iolo R25 R28, Chuckles
+                                         R33 R30), l'impresa prima del karma come nei listati: e' l'ordine della scheda
+                                         e degli Annali;
+                                    «Skara Brae ricorda Quenton»: la descrizione (non e' segreto, D19 a) non dice piu'
+                                         «quando non c'è più nulla da nascondere», che anticipava un segreto: «Senti
+                                         tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani.»
+  mappa/web/dati/reazioni.json    rigenerato: 33 reazioni in 32 voci (R09 e R10 sullo stesso bit), i lotti R1, R2 e R3,
+                                  dai listati di mod/converse e dagli elenchi dei dialoghi; le righe di Lord British
+                                  allineate (un ritocco del commento in testa a A005, alle 04:52, le aveva spostate di
+                                  una senza che reazioni.json lo seguisse: il banco dava F6.2 10/12)
+  mappa/web/dati/catalogo.json    «Skara Brae ricorda Quenton» entra (tutte dei sei bit del lotto R2, dopo «Sulla bocca
+                                  di tutti», non segreto); «Le malelingue» con R27-R30 (sei bit), «Un gargoyle a corte»
+                                  con R24 (una di 7/2 e 2/1). Da 123 a 124 traguardi; missioni e passi uguali (32, 167)
+  mappa/web/dati/indizi.json      solo fonti: dati_f61.py le ha riscritte con le righe del .po spostate dalle 29 voci
+                                  nuove (+32), dati_f62.py quella di otto_rune (A005:114-119, era 113-118)
+  mappa/web/dati/album.json       rigenerato da genera_album.py: identico (300 coppie), i bit «già detto» nuovi sono fuori
+  f6/prove/f61/cronista/banco_cronista.py   gruppo F6.3 (sei prove), --prima-f63; nel gruppo F6.2 due ritocchi
+                                  necessari: l'elenco della F6.2 si confronta col solo lotto R1 di reazioni.json, e una
+                                  reazione senza passo puo' avere la missione (R26). Lo stesso file l'ha toccato alle
+                                  05:20, sopra le mie modifiche, l'agente CRONISTA della F6.3 (gruppo F6.3dos): il .diff
+                                  qui accanto lo comprende
+  mappa/web/assets/*.js           non toccati: diario.js, personaggi.js, statistiche.js e app.js leggono reazioni.json
+                                  in modo generico (provato con col_f63.py)
+
+Strumenti e prove qui
+  prima/          i miei file di prima della F6.3 (dati_f62.py, banco_cronista.py, reazioni/catalogo/indizi/album.json,
+                  diario.js, personaggi.js, statistiche.js, app.js)
+  finto_f63.py    listati FINTI dei lotti R2 e R3 dalle bozze (f6/prove/reazioni/listati/, soglie della revisione), un
+                  .po e un elenco finti, in una cartella usa e getta: per provare generatore, banco e sito prima dei
+                  listati veri. python3 finto_f63.py DIR; poi dati_f62.py --mod DIR/mod --po DIR/dialoghi.po --web
+                  DIR/web --elenco ../../f62/dialoghi/elenco.json DIR/elenco.json [--scrivi]
+  col_f63.py      il sito nel browser (nato da f62/sito/col_f62.py): copia di mappa/web servita da php -S (router come
+                  il .htaccess, CSP di Apache), il cronista vero su stati scritti in vivo.json, chromium senza testa;
+                  Diario, undici schede dei Personaggi, Annali, Traguardi e Mappa ai tre livelli di spoiler, console,
+                  avvisi di PHP, diario in gioco, api. python3 col_f63.py SCRATCH [--dati DIR] [--esiti FILE] [--foto]
+                  (php su 127.0.0.1:8873, CDP 9473)
+  esiti_col.json  l'esito di col_f63.py sui dati veri; schermate/ le foto (--foto)
+  svm_f63.sh      la ScummVM di scummvm-it (copia del binario, sha1 4d4fd3d31c1a) su una build di prova in scratch
+                  (tools/u6it.py build --out, coi listati e il .po delle 05:26) col cronista vero su un sito di prova,
+                  Xvfb :72 (copia di f62/sito/svm_f62.sh)
+  scenari/        f63_sito_skara.json (Skara Brae dopo Quenton, Beh Lem unito, karma 35, fuoco fatuo e Smith, Chuckles
+                  accanto), f63_sito_marney.json (Marney accanto, la runa 248 all'Avatar): si rifanno con banco.py genera
+  gioco/          le due partite ScummVM: cronaca.txt, diario_gioco.txt, vivo_dopo.json, i ritagli dei messaggi
+  *.diff          dati_f62.py e banco_cronista.py rispetto a prima/
+  esito_banco_*.txt  prima (dati di prima, banco nuovo), prima_f63 (--prima-f63) e dopo
+
+Esiti (9/10/2026, mattina)
+  dati_f62.py     coi listati veri (05:26:22) e i due elenchi: 33 reazioni, 32 voci; un solo avviso, quello voluto su
+                  R01 (condizione piu' larga della bozza, gia' della F6.2); le condizioni di R18-R30 e R33 uguali alla
+                  bozza. Rilanciati senza --scrivi dopo la scrittura, dati_f61.py e dati_f62.py dicono «gia' cosi'» per
+                  tutti i loro file (si rilanciano in qualunque ordine)
+  finto_f63.py    prima dei listati veri: generatore, banco (gruppo F6.3 6/6) e col_f63.py (315/315) sui dati finti
+  banco           prima (banco nuovo, dati di prima): storiche 8/8, F6.1 14/14, F6.2 10/12 (le righe spostate di Lord
+                  British), F6.3 0/6. Con --prima-f63: F6.3 1/6 (passa solo il controllo saltato). Dopo: storiche 8/8,
+                  F6.1 14/14, F6.2 12/12, F6.3 6/6 (192 controlli), F6.3dos 8/8 (dell'agente CRONISTA)
+  col_f63.py      dati veri, tre livelli di spoiler: 315 controlli su 315 (console pulita in Diario, Personaggi,
+                  Annali, Traguardi e Mappa; nessun avviso di PHP; «Voci su di te 12/32»; i tre traguardi sbloccati,
+                  «Sulla bocca di tutti» a 1/15; la nota «(a 50 o più)» per i compagni e «(a 30 o più)» per Chuckles)
+  controlla_traguardi.py  «tutto torna»; id e titoli unici fra catalogo (124), generali (30), nuovi (248), missioni (32)
+  ScummVM, svm_skara_compagni  (f63_sito_skara): Dupre R24 (flag 2: 0x03) e il cronista scrive la riga e «Un
+                  gargoyle a corte»; di nuovo Dupre, R27 col karma a 35 (0x07), riga e «Le malelingue»; Shamino R26
+                  (la battuta della revisione); Chuckles R33 dopo il suo saluto; Trenton R22. Memoria ["R24", "R27",
+                  "R26", "R33", "R22"]; le righe nel diario in gioco (tasto J e diario_gioco.txt)
+  ScummVM, svm_marney  (f63_sito_marney): prima visita R17 e non R18 (una per conversazione), seconda R18, terza
+                  niente; righe R17 e R18, memoria ["R17", "R18"], avanzamento di «Skara Brae ricorda Quenton» 1/6 e di
+                  «Sulla bocca di tutti» 1/15
+
+Copie, Xvfb, ScummVM, cronisti, php e chromium in scratch: chiusi per PID e cancellati.

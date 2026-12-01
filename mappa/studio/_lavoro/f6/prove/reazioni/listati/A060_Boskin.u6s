@@ -1,0 +1,151 @@
+; Boskin - CONVERSE.A elemento 60, NPC 60
+    SIDENT 60 "Boskin"
+    SLOOK "a short, heavyset man dressed in rags."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 1 FLAG d3:0 EQ EVAL
+    JUMP L000
+    ENDIF
+    IF d3:0 d3:2 RAND EVAL
+    TEXT "\"I ain't talkin' to you, you're just like all the rest!\""
+    WAIT
+    TEXT "\n\n\"I'll never crack, no matter 'ow many times you come back!\"\n"
+    BYE
+    ELSE
+    TEXT "\"All right, I give up.\""
+    WAIT
+    TEXT "\n\n\"The rune is 'idden under a potted plant at the Slaughtered Lamb.\""
+    WAIT
+    TEXT "\n\n\"Now go away and leave me alone.\"\n"
+    CLEARF d3:235 EVAL 1 EVAL
+    BYE
+    ENDIF
+L000:
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"$G! Am I glad to see thee!\""
+    WAIT
+    TEXT "\n\n\"You're me last light in a world of darkness.\""
+    ELSE
+    TEXT "\"Who's there?\" the thief calls insolently.\n"
+    ASK
+    TEXT "\nThe thief's tone becomes more respectful as he recognizes you."
+    WAIT
+    TEXT "\n\n\"'Strewth, it's the Avatar!\""
+    WAIT
+    TEXT "\n\n\"You've got to get me @out of 'ere, $G!\""
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    IF d3:245 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHe grins through the bars. \"So you found it under the plant! Did ya spit on 'Er Ladyship for me?\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "grav,rob,crim,stol,out"
+    ANSWER
+    TEXT "\"I admit I robbed that grave.\""
+    WAIT
+    TEXT "\n\n\"But it were only because 'is Lordship wouldn't be needin' that stuff no more.\""
+    WAIT
+    TEXT "\n\n\"I 'ad me @kids to feed, didn't I?\""
+    JUMP L001
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"I'll tell you where the rune is if you'll let me @go. I've got me kids to think of.\""
+    JUMP L001
+    KEYWORDS "kids,fami,feed,farm,hars,out,here"
+    ANSWER
+    TEXT "Tears fill the man's eyes."
+    WAIT
+    TEXT "\n\n\"My poor children've got no one to take care of them now.\""
+    WAIT
+    TEXT "\n\n\"I only stole to feed them, and that's the @truth.\""
+    JUMP L001
+    KEYWORDS "true,trut"
+    ANSWER
+    TEXT "\"True? Of course it's true!\""
+    WAIT
+    TEXT "\n\n\"Even a thief like me wouldn't lie to the Avatar.\""
+    JUMP L001
+    KEYWORDS "know,lie,lyin,fals,fool"
+    ANSWER
+    TEXT "\"All right, I admit it. I 'aven't got any kids.\""
+    WAIT
+    TEXT "\n\n\"But that stupid cow they got runnin' this place won't listen to reason--a little give-and-take, know what I mean?\""
+    WAIT
+    TEXT "\n\n\"I tell you what.\""
+    WAIT
+    TEXT "\n\n\"If I tell you where the rune is, will you take it away?\""
+    WAIT
+    TEXT "\n\n\"I don't want these pompous blighters to 'ave it. Okay?\" "
+    JUMP L002
+    KEYWORDS "rele,let,free,go,allo,set,home"
+    ANSWER
+    TEXT "\"You mean it, $G? Are they gonna let me go 'ome?\" "
+    JUMP L003
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Me name's Boskin, $G.\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I'm but a poor farmer, forced into crime by the harshness of these times.\""
+    WAIT
+    TEXT "\n\n\"There weren't no other way to feed me family, $G!\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Please, $G! Tell them to let me @go 'ome!\""
+    WAIT
+    TEXT "Tell them about me poor fatherless @kids! They'll listen to you!\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Beg your pardon, $G?\""
+    JUMP L001
+    ENDANSWER
+L002:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then the gargoyles can take the lot of you!\""
+    WAIT
+    TEXT "\n\n\"You'll never get nothin' out of me!\"\n"
+    SETF d3:235 EVAL 1 EVAL
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"All right, I'll take your word for it.\""
+    WAIT
+    TEXT "\n\n\"Go to the Slaughtered Lamb; I 'id the rune under a potted plant there.\""
+    WAIT
+    TEXT "\n\n\"And spit on Her Ladyship for me!\"\n"
+    BYE
+    ENDANSWER
+L003:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "His face falls. \"Then I ain't sayin' nothin'. I've got me kids to think of, I do.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    TEXT "His face lights up. \"I knew I could count on you, $G!\""
+    WAIT
+    TEXT "\n\n\"And I'll keep my end of the bargain.\""
+    WAIT
+    TEXT "\n\n\"I 'id the rune under a potted plant in the Slaughtered Lamb inn.\""
+    IF d3:4 INPARTY EVAL
+    WAIT
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\nAs you leave, Iolo whispers to you.\n"
+    WAIT
+    TEXT "\n\"Maybe it was necessary, $P, but lying makes me uneasy. Even to someone like him.\""
+    ENDIF
+    TEXT "\n"
+    SUBKARMA d3:5 EVAL
+    BYE
+    ENDANSWER

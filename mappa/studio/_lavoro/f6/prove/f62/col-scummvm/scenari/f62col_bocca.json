@@ -1,0 +1,62 @@
+{
+ "descrizione": "Sulla bocca di tutti: alle 9 nella sala del trono, quattordici dei quindici bit «gia' detto» del traguardo gia' accesi (le reazioni sentite prima), la lingua gargoyle; manca solo R02 di Lord British (0x83: conosciuto, R01 detta)",
+ "per": [
+  "F6.2, collaudo ScummVM (P-R5): il traguardo sulla_bocca_di_tutti (catalogo.json) che si sblocca dal vivo quando Lord British dice R02, l'ultima delle quindici voci"
+ ],
+ "note": "Bit come se le reazioni fossero gia' state dette: Geoffrey 0x83, Nystul 0x83, Mariah 0xa3 (0, 1, 5, 7), Anya 0x41, Cullen 0x03, Nomaan 0x03, Lenora 0x05, Boskin 0x05, Gwenno 0x03, Conor 0x03, Marney 0x03, Aganar 0x03, Gertan 0x03; Ariana 0x41 (R09, la runa col permesso). Al caricamento il cronista le mette in memoria senza riga; R02 e' la sola che il diario racconta.",
+ "ora": "09:00",
+ "karma": 81,
+ "gargoyle": 1,
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "flag": {
+  "Lord British": "0x83",
+  "Geoffrey": "0x83",
+  "Nystul": "0x83",
+  "Mariah": "0xa3",
+  "Anya": "0x41",
+  "Ariana": "0x41",
+  "Cullen": "0x03",
+  "Nomaan": "0x03",
+  "Lenora": "0x05",
+  "Boskin": "0x05",
+  "Gwenno": "0x03",
+  "Conor": "0x03",
+  "Marney": "0x03",
+  "Aganar": "0x03",
+  "Gertan": "0x03"
+ },
+ "png": [
+  {
+   "attore": "Lord British"
+  },
+  {
+   "attore": "Geoffrey"
+  },
+  {
+   "attore": "Nystul"
+  },
+  {
+   "attore": "Chuckles"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 1,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

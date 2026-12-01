@@ -1,0 +1,23 @@
+--- prima/statistiche.js	2026-10-09 00:43:11.841215363 +0200
++++ /data/claude/ultima6/mappa/web/assets/statistiche.js	2026-10-09 03:47:11.694833293 +0200
+@@ -1821,8 +1821,18 @@
+     var html = '<h3>Le voci su di te</h3>' + (righe.length ? '<ul class="voci-su-di-te">' + righe.join('') + '</ul>' :
+       vuoto('Nessuno ti ha ancora parlato delle tue imprese.'));
+     if (altre.length && tutto) {
+-      html += '<p class="nota-grigia">Ancora da sentire:</p><ul class="voci-su-di-te spente">' + altre.map(function (x) {
+-        return '<li class="nota-grigia">' + esc(x.riassunto || nomePng(x.npc) + ' ' + x.argomento) + '</li>';
++      // le due reazioni sullo stesso bit (R09 e R10) contano una voce: la seconda subito sotto la prima, come nella
++      // scheda dei Personaggi
++      var ordinate = [];
++      altre.forEach(function (x) {
++        if (ordinate.indexOf(x) >= 0) return;
++        ordinate.push(x);
++        altre.forEach(function (y) { if (y !== x && y.alternativa === x.id && ordinate.indexOf(y) < 0) ordinate.push(y); });
++      });
++      html += '<p class="nota-grigia">Ancora da sentire:</p><ul class="voci-su-di-te spente">' + ordinate.map(function (x, i) {
++        var coppia = x.alternativa && i > 0 && ordinate[i - 1].id === x.alternativa;
++        return '<li class="nota-grigia">' + esc(x.riassunto || nomePng(x.npc) + ' ti parlerà ' + x.argomento + '.') +
++          (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirai una sola)</span>' : '') + '</li>';
+       }).join('') + '</ul>';
+     } else if (tot > n) {
+       html += '<p class="nota-grigia">' + (tot - n === 1 ? 'Un\'altra voce da sentire: la mostra' : 'Altre ' + (tot - n) + ' voci da sentire: le mostra') +

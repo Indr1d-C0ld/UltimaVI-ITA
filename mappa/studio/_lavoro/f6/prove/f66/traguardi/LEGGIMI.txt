@@ -1,0 +1,57 @@
+F6.6, I TRAGUARDI DELLE BOTTEGHE (9/10/2026, sera)
+PROGETTO_F6.md §3.8 «Traguardi e controllore», D41 a; proposta in _lavoro/f6/botteghe.md §12 (:524-544).
+
+Che cosa e' cambiato
+  - mappa/web/dati/traguardi_nuovi.json: nove voci dopo mantello_di_tempesta, con la fonte
+    «traguardi_verificati.md §7.1». Le scrive traguardi_f66.py (qui), che toglie prima le voci con quella fonte:
+    rifarlo non cambia nulla. Il resto del file e' identico al byte (json.dump indent=1, gia' il suo formato).
+  - mappa/studio/traguardi_verificati.md: nota dopo il §1 d'apertura, esito «F6.6» al §1.1, §7 (21) con il §7.1 nuovo,
+    §12.1, §12.3, §12.4 coi numeri nuovi.
+  - mappa/strumenti/controlla_traguardi.py: MOTORI 123/43/4/2/10/75, GRUPPI 97/67/7/2/84 (dopo la correzione «traguardi»
+    qui sotto; prima 122/.../76 e 96/.../85), economia (21, 1), TOTALE 257 (documento e file), SEGRETI 57; docstring.
+  - mappa/LEGGIMI.md: la riga di controlla_traguardi.py nella tabella delle parti (257: 248 + 9).
+  - banco del cronista (f6/prove/f61/cronista/banco_cronista.py): il gruppo F6.6, quattro prove.
+
+Le nove voci (sei solo ScummVM, gruppo 5; tre anche DOS)
+  ogni_armaiolo        Cliente di ogni armaiolo      tutte[acquisti/18,44,57,71,79,120,152]              SVM
+  ogni_taverna         Un boccale in ogni taverna    tutte[acquisti/15,38,51,56,77,96,110,118,154]       SVM
+  quattro_maestri      Quattro maestri di magia      tutte[acquisti/36,58,88,128]                        SVM
+  ogni_locanda         Un letto in ogni locanda      tutte[locande/17,52,74,83,109,119]                  SVM
+  mecenate             Mecenate di strada            oro_speso/[180,163,135] >= 100                      SVM
+  mercante_di_lana     Mercante di lana (segreto)    vendite/[20,95,103] >= 10, spoiler 2                SVM
+  socio_della_gilda    Lo sconto dei soci            flag 115/7, gruppo 1, spoiler 1                     DOS+SVM
+  mercato_di_britain   Il mercato di Britain         tutte[flag 0 dei 13 bottegai di Britain], gruppo 1   DOS+SVM
+  flotta_di_britannia  La flotta di Britannia        quantita 149 >= 4, gruppo 2                         DOS1+SVM
+Cambi rispetto alla proposta (motivi nelle note del §7.1): tre titoli («Allievo di quattro maestri», «Un letto in ogni
+citta'», «Mecenate»); la locanda conta la notte (locande) e non il pagamento (oro_speso).
+
+Correzione «traguardi» (9/10/2026, sera, dopo il collaudo; f6/prove/f66/fix-traguardi/LEGGIMI.txt): la prima stesura
+voleva per «Lo sconto dei soci» anche un acquisto da Budo (tutte[flag 115/7, acquisti/115], solo ScummVM) per non
+ripetere collega_di_gilda del catalogo. Ma 'tutte' non guarda l'ordine e 'acquisti' non distingue il prezzo scontato:
+una torcia a prezzo pieno comprata prima di entrare nella gilda lo faceva scattare col bit, insieme a collega_di_gilda,
+con un titolo che prometteva uno sconto mai avuto. La voce torna com'e' nella proposta e nella D41 (a), che accetta la
+ripetizione: il solo bit 7 di Budo, DOS+SVM, gruppo 1; descrizione «Entra nella gilda dei ladri: da socio, Budo ti fa
+lo sconto su tutte le sue merci.». Il bit e' proprio quello che da' lo sconto (fix-traguardi/prova_sconto.py).
+
+Gli strumenti (qui)
+  traguardi_f66.py          le voci; senza --scrivi dice soltanto che cosa cambierebbe; --file F per una copia.
+  verifica_condizioni.py    ogni PNG delle condizioni 'conteggio' eseguito con tools/u6interp.py nei mondi di prova,
+                            gli eventi trasformati come li scrive ScummVM (scambio, locanda, karma) e passati a
+                            aggregati.contributi(): la metrica c'e', nessun acquisto perso. ~90 s.
+                            Esito: esito_verifica.txt (32 su 32 dopo la correzione, senza Budo; prima 33 su 33,
+                            «tutte le condizioni si possono soddisfare»).
+  col_traguardi_f66.py      la pagina Traguardi su una copia del sito in scratch (php -S 8966, chromium senza testa,
+                            CDP 9566, processi chiusi alla fine), ai tre livelli di spoiler. Esito: esito_col.txt e
+                            esiti_col.json (140 controlli su 140, rifatto dopo la correzione: la partita non accende
+                            piu' il bit della gilda, perche' «Lo sconto dei soci» resti da velare e da nascondere).
+
+Prove ed esiti
+  - controlla_traguardi.py sul sito: «tutto torna» (257 traguardi, 57 segreti, 13 di carriera, 4 sospesi).
+  - banco del cronista, gruppo F6.6: 4 prove su 4, 129 controlli su 129 (131 su 131 dopo la correzione «traguardi»). Senza le voci nuove le stesse prove non
+    tornano (54 su 93), come atteso. Esito completo: esito_banco.txt; prima del lavoro: esito_banco_prima.txt (tutto
+    verde).
+  - Nel banco completo dopo il lavoro NON torna una prova del gruppo F6.5, righe_motori_allineate: righe_motori_f65.py
+    vuole riscrivere motori.json perche' scummvm-it/engines/ultima/nuvie/actors/actor.cpp e' cambiato alle 20:57 (lavoro
+    F6.7 in parallelo): le righe citate passano da 841 a 844 (inventory_del_object, due righe) e da 1550 a 1592
+    (Actor::resurrect). Non dipende da questo lavoro; motori.json e scummvm-it sono della F6.7, che li allinea con
+    righe_motori_f65.py --scrivi.

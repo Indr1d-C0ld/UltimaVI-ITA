@@ -1,0 +1,40 @@
+{
+ "descrizione": "Correzione dialoghi F6.4: alle 12 nella sala del trono, Penumbra (gia' incontrata, 0x01) accanto alla compagnia, 100 monete all'Avatar",
+ "per": [
+  "la somma per Penumbra («futuro») intera sulla riga di «date?» con due cifre (12, 10) e poi 0"
+ ],
+ "note": "Come f64b_a_runa di dialoghi-b, senza Manrel, Karina e la runa; le 100 monete nello zaino dell'Avatar.",
+ "ora": "12:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "flag": {
+  "Penumbra": "0x01"
+ },
+ "png": [
+  {
+   "attore": "Penumbra",
+   "vicino": [
+    2,
+    0
+   ]
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

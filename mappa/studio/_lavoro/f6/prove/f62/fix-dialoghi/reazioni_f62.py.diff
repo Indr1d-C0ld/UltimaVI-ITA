@@ -1,0 +1,139 @@
+--- a/reazioni_f62.py
++++ b/reazioni_f62.py
+@@ -9,7 +9,11 @@
+     f6/critica_fedelta.md) e il bit del karma che si rispegne dieci punti sopra la soglia (D14 a);
+   - il commento in testa a ogni listato;
+   - per Aganar (D18 a) tre risposte coerenti dopo R31 ("rune", "penu", "beyv"), che altrimenti lo farebbero
+-    parlare di Beyvin come di un vivo subito dopo averlo pianto.
++    parlare di Beyvin come di un vivo subito dopo averlo pianto;
++  - dal collaudo DOS (correzione del 9/10): lo stesso per Nomaan ("rune", "hole" dopo R12), Lenora ("rune" dopo R13),
++    Boskin ("rune" dopo R14) e Marney ("rune" dopo R17), che dicevano la runa ancora perduta subito dopo averla
++    riconosciuta (DOPO, qui sotto). In quei quattro listati la spiegazione sta in una riga di commento sopra la
++    variante, non in testa: cosi' le righe dei blocchi citate dal sito non si spostano.
+ 
+     python3 reazioni_f62.py                 scrive i listati in SCRATCH/listati_f62 e l'elenco, non tocca mod/
+     python3 reazioni_f62.py --scrivi        scrive i listati in mod/converse (solo se la base non e' cambiata)
+@@ -149,15 +153,44 @@
+ 
+ FACOLTATIVE = ('R14', 'R32')
+ 
+-# Aganar dopo R31 (bit 1): tre risposte che non lo fanno parlare di Beyvin come di un vivo
+-AGANAR = {
+-    'rune': ('"I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest."',
+-             '"L\'avevo affidata a Beyvin, l\'uomo più onesto che abbia mai conosciuto. Ora che non c\'è più, che serva alla vostra impresa."'),
+-    'penu': ('"I never could see what Beyvin saw in her."',
+-             '"Non ho mai capito che cosa ci trovasse Beyvin, in lei."'),
+-    'beyv': ('"Beyvin is gone. Moonglow hath lost its most honest man."',
+-             '"Beyvin non c\'è più. Moonglow ha perso il suo uomo più onesto."'),
+-}
++# Dopo la reazione (D18 a, allargata): le risposte che subito dopo la reazione la smentirebbero nella stessa
++# conversazione hanno una variante dietro il bit «gia' detto» della reazione, davanti al TEXT originale, col salto al
++# ciclo dell'originale (IF bit / TEXT / JUMP / ENDIF). Niente parole chiave nuove, niente karma ne' oggetti; le @parole
++# sono quelle che l'originale gia' evidenzia in quella risposta. Prima Aganar (R31): tre risposte che non lo fanno
++# parlare di Beyvin come di un vivo. Poi, dal collaudo DOS della F6.2 (f6/prove/f62/col-dos, schermate c1__h02, c1__i10,
++# c2__l01, c1d__u01): Nomaan, Lenora, Boskin e Marney, che a «runa» (Nomaan anche a «tana») dicevano la runa ancora
++# perduta subito dopo averla riconosciuta.
++#   (listato, riga della base, contenuto atteso, parole, reazione, ciclo, en, it)
++DOPO = [
++ ('A039_Aganar', 57, 'ANSWER', 'rune,care', 'R31', 'L000',
++  '"I had entrusted it to Beyvin, the most honest man I ever knew. Now that he is gone, let it serve thy quest."',
++  '"L\'avevo affidata a Beyvin, l\'uomo più onesto che abbia mai conosciuto. Ora che non c\'è più, che serva alla vostra impresa."'),
++ ('A039_Aganar', 65, 'ANSWER', 'penu', 'R31', 'L000',
++  '"I never could see what Beyvin saw in her."',
++  '"Non ho mai capito che cosa ci trovasse Beyvin, in lei."'),
++ ('A039_Aganar', 69, 'ANSWER', 'beyv', 'R31', 'L000',
++  '"Beyvin is gone. Moonglow hath lost its most honest man."',
++  '"Beyvin non c\'è più. Moonglow ha perso il suo uomo più onesto."'),
++ # Nomaan: «rune» (src/converse/A044_Nomaan.u6s:77-82) e l'ultima riga di «hole» (:105-112), dopo i due WAIT
++ ('A044_Nomaan', 78, 'ANSWER', 'rune', 'R12', 'L001',
++  '"I won it in a tourney once - and now thou hast it. There\'s a fine @tale about it!"',
++  '"Una volta la vinsi in un torneo... e ora ce l\'avete voi. C\'è una bella @storia in proposito!"'),
++ ('A044_Nomaan', 110, 'WAIT', 'hole', 'R12', 'L001',
++  '\n\n"To no avail, though. We never saw it again, until thou didst show it me."',
++  '\n\n"Ma fu inutile. Non l\'abbiamo più rivista, finché non me l\'avete mostrata voi."'),
++ # Lenora: «rune» (src/converse/A059_Lenora.u6s:44-49); @thief come nell'originale (parole thie,caug,wher)
++ ('A059_Lenora', 45, 'ANSWER', 'rune', 'R13', 'L000',
++  '"A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."',
++  '"Un @ladro l\'ha rubata dalla tomba del nostro precedente Sindaco. Ora ce l\'avete voi: fate in modo che torni qui, a impresa compiuta."'),
++ # Boskin: «rune» (src/converse/A060_Boskin.u6s:50-53), nel romanesco leggero della sua traduzione ("lasciamme @anda'")
++ ('A060_Boskin', 51, 'ANSWER', 'rune', 'R14', 'L001',
++  '"You\'ve got it already, ain\'t you? So what about lettin\' me @go?"',
++  '"Ce l\'avete già, no? E allora, che ne dite de lasciamme @andà?"'),
++ # Marney: «rune» (src/converse/A089_Marney.u6s:83-88); le sue risposte finiscono con \n, perche' L002 e' subito ASK
++ ('A089_Marney', 84, 'ANSWER', 'rune', 'R17', 'L002',
++  '"My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew."\n',
++  '"Mio padre era il custode della runa. L\'aveva nascosta nella mia cassa del corredo, e io non l\'ho mai saputo."\n'),
++]
+ 
+ 
+ def blk(rid, end=None, wait=False):
+@@ -184,8 +217,16 @@
+     return '    IF 20 VAR d3:%d GE EVAL\n    CLEARF d3:235 EVAL d3:%d EVAL\n    ENDIF\n' % (soglia, bit)
+ 
+ 
+-def variante(chiave):
+-    return ('    IF d3:235 d3:1 FLAG EVAL\n    TEXT "%s"\n    JUMP L000\n    ENDIF\n' % esc(AGANAR[chiave][0]))
++def variante(v):
++    """La variante al passato di una risposta (DOPO): Aganar com'era (spiegata nel commento in testa); gli altri con una
++    riga di commento sopra, che non sposta le righe dei blocchi citate da reazioni.json, catalogo.json e indizi.json."""
++    sid, _, _, parole, rid, ciclo, en, _ = v
++    x = R[rid]
++    s = ''
++    if sid != 'A039_Aganar':
++        s = (';   F6.2: dopo %s (bit %d) la risposta a "%s" sa che la runa e\' ritrovata (D18 a, allargata, come Aganar)\n'
++             % (rid, x['bit'], parole))
++    return s + '    IF d3:235 d3:%d FLAG EVAL\n    TEXT "%s"\n    JUMP %s\n    ENDIF\n' % (x['bit'], esc(en), ciclo)
+ 
+ 
+ # Commenti in testa (dopo la prima riga del listato, o dopo l'intestazione gia' presente nel mod)
+@@ -267,9 +308,7 @@
+  'A015_Anya': [(36, 'ENDIF', 'dopo', blk('R10', 'JUMP L002') + blk('R09'))],
+  'A025_Cullen': [(32, 'TEXT "\\n\\nAs he shakes your hand enthusiastically, clouds of flour fly off his clothes."', 'dopo', blk('R11', wait=True))],
+  'A033_Mariah': [(7, 'ENDIF', 'dopo', blk('R08'))],
+- 'A039_Aganar': [(14, 'ENDIF', 'dopo', blk('R31', wait=True)),
+-                 (57, 'ANSWER', 'dopo', variante('rune')), (65, 'ANSWER', 'dopo', variante('penu')),
+-                 (69, 'ANSWER', 'dopo', variante('beyv'))],
++ 'A039_Aganar': [(14, 'ENDIF', 'dopo', blk('R31', wait=True))],
+  'A044_Nomaan': [(23, 'ENDIF', 'dopo', 'L900:\n' + blk('R12', wait=True) + '    JUMP L001\n'),
+                  (22, 'JUMP L001', 'sostituisci', '    JUMP L900\n'), (16, 'JUMP L001', 'sostituisci', '    JUMP L900\n')],
+  'A059_Lenora': [(20, 'ENDIF', 'dopo', blk('R13', wait=True))],
+@@ -281,6 +320,8 @@
+  'B025_Gertan': [(16, 'TEXT "\\"Tis good to see thee again, $P.\\""', 'dopo', 'L900:\n' + blk('R32', wait=True)),
+                  (14, 'JUMP L001', 'sostituisci', '    JUMP L900\n')],
+ }
++for _v in DOPO:                 # le varianti al passato, nella riga della base dopo la quale vanno
++    SPEC[_v[0]].append((_v[1], _v[2], 'dopo', variante(_v)))
+ 
+ 
+ def base_path(sid):
+@@ -310,8 +351,8 @@
+     T = {}
+     for x in R.values():
+         T[(x['listato'], x['en'])] = x['it']
+-    for en, it in AGANAR.values():
+-        T[('A039_Aganar', en)] = it
++    for v in DOPO:
++        T[(v[0], v[6])] = v[7]
+     return T
+ 
+ 
+@@ -359,11 +400,15 @@
+         'regole': 'Ogni reazione esce al piu\' una volta per conversazione (il blocco salta oltre le altre) e una volta '
+                   'sola (bit «gia\' detto» del PNG che parla), tranne R07 di Nystul, detta a ogni visita. Prima del '
+                   'saluto per Lord British, Anya e Mariah (D17 a), dopo negli altri casi; Geoffrey e Nystul al posto '
+-                  'della loro frase di ritorno, con BYE. Niente karma, oggetti o parole chiave nuove.',
++                  'della loro frase di ritorno, con BYE. Niente karma, oggetti o parole chiave nuove. Dopo R31, R12, '
++                  'R13, R14 e R17 le risposte che le smentirebbero hanno una variante coerente dietro lo stesso bit '
++                  '(dopo_la_reazione; D18 a, allargata).',
+         'reazioni': elenco(),
+-        'aganar_dopo_R31': [{'parole': k, 'condizione': 'bit 1 di Aganar (39)', 'en': en, 'it': it,
+-                             'nota': 'non e\' una reazione: la risposta di sempre al passato, dopo R31'}
+-                            for k, (en, it) in AGANAR.items()],
++        'dopo_la_reazione': [{'listato': 'mod/converse/%s.u6s' % sid, 'reazione': rid, 'parole': parole,
++                              'condizione': 'bit %d di %s (%d)' % (R[rid]['bit'], R[rid]['png'], R[rid]['npc']),
++                              'en': en, 'it': it,
++                              'nota': 'non e\' una reazione: la risposta di sempre, detta come chi ha gia\' detto %s' % rid}
++                             for sid, _, _, parole, rid, _, en, it in DOPO],
+     }
+     json.dump(doc, open(os.path.join(QUI, 'elenco.json'), 'w'), ensure_ascii=False, indent=1)
+     print('scritto', os.path.join(QUI, 'elenco.json'))

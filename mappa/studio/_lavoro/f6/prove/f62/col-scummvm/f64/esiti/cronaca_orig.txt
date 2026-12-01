@@ -1,0 +1,28 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Runa della Giustizia: Hai incontrato Lenora, Sindaco di Yew. (già compiuto prima del diario) [runa_giustizia/lenora]
+     4 7-04-0161 12:00 quest      La Runa della Giustizia: Hai parlato con Boskin, il ladro della runa. (già compiuto prima del diario) [runa_giustizia/ladro]
+     5 7-04-0161 12:00 quest      La Colomba di Cove: Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba. (già compiuto prima del diario) [colomba_di_cove/lazeena]
+     6 7-04-0161 12:00 quest      La carta di Nathaniel: Hai conosciuto Sylaina, la vedova del pirata Nathaniel. (già compiuto prima del diario) [carta_di_nathaniel/sylaina]
+     7 7-04-0161 12:00 quest      Il demone del deserto: Hai conosciuto il barone de Hugh, che a Serpent's Hold cerca guerrieri per il suo esercito. (già compiuto prima del diario) [demone_del_deserto/de_hugh]
+     8 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     9 7-04-0161 12:00 quest      La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba. [runa_onesta/chiave_cripta]
+    10 7-04-0161 12:00 quest      I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin. [fiori_per_beyvin/fiori]
+    11 7-04-0161 12:00 quest      Le due sorelle: Penumbra, la sorella di Karina, ti ha affidato un saluto per lei. [due_sorelle/penumbra]
+    12 7-04-0161 12:00 sessione   Chiudi il gioco dopo 8 min. [None]
+    13 7-04-0161 12:00 resoconto  Resoconto della sessione: 8 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    carta_di_nathaniel/sylaina [7-04-0161 12:00]
+    colomba_di_cove/lazeena [7-04-0161 12:00]
+    demone_del_deserto/de_hugh [7-04-0161 12:00]
+    due_sorelle/penumbra [7-04-0161 12:00]
+    fiori_per_beyvin/fiori [7-04-0161 12:00]
+    runa_giustizia/ladro [7-04-0161 12:00]
+    runa_giustizia/lenora [7-04-0161 12:00]
+    runa_onesta/chiave_cripta [7-04-0161 12:00]
+  conteggi karma e oro:
+    oro_speso 41 1 n=1 somma=5.0

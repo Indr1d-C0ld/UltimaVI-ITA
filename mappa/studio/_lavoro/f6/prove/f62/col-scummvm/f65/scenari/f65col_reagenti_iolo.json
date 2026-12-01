@@ -1,0 +1,11 @@
+{
+ "descrizione": "Comodita' «reagenti dai compagni»: Luce (58/9) nel libro degli incantesimi impugnato dall'Avatar, due ceneri sulfuree (72) solo nello zaino di Iolo",
+ "per": ["collaudo ScummVM F6.5: Magic::cast toglie il reagente prestato con Actor::inventory_del_object (N:core/magic.cpp:346), la funzione che la D52 ha cambiato (N:actors/actor.cpp:841)"],
+ "ora": "10:00",
+ "togli": [{"obj": 72, "ovunque": true}],
+ "oggetti": [
+  {"obj": 57, "a": "Avatar", "dove": "pronto"},
+  {"obj": 58, "qualita": 9, "a": "Avatar", "dove": "borsa", "contenitore": 57},
+  {"obj": 72, "quantita": 2, "a": "Iolo", "dove": "zaino"}
+ ]
+}

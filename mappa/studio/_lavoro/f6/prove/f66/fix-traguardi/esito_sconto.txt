@@ -1,0 +1,20 @@
+src/converse/B016_Budo.u6s, senza il bit 7 (non socio): pagamento e merce alle righe 318/319
+  OK   torcia (90)                  5  (atteso 5)
+  OK   fiasca d'olio (83)           5  (atteso 5)
+  OK   grimaldello (63)             7  (atteso 7)
+  OK   gemma (77)                   15  (atteso 15)
+  OK   zaino (99)                   10  (atteso 10)
+  OK   borsa (188)                  5  (atteso 5)
+  OK   pala (104)                   20  (atteso 20)
+  OK   barile di polvere (223)      40  (atteso 40)
+src/converse/B016_Budo.u6s, col bit 7 (socio): pagamento e merce alle righe 318/319
+  OK   torcia (90)                  3  (atteso 3)
+  OK   fiasca d'olio (83)           3  (atteso 3)
+  OK   grimaldello (63)             5  (atteso 5)
+  OK   gemma (77)                   9  (atteso 9)
+  OK   zaino (99)                   6  (atteso 6)
+  OK   borsa (188)                  3  (atteso 3)
+  OK   pala (104)                   12  (atteso 12)
+  OK   barile di polvere (223)      24  (atteso 24)
+
+lo sconto dei soci c'e' col bit 7, e solo col bit 7

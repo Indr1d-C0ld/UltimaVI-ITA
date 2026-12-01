@@ -1,0 +1,103 @@
+F6.3, dialoghi dei lotti R2 e R3 («Il mondo si accorge di te»: Skara Brae dopo Quenton, i compagni e il karma basso),
+9 ottobre 2026, mattina. Materiale privato come il resto di prove/ (listati, schermate e salvataggi con testo di Origin
+tradotto). Progetto: mappa/studio/PROGETTO_F6.md par. 3.3, roadmap F6.3, D12-D19 tutte (a), D14 (a), par. 8.1.
+
+Che cosa e' stato fatto
+  14 reazioni, innestate sui listati di oggi (non sulle bozze di f6/prove/reazioni/listati/, che precedono F5.7, F6.1 e
+  F6.2), con lo schema della F6.2 (tools/README.md, voce F6.2):
+    lotto R2: R18 Marney, R19 Marta, R20 Gideon (bit 5 di Quenton, pace trovata), R21 Yorl, R22 Trenton e la
+      facoltativa R23 Stivius (bit 5 di Michael, affrontato; valgono con Michael vivo o morto);
+    lotto R3: R24 Dupre (Beh Lem nella compagnia), R25 Iolo (lingua gargoyle), R26 Shamino (fuoco fatuo), R27, R28, R29 (karma sotto 40, il bit si rispegne a 50), R33 Chuckles (Smith) e R30 (karma
+      sotto 20, il bit si rispegne a 30).
+  10 listati in mod/converse: A082_Trenton, A083_Gideon, A084_Stivius, A085_Marta, A086_Yorl, A002_Dupre, A003_Shamino,
+  A004_Iolo, A010_Chuckles nuovi (da src/converse), A089_Marney della F6.2 ripreso (base f6/prima_f63/mod/converse).
+  In mod/converse da 39 a 48 listati. Ognuno ha in testa il commento F6.3.
+  15 varianti dopo la reazione (D18 a, allargata come nella F6.2): le risposte dello stesso PNG che subito dopo la
+  reazione la smentirebbero. Marney «murd,kill,die» e «mich» (dopo R18); Marta «haun» e «ghos» (R19); Gideon
+  «ghos,dini,lant,spec,scre» (R20); Yorl «tale», «stiv», «mich» (R21); Trenton «dela,marn», «garg», «mich» (R22);
+  Stivius «tale», «ones,murd», «huge,wing,evil,red,eyes», «garg» (R23). Ciascuna con una riga di commento sopra.
+  Niente parole chiave nuove, karma od oggetti; le @parole sono quelle dell'originale o un sottoinsieme. Restano com'erano
+  le risposte che raccontano il passato senza smentire la reazione (Yorl «they», Trenton «stra», «nigh», «scre»...).
+  traduzione/dialoghi.po: 29 voci nuove (14 reazioni, 15 varianti), nessuna tolta o cambiata rispetto a
+  f6/prima_f63/traduzione/dialoghi.po. qa.py: 0 errori, i 13 avvisi di prima (10943 voci, 9849 tradotte).
+  elenco.json: tutte le 33 reazioni (le 19 del lotto R1 da f6/prove/f62/dialoghi/elenco.json, a R17 una nota_f63; le 14
+  nuove) e le 23 varianti (8 della F6.2, 15 della F6.3), per dati_f62.py (che lo legge accanto a quello della F6.2).
+  build/ul6 rifatta alla fine (SAVEGAME e CONFIG.U6 identici: md5_prima_build.txt, md5_dopo_build.txt; build/ul6 uguale
+  file per file a una build --out, ed e' la stessa build delle prove nel gioco).
+
+Scelte da sapere
+  - Marney: R17 (la runa, lotto R1) ora chiude con JUMP L900 oltre R18: una cosa per volta, la runa prima
+    (A089_Marney.u6s:36-43). Provato nei due motori: prima visita R17, seconda R18.
+  - Trenton, Gideon: il salto del primo incontro va a L900, il blocco, come il ritorno; Stivius: il salto del ritorno
+    va a L900, dopo «What can I do you for?» del primo incontro. Dopo una compera di vino Stivius ripassa da L001 e dal
+    blocco, col bit gia' acceso: niente.
+  - Marta, Yorl, Marney: blocco dopo l'etichetta di raccordo (L001), prima della domanda «What is it you need?» ecc.
+  - Compagni e Chuckles: dopo il loro saluto; la prima reazione salta oltre la seconda (JUMP L000), l'impresa prima del
+    karma. I compagni parlano solo se interrogati (e' il loro saluto) e le battute reggono se erano presenti (regola
+    17; R26 nella forma corretta dalla revisione).
+  - Iolo, Marta e Stivius salutano con una domanda e la reazione viene dopo, come per Aganar, Lenora, Conor e Gwenno
+    nella F6.2: la D17 (a) nomina solo Lord British, Anya e Mariah, e l'estensione e' una domanda ancora aperta
+    (PROGETTO_F6.md par. 5.0).
+  - Stivius «garg»: la prima stesura diceva «it was kneeling», ma «knee» risponde «on their knees»: corretta in «they
+    were kneeling» dopo l'interprete, prima delle prove nel gioco.
+
+Strumenti (si rilanciano da qui)
+  reazioni_f63.py   genera i listati (base: f6/prima_f63/mod/converse o src/converse; controlla le righe attese), il
+                    commento in testa e elenco.json; --scrivi scrive in mod/converse, --elenco solo l'elenco
+  po_f63.py         le voci della F6.3 in dialoghi.po, come po_f62.py; --progetto scrive solo se il confronto e' pulito;
+                    una voce della F6.3 riscritta in reazioni_f63.py sostituisce la vecchia
+  bit_f63.py        i bit dei lotti su tutti i listati, i JSON del sito, il Lua e il C++ (bit_prima.txt: tutti liberi
+                    prima di scrivere; bit_dopo.txt: li usano i listati dei lotti e i traguardi che il SITO ha messo in
+                    catalogo.json, «Skara Brae ricorda Quenton», «Le malelingue», «Un gargoyle a corte»)
+  interp_f63.sh     i percorsi con tools/u6interp.py (interp/percorsi.txt) e i rapporti completi (interp/*.txt)
+  vai.py            il percorso a quattro direzioni sulla mappa del banco (le porte chiuse contano come muri)
+  svm.sh, svm_pagine.sh   ScummVM (da f6/prove/f62/dialoghi/; display :71, binario copiato, sha1 4d4fd3d31c1a)
+  svm_chiedi.py     «chiedi» per la ScummVM: legge le pagine riconoscendo la freccia dell'attesa (il
+                    riquadro del testo sta a 532,389 della schermata del display); svm_pagine.sh, a numero fisso di tasti,
+                    si e' disallineato due volte (lettere finite come comandi del gioco: vedi Prove)
+  scenari/          f63_fuoco_fatuo (la prova R26), f63_skara_michael, f63_skara_vicini, f63_skara_vicini2,
+                    f63_compagni, f63_compagni_chuckles, f63_karma_49, f63_karma_50, f63_karma_15; in piu'
+                    skara_brae_quenton del banco
+
+Prove (esiti reali; schermate in schermate/scummvm)
+  Interprete (interp/percorsi.txt): ogni reazione la prima volta e non la seconda; R17 prima di R18; Michael affrontato
+  senza Quenton in pace: R21-R23 si', R18-R20 no; le varianti solo col bit acceso; Stivius con una compera di vino;
+  karma a 49 (il bit resta), 50 (CLEARF), 39 (di nuovo) per Dupre, Shamino, Iolo; 29, 30, 19 per Chuckles. Nessun
+  karma, nessun oggetto. Rapporti completi: nessun avviso; righe mai eseguite solo le risposte «*» (come
+  nell'originale), il menu segreto di Iolo e R24 di Dupre (nessun mondo di serie ha Beh Lem nella compagnia: coperta dal
+  percorso DU1).
+  Strumenti: build --out senza errori, nessun dialogo oltre 9700 byte; roundtrip.py 200/200; reloc_test.py 400/400;
+  test_build.py TUTTO OK; test_u6interp.py 69/69 e tutti i 248 listati (200 src, 48 mod) girano.
+  ScummVM (copia del binario, slot «Salvataggio Originale», gli stessi salvataggi): f63_skara_vicini (Marney R17 poi
+  R18 con «murd» e «mich», Marta R19 con le varianti, Stivius R23 con «huge» e «garg», Trenton R22 con «garg»),
+  f63_skara_vicini2 (Gideon R20 con «ghos», Yorl R21 con «stiv» e «mich»), f63_compagni_chuckles (R24, R26, R25, R33,
+  poi R27, R29, R28), f63_karma_50 (CLEARF del bit di Dupre), f63_karma_15 (R27 di nuovo, Iolo niente, R30),
+  f63_r26_dal_dos (R26 col bit acceso in un incontro vero). Flag letti dal vivo.json.
+  Incidente senza conseguenze: due volte svm_pagine.sh si e' disallineato e alcune lettere sono finite come comandi
+  (b: combattimento acceso e spento, o: «Usa la Sfera delle Lune», h: l'aiuto dei tasti); rimesso a posto con b, e da
+  li' le prove sono passate a svm_chiedi.py. Nessuno di quei salvataggi e' stato conservato.
+  Album: genera_album.py --uscita in scratch, con reazioni.json di oggi, da' 300 coppie e un album.json identico a
+  quello del sito. Banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6. dati_f62.py e dati_f61.py senza --scrivi: «gia' cosi'» per reazioni.json, catalogo.json, indizi.json.
+
+Misure (misura.py su build/ul6; prima: la build vera della F6.2)
+  Gideon 8235 -> 8648 (ora il piu' lungo: 1591 byte dal limite, 1052 dall'avviso), Yorl 7082 -> 7850, Iolo 5764 ->
+  6096, Marney 5064 -> 5729, Stivius 3880 -> 4771, Trenton 3764 -> 4508, Chuckles 2867 -> 3151, Shamino 1911 -> 2252,
+  Dupre 1440 -> 1773, Marta 1293 -> 1691. Totale dei 200 dialoghi 552732 -> 557901 (+5169). Lord British resta 8442.
+  (Nota del 9/10/2026, F6.4: Stivius era scritto 4758 per sbaglio. La misura di questa build da' 4771
+  (../fix-dialoghi/misura_prima.txt:26; prima, ../../f62/chiusura/misura_dopo_f62.txt:40, 3880), e solo con 4771 le
+  dieci differenze fanno +5169; misura.py su build/ul6 di oggi da' ancora 4771.)
+
+Nella build vera entrano anche, gia' presenti alle 05:03, le modifiche di un altro lavoro della F6.3 a tools/u6it.py
+(split_group: i segnaposto della narrazione restano nel loro frammento) e a traduzione/narrazione.po (il congedo della
+zingara): non sono di questo lavoro, ma la build le contiene ed e' quella collaudata.
+
+Correzione dopo il collaudo (9/10/2026, 08:40; materiale in ../fix-dialoghi/, LEGGIMI.txt)
+  R21 di Yorl apriva con «He grips his hook until his knuckles go white.» / «Stringe il gancio finche' le nocche
+  diventano bianche.»: nel saluto del ritorno (src/converse/A086_Yorl.u6s:16-18) Yorl ha appena infilato il gancio nella
+  tasca del grembiule e porge la mano, al primo incontro (:10) il gancio non c'e'. Ora: «He clenches his fists until his knuckles go white.» / «Stringe i
+  pugni finche' le nocche diventano bianche.», il resto uguale. Non «tira fuori il gancio»: a «stiv» (:115 e la variante)
+  Yorl «tira fuori di tasca un grosso gancio», anche nella stessa conversazione. E' una battuta dell'elenco deciso
+  (f6/reazioni.md:582-583): da far approvare.
+  Rifatti con reazioni_f63.py (--scrivi: cambia solo A086_Yorl.u6s:33 e la voce R21 di elenco.json) e po_f63.py
+  --progetto (la sola voce R21, righe 23823-23824 del .po, al loro posto). Yorl 7850 -> 7848 byte, totale 557901 ->
+  557899. Prove: ../fix-dialoghi/LEGGIMI.txt.

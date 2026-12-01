@@ -1,0 +1,18 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'quest', 'La mappa strappata: Hai mantenuto la parola: Homer ha avuto il suo mantello di tempesta.', 'mappa_strappata/mantello']
+  diario [1, '7-04-0161 10:00', 'quest', 'La carta di Nathaniel: Hai trovato il tesoro del Capitano Hawkins, dove portava anche la carta di Nathaniel.', 'carta_di_nathaniel/tesoro']
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Parola di pirata.', 'parola_di_pirata']
+  diario [1, '7-04-0161 10:02', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:02', 'resoconto', 'Resoconto della sessione: 1 min, 2 minuti in Britannia, 2 traguardi.', 'sessione:1']
+  passi:
+    [1, 'carta_di_nathaniel', 'tesoro', '7-04-0161 10:00']
+    [1, 'mappa_strappata', 'mantello', '7-04-0161 10:00']
+    [1, 'mappa_strappata', 'promessa', '7-04-0161 10:00']
+  traguardi: ['g_primi_passi', 'mantello_di_tempesta', 'parola_di_pirata']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'karma', 'dialogo', '116', 1, 10.0]
+    [1, 'oggetti_dati', '116', '81', 1, 1.0]

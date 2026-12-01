@@ -1,0 +1,19 @@
+F6.4, lavoro «documenti rimasti dalla F6.3» (mappa/studio/PROGETTO_F6.md §5.0, «Che cosa resta dopo la F6.3»,
+«Documenti di altri da allineare»), 9 ottobre 2026, mattina. Materiale privato, come il resto di prove/.
+
+File toccati (note brevi e datate in coda alle righe, senza cambiare i numeri di riga dove altri documenti li citano):
+  mappa/studio/_lavoro/f6/fili.md:264, mappa/ricerca/revisione.md:237   la stessa risposta
+  mappa/studio/_lavoro/f6/prove/f62/sito/LEGGIMI.txt   «Skara Brae ricorda Quenton» e' entrato con la F6.3
+  mappa/studio/_lavoro/f6/prove/f63/dialoghi/LEGGIMI.txt   «Misure»: Stivius 4771, non 4758
+  mappa/telemetria.py:420              migra() apre una sessione anche sulle righe «Comincia il viaggio»
+  modifiche.diff                       tutte le modifiche rispetto alle copie fatte prima di cominciare
+
+Prove
+  esito_banco_prima.txt    il banco del cronista prima di toccare telemetria.py (10:11): tutto verde, 1045 controlli
+  esito_banco_dopo.txt     dopo (10:20): F6.2 9/12 e F6.3 5/6. Non e' telemetria.py: alle 10:19 un altro lavoro della F6.4
+                           ha cambiato mod/converse/A059_Lenora.u6s e A060_Boskin.u6s, e reazioni.json, catalogo.json e
+                           album.json non sono ancora rigenerati (righe dei SETF di R13 e R14, 305 coppie invece di 300)
+  esito_banco_vecchio_telemetria.txt   lo stesso banco col telemetria.py di prima (PYTHONPATH): gli stessi esiti, prova
+                           per prova
+
+Copie, php e chromium in scratch: chiusi per PID e cancellati.

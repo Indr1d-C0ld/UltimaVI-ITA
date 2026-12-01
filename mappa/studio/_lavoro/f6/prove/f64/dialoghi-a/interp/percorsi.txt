@@ -1,0 +1,527 @@
+### La colomba di Cove: Lazeena prima del messaggio, Sasha, Artegal due volte, Lazeena dopo (mondi in fila)
+mod/converse/A019_Lazeena.u6s: Lazeena (PNG 19)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a sad lady with hair down to her ankles.]
+   16  A soft jingling accompanies her silent walk.
+       Rather than talking, she sings in a voice like wind through reeds.
+       
+       "Hail, there, milord; come listen to me. I've plenty of time to sing unto thee."
+
+> arta
+   65  "He is a healer, you see."
+
+> bye
+   91  "Farewell, my friend."
+   92    [BYE]
+
+In tutto: karma +0
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/m1.json
+mod/converse/B027_Sasha.u6s: Sasha (PNG 126)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a pretty young nurse with violet eyes.]
+   12  "Leave these men alone! Can't you see they need to @rest?"
+
+> arta
+   74  Sasha nods toward the scarred man.
+       
+       "In his pain he calls a woman's name... Lazeena, I think."
+
+> laze
+   74  Sasha nods toward the scarred man.
+       
+       "In his pain he calls a woman's name... Lazeena, I think."
+
+> bye
+   80  "Goodbye."
+   81    [BYE]
+
+In tutto: karma +0
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/m2.json
+mod/converse/B024_Artegal.u6s: Artegal (PNG 123)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+   15    [Vedete: a heavily scarred man with a look of agony on his face.]
+   17  "The pain, the pain... Will it never stop?"
+
+> xyz
+   29    RAND 0..2 -> 1
+   29  "My head is pounding like a drum..."
+
+> laze
+   38  His eyes clear for a moment.
+       
+       "Lazeena... my Dove... She waits for me in Britain."
+       
+       "Tell her Artegal lives. Tell her I will come home..."
+       
+       Then the pain takes him again.
+   45    SETF Artegal (123) bit 0
+   46    SETF Artegal (123) bit 1
+
+> laze
+   35  "Tell my Dove..." he murmurs.
+
+> dove
+   35  "Tell my Dove..." he murmurs.
+
+> bye
+   26    [BYE]
+
+In tutto: karma +0; bit Artegal (123) 0+1
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/m3.json
+mod/converse/A019_Lazeena.u6s: Lazeena (PNG 19)
+compagnia 1,2, oro 5000, bit 123:0+1, karma 75, lavoro 144 (lavora)
+
+   14    [Vedete: a sad lady with hair down to her ankles.]
+   16  A soft jingling accompanies her silent walk.
+       Rather than talking, she sings in a voice like wind through reeds.
+       
+       "Hail, there, milord; come listen to me. I've plenty of time to sing unto thee."
+
+> arta
+  113  You tell her of the scarred man in Cove who spoke her name.
+       
+       She sings.
+       
+       "He lives! In Cove he lies, by his wounds laid low, yet home to his Dove he'll come, this I know."
+       
+       "Thou hast given me back my song."
+  120    karma +5
+  121    SETF Lazeena (19) bit 1
+
+> arta
+  125  She smiles. "When his wounds have healed he'll come home to me, and together again we shall sing, thou'lt see."
+
+> rhym
+   40  She sings.
+       
+       "South of Loch Lake and north of the bay, the beautiful Shrine of Compassion doth lay."
+       
+       "My @Artagel set out to chant there one day."
+       
+       "But still he has not returned."
+       
+       "Was he taken by giants or headless so foul, that nary a man could contend with the smell."
+       
+       "He should have come home weeks ago now."
+       
+       "But still he has not returned."
+
+> bye
+   91  "Farewell, my friend."
+   92    [BYE]
+
+In tutto: karma +5; bit Lazeena (19) 1
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/m4.json
+mod/converse/A019_Lazeena.u6s: Lazeena (PNG 19)
+compagnia 1,2, oro 5000, bit 19:1,123:0+1, karma 80, lavoro 144 (lavora)
+
+   14    [Vedete: a sad lady with hair down to her ankles.]
+   16  A soft jingling accompanies her silent walk.
+       Rather than talking, she sings in a voice like wind through reeds.
+       
+       "Hail, there, milord; come listen to me. I've plenty of time to sing unto thee."
+
+> arta
+  125  She smiles. "When his wounds have healed he'll come home to me, and together again we shall sing, thou'lt see."
+
+> bye
+   91  "Farewell, my friend."
+   92    [BYE]
+
+In tutto: karma +0
+### Troppo tardi?: senza statue, con due statue, con tre (la chiusura) e la visita dopo
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172)
+compagnia 1,2, oro 5000, oggetti 1:76, karma 75, lavoro 144 (lavora)
+
+   21    [Vedete: a quiet, listless gargoyle.]
+   24  "To see the Amulet of Submission."
+       
+       "To suppose, then, that my world has been saved."
+       
+       "But to feel that salvation has come too @late."
+   53    SETF Goodscrafter (172) bit 0
+
+> help
+  100  "To not believe that you would do anything to help."
+
+> cont
+   67  "To not care about cont."
+       
+       "To not care about anything now."
+
+> too
+   78  "To refuse to discuss my @grief with the being who caused it."
+
+> grie
+   87  "Surely to know what pain you have caused by stealing the Codex?"
+       
+       "To not believe that you care. To believe, in fact, that you enjoy causing @suffering."
+
+> name
+  104  "To not have a name."
+       
+       "To have nothing at all now..."
+
+> job
+  114  "To be a goodscrafter."
+       
+       "Though to have no reason to make @goods now."
+
+> xyz
+  146  "To not care about xyz."
+       
+       "To not care about anything now."
+
+> bye
+  142  "To wait here for you to return to kill me."
+  143    [BYE]
+
+In tutto: karma +0; bit Goodscrafter (172) 0
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:0,189:0,190:0, karma 75, lavoro 144 (lavora)
+
+   21    [Vedete: a quiet, listless gargoyle.]
+   24  "To ask why you disturb me again, False Prophet."
+
+> help
+  100  "To not believe that you would do anything to help."
+
+> pass
+   67  "To not care about pass."
+       
+       "To not care about anything now."
+
+> bye
+  142  "To wait here for you to return to kill me."
+  143    [BYE]
+
+In tutto: karma +0
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:0,189:0,190:0,191:0, karma 75, lavoro 144 (lavora)
+
+   21    [Vedete: a quiet, listless gargoyle.]
+   24  "To ask why you disturb me again, False Prophet."
+
+> help
+  157  You tell him what the three statues taught you: that control begins with oneself, that passion must be directed, that diligence needs a goal.
+       
+       The gargoyle is silent for a long while.
+       
+       "To have heard such words from the weaponsmith, and to have scorned them."
+       
+       "To hear them now from the one I blamed..."
+       
+       He looks at his idle claws. "To feel them remember their craft."
+  166    karma +5
+  167    SETF Goodscrafter (172) bit 1
+
+> bye
+  139  "To wish you a safe journey, noble one."
+  140    [BYE]
+
+In tutto: karma +5; bit Goodscrafter (172) 0+1
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/f1.json
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:0+1,189:0,190:0,191:0, karma 80, lavoro 144 (lavora)
+
+   21    [Vedete: a quiet, listless gargoyle.]
+   24  "To be crafting again, as you see, noble one."
+
+> cont
+  171  "To have my craft again, noble one. To keep your words close."
+
+> help
+  171  "To have my craft again, noble one. To keep your words close."
+
+> too
+   75  "To have thought it too late for me. To have been wrong."
+
+> grie
+   84  "To grieve still for my family. But to blame you no longer."
+
+> name
+  104  "To not have a name."
+
+> job
+  114  "To be a goodscrafter."
+       
+       "And to have a reason to make @goods again."
+
+> xyz
+  146  "To not care about xyz."
+
+> fami
+  129  "To have lost my entire family in the @cataclysms."
+
+> cata
+  133  "To wish not to speak of it."
+
+> good
+  125  "To invite you to take what you want."
+
+> bye
+  139  "To wish you a safe journey, noble one."
+  140    [BYE]
+
+In tutto: karma +0
+mod/converse/B073_Goodscrafter.u6s: Goodscrafter (PNG 172)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:0,189:0,190:0,191:0, karma 75, lavoro 144 (lavora), motore originale
+
+   21    [Vedete: a quiet, listless gargoyle.]
+   24  "To ask why you disturb me again, False Prophet."
+
+> prin
+  157  You tell him what the three statues taught you: that control begins with oneself, that passion must be directed, that diligence needs a goal.
+       
+       The gargoyle is silent for a long while.
+       
+       "To have heard such words from the weaponsmith, and to have scorned them."
+       
+       "To hear them now from the one I blamed..."
+       
+       He looks at his idle claws. "To feel them remember their craft."
+  166    karma +5
+  167    SETF Goodscrafter (172) bit 1
+
+> dili
+  171  "To have my craft again, noble one. To keep your words close."
+
+> bye
+  139  "To wish you a safe journey, noble one."
+  140    [BYE]
+
+In tutto: karma +5; bit Goodscrafter (172) 0+1
+### Il contorno: Guaritore, Armaiolo, Cuoco, senza e con il bit 1 del Fabbricante
+mod/converse/B074_Healer.u6s: Healer (PNG 173)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 173:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a somber and calm gargoyle.]
+   13  "To be happy to see you again, noble one."
+       
+       "But to be sad that you seek my services."
+
+> good
+   86  "The goodscrafter? To regret his condition."
+       
+       "To know that he is in great pain after the loss of his @family."
+
+> fami
+   92  "To know that his family was lost when the edges of the world @fell off."
+       
+       "But to have less and less patience for his dispassionate self-pity."
+
+> bye
+   66  "May fortune prevent the need for your return!"
+   67    SETF Healer (173) bit 0
+   68    [BYE]
+
+In tutto: karma +0; bit Healer (173) 0
+mod/converse/B075_Weaponsmith.u6s: Weaponsmith (PNG 174)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 174:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a young, nervous-looking gargoyle.]
+   13  "To ask how I can help you, noble one."
+
+> good
+   83  "To consider him a discredit to the race!"
+       
+       "Most of all, to consider him a @dishonor to my late master!"
+
+> dish
+   94  "To cheapen all our loss, all our grief, by his self-pity."
+       
+       "To have lost my @master, like a father to me."
+       
+       "Yet to maintain control, to maintain diligence."
+       
+       "Most of all to maintain passion for life."
+       
+       "To feel that the goodscrafter dishonors us all by abandoning our principles."
+       
+       "To feel that the goodscrafter needs a trip to the @catacombs."
+
+> appr
+  176  "To greatly regret the loss of my master, killed during the @disasters."
+       
+       "But to carry on in the face of adversity."
+       
+       "And certainly not to lose all passion for life, like the worthless @goodscrafter!"
+
+> bye
+  156  "May your long work and strength lead to success!"
+  157    [BYE]
+
+In tutto: karma +0
+mod/converse/B076_Foodmaker.u6s: Foodmaker (PNG 175)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 175:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a large and boisterous gargoyle.*
+
+He carries a 'knife' large enough to be a sword!]
+   11  "To welcome you back, False Prophet!"
+       
+       "To offer you the best @food in all the world!"
+
+> good
+   70  "The goodscrafter? To be pathetic!" the huge gargoyle scowls.
+       
+       "To have self-pity, when strength and long work will give success!"
+       
+       "To wish to hear no more about that creature."
+
+(in attesa di una parola)
+
+In tutto: karma +0
+mod/converse/B074_Healer.u6s: Healer (PNG 173)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:1,173:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a somber and calm gargoyle.]
+   13  "To be happy to see you again, noble one."
+       
+       "But to be sad that you seek my services."
+
+> good
+   83  "The goodscrafter? To see him at work again, and to be glad of it."
+
+> fami
+   92  "To know that his family was lost when the edges of the world @fell off."
+
+> bye
+   66  "May fortune prevent the need for your return!"
+   67    SETF Healer (173) bit 0
+   68    [BYE]
+
+In tutto: karma +0; bit Healer (173) 0
+mod/converse/B075_Weaponsmith.u6s: Weaponsmith (PNG 174)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:1,174:0, karma 75, lavoro 144 (lavora)
+
+   10    [Vedete: a young, nervous-looking gargoyle.]
+   13  "To ask how I can help you, noble one."
+
+> good
+   80  "The goodscrafter? To admit that he honors my late master's memory now."
+
+> dish
+   91  "To have called him a dishonor. To call him so no longer."
+
+> appr
+  176  "To greatly regret the loss of my master, killed during the @disasters."
+       
+       "But to carry on in the face of adversity."
+
+> bye
+  156  "May your long work and strength lead to success!"
+  157    [BYE]
+
+In tutto: karma +0
+mod/converse/B076_Foodmaker.u6s: Foodmaker (PNG 175)
+compagnia 1,2, oro 5000, oggetti 1:76, bit 172:1,175:0, karma 75, lavoro 144 (lavora)
+
+    8    [Vedete: a large and boisterous gargoyle.*
+
+He carries a 'knife' large enough to be a sword!]
+   11  "To welcome you back, False Prophet!"
+       
+       "To offer you the best @food in all the world!"
+
+> good
+   67  "The goodscrafter? To have cooked his first meal in a month!" the huge gargoyle laughs.
+
+(in attesa di una parola)
+
+In tutto: karma +0
+### L'obolo: 9 monete, poi 10 (con la mappa che costa ancora), poi 50; motore originale
+mod/converse/A047_Heftimus.u6s: Heftimus (PNG 47)
+compagnia 1,2, oro 1:100,2:0, karma 75, lavoro 144 (lavora), motore originale
+
+   13    [Vedete: a beggar, clad in the rags of a sailor, with a hook for a right hand.]
+   16  "Spare a doubloon fer an old seahand?" He holds out his hand.
+       
+       Do you give him any money? 
+
+> y
+   26  How much do you give? 
+
+> 9
+   35    - Avatar perde 9 moneta d'oro (88)
+   36    + Heftimus riceve 9 moneta d'oro (88)
+   37  "Thank, ye kindly, matey."
+
+> bye
+  106  "Good journey."
+  107    [BYE]
+
+In tutto: karma +0
+inventari: Avatar -9 moneta d'oro (88); Heftimus +9 moneta d'oro (88)
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/h1.json
+mod/converse/A047_Heftimus.u6s: Heftimus (PNG 47)
+compagnia 1,2, oro 1:91,47:9, karma 75, lavoro 144 (lavora), motore originale
+
+   13    [Vedete: a beggar, clad in the rags of a sailor, with a hook for a right hand.]
+   16  "Spare a doubloon fer an old seahand?" He holds out his hand.
+       
+       Do you give him any money? 
+
+> y
+   26  How much do you give? 
+
+> 10
+   35    - Avatar perde 10 moneta d'oro (88)
+   36    + Heftimus riceve 10 moneta d'oro (88)
+   37  "Thank, ye kindly, matey."
+       
+       He bites one of the coins, then looks at you a long while.
+       
+       "Most folk toss old Heftimus a coin an' hurry on. Ye've a big heart, matey."
+   44    karma +2
+   45    SETF Heftimus (47) bit 1
+
+> map
+   82  "That bit o' news will cost ye twenty coins. What say ye, matey? Aye or nay?" 
+
+> n
+  120  "Then maybe ten? Aye or nay?" 
+
+> a
+  132    - Avatar perde 10 moneta d'oro (88)
+  133    + Heftimus riceve 10 moneta d'oro (88)
+  143  "I thank ye kindly, matey. The last I saw o' that bit o' parchment..."
+       
+       "I needed it to start a fire in a @dungeon."
+       
+       "But afore I could apply sparks to the tinder, a huge swarm o' rats drove me away."
+       
+       "The scrap o' map lies in the dungeon @Wrong, matey."
+
+> bye
+  106  "Good journey."
+  107    [BYE]
+
+In tutto: karma +2; bit Heftimus (47) 1
+inventari: Avatar -20 moneta d'oro (88); Heftimus +20 moneta d'oro (88)
+mondo dopo la conversazione scritto in /tmp/tmp.7PgfycAL6f/h2.json
+mod/converse/A047_Heftimus.u6s: Heftimus (PNG 47)
+compagnia 1,2, oro 1:71,47:29, bit 47:1, karma 77, lavoro 144 (lavora), motore originale
+
+   13    [Vedete: a beggar, clad in the rags of a sailor, with a hook for a right hand.]
+   16  "Spare a doubloon fer an old seahand?" He holds out his hand.
+       
+       Do you give him any money? 
+
+> y
+   26  How much do you give? 
+
+> 50
+   35    - Avatar perde 50 moneta d'oro (88)
+   36    + Heftimus riceve 50 moneta d'oro (88)
+   37  "Thank, ye kindly, matey."
+
+> bye
+  106  "Good journey."
+  107    [BYE]
+
+In tutto: karma +0
+inventari: Avatar -50 moneta d'oro (88); Heftimus +50 moneta d'oro (88)

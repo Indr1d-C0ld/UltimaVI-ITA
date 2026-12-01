@@ -1,0 +1,8176 @@
+{
+ "versione": 2,
+ "fonti": {
+  "strumento": "mappa/strumenti/genera_botteghe.py",
+  "interprete": "tools/u6interp.py",
+  "correzioni": "mappa/manuale/botteghe_correzioni.json",
+  "listati": "mod/converse (prevale) e src/converse",
+  "ricerca": "mappa/studio/_lavoro/f6/botteghe.md"
+ },
+ "insegne": {
+  "armaiolo": {
+   "nome": "Armaiolo",
+   "obj": 43,
+   "descrizione": "armi e armature; le ricomprano a metà prezzo o meno"
+  },
+  "arcaio": {
+   "nome": "Archi e frecce",
+   "obj": 41,
+   "descrizione": "archi, balestre, frecce e dardi"
+  },
+  "taverna": {
+   "nome": "Taverna",
+   "obj": 117,
+   "descrizione": "birra, idromele, vino, razioni e un piatto della casa"
+  },
+  "vinaio": {
+   "nome": "Vinaio",
+   "obj": 115,
+   "descrizione": "vini, anche della casa"
+  },
+  "locanda": {
+   "nome": "Locanda",
+   "obj": 163,
+   "descrizione": "un letto per la notte, a persona"
+  },
+  "guaritore": {
+   "nome": "Guaritore",
+   "obj": 74,
+   "descrizione": "cure, antidoti e resurrezione"
+  },
+  "mago": {
+   "nome": "Magia",
+   "obj": 57,
+   "descrizione": "incantesimi, reagenti, libri di magia"
+  },
+  "emporio": {
+   "nome": "Emporio",
+   "obj": 90,
+   "descrizione": "torce, olio, borse, pale e altre provviste"
+  },
+  "viveri": {
+   "nome": "Viveri",
+   "obj": 128,
+   "descrizione": "pane, carne, latte, formaggio, farina, grano, miele"
+  },
+  "tessitore": {
+   "nome": "Lana, filo e stoffe",
+   "obj": 185,
+   "descrizione": "lana, filo e stoffa; comprano anche la materia prima"
+  },
+  "sarto": {
+   "nome": "Sartoria",
+   "obj": 124,
+   "descrizione": "vestiti"
+  },
+  "strumenti": {
+   "nome": "Strumenti e oggetti",
+   "obj": 154,
+   "descrizione": "sestanti, telescopi, sfere di cristallo, vetri e specchi"
+  },
+  "legname": {
+   "nome": "Legname",
+   "obj": 274,
+   "descrizione": "tronchi e assi di tasso"
+  },
+  "maniscalco": {
+   "nome": "Maniscalco",
+   "obj": 202,
+   "descrizione": "ferri di cavallo"
+  },
+  "stalla": {
+   "nome": "Stalla",
+   "obj": 430,
+   "descrizione": "cavalli"
+  },
+  "cantiere": {
+   "nome": "Maestro d'ascia",
+   "obj": 149,
+   "descrizione": "navi e scialuppe, con l'atto di proprietà"
+  },
+  "cestaio": {
+   "nome": "Cestaia",
+   "obj": 191,
+   "descrizione": "cesti e alveari"
+  },
+  "becchino": {
+   "nome": "Becchino",
+   "obj": 170,
+   "descrizione": "cremazione"
+  },
+  "zecca": {
+   "nome": "Zecca",
+   "obj": 89,
+   "descrizione": "compra l'oro grezzo"
+  },
+  "indovino": {
+   "nome": "Indovino",
+   "obj": 155,
+   "descrizione": "carte, aura, sfera: per qualche moneta"
+  },
+  "notizie": {
+   "nome": "Notizie",
+   "obj": 152,
+   "descrizione": "si paga per sapere qualcosa"
+  },
+  "offerte": {
+   "nome": "Offerte",
+   "obj": 88,
+   "descrizione": "si dà quanto si vuole"
+  },
+  "altro": {
+   "nome": "Altro",
+   "obj": 88,
+   "descrizione": "scambi di oro fuori dalle botteghe"
+  }
+ },
+ "botteghe": [
+  {
+   "png": 15,
+   "nome": "Anya",
+   "dialogo": "A015_Anya",
+   "listato": "mod/converse/A015_Anya.u6s",
+   "impronta": "11bb5bda1e58",
+   "mod": true,
+   "citta": "Britain",
+   "insegna": "taverna",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 379,
+     "y": 406,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "mod/converse/A015_Anya.u6s:275-276"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "mod/converse/A015_Anya.u6s:275-276"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "mod/converse/A015_Anya.u6s:275-276"
+    },
+    {
+     "tipo": "vende",
+     "obj": 131,
+     "nome": "torta",
+     "prezzo": 8,
+     "paga": "membro",
+     "fonte": "mod/converse/A015_Anya.u6s:344-345"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A015_Anya.u6s:460-461"
+    }
+   ]
+  },
+  {
+   "png": 16,
+   "nome": "Gwenneth",
+   "dialogo": "A016_Gwenneth",
+   "listato": "src/converse/A016_Gwenneth.u6s",
+   "impronta": "a3fee32ad129",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "arcaio",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 19,
+     "lavoro": [
+      146
+     ],
+     "x": 368,
+     "y": 406,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 50,
+     "nome": "balestra tripla",
+     "prezzo": 400,
+     "paga": "avatar",
+     "una_volta": true,
+     "fonte": "src/converse/A016_Gwenneth.u6s:184-185"
+    },
+    {
+     "tipo": "vende",
+     "obj": 33,
+     "nome": "fionda",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A016_Gwenneth.u6s:430-431"
+    },
+    {
+     "tipo": "vende",
+     "obj": 41,
+     "nome": "arco",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "src/converse/A016_Gwenneth.u6s:430-431"
+    },
+    {
+     "tipo": "vende",
+     "obj": 42,
+     "nome": "balestra",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/A016_Gwenneth.u6s:430-431"
+    },
+    {
+     "tipo": "vende",
+     "obj": 54,
+     "nome": "arco magico",
+     "prezzo": 300,
+     "paga": "membro",
+     "fonte": "src/converse/A016_Gwenneth.u6s:430-431"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 33,
+       "qta": 1,
+       "nome": "fionda"
+      }
+     ],
+     "nome": "fionda",
+     "prezzo": 5,
+     "fonte": "src/converse/A016_Gwenneth.u6s:333-334"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 41,
+       "qta": 1,
+       "nome": "arco"
+      }
+     ],
+     "nome": "arco",
+     "prezzo": 15,
+     "fonte": "src/converse/A016_Gwenneth.u6s:333-334"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 42,
+       "qta": 1,
+       "nome": "balestra"
+      }
+     ],
+     "nome": "balestra",
+     "prezzo": 20,
+     "fonte": "src/converse/A016_Gwenneth.u6s:333-334"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 54,
+       "qta": 1,
+       "nome": "arco magico"
+      }
+     ],
+     "nome": "arco magico",
+     "prezzo": 150,
+     "fonte": "src/converse/A016_Gwenneth.u6s:333-334"
+    }
+   ]
+  },
+  {
+   "png": 17,
+   "nome": "Peyton",
+   "dialogo": "A017_Peyton",
+   "listato": "src/converse/A017_Peyton.u6s",
+   "impronta": "bc4064c859a3",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 0,
+     "lavoro": [
+      144
+     ],
+     "x": 330,
+     "y": 432,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 8,
+     "per_persona": true,
+     "colletta": true,
+     "paga": "avatar",
+     "fonte": "src/converse/A017_Peyton.u6s:59,117,126"
+    }
+   ]
+  },
+  {
+   "png": 18,
+   "nome": "Max",
+   "dialogo": "A018_Max",
+   "listato": "src/converse/A018_Max.u6s",
+   "impronta": "4475abaaf3cd",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 6,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 348,
+     "y": 378,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 17,
+     "lavoro": [
+      144
+     ],
+     "x": 349,
+     "y": 377,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 38,
+     "nome": "pugnale",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 36,
+     "nome": "lancia",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 10,
+     "nome": "scudo curvo",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 3,
+     "nome": "elmo di ferro",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 17,
+     "nome": "giubba imbottita",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 18,
+     "nome": "armatura di cuoio",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 43,
+     "nome": "spada",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 21,
+     "nome": "cotta di maglia",
+     "prezzo": 60,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 46,
+     "nome": "spadone",
+     "prezzo": 90,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "vende",
+     "obj": 22,
+     "nome": "armatura a piastre",
+     "prezzo": 120,
+     "paga": "membro",
+     "fonte": "src/converse/A018_Max.u6s:316-317"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 38,
+       "qta": 1,
+       "nome": "pugnale"
+      }
+     ],
+     "nome": "pugnale",
+     "prezzo": 5,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 36,
+       "qta": 1,
+       "nome": "lancia"
+      }
+     ],
+     "nome": "lancia",
+     "prezzo": 10,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 10,
+       "qta": 1,
+       "nome": "scudo curvo"
+      }
+     ],
+     "nome": "scudo curvo",
+     "prezzo": 10,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 3,
+       "qta": 1,
+       "nome": "elmo di ferro"
+      }
+     ],
+     "nome": "elmo di ferro",
+     "prezzo": 10,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 17,
+       "qta": 1,
+       "nome": "giubba imbottita"
+      }
+     ],
+     "nome": "giubba imbottita",
+     "prezzo": 12,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 18,
+       "qta": 1,
+       "nome": "armatura di cuoio"
+      }
+     ],
+     "nome": "armatura di cuoio",
+     "prezzo": 20,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 43,
+       "qta": 1,
+       "nome": "spada"
+      }
+     ],
+     "nome": "spada",
+     "prezzo": 25,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 21,
+       "qta": 1,
+       "nome": "cotta di maglia"
+      }
+     ],
+     "nome": "cotta di maglia",
+     "prezzo": 30,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 46,
+       "qta": 1,
+       "nome": "spadone"
+      }
+     ],
+     "nome": "spadone",
+     "prezzo": 45,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 22,
+       "qta": 1,
+       "nome": "armatura a piastre"
+      }
+     ],
+     "nome": "armatura a piastre",
+     "prezzo": 60,
+     "fonte": "src/converse/A018_Max.u6s:212-213"
+    }
+   ]
+  },
+  {
+   "png": 20,
+   "nome": "Fyodor",
+   "dialogo": "A020_Fyodor",
+   "listato": "src/converse/A020_Fyodor.u6s",
+   "impronta": "35eabaf92eec",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "tessitore",
+   "regola": "lavora",
+   "lavori": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 18,
+     "lavoro": [
+      146
+     ],
+     "x": 348,
+     "y": 391,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 225,
+     "nome": "rocchetto di filo",
+     "menu": "filato",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A020_Fyodor.u6s:170-171"
+    },
+    {
+     "tipo": "vende",
+     "obj": 185,
+     "nome": "stoffa",
+     "menu": "tessuto",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A020_Fyodor.u6s:170-171"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 190,
+       "qta": 1,
+       "nome": "balla di lana"
+      }
+     ],
+     "nome": "balla di lana",
+     "prezzo": 8,
+     "fonte": "src/converse/A020_Fyodor.u6s:284-285"
+    }
+   ]
+  },
+  {
+   "png": 22,
+   "nome": "Efram",
+   "dialogo": "A022_Efram",
+   "listato": "src/converse/A022_Efram.u6s",
+   "impronta": "e75ce323cf5f",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "emporio",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 6,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 353,
+     "y": 402,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 90,
+     "nome": "torcia",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 188,
+     "nome": "borsa",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 83,
+     "nome": "fiasca d'olio",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 99,
+     "nome": "zaino",
+     "prezzo": 10,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 104,
+     "nome": "pala",
+     "prezzo": 15,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 77,
+     "nome": "gemma",
+     "prezzo": 20,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    },
+    {
+     "tipo": "vende",
+     "obj": 223,
+     "nome": "barile di polvere",
+     "prezzo": 30,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A022_Efram.u6s:207-208"
+    }
+   ]
+  },
+  {
+   "png": 23,
+   "nome": "Rufus",
+   "dialogo": "A023_Rufus",
+   "listato": "src/converse/A023_Rufus.u6s",
+   "impronta": "6481651df602",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "maniscalco",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 264,
+     "y": 403,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 264,
+     "y": 403,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 202,
+     "nome": "ferri di cavallo",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/A023_Rufus.u6s:118-119"
+    }
+   ]
+  },
+  {
+   "png": 25,
+   "nome": "Cullen",
+   "dialogo": "A025_Cullen",
+   "listato": "mod/converse/A025_Cullen.u6s",
+   "impronta": "036b93a970fc",
+   "mod": true,
+   "citta": "Britain",
+   "insegna": "viveri",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 367,
+     "y": 378,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 130,
+     "nome": "panini",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A025_Cullen.u6s:207-213",
+     "omaggio": "comprandone più di undici, uno in più «per fortuna», se lo si può portare",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 128,
+     "nome": "pagnotta",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A025_Cullen.u6s:207-213",
+     "omaggio": "comprandone più di undici, uno in più «per fortuna», se lo si può portare",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 131,
+     "nome": "torta",
+     "prezzo": 5,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A025_Cullen.u6s:207-213",
+     "omaggio": "comprandone più di undici, uno in più «per fortuna», se lo si può portare",
+     "mano": true
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 167,
+       "qta": 1,
+       "nome": "sacco di farina"
+      }
+     ],
+     "nome": "sacco di farina",
+     "prezzo": 5,
+     "fonte": "mod/converse/A025_Cullen.u6s:327-328"
+    }
+   ],
+   "mestiere": "fornaio"
+  },
+  {
+   "png": 26,
+   "nome": "Tiberius",
+   "dialogo": "A026_Tiberius",
+   "listato": "mod/converse/A026_Tiberius.u6s",
+   "impronta": "b6ff49f6d79d",
+   "mod": true,
+   "citta": "Britain",
+   "insegna": "guaritore",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 362,
+     "y": 364,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 30,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 30 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A026_Tiberius.u6s:194"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 10,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 10 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A026_Tiberius.u6s:317"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/A026_Tiberius.u6s:360,410,419"
+    }
+   ]
+  },
+  {
+   "png": 27,
+   "nome": "Wilbur",
+   "dialogo": "A027_Wilbur",
+   "listato": "src/converse/A027_Wilbur.u6s",
+   "impronta": "dba8c398fb87",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "stalla",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 11,
+     "lavoro": [
+      144
+     ],
+     "x": 281,
+     "y": 427,
+     "z": 0
+    },
+    {
+     "da": 11,
+     "a": 13,
+     "lavoro": [
+      144
+     ],
+     "x": 281,
+     "y": 442,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 285,
+     "y": 432,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cavallo",
+     "prezzo": 75,
+     "paga": "membro",
+     "fonte": "src/converse/A027_Wilbur.u6s:153"
+    }
+   ]
+  },
+  {
+   "png": 28,
+   "nome": "Arty",
+   "dialogo": "A028_Arty",
+   "listato": "src/converse/A028_Arty.u6s",
+   "impronta": "4aa09ac612d4",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "cantiere",
+   "regola": "lavora",
+   "lavori": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 18,
+     "lavoro": [
+      146
+     ],
+     "x": 302,
+     "y": 436,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 134,
+     "nome": "atto di proprietà di una scialuppa",
+     "scorta": 2,
+     "prezzo": 40,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "src/converse/A028_Arty.u6s:197,205,261,270"
+    },
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 7,
+     "nome": "atto di proprietà di una nave",
+     "scorta": 2,
+     "prezzo": 300,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "src/converse/A028_Arty.u6s:197,205,261,270"
+    }
+   ]
+  },
+  {
+   "png": 29,
+   "nome": "Lynn",
+   "dialogo": "A029_Lynn",
+   "listato": "src/converse/A029_Lynn.u6s",
+   "impronta": "963c79dd85d5",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "arcaio",
+   "regola": "lavora",
+   "lavori": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 6,
+     "a": 14,
+     "lavoro": [
+      146
+     ],
+     "x": 370,
+     "y": 392,
+     "z": 0
+    },
+    {
+     "da": 16,
+     "a": 20,
+     "lavoro": [
+      146
+     ],
+     "x": 370,
+     "y": 392,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 56,
+     "nome": "dardo",
+     "menu": "Dardi per balestra",
+     "prezzo": 3,
+     "per": 12,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A029_Lynn.u6s:120-121"
+    },
+    {
+     "tipo": "vende",
+     "obj": 55,
+     "nome": "freccia",
+     "menu": "Frecce",
+     "prezzo": 4,
+     "per": 12,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A029_Lynn.u6s:120-121"
+    }
+   ]
+  },
+  {
+   "png": 30,
+   "nome": "Terri",
+   "dialogo": "A030_Terri",
+   "listato": "src/converse/A030_Terri.u6s",
+   "impronta": "c753eb9863fe",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "zecca",
+   "regola": "non_durante",
+   "lavori_vietati": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 10,
+     "lavoro": [
+      135
+     ],
+     "x": 330,
+     "y": 395,
+     "z": 0
+    },
+    {
+     "da": 10,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 327,
+     "y": 397,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 17,
+     "lavoro": [
+      144
+     ],
+     "x": 327,
+     "y": 397,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 89,
+       "qta": 1,
+       "nome": "pepita d'oro"
+      }
+     ],
+     "nome": "pepita d'oro",
+     "prezzo": 10,
+     "al_pezzo": true,
+     "fonte": "src/converse/A030_Terri.u6s:99-121",
+     "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dice «cento corone per ogni pietra d'oro», e il conto torna: una pepita pesa un decimo di pietra (ul6/TILEFLAG, oggetto 89).",
+     "mano": true
+    }
+   ],
+   "mestiere": "zecchiera del regno"
+  },
+  {
+   "png": 35,
+   "nome": "Ephemerides",
+   "dialogo": "A035_Ephemerides",
+   "listato": "mod/converse/A035_Ephemerides.u6s",
+   "impronta": "22710ff63ddf",
+   "mod": true,
+   "citta": "Lycaeum",
+   "insegna": "strumenti",
+   "regola": "non_durante",
+   "lavori_vietati": [
+    138
+   ],
+   "banco": [
+    {
+     "da": 15,
+     "a": 20,
+     "lavoro": [
+      143
+     ],
+     "x": 955,
+     "y": 404,
+     "z": 0
+    },
+    {
+     "da": 20,
+     "a": 21,
+     "lavoro": [
+      146
+     ],
+     "x": 950,
+     "y": 403,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 93,
+     "nome": "sestante",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "mod/converse/A035_Ephemerides.u6s:275-276"
+    },
+    {
+     "tipo": "vende",
+     "obj": 154,
+     "nome": "telescopio",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "mod/converse/A035_Ephemerides.u6s:275-276"
+    },
+    {
+     "tipo": "vende",
+     "obj": 155,
+     "nome": "sfera di cristallo",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "mod/converse/A035_Ephemerides.u6s:275-276"
+    }
+   ],
+   "luogo": "a est del Lycaeum, sull'isola di Moonglow",
+   "mestiere": "astronomo"
+  },
+  {
+   "png": 36,
+   "nome": "Xiao",
+   "dialogo": "A036_Xiao",
+   "listato": "src/converse/A036_Xiao.u6s",
+   "impronta": "52200ff8eae0",
+   "mod": false,
+   "citta": "Lycaeum",
+   "insegna": "mago",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 10,
+     "a": 22,
+     "lavoro": [
+      143
+     ],
+     "x": 865,
+     "y": 351,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 1,
+     "nome": "incantesimo «Rivela magia» (1° cerchio)",
+     "prezzo": 25,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 3,
+     "nome": "incantesimo «Dissolvi magia» (1° cerchio)",
+     "prezzo": 25,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 9,
+     "nome": "incantesimo «Luce» (1° cerchio)",
+     "prezzo": 25,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 16,
+     "nome": "incantesimo «Infravisione» (2° cerchio)",
+     "prezzo": 50,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 19,
+     "nome": "incantesimo «Ricomparsa» (2° cerchio)",
+     "prezzo": 50,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 21,
+     "nome": "incantesimo «Telecinesi» (2° cerchio)",
+     "prezzo": 50,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 25,
+     "nome": "incantesimo «Sparizione» (2° cerchio)",
+     "prezzo": 50,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 33,
+     "nome": "incantesimo «Dissolvi campo» (3° cerchio)",
+     "prezzo": 75,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 35,
+     "nome": "incantesimo «Grande luce» (3° cerchio)",
+     "prezzo": 75,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 39,
+     "nome": "incantesimo «Sguardo lontano» (3° cerchio)",
+     "prezzo": 75,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 48,
+     "nome": "incantesimo «Animazione» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 51,
+     "nome": "incantesimo «Campo di fuoco» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 53,
+     "nome": "incantesimo «Localizzazione» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 54,
+     "nome": "incantesimo «Dissolvi di massa» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 55,
+     "nome": "incantesimo «Campo velenoso» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 56,
+     "nome": "incantesimo «Campo del sonno» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 57,
+     "nome": "incantesimo «Muta vento» (4° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 64,
+     "nome": "incantesimo «Campo di energia» (5° cerchio)",
+     "prezzo": 125,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 67,
+     "nome": "incantesimo «Invisibilità» (5° cerchio)",
+     "prezzo": 125,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 71,
+     "nome": "incantesimo «Rivelazione» (5° cerchio)",
+     "prezzo": 125,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 73,
+     "nome": "incantesimo «Vista a raggi X» (5° cerchio)",
+     "prezzo": 125,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 81,
+     "nome": "incantesimo «Clonazione» (6° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 86,
+     "nome": "incantesimo «Nega magia» (6° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 88,
+     "nome": "incantesimo «Replica» (6° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 99,
+     "nome": "incantesimo «Paura» (7° cerchio)",
+     "prezzo": 175,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 100,
+     "nome": "incantesimo «Viaggio nel portale» (7° cerchio)",
+     "prezzo": 175,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 105,
+     "nome": "incantesimo «Occhio del mago» (7° cerchio)",
+     "prezzo": 175,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A036_Xiao.u6s:233-234"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 113,
+     "nome": "incantesimo «Vento di morte» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 114,
+     "nome": "incantesimo «Eclissi» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 115,
+     "nome": "incantesimo «Ammaliamento di massa» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 116,
+     "nome": "incantesimo «Morte di massa» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 118,
+     "nome": "incantesimo «Melma» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 119,
+     "nome": "incantesimo «Evocazione demoniaca» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 120,
+     "nome": "incantesimo «Ferma tempo» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 121,
+     "nome": "incantesimo «Terremoto» (8° cerchio)",
+     "prezzo": 200,
+     "paga": "membro",
+     "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "missione": "fuochi_fatui/campione",
+     "scopre": "fuochi_fatui/campione",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 67,
+     "nome": "testa d'aglio",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 68,
+     "nome": "radice di ginseng",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 70,
+     "nome": "fungo di belladonna",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 71,
+     "nome": "filo di seta di ragno",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 72,
+     "nome": "pizzico di cenere sulfurea",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 65,
+     "nome": "perla nera",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 69,
+     "nome": "radice di mandragora",
+     "prezzo": 6,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:326-327"
+    },
+    {
+     "tipo": "vende",
+     "obj": 57,
+     "nome": "libro di magia",
+     "prezzo": 60,
+     "paga": "membro",
+     "fonte": "src/converse/A036_Xiao.u6s:407-408"
+    }
+   ],
+   "luogo": "presso le Cripte, a nord del Lycaeum",
+   "mestiere": "maga del Consiglio"
+  },
+  {
+   "png": 37,
+   "nome": "Dargoth",
+   "dialogo": "A037_Dargoth",
+   "listato": "mod/converse/A037_Dargoth.u6s",
+   "impronta": "fd6cb253ba63",
+   "mod": true,
+   "citta": "Lycaeum",
+   "insegna": "guaritore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 20,
+     "lavoro": [
+      143
+     ],
+     "x": 898,
+     "y": 406,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "mod/converse/A037_Dargoth.u6s:174"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "mod/converse/A037_Dargoth.u6s:281"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/A037_Dargoth.u6s:306,356,365"
+    }
+   ]
+  },
+  {
+   "png": 38,
+   "nome": "Rob",
+   "dialogo": "A038_Rob",
+   "listato": "src/converse/A038_Rob.u6s",
+   "impronta": "cfc6b4bfbf72",
+   "mod": false,
+   "citta": "Moonglow",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 21,
+     "lavoro": [
+      144
+     ],
+     "x": 931,
+     "y": 528,
+     "z": 0
+    },
+    {
+     "da": 21,
+     "a": 0,
+     "lavoro": [
+      144
+     ],
+     "x": 931,
+     "y": 532,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A038_Rob.u6s:129-130"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "src/converse/A038_Rob.u6s:129-130"
+    },
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 7,
+     "paga": "membro",
+     "fonte": "src/converse/A038_Rob.u6s:129-130"
+    },
+    {
+     "tipo": "vende",
+     "obj": 132,
+     "nome": "formaggio",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "src/converse/A038_Rob.u6s:200-201"
+    },
+    {
+     "tipo": "vende",
+     "obj": 128,
+     "nome": "pagnotta",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A038_Rob.u6s:304-305"
+    }
+   ]
+  },
+  {
+   "png": 41,
+   "nome": "Penumbra",
+   "dialogo": "A041_Penumbra",
+   "listato": "mod/converse/A041_Penumbra.u6s",
+   "impronta": "66525bd9ca3d",
+   "mod": true,
+   "citta": "Moonglow",
+   "insegna": "indovino",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 20,
+     "lavoro": [
+      146
+     ],
+     "x": 922,
+     "y": 502,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "consulto",
+     "prezzo": 5,
+     "paga": "avatar",
+     "fonte": "mod/converse/A041_Penumbra.u6s:93-110",
+     "nome": "il mantra di un santuario",
+     "descrizione": "Con i suoi poteri divina il mantra per 5 monete.",
+     "mano": true
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 5,
+     "paga": "avatar",
+     "fonte": "mod/converse/A041_Penumbra.u6s:249-265",
+     "nome": "la lettura dell'aura",
+     "descrizione": "Per 5 monete legge l'aura dello spirito.",
+     "mano": true
+    },
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "mod/converse/A041_Penumbra.u6s:123-240",
+     "nome": "la lettura del futuro",
+     "descrizione": "Chiede un'offerta, poi altre ancora a ogni passo della visione (otto in tutto); ci si può fermare quando si vuole.",
+     "mano": true
+    }
+   ],
+   "mestiere": "veggente"
+  },
+  {
+   "png": 44,
+   "nome": "Nomaan",
+   "dialogo": "A044_Nomaan",
+   "listato": "mod/converse/A044_Nomaan.u6s",
+   "impronta": "2710ffefbee2",
+   "mod": true,
+   "citta": "Jhelom",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 6,
+     "a": 14,
+     "lavoro": [
+      144
+     ],
+     "x": 131,
+     "y": 907,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 122,
+     "y": 908,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 83,
+     "nome": "fiasca d'olio",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 34,
+     "nome": "clava",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 38,
+     "nome": "pugnale",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 36,
+     "nome": "lancia",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 13,
+     "nome": "scudo chiodato",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 41,
+     "nome": "arco",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 42,
+     "nome": "balestra",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 56,
+     "nome": "dardo",
+     "prezzo": 3,
+     "per": 12,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:472-473"
+    },
+    {
+     "tipo": "vende",
+     "obj": 55,
+     "nome": "freccia",
+     "menu": "Frecce",
+     "prezzo": 4,
+     "per": 12,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A044_Nomaan.u6s:472-473"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 83,
+       "qta": 1,
+       "nome": "fiasca d'olio"
+      }
+     ],
+     "nome": "fiasca d'olio",
+     "prezzo": 1,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 34,
+       "qta": 1,
+       "nome": "clava"
+      }
+     ],
+     "nome": "clava",
+     "prezzo": 5,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 38,
+       "qta": 1,
+       "nome": "pugnale"
+      }
+     ],
+     "nome": "pugnale",
+     "prezzo": 5,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 36,
+       "qta": 1,
+       "nome": "lancia"
+      }
+     ],
+     "nome": "lancia",
+     "prezzo": 7,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 13,
+       "qta": 1,
+       "nome": "scudo chiodato"
+      }
+     ],
+     "nome": "scudo chiodato",
+     "prezzo": 12,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 41,
+       "qta": 1,
+       "nome": "arco"
+      }
+     ],
+     "nome": "arco",
+     "prezzo": 15,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 42,
+       "qta": 1,
+       "nome": "balestra"
+      }
+     ],
+     "nome": "balestra",
+     "prezzo": 20,
+     "fonte": "mod/converse/A044_Nomaan.u6s:287-288"
+    }
+   ]
+  },
+  {
+   "png": 47,
+   "nome": "Heftimus",
+   "dialogo": "A047_Heftimus",
+   "listato": "mod/converse/A047_Heftimus.u6s",
+   "impronta": "9d1ebb635fd9",
+   "mod": true,
+   "citta": "Jhelom",
+   "insegna": "offerte",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 18,
+     "lavoro": [
+      150
+     ],
+     "x": 153,
+     "y": 857,
+     "z": 0
+    },
+    {
+     "da": 18,
+     "a": 20,
+     "lavoro": [
+      135
+     ],
+     "x": 160,
+     "y": 847,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "consulto",
+     "paga": "avatar",
+     "fonte": "mod/converse/A047_Heftimus.u6s:108-150",
+     "nome": "una notizia",
+     "prezzi": [
+      20,
+      10
+     ],
+     "contrattazione": true,
+     "descrizione": "Dove finì il suo pezzo della mappa di Hawkins: 20 monete; dopo un no, o se non le si hanno, 10.",
+     "missione": "mappa_strappata/pezzo_406",
+     "scopre": "mappa_strappata/homer",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "mod/converse/A047_Heftimus.u6s:15-46",
+     "nome": "l'elemosina",
+     "descrizione": "Chiede l'elemosina appena gli si parla; si dà quanto si vuole. La prima volta che gli si danno almeno 10 monete, +2 di karma (una volta sola).",
+     "mano": true
+    }
+   ],
+   "mestiere": "mendicante, ex marinaio"
+  },
+  {
+   "png": 51,
+   "nome": "Arvin",
+   "dialogo": "A051_Arvin",
+   "listato": "src/converse/A051_Arvin.u6s",
+   "impronta": "901d6151fe1c",
+   "mod": false,
+   "citta": "Jhelom",
+   "insegna": "taverna",
+   "regola": "lavora",
+   "lavori": [
+    137,
+    142
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 13,
+     "lavoro": [
+      137
+     ],
+     "x": 159,
+     "y": 845,
+     "z": 0
+    },
+    {
+     "da": 20,
+     "a": 23,
+     "lavoro": [
+      142
+     ],
+     "x": 164,
+     "y": 845,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/A051_Arvin.u6s:133-134"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/A051_Arvin.u6s:133-134"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "src/converse/A051_Arvin.u6s:133-134"
+    },
+    {
+     "tipo": "vende",
+     "obj": 130,
+     "nome": "panini",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/A051_Arvin.u6s:202-203"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A051_Arvin.u6s:317-318"
+    }
+   ]
+  },
+  {
+   "png": 52,
+   "nome": "Martin",
+   "dialogo": "A052_Martin",
+   "listato": "src/converse/A052_Martin.u6s",
+   "impronta": "9d5979df1f40",
+   "mod": false,
+   "citta": "Jhelom",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 23,
+     "lavoro": [
+      144
+     ],
+     "x": 127,
+     "y": 874,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 5,
+     "per_persona": true,
+     "paga": "avatar",
+     "fonte": "src/converse/A052_Martin.u6s:69"
+    }
+   ]
+  },
+  {
+   "png": 53,
+   "nome": "Peer",
+   "dialogo": "A053_Peer",
+   "listato": "mod/converse/A053_Peer.u6s",
+   "impronta": "db33b2c5cb2d",
+   "mod": true,
+   "citta": "Jhelom",
+   "insegna": "cantiere",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 5,
+     "a": 19,
+     "lavoro": [
+      143
+     ],
+     "x": 160,
+     "y": 875,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 130,
+     "nome": "atto di proprietà di una scialuppa",
+     "scorta": 2,
+     "prezzo": 30,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A053_Peer.u6s:172,180,236,245"
+    },
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 3,
+     "nome": "atto di proprietà di una nave",
+     "scorta": 2,
+     "prezzo": 200,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A053_Peer.u6s:172,180,236,245"
+    }
+   ]
+  },
+  {
+   "png": 54,
+   "nome": "Ben",
+   "dialogo": "A054_Ben",
+   "listato": "src/converse/A054_Ben.u6s",
+   "impronta": "b0660574a290",
+   "mod": false,
+   "citta": "Yew",
+   "luogo": "Taglialegna",
+   "insegna": "legname",
+   "regola": "lavora",
+   "lavori": [
+    143
+   ],
+   "banco": [
+    {
+     "da": 12,
+     "a": 19,
+     "lavoro": [
+      143
+     ],
+     "x": 178,
+     "y": 146,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 274,
+     "nome": "tronco di tasso",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A054_Ben.u6s:183-184"
+    }
+   ]
+  },
+  {
+   "png": 55,
+   "nome": "Le'nard",
+   "dialogo": "A055_Le_nard",
+   "listato": "src/converse/A055_Le_nard.u6s",
+   "impronta": "b1dab4eb3192",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "sarto",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 6,
+     "a": 19,
+     "lavoro": [
+      154
+     ],
+     "x": 260,
+     "y": 154,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 137,
+     "nome": "calzoni",
+     "prezzi": [
+      30,
+      27,
+      24,
+      21
+     ],
+     "paga": "membro",
+     "contrattazione": true,
+     "fonte": "src/converse/A055_Le_nard.u6s:92-127",
+     "nota": "Contrattabile: a ogni «no» cala di 3 monete, fino a 9 in meno.",
+     "spoiler_prezzi": 2,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 124,
+     "nome": "tunica",
+     "prezzi": [
+      25,
+      22,
+      19,
+      16
+     ],
+     "paga": "membro",
+     "contrattazione": true,
+     "fonte": "src/converse/A055_Le_nard.u6s:92-127",
+     "nota": "Contrattabile: a ogni «no» cala di 3 monete, fino a 9 in meno.",
+     "spoiler_prezzi": 2,
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 126,
+     "nome": "abito",
+     "prezzi": [
+      45,
+      42,
+      39,
+      36
+     ],
+     "paga": "membro",
+     "contrattazione": true,
+     "fonte": "src/converse/A055_Le_nard.u6s:92-127",
+     "nota": "Contrattabile: a ogni «no» cala di 3 monete, fino a 9 in meno.",
+     "spoiler_prezzi": 2,
+     "mano": true
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 225,
+       "qta": 1,
+       "nome": "rocchetto di filo"
+      }
+     ],
+     "nome": "rocchetto di filo",
+     "prezzo": 8,
+     "fonte": "src/converse/A055_Le_nard.u6s:200-201"
+    }
+   ],
+   "mestiere": "sarto"
+  },
+  {
+   "png": 56,
+   "nome": "Andrea",
+   "dialogo": "A056_Andrea",
+   "listato": "mod/converse/A056_Andrea.u6s",
+   "impronta": "47325867d7de",
+   "mod": true,
+   "citta": "Yew",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 230,
+     "y": 152,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "mod/converse/A056_Andrea.u6s:231-232"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "mod/converse/A056_Andrea.u6s:231-232"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "mod/converse/A056_Andrea.u6s:231-232"
+    },
+    {
+     "tipo": "vende",
+     "obj": 210,
+     "nome": "costolette",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "mod/converse/A056_Andrea.u6s:299-300"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A056_Andrea.u6s:401-402"
+    }
+   ]
+  },
+  {
+   "png": 57,
+   "nome": "Utomo",
+   "dialogo": "A057_Utomo",
+   "listato": "src/converse/A057_Utomo.u6s",
+   "impronta": "b0c6e5732238",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 259,
+     "y": 186,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 1,
+     "nome": "elmo di cuoio",
+     "menu": "Cappuccio di cuoio",
+     "prezzo": 7,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 34,
+     "nome": "clava",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 38,
+     "nome": "pugnale",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 28,
+     "nome": "stivali da palude",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 36,
+     "nome": "lancia",
+     "prezzo": 12,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 37,
+     "nome": "ascia da lancio",
+     "prezzo": 12,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 6,
+     "nome": "elmo d'ottone",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 18,
+     "nome": "armatura di cuoio",
+     "prezzo": 35,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 19,
+     "nome": "cotta ad anelli",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "vende",
+     "obj": 45,
+     "nome": "ascia a due mani",
+     "menu": "Scure a due mani",
+     "prezzo": 45,
+     "paga": "membro",
+     "fonte": "src/converse/A057_Utomo.u6s:382-383"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 1,
+       "qta": 1,
+       "nome": "elmo di cuoio"
+      }
+     ],
+     "nome": "elmo di cuoio",
+     "menu": "Cappuccio di cuoio",
+     "prezzo": 3,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 34,
+       "qta": 1,
+       "nome": "clava"
+      }
+     ],
+     "nome": "clava",
+     "prezzo": 5,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 38,
+       "qta": 1,
+       "nome": "pugnale"
+      }
+     ],
+     "nome": "pugnale",
+     "prezzo": 5,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 28,
+       "qta": 1,
+       "nome": "stivali da palude"
+      }
+     ],
+     "nome": "stivali da palude",
+     "prezzo": 5,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 36,
+       "qta": 1,
+       "nome": "lancia"
+      }
+     ],
+     "nome": "lancia",
+     "prezzo": 6,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 37,
+       "qta": 1,
+       "nome": "ascia da lancio"
+      }
+     ],
+     "nome": "ascia da lancio",
+     "prezzo": 6,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 6,
+       "qta": 1,
+       "nome": "elmo d'ottone"
+      }
+     ],
+     "nome": "elmo d'ottone",
+     "prezzo": 10,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 18,
+       "qta": 1,
+       "nome": "armatura di cuoio"
+      }
+     ],
+     "nome": "armatura di cuoio",
+     "prezzo": 17,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 19,
+       "qta": 1,
+       "nome": "cotta ad anelli"
+      }
+     ],
+     "nome": "cotta ad anelli",
+     "prezzo": 20,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 45,
+       "qta": 1,
+       "nome": "ascia a due mani"
+      }
+     ],
+     "nome": "ascia a due mani",
+     "menu": "Scure a due mani",
+     "prezzo": 22,
+     "fonte": "src/converse/A057_Utomo.u6s:278-279"
+    }
+   ]
+  },
+  {
+   "png": 58,
+   "nome": "Nicodemus",
+   "dialogo": "A058_Nicodemus",
+   "listato": "src/converse/A058_Nicodemus.u6s",
+   "impronta": "c0366c80ec63",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "mago",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 10,
+     "a": 23,
+     "lavoro": [
+      146
+     ],
+     "x": 328,
+     "y": 201,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 2,
+     "nome": "incantesimo «Rivela trappole» (1° cerchio)",
+     "prezzo": 20,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 20,
+     "nome": "incantesimo «Sonno» (2° cerchio)",
+     "prezzo": 40,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 23,
+     "nome": "incantesimo «Sblocco magico» (2° cerchio)",
+     "prezzo": 40,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 24,
+     "nome": "incantesimo «Disinnesco» (2° cerchio)",
+     "prezzo": 40,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 36,
+     "nome": "incantesimo «Blocco magico» (3° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 38,
+     "nome": "incantesimo «Sonno di massa» (3° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 40,
+     "nome": "incantesimo «Protezione» (3° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 41,
+     "nome": "incantesimo «Scaccia non morti» (3° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 49,
+     "nome": "incantesimo «Evocazione» (4° cerchio)",
+     "prezzo": 80,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 66,
+     "nome": "incantesimo «Sciame di insetti» (5° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 80,
+     "nome": "incantesimo «Ammaliamento» (6° cerchio)",
+     "prezzo": 120,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 82,
+     "nome": "incantesimo «Confusione» (6° cerchio)",
+     "prezzo": 120,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 85,
+     "nome": "incantesimo «Protezione di massa» (6° cerchio)",
+     "prezzo": 120,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 89,
+     "nome": "incantesimo «Ragnatela» (6° cerchio)",
+     "prezzo": 120,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 97,
+     "nome": "incantesimo «Incantamento» (7° cerchio)",
+     "prezzo": 140,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 103,
+     "nome": "incantesimo «Invisibilità di massa» (7° cerchio)",
+     "prezzo": 140,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A058_Nicodemus.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 67,
+     "nome": "testa d'aglio",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:288-289"
+    },
+    {
+     "tipo": "vende",
+     "obj": 68,
+     "nome": "radice di ginseng",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:288-289"
+    },
+    {
+     "tipo": "vende",
+     "obj": 71,
+     "nome": "filo di seta di ragno",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:288-289"
+    },
+    {
+     "tipo": "vende",
+     "obj": 66,
+     "nome": "ciuffo di muschio sanguigno",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:288-289"
+    },
+    {
+     "tipo": "vende",
+     "obj": 72,
+     "nome": "pizzico di cenere sulfurea",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:288-289"
+    },
+    {
+     "tipo": "vende",
+     "obj": 57,
+     "nome": "libro di magia",
+     "prezzo": 45,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:369-370"
+    },
+    {
+     "tipo": "vende",
+     "obj": 78,
+     "nome": "bastone",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "src/converse/A058_Nicodemus.u6s:438-439"
+    }
+   ],
+   "luogo": "nella foresta, a est della Capanna di Iolo",
+   "mestiere": "mago: reagenti, incantesimi, bastoni"
+  },
+  {
+   "png": 65,
+   "nome": "Tara",
+   "dialogo": "A065_Tara",
+   "listato": "mod/converse/A065_Tara.u6s",
+   "impronta": "914738b25afe",
+   "mod": true,
+   "citta": "Minoc",
+   "insegna": "guaritore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 5,
+     "a": 14,
+     "lavoro": [
+      144
+     ],
+     "x": 603,
+     "y": 66,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 22,
+     "lavoro": [
+      144
+     ],
+     "x": 596,
+     "y": 69,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 30,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 30 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A065_Tara.u6s:178"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 10,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 10 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A065_Tara.u6s:299"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/A065_Tara.u6s:340,388,397"
+    }
+   ]
+  },
+  {
+   "png": 68,
+   "nome": "Michelle",
+   "dialogo": "A068_Michelle",
+   "listato": "mod/converse/A068_Michelle.u6s",
+   "impronta": "97e31e7c1fa9",
+   "mod": true,
+   "citta": "Minoc",
+   "insegna": "cestaio",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 17,
+     "lavoro": [
+      144
+     ],
+     "x": 578,
+     "y": 89,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 191,
+     "nome": "cesto",
+     "prezzo": 10,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A068_Michelle.u6s:169-170"
+    },
+    {
+     "tipo": "vende",
+     "obj": 182,
+     "nome": "alveare",
+     "prezzo": 15,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A068_Michelle.u6s:169-170"
+    },
+    {
+     "tipo": "vende",
+     "prezzo": 300,
+     "colletta": true,
+     "paga": "membro",
+     "condizione": "con i progetti della mongolfiera nella compagnia; si paga in anticipo, e la navicella (sei pietre) va al primo che la può portare",
+     "fonte": "mod/converse/A068_Michelle.u6s:63-86,251-307,353",
+     "obj": 422,
+     "nome": "lavoro su misura",
+     "missione": "mongolfiera/navicella",
+     "scopre": "mongolfiera/progetti",
+     "spoiler": 1,
+     "mano": true
+    }
+   ],
+   "mestiere": "cestaia"
+  },
+  {
+   "png": 69,
+   "nome": "Aaron",
+   "dialogo": "A069_Aaron",
+   "listato": "src/converse/A069_Aaron.u6s",
+   "impronta": "2a5b06ccd0d1",
+   "mod": false,
+   "citta": "Minoc",
+   "luogo": "Segheria",
+   "insegna": "legname",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 14,
+     "lavoro": [
+      144
+     ],
+     "x": 678,
+     "y": 99,
+     "z": 0
+    },
+    {
+     "da": 16,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 676,
+     "y": 99,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "lavorazione",
+     "obj": 277,
+     "nome": "asse di tasso",
+     "porta": [
+      {
+       "obj": 274,
+       "qta": 1,
+       "nome": "tronco di tasso"
+      }
+     ],
+     "prezzo": 5,
+     "paga": "portatore",
+     "fonte": "src/converse/A069_Aaron.u6s:73-74,78"
+    }
+   ]
+  },
+  {
+   "png": 70,
+   "nome": "Dale",
+   "dialogo": "A070_Dale",
+   "listato": "src/converse/A070_Dale.u6s",
+   "impronta": "d325fea84273",
+   "mod": false,
+   "citta": "Minoc",
+   "insegna": "strumenti",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 12,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 597,
+     "y": 84,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 118,
+     "nome": "calice",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A070_Dale.u6s:203-204"
+    },
+    {
+     "tipo": "vende",
+     "obj": 183,
+     "nome": "vasetto da miele",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A070_Dale.u6s:203-204"
+    },
+    {
+     "tipo": "vende",
+     "obj": 123,
+     "nome": "specchio",
+     "prezzo": 85,
+     "paga": "membro",
+     "fonte": "src/converse/A070_Dale.u6s:203-204"
+    }
+   ]
+  },
+  {
+   "png": 71,
+   "nome": "James",
+   "dialogo": "A071_James",
+   "listato": "src/converse/A071_James.u6s",
+   "impronta": "a7c4b58ebb27",
+   "mod": false,
+   "citta": "Minoc",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 603,
+     "y": 107,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 38,
+     "nome": "pugnale",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 2,
+     "nome": "camaglio",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 35,
+     "nome": "main gauche",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 5,
+     "nome": "elmo alato",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 39,
+     "nome": "mazza",
+     "prezzo": 35,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 43,
+     "nome": "spada",
+     "prezzo": 35,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 19,
+     "nome": "cotta ad anelli",
+     "prezzo": 35,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 40,
+     "nome": "stella del mattino",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 21,
+     "nome": "cotta di maglia",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "vende",
+     "obj": 20,
+     "nome": "corazza a scaglie",
+     "prezzo": 70,
+     "paga": "membro",
+     "fonte": "src/converse/A071_James.u6s:324-325"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 38,
+       "qta": 1,
+       "nome": "pugnale"
+      }
+     ],
+     "nome": "pugnale",
+     "prezzo": 5,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 2,
+       "qta": 1,
+       "nome": "camaglio"
+      }
+     ],
+     "nome": "camaglio",
+     "prezzo": 7,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 35,
+       "qta": 1,
+       "nome": "main gauche"
+      }
+     ],
+     "nome": "main gauche",
+     "prezzo": 10,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 5,
+       "qta": 1,
+       "nome": "elmo alato"
+      }
+     ],
+     "nome": "elmo alato",
+     "prezzo": 10,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 39,
+       "qta": 1,
+       "nome": "mazza"
+      }
+     ],
+     "nome": "mazza",
+     "prezzo": 17,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 43,
+       "qta": 1,
+       "nome": "spada"
+      }
+     ],
+     "nome": "spada",
+     "prezzo": 17,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 19,
+       "qta": 1,
+       "nome": "cotta ad anelli"
+      }
+     ],
+     "nome": "cotta ad anelli",
+     "prezzo": 17,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 40,
+       "qta": 1,
+       "nome": "stella del mattino"
+      }
+     ],
+     "nome": "stella del mattino",
+     "prezzo": 20,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 21,
+       "qta": 1,
+       "nome": "cotta di maglia"
+      }
+     ],
+     "nome": "cotta di maglia",
+     "prezzo": 25,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 20,
+       "qta": 1,
+       "nome": "corazza a scaglie"
+      }
+     ],
+     "nome": "corazza a scaglie",
+     "prezzo": 35,
+     "fonte": "src/converse/A071_James.u6s:224-225"
+    }
+   ]
+  },
+  {
+   "png": 72,
+   "nome": "Trebor",
+   "dialogo": "A072_Trebor",
+   "listato": "mod/converse/A072_Trebor.u6s",
+   "impronta": "ac3ca4370e1f",
+   "mod": true,
+   "citta": "Minoc",
+   "insegna": "cantiere",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 13,
+     "lavoro": [
+      143
+     ],
+     "x": 594,
+     "y": 116,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 15,
+     "lavoro": [
+      143
+     ],
+     "x": 577,
+     "y": 107,
+     "z": 0
+    },
+    {
+     "da": 15,
+     "a": 19,
+     "lavoro": [
+      143
+     ],
+     "x": 594,
+     "y": 116,
+     "z": 0
+    },
+    {
+     "da": 19,
+     "a": 21,
+     "lavoro": [
+      138
+     ],
+     "x": 572,
+     "y": 106,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 132,
+     "nome": "atto di proprietà di una scialuppa",
+     "scorta": 2,
+     "prezzo": 20,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A072_Trebor.u6s:175,183,239,248"
+    },
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 5,
+     "nome": "atto di proprietà di una nave",
+     "scorta": 2,
+     "prezzo": 250,
+     "colletta": true,
+     "paga": "membro",
+     "fonte": "mod/converse/A072_Trebor.u6s:175,183,239,248"
+    }
+   ]
+  },
+  {
+   "png": 74,
+   "nome": "Doris",
+   "dialogo": "A074_Doris",
+   "listato": "src/converse/A074_Doris.u6s",
+   "impronta": "1591c628a974",
+   "mod": false,
+   "citta": "Minoc",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 6,
+     "a": 23,
+     "lavoro": [
+      144
+     ],
+     "x": 573,
+     "y": 86,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 5,
+     "per_persona": true,
+     "colletta": true,
+     "paga": "avatar",
+     "fonte": "src/converse/A074_Doris.u6s:99,140,149"
+    }
+   ]
+  },
+  {
+   "png": 77,
+   "nome": "Lawrence",
+   "dialogo": "A077_Lawrence",
+   "listato": "src/converse/A077_Lawrence.u6s",
+   "impronta": "cbf860917282",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 11,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 419,
+     "y": 729,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/A077_Lawrence.u6s:120-121"
+    },
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A077_Lawrence.u6s:120-121"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A077_Lawrence.u6s:120-121"
+    },
+    {
+     "tipo": "vende",
+     "obj": 95,
+     "nome": "grappolo d'uva",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/A077_Lawrence.u6s:190-191"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A077_Lawrence.u6s:296-297"
+    }
+   ]
+  },
+  {
+   "png": 78,
+   "nome": "Harold",
+   "dialogo": "A078_Harold",
+   "listato": "src/converse/A078_Harold.u6s",
+   "impronta": "68aabe834fed",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "maniscalco",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 419,
+     "y": 746,
+     "z": 0
+    },
+    {
+     "da": 12,
+     "a": 13,
+     "lavoro": [
+      147
+     ],
+     "x": 425,
+     "y": 735,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 419,
+     "y": 746,
+     "z": 0
+    },
+    {
+     "da": 19,
+     "a": 23,
+     "lavoro": [
+      147
+     ],
+     "x": 425,
+     "y": 735,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 202,
+     "nome": "ferri di cavallo",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/A078_Harold.u6s:76-77"
+    }
+   ]
+  },
+  {
+   "png": 79,
+   "nome": "Brandon",
+   "dialogo": "A079_Brandon",
+   "listato": "src/converse/A079_Brandon.u6s",
+   "impronta": "7026b3f1d2f4",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 427,
+     "y": 752,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 427,
+     "y": 752,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 3,
+     "nome": "elmo di ferro",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 35,
+     "nome": "main gauche",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 12,
+     "nome": "scudo a mandorla",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 39,
+     "nome": "mazza",
+     "prezzo": 35,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 43,
+     "nome": "spada",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 45,
+     "nome": "ascia a due mani",
+     "menu": "Ascia a 2 mani",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 44,
+     "nome": "martello a due mani",
+     "menu": "Martello a 2 mani",
+     "prezzo": 55,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 46,
+     "nome": "spadone",
+     "prezzo": 75,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 22,
+     "nome": "armatura a piastre",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 8,
+     "nome": "elmo magico",
+     "prezzo": 200,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "vende",
+     "obj": 23,
+     "nome": "armatura magica",
+     "prezzo": 350,
+     "paga": "membro",
+     "fonte": "src/converse/A079_Brandon.u6s:340-341"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 3,
+       "qta": 1,
+       "nome": "elmo di ferro"
+      }
+     ],
+     "nome": "elmo di ferro",
+     "prezzo": 7,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 35,
+       "qta": 1,
+       "nome": "main gauche"
+      }
+     ],
+     "nome": "main gauche",
+     "prezzo": 10,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 12,
+       "qta": 1,
+       "nome": "scudo a mandorla"
+      }
+     ],
+     "nome": "scudo a mandorla",
+     "prezzo": 12,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 39,
+       "qta": 1,
+       "nome": "mazza"
+      }
+     ],
+     "nome": "mazza",
+     "prezzo": 17,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 43,
+       "qta": 1,
+       "nome": "spada"
+      }
+     ],
+     "nome": "spada",
+     "prezzo": 20,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 45,
+       "qta": 1,
+       "nome": "ascia a due mani"
+      }
+     ],
+     "nome": "ascia a due mani",
+     "menu": "Ascia a 2 mani",
+     "prezzo": 25,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 44,
+       "qta": 1,
+       "nome": "martello a due mani"
+      }
+     ],
+     "nome": "martello a due mani",
+     "menu": "Martello a 2 mani",
+     "prezzo": 27,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 46,
+       "qta": 1,
+       "nome": "spadone"
+      }
+     ],
+     "nome": "spadone",
+     "prezzo": 37,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 8,
+       "qta": 1,
+       "nome": "elmo magico"
+      }
+     ],
+     "nome": "elmo magico",
+     "prezzo": 100,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 23,
+       "qta": 1,
+       "nome": "armatura magica"
+      }
+     ],
+     "nome": "armatura magica",
+     "prezzo": 175,
+     "fonte": "src/converse/A079_Brandon.u6s:240-241"
+    }
+   ]
+  },
+  {
+   "png": 80,
+   "nome": "Immanuelle",
+   "dialogo": "A080_Immanuelle",
+   "listato": "src/converse/A080_Immanuelle.u6s",
+   "impronta": "424116fc7858",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "stalla",
+   "regola": "lavora",
+   "lavori": [
+    143
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 11,
+     "lavoro": [
+      143
+     ],
+     "x": 414,
+     "y": 799,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 20,
+     "lavoro": [
+      143
+     ],
+     "x": 412,
+     "y": 797,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cavallo",
+     "prezzo": 60,
+     "paga": "membro",
+     "fonte": "src/converse/A080_Immanuelle.u6s:176"
+    }
+   ]
+  },
+  {
+   "png": 81,
+   "nome": "Tobatha",
+   "dialogo": "A081_Tobatha",
+   "listato": "mod/converse/A081_Tobatha.u6s",
+   "impronta": "0556a960913d",
+   "mod": true,
+   "citta": "Trinsic",
+   "insegna": "guaritore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 19,
+     "lavoro": [
+      146
+     ],
+     "x": 437,
+     "y": 796,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 30,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 30 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A081_Tobatha.u6s:192"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 10,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 10 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/A081_Tobatha.u6s:311"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/A081_Tobatha.u6s:354,404,413"
+    }
+   ]
+  },
+  {
+   "png": 83,
+   "nome": "Gideon",
+   "dialogo": "A083_Gideon",
+   "listato": "mod/converse/A083_Gideon.u6s",
+   "impronta": "e7747c4f413f",
+   "mod": true,
+   "citta": "Skara Brae",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 6,
+     "a": 23,
+     "lavoro": [
+      146
+     ],
+     "x": 94,
+     "y": 522,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 4,
+     "per_persona": true,
+     "paga": "avatar",
+     "fonte": "mod/converse/A083_Gideon.u6s:302"
+    }
+   ]
+  },
+  {
+   "png": 84,
+   "nome": "Stivius",
+   "dialogo": "A084_Stivius",
+   "listato": "mod/converse/A084_Stivius.u6s",
+   "impronta": "7c3bf8d8f6b9",
+   "mod": true,
+   "citta": "Skara Brae",
+   "insegna": "vinaio",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 75,
+     "y": 540,
+     "z": 0
+    },
+    {
+     "da": 12,
+     "a": 17,
+     "lavoro": [
+      144
+     ],
+     "x": 75,
+     "y": 531,
+     "z": 0
+    },
+    {
+     "da": 17,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 75,
+     "y": 541,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Bianco",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Rosso",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Secco",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Dolce",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Rosso di Skara",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Secco di Skara",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "mod/converse/A084_Stivius.u6s:279-280"
+    }
+   ]
+  },
+  {
+   "png": 87,
+   "nome": "Dezana",
+   "dialogo": "A087_Dezana",
+   "listato": "mod/converse/A087_Dezana.u6s",
+   "impronta": "39f471fe4e02",
+   "mod": true,
+   "citta": "Skara Brae",
+   "insegna": "guaritore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 11,
+     "lavoro": [
+      144
+     ],
+     "x": 91,
+     "y": 507,
+     "z": 0
+    },
+    {
+     "da": 11,
+     "a": 12,
+     "lavoro": [
+      146
+     ],
+     "x": 92,
+     "y": 501,
+     "z": 0
+    },
+    {
+     "da": 12,
+     "a": 22,
+     "lavoro": [
+      144
+     ],
+     "x": 91,
+     "y": 507,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "mod/converse/A087_Dezana.u6s:255"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "mod/converse/A087_Dezana.u6s:360"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 400,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/A087_Dezana.u6s:383,431,440"
+    }
+   ]
+  },
+  {
+   "png": 88,
+   "nome": "Horance",
+   "dialogo": "A088_Horance",
+   "listato": "src/converse/A088_Horance.u6s",
+   "impronta": "5f48e470e4b4",
+   "mod": false,
+   "citta": "Skara Brae",
+   "insegna": "mago",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 19,
+     "lavoro": [
+      143
+     ],
+     "x": 59,
+     "y": 468,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 5,
+     "nome": "incantesimo «Danno» (1° cerchio)",
+     "prezzo": 30,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 17,
+     "nome": "incantesimo «Freccia magica» (2° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 18,
+     "nome": "incantesimo «Veleno» (2° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 22,
+     "nome": "incantesimo «Trappola» (2° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 23,
+     "nome": "incantesimo «Sblocco magico» (2° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 32,
+     "nome": "incantesimo «Maledizione» (3° cerchio)",
+     "prezzo": 90,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 34,
+     "nome": "incantesimo «Palla di fuoco» (3° cerchio)",
+     "prezzo": 90,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 50,
+     "nome": "incantesimo «Menomazione» (4° cerchio)",
+     "prezzo": 120,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 65,
+     "nome": "incantesimo «Esplosione» (5° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 68,
+     "nome": "incantesimo «Fulmine» (5° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 69,
+     "nome": "incantesimo «Paralisi» (5° cerchio)",
+     "prezzo": 150,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 83,
+     "nome": "incantesimo «Vento di fiamme» (6° cerchio)",
+     "prezzo": 180,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 84,
+     "nome": "incantesimo «Grandinata» (6° cerchio)",
+     "prezzo": 180,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 87,
+     "nome": "incantesimo «Vento velenoso» (6° cerchio)",
+     "prezzo": 180,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 96,
+     "nome": "incantesimo «Catena di fulmini» (7° cerchio)",
+     "prezzo": 210,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 98,
+     "nome": "incantesimo «Vento di energia» (7° cerchio)",
+     "prezzo": 210,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 101,
+     "nome": "incantesimo «Morte» (7° cerchio)",
+     "prezzo": 210,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 102,
+     "nome": "incantesimo «Maledizione di massa» (7° cerchio)",
+     "prezzo": 210,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 104,
+     "nome": "incantesimo «Colpo d'ala» (7° cerchio)",
+     "prezzo": 210,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/A088_Horance.u6s:387-388"
+    },
+    {
+     "tipo": "vende",
+     "obj": 71,
+     "nome": "filo di seta di ragno",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 70,
+     "nome": "fungo di belladonna",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 72,
+     "nome": "pizzico di cenere sulfurea",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 65,
+     "nome": "perla nera",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 66,
+     "nome": "ciuffo di muschio sanguigno",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 69,
+     "nome": "radice di mandragora",
+     "prezzo": 5,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:471-472"
+    },
+    {
+     "tipo": "vende",
+     "obj": 57,
+     "nome": "libro di magia",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/A088_Horance.u6s:556-557"
+    }
+   ]
+  },
+  {
+   "png": 95,
+   "nome": "Charlotte",
+   "dialogo": "A095_Charlotte",
+   "listato": "mod/converse/A095_Charlotte.u6s",
+   "impronta": "fbdcb5b4d624",
+   "mod": true,
+   "citta": "New Magincia",
+   "insegna": "tessitore",
+   "regola": "lavora",
+   "lavori": [
+    144,
+    146
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 10,
+     "lavoro": [
+      146
+     ],
+     "x": 737,
+     "y": 670,
+     "z": 0
+    },
+    {
+     "da": 10,
+     "a": 11,
+     "lavoro": [
+      146
+     ],
+     "x": 740,
+     "y": 669,
+     "z": 0
+    },
+    {
+     "da": 11,
+     "a": 14,
+     "lavoro": [
+      144
+     ],
+     "x": 743,
+     "y": 669,
+     "z": 0
+    },
+    {
+     "da": 16,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 743,
+     "y": 669,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 185,
+     "nome": "stoffa",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "mod/converse/A095_Charlotte.u6s:265-266"
+    },
+    {
+     "tipo": "lavorazione",
+     "obj": 241,
+     "nome": "tessitura della seta",
+     "porta": [
+      {
+       "obj": 226,
+       "qta": 1,
+       "nome": "rocchetto di seta"
+      }
+     ],
+     "prezzo": 10,
+     "paga": "portatore",
+     "fonte": "mod/converse/A095_Charlotte.u6s:112-134",
+     "descrizione": "Tesse il rocchetto di seta in un panno di seta; paga chi porta il rocchetto.",
+     "missione": "mongolfiera/stoffa",
+     "scopre": "mongolfiera/progetti",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 190,
+       "qta": 1,
+       "nome": "balla di lana"
+      }
+     ],
+     "nome": "balla di lana",
+     "prezzo": 10,
+     "fonte": "mod/converse/A095_Charlotte.u6s:209-210"
+    }
+   ],
+   "mestiere": "tessitrice"
+  },
+  {
+   "png": 96,
+   "nome": "Dunbar",
+   "dialogo": "A096_Dunbar",
+   "listato": "src/converse/A096_Dunbar.u6s",
+   "impronta": "714c8ae963c1",
+   "mod": false,
+   "citta": "New Magincia",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 13,
+     "lavoro": [
+      140
+     ],
+     "x": 738,
+     "y": 693,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 747,
+     "y": 692,
+     "z": 0
+    },
+    {
+     "da": 18,
+     "a": 23,
+     "lavoro": [
+      141
+     ],
+     "x": 739,
+     "y": 690,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/A096_Dunbar.u6s:137-138"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/A096_Dunbar.u6s:137-138"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/A096_Dunbar.u6s:137-138"
+    },
+    {
+     "tipo": "vende",
+     "obj": 265,
+     "nome": "pesce",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/A096_Dunbar.u6s:206-207"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/A096_Dunbar.u6s:319-320"
+    }
+   ]
+  },
+  {
+   "png": 98,
+   "nome": "Aurendir",
+   "dialogo": "A098_Aurendir",
+   "listato": "src/converse/A098_Aurendir.u6s",
+   "impronta": "938bf57fb8e3",
+   "mod": false,
+   "citta": "New Magincia",
+   "insegna": "tessitore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 740,
+     "y": 699,
+     "z": 0
+    },
+    {
+     "da": 18,
+     "a": 20,
+     "lavoro": [
+      146
+     ],
+     "x": 746,
+     "y": 700,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 190,
+     "nome": "balla di lana",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/A098_Aurendir.u6s:152-153"
+    }
+   ]
+  },
+  {
+   "png": 100,
+   "nome": "Thindle",
+   "dialogo": "B001_Thindle",
+   "listato": "src/converse/B001_Thindle.u6s",
+   "impronta": "60c830ec5f99",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "tessitore",
+   "regola": "lavora",
+   "lavori": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 11,
+     "lavoro": [
+      146
+     ],
+     "x": 406,
+     "y": 604,
+     "z": 0,
+     "giorni": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "da": 13,
+     "a": 20,
+     "lavoro": [
+      146
+     ],
+     "x": 406,
+     "y": 604,
+     "z": 0,
+     "giorni": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "da": 13,
+     "a": 19,
+     "lavoro": [
+      146
+     ],
+     "x": 406,
+     "y": 604,
+     "z": 0,
+     "giorni": [
+      7
+     ]
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 185,
+     "nome": "stoffa",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "src/converse/B001_Thindle.u6s:148-149"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 225,
+       "qta": 1,
+       "nome": "rocchetto di filo"
+      }
+     ],
+     "nome": "rocchetto di filo",
+     "prezzo": 6,
+     "fonte": "src/converse/B001_Thindle.u6s:243-244"
+    }
+   ]
+  },
+  {
+   "png": 101,
+   "nome": "Mortude",
+   "dialogo": "B002_Mortude",
+   "listato": "mod/converse/B002_Mortude.u6s",
+   "impronta": "ba4eaf1b87cb",
+   "mod": true,
+   "citta": "Paws",
+   "insegna": "emporio",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 379,
+     "y": 619,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 284,
+     "nome": "corda",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "mod/converse/B002_Mortude.u6s:129-130"
+    }
+   ]
+  },
+  {
+   "png": 102,
+   "nome": "Marissa",
+   "dialogo": "B003_Marissa",
+   "listato": "src/converse/B003_Marissa.u6s",
+   "impronta": "4a371a994cf7",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "sarto",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 6,
+     "a": 13,
+     "lavoro": [
+      144
+     ],
+     "x": 386,
+     "y": 598,
+     "z": 0
+    },
+    {
+     "da": 15,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 388,
+     "y": 602,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 124,
+     "nome": "tunica",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "src/converse/B003_Marissa.u6s:189-190"
+    },
+    {
+     "tipo": "vende",
+     "obj": 137,
+     "nome": "calzoni",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B003_Marissa.u6s:189-190"
+    },
+    {
+     "tipo": "vende",
+     "obj": 126,
+     "nome": "abito",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "src/converse/B003_Marissa.u6s:189-190"
+    },
+    {
+     "tipo": "lavorazione",
+     "obj": 421,
+     "nome": "un lavoro di cucito su commissione",
+     "porta": [
+      {
+       "obj": 241,
+       "qta": 1,
+       "nome": "panno di seta"
+      }
+     ],
+     "prezzo": 75,
+     "paga": "portatore",
+     "fonte": "src/converse/B003_Marissa.u6s:100-132",
+     "descrizione": "Cuce il panno di seta nell'involucro del pallone; paga chi porta il panno.",
+     "missione": "mongolfiera/involucro",
+     "scopre": "mongolfiera/progetti",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 185,
+       "qta": 1,
+       "nome": "stoffa"
+      }
+     ],
+     "nome": "stoffa",
+     "prezzo": 20,
+     "fonte": "src/converse/B003_Marissa.u6s:285-286"
+    }
+   ],
+   "mestiere": "sarta"
+  },
+  {
+   "png": 103,
+   "nome": "Arbeth",
+   "dialogo": "B004_Arbeth",
+   "listato": "mod/converse/B004_Arbeth.u6s",
+   "impronta": "08594967deb8",
+   "mod": true,
+   "citta": "Paws",
+   "insegna": "tessitore",
+   "regola": "lavora",
+   "lavori": [
+    146
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 15,
+     "lavoro": [
+      146
+     ],
+     "x": 397,
+     "y": 621,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 225,
+     "nome": "rocchetto di filo",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "mod/converse/B004_Arbeth.u6s:246-247"
+    },
+    {
+     "tipo": "lavorazione",
+     "obj": 226,
+     "nome": "filatura della seta di ragno",
+     "porta": [
+      {
+       "obj": 71,
+       "qta": 40,
+       "nome": "filo di seta di ragno"
+      }
+     ],
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "mod/converse/B004_Arbeth.u6s:129-200",
+     "descrizione": "Fila 40 fili di seta di ragno in un rocchetto di seta; paga chi si sceglie, che deve portare la seta.",
+     "missione": "mongolfiera/filo",
+     "scopre": "mongolfiera/progetti",
+     "spoiler": 1,
+     "mano": true
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 190,
+       "qta": 1,
+       "nome": "balla di lana"
+      }
+     ],
+     "nome": "balla di lana",
+     "prezzo": 10,
+     "fonte": "mod/converse/B004_Arbeth.u6s:347-348"
+    }
+   ],
+   "mestiere": "filatore"
+  },
+  {
+   "png": 104,
+   "nome": "Grison",
+   "dialogo": "B005_Grison",
+   "listato": "src/converse/B005_Grison.u6s",
+   "impronta": "4b9470a37392",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "viveri",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 353,
+     "y": 555,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 167,
+     "nome": "sacco di farina",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/B005_Grison.u6s:132-133"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 166,
+       "qta": 1,
+       "nome": "sacco di grano"
+      }
+     ],
+     "nome": "sacco di grano",
+     "prezzo": 3,
+     "fonte": "src/converse/B005_Grison.u6s:226-227"
+    }
+   ]
+  },
+  {
+   "png": 105,
+   "nome": "Dorin",
+   "dialogo": "B006_Dorin",
+   "listato": "src/converse/B006_Dorin.u6s",
+   "impronta": "315d5e7d53e0",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "tessitore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 358,
+     "y": 623,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 190,
+     "nome": "balla di lana",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B006_Dorin.u6s:137-138"
+    }
+   ]
+  },
+  {
+   "png": 107,
+   "nome": "Hendle",
+   "dialogo": "B008_Hendle",
+   "listato": "src/converse/B008_Hendle.u6s",
+   "impronta": "6ca28111b269",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "viveri",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 380,
+     "y": 604,
+     "z": 0
+    },
+    {
+     "da": 15,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 380,
+     "y": 604,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 133,
+     "nome": "prosciutto",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "menu": "Braciole di maiale",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    },
+    {
+     "tipo": "vende",
+     "obj": 133,
+     "nome": "prosciutto",
+     "menu": "Pancetta",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    },
+    {
+     "tipo": "vende",
+     "obj": 209,
+     "nome": "carne",
+     "menu": "Petto di manzo",
+     "prezzo": 6,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    },
+    {
+     "tipo": "vende",
+     "obj": 209,
+     "nome": "carne",
+     "menu": "Bistecca",
+     "prezzo": 8,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    },
+    {
+     "tipo": "vende",
+     "obj": 210,
+     "nome": "costolette",
+     "prezzo": 9,
+     "paga": "membro",
+     "fonte": "src/converse/B008_Hendle.u6s:164-165"
+    }
+   ]
+  },
+  {
+   "png": 108,
+   "nome": "Ubermon",
+   "dialogo": "B009_Ubermon",
+   "listato": "src/converse/B009_Ubermon.u6s",
+   "impronta": "15c1f0043688",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "viveri",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 8,
+     "a": 10,
+     "lavoro": [
+      144
+     ],
+     "x": 359,
+     "y": 611,
+     "z": 0
+    },
+    {
+     "da": 10,
+     "a": 16,
+     "lavoro": [
+      144
+     ],
+     "x": 362,
+     "y": 594,
+     "z": 0
+    },
+    {
+     "da": 16,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 359,
+     "y": 612,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 180,
+     "nome": "secchio di latte",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/B009_Ubermon.u6s:135-136"
+    },
+    {
+     "tipo": "vende",
+     "obj": 132,
+     "nome": "formaggio",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B009_Ubermon.u6s:135-136"
+    }
+   ]
+  },
+  {
+   "png": 109,
+   "nome": "Timothy",
+   "dialogo": "B010_Timothy",
+   "listato": "src/converse/B010_Timothy.u6s",
+   "impronta": "418f0e5af4a3",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 5,
+     "a": 20,
+     "lavoro": [
+      142
+     ],
+     "x": 379,
+     "y": 630,
+     "z": 0
+    },
+    {
+     "da": 20,
+     "a": 22,
+     "lavoro": [
+      144
+     ],
+     "x": 380,
+     "y": 633,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 5,
+     "per_persona": true,
+     "paga": "avatar",
+     "fonte": "src/converse/B010_Timothy.u6s:73"
+    }
+   ]
+  },
+  {
+   "png": 110,
+   "nome": "Dr Cat",
+   "dialogo": "B011_Dr__Cat",
+   "listato": "src/converse/B011_Dr__Cat.u6s",
+   "impronta": "c4432cd389ab",
+   "mod": false,
+   "citta": "Paws",
+   "insegna": "taverna",
+   "regola": "lavora",
+   "lavori": [
+    144,
+    147
+   ],
+   "banco": [
+    {
+     "da": 11,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 404,
+     "y": 582,
+     "z": 0
+    },
+    {
+     "da": 12,
+     "a": 17,
+     "lavoro": [
+      144
+     ],
+     "x": 410,
+     "y": 587,
+     "z": 0
+    },
+    {
+     "da": 17,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 404,
+     "y": 585,
+     "z": 0
+    },
+    {
+     "da": 23,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 403,
+     "y": 582,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:217-218"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:217-218"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:217-218"
+    },
+    {
+     "tipo": "vende",
+     "obj": 180,
+     "nome": "secchio di latte",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:285-286"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:403-404"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 151,
+       "qta": 1,
+       "nome": "libro",
+       "qual": 70
+      }
+     ],
+     "nome": "libro di Snilwit (strategia dei giochi da tavolo)",
+     "peso": [
+      [
+       0.0,
+       100
+      ],
+      [
+       0.1,
+       110
+      ],
+      [
+       0.2,
+       120
+      ],
+      [
+       0.3,
+       130
+      ],
+      [
+       0.4,
+       140
+      ],
+      [
+       0.5,
+       150
+      ],
+      [
+       0.6,
+       160
+      ],
+      [
+       0.8,
+       180
+      ],
+      [
+       1.0,
+       200
+      ],
+      [
+       1.5,
+       200
+      ]
+     ],
+     "fonte": "src/converse/B011_Dr__Cat.u6s:62-65,583-620",
+     "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («posa qualcosa, così puoi portare l'oro»)",
+     "prezzo_max": 200,
+     "prezzo_min": 50,
+     "una_volta": true,
+     "missione": "libro_snilwit/venduto",
+     "scopre": "libro_snilwit/libro",
+     "spoiler": 1,
+     "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perle porta anche «gioca» (prima basta «sfida»).",
+     "mano": true
+    },
+    {
+     "tipo": "gioco",
+     "paga": "avatar",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:51-57,62-65,434-469,555-568",
+     "nome": "il gioco delle perle (Nim)",
+     "prezzo_max": 50,
+     "descrizione": "Dieci perle; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
+     "mano": true
+    }
+   ],
+   "mestiere": "oste della Tana del Gatto",
+   "chiude_se": {
+    "png": 136,
+    "raggio": 5,
+    "testo": "chiuso se Taynith gli è vicina: «abbiamo molto di cui parlare»; secondo l'agenda accade la sera del 5º giorno della settimana (e in ScummVM, finché non segue il giorno della settimana, ogni sera)",
+    "fonte": "src/converse/B011_Dr__Cat.u6s:6-9"
+   },
+   "note": [
+    {
+     "testo": "Il gioco delle perle: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perle ne prende 2 e vince sempre.",
+     "spoiler": 2,
+     "fonte": "src/converse/B011_Dr__Cat.u6s:463,482,537-543,565-568"
+    }
+   ]
+  },
+  {
+   "png": 112,
+   "nome": "Elad",
+   "dialogo": "B013_Elad",
+   "listato": "src/converse/B013_Elad.u6s",
+   "impronta": "2a802764ac53",
+   "mod": false,
+   "citta": "Buccaneer's Den",
+   "insegna": "altro",
+   "regola": "non_durante",
+   "lavori_vietati": [
+    153
+   ],
+   "banco": [
+    {
+     "da": 12,
+     "a": 0,
+     "lavoro": [
+      146
+     ],
+     "x": 570,
+     "y": 614,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "paga",
+     "prezzo": 5,
+     "una_volta": true,
+     "fonte": "src/converse/B013_Elad.u6s:140-170",
+     "nome": "la sua domanda",
+     "descrizione": "Elad chiede il Mantra dell'Onestà e paga 5 monete per qualunque risposta; una risposta sbagliata costa 5 di karma.",
+     "missione": "mantra_elad/risposta",
+     "scopre": "mantra_elad/risposta",
+     "spoiler": 1,
+     "mano": true
+    }
+   ],
+   "mestiere": "capitano senza nave",
+   "spoiler": 1
+  },
+  {
+   "png": 115,
+   "nome": "Budo",
+   "dialogo": "B016_Budo",
+   "listato": "src/converse/B016_Budo.u6s",
+   "impronta": "359b4907394e",
+   "mod": false,
+   "citta": "Buccaneer's Den",
+   "insegna": "emporio",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 15,
+     "lavoro": [
+      143
+     ],
+     "x": 563,
+     "y": 604,
+     "z": 0
+    },
+    {
+     "da": 15,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 563,
+     "y": 605,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 90,
+     "nome": "torcia",
+     "prezzo": 5,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 3,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "peso": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.1,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.3,
+       0
+      ],
+      [
+       0.4,
+       0
+      ],
+      [
+       0.5,
+       5
+      ],
+      [
+       0.6,
+       5
+      ],
+      [
+       0.8,
+       5
+      ],
+      [
+       1.0,
+       5
+      ],
+      [
+       1.5,
+       5
+      ]
+     ],
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 83,
+     "nome": "fiasca d'olio",
+     "prezzo": 5,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 3,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "peso": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.1,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.3,
+       0
+      ],
+      [
+       0.4,
+       0
+      ],
+      [
+       0.5,
+       5
+      ],
+      [
+       0.6,
+       5
+      ],
+      [
+       0.8,
+       5
+      ],
+      [
+       1.0,
+       5
+      ],
+      [
+       1.5,
+       5
+      ]
+     ],
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 188,
+     "nome": "borsa",
+     "prezzo": 5,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 3,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "peso": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.1,
+       0
+      ],
+      [
+       0.2,
+       5
+      ],
+      [
+       0.3,
+       5
+      ],
+      [
+       0.4,
+       5
+      ],
+      [
+       0.5,
+       5
+      ],
+      [
+       0.6,
+       5
+      ],
+      [
+       0.8,
+       5
+      ],
+      [
+       1.0,
+       5
+      ],
+      [
+       1.5,
+       5
+      ]
+     ],
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 63,
+     "nome": "grimaldello",
+     "prezzo": 7,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 5,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "peso": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.1,
+       7
+      ],
+      [
+       0.2,
+       7
+      ],
+      [
+       0.3,
+       7
+      ],
+      [
+       0.4,
+       7
+      ],
+      [
+       0.5,
+       7
+      ],
+      [
+       0.6,
+       7
+      ],
+      [
+       0.8,
+       7
+      ],
+      [
+       1.0,
+       7
+      ],
+      [
+       1.5,
+       7
+      ]
+     ],
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 99,
+     "nome": "zaino",
+     "prezzo": 10,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 6,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 77,
+     "nome": "gemma",
+     "prezzo": 15,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 9,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "peso": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.1,
+       0
+      ],
+      [
+       0.2,
+       15
+      ],
+      [
+       0.3,
+       15
+      ],
+      [
+       0.4,
+       15
+      ],
+      [
+       0.5,
+       15
+      ],
+      [
+       0.6,
+       15
+      ],
+      [
+       0.8,
+       15
+      ],
+      [
+       1.0,
+       15
+      ],
+      [
+       1.5,
+       15
+      ]
+     ],
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 104,
+     "nome": "pala",
+     "prezzo": 20,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 12,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    },
+    {
+     "tipo": "vende",
+     "obj": 223,
+     "nome": "barile di polvere",
+     "prezzo": 40,
+     "al_pezzo": true,
+     "paga": "membro",
+     "prezzo_soci": 24,
+     "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "missione": "gilda_ladri/membro",
+     "spoiler_soci": 1,
+     "scopre_soci": "gilda_ladri/membro",
+     "mano": true
+    }
+   ],
+   "luogo": "Gilda dei Ladri",
+   "mestiere": "provveditore della gilda dei ladri"
+  },
+  {
+   "png": 118,
+   "nome": "Shawn",
+   "dialogo": "B019_Shawn",
+   "listato": "src/converse/B019_Shawn.u6s",
+   "impronta": "9385dce2bb51",
+   "mod": false,
+   "citta": "Buccaneer's Den",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 11,
+     "lavoro": [
+      144
+     ],
+     "x": 563,
+     "y": 611,
+     "z": 0
+    },
+    {
+     "da": 11,
+     "a": 1,
+     "lavoro": [
+      144
+     ],
+     "x": 566,
+     "y": 610,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 3,
+     "paga": "membro",
+     "fonte": "src/converse/B019_Shawn.u6s:115-116"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/B019_Shawn.u6s:115-116"
+    },
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B019_Shawn.u6s:115-116"
+    },
+    {
+     "tipo": "vende",
+     "obj": 133,
+     "nome": "prosciutto",
+     "prezzo": 5,
+     "paga": "membro",
+     "fonte": "src/converse/B019_Shawn.u6s:168-169"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B019_Shawn.u6s:273-274"
+    }
+   ],
+   "luogo": "Gilda dei Ladri"
+  },
+  {
+   "png": 119,
+   "nome": "Petroph",
+   "dialogo": "B020_Petroph",
+   "listato": "src/converse/B020_Petroph.u6s",
+   "impronta": "f22bfc4255ae",
+   "mod": false,
+   "citta": "Buccaneer's Den",
+   "insegna": "locanda",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 563,
+     "y": 612,
+     "z": 0
+    },
+    {
+     "da": 12,
+     "a": 1,
+     "lavoro": [
+      143
+     ],
+     "x": 571,
+     "y": 612,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "letto",
+     "prezzo": 6,
+     "per_persona": true,
+     "paga": "avatar",
+     "fonte": "src/converse/B020_Petroph.u6s:59"
+    }
+   ]
+  },
+  {
+   "png": 120,
+   "nome": "Enrik",
+   "dialogo": "B021_Enrik",
+   "listato": "src/converse/B021_Enrik.u6s",
+   "impronta": "37d44aad43de",
+   "mod": false,
+   "citta": "Buccaneer's Den",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 546,
+     "y": 628,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 83,
+     "nome": "fiasca d'olio",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 1,
+     "nome": "elmo di cuoio",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 34,
+     "nome": "clava",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 38,
+     "nome": "pugnale",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 17,
+     "nome": "giubba imbottita",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 37,
+     "nome": "ascia da lancio",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 35,
+     "nome": "main gauche",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "vende",
+     "obj": 18,
+     "nome": "armatura di cuoio",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/B021_Enrik.u6s:332-333"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 83,
+       "qta": 1,
+       "nome": "fiasca d'olio"
+      }
+     ],
+     "nome": "fiasca d'olio",
+     "prezzo": 2,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 34,
+       "qta": 1,
+       "nome": "clava"
+      }
+     ],
+     "nome": "clava",
+     "prezzo": 5,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 38,
+       "qta": 1,
+       "nome": "pugnale"
+      }
+     ],
+     "nome": "pugnale",
+     "prezzo": 5,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 1,
+       "qta": 1,
+       "nome": "elmo di cuoio"
+      }
+     ],
+     "nome": "elmo di cuoio",
+     "prezzo": 5,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 37,
+       "qta": 1,
+       "nome": "ascia da lancio"
+      }
+     ],
+     "nome": "ascia da lancio",
+     "prezzo": 10,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 17,
+       "qta": 1,
+       "nome": "giubba imbottita"
+      }
+     ],
+     "nome": "giubba imbottita",
+     "prezzo": 10,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 35,
+       "qta": 1,
+       "nome": "main gauche"
+      }
+     ],
+     "nome": "main gauche",
+     "prezzo": 12,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 18,
+       "qta": 1,
+       "nome": "armatura di cuoio"
+      }
+     ],
+     "nome": "armatura di cuoio",
+     "prezzo": 20,
+     "fonte": "src/converse/B021_Enrik.u6s:232-233"
+    }
+   ]
+  },
+  {
+   "png": 121,
+   "nome": "Fentrissa",
+   "dialogo": "B022_Fentrissa",
+   "listato": "mod/converse/B022_Fentrissa.u6s",
+   "impronta": "5d00735a336c",
+   "mod": true,
+   "citta": "Buccaneer's Den",
+   "insegna": "cantiere",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 13,
+     "lavoro": [
+      142
+     ],
+     "x": 573,
+     "y": 636,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 15,
+     "lavoro": [
+      138
+     ],
+     "x": 568,
+     "y": 612,
+     "z": 0
+    },
+    {
+     "da": 15,
+     "a": 19,
+     "lavoro": [
+      144
+     ],
+     "x": 571,
+     "y": 637,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 128,
+     "nome": "atto di proprietà di una scialuppa",
+     "scorta": 2,
+     "prezzo": 25,
+     "colletta": true,
+     "paga": "avatar",
+     "fonte": "mod/converse/B022_Fentrissa.u6s:165,213,218"
+    },
+    {
+     "tipo": "atto",
+     "obj": 149,
+     "qual": 1,
+     "nome": "atto di proprietà di una nave",
+     "scorta": 2,
+     "prezzo": 350,
+     "colletta": true,
+     "paga": "avatar",
+     "fonte": "mod/converse/B022_Fentrissa.u6s:165,213,218"
+    }
+   ]
+  },
+  {
+   "png": 126,
+   "nome": "Sasha",
+   "dialogo": "B027_Sasha",
+   "listato": "mod/converse/B027_Sasha.u6s",
+   "impronta": "a6be8f133936",
+   "mod": true,
+   "citta": "Cove",
+   "insegna": "guaritore",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 571,
+     "y": 363,
+     "z": 0
+    },
+    {
+     "da": 20,
+     "a": 22,
+     "lavoro": [
+      146
+     ],
+     "x": 564,
+     "y": 362,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 40,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 40,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 40 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/B027_Sasha.u6s:180"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 15,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 15,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 15 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/B027_Sasha.u6s:305"
+    }
+   ]
+  },
+  {
+   "png": 128,
+   "nome": "Rudyom",
+   "dialogo": "B029_Rudyom",
+   "listato": "src/converse/B029_Rudyom.u6s",
+   "impronta": "a5bac6eb7c15",
+   "mod": false,
+   "citta": "Cove",
+   "insegna": "mago",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 9,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 581,
+     "y": 341,
+     "z": 0
+    },
+    {
+     "da": 13,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 581,
+     "y": 341,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 0,
+     "nome": "incantesimo «Crea cibo» (1° cerchio)",
+     "prezzo": 20,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 4,
+     "nome": "incantesimo «Spegni» (1° cerchio)",
+     "prezzo": 20,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 6,
+     "nome": "incantesimo «Cura» (1° cerchio)",
+     "prezzo": 20,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 8,
+     "nome": "incantesimo «Accendi» (1° cerchio)",
+     "prezzo": 20,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 37,
+     "nome": "incantesimo «Risveglio di massa» (3° cerchio)",
+     "prezzo": 60,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 52,
+     "nome": "incantesimo «Grande cura» (4° cerchio)",
+     "prezzo": 80,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 70,
+     "nome": "incantesimo «Borseggio» (5° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 72,
+     "nome": "incantesimo «Seduta spiritica» (5° cerchio)",
+     "prezzo": 100,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 58,
+     "qual": 117,
+     "nome": "incantesimo «Resurrezione» (8° cerchio)",
+     "prezzo": 160,
+     "paga": "membro",
+     "condizione": "serve un libro di magia nella compagnia: l'incantesimo si scrive nel libro di chi lo porta",
+     "fonte": "src/converse/B029_Rudyom.u6s:188-189"
+    },
+    {
+     "tipo": "vende",
+     "obj": 67,
+     "nome": "testa d'aglio",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 72,
+     "nome": "pizzico di cenere sulfurea",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 68,
+     "nome": "radice di ginseng",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 70,
+     "nome": "fungo di belladonna",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 71,
+     "nome": "filo di seta di ragno",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 66,
+     "nome": "ciuffo di muschio sanguigno",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:274-275"
+    },
+    {
+     "tipo": "vende",
+     "obj": 57,
+     "nome": "libro di magia",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/B029_Rudyom.u6s:360-361"
+    }
+   ]
+  },
+  {
+   "png": 133,
+   "nome": "Zoltan",
+   "dialogo": "B034_Zoltan",
+   "listato": "src/converse/B034_Zoltan.u6s",
+   "impronta": "721d0785aa14",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "mago",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 257,
+     "y": 168,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 432,
+     "y": 738,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 386,
+     "y": 415,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 68,
+     "nome": "radice di ginseng",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "vende",
+     "obj": 70,
+     "nome": "fungo di belladonna",
+     "prezzo": 1,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "vende",
+     "obj": 67,
+     "nome": "testa d'aglio",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "vende",
+     "obj": 71,
+     "nome": "filo di seta di ragno",
+     "prezzo": 2,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "vende",
+     "obj": 66,
+     "nome": "ciuffo di muschio sanguigno",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "vende",
+     "obj": 72,
+     "nome": "pizzico di cenere sulfurea",
+     "prezzo": 3,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "src/converse/B034_Zoltan.u6s:269-270"
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 2,
+     "paga": "avatar",
+     "fonte": "src/converse/B034_Zoltan.u6s:76-78,140-152",
+     "nome": "un consiglio",
+     "descrizione": "«Visto che sono di buon umore», per 2 monete.",
+     "mano": true
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 10,
+     "paga": "avatar",
+     "fonte": "src/converse/B034_Zoltan.u6s:79-81,161-170",
+     "nome": "la storia della tavola d'argento",
+     "descrizione": "Che cosa sanno gli zingari della tavola d'argento, per 10 monete.",
+     "mano": true
+    },
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "src/converse/B034_Zoltan.u6s:127-130,171-196",
+     "nome": "la danza degli zingari",
+     "descrizione": "Dopo la danza si dà quanto si vuole; chi non dà nulla offende.",
+     "mano": true
+    }
+   ],
+   "mestiere": "re degli zingari: reagenti, consigli e una danza"
+  },
+  {
+   "png": 134,
+   "nome": "Karina",
+   "dialogo": "B035_Karina",
+   "listato": "mod/converse/B035_Karina.u6s",
+   "impronta": "2f92f4e12127",
+   "mod": true,
+   "citta": "Yew",
+   "insegna": "indovino",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 255,
+     "y": 167,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 433,
+     "y": 739,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 382,
+     "y": 415,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "consulto",
+     "prezzo": 1,
+     "paga": "avatar",
+     "fonte": "mod/converse/B035_Karina.u6s:124-139",
+     "nome": "un consiglio",
+     "descrizione": "Una moneta: «è stata un'idea di mio padre».",
+     "mano": true
+    }
+   ],
+   "mestiere": "zingara, figlia di Zoltan"
+  },
+  {
+   "png": 135,
+   "nome": "Kador",
+   "dialogo": "B036_Kador",
+   "listato": "src/converse/B036_Kador.u6s",
+   "impronta": "bbedc995d584",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "offerte",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 257,
+     "y": 166,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 423,
+     "y": 739,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 386,
+     "y": 418,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "src/converse/B036_Kador.u6s:5-8,25-65,72-108",
+     "nome": "i giochi del cane",
+     "descrizione": "Dopo i suoi giochi, al saluto porge la ciotola: si dà quanto si vuole; chi non dà nulla perde 5 di karma, e la ciotola torna a ogni incontro finché non si dà qualcosa.",
+     "mano": true
+    }
+   ],
+   "mestiere": "il cane degli zingari"
+  },
+  {
+   "png": 136,
+   "nome": "Taynith",
+   "dialogo": "B037_Taynith",
+   "listato": "mod/converse/B037_Taynith.u6s",
+   "impronta": "b48e372f1d7e",
+   "mod": true,
+   "citta": "Yew",
+   "insegna": "indovino",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 253,
+     "y": 167,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 20,
+     "lavoro": [
+      143
+     ],
+     "x": 428,
+     "y": 740,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 5
+    },
+    {
+     "da": 20,
+     "a": 12,
+     "lavoro": [
+      135
+     ],
+     "x": 405,
+     "y": 587,
+     "z": 0,
+     "giorno": 5,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 384,
+     "y": 416,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "consulto",
+     "prezzo": 2,
+     "paga": "avatar",
+     "fonte": "mod/converse/B037_Taynith.u6s:101-116",
+     "nome": "un consiglio",
+     "descrizione": "2 monete.",
+     "mano": true
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 6,
+     "paga": "avatar",
+     "fonte": "mod/converse/B037_Taynith.u6s:117-133",
+     "nome": "la lettura delle tessere d'avorio",
+     "descrizione": "Getta tre tessere d'avorio e ne legge il futuro, per 6 monete.",
+     "mano": true
+    }
+   ],
+   "mestiere": "zingara"
+  },
+  {
+   "png": 137,
+   "nome": "Blaine",
+   "dialogo": "B038_Blaine",
+   "listato": "src/converse/B038_Blaine.u6s",
+   "impronta": "47dfb05d95ec",
+   "mod": false,
+   "citta": "Yew",
+   "insegna": "notizie",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 256,
+     "y": 166,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 423,
+     "y": 741,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 12,
+     "lavoro": [
+      143
+     ],
+     "x": 383,
+     "y": 415,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "consulto",
+     "prezzo": 1,
+     "paga": "avatar",
+     "fonte": "src/converse/B038_Blaine.u6s:49-65",
+     "nome": "un consiglio",
+     "descrizione": "Una moneta.",
+     "mano": true
+    },
+    {
+     "tipo": "servizio",
+     "prezzo": 5,
+     "paga": "avatar",
+     "fonte": "src/converse/B038_Blaine.u6s:66-84",
+     "servizio": "spettacolo",
+     "nome": "lo spettacolo del giocoliere",
+     "descrizione": "Tre bacchette accese in aria, per 5 monete.",
+     "mano": true
+    }
+   ],
+   "mestiere": "zingaro giocoliere"
+  },
+  {
+   "png": 138,
+   "nome": "Arturos",
+   "dialogo": "B039_Arturos",
+   "listato": "src/converse/B039_Arturos.u6s",
+   "impronta": "6aa3013149cf",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "indovino",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 23,
+     "a": 22,
+     "lavoro": [
+      144
+     ],
+     "x": 400,
+     "y": 691,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "atto",
+     "obj": 402,
+     "nome": "una mappa",
+     "scorta": 1,
+     "prezzi": [
+      100,
+      75,
+      50
+     ],
+     "paga": "avatar",
+     "contrattazione": true,
+     "fonte": "src/converse/B039_Arturos.u6s:211-266",
+     "missione": "mappa_strappata/pezzo_402",
+     "scopre": "mappa_strappata/homer",
+     "spoiler": 1,
+     "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («ti faccio il favore di tenerla io»). Al terzo no non la vende più.",
+     "mano": true
+    },
+    {
+     "tipo": "furto",
+     "prezzo": 75,
+     "paga": "avatar",
+     "fonte": "src/converse/B039_Arturos.u6s:44-53",
+     "nome": "l'abbraccio di «zio Arturos»",
+     "descrizione": "Chi lo chiama zio riceve un grande abbraccio, e se l'Avatar ha almeno 75 monete gliene spariscono 75. Se Shamino è nella compagnia, al congedo se ne accorge.",
+     "spoiler": 2,
+     "mano": true
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 2,
+     "paga": "avatar",
+     "fonte": "src/converse/B039_Arturos.u6s:41-43,94-101,179-201",
+     "nome": "la lettura delle carte",
+     "descrizione": "2 monete per la prima carta, poi 5 per ogni carta in più che si sceglie di vedere; se non bastano, Arturos si accontenta di tutto quel che si ha.",
+     "mano": true
+    }
+   ],
+   "mestiere": "re degli zingari"
+  },
+  {
+   "png": 139,
+   "nome": "Andreas",
+   "dialogo": "B040_Andreas",
+   "listato": "src/converse/B040_Andreas.u6s",
+   "impronta": "70e305677a7e",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "notizie",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 403,
+     "y": 693,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "prezzo": 10,
+     "paga": "avatar",
+     "fonte": "src/converse/B040_Andreas.u6s:76-79,89-100,158-173",
+     "nome": "una sosta nel carro",
+     "servizio": "compagnia",
+     "descrizione": "Compagnia a pagamento, nel carro degli zingari: una volta per conversazione (dopo il «ciao» si può pagare di nuovo).",
+     "spoiler": 2,
+     "mano": true
+    },
+    {
+     "tipo": "furto",
+     "prezzo": 25,
+     "paga": "avatar",
+     "fonte": "src/converse/B040_Andreas.u6s:67-70,200-215",
+     "nome": "la lezione di scherma",
+     "descrizione": "Un duello coi bastoni e qualche consiglio, il braccio sulla spalla: se l'Avatar ha almeno 25 monete, gliene spariscono 25.",
+     "spoiler": 2,
+     "mano": true
+    },
+    {
+     "tipo": "consulto",
+     "prezzo": 7,
+     "paga": "avatar",
+     "fonte": "src/converse/B040_Andreas.u6s:71-73,217-235",
+     "nome": "dove si trova la tavola d'argento",
+     "descrizione": "Ripete quello che ha sentito da un bardo, e rimanda ad Arturos.",
+     "mano": true
+    }
+   ],
+   "mestiere": "zingaro"
+  },
+  {
+   "png": 140,
+   "nome": "Wanda",
+   "dialogo": "B041_Wanda",
+   "listato": "src/converse/B041_Wanda.u6s",
+   "impronta": "a3d4ccf838c1",
+   "mod": false,
+   "citta": "Trinsic",
+   "insegna": "notizie",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 20,
+     "lavoro": [
+      143
+     ],
+     "x": 400,
+     "y": 694,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "prezzo": 15,
+     "paga": "avatar",
+     "fonte": "src/converse/B041_Wanda.u6s:38-56,95-105,135-153",
+     "nome": "una sosta nel carro",
+     "servizio": "compagnia",
+     "descrizione": "Compagnia a pagamento: una volta per conversazione (dopo il «ciao» si può pagare di nuovo).",
+     "spoiler": 2,
+     "mano": true
+    }
+   ],
+   "mestiere": "zingara",
+   "spoiler": 2
+  },
+  {
+   "png": 146,
+   "nome": "Glen",
+   "dialogo": "B047_Glen",
+   "listato": "mod/converse/B047_Glen.u6s",
+   "impronta": "267b531c079a",
+   "mod": true,
+   "citta": "Empath Abbey",
+   "insegna": "becchino",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 0,
+     "lavoro": [
+      144
+     ],
+     "x": 139,
+     "y": 187,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "lavorazione",
+     "obj": 170,
+     "nome": "cremazione",
+     "porta": [
+      {
+       "obj": 339,
+       "qta": 1,
+       "nome": "cadavere"
+      }
+     ],
+     "prezzo": 15,
+     "paga": "avatar",
+     "fonte": "mod/converse/B047_Glen.u6s:105-128",
+     "descrizione": "Crema il corpo che porta la compagnia e restituisce l'urna con le ceneri a chi lo portava; le 15 monete le paga l'Avatar.",
+     "scopre": "becchini/inizio",
+     "spoiler": 1,
+     "mano": true
+    }
+   ],
+   "luogo": "il cimitero dell'abbazia",
+   "mestiere": "becchino",
+   "spoiler": 1
+  },
+  {
+   "png": 147,
+   "nome": "Sylaina",
+   "dialogo": "B048_Sylaina",
+   "listato": "mod/converse/B048_Sylaina.u6s",
+   "impronta": "4abc374e2410",
+   "mod": true,
+   "citta": "Empath Abbey",
+   "insegna": "offerte",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 0,
+     "a": 3,
+     "lavoro": [
+      138
+     ],
+     "x": 137,
+     "y": 202,
+     "z": 0
+    },
+    {
+     "da": 11,
+     "a": 0,
+     "lavoro": [
+      137
+     ],
+     "x": 84,
+     "y": 179,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "mod/converse/B048_Sylaina.u6s:132-165",
+     "nome": "un dono",
+     "descrizione": "Saputa la verità sulla carta del marito, le si può dare una parte dell'oro: quanto si vuole.",
+     "missione": "carta_di_nathaniel/verita",
+     "scopre": "carta_di_nathaniel/verita",
+     "spoiler": 1,
+     "mano": true
+    }
+   ],
+   "mestiere": "sarta, vedova di Nathaniel",
+   "spoiler": 1
+  },
+  {
+   "png": 148,
+   "nome": "Stephanie",
+   "dialogo": "B049_Stephanie",
+   "listato": "mod/converse/B049_Stephanie.u6s",
+   "impronta": "e65eff8d03cc",
+   "mod": true,
+   "citta": "Empath Abbey",
+   "insegna": "guaritore",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 12,
+     "lavoro": [
+      144
+     ],
+     "x": 122,
+     "y": 195,
+     "z": 0
+    },
+    {
+     "da": 14,
+     "a": 20,
+     "lavoro": [
+      144
+     ],
+     "x": 122,
+     "y": 195,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "servizio",
+     "servizio": "cura",
+     "prezzo": 25,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 25,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 25 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/B049_Stephanie.u6s:175"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "antidoto",
+     "prezzo": 5,
+     "paga": "membro",
+     "gratis_se": {
+      "sotto": 5,
+      "karma_min": 40,
+      "testo": "gratis se chi si cura ha addosso meno di 5 monete (le sue, non quelle della compagnia), col karma almeno 40"
+     },
+     "fonte": "mod/converse/B049_Stephanie.u6s:302"
+    },
+    {
+     "tipo": "servizio",
+     "servizio": "resurrezione",
+     "prezzo": 350,
+     "colletta": true,
+     "paga": "portatore",
+     "condizione": "serve il corpo del compagno caduto, portato da un membro della compagnia",
+     "fonte": "mod/converse/B049_Stephanie.u6s:352,400,409"
+    }
+   ]
+  },
+  {
+   "png": 149,
+   "nome": "Faren",
+   "dialogo": "B050_Faren",
+   "listato": "src/converse/B050_Faren.u6s",
+   "impronta": "90fe2a4f1c1c",
+   "mod": false,
+   "citta": "Empath Abbey",
+   "insegna": "vinaio",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 23,
+     "lavoro": [
+      144
+     ],
+     "x": 154,
+     "y": 213,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Bianco",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Rosso",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Secco",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Dolce",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Rosso d'Abbazia",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "menu": "Secco d'Abbazia",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "src/converse/B050_Faren.u6s:158-159"
+    }
+   ],
+   "mestiere": "vinaio dell'abbazia"
+  },
+  {
+   "png": 150,
+   "nome": "Zeke",
+   "dialogo": "B051_Zeke",
+   "listato": "src/converse/B051_Zeke.u6s",
+   "impronta": "668b40db3806",
+   "mod": false,
+   "citta": "Empath Abbey",
+   "insegna": "viveri",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 22,
+     "lavoro": [
+      143
+     ],
+     "x": 167,
+     "y": 219,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 184,
+     "nome": "vasetto di miele",
+     "prezzo": 10,
+     "paga": "membro",
+     "fonte": "src/converse/B051_Zeke.u6s:126-127"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 183,
+       "qta": 1,
+       "nome": "vasetto da miele"
+      }
+     ],
+     "nome": "vasetto da miele",
+     "prezzo": 7,
+     "fonte": "src/converse/B051_Zeke.u6s:228-229"
+    }
+   ],
+   "mestiere": "apicoltore dell'abbazia"
+  },
+  {
+   "png": 152,
+   "nome": "Gherick",
+   "dialogo": "B053_Gherick",
+   "listato": "src/converse/B053_Gherick.u6s",
+   "impronta": "ee16d557167b",
+   "mod": false,
+   "citta": "Serpent's Hold",
+   "insegna": "armaiolo",
+   "regola": "lavora",
+   "lavori": [
+    144
+   ],
+   "banco": [
+    {
+     "da": 7,
+     "a": 18,
+     "lavoro": [
+      144
+     ],
+     "x": 535,
+     "y": 963,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 37,
+     "nome": "ascia da lancio",
+     "prezzo": 15,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 204,
+     "nome": "martello",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 24,
+     "nome": "collare chiodato",
+     "prezzo": 20,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 4,
+     "nome": "elmo chiodato",
+     "prezzo": 25,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 14,
+     "nome": "scudo nero",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 13,
+     "nome": "scudo chiodato",
+     "prezzo": 30,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 40,
+     "nome": "stella del mattino",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 15,
+     "nome": "pavese",
+     "prezzo": 40,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 45,
+     "nome": "ascia a due mani",
+     "prezzo": 50,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 20,
+     "nome": "corazza a scaglie",
+     "prezzo": 75,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "vende",
+     "obj": 47,
+     "nome": "alabarda",
+     "prezzo": 100,
+     "paga": "membro",
+     "fonte": "src/converse/B053_Gherick.u6s:383-384"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 37,
+       "qta": 1,
+       "nome": "ascia da lancio"
+      }
+     ],
+     "nome": "ascia da lancio",
+     "prezzo": 5,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 204,
+       "qta": 1,
+       "nome": "martello"
+      }
+     ],
+     "nome": "martello",
+     "prezzo": 6,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 24,
+       "qta": 1,
+       "nome": "collare chiodato"
+      }
+     ],
+     "nome": "collare chiodato",
+     "prezzo": 6,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 4,
+       "qta": 1,
+       "nome": "elmo chiodato"
+      }
+     ],
+     "nome": "elmo chiodato",
+     "prezzo": 8,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 14,
+       "qta": 1,
+       "nome": "scudo nero"
+      }
+     ],
+     "nome": "scudo nero",
+     "prezzo": 10,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 40,
+       "qta": 1,
+       "nome": "stella del mattino"
+      }
+     ],
+     "nome": "stella del mattino",
+     "prezzo": 13,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 15,
+       "qta": 1,
+       "nome": "pavese"
+      }
+     ],
+     "nome": "pavese",
+     "prezzo": 13,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 45,
+       "qta": 1,
+       "nome": "ascia a due mani"
+      }
+     ],
+     "nome": "ascia a due mani",
+     "prezzo": 16,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 20,
+       "qta": 1,
+       "nome": "corazza a scaglie"
+      }
+     ],
+     "nome": "corazza a scaglie",
+     "prezzo": 25,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    },
+    {
+     "tipo": "compra",
+     "porta": [
+      {
+       "obj": 47,
+       "qta": 1,
+       "nome": "alabarda"
+      }
+     ],
+     "nome": "alabarda",
+     "prezzo": 33,
+     "fonte": "src/converse/B053_Gherick.u6s:282-283"
+    }
+   ]
+  },
+  {
+   "png": 154,
+   "nome": "Amanda",
+   "dialogo": "B055_Amanda",
+   "listato": "mod/converse/B055_Amanda.u6s",
+   "impronta": "b235308d0f3f",
+   "mod": true,
+   "citta": "Serpent's Hold",
+   "insegna": "taverna",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 9,
+     "a": 0,
+     "lavoro": [
+      144
+     ],
+     "x": 591,
+     "y": 930,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 116,
+     "nome": "idromele",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "mod/converse/B055_Amanda.u6s:138-139"
+    },
+    {
+     "tipo": "vende",
+     "obj": 117,
+     "nome": "birra",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "mod/converse/B055_Amanda.u6s:138-139"
+    },
+    {
+     "tipo": "vende",
+     "obj": 115,
+     "nome": "vino",
+     "prezzo": 4,
+     "paga": "membro",
+     "fonte": "mod/converse/B055_Amanda.u6s:138-139"
+    },
+    {
+     "tipo": "vende",
+     "obj": 130,
+     "nome": "panini",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "mod/converse/B055_Amanda.u6s:208-209"
+    },
+    {
+     "tipo": "vende",
+     "obj": 129,
+     "nome": "porzione di carne",
+     "prezzo": 4,
+     "al_pezzo": true,
+     "paga": "membro",
+     "fonte": "mod/converse/B055_Amanda.u6s:323-324"
+    }
+   ]
+  },
+  {
+   "png": 163,
+   "nome": "Finn",
+   "dialogo": "B064_Finn",
+   "listato": "src/converse/B064_Finn.u6s",
+   "impronta": "34ac77bd0bc3",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "offerte",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 7,
+     "a": 16,
+     "lavoro": [
+      150
+     ],
+     "x": 304,
+     "y": 401,
+     "z": 0
+    },
+    {
+     "da": 16,
+     "a": 0,
+     "lavoro": [
+      150
+     ],
+     "x": 386,
+     "y": 413,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "src/converse/B064_Finn.u6s:104-126",
+     "nome": "l'elemosina",
+     "descrizione": "Si dà quanto si vuole; lui promette di restituirlo «più tardi».",
+     "mano": true
+    }
+   ],
+   "mestiere": "finto mendicante"
+  },
+  {
+   "png": 180,
+   "nome": "Mandrake",
+   "dialogo": "B081_Mandrake",
+   "listato": "src/converse/B081_Mandrake.u6s",
+   "impronta": "2da1a9527470",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "offerte",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 12,
+     "a": 0,
+     "lavoro": [
+      143
+     ],
+     "x": 383,
+     "y": 407,
+     "z": 0,
+     "giorno": 2,
+     "giorno_a": 4
+    },
+    {
+     "da": 12,
+     "a": 0,
+     "lavoro": [
+      143
+     ],
+     "x": 405,
+     "y": 589,
+     "z": 0,
+     "giorno": 4,
+     "giorno_a": 6
+    },
+    {
+     "da": 12,
+     "a": 0,
+     "lavoro": [
+      143
+     ],
+     "x": 422,
+     "y": 734,
+     "z": 0,
+     "giorno": 6,
+     "giorno_a": 2
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "src/converse/B081_Mandrake.u6s:182-209",
+     "nome": "per le canzoni",
+     "descrizione": "«Canto meglio con la pancia piena»: si dà quanto si vuole.",
+     "mano": true
+    },
+    {
+     "tipo": "offerta",
+     "paga": "avatar",
+     "fonte": "src/converse/B081_Mandrake.u6s:236-262",
+     "nome": "per i racconti",
+     "descrizione": "Le sue storie valgono qualche moneta: si dà quanto si vuole.",
+     "mano": true
+    }
+   ],
+   "mestiere": "bardo"
+  },
+  {
+   "png": 187,
+   "nome": "Linda",
+   "dialogo": "B088_Linda",
+   "listato": "src/converse/B088_Linda.u6s",
+   "impronta": "ebe83f69e20a",
+   "mod": false,
+   "citta": "Britain",
+   "insegna": "viveri",
+   "regola": "sveglio",
+   "banco": [
+    {
+     "da": 8,
+     "a": 21,
+     "lavoro": [
+      148
+     ],
+     "x": 333,
+     "y": 323,
+     "z": 0
+    }
+   ],
+   "voci": [
+    {
+     "tipo": "vende",
+     "obj": 166,
+     "nome": "sacco di grano",
+     "prezzo": 2,
+     "paga": "membro",
+     "fonte": "src/converse/B088_Linda.u6s:103-104"
+    }
+   ],
+   "luogo": "i campi a nord del castello di Lord British",
+   "mestiere": "contadina"
+  }
+ ],
+ "giri": [
+  {
+   "id": "giro_166",
+   "obj": 166,
+   "nome": "sacco di grano",
+   "compra": [
+    {
+     "png": 187,
+     "nome": "Linda",
+     "citta": "Britain",
+     "prezzo": 2,
+     "fonte": "src/converse/B088_Linda.u6s:103-104"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 104,
+     "nome": "Grison",
+     "citta": "Paws",
+     "prezzo": 3,
+     "fonte": "src/converse/B005_Grison.u6s:226-227"
+    }
+   ],
+   "guadagno": 1,
+   "stessa_citta": false,
+   "spoiler": 2
+  },
+  {
+   "id": "giro_167",
+   "obj": 167,
+   "nome": "sacco di farina",
+   "compra": [
+    {
+     "png": 104,
+     "nome": "Grison",
+     "citta": "Paws",
+     "prezzo": 4,
+     "fonte": "src/converse/B005_Grison.u6s:132-133"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 25,
+     "nome": "Cullen",
+     "citta": "Britain",
+     "prezzo": 5,
+     "fonte": "mod/converse/A025_Cullen.u6s:327-328"
+    }
+   ],
+   "guadagno": 1,
+   "stessa_citta": false,
+   "spoiler": 2
+  },
+  {
+   "id": "giro_183",
+   "obj": 183,
+   "nome": "vasetto da miele",
+   "compra": [
+    {
+     "png": 70,
+     "nome": "Dale",
+     "citta": "Minoc",
+     "prezzo": 5,
+     "fonte": "src/converse/A070_Dale.u6s:203-204"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 150,
+     "nome": "Zeke",
+     "citta": "Empath Abbey",
+     "prezzo": 7,
+     "fonte": "src/converse/B051_Zeke.u6s:228-229"
+    }
+   ],
+   "guadagno": 2,
+   "stessa_citta": false,
+   "spoiler": 2
+  },
+  {
+   "id": "giro_185",
+   "obj": 185,
+   "nome": "stoffa",
+   "compra": [
+    {
+     "png": 100,
+     "nome": "Thindle",
+     "citta": "Paws",
+     "prezzo": 15,
+     "fonte": "src/converse/B001_Thindle.u6s:148-149"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 102,
+     "nome": "Marissa",
+     "citta": "Paws",
+     "prezzo": 20,
+     "fonte": "src/converse/B003_Marissa.u6s:285-286"
+    }
+   ],
+   "guadagno": 5,
+   "stessa_citta": true,
+   "spoiler": 2
+  },
+  {
+   "id": "giro_190",
+   "obj": 190,
+   "nome": "balla di lana",
+   "compra": [
+    {
+     "png": 98,
+     "nome": "Aurendir",
+     "citta": "New Magincia",
+     "prezzo": 5,
+     "fonte": "src/converse/A098_Aurendir.u6s:152-153"
+    },
+    {
+     "png": 105,
+     "nome": "Dorin",
+     "citta": "Paws",
+     "prezzo": 5,
+     "fonte": "src/converse/B006_Dorin.u6s:137-138"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 95,
+     "nome": "Charlotte",
+     "citta": "New Magincia",
+     "prezzo": 10,
+     "fonte": "mod/converse/A095_Charlotte.u6s:209-210"
+    },
+    {
+     "png": 103,
+     "nome": "Arbeth",
+     "citta": "Paws",
+     "prezzo": 10,
+     "fonte": "mod/converse/B004_Arbeth.u6s:347-348"
+    },
+    {
+     "png": 20,
+     "nome": "Fyodor",
+     "citta": "Britain",
+     "prezzo": 8,
+     "fonte": "src/converse/A020_Fyodor.u6s:284-285"
+    }
+   ],
+   "guadagno": 5,
+   "stessa_citta": true,
+   "spoiler": 2
+  },
+  {
+   "id": "giro_225",
+   "obj": 225,
+   "nome": "rocchetto di filo",
+   "compra": [
+    {
+     "png": 103,
+     "nome": "Arbeth",
+     "citta": "Paws",
+     "prezzo": 3,
+     "fonte": "mod/converse/B004_Arbeth.u6s:246-247"
+    },
+    {
+     "png": 20,
+     "nome": "Fyodor",
+     "citta": "Britain",
+     "prezzo": 5,
+     "fonte": "src/converse/A020_Fyodor.u6s:170-171"
+    }
+   ],
+   "rivende": [
+    {
+     "png": 55,
+     "nome": "Le'nard",
+     "citta": "Yew",
+     "prezzo": 8,
+     "fonte": "src/converse/A055_Le_nard.u6s:200-201"
+    },
+    {
+     "png": 100,
+     "nome": "Thindle",
+     "citta": "Paws",
+     "prezzo": 6,
+     "fonte": "src/converse/B001_Thindle.u6s:243-244"
+    }
+   ],
+   "guadagno": 5,
+   "stessa_citta": true,
+   "spoiler": 2
+  }
+ ],
+ "difetti": [
+  {
+   "id": "resurrezione_gratis",
+   "testo": "Nell'originale i sei guaritori resuscitavano gratis chi portava il corpo con 400 monete addosso (350 da Stephanie): pagavano solo i poveri, con la colletta.",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    26,
+    37,
+    65,
+    81,
+    87,
+    148
+   ],
+   "fonte": "src/converse/A026_Tiberius.u6s:321-325,386-394",
+   "spoiler": 2,
+   "impronta": "e24012f2647b"
+  },
+  {
+   "id": "charlotte_lana",
+   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «non vedo lana».",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    95
+   ],
+   "fonte": "src/converse/A095_Charlotte.u6s:132-152",
+   "spoiler": 2,
+   "impronta": "af9375d6cca0"
+  },
+  {
+   "id": "arturos_mappa",
+   "testo": "Arturos prende l'oro del pezzo di mappa prima di guardare se lo si può portare: se no si tiene mappa e monete. È nel suo carattere, e resta.",
+   "stato": "originale, voluto",
+   "png": [
+    138
+   ],
+   "fonte": "src/converse/B039_Arturos.u6s:256-263",
+   "spoiler": 2,
+   "impronta": "eac6eaef4159"
+  },
+  {
+   "id": "elad_mantra",
+   "testo": "Elad paga le 5 monete anche per un mantra sbagliato (togliendo 5 di karma).",
+   "stato": "originale, forse voluto",
+   "png": [
+    112
+   ],
+   "fonte": "src/converse/B013_Elad.u6s:156-167",
+   "spoiler": 2,
+   "impronta": "cd0585e25bba"
+  },
+  {
+   "id": "arbeth_offerta",
+   "testo": "Arbeth offre 6 monete per la lana e ne paga 10: il testo italiano dice 10.",
+   "stato": "allineato nella traduzione",
+   "png": [
+    103
+   ],
+   "fonte": "mod/converse/B004_Arbeth.u6s:335-348",
+   "spoiler": 2,
+   "impronta": "85151525caf1"
+  },
+  {
+   "id": "fentrissa_colletta",
+   "testo": "Nell'originale, se la colletta per un atto non bastava, Fentrissa rendeva l'oro a tutti tranne all'ultimo della compagnia, che perdeva le sue monete.",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    121
+   ],
+   "fonte": "src/converse/B022_Fentrissa.u6s:182-222",
+   "spoiler": 2,
+   "impronta": "d3ead713e0c0"
+  }
+ ],
+ "assenti": [
+  {
+   "cosa": "addestratori",
+   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari delle virtù e Loubet, gratis.",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6; src/converse/B093_Honesty.u6s:111-113; src/converse/B059_Loubet.u6s:39",
+   "spoiler": 0
+  },
+  {
+   "cosa": "traghetti",
+   "testo": "Nessun dialogo prende oro per un passaggio: per andare per mare si comprano gli atti delle navi.",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 0
+  },
+  {
+   "cosa": "prezzi legati al karma",
+   "testo": "Nessun prezzo dipende dal karma: conta solo per le cure gratis. Cinque guaritori su sette (Tiberius, Tara, Tobatha, Stephanie, Sasha) curano e tolgono il veleno gratis a chi ha addosso meno del prezzo (le sue monete: l'oro del resto della compagnia non conta), se il karma è almeno 40; Dargoth e Dezana no: «Per guarirvi devo essere pagato.»",
+   "fonte": "mod/converse/A026_Tiberius.u6s:190,200,208-217,313,323,331-340; mod/converse/A037_Dargoth.u6s:168-180; mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 0
+  },
+  {
+   "cosa": "Aiuto e Armageddon",
+   "testo": "Nessun mago vende Aiuto né Armageddon (Armageddon lo dà un fuoco fatuo).",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 2,
+   "scopre": "fuochi_fatui/campione"
+  }
+ ]
+}

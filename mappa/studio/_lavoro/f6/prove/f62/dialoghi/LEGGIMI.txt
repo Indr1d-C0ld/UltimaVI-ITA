@@ -1,0 +1,63 @@
+F6.2, dialoghi del lotto R1 («Il mondo si accorge di te»: le imprese), 9 ottobre 2026, notte.
+Materiale privato come il resto di prove/ (listati, schermate e salvataggi con testo di Origin tradotto).
+Progetto: mappa/studio/PROGETTO_F6.md par. 3.3, roadmap F6.2, D12-D19 tutte (a), par. 8.1.
+
+Che cosa e' stato fatto
+  19 reazioni (le 17 del lotto R1 e le facoltative R14 di Boskin e R32 di Gertan, D12 a) innestate sui listati di
+  oggi: 14 listati in mod/converse (A005, A006, A007, A033, A039, A044, A059, A060, A066, A089, A094, B025 nuovi, presi
+  da src/converse; A015 Anya della F6.1 e A025 Cullen della F5.7 ripresi da f6/prima_f62/mod/converse). Ognuno ha in
+  testa il commento F6.2. Le battute sono quelle corrette dalla revisione (par. 3.3, tabella; inglesi da
+  f6/critica_fedelta.md). 22 voci nuove in traduzione/dialoghi.po (19 reazioni e 3 risposte di Aganar).
+  Elenco definitivo, per il sito e per i collaudi: elenco.json.
+
+Scelte da sapere
+  - R01 in due IF: le rune possedute (anche 243 e 246 nella compagnia) o in custodia (bit 6 di Ariana, che comprende
+    il bit 2 della F6.1; bit 6 di Selganor; bit 4 di Whitsaber). Intera l'espressione avrebbe 65 elementi e Origin
+    non ne usa mai piu' di 47 (Homer, B017:8): il primo IF (le cinque rune senza custodia, negato, piu' il bit «gia'
+    detto») salta a L901, il secondo ha le tre con la custodia. Provata nei mondi dell'interprete vera e falsa per ogni runa.
+  - Aganar (D18 a): dopo R31 (bit 1) «runa», «penumbra» e «beyvin» rispondono al passato, perche' non parli di
+    Beyvin come di un vivo subito dopo averlo pianto. Non sono reazioni (niente bit nuovi, niente parole nuove).
+  - R14 di Boskin in romanesco leggero, come tutta la sua traduzione («Dovete tirarmi @fuori de qua»):
+    «E mo', pe' tirarmi fuori de qua...» al posto di «E adesso, per farmi uscire di qui...».
+  - Aganar al ritorno, Lenora e Conor al primo incontro e Gwenno nella compagnia salutano con una domanda e la
+    reazione viene dopo (reazioni.md par. 4.1 li mette nel caso «dopo il saluto»; D17 nomina solo Lord British,
+    Anya e Mariah). Con R31, R12 e R17 la battuta comincia con l'Avatar che mostra la runa, quindi risponde alla
+    domanda; l'ultima riga prima di «dite:» non e' mai una domanda.
+
+Strumenti (si rilanciano da qui)
+  reazioni_f62.py   genera i listati (base: f6/prima_f62/mod/converse o src/converse; controlla le righe attese),
+                    il commento in testa e elenco.json; --scrivi scrive in mod/converse, --elenco solo l'elenco
+  po_f62.py         le voci della F6.2 in dialoghi.po, come po_f61.py (extract solo per dialoghi.po); --progetto
+                    scrive solo se il confronto e' pulito; una voce della F6.2 ritoccata in reazioni_f62.py si
+                    aggiorna, una di prima della F6.2 no
+  bit_f62.py        i bit del lotto su tutti i listati, i JSON del sito, il Lua e il C++ (bit_prima.txt: tutti
+                    liberi prima di scrivere; bit_dopo.txt: usati solo dai listati del lotto e dai traguardi nuovi
+                    che il SITO ha messo in catalogo.json)
+  interp_f62.sh     i percorsi con tools/u6interp.py (interp/percorsi.txt) e i rapporti completi (interp/*.txt)
+  svm.sh, svm_pagine.sh   ScummVM (copia di f6/prove/f61/col-scummvm/svm.sh, display :71, build di prova in scratch)
+                    e le pergamene di una conversazione in fila
+  scenari/          i salvataggi di prova per banco.py (f62_corte, f62_lb_prima, f62_lb_chiave, f62_soglie_29/30/50,
+                    f62_citta_a, f62_citta_b); in piu' anya_runa_permesso e anya_runa_mentendo del banco
+
+Prove (esiti in schermate/scummvm)
+  Interprete: ogni reazione esce la prima volta e non la seconda; una per conversazione con la priorita' giusta
+  (Lord British R01 > R02 > R03, Geoffrey R04 > R05 > R06); condizione falsa = niente; bit del karma che resta a 49 e
+  29 e si spegne a 50 e 30; Nystul ogni volta; Anya dopo i grazie e la torta di Matt; la chiave smarrita e la prima visita senza reazioni. Nessun karma, nessun oggetto, nessuna riga rotta.
+  ScummVM (copia del binario di scummvm-it, slot «Salvataggio Originale», Xvfb :71): f62_corte (R01, R02, R03,
+  niente; R04, R05, R06, frase di sempre; R07 due volte), f62_citta_a (R31 dalla borsa, «beyvin»
+  al passato, R12, R14 nella versione romanesca, R13, R15, R16), f62_citta_b (R17, R32, R11, R08 con la lingua
+  gargoyle copiata da 0x1c4f), anya_runa_mentendo (R10, poi niente).
+  Build: build --out uguale alla build vera rifatta alla fine (SAVEGAME e CONFIG.U6 identici); Lord British 8442
+  byte (era 7837), nessun dialogo oltre 9700; qa.py 0 errori e gli stessi 13 avvisi; roundtrip 200/200;
+  reloc_test 400/400; test_build TUTTO OK; test_u6interp 69/69; genera_album in una copia: album identico a quello
+  del sito.
+
+Correzione del collaudo (9/10/2026, mattina; dettagli e prove in ../fix-dialoghi/LEGGIMI.txt)
+  Dopo R12, R13, R14 e R17 la risposta a «runa» (Nomaan anche «tana») diceva la runa ancora perduta. Come per Aganar
+  (D18 a, allargata): una variante dietro il bit «gia' detto» davanti al TEXT originale, niente parole nuove, karma o
+  oggetti. In reazioni_f62.py la tabella DOPO comprende ora le tre di Aganar e le cinque nuove (Nomaan «rune» e «hole»,
+  Lenora, Boskin, Marney «rune»); una riga di commento sopra ciascuna nei quattro listati (non in testa, per non
+  spostare le righe citate dal sito). elenco.json: aganar_dopo_R31 -> dopo_la_reazione (8 voci). dialoghi.po: 5 voci
+  in piu' (27 della F6.2). Provata con l'interprete e in ScummVM; build
+  vera rifatta (SAVEGAME e CONFIG.U6 identici). I rapporti in interp/ qui accanto sono di prima della correzione
+  (righe dei quattro listati spostate): quelli nuovi in ../fix-dialoghi/interp.

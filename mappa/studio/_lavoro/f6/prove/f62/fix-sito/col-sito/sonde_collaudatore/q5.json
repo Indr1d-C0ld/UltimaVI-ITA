@@ -1,0 +1,4 @@
+[
+ {"spoiler": 1, "url": "/index.php", "pausa": 3,
+  "js": "new Promise(function(ok){var c=document.getElementById('strato-via');c.click();setTimeout(function(){var m=[].map.call(document.querySelectorAll('.segno-evento-via'),function(x){return x.title+' | '+x.innerHTML.slice(0,160);});var s=document.querySelectorAll('.leaflet-marker-icon.segno-evento-via');var out={marcatori:m};var k=0;function prossimo(){if(k>=s.length){ok(out);return;}s[k].click();setTimeout(function(){var p=document.querySelector('.leaflet-popup-content');out['popup'+k]=p?p.innerText:null;k++;prossimo();},800);}prossimo();},6000);})", "foto": "mappa_via.png", "tempo": 40}
+]

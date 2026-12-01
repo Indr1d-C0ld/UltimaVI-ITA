@@ -1,0 +1,92 @@
+; Aganar - CONVERSE.A elemento 39, NPC 39
+    SIDENT 39 "Aganar"
+    SLOOK "a gentleman with an air of leadership about him."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Good $T, Avatar. Is there ought else I can aid thee with?\""
+    ELSE
+    TEXT "\"Thou art the Avatar! I saw thy portrait in Lord British's castle.\""
+    WAIT
+    TEXT "\n\n\"If there be any assistance I can offer, thou needst but ask it.\""
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    IF d3:242 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHis eyes fall upon the Rune of Honesty, and for a long moment he says nothing.*\n\n\"I gave that stone into Beyvin's keeping. He would never have parted with it while he lived.\"*\n\n\"So he is gone, and I never knew. Rest well, old friend. Keep it safe, Avatar: 'tis what he would have wanted.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Lord Aganar of @Moonglow.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I keep things running smoothly here. 'Tis not difficult in a town of such @honesty.\""
+    JUMP L000
+    KEYWORDS "moon"
+    ANSWER
+    TEXT "\"Verily, 'tis a fine town. Hast thou ever thought of moving here?\" "
+    JUMP L001
+    KEYWORDS "fish"
+    ANSWER
+    TEXT "\"Aye, indeed.\""
+    JUMP L000
+    KEYWORDS "blue,bott,merr"
+    ANSWER
+    TEXT "\"Thou wilt see much drinking at the Blue Bottle Tavern, and singing, and revelry, and telling of tales.\"\n*\n\"But mostly @drinking.\""
+    JUMP L000
+    KEYWORDS "drin,sing,reve,tell,tale,tave"
+    ANSWER
+    TEXT "\"If thou art curious, why not go pay a visit?\"\n*\n\"Thou cannot miss it - 'tis the biggest building in town.\""
+    JUMP L000
+    KEYWORDS "hone"
+    ANSWER
+    TEXT "\"Honesty is the virtue we prize most highly here in Moonglow.\""
+    WAIT
+    TEXT "\n\n\"We are closest to the @Shrine of Honesty, and indeed, the @Rune of Honesty was entrusted into my care some years ago.\""
+    JUMP L000
+    KEYWORDS "shri"
+    ANSWER
+    TEXT "\"'Tis north of here, on Dagger Isle.\""
+    JUMP L000
+    KEYWORDS "dagg,isle"
+    ANSWER
+    TEXT "\"Aye, just a ways to the north.\""
+    JUMP L000
+    KEYWORDS "rune,care"
+    ANSWER
+    TEXT "\"I had it once, but I entrusted it to @Beyvin's care, as he is the most honest man I know.\"\n*\n\"He lives with @Penumbra.\""
+    JUMP L000
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"Penumbra might be able to help you with that.\""
+    JUMP L000
+    KEYWORDS "penu"
+    ANSWER
+    TEXT "\"I can't imagine what Beyvin sees in her!\""
+    JUMP L000
+    KEYWORDS "beyv"
+    ANSWER
+    TEXT "\"Haven't seen him around lately. Penumbra should be able to tell you where to find him.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Until next we meet, then.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Well you might ask...\""
+    ENDANSWER
+    JUMP L000
+L001:
+    ASKC "yn"
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Thou wouldst not regret it.\"\n*\n\"There's good @fishing off our shores, and plenty of merriment to be found over at the Blue @Bottle.\""
+    ENDANSWER
+    JUMP L000

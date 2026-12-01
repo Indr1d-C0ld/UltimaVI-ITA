@@ -1,0 +1,38 @@
+--- copia intatta: esce con 0
+controllo: tutto torna (83 botteghe, 450 voci, 240 s)
+ 
+--- copia ritoccata: esce con 1
+listato che ora muove oro: A012_Nan
+listato cambiato: A026_Tiberius (mod/converse/A026_Tiberius.u6s)
+listato cambiato: A071_James (src/converse/A071_James.u6s)
+listato cambiato: B011_Dr__Cat (src/converse/B011_Dr__Cat.u6s)
+listato cambiato: B036_Kador (src/converse/B036_Kador.u6s)
+listato che non muove piu' oro: A023_Rufus
+correzione: B011_Dr__Cat, voce 1: le righe di src/converse/B011_Dr__Cat.u6s:583-620 sono cambiate: rileggere la correzione, poi --impronte
+correzione: B036_Kador, voce 1: le righe di src/converse/B036_Kador.u6s:85-108 sono cambiate: rileggere la correzione, poi --impronte
++ bottega nuova A012_Nan (Nan)
+- bottega A023_Rufus non c'e' piu'
+~ A026_Tiberius: impronta "faf3b1a28b62" -> "3da098da3bbb"
+- A026_Tiberius: {"fonte": "mod/converse/A026_Tiberius.u6s:194", "gratis_se": {"karma_min": 40, "oro": 0, "testo": "gratis a chi non ha monete, se il karma è almeno 40"}, "paga": "membro", "prezzo": 30, "servizio": "cura", "tipo": "servi
++ A026_Tiberius: {"fonte": "mod/converse/A026_Tiberius.u6s:194", "gratis_se": {"karma_min": 50, "oro": 0, "testo": "gratis a chi non ha monete, se il karma è almeno 50"}, "paga": "membro", "prezzo": 30, "servizio": "cura", "tipo": "servi
+~ A071_James: impronta "a7c4b58ebb27" -> "99e4d45f9453"
+- A071_James: {"fonte": "src/converse/A071_James.u6s:324-325", "nome": "mazza", "obj": 39, "paga": "membro", "prezzo": 35, "tipo": "vende"}
+- A071_James: {"fonte": "src/converse/A071_James.u6s:224-225", "nome": "mazza", "porta": [{"nome": "mazza", "obj": 39, "qta": 1}], "prezzo": 17, "tipo": "compra"}
++ A071_James: {"fonte": "src/converse/A071_James.u6s:324-325", "nome": "mazza", "obj": 39, "paga": "membro", "prezzo": 36, "tipo": "vende"}
++ A071_James: {"fonte": "src/converse/A071_James.u6s:224-225", "nome": "mazza", "porta": [{"nome": "mazza", "obj": 39, "qta": 1}], "prezzo": 18, "tipo": "compra"}
+~ B011_Dr__Cat: impronta "c4432cd389ab" -> "e2fe33d3df3c"
+~ B036_Kador: impronta "bbedc995d584" -> "3a9450edb01f"
+controllo: ci sono differenze (83 botteghe, 450 voci, 45 s)
+
+1 James: listato cambiato                        segnalato
+1 James: mazza 36                                segnalato
+1 James: ricompra 18                             segnalato
+2 Tiberius: listato cambiato                     segnalato
+2 Tiberius: karma_min 50                         segnalato
+3 Dr Cat: listato cambiato                       segnalato
+3 Dr Cat: correzione del libro da rileggere      segnalato
+4 Kador: listato cambiato                        segnalato
+4 Kador: correzione da rileggere                 segnalato
+5 Rufus: non muove piu' oro                      segnalato
+6 Nan: ora muove oro                             segnalato
+PROVA RIUSCITA

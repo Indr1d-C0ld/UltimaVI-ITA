@@ -1,0 +1,522 @@
+; Lord British - CONVERSE.A elemento 5, NPC 5
+    SIDENT 5 "Lord British"
+    SLOOK "the noble ruler of Britannia.\n*"
+    SCONVERSE
+    SETF d3:235 EVAL 0 EVAL
+    IF d3:235 d3:7 FLAG EVAL
+    JUMP L007
+    ENDIF
+    TEXT "\"$P! 'Tis good to see thee again. Much hath happened since thou last departed our realm.\""
+    WAIT
+    DECL 7 VAR
+    ASSIGN d3:0 EVAL
+    DECL 8 VAR
+    ASSIGN d3:0 EVAL
+    DECL 9 VAR
+    ASSIGN d3:0 EVAL
+    TEXT "\n\n\"But I must make sure 'tis truly thee.\"*\n\n\"Only the true Avatar would know what was contained in the Compendium I sent.\"*\n\n"
+L000:
+    IF 7 VAR d3:0 GT EVAL
+    JUMP L001
+    ENDIF
+    DECL 7 VAR
+    ASSIGN d3:1 d3:10 RAND EVAL
+    DECL 6 VAR
+    ASSIGN 7 VAR EVAL
+    JUMP L015
+L001:
+    IF 8 VAR d3:0 GT EVAL
+    JUMP L003
+    ENDIF
+L002:
+    DECL 8 VAR
+    ASSIGN d3:1 d3:10 RAND EVAL
+    IF 8 VAR 7 VAR EQ EVAL
+    JUMP L002
+    ENDIF
+    DECL 6 VAR
+    ASSIGN 8 VAR EVAL
+    JUMP L015
+L003:
+    IF 9 VAR d3:0 GT EVAL
+    JUMP L005
+    ENDIF
+L004:
+    DECL 9 VAR
+    ASSIGN d3:1 d3:10 RAND EVAL
+    DECL 6 VAR
+    ASSIGN 9 VAR EVAL
+    IF 9 VAR 7 VAR EQ EVAL
+    JUMP L004
+    ENDIF
+    IF 9 VAR 8 VAR EQ EVAL
+    JUMP L004
+    ENDIF
+    JUMP L015
+L005:
+    TEXT "\n\"Ah, 'tis thee indeed, $P. Take this key.\"\n*\n\"It will unlock the gatehouse by the southern entrance to the castle.\"\n*\n\"Then you can use the lever inside to raise the portcullis, and the crank will lower the drawbridge.\"\n*\n\"The same key will also let you into the sewers under the castle.\"*"
+    NEW d3:1 EVAL d3:64 EVAL d3:1 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    TEXT "\n\n\"Now let me tell thee what hath transpired since thy last visit.\""
+    WAIT
+    TEXT "\n\n"
+L006:
+    TEXT "\"The vast underworld from which thou didst rescue me hath collapsed.\""
+    WAIT
+    TEXT "\n\n\"Yet still there are forces of evil abroad in the land.\""
+    WAIT
+    TEXT "\n\n\"Britannia is under attack by gargoyles such as those thou just fought.\""
+    WAIT
+    TEXT "\n\n\"They have been coming up through the dungeons.\""
+    WAIT
+    TEXT "\n\n\"Thus far they have mainly been attacking the @shrines of the eight @virtues.\""
+    WAIT
+    TEXT "\n\n\"When the Shrine of Compassion didst fall, Sir @Geoffrey sent a party to free it.\""
+    WAIT
+    TEXT "\n\n\"Do thou ask him of this mission. Perhaps thou canst prove of some assistance.\""
+    WAIT
+    TEXT "\n\n\"Whilst thou art here, I have a room in the castle set aside for thy personal use.\""
+    WAIT
+    TEXT "\n\n\"'Tis in the west wing of the castle, just south of mine own chambers.\""
+    WAIT
+    TEXT "\n\n\"I have had my servants place some equipment there, in case thou shouldst have need of it.\""
+    WAIT
+    TEXT "\n\n\"Of course, thou mayst feel free to borrow anything in my castle, if thou shouldst need it.\""
+    WAIT
+    TEXT "\n\n\"Lastly, any time thou dost need @healing, do thou but ask me.\""
+    WAIT
+    TEXT "\n\n\"If thou doth wish me to @repeat all this later, thou need but ask.\""
+    JUMP L009
+L007:
+    IF d3:64 d3:1 OBJINPARTY d4:32769 NE EVAL
+    JUMP L008
+    ENDIF
+    TEXT "\"I see thou hath misplaced thy key to the castle.\"\n*\n\"Here is another.\""
+    NEW d3:1 EVAL d3:64 EVAL d3:1 EVAL d3:1 EVAL
+    JUMP L009
+L008:
+    IF 20 VAR d3:40 GE EVAL
+    CLEARF d3:235 EVAL d3:3 EVAL
+    ENDIF
+    IF d3:242 d3:0 OBJINPARTY d4:32769 NE d3:13 d3:6 FLAG LAND d3:244 d3:0 OBJINPARTY d4:32769 NE LAND d3:245 d3:0 OBJINPARTY d4:32769 NE LAND d3:64 d3:6 FLAG LAND d3:247 d3:0 OBJINPARTY d4:32769 NE d3:76 d3:4 FLAG LOR LAND d3:248 d3:0 OBJINPARTY d4:32769 NE LAND d3:249 d3:0 OBJINPARTY d4:32769 NE LAND d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"All eight runes of virtue, found again! Not since thy first quest have they answered to a single hand. Britannia hath not forgotten.\"*\n\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L900
+    ENDIF
+    IF 21 VAR d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe.\"*\n\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L900
+    ENDIF
+    IF 20 VAR d3:40 LT d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt.\"*\n\n"
+    SETF d3:235 EVAL d3:3 EVAL
+    ENDIF
+L900:
+    TEXT "\"Good $T, $P. What wouldst thou speak of?\""
+L009:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Lord British, as thou knowest well.\""
+    JUMP L009
+    KEYWORDS "rep"
+    ANSWER
+    JUMP L006
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Thanks to thee, I sit once more upon the throne of Britannia.\""
+    WAIT
+    TEXT "\n\n\"Though 'tis a heavy burden in such @troubled times as these.\""
+    JUMP L009
+    KEYWORDS "heav,burd,trou,time"
+    ANSWER
+    TEXT "\"The @gargoyles art indeed the greatest threat our realm has ever known.\""
+    WAIT
+    TEXT "\n\n\"We are fortunate indeed that fate hath brought thee here in our hour of need.\""
+    JUMP L009
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"Perhaps thou canst drive these vile creatures back into the bowels of the earth from whence they came.\""
+    WAIT
+    TEXT "\n\n\"All our efforts thus far have availed us naught.\""
+    JUMP L009
+    KEYWORDS "shri"
+    ANSWER
+    TEXT "\"By now the gargoyles may have captured them all.\""
+    WAIT
+    TEXT "\n\n\"Thou must hurry if thou wouldst foil their evil schemes...\""
+    JUMP L009
+    KEYWORDS "virt"
+    ANSWER
+    TEXT "\"Stay strong in thy commitment to the eight virtues.\""
+    WAIT
+    TEXT "\n\n\"It is our belief in them that sets us apart from the cruel invaders who would destroy all that we hold dear.\""
+    JUMP L009
+    KEYWORDS "geof"
+    ANSWER
+    TEXT "\"He is the Captain of the Guard.\""
+    JUMP L009
+    KEYWORDS "moon,gate,ston,blac,orb"
+    ANSWER
+    TEXT "You show Lord British the black stone."
+    WAIT
+    TEXT "\n\n\"Hmmmm... I have such a stone, as thou may recall.\""
+    WAIT
+    TEXT "\n\n\"I did not know that there were more such orbs.\""
+    WAIT
+    TEXT "\n\n\"'Twill serve thee well in thy travels if thou dost learn to master its powers.\""
+    WAIT
+    TEXT "\n\n\"To open a gate, use the stone, and carefully position it a few feet from thee.\""
+    WAIT
+    TEXT "\n\n\"Thou wilt discover that the placement is the key.\""
+    WAIT
+    TEXT "\n\n\"In the proper positions, "
+    WAIT
+    TEXT "the stone canst conjure gates to take thee to numerous destinations.\""
+    SETF d3:235 EVAL d3:5 EVAL
+    JUMP L009
+    KEYWORDS "mant,rune"
+    ANSWER
+    TEXT "\"Ask the leaders of each town to tell thee of that. "
+    JUMP L009
+    KEYWORDS "comp"
+    ANSWER
+    TEXT "\"Do thou ask @Tholden.\""
+    JUMP L009
+    KEYWORDS "thol"
+    ANSWER
+    TEXT "\"He is my @chancellor.\""
+    JUMP L009
+    KEYWORDS "chan"
+    ANSWER
+    TEXT "\"Aye, Tholden is my chancellor.\""
+    JUMP L009
+    KEYWORDS "mous,sher"
+    ANSWER
+    IF d3:9 INPARTY EVAL
+    TEXT "\"Please take good care of my little friend.\""
+    JUMP L009
+    ENDIF
+    TEXT "\"Ah, thou hast heard of my little friend?\""
+    WAIT
+    TEXT "\n\n\"Her name is Sherry, and I'm quite proud of her.\""
+    WAIT
+    TEXT "\n\n\"I'm certain she is the only talking mouse in all of Britannia.\""
+    WAIT
+    TEXT "\n\n\"Thou art welcome to see her, if thou dost wish.\""
+    WAIT
+    TEXT "\n\n\"Thou canst find her wandering throughout the castle.\""
+    WAIT
+    TEXT "\n\n\"She comes by my room every night, so I can tell her @stories.\""
+    JUMP L009
+    KEYWORDS "wiza,oz,book"
+    ANSWER
+    TEXT "\"I collect rare books.\""
+    WAIT
+    TEXT "\n\n\"There's one in particular I've been hunting for many years.\""
+    WAIT
+    TEXT "\n\n\"It's called 'The Wizard of Oz.' Ever heard of it?\" "
+    JUMP L010
+    KEYWORDS "bedt,stor"
+    ANSWER
+    TEXT "\"My favorite story is '@Hubert the Lion.'\""
+    JUMP L009
+    KEYWORDS "favo,hube,lion"
+    ANSWER
+    TEXT "\"I've known it by heart, ever since I heard it as a child.\""
+    WAIT
+    TEXT "\n\n\"Hubert the Lion was haughty and vain, and especially proud of his elegant mane.\""
+    WAIT
+    TEXT "\n\n\"But conceit of this sort is not proper at all, and Hubert the Lion was due for a fall.\""
+    JUMP L009
+    KEYWORDS "mr,nose"
+    ANSWER
+    JUMP L012
+    KEYWORDS "heal"
+    ANSWER
+    JUMP L013
+    KEYWORDS "than"
+    ANSWER
+    TEXT "\"'Tis I who should thank thee, Avatar, for all thou hast done for Britannia.\""
+    JUMP L009
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"May fortune favor thee.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I cannot help thee with that.\""
+    ENDANSWER
+    JUMP L009
+L010:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+L011:
+    TEXT "\"Well, if thou dost run across it in thy travels, "
+    WAIT
+    TEXT "I would greatly appreciate if thou couldst bring it here.\""
+    WAIT
+    TEXT "\n\n\"I hath promised a great reward to whosoever shalt bring me a copy.\""
+    JUMP L009
+    KEYWORDS "y"
+    ANSWER
+    IF d3:151 d3:75 OBJINPARTY d4:32769 EQ EVAL
+    JUMP L011
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:1 CANCARRY d3:77 d3:1 WEIGHT DIV EVAL
+    IF 0 VAR d3:20 GT EVAL
+    DECL 0 VAR
+    ASSIGN d3:20 EVAL
+    ENDIF
+    IF 0 VAR d3:5 LT EVAL
+    TEXT "\"Thou art carrying too much for me to reward thee properly...\""
+    WAIT
+    TEXT "\n\n\"Bring the book back later, when thou art less burdened.\""
+    JUMP L009
+    ENDIF
+    TEXT "\"Thou hath found a copy!\""
+    WAIT
+    TEXT "\n\"Long hath I anticipated this moment...\""
+    WAIT
+    TEXT "\n\n\"Not since my childhood have I read this wondrous story.\""
+    WAIT
+    TEXT "\n\nGingerly, he takes the tome. \"Here is your reward.\" He gives you some glowing gems."
+    DELETE d3:151 d3:75 OBJINPARTY EVAL d3:151 EVAL d3:75 EVAL d3:1 EVAL
+    NEW d3:1 EVAL d3:77 EVAL d3:0 EVAL 0 VAR EVAL
+    JUMP L009
+    ENDANSWER
+L012:
+    TEXT "\"Who told thee of that nickname!?\"\n"
+    ASK
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Well, I'd rather thou didst not call me that.\""
+    JUMP L009
+    ENDANSWER
+L013:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+L014:
+    DECL 2 VAR
+    ASSIGN 0 VAR d3:0 NPC EVAL
+    IF 2 VAR WOUNDED EVAL
+    HEAL 2 VAR EVAL
+    ENDIF
+    IF 2 VAR POISONED EVAL
+    CURE 2 VAR EVAL
+    ENDIF
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L014
+    ENDIF
+    TEXT "Lord British waves his hand, and your whole party is healed!"
+    JUMP L009
+L015:
+    IF 6 VAR d3:1 EQ EVAL
+    JUMP L016
+    ENDIF
+    IF 6 VAR d3:2 EQ EVAL
+    JUMP L018
+    ENDIF
+    IF 6 VAR d3:3 EQ EVAL
+    JUMP L020
+    ENDIF
+    IF 6 VAR d3:4 EQ EVAL
+    JUMP L022
+    ENDIF
+    IF 6 VAR d3:5 EQ EVAL
+    JUMP L024
+    ENDIF
+    IF 6 VAR d3:6 EQ EVAL
+    JUMP L026
+    ENDIF
+    IF 6 VAR d3:7 EQ EVAL
+    JUMP L028
+    ENDIF
+    IF 6 VAR d3:8 EQ EVAL
+    JUMP L030
+    ENDIF
+    IF 6 VAR d3:9 EQ EVAL
+    JUMP L032
+    ENDIF
+    IF 6 VAR d3:10 EQ EVAL
+    JUMP L034
+    ENDIF
+L016:
+    TEXT "\"What doth trolls lack?\""
+L017:
+    TEXT "\n"
+    ASK
+    KEYWORDS "end"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L017
+    ENDANSWER
+L018:
+    TEXT "\"What part of the tangle vine doth put one to sleep?\""
+L019:
+    TEXT "\n"
+    ASK
+    KEYWORDS "cent,pod,frag"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L019
+    ENDANSWER
+L020:
+    TEXT "\"How wert the headlesses produced?\""
+L021:
+    TEXT "\n"
+    ASK
+    KEYWORDS "wiza,expe"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L021
+    ENDANSWER
+L022:
+    TEXT "\"What valued item canst one find near the spawning grounds of Hydras?\""
+L023:
+    TEXT "\n"
+    ASK
+    KEYWORDS "nigh,mush"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L023
+    ENDANSWER
+L024:
+    TEXT "\"How canst one fend off rotworms?\""
+L025:
+    TEXT "\n"
+    ASK
+    KEYWORDS "torc,fire,flam,burn,pass"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L025
+    ENDANSWER
+L026:
+    TEXT "\"How doth sea serpents attack?\""
+L027:
+    TEXT "\n"
+    ASK
+    KEYWORDS "fire,ball,swip,tail"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L027
+    ENDANSWER
+L028:
+    TEXT "\"What creature art wisps oft mistaken for?\""
+L029:
+    TEXT "\n"
+    ASK
+    KEYWORDS "fire,fly"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L029
+    ENDANSWER
+L030:
+    TEXT "\"How doth giant squids crush their prey?\""
+L031:
+    TEXT "\n"
+    ASK
+    KEYWORDS "beak"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L031
+    ENDANSWER
+L032:
+    TEXT "\"Where hath images of the silver serpent been seen?\""
+L033:
+    TEXT "\n"
+    ASK
+    KEYWORDS "tomb,wall,anci,monu"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L033
+    ENDANSWER
+L034:
+    TEXT "\"What art reapers remnants of?\""
+L035:
+    TEXT "\n"
+    ASK
+    KEYWORDS "anci,ench,fore"
+    ANSWER
+    TEXT "\"Thou art correct.\"\n\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    JUMP L036
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Nay, 'tis not the correct answer. Consult thy Compendium.\""
+    JUMP L035
+    ENDANSWER
+L036:
+    TEXT "\"Find thy Compendium, then come speak with me again.\"\n"
+    BYE

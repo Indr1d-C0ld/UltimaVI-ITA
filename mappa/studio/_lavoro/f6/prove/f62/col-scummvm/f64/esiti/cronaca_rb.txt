@@ -1,0 +1,20 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba. (già compiuto prima del diario) [runa_onesta/chiave_cripta]
+     4 7-04-0161 12:00 quest      I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin. (già compiuto prima del diario) [fiori_per_beyvin/fiori]
+     5 7-04-0161 12:00 quest      Le due sorelle: Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella. (già compiuto prima del diario) [due_sorelle/karina]
+     6 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     7 7-04-0161 12:00 karma      Il tuo karma scende: Sentiero della Virtù. [None]
+     8 7-04-0161 12:00 incontro   Conosci Penumbra a Britain. [41]
+     9 7-04-0161 12:00 sessione   Chiudi il gioco dopo 6 min. [None]
+    10 7-04-0161 12:00 resoconto  Resoconto della sessione: 6 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    due_sorelle/karina [7-04-0161 12:00]
+    fiori_per_beyvin/fiori [7-04-0161 12:00]
+    runa_onesta/chiave_cripta [7-04-0161 12:00]
+  conteggi karma e oro:
+    karma dialogo 134 n=2 somma=-4.0

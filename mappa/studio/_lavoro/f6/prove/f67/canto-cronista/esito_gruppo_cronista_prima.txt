@@ -1,0 +1,107 @@
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 6 in poi è la partita 2 (1 evento, 0 passi e 0 traguardi).
+F6.7      canto_nel_dos                  NON TORNA  (9 controlli, 0.1 s)
+    NO  il file del canto c'e'
+    NO  la memoria sa la strofa del file
+    NO  due imprese: None
+    NO  la runa e il passo che la chiede non sono due imprese: None
+    NO  Ariana conosciuta e la promessa ad Ariana non sono due imprese
+    NO  al bivacco la riga «Al bivacco Iolo canta: «...»», rif 4: []
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 87, in canto_nel_dos
+            e.vero(m.get('cantata') == att['n'] and set(att['chiavi']) <= set(m.get('cantate', []))
+                                       ~~~^^^^^
+        TypeError: 'NoneType' object is not subscriptable
+        
+F6.7      canto_dal_motore               NON TORNA  (6 controlli, 0.1 s)
+    NO  Trinsic per la prima volta: una strofa
+    NO  la testata dice i minuti dell'impresa: 0 (atteso 78146520)
+    NO  il motore ha cantato: «Al bivacco Gwenno canta», rif 66: []
+    NO  il contatore che riparte e lo stesso numero negli stati dopo non la riscrivono: 0 (atteso 1)
+    NO  un cronista nuovo non riscrive la strofa gia' cantata: 0 (atteso 1)
+F6.7      canto_versione_letta           NON TORNA  (1 controlli, 0.0 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 176, in canto_versione_letta
+            n1 = int(file_canto(sito)[1][0].split()[1])
+                     ~~~~~~~~~~~~~~~~~~~^^^
+        TypeError: 'NoneType' object is not subscriptable
+        
+F6.7      canto_senza_bardo              NON TORNA  (4 controlli, 0.1 s)
+    NO  la strofa c'e' anche senza bardo
+    NO  la strofa aspetta
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 219, in canto_senza_bardo
+            att = next((v for v in c.mem['canto']['attesa'] if v['n'] == c.mem['canto'].get('attiva')), None)
+                                   ~~~~~^^^^^^^^^
+        KeyError: 'canto'
+        
+F6.7      canto_regole                   NON TORNA  (4 controlli, 0.1 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 266, in canto_regole
+            att = c.mem['canto']['attesa'][-1]
+                  ~~~~~^^^^^^^^^
+        KeyError: 'canto'
+        
+F6.7      canto_mai_due_volte            NON TORNA  (2 controlli, 0.1 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 325, in canto_mai_due_volte
+            att = c.mem['canto']['attesa'][-1]
+                  ~~~~~^^^^^^^^^
+        KeyError: 'canto'
+        
+F6.7      canto_battaglie                NON TORNA  (5 controlli, 0.1 s)
+    NO  tre scheletri: None
+    NO  un drago solo e' temibile: None
+    NO  due battaglie fanno una quartina che rima: []
+    NO  il drago resta davanti agli insetti: None
+F6.7      canto_file                     NON TORNA  (3 controlli, 0.0 s)
+    NO  nomi lunghi: il file del canto c'e'
+    NO  il nome lungo si spezza fra le parole, non si accorcia: []
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 420, in canto_file
+            ino = os.stat(p).st_ino, os.stat(p).st_mtime_ns
+                  ~~~~~~~^^^
+        FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/banco/banco_f67_81n6oftz/canto_file/privato/canto_bivacco.txt'
+        
+F6.7      canto_nel_diario_in_gioco      NON TORNA  (1 controlli, 0.0 s)
+    NO  il diario in gioco ha la riga del canto
+F6.7      canto_partite_divise           NON TORNA  (3 controlli, 1.2 s)
+    NO  il canto resta ad A: 0 (atteso 1)
+    NO  A' canta Paws, la sua impresa: []
+F6.7      canto_modelli                  NON TORNA  (1 controlli, 0.0 s)
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/canto-cronista/prova_gruppo.py", line 34, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 505, in canto_modelli
+            for tipo, lista in C.MODELLI_CANTO.items():
+                               ^^^^^^^^^^^^^^^
+        AttributeError: module 'cronista' has no attribute 'MODELLI_CANTO'
+        
+F6.7      canto_nel_diario_del_sito      OK  (4 controlli, 0.1 s)
+
+F6.7      1 prove su 12, 14 controlli su 43

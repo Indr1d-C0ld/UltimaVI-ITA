@@ -1,0 +1,675 @@
+mod       dos     n=1 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=1 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=1 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=1 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=1 chi=1 349 su 350                   ship ok   
+mod       dos     n=1 chi=1 350 esatti                   ship ok   
+mod       dos     n=1 chi=1 100 a testa                  ship ok   
+mod       dos     n=1 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=1 chi=1 basta con le borse           ship ok   
+mod       dos     n=1 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=1 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=2 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=2 chi=2 poco, l'ultimo con monete    ship ok   
+mod       dos     n=2 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=2 chi=2 F6.6 allungato               ship ok   
+mod       dos     n=2 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=2 chi=2 poco, oro nelle borse        ship ok   
+mod       dos     n=2 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=2 chi=2 nessuno ha monete            ship ok   
+mod       dos     n=2 chi=1 349 su 350                   ship ok   
+mod       dos     n=2 chi=2 349 su 350                   ship ok   
+mod       dos     n=2 chi=1 350 esatti                   ship ok   
+mod       dos     n=2 chi=2 350 esatti                   ship ok   
+mod       dos     n=2 chi=1 100 a testa                  ship ok   
+mod       dos     n=2 chi=2 100 a testa                  ship ok   
+mod       dos     n=2 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=2 chi=2 l'Avatar paga tutto          ship ok   
+mod       dos     n=2 chi=1 basta con le borse           ship ok   
+mod       dos     n=2 chi=2 basta con le borse           ship ok   
+mod       dos     n=2 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=2 chi=2 scialuppa, non basta         skif ok   
+mod       dos     n=2 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=2 chi=2 scialuppa, basta             skif ok   
+mod       dos     n=3 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=3 chi=3 poco, l'ultimo con monete    ship ok   
+mod       dos     n=3 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=3 chi=3 F6.6 allungato               ship ok   
+mod       dos     n=3 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=3 chi=3 poco, oro nelle borse        ship ok   
+mod       dos     n=3 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=3 chi=3 nessuno ha monete            ship ok   
+mod       dos     n=3 chi=1 349 su 350                   ship ok   
+mod       dos     n=3 chi=3 349 su 350                   ship ok   
+mod       dos     n=3 chi=1 350 esatti                   ship ok   
+mod       dos     n=3 chi=3 350 esatti                   ship ok   
+mod       dos     n=3 chi=1 100 a testa                  ship ok   
+mod       dos     n=3 chi=3 100 a testa                  ship ok   
+mod       dos     n=3 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=3 chi=3 l'Avatar paga tutto          ship ok   
+mod       dos     n=3 chi=1 basta con le borse           ship ok   
+mod       dos     n=3 chi=3 basta con le borse           ship ok   
+mod       dos     n=3 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=3 chi=3 scialuppa, non basta         skif ok   
+mod       dos     n=3 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=3 chi=3 scialuppa, basta             skif ok   
+mod       dos     n=4 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=4 chi=4 poco, l'ultimo con monete    ship ok   
+mod       dos     n=4 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=4 chi=4 F6.6 allungato               ship ok   
+mod       dos     n=4 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=4 chi=4 poco, oro nelle borse        ship ok   
+mod       dos     n=4 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=4 chi=4 nessuno ha monete            ship ok   
+mod       dos     n=4 chi=1 349 su 350                   ship ok   
+mod       dos     n=4 chi=4 349 su 350                   ship ok   
+mod       dos     n=4 chi=1 350 esatti                   ship ok   
+mod       dos     n=4 chi=4 350 esatti                   ship ok   
+mod       dos     n=4 chi=1 100 a testa                  ship ok   
+mod       dos     n=4 chi=4 100 a testa                  ship ok   
+mod       dos     n=4 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=4 chi=4 l'Avatar paga tutto          ship ok   
+mod       dos     n=4 chi=1 basta con le borse           ship ok   
+mod       dos     n=4 chi=4 basta con le borse           ship ok   
+mod       dos     n=4 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=4 chi=4 scialuppa, non basta         skif ok   
+mod       dos     n=4 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=4 chi=4 scialuppa, basta             skif ok   
+mod       dos     n=5 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=5 chi=5 poco, l'ultimo con monete    ship ok   
+mod       dos     n=5 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=5 chi=5 F6.6 allungato               ship ok   
+mod       dos     n=5 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=5 chi=5 poco, oro nelle borse        ship ok   
+mod       dos     n=5 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=5 chi=5 nessuno ha monete            ship ok   
+mod       dos     n=5 chi=1 349 su 350                   ship ok   
+mod       dos     n=5 chi=5 349 su 350                   ship ok   
+mod       dos     n=5 chi=1 350 esatti                   ship ok   
+mod       dos     n=5 chi=5 350 esatti                   ship ok   
+mod       dos     n=5 chi=1 100 a testa                  ship ok   
+mod       dos     n=5 chi=5 100 a testa                  ship ok   
+mod       dos     n=5 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=5 chi=5 l'Avatar paga tutto          ship ok   
+mod       dos     n=5 chi=1 basta con le borse           ship ok   
+mod       dos     n=5 chi=5 basta con le borse           ship ok   
+mod       dos     n=5 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=5 chi=5 scialuppa, non basta         skif ok   
+mod       dos     n=5 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=5 chi=5 scialuppa, basta             skif ok   
+mod       dos     n=6 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=6 chi=6 poco, l'ultimo con monete    ship ok   
+mod       dos     n=6 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=6 chi=6 F6.6 allungato               ship ok   
+mod       dos     n=6 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=6 chi=6 poco, oro nelle borse        ship ok   
+mod       dos     n=6 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=6 chi=6 nessuno ha monete            ship ok   
+mod       dos     n=6 chi=1 349 su 350                   ship ok   
+mod       dos     n=6 chi=6 349 su 350                   ship ok   
+mod       dos     n=6 chi=1 350 esatti                   ship ok   
+mod       dos     n=6 chi=6 350 esatti                   ship ok   
+mod       dos     n=6 chi=1 100 a testa                  ship ok   
+mod       dos     n=6 chi=6 100 a testa                  ship ok   
+mod       dos     n=6 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=6 chi=6 l'Avatar paga tutto          ship ok   
+mod       dos     n=6 chi=1 basta con le borse           ship ok   
+mod       dos     n=6 chi=6 basta con le borse           ship ok   
+mod       dos     n=6 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=6 chi=6 scialuppa, non basta         skif ok   
+mod       dos     n=6 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=6 chi=6 scialuppa, basta             skif ok   
+mod       dos     n=7 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=7 chi=7 poco, l'ultimo con monete    ship ok   
+mod       dos     n=7 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=7 chi=7 F6.6 allungato               ship ok   
+mod       dos     n=7 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=7 chi=7 poco, oro nelle borse        ship ok   
+mod       dos     n=7 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=7 chi=7 nessuno ha monete            ship ok   
+mod       dos     n=7 chi=1 349 su 350                   ship ok   
+mod       dos     n=7 chi=7 349 su 350                   ship ok   
+mod       dos     n=7 chi=1 350 esatti                   ship ok   
+mod       dos     n=7 chi=7 350 esatti                   ship ok   
+mod       dos     n=7 chi=1 100 a testa                  ship ok   
+mod       dos     n=7 chi=7 100 a testa                  ship ok   
+mod       dos     n=7 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=7 chi=7 l'Avatar paga tutto          ship ok   
+mod       dos     n=7 chi=1 basta con le borse           ship ok   
+mod       dos     n=7 chi=7 basta con le borse           ship ok   
+mod       dos     n=7 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=7 chi=7 scialuppa, non basta         skif ok   
+mod       dos     n=7 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=7 chi=7 scialuppa, basta             skif ok   
+mod       dos     n=8 chi=1 poco, l'ultimo con monete    ship ok   
+mod       dos     n=8 chi=8 poco, l'ultimo con monete    ship ok   
+mod       dos     n=8 chi=1 F6.6 allungato               ship ok   
+mod       dos     n=8 chi=8 F6.6 allungato               ship ok   
+mod       dos     n=8 chi=1 poco, oro nelle borse        ship ok   
+mod       dos     n=8 chi=8 poco, oro nelle borse        ship ok   
+mod       dos     n=8 chi=1 nessuno ha monete            ship ok   
+mod       dos     n=8 chi=8 nessuno ha monete            ship ok   
+mod       dos     n=8 chi=1 349 su 350                   ship ok   
+mod       dos     n=8 chi=8 349 su 350                   ship ok   
+mod       dos     n=8 chi=1 350 esatti                   ship ok   
+mod       dos     n=8 chi=8 350 esatti                   ship ok   
+mod       dos     n=8 chi=1 100 a testa                  ship ok   
+mod       dos     n=8 chi=8 100 a testa                  ship ok   
+mod       dos     n=8 chi=1 l'Avatar paga tutto          ship ok   
+mod       dos     n=8 chi=8 l'Avatar paga tutto          ship ok   
+mod       dos     n=8 chi=1 basta con le borse           ship ok   
+mod       dos     n=8 chi=8 basta con le borse           ship ok   
+mod       dos     n=8 chi=1 scialuppa, non basta         skif ok   
+mod       dos     n=8 chi=8 scialuppa, non basta         skif ok   
+mod       dos     n=8 chi=1 scialuppa, basta             skif ok   
+mod       dos     n=8 chi=8 scialuppa, basta             skif ok   
+mod       scummvm n=1 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=1 chi=1 F6.6 allungato               ship ok   
+mod       scummvm n=1 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=1 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar
+mod       scummvm n=1 chi=1 349 su 350                   ship ok   
+mod       scummvm n=1 chi=1 350 esatti                   ship ok   
+mod       scummvm n=1 chi=1 100 a testa                  ship ok   
+mod       scummvm n=1 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=1 chi=1 basta con le borse           ship ok   
+mod       scummvm n=1 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=1 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=2 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=2 chi=2 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=2 chi=1 F6.6 allungato               ship ok   
+mod       scummvm n=2 chi=2 F6.6 allungato               ship ok   
+mod       scummvm n=2 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=2 chi=2 poco, oro nelle borse        ship ok   
+mod       scummvm n=2 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre
+mod       scummvm n=2 chi=2 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre
+mod       scummvm n=2 chi=1 349 su 350                   ship ok   
+mod       scummvm n=2 chi=2 349 su 350                   ship ok   
+mod       scummvm n=2 chi=1 350 esatti                   ship ok   
+mod       scummvm n=2 chi=2 350 esatti                   ship ok   
+mod       scummvm n=2 chi=1 100 a testa                  ship ok   
+mod       scummvm n=2 chi=2 100 a testa                  ship ok   
+mod       scummvm n=2 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=2 chi=2 l'Avatar paga tutto          ship ok   
+mod       scummvm n=2 chi=1 basta con le borse           ship ok   
+mod       scummvm n=2 chi=2 basta con le borse           ship ok   
+mod       scummvm n=2 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=2 chi=2 scialuppa, non basta         skif ok   
+mod       scummvm n=2 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=2 chi=2 scialuppa, basta             skif ok   
+mod       scummvm n=3 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=3 chi=3 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=3 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=3 chi=3 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=3 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=3 chi=3 poco, oro nelle borse        ship ok   
+mod       scummvm n=3 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino
+mod       scummvm n=3 chi=3 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino
+mod       scummvm n=3 chi=1 349 su 350                   ship ok   
+mod       scummvm n=3 chi=3 349 su 350                   ship ok   
+mod       scummvm n=3 chi=1 350 esatti                   ship ok   
+mod       scummvm n=3 chi=3 350 esatti                   ship ok   
+mod       scummvm n=3 chi=1 100 a testa                  ship ok   
+mod       scummvm n=3 chi=3 100 a testa                  ship ok   
+mod       scummvm n=3 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=3 chi=3 l'Avatar paga tutto          ship ok   
+mod       scummvm n=3 chi=1 basta con le borse           ship ok   
+mod       scummvm n=3 chi=3 basta con le borse           ship ok   
+mod       scummvm n=3 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=3 chi=3 scialuppa, non basta         skif ok   
+mod       scummvm n=3 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=3 chi=3 scialuppa, basta             skif ok   
+mod       scummvm n=4 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=4 chi=4 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=4 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=4 chi=4 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=4 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=4 chi=4 poco, oro nelle borse        ship ok   
+mod       scummvm n=4 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo
+mod       scummvm n=4 chi=4 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo
+mod       scummvm n=4 chi=1 349 su 350                   ship ok   
+mod       scummvm n=4 chi=4 349 su 350                   ship ok   
+mod       scummvm n=4 chi=1 350 esatti                   ship ok   
+mod       scummvm n=4 chi=4 350 esatti                   ship ok   
+mod       scummvm n=4 chi=1 100 a testa                  ship ok   
+mod       scummvm n=4 chi=4 100 a testa                  ship ok   
+mod       scummvm n=4 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=4 chi=4 l'Avatar paga tutto          ship ok   
+mod       scummvm n=4 chi=1 basta con le borse           ship ok   
+mod       scummvm n=4 chi=4 basta con le borse           ship ok   
+mod       scummvm n=4 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=4 chi=4 scialuppa, non basta         skif ok   
+mod       scummvm n=4 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=4 chi=4 scialuppa, basta             skif ok   
+mod       scummvm n=5 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=5 chi=5 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=5 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=5 chi=5 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=5 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=5 chi=5 poco, oro nelle borse        ship ok   
+mod       scummvm n=5 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia
+mod       scummvm n=5 chi=5 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia
+mod       scummvm n=5 chi=1 349 su 350                   ship ok   
+mod       scummvm n=5 chi=5 349 su 350                   ship ok   
+mod       scummvm n=5 chi=1 350 esatti                   ship ok   
+mod       scummvm n=5 chi=5 350 esatti                   ship ok   
+mod       scummvm n=5 chi=1 100 a testa                  ship ok   
+mod       scummvm n=5 chi=5 100 a testa                  ship ok   
+mod       scummvm n=5 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=5 chi=5 l'Avatar paga tutto          ship ok   
+mod       scummvm n=5 chi=1 basta con le borse           ship ok   
+mod       scummvm n=5 chi=5 basta con le borse           ship ok   
+mod       scummvm n=5 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=5 chi=5 scialuppa, non basta         skif ok   
+mod       scummvm n=5 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=5 chi=5 scialuppa, basta             skif ok   
+mod       scummvm n=6 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=6 chi=6 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=6 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=6 chi=6 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=6 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=6 chi=6 poco, oro nelle borse        ship ok   
+mod       scummvm n=6 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana
+mod       scummvm n=6 chi=6 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana
+mod       scummvm n=6 chi=1 349 su 350                   ship ok   
+mod       scummvm n=6 chi=6 349 su 350                   ship ok   
+mod       scummvm n=6 chi=1 350 esatti                   ship ok   
+mod       scummvm n=6 chi=6 350 esatti                   ship ok   
+mod       scummvm n=6 chi=1 100 a testa                  ship ok   
+mod       scummvm n=6 chi=6 100 a testa                  ship ok   
+mod       scummvm n=6 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=6 chi=6 l'Avatar paga tutto          ship ok   
+mod       scummvm n=6 chi=1 basta con le borse           ship ok   
+mod       scummvm n=6 chi=6 basta con le borse           ship ok   
+mod       scummvm n=6 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=6 chi=6 scialuppa, non basta         skif ok   
+mod       scummvm n=6 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=6 chi=6 scialuppa, basta             skif ok   
+mod       scummvm n=7 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=7 chi=7 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=7 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=7 chi=7 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=7 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=7 chi=7 poco, oro nelle borse        ship ok   
+mod       scummvm n=7 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina
+mod       scummvm n=7 chi=7 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina
+mod       scummvm n=7 chi=1 349 su 350                   ship ok   
+mod       scummvm n=7 chi=7 349 su 350                   ship ok   
+mod       scummvm n=7 chi=1 350 esatti                   ship ok   
+mod       scummvm n=7 chi=7 350 esatti                   ship ok   
+mod       scummvm n=7 chi=1 100 a testa                  ship ok   
+mod       scummvm n=7 chi=7 100 a testa                  ship ok   
+mod       scummvm n=7 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=7 chi=7 l'Avatar paga tutto          ship ok   
+mod       scummvm n=7 chi=1 basta con le borse           ship ok   
+mod       scummvm n=7 chi=7 basta con le borse           ship ok   
+mod       scummvm n=7 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=7 chi=7 scialuppa, non basta         skif ok   
+mod       scummvm n=7 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=7 chi=7 scialuppa, basta             skif ok   
+mod       scummvm n=8 chi=1 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=8 chi=8 poco, l'ultimo con monete    ship ok   
+mod       scummvm n=8 chi=1 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=8 chi=8 F6.6 allungato               ship ok+1 +1 a Shamino
+mod       scummvm n=8 chi=1 poco, oro nelle borse        ship ok   
+mod       scummvm n=8 chi=8 poco, oro nelle borse        ship ok   
+mod       scummvm n=8 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina, Mariah
+mod       scummvm n=8 chi=8 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina, Mariah
+mod       scummvm n=8 chi=1 349 su 350                   ship ok   
+mod       scummvm n=8 chi=8 349 su 350                   ship ok   
+mod       scummvm n=8 chi=1 350 esatti                   ship ok   
+mod       scummvm n=8 chi=8 350 esatti                   ship ok   
+mod       scummvm n=8 chi=1 100 a testa                  ship ok   
+mod       scummvm n=8 chi=8 100 a testa                  ship ok   
+mod       scummvm n=8 chi=1 l'Avatar paga tutto          ship ok   
+mod       scummvm n=8 chi=8 l'Avatar paga tutto          ship ok   
+mod       scummvm n=8 chi=1 basta con le borse           ship ok   
+mod       scummvm n=8 chi=8 basta con le borse           ship ok   
+mod       scummvm n=8 chi=1 scialuppa, non basta         skif ok   
+mod       scummvm n=8 chi=8 scialuppa, non basta         skif ok   
+mod       scummvm n=8 chi=1 scialuppa, basta             skif ok   
+mod       scummvm n=8 chi=8 scialuppa, basta             skif ok   
+originale dos     n=1 chi=1 poco, l'ultimo con monete    ship ok   
+originale dos     n=1 chi=1 F6.6 allungato               ship ok   
+originale dos     n=1 chi=1 poco, oro nelle borse        ship ok   
+originale dos     n=1 chi=1 nessuno ha monete            ship ok   
+originale dos     n=1 chi=1 349 su 350                   ship ok   
+originale dos     n=1 chi=1 350 esatti                   ship ok   
+originale dos     n=1 chi=1 100 a testa                  ship ok   
+originale dos     n=1 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=1 chi=1 basta con le borse           ship ok   
+originale dos     n=1 chi=1 scialuppa, non basta         skif ok   
+originale dos     n=1 chi=1 scialuppa, basta             skif ok   
+originale dos     n=2 chi=1 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+originale dos     n=2 chi=2 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+originale dos     n=2 chi=1 F6.6 allungato               ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=2 F6.6 allungato               ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=1 poco, oro nelle borse        ship NO   Dupre da 35 a 0
+originale dos     n=2 chi=2 poco, oro nelle borse        ship NO   Dupre da 35 a 0
+originale dos     n=2 chi=1 nessuno ha monete            ship ok   
+originale dos     n=2 chi=2 nessuno ha monete            ship ok   
+originale dos     n=2 chi=1 349 su 350                   ship NO   Dupre da 175 a 0
+originale dos     n=2 chi=2 349 su 350                   ship NO   Dupre da 175 a 0
+originale dos     n=2 chi=1 350 esatti                   ship ok   
+originale dos     n=2 chi=2 350 esatti                   ship ok   
+originale dos     n=2 chi=1 100 a testa                  ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=2 100 a testa                  ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=2 chi=2 l'Avatar paga tutto          ship ok   
+originale dos     n=2 chi=1 basta con le borse           ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=2 basta con le borse           ship NO   Dupre da 100 a 0
+originale dos     n=2 chi=1 scialuppa, non basta         skif NO   Dupre da 3 a 0
+originale dos     n=2 chi=2 scialuppa, non basta         skif NO   Dupre da 3 a 0
+originale dos     n=2 chi=1 scialuppa, basta             skif NO   Dupre da 6 a 0
+originale dos     n=2 chi=2 scialuppa, basta             skif NO   Dupre da 6 a 0
+originale dos     n=3 chi=1 poco, l'ultimo con monete    ship NO   Shamino da 50 a 0
+originale dos     n=3 chi=3 poco, l'ultimo con monete    ship NO   Shamino da 50 a 0
+originale dos     n=3 chi=1 F6.6 allungato               ship ok   
+originale dos     n=3 chi=3 F6.6 allungato               ship ok   
+originale dos     n=3 chi=1 poco, oro nelle borse        ship NO   Shamino da 35 a 0
+originale dos     n=3 chi=3 poco, oro nelle borse        ship NO   Shamino da 35 a 0
+originale dos     n=3 chi=1 nessuno ha monete            ship ok   
+originale dos     n=3 chi=3 nessuno ha monete            ship ok   
+originale dos     n=3 chi=1 349 su 350                   ship NO   Shamino da 117 a 0
+originale dos     n=3 chi=3 349 su 350                   ship NO   Shamino da 117 a 0
+originale dos     n=3 chi=1 350 esatti                   ship ok   
+originale dos     n=3 chi=3 350 esatti                   ship ok   
+originale dos     n=3 chi=1 100 a testa                  ship NO   Shamino da 100 a 0
+originale dos     n=3 chi=3 100 a testa                  ship NO   Shamino da 100 a 0
+originale dos     n=3 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=3 chi=3 l'Avatar paga tutto          ship ok   
+originale dos     n=3 chi=1 basta con le borse           ship NO   Shamino da 100 a 0
+originale dos     n=3 chi=3 basta con le borse           ship NO   Shamino da 100 a 0
+originale dos     n=3 chi=1 scialuppa, non basta         skif NO   Shamino da 3 a 0
+originale dos     n=3 chi=3 scialuppa, non basta         skif NO   Shamino da 3 a 0
+originale dos     n=3 chi=1 scialuppa, basta             skif NO   Shamino da 6 a 0
+originale dos     n=3 chi=3 scialuppa, basta             skif NO   Shamino da 6 a 0
+originale dos     n=4 chi=1 poco, l'ultimo con monete    ship NO   Iolo da 50 a 0
+originale dos     n=4 chi=4 poco, l'ultimo con monete    ship NO   Iolo da 50 a 0
+originale dos     n=4 chi=1 F6.6 allungato               ship NO   Iolo da 50 a 0
+originale dos     n=4 chi=4 F6.6 allungato               ship NO   Iolo da 50 a 0
+originale dos     n=4 chi=1 poco, oro nelle borse        ship NO   Iolo da 35 a 0
+originale dos     n=4 chi=4 poco, oro nelle borse        ship NO   Iolo da 35 a 0
+originale dos     n=4 chi=1 nessuno ha monete            ship ok   
+originale dos     n=4 chi=4 nessuno ha monete            ship ok   
+originale dos     n=4 chi=1 349 su 350                   ship NO   Iolo da 88 a 0
+originale dos     n=4 chi=4 349 su 350                   ship NO   Iolo da 88 a 0
+originale dos     n=4 chi=1 350 esatti                   ship ok   
+originale dos     n=4 chi=4 350 esatti                   ship ok   
+originale dos     n=4 chi=1 100 a testa                  ship ok   
+originale dos     n=4 chi=4 100 a testa                  ship ok   
+originale dos     n=4 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=4 chi=4 l'Avatar paga tutto          ship ok   
+originale dos     n=4 chi=1 basta con le borse           ship ok   
+originale dos     n=4 chi=4 basta con le borse           ship ok   
+originale dos     n=4 chi=1 scialuppa, non basta         skif NO   Iolo da 3 a 0
+originale dos     n=4 chi=4 scialuppa, non basta         skif NO   Iolo da 3 a 0
+originale dos     n=4 chi=1 scialuppa, basta             skif NO   Iolo da 6 a 0
+originale dos     n=4 chi=4 scialuppa, basta             skif NO   Iolo da 6 a 0
+originale dos     n=5 chi=1 poco, l'ultimo con monete    ship NO   Julia da 50 a 0
+originale dos     n=5 chi=5 poco, l'ultimo con monete    ship NO   Julia da 50 a 0
+originale dos     n=5 chi=1 F6.6 allungato               ship NO   Julia da 20 a 0
+originale dos     n=5 chi=5 F6.6 allungato               ship NO   Julia da 20 a 0
+originale dos     n=5 chi=1 poco, oro nelle borse        ship NO   Julia da 35 a 0
+originale dos     n=5 chi=5 poco, oro nelle borse        ship NO   Julia da 35 a 0
+originale dos     n=5 chi=1 nessuno ha monete            ship ok   
+originale dos     n=5 chi=5 nessuno ha monete            ship ok   
+originale dos     n=5 chi=1 349 su 350                   ship NO   Julia da 73 a 0
+originale dos     n=5 chi=5 349 su 350                   ship NO   Julia da 73 a 0
+originale dos     n=5 chi=1 350 esatti                   ship ok   
+originale dos     n=5 chi=5 350 esatti                   ship ok   
+originale dos     n=5 chi=1 100 a testa                  ship ok   
+originale dos     n=5 chi=5 100 a testa                  ship ok   
+originale dos     n=5 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=5 chi=5 l'Avatar paga tutto          ship ok   
+originale dos     n=5 chi=1 basta con le borse           ship ok   
+originale dos     n=5 chi=5 basta con le borse           ship ok   
+originale dos     n=5 chi=1 scialuppa, non basta         skif NO   Julia da 3 a 0
+originale dos     n=5 chi=5 scialuppa, non basta         skif NO   Julia da 3 a 0
+originale dos     n=5 chi=1 scialuppa, basta             skif ok   
+originale dos     n=5 chi=5 scialuppa, basta             skif ok   
+originale dos     n=6 chi=1 poco, l'ultimo con monete    ship NO   Jaana da 50 a 0
+originale dos     n=6 chi=6 poco, l'ultimo con monete    ship NO   Jaana da 50 a 0
+originale dos     n=6 chi=1 F6.6 allungato               ship NO   Jaana da 20 a 0
+originale dos     n=6 chi=6 F6.6 allungato               ship NO   Jaana da 20 a 0
+originale dos     n=6 chi=1 poco, oro nelle borse        ship NO   Jaana da 35 a 0
+originale dos     n=6 chi=6 poco, oro nelle borse        ship NO   Jaana da 35 a 0
+originale dos     n=6 chi=1 nessuno ha monete            ship ok   
+originale dos     n=6 chi=6 nessuno ha monete            ship ok   
+originale dos     n=6 chi=1 349 su 350                   ship NO   Jaana da 59 a 0
+originale dos     n=6 chi=6 349 su 350                   ship NO   Jaana da 59 a 0
+originale dos     n=6 chi=1 350 esatti                   ship ok   
+originale dos     n=6 chi=6 350 esatti                   ship ok   
+originale dos     n=6 chi=1 100 a testa                  ship ok   
+originale dos     n=6 chi=6 100 a testa                  ship ok   
+originale dos     n=6 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=6 chi=6 l'Avatar paga tutto          ship ok   
+originale dos     n=6 chi=1 basta con le borse           ship ok   
+originale dos     n=6 chi=6 basta con le borse           ship ok   
+originale dos     n=6 chi=1 scialuppa, non basta         skif NO   Jaana da 3 a 0
+originale dos     n=6 chi=6 scialuppa, non basta         skif NO   Jaana da 3 a 0
+originale dos     n=6 chi=1 scialuppa, basta             skif ok   
+originale dos     n=6 chi=6 scialuppa, basta             skif ok   
+originale dos     n=7 chi=1 poco, l'ultimo con monete    ship NO   Katrina da 50 a 0
+originale dos     n=7 chi=7 poco, l'ultimo con monete    ship NO   Katrina da 50 a 0
+originale dos     n=7 chi=1 F6.6 allungato               ship NO   Katrina da 20 a 0
+originale dos     n=7 chi=7 F6.6 allungato               ship NO   Katrina da 20 a 0
+originale dos     n=7 chi=1 poco, oro nelle borse        ship NO   Katrina da 35 a 0
+originale dos     n=7 chi=7 poco, oro nelle borse        ship NO   Katrina da 35 a 0
+originale dos     n=7 chi=1 nessuno ha monete            ship ok   
+originale dos     n=7 chi=7 nessuno ha monete            ship ok   
+originale dos     n=7 chi=1 349 su 350                   ship NO   Katrina da 55 a 0
+originale dos     n=7 chi=7 349 su 350                   ship NO   Katrina da 55 a 0
+originale dos     n=7 chi=1 350 esatti                   ship ok   
+originale dos     n=7 chi=7 350 esatti                   ship ok   
+originale dos     n=7 chi=1 100 a testa                  ship ok   
+originale dos     n=7 chi=7 100 a testa                  ship ok   
+originale dos     n=7 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=7 chi=7 l'Avatar paga tutto          ship ok   
+originale dos     n=7 chi=1 basta con le borse           ship ok   
+originale dos     n=7 chi=7 basta con le borse           ship ok   
+originale dos     n=7 chi=1 scialuppa, non basta         skif NO   Katrina da 3 a 0
+originale dos     n=7 chi=7 scialuppa, non basta         skif NO   Katrina da 3 a 0
+originale dos     n=7 chi=1 scialuppa, basta             skif ok   
+originale dos     n=7 chi=7 scialuppa, basta             skif ok   
+originale dos     n=8 chi=1 poco, l'ultimo con monete    ship NO   Mariah da 50 a 0
+originale dos     n=8 chi=8 poco, l'ultimo con monete    ship NO   Mariah da 50 a 0
+originale dos     n=8 chi=1 F6.6 allungato               ship NO   Mariah da 20 a 0
+originale dos     n=8 chi=8 F6.6 allungato               ship NO   Mariah da 20 a 0
+originale dos     n=8 chi=1 poco, oro nelle borse        ship NO   Mariah da 35 a 0
+originale dos     n=8 chi=8 poco, oro nelle borse        ship NO   Mariah da 35 a 0
+originale dos     n=8 chi=1 nessuno ha monete            ship ok   
+originale dos     n=8 chi=8 nessuno ha monete            ship ok   
+originale dos     n=8 chi=1 349 su 350                   ship NO   Mariah da 48 a 0
+originale dos     n=8 chi=8 349 su 350                   ship NO   Mariah da 48 a 0
+originale dos     n=8 chi=1 350 esatti                   ship ok   
+originale dos     n=8 chi=8 350 esatti                   ship ok   
+originale dos     n=8 chi=1 100 a testa                  ship ok   
+originale dos     n=8 chi=8 100 a testa                  ship ok   
+originale dos     n=8 chi=1 l'Avatar paga tutto          ship ok   
+originale dos     n=8 chi=8 l'Avatar paga tutto          ship ok   
+originale dos     n=8 chi=1 basta con le borse           ship ok   
+originale dos     n=8 chi=8 basta con le borse           ship ok   
+originale dos     n=8 chi=1 scialuppa, non basta         skif NO   Mariah da 3 a 0
+originale dos     n=8 chi=8 scialuppa, non basta         skif NO   Mariah da 3 a 0
+originale dos     n=8 chi=1 scialuppa, basta             skif ok   
+originale dos     n=8 chi=8 scialuppa, basta             skif ok   
+originale scummvm n=1 chi=1 poco, l'ultimo con monete    ship ok   
+originale scummvm n=1 chi=1 F6.6 allungato               ship ok   
+originale scummvm n=1 chi=1 poco, oro nelle borse        ship ok   
+originale scummvm n=1 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar
+originale scummvm n=1 chi=1 349 su 350                   ship ok   
+originale scummvm n=1 chi=1 350 esatti                   ship ok   
+originale scummvm n=1 chi=1 100 a testa                  ship ok   
+originale scummvm n=1 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=1 chi=1 basta con le borse           ship ok   
+originale scummvm n=1 chi=1 scialuppa, non basta         skif ok   
+originale scummvm n=1 chi=1 scialuppa, basta             skif ok   
+originale scummvm n=2 chi=1 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+originale scummvm n=2 chi=2 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+originale scummvm n=2 chi=1 F6.6 allungato               ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=2 F6.6 allungato               ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=1 poco, oro nelle borse        ship NO   Dupre da 35 a 0
+originale scummvm n=2 chi=2 poco, oro nelle borse        ship NO   Dupre da 35 a 0
+originale scummvm n=2 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar
+originale scummvm n=2 chi=2 nessuno ha monete            ship ok+1 +1 a Avatar
+originale scummvm n=2 chi=1 349 su 350                   ship NO   Dupre da 175 a 0
+originale scummvm n=2 chi=2 349 su 350                   ship NO   Dupre da 175 a 0
+originale scummvm n=2 chi=1 350 esatti                   ship ok   
+originale scummvm n=2 chi=2 350 esatti                   ship ok   
+originale scummvm n=2 chi=1 100 a testa                  ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=2 100 a testa                  ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=2 chi=2 l'Avatar paga tutto          ship ok   
+originale scummvm n=2 chi=1 basta con le borse           ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=2 basta con le borse           ship NO   Dupre da 100 a 0
+originale scummvm n=2 chi=1 scialuppa, non basta         skif NO   Dupre da 3 a 0
+originale scummvm n=2 chi=2 scialuppa, non basta         skif NO   Dupre da 3 a 0
+originale scummvm n=2 chi=1 scialuppa, basta             skif NO   Dupre da 6 a 0
+originale scummvm n=2 chi=2 scialuppa, basta             skif NO   Dupre da 6 a 0
+originale scummvm n=3 chi=1 poco, l'ultimo con monete    ship NO   Shamino da 50 a 0
+originale scummvm n=3 chi=3 poco, l'ultimo con monete    ship NO   Shamino da 50 a 0
+originale scummvm n=3 chi=1 F6.6 allungato               ship ok   
+originale scummvm n=3 chi=3 F6.6 allungato               ship ok   
+originale scummvm n=3 chi=1 poco, oro nelle borse        ship NO   Shamino da 35 a 0
+originale scummvm n=3 chi=3 poco, oro nelle borse        ship NO   Shamino da 35 a 0
+originale scummvm n=3 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre
+originale scummvm n=3 chi=3 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre
+originale scummvm n=3 chi=1 349 su 350                   ship NO   Shamino da 117 a 0
+originale scummvm n=3 chi=3 349 su 350                   ship NO   Shamino da 117 a 0
+originale scummvm n=3 chi=1 350 esatti                   ship ok   
+originale scummvm n=3 chi=3 350 esatti                   ship ok   
+originale scummvm n=3 chi=1 100 a testa                  ship NO   Shamino da 100 a 0
+originale scummvm n=3 chi=3 100 a testa                  ship NO   Shamino da 100 a 0
+originale scummvm n=3 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=3 chi=3 l'Avatar paga tutto          ship ok   
+originale scummvm n=3 chi=1 basta con le borse           ship NO   Shamino da 100 a 0
+originale scummvm n=3 chi=3 basta con le borse           ship NO   Shamino da 100 a 0
+originale scummvm n=3 chi=1 scialuppa, non basta         skif NO   Shamino da 3 a 0
+originale scummvm n=3 chi=3 scialuppa, non basta         skif NO   Shamino da 3 a 0
+originale scummvm n=3 chi=1 scialuppa, basta             skif NO   Shamino da 6 a 0
+originale scummvm n=3 chi=3 scialuppa, basta             skif NO   Shamino da 6 a 0
+originale scummvm n=4 chi=1 poco, l'ultimo con monete    ship NO   Iolo da 50 a 0
+originale scummvm n=4 chi=4 poco, l'ultimo con monete    ship NO   Iolo da 50 a 0
+originale scummvm n=4 chi=1 F6.6 allungato               ship NO   Iolo da 50 a 0
+originale scummvm n=4 chi=4 F6.6 allungato               ship NO   Iolo da 50 a 0
+originale scummvm n=4 chi=1 poco, oro nelle borse        ship NO   Iolo da 35 a 0
+originale scummvm n=4 chi=4 poco, oro nelle borse        ship NO   Iolo da 35 a 0
+originale scummvm n=4 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino
+originale scummvm n=4 chi=4 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino
+originale scummvm n=4 chi=1 349 su 350                   ship NO   Iolo da 88 a 0
+originale scummvm n=4 chi=4 349 su 350                   ship NO   Iolo da 88 a 0
+originale scummvm n=4 chi=1 350 esatti                   ship ok   
+originale scummvm n=4 chi=4 350 esatti                   ship ok   
+originale scummvm n=4 chi=1 100 a testa                  ship ok   
+originale scummvm n=4 chi=4 100 a testa                  ship ok   
+originale scummvm n=4 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=4 chi=4 l'Avatar paga tutto          ship ok   
+originale scummvm n=4 chi=1 basta con le borse           ship ok   
+originale scummvm n=4 chi=4 basta con le borse           ship ok   
+originale scummvm n=4 chi=1 scialuppa, non basta         skif NO   Iolo da 3 a 0
+originale scummvm n=4 chi=4 scialuppa, non basta         skif NO   Iolo da 3 a 0
+originale scummvm n=4 chi=1 scialuppa, basta             skif NO   Iolo da 6 a 0
+originale scummvm n=4 chi=4 scialuppa, basta             skif NO   Iolo da 6 a 0
+originale scummvm n=5 chi=1 poco, l'ultimo con monete    ship NO   Julia da 50 a 0
+originale scummvm n=5 chi=5 poco, l'ultimo con monete    ship NO   Julia da 50 a 0
+originale scummvm n=5 chi=1 F6.6 allungato               ship NO   Julia da 20 a 0
+originale scummvm n=5 chi=5 F6.6 allungato               ship NO   Julia da 20 a 0
+originale scummvm n=5 chi=1 poco, oro nelle borse        ship NO   Julia da 35 a 0
+originale scummvm n=5 chi=5 poco, oro nelle borse        ship NO   Julia da 35 a 0
+originale scummvm n=5 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo
+originale scummvm n=5 chi=5 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo
+originale scummvm n=5 chi=1 349 su 350                   ship NO   Julia da 73 a 0
+originale scummvm n=5 chi=5 349 su 350                   ship NO   Julia da 73 a 0
+originale scummvm n=5 chi=1 350 esatti                   ship ok   
+originale scummvm n=5 chi=5 350 esatti                   ship ok   
+originale scummvm n=5 chi=1 100 a testa                  ship ok   
+originale scummvm n=5 chi=5 100 a testa                  ship ok   
+originale scummvm n=5 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=5 chi=5 l'Avatar paga tutto          ship ok   
+originale scummvm n=5 chi=1 basta con le borse           ship ok   
+originale scummvm n=5 chi=5 basta con le borse           ship ok   
+originale scummvm n=5 chi=1 scialuppa, non basta         skif NO   Julia da 3 a 0
+originale scummvm n=5 chi=5 scialuppa, non basta         skif NO   Julia da 3 a 0
+originale scummvm n=5 chi=1 scialuppa, basta             skif ok   
+originale scummvm n=5 chi=5 scialuppa, basta             skif ok   
+originale scummvm n=6 chi=1 poco, l'ultimo con monete    ship NO   Jaana da 50 a 0
+originale scummvm n=6 chi=6 poco, l'ultimo con monete    ship NO   Jaana da 50 a 0
+originale scummvm n=6 chi=1 F6.6 allungato               ship NO   Jaana da 20 a 0
+originale scummvm n=6 chi=6 F6.6 allungato               ship NO   Jaana da 20 a 0
+originale scummvm n=6 chi=1 poco, oro nelle borse        ship NO   Jaana da 35 a 0
+originale scummvm n=6 chi=6 poco, oro nelle borse        ship NO   Jaana da 35 a 0
+originale scummvm n=6 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia
+originale scummvm n=6 chi=6 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia
+originale scummvm n=6 chi=1 349 su 350                   ship NO   Jaana da 59 a 0
+originale scummvm n=6 chi=6 349 su 350                   ship NO   Jaana da 59 a 0
+originale scummvm n=6 chi=1 350 esatti                   ship ok   
+originale scummvm n=6 chi=6 350 esatti                   ship ok   
+originale scummvm n=6 chi=1 100 a testa                  ship ok   
+originale scummvm n=6 chi=6 100 a testa                  ship ok   
+originale scummvm n=6 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=6 chi=6 l'Avatar paga tutto          ship ok   
+originale scummvm n=6 chi=1 basta con le borse           ship ok   
+originale scummvm n=6 chi=6 basta con le borse           ship ok   
+originale scummvm n=6 chi=1 scialuppa, non basta         skif NO   Jaana da 3 a 0
+originale scummvm n=6 chi=6 scialuppa, non basta         skif NO   Jaana da 3 a 0
+originale scummvm n=6 chi=1 scialuppa, basta             skif ok   
+originale scummvm n=6 chi=6 scialuppa, basta             skif ok   
+originale scummvm n=7 chi=1 poco, l'ultimo con monete    ship NO   Katrina da 50 a 0
+originale scummvm n=7 chi=7 poco, l'ultimo con monete    ship NO   Katrina da 50 a 0
+originale scummvm n=7 chi=1 F6.6 allungato               ship NO   Katrina da 20 a 0
+originale scummvm n=7 chi=7 F6.6 allungato               ship NO   Katrina da 20 a 0
+originale scummvm n=7 chi=1 poco, oro nelle borse        ship NO   Katrina da 35 a 0
+originale scummvm n=7 chi=7 poco, oro nelle borse        ship NO   Katrina da 35 a 0
+originale scummvm n=7 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana
+originale scummvm n=7 chi=7 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana
+originale scummvm n=7 chi=1 349 su 350                   ship NO   Katrina da 55 a 0
+originale scummvm n=7 chi=7 349 su 350                   ship NO   Katrina da 55 a 0
+originale scummvm n=7 chi=1 350 esatti                   ship ok   
+originale scummvm n=7 chi=7 350 esatti                   ship ok   
+originale scummvm n=7 chi=1 100 a testa                  ship ok   
+originale scummvm n=7 chi=7 100 a testa                  ship ok   
+originale scummvm n=7 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=7 chi=7 l'Avatar paga tutto          ship ok   
+originale scummvm n=7 chi=1 basta con le borse           ship ok   
+originale scummvm n=7 chi=7 basta con le borse           ship ok   
+originale scummvm n=7 chi=1 scialuppa, non basta         skif NO   Katrina da 3 a 0
+originale scummvm n=7 chi=7 scialuppa, non basta         skif NO   Katrina da 3 a 0
+originale scummvm n=7 chi=1 scialuppa, basta             skif ok   
+originale scummvm n=7 chi=7 scialuppa, basta             skif ok   
+originale scummvm n=8 chi=1 poco, l'ultimo con monete    ship NO   Mariah da 50 a 0
+originale scummvm n=8 chi=8 poco, l'ultimo con monete    ship NO   Mariah da 50 a 0
+originale scummvm n=8 chi=1 F6.6 allungato               ship NO   Mariah da 20 a 0
+originale scummvm n=8 chi=8 F6.6 allungato               ship NO   Mariah da 20 a 0
+originale scummvm n=8 chi=1 poco, oro nelle borse        ship NO   Mariah da 35 a 0
+originale scummvm n=8 chi=8 poco, oro nelle borse        ship NO   Mariah da 35 a 0
+originale scummvm n=8 chi=1 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina
+originale scummvm n=8 chi=8 nessuno ha monete            ship ok+1 +1 a Avatar, Dupre, Shamino, Iolo, Julia, Jaana, Katrina
+originale scummvm n=8 chi=1 349 su 350                   ship NO   Mariah da 48 a 0
+originale scummvm n=8 chi=8 349 su 350                   ship NO   Mariah da 48 a 0
+originale scummvm n=8 chi=1 350 esatti                   ship ok   
+originale scummvm n=8 chi=8 350 esatti                   ship ok   
+originale scummvm n=8 chi=1 100 a testa                  ship ok   
+originale scummvm n=8 chi=8 100 a testa                  ship ok   
+originale scummvm n=8 chi=1 l'Avatar paga tutto          ship ok   
+originale scummvm n=8 chi=8 l'Avatar paga tutto          ship ok   
+originale scummvm n=8 chi=1 basta con le borse           ship ok   
+originale scummvm n=8 chi=8 basta con le borse           ship ok   
+originale scummvm n=8 chi=1 scialuppa, non basta         skif NO   Mariah da 3 a 0
+originale scummvm n=8 chi=8 scialuppa, non basta         skif NO   Mariah da 3 a 0
+originale scummvm n=8 chi=1 scialuppa, basta             skif ok   
+originale scummvm n=8 chi=8 scialuppa, basta             skif ok   
+
+mod       dos      ok 165   ok salvo +1 (NEW di 0)   0   NO   0
+mod       scummvm  ok 138   ok salvo +1 (NEW di 0)  27   NO   0
+originale dos      ok  83   ok salvo +1 (NEW di 0)   0   NO  82
+originale scummvm  ok  68   ok salvo +1 (NEW di 0)  15   NO  82
+
+originale, prove fallite: 164 (prime cinque):
+  originale dos     n=2 chi=1 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+  originale dos     n=2 chi=2 poco, l'ultimo con monete    ship NO   Dupre da 50 a 0
+  originale dos     n=2 chi=1 F6.6 allungato               ship NO   Dupre da 100 a 0
+  originale dos     n=2 chi=2 F6.6 allungato               ship NO   Dupre da 100 a 0
+  originale dos     n=2 chi=1 poco, oro nelle borse        ship NO   Dupre da 35 a 0
+originale, esiti diversi dall'atteso (il difetto: solo l'ultimo, solo se non basta, n >= 2, con monete): 0 []
+
+ESITO: la mod passa tutte le prove

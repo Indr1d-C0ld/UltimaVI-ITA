@@ -1,0 +1,528 @@
+######## A026_Tiberius (scummvm, originale) P1 corpo nella borsa di Dupre, 400 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a rotund man in monk's robes.]
+    6  "I see that Dupre carries a parted friend."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  387  Tiberius lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  394    RESURRECT Dupre
+  394    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  394    Shamino torna in fondo alla compagnia
+  396  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A026_Tiberius (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 400 sciolte a Dupre: si'
+src/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a rotund man in monk's robes.]
+    6  "I see that Dupre carries a parted friend."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  387  Tiberius lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  394    RESURRECT Dupre
+  394    - Dupre perde 1 cadavere (339.3)
+  394    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  394    Shamino torna in fondo alla compagnia
+  396  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A026_Tiberius (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 400 nel corpo (in borsa), Iolo 15: si'
+src/converse/A026_Tiberius.u6s: Tiberius (PNG 26)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x400 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a rotund man in monk's robes.]
+    6  "I see that Dupre carries a parted friend."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  387  Tiberius lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  394    RESURRECT Dupre
+  394    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  394    + Shamino riprende dal corpo 400 moneta d'oro (88)
+  394    Shamino torna in fondo alla compagnia
+  396  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +400 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A037_Dargoth (scummvm, originale) P1 corpo nella borsa di Dupre, 400 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/A037_Dargoth.u6s: Dargoth (PNG 37)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a stern, severe man in white robes.]
+    6  You interrupt the man from his research.
+       
+       "Yes, yes, what is it?"
+       
+       "Oh." Seeing the dead body that Dupre carries, he becomes more polite.
+       
+       "I am sorry you've lost a compatriot."
+       
+       "For 400 gold I can attempt resurrection, interested?" 
+
+> y
+  357  Dargoth lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  364    RESURRECT Dupre
+  364    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  364    Shamino torna in fondo alla compagnia
+  366  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A037_Dargoth (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 400 sciolte a Dupre: si'
+src/converse/A037_Dargoth.u6s: Dargoth (PNG 37)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a stern, severe man in white robes.]
+    6  You interrupt the man from his research.
+       
+       "Yes, yes, what is it?"
+       
+       "Oh." Seeing the dead body that Dupre carries, he becomes more polite.
+       
+       "I am sorry you've lost a compatriot."
+       
+       "For 400 gold I can attempt resurrection, interested?" 
+
+> y
+  357  Dargoth lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  364    RESURRECT Dupre
+  364    - Dupre perde 1 cadavere (339.3)
+  364    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  364    Shamino torna in fondo alla compagnia
+  366  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A037_Dargoth (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 400 nel corpo (in borsa), Iolo 15: si'
+src/converse/A037_Dargoth.u6s: Dargoth (PNG 37)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x400 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a stern, severe man in white robes.]
+    6  You interrupt the man from his research.
+       
+       "Yes, yes, what is it?"
+       
+       "Oh." Seeing the dead body that Dupre carries, he becomes more polite.
+       
+       "I am sorry you've lost a compatriot."
+       
+       "For 400 gold I can attempt resurrection, interested?" 
+
+> y
+  357  Dargoth lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  364    RESURRECT Dupre
+  364    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  364    + Shamino riprende dal corpo 400 moneta d'oro (88)
+  364    Shamino torna in fondo alla compagnia
+  366  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +400 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A065_Tara (scummvm, originale) P1 corpo nella borsa di Dupre, 400 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/A065_Tara.u6s: Tara (PNG 65)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a kindly old woman.]
+    5  "Oh! I see that Dupre carries a fallen comrade!"
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  389  Tara lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  396    RESURRECT Dupre
+  396    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  396    Shamino torna in fondo alla compagnia
+  398  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A065_Tara (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 400 sciolte a Dupre: si'
+src/converse/A065_Tara.u6s: Tara (PNG 65)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a kindly old woman.]
+    5  "Oh! I see that Dupre carries a fallen comrade!"
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  389  Tara lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  396    RESURRECT Dupre
+  396    - Dupre perde 1 cadavere (339.3)
+  396    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  396    Shamino torna in fondo alla compagnia
+  398  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A065_Tara (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 400 nel corpo (in borsa), Iolo 15: si'
+src/converse/A065_Tara.u6s: Tara (PNG 65)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x400 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a kindly old woman.]
+    5  "Oh! I see that Dupre carries a fallen comrade!"
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  389  Tara lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  396    RESURRECT Dupre
+  396    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  396    + Shamino riprende dal corpo 400 moneta d'oro (88)
+  396    Shamino torna in fondo alla compagnia
+  398  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +400 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A081_Tobatha (scummvm, originale) P1 corpo nella borsa di Dupre, 400 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/A081_Tobatha.u6s: Tobatha (PNG 81)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a doddering old woman.]
+    5  "Well, ain't that just like youngsters?"
+       
+       "Makin' mistakes and expecting their elders to bail them out."
+       
+       "Well, today's your lucky day."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  401  Tobatha lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A081_Tobatha (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 400 sciolte a Dupre: si'
+src/converse/A081_Tobatha.u6s: Tobatha (PNG 81)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a doddering old woman.]
+    5  "Well, ain't that just like youngsters?"
+       
+       "Makin' mistakes and expecting their elders to bail them out."
+       
+       "Well, today's your lucky day."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  401  Tobatha lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3)
+  408    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A081_Tobatha (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 400 nel corpo (in borsa), Iolo 15: si'
+src/converse/A081_Tobatha.u6s: Tobatha (PNG 81)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x400 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a doddering old woman.]
+    5  "Well, ain't that just like youngsters?"
+       
+       "Makin' mistakes and expecting their elders to bail them out."
+       
+       "Well, today's your lucky day."
+       
+       "Wilt thou make an offering of 400 gold?" 
+
+> y
+  401  Tobatha lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  408    + Shamino riprende dal corpo 400 moneta d'oro (88)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +400 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A087_Dezana (scummvm, originale) P1 corpo nella borsa di Dupre, 400 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/A087_Dezana.u6s: Dezana (PNG 87)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a very large woman with a deliberate smile.]
+    6  "I see that Dupre carries a departed friend."
+       
+       "Resurrection costs 400 gold, interested?" 
+
+> y
+  432  Dezana lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  439    RESURRECT Dupre
+  439    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  439    Shamino torna in fondo alla compagnia
+  441  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A087_Dezana (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 400 sciolte a Dupre: si'
+src/converse/A087_Dezana.u6s: Dezana (PNG 87)
+compagnia 1,2,4, oro 1:0,2:400,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a very large woman with a deliberate smile.]
+    6  "I see that Dupre carries a departed friend."
+       
+       "Resurrection costs 400 gold, interested?" 
+
+> y
+  432  Dezana lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  439    RESURRECT Dupre
+  439    - Dupre perde 1 cadavere (339.3)
+  439    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  439    Shamino torna in fondo alla compagnia
+  441  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## A087_Dezana (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 400 nel corpo (in borsa), Iolo 15: si'
+src/converse/A087_Dezana.u6s: Dezana (PNG 87)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x400 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a very large woman with a deliberate smile.]
+    6  "I see that Dupre carries a departed friend."
+       
+       "Resurrection costs 400 gold, interested?" 
+
+> y
+  432  Dezana lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  439    RESURRECT Dupre
+  439    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  439    + Shamino riprende dal corpo 400 moneta d'oro (88)
+  439    Shamino torna in fondo alla compagnia
+  441  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -400 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +400 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## B049_Stephanie (scummvm, originale) P1 corpo nella borsa di Dupre, 350 monete sciolte a Dupre e 30 in borsa: si'
+src/converse/B049_Stephanie.u6s: Stephanie (PNG 148)
+compagnia 1,2,4, oro 1:0,2:350,4:0, oggetti 2:339.3 in borsa,2:88x30 in borsa, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a young woman who stares into the distance.]
+    6  "I sense that someone has met a terrible fate."
+       
+       "Will you make an offering of 350 gold?" 
+
+> y
+  401  Stephanie lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -1 cadavere (339.3)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## B049_Stephanie (scummvm, originale) P2 corpo nello zaino di Dupre (in testa) con le 65 monete di Shamino, 350 sciolte a Dupre: si'
+src/converse/B049_Stephanie.u6s: Stephanie (PNG 148)
+compagnia 1,2,4, oro 1:0,2:350,4:0, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a young woman who stares into the distance.]
+    6  "I sense that someone has met a terrible fate."
+       
+       "Will you make an offering of 350 gold?" 
+
+> y
+  401  Stephanie lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3)
+  408    + Shamino riprende dal corpo 65 moneta d'oro (88)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -65 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +65 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino
+######## B049_Stephanie (scummvm, originale) P3 oro dentro il corpo: Dupre 30 in borsa, 350 nel corpo (in borsa), Iolo 15: si'
+src/converse/B049_Stephanie.u6s: Stephanie (PNG 148)
+compagnia 1,2,4, oro 1:0,2:0,4:15, oggetti 2:339.3 in borsa,2:88x30 in borsa,2:88x350 nel corpo, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a young woman who stares into the distance.]
+    6  "I sense that someone has met a terrible fate."
+       
+       "Will you make an offering of 350 gold?" 
+
+> y
+  401  Stephanie lays hands upon the corpse...
+       
+       "Doman..."
+       
+       "thixus..."
+       
+       "anretu!"
+  408    RESURRECT Dupre
+  408    - Dupre perde 1 cadavere (339.3) (da una borsa)
+  408    + Shamino riprende dal corpo 350 moneta d'oro (88)
+  408    Shamino torna in fondo alla compagnia
+  410  And the dead live again!
+
+(in attesa di una parola)
+
+In tutto: karma +0
+inventari: Dupre -350 moneta d'oro (88); Dupre -1 cadavere (339.3); Shamino +350 moneta d'oro (88)
+compagnia: Avatar, Dupre, Iolo, Shamino

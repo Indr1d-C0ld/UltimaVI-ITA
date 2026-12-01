@@ -1,0 +1,24 @@
+F6.3, agente CRONISTA (9/10/2026): nell'indice dei salvataggi quelli nei sotterranei non avevano luogo.
+Materiale privato, come il resto di prove/.
+
+Che cosa cambia
+   mappa/salvataggi.py, classe Sotterranei (usata da con_luogo()): sotto terra (z 1-4), fuori dalle
+   zone dei tre luoghi di luoghi.json che stanno li', il nome e' quello dell'ingresso di dati/ingressi.json il cui arrivo
+   si raggiunge a piedi con meno passi, sul terreno del gioco (MAP, CHUNKS, TILEFLAG 0x02) con scale a pioli e buche dei
+   blocchi OBJBLKAI-DI; se a piedi non si arriva, con l'acqua; se no niente nome. Campi: 'luogo' e 'sotterraneo' l'id
+   dell'ingresso, 'luogo_nome' il nome ('fogne', «Fogne di Britain»). Senza i file del gioco, niente nome come prima.
+   Lo stesso riempimento rifa' esattamente 'fondo' e 'rete' di ingressi.json per tutti e 24 gli ingressi
+   (fondo_e_rete.py qui accanto, indipendente: usa la Mappa del banco di prova; e la prova sotterranei_come_ingressi).
+   Su 2000 caselle praticabili prese a caso nei livelli 1-4, 1713 hanno un nome e 287 no (zone che non si raggiungono da
+   nessun ingresso della tabella); la domanda piu' lenta 69 ms, l'indice intero della campagna in 0,3 s.
+
+Prove
+- Banco del cronista: salvataggi_nei_sotterranei e sotterranei_come_ingressi (esito_banco.txt); con salvataggi.py di
+  prima salvataggi_nei_sotterranei non torna.
+
+File
+  fondo_e_rete.py        il riscontro di 'fondo' e 'rete' di ingressi.json (anche --acqua)
+  esito_banco.txt
+
+Dopo il collaudo (9/10/2026, mattina): le correzioni sono in ../fix-cronista/LEGGIMI.txt (il tempo dei Sotterranei
+misurato in CPU nel banco, fonti_f62.py di col-sito, la frase della zingara in scummvm_extra.po).

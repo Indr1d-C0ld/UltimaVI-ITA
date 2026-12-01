@@ -1,0 +1,59 @@
+{
+ "descrizione": "Lord British col bit 7 (gia' conosciuto), alle 9 al trono; l'Avatar senza la chiave del castello 64/1 ma con la 64/14, e coi libri 151/70 e poi 151/75",
+ "per": [
+  "F6.5, collaudo della D52 (a) in ScummVM (mappa/studio/PROGETTO_F6.md §3.7, §4.2): OBJINPARTY 64/1 (la chiave del castello, mod/converse/A005_Lord_British.u6s:103-108) e OBJINPARTY e DELETE 151/75, Il mago di Oz (:283-306)"
+ ],
+ "note": "Libri e chiave tolti dal mondo (unici con la loro qualita'). L'uovo dei gargoyle davanti al trono tolto, come in lb_otto_rune.",
+ "ora": "09:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "compagnia": {
+  "pos": [
+   307,
+   349,
+   0
+  ]
+ },
+ "bit": {
+  "Lord British": [
+   0,
+   7
+  ]
+ },
+ "png": [
+  {
+   "attore": "Lord British"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 64,
+   "qualita": 14,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 151,
+   "qualita": 70,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  },
+  {
+   "obj": 151,
+   "qualita": 75,
+   "unico": true,
+   "a": "Avatar",
+   "dove": "zaino"
+  }
+ ]
+}

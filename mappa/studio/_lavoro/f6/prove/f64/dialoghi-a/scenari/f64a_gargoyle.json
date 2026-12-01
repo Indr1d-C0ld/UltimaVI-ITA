@@ -1,0 +1,74 @@
+{
+ "descrizione": "Troppo tardi?: alle 12 nella piazza davanti alla bottega del Fabbricante (112,138,5), lingua gargoyle, l'Amuleto della Sottomissione nello zaino dell'Avatar, i bit 0 delle tre statue (189, 190, 191); il Guaritore, l'Armaiolo e il Cuoco accanto alla compagnia",
+ "per": [
+  "F6.4 (PROGETTO_F6.md par. 3.4): le tre righe del contorno prima e dopo; la chiusura del Fabbricante (bit 1, +5 di karma), il saluto nuovo e le varianti dopo"
+ ],
+ "note": "I bit 0 delle statue si accendono al congedo (src/converse/B090_Mondain.u6s:114, B091_Minax.u6s:113, B092_Exodus.u6s:111). Il Fabbricante e i tre gargoyle gia' conosciuti (bit 0), come dopo una prima visita; tutti 'vicino', a due caselle dall'Avatar (Fabbricante a nord, Guaritore a ovest, Armaiolo a est, Cuoco a sud), col lavoro dell'agenda: il Talk dell'originale si fa muovendo il cursore di due caselle. L'amuleto (76) basta che sia nella compagnia: i listati lo cercano con OBJINPARTY.",
+ "ora": "12:00",
+ "gargoyle": 1,
+ "compagnia": {
+  "pos": [
+   112,
+   138,
+   5
+  ]
+ },
+ "bit": {
+  "189": [
+   0
+  ],
+  "190": [
+   0
+  ],
+  "191": [
+   0
+  ]
+ },
+ "flag": {
+  "Artigiano": "0x01",
+  "Guaritore": "0x01",
+  "Armaiolo": "0x01",
+  "Cuoco": "0x01"
+ },
+ "png": [
+  {
+   "attore": "Artigiano",
+   "vicino": [
+    0,
+    -2
+   ]
+  },
+  {
+   "attore": "Guaritore",
+   "vicino": [
+    -2,
+    0
+   ]
+  },
+  {
+   "attore": "Armaiolo",
+   "vicino": [
+    2,
+    0
+   ]
+  },
+  {
+   "attore": "Cuoco",
+   "vicino": [
+    0,
+    2
+   ]
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 76,
+   "a": "Avatar",
+   "dove": "zaino",
+   "unico": true
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

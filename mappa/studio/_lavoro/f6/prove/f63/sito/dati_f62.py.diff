@@ -1,0 +1,226 @@
+--- /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f63/sito/prima/dati_f62.py	2026-10-09 04:51:38.242495232 +0200
++++ mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py	2026-10-09 05:14:42.797599643 +0200
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+-"""F6.2: i dati del sito per «Il mondo si accorge di te» (mappa/studio/PROGETTO_F6.md §3.3, D12-D19 tutte a, §2.3; bozze
+-in mappa/studio/_lavoro/f6/reazioni.md §5 e §10, con le correzioni della revisione, §3.3 e §8.1).
++"""F6.2 e F6.3: i dati del sito per «Il mondo si accorge di te» (mappa/studio/PROGETTO_F6.md §3.3, D12-D19 tutte a, §2.3;
++bozze in mappa/studio/_lavoro/f6/reazioni.md §5 e §10, con le correzioni della revisione, §3.3 e §8.1). Nella F6.2 il
++lotto R1 (le imprese); dalla F6.3 (9/10/2026) anche i lotti R2 (Skara Brae dopo Quenton) e R3 (i compagni e il karma
++basso): un generatore solo per i tre lotti, cosi' non c'e' un ordine fra due script che scrivono gli stessi file.
+ 
+ Scrive in mappa/web/dati/:
+   reazioni.json  le reazioni che i listati di mod/converse dicono davvero: chi parla, il bit «già detto», il lotto, il
+@@ -10,22 +12,26 @@
+                  del karma la soglia e il punto in cui il bit si rispegne; la fonte con le righe del listato;
+   catalogo.json  i quattro traguardi (D3 a, D19 a) dopo in_buone_mani: «Sulla bocca di tutti», «Skara Brae ricorda
+                  Quenton», «Le malelingue» (segreto), «Un gargoyle a corte» (segreto), con i bit delle reazioni che ci
+-                 sono; un traguardo senza nessuna reazione nei listati non si scrive (Skara Brae aspetta la F6.3);
++                 sono; un traguardo senza nessuna reazione nei listati non si scrive (Skara Brae e' entrato con la F6.3);
+   indizi.json    l'indizio esplicito di missione_avatar/otto_rune: «Lord British vorrà vederle» (D16 a, §3.2), se R01
+                  c'è, con le rune che Lord British conta lette dalla condizione vera del listato.
+ 
+ Le reazioni si riconoscono nei listati, non si danno per scritte: per ciascuna del piano (PIANO, qui sotto: le 33 del
+ §3.3) si cerca nel listato di mod/converse il SETF del suo bit su d3:235, l'IF che apre il blocco (con la guardia
+ «già detto», salvo Nystul, che lo dice sempre) e i TEXT fino all'ENDIF; la condizione si confronta con quella del piano
+-(bozza mappa/studio/_lavoro/f6/prove/reazioni/reazioni.json); per il karma si legge l'IF che spegne il bit. Se l'agente
+-dei dialoghi ha scritto il suo elenco (prove/f62/dialoghi/elenco.json), ci si allinea a quello: le reazioni sono le sue,
+-e chi parla e il bit devono tornare con il piano e col listato. Se le righe cambiano, basta rilanciare (si ferma se
+-qualcosa non torna), poi il banco del cronista (f6/prove/f61/cronista/banco_cronista.py, prove F6.2) e
+-mappa/strumenti/genera_album.py, che esclude dall'album i bit di reazioni.json.
++(bozza mappa/studio/_lavoro/f6/prove/reazioni/reazioni.json); per il karma si legge l'IF che spegne il bit. Se gli
++agenti dei dialoghi hanno scritto i loro elenchi (prove/f62/dialoghi/elenco.json per il lotto R1, prove/f63/dialoghi/
++elenco.json per R2 e R3), ci si allinea a quelli, uniti (a parita' di id vale l'ultimo): le reazioni sono le loro, e chi
++parla e il bit devono tornare con il piano e col listato. Argomento, riga di diario e riassunto sono al «tu» (si ferma
++se trova il «voi»). Se le righe cambiano, basta rilanciare (si ferma se qualcosa non torna), poi
++mappa/strumenti/genera_album.py, che esclude dall'album i bit di reazioni.json, e il banco del cronista
++(f6/prove/f61/cronista/banco_cronista.py, prove F6.2 e F6.3).
+ 
+   dati_f62.py                     dice che cosa cambierebbe (nessuna scrittura)
+   dati_f62.py --scrivi            scrive reazioni.json, catalogo.json e indizi.json (stessa indentazione di oggi)
+   dati_f62.py --mod DIR --web DIR prova su altri listati e un'altra copia del sito (per il banco)
++  dati_f62.py --po FILE --elenco F1 F2  un altro .po, altri elenchi dei dialoghi (prove con listati finti:
++                                  f6/prove/f63/sito/finto_f63.py)
+ """
+ import argparse
+ import json
+@@ -41,7 +47,9 @@
+ from genera_album import pulisci     # noqa: E402  (il testo di dialogo leggibile fuori dal gioco, come l'album)
+ 
+ PRIMA = os.path.join(QUI, 'prima')     # i file del sito di prima della F6.2 (prima_f62), base dei ritocchi
+-ELENCO = os.path.join(QUI, '..', 'dialoghi', 'elenco.json')
++# gli elenchi degli agenti dei dialoghi: il lotto R1 (F6.2) e i lotti R2 e R3 (F6.3); quelli che ci sono, uniti
++ELENCHI = [os.path.join(QUI, '..', 'dialoghi', 'elenco.json'),
++           os.path.join(QUI, '..', '..', 'f63', 'dialoghi', 'elenco.json')]
+ BOZZA = os.path.join(QUI, '..', '..', 'reazioni', 'reazioni.json')
+ avvisi = []
+ 
+@@ -125,8 +133,10 @@
+       'Gertan sa che hai recitato il mantra all\'altare dove caddero i suoi uomini.',
+       'Gertan, ferito a Cove, viene a sapere della tua meditazione all\'altare della Compassione.'),
+     # --- lotto R2, Skara Brae dopo Quenton (F6.3) ---
++    # R18: le ultime parole gliele riferisce l'Avatar, e lei parla di suo padre («ti ha parlato delle ultime parole di
++    # suo padre» rovesciava le parti, F6.3)
+     R('R18', 'A089_Marney', 89, 2, 'R2', 'impresa', 'fantasma_quenton/pace',
+-      'delle ultime parole di suo padre', 'A Skara Brae, Marney sa chi ha ucciso suo padre.',
++      'di suo padre, che ha trovato pace', 'A Skara Brae, Marney sa chi ha ucciso suo padre.',
+       'Marney ascolta da te le ultime parole di suo padre.'),
+     R('R19', 'A085_Marta', 85, 1, 'R2', 'impresa', 'fantasma_quenton/pace',
+       'delle notti tornate tranquille', 'Marta torna a dormire tutta la notte.',
+@@ -144,32 +154,44 @@
+       'di quella notte', 'Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.',
+       'Stivius, il testimone di quella notte, torna su ciò che aveva detto.'),
+     # --- lotto R3, i compagni e il karma basso (F6.3) ---
++    # In ordine di personaggio, come il lotto R1 (Dupre, Shamino, Iolo, Chuckles), e per ciascuno l'impresa prima del
++    # karma, come nei listati: e' l'ordine della scheda dei Personaggi e degli Annali (F6.3)
++    # R24: l'argomento come quello di R05, la stessa compagnia (la bozza aveva «del vostro compagno gargoyle», al «voi»
++    # dei dialoghi; il sito parla al «tu», F6.3)
+     R('R24', 'A002_Dupre', 2, 1, 'R3', 'compagnia', 'terra_gargoyle/beh_lem',
+-      'del vostro compagno gargoyle', 'Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.',
++      'di Beh Lem, il gargoyle che viaggia con te', 'Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.',
+       'Dupre dice la sua sul gargoyle che viaggia con la compagnia.'),
+-    R('R25', 'A004_Iolo', 4, 1, 'R3', 'lingua', 'terra_gargoyle/lingua',
+-      'della lingua dei gargoyle', 'Iolo prova a mettere in musica la lingua dei gargoyle.',
+-      'Iolo si interessa alla lingua dei gargoyle che hai imparato.'),
+-    R('R26', 'A003_Shamino', 3, 1, 'R3', 'impresa', None,
+-      'dei fuochi fatui', 'Shamino sa che hai parlato con un fuoco fatuo.',
+-      'Shamino si stupisce che i fuochi fatui parlino.', missione='fuochi_fatui'),
+     R('R27', 'A002_Dupre', 2, 2, 'R3', 'karma', None,
+       'di come la gente guarda la compagnia', 'Dupre non è contento di come la gente guarda la compagnia.',
+       'Quando il tuo karma scende sotto 40, Dupre se ne accorge.'),
++    R('R26', 'A003_Shamino', 3, 1, 'R3', 'impresa', None,
++      'dei fuochi fatui', 'Shamino sa che hai parlato con un fuoco fatuo.',
++      'Shamino si stupisce che i fuochi fatui parlino.', missione='fuochi_fatui'),
++    # R29: «che vi evitano» era un «voi»; il sito dice «la compagnia», come il riassunto e R27, R28 (F6.3)
++    R('R29', 'A003_Shamino', 3, 2, 'R3', 'karma', None,
++      'delle bestie che evitano la compagnia', 'Shamino nota che le bestie della foresta evitano la compagnia.',
++      'Quando il tuo karma scende sotto 40, Shamino lo legge nella foresta.'),
++    R('R25', 'A004_Iolo', 4, 1, 'R3', 'lingua', 'terra_gargoyle/lingua',
++      'della lingua dei gargoyle', 'Iolo prova a mettere in musica la lingua dei gargoyle.',
++      'Iolo si interessa alla lingua dei gargoyle che hai imparato.'),
+     R('R28', 'A004_Iolo', 4, 2, 'R3', 'karma', None,
+       'di una canzone poco lusinghiera', 'Iolo ha sentito un menestrello cantare male della compagnia.',
+       'Quando il tuo karma scende sotto 40, Iolo ne sente cantare.'),
+-    R('R29', 'A003_Shamino', 3, 2, 'R3', 'karma', None,
+-      'delle bestie che vi evitano', 'Shamino nota che le bestie della foresta evitano la compagnia.',
+-      'Quando il tuo karma scende sotto 40, Shamino lo legge nella foresta.'),
+-    R('R30', 'A010_Chuckles', 10, 1, 'R3', 'karma', None,
+-      'della tua aureola', 'Chuckles canta una filastrocca sulla tua virtù perduta.',
+-      'Quando il tuo karma scende sotto 20, Chuckles ne fa una filastrocca.'),
+     R('R33', 'A010_Chuckles', 10, 2, 'R3', 'impresa', 'caccia_chuckles/smith',
+       'del cavallo che parla', 'Chuckles ride: il cavallo ha parlato.',
+       'Chuckles vuole sapere com\'è finita la caccia al suo indizio.'),
++    R('R30', 'A010_Chuckles', 10, 1, 'R3', 'karma', None,
++      'della tua aureola', 'Chuckles canta una filastrocca sulla tua virtù perduta.',
++      'Quando il tuo karma scende sotto 20, Chuckles ne fa una filastrocca.'),
+ ]
+ PER_ID = {r['id']: r for r in PIANO}
++# Il sito parla al «tu» (§2.2 regola 10): argomento, riga di diario e riassunto senza il «voi» dei dialoghi (F6.3: la
++# bozza di R24 e di R29 l'aveva)
++VOI = re.compile(r"\b(avete|siete|vostr[aeio]|voi|vi)\b", re.I)
++for _r in PIANO:
++    for _k in ('argomento', 'diario', 'riassunto'):
++        if VOI.search(_r[_k]):
++            sys.exit("%s: %s «%s» e' al «voi», il sito parla al «tu»" % (_r['id'], _k, _r[_k]))
+ # L'argomento segue «ti ha parlato» negli Annali («Lord British ti ha parlato della lingua dei gargoyle», statistiche.js)
+ # e, senza la preposizione, il titolo «Ti ha parlato di…» nella scheda («La lingua dei gargoyle», personaggi.js,
+ # temaDi): deve cominciare con «di» o con una sua forma articolata (correzione del collaudo del sito, 9/10)
+@@ -182,6 +204,9 @@
+ # punti sopra (§3.3, rilievo M6 della revisione)
+ SOGLIA = {'R03': 40, 'R27': 40, 'R28': 40, 'R29': 40, 'R06': 20, 'R30': 20}
+ 
++# la fase che ha scritto ciascun lotto (per le fonti dei traguardi)
++FASE = {'R1': 'F6.2', 'R2': 'F6.3', 'R3': 'F6.3'}
++
+ # I quattro traguardi (D19 a; f6/reazioni.md §10.4), con chi ne fa parte. «Sulla bocca di tutti»: le imprese del lotto
+ # R1, senza il karma e senza Beh Lem (che e' «Un gargoyle a corte»); con D12 a ci sono anche Boskin e Gertan, che la
+ # ricerca lasciava fuori perche' facoltativi. Nessuno descrive l'impresa prima che la si faccia.
+@@ -191,8 +216,10 @@
+                     'delle rune.',
+      'categoria': 'incontri', 'segreto': False, 'tipo': 'tutte',
+      'chi': lambda r: r['lotto'] == 'R1' and r['tipo'] != 'karma' and r['id'] != 'R05'},
++    # la descrizione della F6.2 diceva «quando non c'è più nulla da nascondere»: il traguardo non e' segreto (D19 a), e
++    # quella frase anticipava che c'e' qualcosa da scoprire. Ora dice solo chi parla (F6.3)
+     {'id': 'skara_brae_ricorda', 'titolo': 'Skara Brae ricorda Quenton',
+-     'descrizione': 'Senti che cosa dice Skara Brae del vecchio Quenton, quando non c\'è più nulla da nascondere.',
++     'descrizione': 'Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani.',
+      'categoria': 'incontri', 'segreto': False, 'tipo': 'tutte', 'chi': lambda r: r['lotto'] == 'R2'},
+     {'id': 'le_malelingue', 'titolo': 'Le malelingue',
+      'descrizione': 'Lascia scendere il karma tanto che qualcuno te lo faccia notare.',
+@@ -310,10 +337,21 @@
+     return ' '.join(c.split())
+ 
+ 
+-def leggi_elenco(percorso):
+-    """L'elenco dell'agente dei dialoghi (prove/f62/dialoghi/elenco.json, di reazioni_f62.py): {'reazioni': [...]} o una
+-    lista di voci con 'id'; di ogni voce servono il PNG e il bit «già detto» ('bit_gia_detto': {npc, bit}, o 'npc' e
+-    'bit') e il listato se lo dice ('listato', 'sid' o 'file')."""
++def leggi_elenco(percorsi):
++    """Gli elenchi degli agenti dei dialoghi (prove/f62/dialoghi/elenco.json, di reazioni_f62.py; prove/f63/dialoghi/
++    elenco.json per i lotti R2 e R3), uniti: a parita' di id vale l'ultimo. None se non ce n'e' nessuno."""
++    fuori = None
++    for p in percorsi:
++        uno = leggi_un_elenco(p)
++        if uno is not None:
++            fuori = dict(fuori or {})
++            fuori.update(uno)
++    return fuori
++
++
++def leggi_un_elenco(percorso):
++    """Un elenco: {'reazioni': [...]} o una lista di voci con 'id'; di ogni voce servono il PNG e il bit «già detto»
++    ('bit_gia_detto': {npc, bit}, o 'npc' e 'bit') e il listato se lo dice ('listato', 'sid' o 'file')."""
+     if not os.path.exists(percorso):
+         return None
+     d = json.load(open(percorso, encoding='utf-8'))
+@@ -451,9 +489,10 @@
+         cond = flag[0] if len(flag) == 1 else {'tipo': t['tipo'], 'di': flag}
+         # una citazione per ogni SETF (R09 e R10 accendono lo stesso bit da due righe diverse)
+         fonte = '; '.join('%s (%s: SETF %d)' % (fonti_setf[i], i, b) for (n, b), ids in gruppi.items() for i in ids)
++        fasi = ' e '.join(sorted({FASE[r['lotto']] for r in chi}))
+         fuori.append({'id': t['id'], 'titolo': t['titolo'], 'descrizione': t['descrizione'], 'categoria': t['categoria'],
+                       'segreto': t['segreto'], 'condizione': cond,
+-                      'fonte': fonte + '; mappa/web/dati/reazioni.json (F6.2, %s)' % ', '.join(r['id'] for r in chi)})
++                      'fonte': fonte + '; mappa/web/dati/reazioni.json (%s, %s)' % (fasi, ', '.join(r['id'] for r in chi))})
+     return fuori, saltati
+ 
+ 
+@@ -534,14 +573,16 @@
+     ap.add_argument('--mod', default=os.path.join(PROGETTO, 'mod', 'converse'), help='i listati da leggere')
+     ap.add_argument('--web', default=os.path.join(PROGETTO, 'mappa', 'web'), help='il sito (scrive in dati/)')
+     ap.add_argument('--po', default=os.path.join(PROGETTO, 'traduzione', 'dialoghi.po'))
+-    ap.add_argument('--elenco', default=ELENCO, help='l\'elenco dell\'agente dei dialoghi (se c\'e\')')
++    ap.add_argument('--elenco', nargs='*', default=ELENCHI,
++                    help='gli elenchi degli agenti dei dialoghi (quelli che ci sono, uniti; di serie F6.2 e F6.3)')
+     a = ap.parse_args()
+     dati = os.path.join(a.web, 'dati')
+     po = u6po.read(a.po)
+     album = json.load(open(os.path.join(dati, 'album.json'), encoding='utf-8'))
+     elenco = leggi_elenco(a.elenco)
+-    print('elenco dei dialoghi: %s' % ('%d reazioni (%s)' % (len(elenco), a.elenco) if elenco is not None
+-                                        else 'non c\'e\' ancora: valgono i listati'))
++    print('elenchi dei dialoghi: %s' % ('%d reazioni (%s)' % (len(elenco), ', '.join(
++        os.path.relpath(x, PROGETTO) for x in a.elenco if os.path.exists(x))) if elenco is not None
++        else 'non ce n\'e\' ancora: valgono i listati'))
+     rr, fonti_setf = reazioni(a.mod, po, album, elenco)
+     cat = json.load(open(os.path.join(dati, 'catalogo.json'), encoding='utf-8'))
+     controlla_passi(cat, rr)
+@@ -554,7 +595,8 @@
+         voci.append(r)
+     coppie = sorted({(r['npc'], r['bit']) for r in voci})
+     uscita = {'versione': 1,
+-              'nota': "Il mondo si accorge di te (mappa/studio/PROGETTO_F6.md §3.3, D12-D19). Una reazione e' sentita "
++              'nota': "Il mondo si accorge di te (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, "
++                      "R2 e R3 dalla F6.3. Una reazione e' sentita "
+                       "quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue "
+                       "due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. "
+                       "Lo scrive mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py dai listati di mod/converse.",
+@@ -565,7 +607,7 @@
+     for t in tt:
+         print('traguardo %s: %s' % (t['id'], json.dumps(t['condizione'])))
+     for s in saltati:
+-        print('traguardo %s: nessuna sua reazione nei listati, non si scrive (rilanciare dopo la F6.3)' % s)
++        print('traguardo %s: nessuna sua reazione nei listati (o negli elenchi dei dialoghi), non si scrive' % s)
+     print('indizio otto_rune: %s' % ('con «Lord British vorrà vederle»' if any(r['id'] == 'R01' for r in voci)
+                                      else 'come prima (R01 non c\'e\' ancora)'))
+     print('%d reazioni, %d voci (coppie PNG/bit diverse)' % (len(voci), len(coppie)))

@@ -1,0 +1,34 @@
+F6.3, correzione «cronista» dopo il collaudo (9/10/2026, mattina). Tre difetti, tutti verificati e corretti.
+Materiale privato, come il resto di prove/.
+
+1. f62/col-sito/fonti_f62.py si fermava con IndexError sui dati della F6.3 (collaudo «sito»).
+   Da quando dati_f62.py scrive la fase, le fonti dei traguardi citano «(F6.2 e F6.3, ...)» o «(F6.3, ...)», e la
+   ricerca di «(F6.2, ...)» non trovava nulla. Corretto: la ricerca accetta le tre forme
+   (\(F6\.[23](?: e F6\.3)?, ...\)), e se non trova l'elenco conta un NO invece di fermarsi; controlla anche
+   skara_brae_ricorda. Esito: 33 controlli, 0 fonti che non tornano, uscita 0 (esito_fonti_f62.txt); la copia di prima
+   (prima/fonti_f62.py) si ferma ancora con IndexError. La nuova ricerca trova anche gli elenchi di prima della F6.3
+   (f63/sito/prima/catalogo.json: «(F6.2, R03, R06)» e gli altri).
+
+2. La prova sotterranei_come_ingressi del banco diventava rossa a caso con la macchina carica (collaudo
+   «eseguibili-cronista»). Corretto: il tempo si misura in CPU (time.process_time()), soglia 0,5 s; il tempo a parete si
+   stampa soltanto. Esito in esito_tempo_sotterranei.txt: macchina scarica 29-34 ms di CPU; con 16 processi miei che
+   caricano la CPU 46-47 ms di CPU e 103-244 ms a parete (con la soglia di prima, 100 ms a parete, tutti e tre i lanci
+   sarebbero stati NON TORNA), sempre OK. Nel banco intero con load 22: 50 ms di CPU.
+
+3. La frase di ScummVM da allineare alla narrazione stava in scummvm_extra.po, non (solo) in scummvm.po (collaudo
+   «eseguibili-cronista»). Vero: scummvm_entries() fa entries.update(load_po('scummvm_extra.po'))
+   (tools/u6it.py:754-756), e vince scummvm_extra.po:77-78. Corretti tutti e due i msgstr
+   (traduzione/scummvm_extra.po:78 e traduzione/scummvm.po:2421) in «"La via dell'Avatar si apre ai vostri piedi,
+   nobile », come in traduzione/narrazione.po:544. u6it.py check ok; build --out in scratch e poi build vera in
+   build/ul6 (SAVEGAME e CONFIG.U6 uguali prima e dopo, md5): u6it_cut.tab riga 61 ha il testo nuovo
+   (esiti_scummvm/u6it_cut_riga61.txt). ScummVM vero (copia del binario, config, savepath e XDG in scratch,
+   --extrapath scummvm-it/dati), «Crea un eroe» Collaudo fino al congedo della zingara: «"La via dell'Avatar si apre ai
+   vostri piedi, nobile Collaudo," intona la zingara.» (esiti_scummvm/congedo-zingara-scummvm.png).
+
+Dopo tutto: banco del cronista intero verde (esito_banco.txt: storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6), fonti_f63.py 0 fonti che non tornano, dati_f61.py e dati_f62.py senza --scrivi «gia' cosi'»,
+genera_album.py --uscita in scratch uguale a web/dati/album.json (nessun bit nuovo).
+
+File
+  esiti_scummvm/            il congedo della zingara in ScummVM e la riga 61 di u6it_cut.tab
+  esito_banco.txt, esito_fonti_f62.txt, esito_tempo_sotterranei.txt
+  prima/                    i file prima di questa correzione: fonti_f62.py, scummvm.po, scummvm_extra.po

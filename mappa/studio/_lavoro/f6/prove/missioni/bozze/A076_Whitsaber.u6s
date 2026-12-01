@@ -1,0 +1,206 @@
+; Whitsaber - CONVERSE.A elemento 76, NPC 76
+; F6, la runa restituita (studio in mappa/studio/_lavoro/f6/missioni.md). Whitsaber dice che chi
+;   prende la Runa dell'Onore la restituira' per onore (L002), ma nell'originale nessun dialogo lo
+;   verifica. "rune" e "retu": con la runa 247 nella compagnia chiede se l'Avatar ha finito e la
+;   prende dal portatore restituito da OBJINPARTY (PROGETTO_F5.md 6.1, regola 5); con la runa nel
+;   proprio zaino (HASOBJ su se stesso, come Antonio in A092) la ripresta all'Avatar con il
+;   controllo del peso. Bit 4 di Whitsaber: runa riportata almeno una volta, +5 di karma una volta
+;   sola. La tiene in casa: un dialogo non rimette oggetti sulla mappa, il piedistallo resta vuoto.
+;   Dopo il GIVE, HASOBJ su se stesso controlla che la runa sia arrivata: nell'originale una runa dentro
+;   una borsa la trova OBJINPARTY ma GIVE non la prende (prova dell'8/10/2026); allora
+;   Whitsaber chiede di tirarla fuori, senza karma ne' bit.
+;   Bit 1 e 5-7 liberi. Niente IF annidati.
+    SIDENT 76 "Whitsaber"
+    SLOOK "a balding but distinguished man."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "Recognizing you, fear fills the former pirate's eyes."
+    WAIT
+    TEXT "\n\n\"What do you want? I thought we had a deal!\""
+    JUMP L000
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Welcome back, Avatar!\""
+    ELSE
+    TEXT "\"Welcome, Avatar!\""
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Lord Whitsaber, mayor of this honorable town!\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I am entrusted with an honor above all others-that of governing Trinsic, the Town of @Honor!\""
+    JUMP L000
+    KEYWORDS "trin,town,hono"
+    ANSWER
+    TEXT "\"Every citizen of this fine town strives every day to be a living example of honor.\""
+    WAIT
+    TEXT "\n\n\"Of course, thy own example guides us all, Avatar!\""
+    JUMP L000
+    KEYWORDS "map,ship,hawk,capt,home"
+    ANSWER
+    IF d3:235 d3:3 FLAG EVAL
+    TEXT "\"I gave you the map. What more do you want?\""
+    JUMP L000
+    ENDIF
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"All right! If thou wouldst but promise to keep my secret, I'll give thee the map!\"\n\n\"Agreed?\" "
+    JUMP L003
+    ELSE
+    TEXT "\"What are you insinuating?\""
+    JUMP L000
+    ENDIF
+    KEYWORDS "pira"
+    ANSWER
+    TEXT "\"Me, a pirate? Absurd!\""
+    WAIT
+    TEXT "\n\nHe laughs out loud...but you sense a trace of fear in his voice!"
+    JUMP L000
+    KEYWORDS "sand,alas,gord,firs,mate"
+    ANSWER
+    TEXT "\"Wh--what did Sandy tell you?\""
+    WAIT
+    TEXT "\n\n\"Did he say I was once a @pirate?\" "
+    JUMP L001
+    KEYWORDS "rune"
+    ANSWER
+    JUMP L190
+    KEYWORDS "retu"
+    ANSWER
+    JUMP L190
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"The Mantra of Honor? Let me think...\""
+    WAIT
+    TEXT "\n\n\"Oh yes, I remember now. It's 'summ.'\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"Goodbye, Avatar! Thou hast my thanks!\""
+    WAIT
+    TEXT "\n\n\"Truly are thy compassion and honor an example to us all!\"\n"
+    ELSE
+    TEXT "\"Good $T, Avatar. Return again when thou hast more time to chat!\"\n"
+    ENDIF
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I beg thy pardon, Avatar?\""
+    JUMP L000
+    ENDANSWER
+L001:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    SETF d3:235 EVAL d3:2 EVAL
+    TEXT "\"Then all is lost!\""
+    WAIT
+    TEXT "\n\n\"Have pity, Avatar, and keep my secret!\""
+    WAIT
+    TEXT "\n\n\"I have changed since those dark days, truly I have!\""
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "He seems strangely relieved. \"Oh. Well, good, because it isn't true!\""
+    JUMP L000
+    ENDANSWER
+L002:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Oh.\" He seems disappointed somehow."
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Because Trinsic is the Town of Honor!\""
+    WAIT
+    TEXT "\n\n\"None here would be dishonorable enough to steal it.\""
+    WAIT
+    TEXT "\n\n\"And surely, if any took the rune, they would do the honorable thing and return it afterwards!\""
+    JUMP L000
+    ENDANSWER
+L003:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Oh, thank you, Avatar.\""
+    WAIT
+    TEXT "\n\nHe hands over his piece of the map."
+    GIVE d4:401 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:3 EVAL
+    WAIT
+    TEXT "\n\"I'll rely on thy honor to keep my secret.\""
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"But what more can I do? I cannot change the past!\""
+    WAIT
+    TEXT "\n\n\"By giving you the map, do I not prove that I have changed my ways?\""
+    WAIT
+    TEXT "\n\"No pirate would willingly give up the key to such a treasure!\""
+    JUMP L000
+    ENDANSWER
+; --- F6: la runa riportata e riprestata (L190: la risposta originale a "rune", spostata qui) --
+L190:
+    IF d3:247 d3:0 OBJINPARTY d4:32769 NE EVAL
+    JUMP L200
+    ENDIF
+    IF d3:235 d3:247 d3:0 HASOBJ EVAL
+    JUMP L220
+    ENDIF
+    TEXT "\"The Rune of Honor? Why, it is on a pedestal in the center of town!\""
+    WAIT
+    TEXT "\n\n\"Even though the rune is our most prized possession, we do not guard it!\""
+    WAIT
+    TEXT "\n\n\"And dost thou know why not?\" "
+    JUMP L002
+L200:
+    TEXT "\"Ah, the Rune of Honor! Hast thou finished thy business with it, Avatar?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then keep it as long as thy quest requires. Trinsic knows thou wilt return it.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    DECL 0 VAR
+    ASSIGN d3:247 d3:0 OBJINPARTY EVAL
+    GIVE d3:247 EVAL d3:0 EVAL 0 VAR EVAL d3:235 EVAL
+    IF d3:235 d3:247 d3:0 HASOBJ d3:0 EQ EVAL
+    TEXT "\"Hmm? It seems to be buried in one of thy packs, Avatar. Take it out, and I'll gladly have it back.\""
+    JUMP L000
+    ENDIF
+    TEXT "He takes the rune with a little bow. \"Thou hast done the honorable thing, as I knew thou wouldst!\""
+    WAIT
+    TEXT "\n\n\"I'll keep it in my house for now, mind. A pedestal in the open square, with gargoyles abroad... well. Shouldst thou need it again, thou hast but to ask.\""
+    IF d3:235 d3:4 FLAG d3:0 EQ EVAL
+    ADDKARMA d3:5 EVAL
+    SETF d3:235 EVAL d3:4 EVAL
+    ENDIF
+    JUMP L000
+L220:
+    TEXT "\"The Rune of Honor is safe in my keeping. Dost thou need it again?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then it stays with me.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:1 CANCARRY d3:247 d3:1 WEIGHT LT EVAL
+    TEXT "\"Thou art carrying too much, Avatar. Lighten thy load and come back for it.\""
+    JUMP L000
+    ENDIF
+    GIVE d3:247 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    TEXT "\"Take it, with Trinsic's blessing, and bring it home when thou art done.\""
+    JUMP L000

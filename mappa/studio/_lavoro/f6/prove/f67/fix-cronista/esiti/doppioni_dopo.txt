@@ -1,0 +1,55 @@
+== discesa
+   riga: traguardo | Traguardo sbloccato: Il ritorno. | g_primi_passi
+   riga: livello | Scendi nei sotterranei (livello 1). | None
+   riga: traguardo | Traguardo sbloccato: Nel buio. | g_dungeon_1
+   imprese della strofa: ['traguardo:g_dungeon_1']
+   versi: Per "Nel buio" / su il bicchiere! / E giù a bere!
+   file:
+      CANTO 1 78146520
+      Per "Nel buio"
+      su il bicchiere!
+      E giù a bere!
+      
+   al bivacco: ['Al bivacco Iolo canta: «Per "Nel buio" / su il bicchiere! / E giù a bere!»']
+== nave
+   riga: traguardo | Traguardo sbloccato: Il ritorno. | g_primi_passi
+   riga: luogo | Arrivi per la prima volta a Britain. | Britain
+   riga: veicolo | Sali sulla nave. | None
+   riga: traguardo | Traguardo sbloccato: Capitano. | g_nave
+   imprese della strofa: ['luogo:Britain', 'traguardo:g_nave']
+   versi: Ecco Britain! / Ride ogni cuore. / "Capitano": / lode al valore!
+   file:
+      CANTO 1 78146520
+      Ecco Britain!
+      Ride ogni cuore.
+      "Capitano":
+      lode al valore!
+      
+   al bivacco: ['Al bivacco Iolo canta: «Ecco Britain! / Ride ogni cuore. / "Capitano": / lode al valore!»']
+== stonegate
+   riga: traguardo | Traguardo sbloccato: Il ritorno. | g_primi_passi
+   riga: luogo | Arrivi per la prima volta a Stonegate. | Stonegate
+   riga: traguardo | Traguardo sbloccato: La porta di pietra. | stonegate
+   imprese della strofa: ['traguardo:stonegate']
+   versi: Per "La porta di pietra" / su il bicchiere! / E giù a bere!
+   file:
+      CANTO 1 78146520
+      Per "La porta di
+      pietra"
+      su il bicchiere!
+      E giù a bere!
+      
+   al bivacco: ['Al bivacco Iolo canta: «Per "La porta di pietra" / su il bicchiere! / E giù a bere!»']
+== relitto
+   riga: traguardo | Traguardo sbloccato: Il ritorno. | g_primi_passi
+   riga: luogo | Arrivi per la prima volta al Relitto. | Shipwreck
+   riga: traguardo | Traguardo sbloccato: Il relitto. | relitto
+   imprese della strofa: ['traguardo:relitto']
+   versi: Ecco "Il relitto" / per tutti quanti! / Avanti, avanti!
+   file:
+      CANTO 1 78146520
+      Ecco "Il relitto"
+      per tutti quanti!
+      Avanti, avanti!
+      
+   al bivacco: ['Al bivacco Iolo canta: «Ecco "Il relitto" / per tutti quanti! / Avanti, avanti!»']

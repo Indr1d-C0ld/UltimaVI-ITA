@@ -1,0 +1,62 @@
+{
+ "descrizione": "correzioni F6.7 (fix-motore): Ariana entra da est, oltre la fascia di actor_update_all. Alle 18:50 la compagnia aspetta nella Taverna del Cinghiale Blu (381,406, come f61/dialoghi/scenari/f61_arrivo.json), Ariana e' messa a est (425,406), fuori dalla fascia; Finn, che dalle 16 chiede l'elemosina a 386,413, e' messo addormentato in 304,401 (se no viene a parlare e il dialogo si prende i tasti). Alle 19:00 la meta di Ariana (378,406) e' sullo schermo: con la finestra grande (41x25) e la compagnia a x 381 la fascia finisce a x 399 e lo schermo a x 401, quindi nessun passo fuori dallo schermo verso est sta nella fascia: l'ingresso e' oltre la fascia, e Ariana deve camminare da li' col ramo lontano di actor_update_all",
+ "per": [
+  "F6.7, correzione del collaudo del codice: il PNG fatto entrare oltre la fascia di actor_update_all"
+ ],
+ "ora": "18:50",
+ "compagnia": {
+  "pos": [
+   381,
+   406,
+   0
+  ],
+  "formazione": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "flag": {
+  "Anya": "0x0f",
+  "Ariana": "0x13",
+  "Matt": "0x00"
+ },
+ "png": [
+  {
+   "attore": "Ariana",
+   "pos": [
+    425,
+    406,
+    0
+   ]
+  },
+  {
+   "attore": "Anya"
+  },
+  {
+   "attore": "Matt"
+  },
+  {
+   "attore": 163,
+   "pos": [
+    304,
+    401,
+    0
+   ],
+   "stato": "0x04"
+  }
+ ]
+}

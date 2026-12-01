@@ -1,0 +1,472 @@
+{
+ "caso": "q_lb_libro_70",
+ "descrizione": "Lord British: con la 64/1 e il solo libro 151/70",
+ "scenario": "f65/motore/scenari/lb_libro_70.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 80,
+ "pid_scummvm": 74784,
+ "pid_cronista": 74775,
+ "secondi_tasti": 33.5,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 349,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 350,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 350,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 307,
+    "y": 351,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 307,
+    "y": 349,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 308,
+    "y": 348,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 306,
+    "y": 348,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 306,
+    "y": 349,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00"
+ },
+ "compagnia_cambia": [],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    64,
+    1,
+    0,
+    0
+   ],
+   [
+    151,
+    70,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Up",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "space",
+  "sleep:1.5",
+  "avanti:2",
+  "sleep:1",
+  "shot:2_saluto",
+  "type:mago",
+  "Return",
+  "sleep:2",
+  "space",
+  "sleep:1.5",
+  "space",
+  "sleep:1.5",
+  "shot:3_domanda",
+  "s",
+  "sleep:2",
+  "shot:4_risposta",
+  "avanti:5",
+  "sleep:1",
+  "shot:5",
+  "type:bye",
+  "Return",
+  "sleep:2",
+  "shot:6_fine",
+  "space",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 5
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 5,
+     "pos": 4662
+    },
+    1
+   ],
+   [
+    4,
+    "parola",
+    {
+     "png": 5,
+     "pos": 5280
+    },
+    1
+   ],
+   [
+    5,
+    "dialogo_fine",
+    {
+     "png": 5,
+     "domande": 2,
+     "parole": 2,
+     "sec": 27
+    },
+    1
+   ],
+   [
+    6,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 5,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete il nobile sovrano di Britannia."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Salute a voi, Sir Thomas. Di che cosa desiderate parlare?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "mago",
+      "parola": "mago",
+      "risposta": 1,
+      "chiavi": "mago,oz,libr,wiza,book"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Colleziono libri rari.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ce n'è uno in particolare che cerco da molti anni.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"S'intitola 'Il Mago di Oz'. Ne avete mai sentito parlare?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ebbene, se vi capitasse di trovarlo nei vostri viaggi, vi sarei molto grato se me lo portaste.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ho promesso una ricca ricompensa a chiunque me ne porti una copia.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "bye",
+      "parola": "bye",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Che la fortuna vi arrida.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 09:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 09:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 09:00",
+    "quest",
+    "La missione dell'Avatar: Lord British ti ha riconosciuto dalle risposte sul Compendio e ti ha raccontato dell'invasione dei gargoyle. (già compiuto prima del diario)",
+    "missione_avatar/udienza"
+   ],
+   [
+    1,
+    "7-04-0161 09:00",
+    "quest",
+    "Un libro per Dr. Cat: Hai trovato il libro di strategia di Snilwit. (già compiuto prima del diario)",
+    "libro_snilwit/libro"
+   ],
+   [
+    1,
+    "7-04-0161 09:00",
+    "traguardo",
+    "Traguardo sbloccato: Il vero Avatar (già compiuto prima del diario).",
+    "vero_avatar"
+   ],
+   [
+    1,
+    "7-04-0161 09:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 09:01",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 09:01",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "libro_snilwit",
+    "libro",
+    "7-04-0161 09:00"
+   ],
+   [
+    1,
+    "missione_avatar",
+    "udienza",
+    "7-04-0161 09:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 09:00"
+   ],
+   [
+    1,
+    "vero_avatar",
+    "7-04-0161 09:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": []
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

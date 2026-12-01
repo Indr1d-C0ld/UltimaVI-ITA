@@ -1,0 +1,50 @@
+{
+ "descrizione": "Fentrissa: una nave (350) con la colletta che non basta: Avatar 100, Dupre 100, Shamino 0, Iolo 50",
+ "note": "src/converse/B022_Fentrissa.u6s:172-222: la colletta toglie a tutti, poi L011 rende ai membri da 0 a (23 VAR) - 1: l'ultimo (Iolo) non riavrebbe le sue 50.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "per": [
+  "F6.6, collaudo del listino (col-listino): una voce di web/dati/botteghe.json confrontata col gioco"
+ ],
+ "png": [
+  {
+   "attore": "Fentrissa",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 137
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Dupre",
+   "quantita": 100,
+   "dove": "zaino"
+  },
+  {
+   "a": "Shamino",
+   "quantita": 0,
+   "dove": "zaino"
+  },
+  {
+   "a": "Iolo",
+   "quantita": 50,
+   "dove": "zaino"
+  }
+ ]
+}

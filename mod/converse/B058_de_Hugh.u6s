@@ -1,0 +1,127 @@
+; de Hugh - CONVERSE.B elemento 58, NPC 157
+; F6.4, i fili sciolti: "Il demone del deserto" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.5; D21 a,
+;   D23 a). de Hugh vuole un esercito per uccidere il "demone" Sin'Vraal (src/converse/B058_de_Hugh.u6s:38-45).
+;   Alla parola "demo,daem,kill,sin,'vra,vraa", dopo la sua risposta di sempre, con il bit 0 di Sin'Vraal (141, acceso
+;   chiedendogli il nome, src/converse/B042_Sin_Vraal.u6s:10-13; condizione sola, revisione L6) e il bit 1 di de Hugh
+;   spento: l'Avatar gli racconta chi e' Sin'Vraal (L002) e de Hugh rinuncia alla caccia: SETF 1, +2 di karma, una
+;   volta sola. La narrazione non dice del pirata trascinato via dalle formiche (Sin'Vraal ne parla solo a "pira").
+;   Con il bit 1 le risposte all'esercito e al demone sono la rinuncia. Koranada (B060) lo nota.
+;   Bit 1 di de Hugh libero, verificato il 9/10/2026 (f6/prove/f64/dialoghi-b/bit_prima.txt). Niente parole nuove.
+    SIDENT 157 "de Hugh"
+    SLOOK "a commanding presence: a tall warrior in black armor.\n*"
+    SCONVERSE
+    TEXT "He stands and bows to you. \"`$G."
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    SETF d3:235 EVAL 0 EVAL
+    TEXT " Art thou a warrior?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then why hast thou come to Serpent's Hold?\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Good! I seek @courageous warriors to accompany me.\""
+    ENDANSWER
+    ELSE
+    TEXT "\""
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Who wants to know?\"\n"
+    ASK
+    TEXT "\n\"Well, `$Z, I am Baron de Hugh.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I am a @mercenary now.\""
+    JUMP L000
+    KEYWORDS "join,merc"
+    ANSWER
+    TEXT "\"First I shall gather an @army.\""
+    JUMP L000
+    KEYWORDS "army,warr,acco"
+    ANSWER
+;   F6.4: dopo la rinuncia (bit 1) niente piu' caccia
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"I have given up the hunt. My blade needs a worthier foe.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"I plan to build my reputation as a great fighter.\"\n*\n\"My army and I will kill the mighty daemon @Sin'Vraal!\""
+    JUMP L000
+    KEYWORDS "demo,daem,kill,sin,'vra,vraa"
+    ANSWER
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"I have given up the hunt. My blade needs a worthier foe.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"He is a malevolent creature, lord over numerous servants who crawl about the @desert.\""
+    IF d3:141 d3:0 FLAG EVAL
+    JUMP L002
+    ENDIF
+    JUMP L000
+    KEYWORDS "dese"
+    ANSWER
+    TEXT "\"It is on the north-eastern tip of Britannia. Look it up on a map.\""
+    JUMP L000
+    KEYWORDS "cour"
+    ANSWER
+    TEXT "\"It is foolish to be courageous unless one is backed by a well-trained force of fighters.\""
+    WAIT
+    TEXT "\n\n\"Or unless one happens to be the @Avatar, I imagine.\""
+    JUMP L000
+    KEYWORDS "avat"
+    ANSWER
+    TEXT "\"I heard at the @guild that the Avatar was in town!\""
+    JUMP L000
+    KEYWORDS "guil,orde"
+    ANSWER
+    TEXT "\"@Koronada says I will be considered for membership when I have done something noteworthy.\""
+    WAIT
+    TEXT "\n\n\"Have ye ever done aught worthy of note?\" "
+    JUMP L001
+    KEYWORDS "koro"
+    ANSWER
+    TEXT "\"He is firm but fair.  He does not wish to see any unworthy person bear the Silver Serpent @blazon.\""
+    JUMP L000
+    KEYWORDS "silv,serp"
+    ANSWER
+    TEXT "\"I believe the silver serpent is a quick and highly venomous creature.\""
+    JUMP L000
+    KEYWORDS "blaz"
+    ANSWER
+    TEXT "\"A blazon is a shield marking, such as a @serpent.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Good luck, $G.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"That I cannot help ye with.\""
+    JUMP L000
+L001:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well, actually, neither have I!\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Then surely Koronada has heard of ye.  Tell him your name and he may invite ye to join the Silver Serpent @guild.\""
+    JUMP L000
+    ENDANSWER
+;   F6.4: l'Avatar racconta chi e' Sin'Vraal; de Hugh rinuncia (bit 1, +2 una volta sola)
+L002:
+    WAIT
+    TEXT "\n\nYou tell him of Sin'Vraal: a gargoyle who cannot fly, who fled a life of slavery among his own kind and lives alone in the desert."
+    WAIT
+    TEXT "\n\n\"A runaway slave, alone among the anthills...\" He falls silent for a long while."
+    WAIT
+    TEXT "\n\n\"And I would have marched an army against him, to make my name. There is no glory in that. I shall find another deed worthy of note.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ADDKARMA d3:2 EVAL
+    JUMP L000

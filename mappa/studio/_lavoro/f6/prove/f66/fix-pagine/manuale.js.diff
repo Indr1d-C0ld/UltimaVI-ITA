@@ -1,0 +1,315 @@
+--- /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f66/fix-pagine/prima_fix/manuale.js	2026-10-09 22:56:48.572841580 +0200
++++ web/assets/manuale.js	2026-10-14 01:47:20.282960466 +0200
+@@ -12,7 +12,9 @@
+    tabella della scheda del personaggio e, in ScummVM, quanto si e' speso li' (il libro mastro: api.php?azione=conteggi,
+    oro_speso per PNG). I filtri per insegna e per citta'; la ricerca e' «dove compro…»: le voci che la contengono, il
+    prezzo piu' basso in cima, e chi la ricompra. Lo spoiler per bottega e per voce (U6.Botteghe.vista e .voci): con
+-   «Nessuno» solo le botteghe di chi si e' incontrato; i giri di denaro solo con «Tutto». */
++   «Nessuno» solo le botteghe di chi si e' incontrato; i giri di denaro solo con «Tutto»; «Che cosa non c'è» e «Le prove
++   nei due motori» col loro livello (testoA e provaVista: sotto, in breve e senza i nomi che il livello non fa). Chi
++   viaggia (gli zingari, Mandrake) ha il suo giro, e il filtro per citta' lo trova in ogni citta' del giro. */
+ (function () {
+   'use strict';
+   var U6 = window.U6, el = U6.el, esc = U6.esc;
+@@ -188,15 +190,16 @@
+   // c'e' una partita, la spesa per PNG del libro mastro (api.php?azione=conteggi, oro_speso: c'e' solo in ScummVM, che
+   // registra gli scambi dei dialoghi; il ponte DOS non li vede)
+   var B = U6.Botteghe, NOMI_SPOILER = ['Nessuno', 'Prudente', 'Tutto'];
+-  var bott = { dati: null, pers: {}, sprite: null, nomi: {}, ctx: B.contesto(null), speso: null, errore: null, promessa: null,
++  var bott = { dati: null, pers: {}, sprite: null, nomi: {}, luoghi: [], nascosti: [], ctx: B.contesto(null), speso: null, errore: null, promessa: null,
+     insegna: String(U6.leggi('manuale.botteghe.insegna', '') || ''), citta: String(U6.leggi('manuale.botteghe.citta', '') || '') };
+   function livelloSpoiler() { var v = +U6.spoiler(); return v === 0 || v === 2 ? v : 1; }
+   function caricaBotteghe() {
+     if (!bott.promessa) {
+       bott.promessa = Promise.all([U6.dati('botteghe'), U6.dati('personaggi'), U6.dati('sprite').catch(function () { return null; }),
+         U6.api('personaggi').catch(function () { return null; }), U6.spoilerPronto(),
+-        U6.dati('nomi_oggetti').catch(function () { return {}; })]).then(function (r) {
++        U6.dati('nomi_oggetti').catch(function () { return {}; }), U6.dati('luoghi').catch(function () { return []; })]).then(function (r) {
+         bott.nomi = r[5] || {};
++        bott.luoghi = Array.isArray(r[6]) ? r[6] : [];
+         bott.dati = r[0] && Array.isArray(r[0].botteghe) ? r[0] : { botteghe: [], insegne: {}, giri: [] };
+         bott.pers = {};
+         (Array.isArray(r[1]) ? r[1] : []).forEach(function (p) { bott.pers[p.id] = p; });
+@@ -236,14 +239,123 @@
+   function momento() { return U6.Agenda.quando(bott.ctx.stato, { motore: bott.ctx.motore }); }
+   function idCitta(c) { return 'nc-' + U6.normalizza(c).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+   function oraTesto(h) { return (h === 1 ? 'l\'una' : h === 0 ? 'mezzanotte' : h === 12 ? 'mezzogiorno' : 'le ' + h); }
+-  // le botteghe con quello che se ne vede, nei filtri: [{ b, vista, voci, nascoste }] (le nascoste non ci sono)
++  // le botteghe con quello che se ne vede, nei filtri: [{ b, vista, voci, nascoste, giro, citta, filtro }] (le nascoste
++  // non ci sono). giro: dove sta il banco nella settimana con la regola della partita (U6.Botteghe.giro); citta: le
++  // citta' del giro per chi viaggia, se no quella della bottega; filtro: le citta' in cui la trovano il filtro e la
++  // ricerca, cioe' quella della bottega (sotto cui sta nel libro) e quelle del giro (Taynith con la regola di ScummVM
++  // senza il giorno sta sotto Yew, ma il suo banco e' a Britain e a Paws: la trovano tutte e tre)
+   function botteghePerSpoiler(l) {
+     return bott.dati.botteghe.map(function (b) {
+       var vista = B.vista(b, l, bott.ctx.noto, bott.ctx.fatto), x = { b: b, vista: vista, voci: [], nascoste: 0 };
+       if (vista === 'piena') { var v = B.voci(b, l, bott.ctx.fatto); x.voci = v.voci; x.nascoste = v.nascoste; }
++      x.giro = vista === 'nascosta' ? [] : B.giro(b, trovaPng(b.png), regolaPartita(), trovaPng, bott.luoghi);
++      x.citta = B.citta(b, x.giro);
++      x.filtro = x.citta.indexOf(String(b.citta)) >= 0 ? x.citta : [String(b.citta)].concat(x.citta);
+       return x;
+     }).filter(function (x) { return x.vista !== 'nascosta'; });
+   }
++  // il giro a parole per chi viaggia, con quello dell'altro motore se e' diverso: «a Yew da mezzogiorno del 2º giorno
++  // della settimana, a Trinsic … (in ScummVM, per ora, sempre a Britain)»; '' per chi non viaggia in nessuno dei due
++  function testoGiro(x) {
++    var b = x.b, p = trovaPng(b.png), r = regolaPartita(), altra = r === 'dos' ? U6.Agenda.regola('ScummVM') : 'dos';
++    var g2 = altra !== r ? B.giro(b, p, altra, trovaPng, bott.luoghi) : null;
++    if (!B.viaggia(x.giro) && !B.viaggia(g2)) return '';
++    var t = B.testoGiro(x.giro), t2 = g2 ? B.testoGiro(g2) : '', motore = function (m, virgola) {
++      return m === 'dos' ? 'nel DOS' + (virgola ? ':' : '') : 'in ScummVM, per ora' + (virgola ? ':' : ',');
++    };
++    if (B.viaggia(x.giro)) return t + (t2 && t2 !== t ? ' (' + motore(altra) + ' ' + t2 + ')' : '');
++    return motore(altra, true) + ' ' + t2 + '; ' + motore(r) + ' ' + t;
++  }
++  function unisci(parti) { return parti.length > 1 ? parti.slice(0, -1).join(', ') + ' e ' + parti[parti.length - 1] : parti[0] || ''; }
++  // --- lo spoiler dei testi in fondo al libro e delle insegne, che non sono di una bottega ---
++  // I nomi che col livello l non si fanno:
++  // - con «Nessuno» chi non si e' incontrato, come nella pagina Personaggi («chi non si e' incontrato non si nomina»):
++  //   i bottegai e gli altri personaggi di dati/personaggi.json col nome proprio, per esempio Loubet negli addestratori
++  //   (non quelli senza maiuscole, come «ed», ne' col nome uguale al tipo, ne' quelli di NOMI_COMUNI);
++  // - con «Prudente» quelli delle botteghe nascoste (Wanda);
++  // - con «Tutto» nessuno.
++  // NOMI_COMUNI: i nomi di dati/personaggi.json che sono parole qualsiasi (i titoli dei gargoyle, i ciclopi «Papà» e
++  // «Mamma»): in un testo scritto a mano non sono il nome di nessuno, e una frase che comincia con «Guaritore» resta
++  var NOMI_COMUNI = ['Custode', 'Fabbricante di lenti', 'Incantatore di serpenti', 'Artigiano', 'Guaritore', 'Armaiolo',
++    'Cuoco', 'Papà', 'Mamma'];
++  function nomiNascosti(l) {
++    if (l >= 2) return [];
++    var nomi = bott.dati.botteghe.filter(function (b) { return B.vista(b, l, bott.ctx.noto, bott.ctx.fatto) !== 'piena'; })
++      .map(function (b) { return String(b.nome || ''); });
++    if (l === 0) {
++      Object.keys(bott.pers).forEach(function (n) {
++        var p = bott.pers[n], nome = p && typeof p.nome === 'string' ? p.nome : '';
++        if (nome.length < 3 || !/[A-ZÀ-Ý]/.test(nome) || NOMI_COMUNI.indexOf(nome) >= 0 ||
++          nome.toLowerCase() === String(p.tipo || '').toLowerCase() || bott.ctx.noto(+n)) return;
++        nomi.push(nome);
++      });
++    }
++    return nomi.filter(function (n, i) { return n && nomi.indexOf(n) === i; });
++  }
++  function reNomi(nomi) {
++    return nomi.length ? new RegExp('(^|[^\\wÀ-ÿ\'])(' + nomi.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?![\\wÀ-ÿ])') : null;
++  }
++  // Il testo t senza i nomi che il livello non fa (nomi, da nomiNascosti), in tre passi:
++  // 1. una parentesi che ne fa uno sparisce: «ricompra a metà prezzo (Gherick a un terzo)» diventa «ricompra a metà
++  //    prezzo», «Cinque guaritori su sette (Tiberius, Tara, …) curano» diventa «Cinque guaritori su sette curano»;
++  // 2. in ogni frase, una proposizione (fra due «;») che ne fa uno sparisce: «…, se il karma è almeno 40; Dargoth e
++  //    Dezana no: «Per guarirvi devo essere pagato.»» diventa «…, se il karma è almeno 40.»;
++  // 3. una proposizione col nome dopo i suoi due punti resta fino ai due punti: «Nessuno insegna per denaro: forza,
++  //    destrezza… le danno solo gli altari delle virtù e Loubet, gratis.» diventa «Nessuno insegna per denaro.».
++  // Se non resta niente, '' (il testo non si vede).
++  function senzaNomi(t, nomi) {
++    var re = reNomi(nomi);
++    t = String(t || '');
++    if (!re || !re.test(t)) return t;
++    t = t.replace(/\s*\([^()]*\)/g, function (x) { return re.test(x) ? '' : x; });
++    if (!re.test(t)) return t;
++    return t.split(/(?<=[.!?]»?)\s+(?=[A-ZÀ-Ý«])/).map(function (f) {
++      var parti = f.split(/;\s+/).map(function (c) {
++        if (!re.test(c)) return c;
++        var k = c.indexOf(': ');
++        return k > 0 && !re.test(c.slice(0, k)) ? c.slice(0, k) : null;
++      }).filter(Boolean);
++      if (!parti.length) return '';
++      var s = parti.join('; ');
++      if (!/[.!?]»?$/.test(s)) s = s.replace(/[,;:\s]+$/, '') + '.';
++      return s.charAt(0).toUpperCase() + s.slice(1);
++    }).filter(Boolean).join(' ');
++  }
++  // Il testo in fondo al libro che si legge col livello l (una voce di «Che cosa non c'è»; x i suoi dati, campo il campo
++  // del testo): intero con «Tutto», col passo di 'scopre' o di 'missione' compiuto, o se il suo 'spoiler' (0-2: il
++  // livello da cui si legge intero, di serie 2) non supera il livello; se no in breve: 'breve', se i dati lo danno ('' per
++  // non mostrarlo), o il testo senza le parentesi, che nei testi scritti a mano portano il dettaglio («Nessun mago vende
++  // Aiuto né Armageddon (Armageddon lo dà un fuoco fatuo)» si legge «Nessun mago vende Aiuto né Armageddon», e da dove
++  // viene Armageddon, il traguardo segreto «Il campione gratuito», resta per «Tutto»). Poi, sotto «Tutto», senza i nomi
++  // che il livello non fa (senzaNomi). { testo, intero (si legge com'e' scritto) }
++  function testoA(x, campo, l) {
++    var t = String(x[campo] || ''), s = x.spoiler === undefined || x.spoiler === null ? 2 : +x.spoiler || 0;
++    var pieno = l >= 2 || B.siScopre(x, bott.ctx.fatto) || s <= l, r = t;
++    if (!pieno) {
++      r = campo === 'testo' && typeof x.breve === 'string' ? x.breve :
++        t.replace(/\s*\([^()]*\)/g, '').replace(/\s+([.,;:!?])/g, '$1').trim();
++    }
++    r = l >= 2 ? r : senzaNomi(r, bott.nascosti);
++    return { testo: r, intero: r === t };
++  }
++  // Una prova nei due motori (k: «P-B3») si vede col livello l? Con «Tutto» si'; col passo di 'scopre' o 'missione'
++  // compiuto si'; col suo 'spoiler' (0-2), se lo ha, quando non supera il livello; se no quando si vedono intere tutte le
++  // voci che la citano (nella nota, nella formula, nella descrizione o nella
++  // condizione: il libro di Snilwit di Dr Cat, voce di livello 1, cita P-B3); senza voci che la citano, solo con «Tutto»
++  function provaVista(k, p, l) {
++    if (l >= 2 || B.siScopre(p, bott.ctx.fatto)) return true;
++    if (p.spoiler !== undefined && p.spoiler !== null) return (+p.spoiler || 0) <= l;
++    var re = new RegExp('(^|[^\\w-])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])'), citano = 0, viste = 0;
++    bott.dati.botteghe.forEach(function (b) {
++      (Array.isArray(b.voci) ? b.voci : []).forEach(function (v) {
++        if (![v.nota, v.formula, v.descrizione, v.condizione].some(function (t) { return t && re.test(String(t)); })) return;
++        citano++;
++        if (B.vista(b, l, bott.ctx.noto, bott.ctx.fatto) !== 'piena') return;
++        if (B.voci(b, l, bott.ctx.fatto).voci.some(function (y) { return y.v === v && y.modo === 'piena'; })) viste++;
++      });
++    });
++    return citano > 0 && viste === citano;
++  }
+   // le ore al banco con la regola della partita; per un'agenda col giorno della settimana anche l'altra, se cambia
+   function oreAlBanco(b) {
+     var p = trovaPng(b.png), r = regolaPartita(), t = B.testoOre(B.settimana(b, p, r, trovaPng)), altra = r === 'dos' ? U6.Agenda.regola('ScummVM') : 'dos';
+@@ -280,27 +392,36 @@
+       (x.nascoste ? '<p class="nota-grigia">' + (x.nascoste === 1 ? 'Un\'altra voce si scopre' : 'Altre ' + x.nascoste + ' voci si scoprono') +
+         ' più avanti' + (l === 0 ? ', o col livello di spoiler «Prudente»' : ', o col livello di spoiler «Tutto»') + '.</p>' : '');
+   }
+-  // la Mappa sul banco: la prima ora in cui apre (con la regola della partita), o dove sta
++  // la Mappa sul banco: la prima ora della settimana in cui apre (con la regola della partita), o dove sta. Per chi ha
++  // l'agenda col giorno (o un vicino che ce l'ha: Dr Cat e Taynith) anche il giorno, che e' quello dell'ora i e non quello
++  // della voce d'agenda che vale allora: la voce [12, 6] di Mandrake vale anche alle 0 del 1º giorno, e il 6º giorno a
++  // mezzanotte Mandrake dorme altrove
+   function sullaMappa(b) {
+     var p = trovaPng(b.png), s = B.settimana(b, p, regolaPartita(), trovaPng), i = s.aperta.indexOf(true), v = s.voci && i >= 0 ? s.voci[i] : null;
+-    var d = B.posto(b, p, v);
++    var d = B.posto(b, p, v), giorno = v && B.colGiorno(b, p, trovaPng) ? Math.floor(i / 24) + 1 : 0;
+     if (!d) return '';
+-    return '<a href="index.php?' + (i >= 0 && s.voci ? 'ora=' + (i % 24) + '&amp;' + (v && v[1] ? 'giorno=' + v[1] + '&amp;' : '') : '') + 'png=' + b.png +
++    return '<a href="index.php?' + (i >= 0 && s.voci ? 'ora=' + (i % 24) + '&amp;' + (giorno ? 'giorno=' + giorno + '&amp;' : '') : '') + 'png=' + b.png +
+       '#' + d.z + '/6/' + d.x + '/' + d.y + '">sulla Mappa</a>';
+   }
+   function cartiglioBottega(x, q, l) {
+     var b = x.b, id = 'n' + b.png, ins = B.insegna(b, bott.dati), anonima = x.vista === 'anonima', nome = anonima ? '???' : b.nome;
+     // il mestiere (se i dati lo dicono, se no l'insegna) e la citta'; il posto preciso solo a chi si conosce
+     var mestiere = !anonima && b.mestiere ? U6.maiuscola(String(b.mestiere)) : ins.nome;
++    // la descrizione dell'insegna e' di tutte le botteghe con quell'insegna: senza i nomi che il livello non fa
++    var descrizione = senzaNomi(ins.descrizione, bott.nascosti);
+     var h = '<article class="bottega cartiglio" id="' + id + '" aria-labelledby="' + id + '-t">' +
+       '<header class="testa-bottega"><span class="insegna-bottega">' + B.tesseraHtml(b, bott.dati, 1, bott.sprite) + '</span>' +
+-      '<div class="nome-bottega"><h3 id="' + id + '-t">' + esc(nome) + '</h3><p class="dove-bottega"' + (ins.descrizione ? ' title="' + esc(ins.descrizione) + '"' : '') + '>' +
+-      esc(mestiere + ' · ' + b.citta) + '</p>' + (!anonima && b.luogo ? '<p class="luogo-bottega">' + esc(U6.maiuscola(String(b.luogo))) + '</p>' : '') +
++      '<div class="nome-bottega"><h3 id="' + id + '-t">' + esc(nome) + '</h3><p class="dove-bottega"' + (descrizione ? ' title="' + esc(descrizione) + '"' : '') + '>' +
++      esc(mestiere + ' · ' + unisci(x.citta)) + '</p>' + (!anonima && b.luogo ? '<p class="luogo-bottega">' + esc(U6.maiuscola(String(b.luogo))) + '</p>' : '') +
+       '</div></header>';
+-    if (anonima) return h + '<p class="nota-grigia">Non l\'hai ancora incontrato: ore e listino si vedono quando lo conosci.</p></article>';
++    // (la Mappa mostra comunque aperta o chiusa anche chi non si e' incontrato, col retino: qui non si dice che le ore
++    // non si vedono)
++    if (anonima) return h + '<p class="nota-grigia">Non l\'hai ancora incontrato: il listino si vede quando lo conosci.</p></article>';
+     var o = oreAlBanco(b), comp = B.testoCompagnia(b, regolaPartita(), trovaPng, function (n) { return !(l === 2 || bott.ctx.noto(n)); });
+     h += '<p class="ore-bottega"><strong>Al banco</strong> ' + esc(o.testo) + (o.altro ? ' (' + esc(o.altro) + ')' : '') + '.' +
+       (comp ? ' ' + esc(U6.maiuscola(comp)) + '.' : '') + '</p>';
++    var giro = testoGiro(x);
++    if (giro) h += '<p class="giro-bottega"><strong>Viaggia</strong> ' + esc(giro) + '.</p>';
+     var adesso = testoAdesso(b, q, l);
+     if (adesso) h += '<p class="adesso-bottega">' + esc(adesso) + '</p>';
+     h += listino(x, l);
+@@ -346,7 +467,7 @@
+             return /^(la dozzina|ogni \d+|quant[ei] |a persona|si contratta)/.test(t);
+           });
+           return '<tr data-unitario="' + (r.u === null ? '' : r.u) + '"><td><span class="cosa-voce">' + esc(B.cosa(v)) + '</span>' + (note.length ? '<span class="note-voce">' + esc(U6.maiuscola(note.join('; '))) + '.</span>' : '') +
+-            '</td><td><a href="#n' + r.x.b.png + '" class="chi-dove">' + esc(r.x.b.nome) + '</a><span class="note-voce">' + esc(r.x.b.citta) + '</span></td>' +
++            '</td><td><a href="#n' + r.x.b.png + '" class="chi-dove">' + esc(r.x.b.nome) + '</a><span class="note-voce">' + esc(unisci(r.x.citta)) + '</span></td>' +
+             '<td class="numero">' + esc(nome ? '—' : B.cifra(v)) + '</td></tr>';
+         }).join('') + '</tbody></table>';
+     };
+@@ -400,18 +521,37 @@
+         }).join('') + '</ul></section>');
+     }
+   }
+-  // che cosa non c'e' (addestratori, traghetti, prezzi legati al karma...) e le prove nei due motori (il libro di Dr Cat):
+-  // si vedono a ogni livello, in fondo, senza ricerca ne' filtri
+-  function assentiEProve(indice, html) {
+-    var assenti = Array.isArray(bott.dati.assenti) ? bott.dati.assenti.filter(function (a) { return a && (a.testo || a.cosa); }) : [];
++  // Che cosa non c'e' (addestratori, traghetti, prezzi legati al karma...) e le prove nei due motori (il libro di Dr Cat),
++  // in fondo, senza ricerca ne' filtri, ognuno col suo livello (D38 a). Sono testi scritti a mano che non stanno in una
++  // bottega e possono dire cio' che lo spoiler nasconde: i nomi dei guaritori non incontrati, da dove viene Armageddon
++  // (il traguardo segreto «Il campione gratuito»), il libro di Snilwit (voce di livello 1 di Dr Cat). Quindi:
++  // - una voce di «Che cosa non c'è» si legge intera dal suo livello, sotto in breve e senza i nomi che il livello non
++  //   fa (testoA): con «Prudente» «Nessun mago vende Aiuto né Armageddon», con «Nessuno» i guaritori senza nomi;
++  // - una prova si vede col suo 'spoiler' e 'scopre', o se non li ha quando si vedono intere le voci che la citano
++  //   (provaVista), e mai se fa il nome di chi il livello nasconde.
++  // Le voci che non si vedono si contano, come quelle di una bottega, e si dice se qualcuna si legge in breve; se non se
++  // ne vede nessuna la sezione non c'e'.
++  function assentiEProve(l, indice, html) {
++    var nomi = bott.nascosti, nascosti = 0, brevi = 0;
++    var assenti = (Array.isArray(bott.dati.assenti) ? bott.dati.assenti : []).filter(function (a) { return a && (a.testo || a.cosa); }).map(function (a) {
++      var cosa = testoA(a, 'cosa', l), testo = testoA(a, 'testo', l);
++      if ((a.cosa && !cosa.testo) || (a.testo && !testo.testo)) { nascosti++; return null; }
++      if (!cosa.intero || !testo.intero) brevi++;
++      return { cosa: cosa.testo, testo: testo.testo };
++    }).filter(Boolean);
+     var prove = bott.dati.prove && typeof bott.dati.prove === 'object' ? Object.keys(bott.dati.prove).map(function (k) {
+-      return [k, bott.dati.prove[k]]; }).filter(function (x) { return x[1] && typeof x[1] === 'object'; }) : [];
++      return [k, bott.dati.prove[k]]; }).filter(function (x) {
++      var p = x[1];
++      if (!p || typeof p !== 'object') return false;
++      var testi = [p.titolo, bottegaTestoProva(p.esito), p.dos && bottegaTestoProva(p.dos), p.scummvm && bottegaTestoProva(p.scummvm)];
++      return provaVista(x[0], p, l) && testi.every(function (t) { return !t || senzaNomi(t, nomi) === String(t); });
++    }) : [];
+     if (assenti.length) {
+       indice.push('<li><a href="#n-assenti">Che cosa non c\'è</a></li>');
+       html.push('<section class="cartiglio giri-botteghe" id="n-assenti" aria-labelledby="n-assenti-t"><h2 id="n-assenti-t">Che cosa non c\'è</h2>' +
+         '<ul class="elenco-botteghe">' + assenti.map(function (a) {
+           return '<li>' + (a.cosa ? '<strong>' + esc(U6.maiuscola(String(a.cosa))) + '</strong>' + (a.testo ? ': ' : '') : '') + esc(a.testo || '') + '</li>';
+-        }).join('') + '</ul></section>');
++        }).join('') + '</ul>' + (nascosti || brevi ? '<p class="nota-grigia">' + notaAssenti(brevi, nascosti) + '</p>' : '') + '</section>');
+     }
+     if (prove.length) {
+       indice.push('<li><a href="#n-prove">Le prove nei due motori</a></li>');
+@@ -423,6 +563,14 @@
+         }).join('') + '</section>');
+     }
+   }
++  // «Una voce qui sopra si legge in breve: intera più avanti, o col livello di spoiler «Tutto».», «Un'altra si scopre
++  // più avanti, …», o le due cose insieme
++  function notaAssenti(brevi, nascosti) {
++    var b = brevi === 1 ? 'una voce qui sopra si legge in breve' : brevi + ' voci qui sopra si leggono in breve';
++    var n = nascosti === 1 ? 'un\'altra si scopre' : 'altre ' + nascosti + ' si scoprono';
++    var t = brevi && nascosti ? b + ' e ' + n + ': tutto' : brevi ? b + ': ' + (brevi === 1 ? 'intera' : 'intere') : n;
++    return U6.maiuscola(t) + ' più avanti, o col livello di spoiler «Tutto».';
++  }
+   function bottegaTestoProva(x) {
+     if (x === null || x === undefined) return '';
+     var t = typeof x === 'object' ? x.testo || x.esito || JSON.stringify(x) : String(x);
+@@ -447,7 +595,7 @@
+   }
+   function filtriBotteghe(visibili) {
+     var ins = {}, citta = {};
+-    visibili.forEach(function (x) { var i = B.insegna(x.b, bott.dati); ins[i.chiave] = i.nome; citta[x.b.citta] = true; });
++    visibili.forEach(function (x) { var i = B.insegna(x.b, bott.dati); ins[i.chiave] = i.nome; x.filtro.forEach(function (c) { citta[c] = true; }); });
+     var opz = function (valori, scelto) {
+       return '<option value="">Tutte</option>' + valori.map(function (v) {
+         return '<option value="' + esc(v[0]) + '"' + (v[0] === scelto ? ' selected' : '') + '>' + esc(v[1]) + '</option>';
+@@ -468,22 +616,24 @@
+       return;
+     }
+     var l = livelloSpoiler(), visibili = botteghePerSpoiler(l), mom = momento();
++    bott.nascosti = nomiNascosti(l);
+     // un filtro che non c'e' piu' (un altro livello, un altro listino) si toglie
+     if (bott.insegna && !visibili.some(function (x) { return B.insegna(x.b, bott.dati).chiave === bott.insegna; })) bott.insegna = '';
+-    if (bott.citta && !visibili.some(function (x) { return x.b.citta === bott.citta; })) bott.citta = '';
++    if (bott.citta && !visibili.some(function (x) { return x.filtro.indexOf(bott.citta) >= 0; })) bott.citta = '';
+     html.push(testaBotteghe(l));
+     html.push(filtriBotteghe(visibili));
+     var filtrate = visibili.filter(function (x) {
+-      return (!bott.insegna || B.insegna(x.b, bott.dati).chiave === bott.insegna) && (!bott.citta || x.b.citta === bott.citta);
++      return (!bott.insegna || B.insegna(x.b, bott.dati).chiave === bott.insegna) && (!bott.citta || x.filtro.indexOf(bott.citta) >= 0);
+     });
+     var dove = q ? doveSiTrova(q, filtrate, l) : '';
+     if (dove) { html.push(dove); indice.push('<li><a href="#n-dove">Dove si trova «' + esc(q) + '»</a></li>'); }
+     var mostrate = filtrate.filter(function (x) {
+-      return !q || cercaBottega(q, [x.vista === 'anonima' ? '' : x.b.nome, x.b.citta, B.insegna(x.b, bott.dati).nome]) ||
++      return !q || cercaBottega(q, [x.vista === 'anonima' ? '' : x.b.nome, x.filtro.join(' '), B.insegna(x.b, bott.dati).nome]) ||
+         x.voci.some(function (y) { return cercaBottega(q, testiVoce(y.v)); });
+     });
++    // per citta': quella della bottega (chi viaggia sta sotto la sua, col giro nel cartiglio), o col filtro quella scelta
+     var perCitta = {};
+-    mostrate.forEach(function (x) { (perCitta[x.b.citta] = perCitta[x.b.citta] || []).push(x); });
++    mostrate.forEach(function (x) { var c = bott.citta || x.b.citta; (perCitta[c] = perCitta[c] || []).push(x); });
+     Object.keys(perCitta).sort(function (a, b) { return a.localeCompare(b, 'it'); }).forEach(function (c) {
+       var lista = perCitta[c].sort(function (a, b) {
+         return (a.vista === 'anonima') - (b.vista === 'anonima') || (a.vista === 'anonima' ? 0 : a.b.nome.localeCompare(b.b.nome, 'it'));
+@@ -499,7 +649,7 @@
+       html.push('<p class="nota-grigia">' + (nascoste === 1 ? 'Un\'altra bottega si scopre' : 'Altre ' + nascoste + ' botteghe si scoprono') +
+         ' più avanti, o con un livello di spoiler più alto.</p>');
+     }
+-    if (!q && !bott.insegna && !bott.citta) { giri(l, indice, html); assentiEProve(indice, html); }
++    if (!q && !bott.insegna && !bott.citta) { giri(l, indice, html); assentiEProve(l, indice, html); }
+   }
+ 
+   // --- disegno ------------------------------------------------------------------------------------------------

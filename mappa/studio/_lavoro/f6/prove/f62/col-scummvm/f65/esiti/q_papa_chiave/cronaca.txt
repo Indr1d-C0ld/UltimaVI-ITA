@@ -1,0 +1,16 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'quest', 'Il grande blocco nero: In cambio del pesce, Papà ti ha dato la chiave arrugginita della cantina.', 'cubo_ciclopi/chiave']
+  diario [1, '7-04-0161 10:01', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:01', 'resoconto', 'Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.', 'sessione:1']
+  passi:
+    [1, 'cubo_ciclopi', 'chiave', '7-04-0161 10:00']
+    [1, 'cubo_ciclopi', 'papa', '7-04-0161 10:00']
+    [1, 'cubo_ciclopi', 'pesce', '7-04-0161 10:00']
+  traguardi: ['g_primi_passi']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'oggetti_dati', '143', '265', 1, 1.0]
+    [1, 'oggetti_ricevuti', '143', '64', 1, 1.0]

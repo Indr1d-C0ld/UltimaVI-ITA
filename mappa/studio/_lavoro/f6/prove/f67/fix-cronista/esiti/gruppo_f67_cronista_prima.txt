@@ -1,0 +1,57 @@
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 7 in poi è la partita 2 (1 evento, 0 passi e 0 traguardi).
+F6.7      canto_nel_dos                  OK  (20 controlli, 0.1 s)
+F6.7      canto_dal_motore               OK  (6 controlli, 0.1 s)
+F6.7      canto_versione_letta           OK  (2 controlli, 0.1 s)
+F6.7      canto_senza_bardo              OK  (5 controlli, 0.1 s)
+F6.7      canto_regole                   OK  (12 controlli, 0.1 s)
+F6.7      canto_mai_due_volte            OK  (5 controlli, 0.1 s)
+F6.7      canto_battaglie                OK  (5 controlli, 0.1 s)
+F6.7      canto_file                     OK  (13 controlli, 0.1 s)
+F6.7      canto_nel_diario_in_gioco      OK  (1 controlli, 0.0 s)
+F6.7      canto_partite_divise           OK  (3 controlli, 1.2 s)
+F6.7      canto_modelli                  OK  (105 controlli, 0.0 s)
+F6.7      canto_nel_diario_del_sito      OK  (4 controlli, 0.0 s)
+F6.7      canto_una_cosa_sola            NON TORNA  (22 controlli, 0.3 s)
+    NO  relitto: una impresa sola, il traguardo: ['luogo:Shipwreck', 'traguardo:relitto'] (atteso ['traguardo:relitto'])
+    NO  relitto: al bivacco una strofa, senza Relitto ci: [('Al bivacco Iolo canta: «Il Relitto ci accoglie / e su, avanti! / Ecco "Il relitto" / per tutti quanti!»', '4')]
+    NO  stonegate: una impresa sola, il traguardo: ['luogo:Stonegate', 'traguardo:stonegate'] (atteso ['traguardo:stonegate'])
+    NO  stonegate: al bivacco una strofa, senza Stonegate ci: [('Al bivacco Iolo canta: «Stonegate ci accoglie / e su, avanti! / Ecco "La porta di pietra" / per tutti quanti!»', '4')]
+    NO  discesa: una impresa sola, il traguardo: ['discesa:1:2:3', 'traguardo:g_dungeon_1'] (atteso ['traguardo:g_dungeon_1'])
+    NO  discesa: al bivacco una strofa, senza Giù nel ne' Sotto la terra: [('Al bivacco Iolo canta: «Sotto la terra / ci si fa avanti! / Ecco "Nel buio" / per tutti quanti!»', '4')]
+    NO  dupre: una impresa sola, il traguardo: ['crescita:2:4', 'traguardo:g_livello_4'] (atteso ['traguardo:g_livello_4'])
+    NO  dupre: al bivacco una strofa, senza Dupre: [('Al bivacco Iolo canta: «Livello quattro per Dupre: / che passo avanti! / Ecco "Fama crescente" / per tutti quanti!»', '4')]
+    NO  nave: una impresa sola, il traguardo: ['veicolo:Sali sulla nave.', 'traguardo:g_nave'] (atteso ['traguardo:g_nave'])
+    NO  nave: al bivacco una strofa, senza nave: [('Al bivacco Iolo canta: «Si sale sulla nave: / e su, nel vento! / Ecco "Capitano" / per tutti quanti!»', '4')]
+    NO  «Il relitto» non torna dopo il Relitto cantato: [['traguardo:accampamento'], ['traguardo:accampamento', 'traguardo:relitto']]
+    NO  «Hai raggiunto Cove» e' l'arrivo a Cove: ['passo:prime_piste/cove']
+F6.7      canto_bardo_di_se              NON TORNA  (8 controlli, 0.1 s)
+    NO  nel canto di Iolo resta il traguardo: ['crescita:4:4', 'traguardo:g_livello_4'] (atteso ['traguardo:g_livello_4'])
+    NO  Iolo non canta di se': [('Al bivacco Iolo canta: «Livello quattro per Iolo: / che passo avanti! / Ecco "Fama crescente" / per tutti quanti!»', '4')]
+    NO  con Gwenno bardo niente da cantare: ne' l'incontro ne' l'arrivo (strofa, file): ({'chiavi': ['incontro:66'], 'soggetti': [], 'modelli': ['I1'], 'versi': ['Stretta di mano con Gwenno', 'che gran piacere!', 'e giù a bere!'], 'righe': ['Stretta di mano', 'con Gwenno', 'che gran piacere!', 'e giù a bere!'], 'gm': 78146520, 'n': 1}, b'CANTO 1 78146520\nStretta di mano\ncon Gwenno\nche gran piacere!\ne gi\xf9 a bere!\n') (atteso (None, None))
+    NO  il bivacco non canta: [('Al bivacco Gwenno canta: «Stretta di mano con Gwenno / che gran piacere! / e giù a bere!»', '66')] (atteso [])
+F6.7      canto_strofe_composte          NON TORNA  (29 controlli, 0.1 s)
+    NO  la maiuscola dopo un verso che chiude la frase (98 strofe sole, 1260 quartine): ['L1: «Ride ogni cuore. / evviva il valore!»', 'L1: «Ride ogni cuore. / evviva il valore!»', 'L2: «in compagnia! / festa e allegria!»', 'L2: «in compagnia! / festa e allegria!»', 'L3: «cuore contento. / che portento!»'] (atteso [])
+    NO  nella quartina mai la stessa parola in rima: ['missione + crescita: [\'Per "Nel buio"\', \'un passo avanti!\', \'Livello quattro per Paws:\', \'che passo avanti!\']', 'missione + crescita: [\'Per "Nel buio"\', \'un passo avanti!\', \'Livello quattro per Paws:\', \'che passo avanti!\']', 'missione + crescita: [\'Per "Oltre l\\\'arcobaleno, oltre lo specchio"\', \'un passo avanti!\', \'Livello quattro per il Santuario della Spiritualità:\', \'che passo avanti!\']', 'missione + crescita: [\'Per "Oltre l\\\'arcobaleno, oltre lo specchio"\', \'un passo avanti!\', \'Livello quattro per il Santuario della Spiritualità:\', \'che passo avanti!\']', "portale + crescita: ['Un passo nel portale', 'e oltre, avanti!', 'Livello quattro per Paws:', 'che passo avanti!']"] (atteso [])
+    NO  «Seimilaquattrocento» (a) si spezza in sillaba: ['Ecco', '"Seimilaquattroc-', 'ento"', 'per tutti quanti!', 'avanti, avanti!']
+    NO  «Seimilaquattrocento» (b) si spezza in sillaba: ['Per', '"Seimilaquattroc-', 'ento"', 'su il bicchiere!', 'e giù a bere!']
+    NO  «Seimilaquattrocento» (c) si spezza in sillaba: ['Ecco', '"Seimilaquattroc-', 'ento"', 'per tutti quanti!', 'avanti, avanti!']
+    NO  «Disinfestazione» (d) va a capo fra le parole: ['"Disinfestazione-', '":', 'lode al valore!', 'e canta il cuore.']: [('"Disinfestazione-', '":')] (atteso [])
+    NO  «Seimilaquattrocento» (d) si spezza in sillaba: ['"Seimilaquattroc-', 'ento":', 'lode al valore!', 'e canta il cuore.']
+    NO  «Seimilaquattrocento» (e) si spezza in sillaba: ['Si canta', '"Seimilaquattroc-', 'ento"', 'con gran piacere!', 'e giù a bere!']
+    NO  «Disinfestazione» (f) va a capo fra le parole: ['"Disinfestazione-', '":', 'lode al valore!', 'e canta il cuore.']: [('"Disinfestazione-', '":')] (atteso [])
+    NO  «Seimilaquattrocento» (f) si spezza in sillaba: ['"Seimilaquattroc-', 'ento":', 'lode al valore!', 'e canta il cuore.']
+    NO  «Seimilaquattrocento» (g) si spezza in sillaba: ['Si canta', '"Seimilaquattroc-', 'ento"', 'con gran piacere!', 'e giù a bere!']
+    NO  «Seimilaquattrocento» (h) si spezza in sillaba: ['Ecco', '"Seimilaquattroc-', 'ento"', 'per tutti quanti!', 'avanti, avanti!']
+    NO  eccezione:
+        Traceback (most recent call last):
+          File "/data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f67/fix-cronista/prova_gruppo.py", line 45, in <module>
+            f(e)
+            ~^^^
+          File "gruppo_f67.py", line 740, in canto_strofe_composte
+            """Dopo la divisione (prova storica partita_divisa) la barra di g_rune_8 di A dice le quattro rune avute prima di E,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        TypeError: a_capo() got an unexpected keyword argument 'sillabe'
+        
+
+F6.7      12 prove su 15, 211 controlli su 240
+exit 1

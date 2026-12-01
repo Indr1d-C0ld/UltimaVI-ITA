@@ -1,0 +1,117 @@
+mod/converse/B079_Mole.u6s: Mole (PNG 178)
+compagnia 1,2, oro 5000, oggetti 1:104, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a coarse looking individual]
+    9  , digging in the dirt with his bare hands.
+       *"Hello. If I be speaking with ye, I'd best not be digging at the same time."
+
+> shov
+  120  "Oh, ye've brought a shovel with ye! Is it for me?" 
+
+> y
+  127    - Avatar perde 1 pala (104)
+  128  "Thank ye very much! And 'tis not even my birthday!"
+       *
+       "Let me tell you this - keep an eye on old Glen."
+       *
+       "They say not all of the bodies end up where they're supposed to..."
+       *
+       "You know, 'e was supposed to have paid me for a new shovel, and then you wouldn't have 'ad to go to so much trouble."
+  129    SETF Mole (178) bit 2
+  130    SETF Mole (178) bit 3
+  131    SETF Mole (178) bit 4
+  132    SETF Mole (178) bit 5
+  133    SETF Mole (178) bit 6
+  134    SETF Mole (178) bit 7
+  135    SETF Glen (146) bit 2
+  136    SETF Glen (146) bit 3
+  137    SETF Glen (146) bit 4
+  138    SETF Glen (146) bit 5
+
+> bye
+  112  "Oh, going away, are ye? Let me know when ye return, so I'll know 'tis time to speak with ye again."*
+       
+       He returns to his digging.
+  113    [BYE]
+
+In tutto: karma +0; bit Glen (146) 2+3+4+5, Mole (178) 2+3+4+5+6+7
+inventari: Avatar -1 pala (104)
+mondo dopo la conversazione scritto in m.json
+mod/converse/B047_Glen.u6s: Glen (PNG 146)
+compagnia 1,2, oro 5000, bit 146:2+3+4+5,178:2+3+4+5+6+7, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a quiet, pale, almost motionless gentleman.]
+   15  "So you're the one who gave Mole a shovel. My thanks - he's digging again at last."
+       *
+       "Ohhh! Silly me, spending so much time with my clients." He gestures at the corpses.
+       *
+       "I forget little details like paying Mole..."
+       *
+       "I'll have to take care of it right away."
+   20    SETF Glen (146) bit 6
+   21  "You deserve a reward for helping me straighten this out."
+       *
+       "That mage over on the table was found just outside of town."
+       *
+       "He was carrying a couple of enchanted items and some money when the gargoyles got him."
+       *"Nobody has been able to find any relatives of his, so you might as well take it all."
+
+> bye
+   86  "Goodbye for now - I'm sure I'll see you again. Every body ends up here sooner or later..."
+   87    [BYE]
+
+In tutto: karma +0; bit Glen (146) 2+3+4+5+6
+
+src/converse/B079_Mole.u6s: Mole (PNG 178)
+compagnia 1,2, oro 5000, oggetti 1:104, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a coarse looking individual]
+    5  , digging in the dirt with his bare hands.
+       *"Hello. If I be speaking with ye, I'd best not be digging at the same time."
+
+> shov
+  116  "Oh, ye've brought a shovel with ye! Is it for me?" 
+
+> y
+  123    - Avatar perde 1 pala (104)
+  124  "Thank ye very much! And 'tis not even my birthday!"
+       *
+       "Let me tell you this - keep an eye on old Glen."
+       *
+       "They say not all of the bodies end up where they're supposed to..."
+       *
+       "You know, 'e was supposed to have paid me for a new shovel, and then you wouldn't have 'ad to go to so much trouble."
+  125    SETF Mole (178) bit 2
+  126    SETF Mole (178) bit 3
+  127    SETF Mole (178) bit 4
+  128    SETF Mole (178) bit 5
+  129    SETF Mole (178) bit 6
+  130    SETF Mole (178) bit 7
+  131    SETF Glen (146) bit 2
+  132    SETF Glen (146) bit 3
+  133    SETF Glen (146) bit 4
+  134    SETF Glen (146) bit 5
+  135    SETF Glen (146) bit 6
+
+> bye
+  108  "Oh, going away, are ye? Let me know when ye return, so I'll know 'tis time to speak with ye again."*
+       
+       He returns to his digging.
+  109    [BYE]
+
+In tutto: karma +0; bit Glen (146) 2+3+4+5+6, Mole (178) 2+3+4+5+6+7
+inventari: Avatar -1 pala (104)
+mondo dopo la conversazione scritto in m0.json
+src/converse/B047_Glen.u6s: Glen (PNG 146)
+compagnia 1,2, oro 5000, bit 146:2+3+4+5+6,178:2+3+4+5+6+7, karma 75, lavoro 144 (lavora)
+
+    3    [Vedete: a quiet, pale, almost motionless gentleman.]
+   32  "Good evening." he says, in a voice that sends shivers down your spine.
+       *
+       "It is evening, I hope. That's my favorite time."
+
+> bye
+   79  "Goodbye for now - I'm sure I'll see you again. Every body ends up here sooner or later..."
+   80    [BYE]
+
+In tutto: karma +0

@@ -1,0 +1,25 @@
+== 2026-10-15 13:48:11 prova del ripristino, istantanea ultima, in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino
+2026-10-15_133820: 51235 file riletti, 0 differenze
+ok    1 l'istantanea riletta contro il suo MANIFESTO.md5
+NO: /data/claude/ultima6/ripristino-no sta dentro /data/claude/ultima6: niente ripristini sopra o dentro gli originali o il backup
+ok    2 il ripristino dentro il progetto si rifiuta
+ripristinata 2026-10-15_133820 in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/r (privato, progetto, scummvm-config, scummvm-salvataggi): 51235 file riletti contro il MANIFESTO.md5, 0 differenze
+leggere /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/r/LEGGIMI-RIPRISTINO.txt
+ok    2 ripristino in una cartella nuova, riletto contro il manifesto
+confronto con gli originali: 51231 uguali, 23 cambiati dopo il backup, 171 nuovi dopo il backup, 1259 esclusi apposta (si rifanno), 0 errori
+ok    3 il ripristino confrontato con gli originali
+build in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/build-ripristino; file diversi dall'originale: CONVERSE.A, CONVERSE.B, LOOK.LZD, TILEFLAG, BOOK.DAT, GAME.EXE, U.EXE, END.EXE, MAINMENU.SHP, VELLUM1.SHP, U6.SET, U6.CH
+build in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/build-progetto; file diversi dall'originale: CONVERSE.A, CONVERSE.B, LOOK.LZD, TILEFLAG, BOOK.DAT, GAME.EXE, U.EXE, END.EXE, MAINMENU.SHP, VELLUM1.SHP, U6.SET, U6.CH
+ok    4 la build --out dal ripristino riesce ed e' uguale al byte a quella dal progetto
+ok    4 la partita originale (build/ul6/SAVEGAME) e' nel ripristino
+patch: 103 file, 85 presi da v2.9.0, gli altri nuovi
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/r/progetto/tools/scummvm-it.patch:209: space before tab in indent.
+         	print(string.format(translate("`%s poisoned!\n"), defender.name))
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/r/progetto/tools/scummvm-it.patch:442: space before tab in indent.
+      	if telemetria then telemetria("uso", {cosa = "arma_perduta", obj = weapon_obj_n, a = attacker.actor_num}) end
+warning: 2 righe aggiungono errori di spazi bianchi.
+ok    5 la patch del ripristino si applica a v2.9.0 pulita
+ok    5 v2.9.0 piu' la patch da' i sorgenti ripristinati (0 file diversi)
+ok    6 git fsck del repository di scummvm-it ripristinato
+== 2026-10-15 13:50:40 fine: 0 prove fallite
+ripristino: 1,3G	/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/backup/ripristino/r

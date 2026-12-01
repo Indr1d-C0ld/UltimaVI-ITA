@@ -1,0 +1,106 @@
+40 Manrel
+   bit 0 <- src/converse/A040_Manrel.u6s:14 SETF
+   bit 7 <- src/converse/A040_Manrel.u6s:80 FLAG; src/converse/A040_Manrel.u6s:113 SETF
+41 Penumbra
+   bit 0 <- src/converse/A041_Penumbra.u6s:7 FLAG; src/converse/A041_Penumbra.u6s:9 SETF; src/converse/B037_Taynith.u6s:88 FLAG; mod/converse/A041_Penumbra.u6s:16 FLAG; mod/converse/A041_Penumbra.u6s:18 SETF; mod/converse/B037_Taynith.u6s:90 FLAG
+   bit 1 <- mod/converse/A041_Penumbra.u6s:295 FLAG; mod/converse/A041_Penumbra.u6s:319 CLEARF; mod/converse/A041_Penumbra.u6s:323 SETF
+   bit 2 <- mod/converse/A041_Penumbra.u6s:299 FLAG; mod/converse/A041_Penumbra.u6s:320 CLEARF; mod/converse/A041_Penumbra.u6s:326 SETF
+   bit 3 <- mod/converse/A041_Penumbra.u6s:303 FLAG; mod/converse/A041_Penumbra.u6s:321 CLEARF; mod/converse/A041_Penumbra.u6s:329 SETF
+134 Karina
+   bit 0 <- src/converse/B035_Karina.u6s:80 SETF
+   bit 7 <- src/converse/B035_Karina.u6s:127 FLAG; src/converse/B035_Karina.u6s:129 SETF
+147 Sylaina
+   bit 0 <- src/converse/B048_Sylaina.u6s:11 FLAG; src/converse/B048_Sylaina.u6s:13 SETF
+157 de Hugh
+   bit 0 <- src/converse/B058_de_Hugh.u6s:6 FLAG; src/converse/B058_de_Hugh.u6s:7 SETF
+159 Koranada
+   bit 0 <- src/converse/B060_Koranada.u6s:7 FLAG; src/converse/B060_Koranada.u6s:22 SETF
+   bit 7 <- src/converse/B053_Gherick.u6s:46 FLAG; src/converse/B060_Koranada.u6s:44 FLAG; src/converse/B060_Koranada.u6s:48 FLAG; src/converse/B060_Koranada.u6s:70 FLAG; src/converse/B060_Koranada.u6s:86 FLAG; src/converse/B060_Koranada.u6s:151 SETF
+141 Sin'Vraal
+   bit 0 <- src/converse/B042_Sin_Vraal.u6s:13 SETF
+116 Homer
+   bit 0 <- src/converse/B017_Homer.u6s:42 SETF
+   bit 1 <- src/converse/B017_Homer.u6s:22 FLAG; src/converse/B017_Homer.u6s:23 CLEARF; src/converse/B017_Homer.u6s:242 SETF
+   bit 2 <- src/converse/B017_Homer.u6s:17 FLAG; src/converse/B017_Homer.u6s:18 CLEARF; src/converse/B017_Homer.u6s:219 SETF
+   bit 4 <- src/converse/B017_Homer.u6s:11 FLAG; src/converse/B017_Homer.u6s:187 SETF
+   bit 5 <- src/converse/B017_Homer.u6s:27 FLAG; src/converse/B017_Homer.u6s:246 SETF
+   bit 6 <- src/converse/B017_Homer.u6s:30 FLAG; src/converse/B017_Homer.u6s:151 SETF
+   bit 7 <- src/converse/B017_Homer.u6s:7 CLEARF; src/converse/B017_Homer.u6s:9 SETF; src/converse/B017_Homer.u6s:200 FLAG
+59 Lenora
+   bit 0 <- src/converse/A059_Lenora.u6s:13 FLAG; src/converse/A059_Lenora.u6s:19 SETF; mod/converse/A059_Lenora.u6s:16 FLAG; mod/converse/A059_Lenora.u6s:22 SETF
+   bit 1 <- src/converse/A059_Lenora.u6s:7 FLAG; src/converse/A059_Lenora.u6s:110 SETF; src/converse/A059_Lenora.u6s:119 CLEARF; src/converse/A059_Lenora.u6s:127 CLEARF; src/converse/A059_Lenora.u6s:135 SETF; mod/converse/A059_Lenora.u6s:10 FLAG; mod/converse/A059_Lenora.u6s:123 SETF; mod/converse/A059_Lenora.u6s:132 CLEARF; mod/converse/A059_Lenora.u6s:140 CLEARF; mod/converse/A059_Lenora.u6s:148 SETF
+   bit 2 <- mod/converse/A059_Lenora.u6s:24 FLAG; mod/converse/A059_Lenora.u6s:27 SETF; mod/converse/A059_Lenora.u6s:55 FLAG
+60 Boskin
+   bit 0 <- src/converse/A060_Boskin.u6s:25 FLAG; src/converse/A060_Boskin.u6s:37 SETF; mod/converse/A060_Boskin.u6s:28 FLAG; mod/converse/A060_Boskin.u6s:40 SETF
+   bit 1 <- src/converse/A060_Boskin.u6s:7 FLAG; src/converse/A060_Boskin.u6s:21 CLEARF; src/converse/A060_Boskin.u6s:112 SETF; mod/converse/A060_Boskin.u6s:10 FLAG; mod/converse/A060_Boskin.u6s:24 CLEARF; mod/converse/A060_Boskin.u6s:125 SETF
+   bit 2 <- mod/converse/A060_Boskin.u6s:42 FLAG; mod/converse/A060_Boskin.u6s:45 SETF; mod/converse/A060_Boskin.u6s:61 FLAG
+accessi con il PNG in una variabile:
+   src/converse/A004_Iolo.u6s:201 CLEARF 0 VAR EVAL 3 VAR EVAL
+   src/converse/A004_Iolo.u6s:203 SETF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:224 CLEARF 0 VAR EVAL 3 VAR EVAL
+   mod/converse/A004_Iolo.u6s:226 SETF 0 VAR EVAL 3 VAR EVAL
+catalogo.json:
+   Manrel bit 0 <- catalogo.json:traguardi/gente_di_moonglow/di
+   Manrel bit 7 <- catalogo.json:quest/runa_onesta/chiave_cripta
+   Penumbra bit 0 <- catalogo.json:traguardi/gente_di_moonglow/di
+   Lenora bit 0 <- catalogo.json:quest/runa_giustizia/lenora
+   Lenora bit 1 <- catalogo.json:traguardi/lady_mayor_offesa
+   Lenora bit 2 <- catalogo.json:traguardi/sulla_bocca_di_tutti/di
+   Boskin bit 0 <- catalogo.json:quest/runa_giustizia/ladro
+   Boskin bit 2 <- catalogo.json:traguardi/sulla_bocca_di_tutti/di
+   Homer bit 4 <- catalogo.json:quest/mappa_strappata/mantello; catalogo.json:traguardi/parola_di_pirata
+   Homer bit 5 <- catalogo.json:quest/mappa_strappata/promessa
+   Homer bit 6 <- catalogo.json:quest/mappa_strappata/homer
+   Karina bit 7 <- catalogo.json:traguardi/danza_karina
+   Sin'Vraal bit 0 <- catalogo.json:quest/libro_profezie/sin_vraal
+   Koranada bit 7 <- catalogo.json:quest/scudo_serpente/materiali; catalogo.json:quest/scudo_serpente/ordine
+traguardi_nuovi.json:
+   Lenora bit 0 <- traguardi_nuovi.json:gente_di_yew/di
+   Boskin bit 0 <- traguardi_nuovi.json:gente_di_yew/di
+   Boskin bit 1 <- traguardi_nuovi.json:niente_patti
+   Homer bit 0 <- traguardi_nuovi.json:gente_del_covo/di
+   Homer bit 1 <- traguardi_nuovi.json:parola_non_data
+   Homer bit 2 <- traguardi_nuovi.json:niente_accordo
+   Karina bit 0 <- traguardi_nuovi.json:due_carovane/di
+   Sylaina bit 0 <- traguardi_nuovi.json:gente_dell_abbazia/di
+   de Hugh bit 0 <- traguardi_nuovi.json:gente_di_serpents_hold/di
+   Koranada bit 0 <- traguardi_nuovi.json:gente_di_serpents_hold/di
+traguardi_generali.json:
+indizi.json:
+album.json: {'Manrel': [0, 7], 'Penumbra': [0], 'Lenora': [0, 1], 'Boskin': [0, 1], 'Homer': [0, 1, 2, 4, 5, 6, 7], 'Karina': [0, 7], "Sin'Vraal": [0], 'Sylaina': [0], 'de Hugh': [0], 'Koranada': [0, 7]}
+motore:
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:251 function altcode_242_set_actor_talk_flag()
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:260 local value = Actor.get_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:273 Actor.set_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:275 Actor.clear_talk_flag(actor, bit)
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua:367 [242]=altcode_242_set_actor_talk_flag,
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2543 --if (objlist_talk_flags[5] & 0x80) == 0 then
+   Lua scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:7 Actor.set_talk_flag(obj, 7)
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:64 talk_flags(0), obj_flags(0), body_armor_class(0), readied_armor_class(0),
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1380 uint8 Actor::get_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1384 return (talk_flags >> bitflag) & 1;
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1389 void Actor::set_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1392 talk_flags = talk_flags | (1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1398 void Actor::clear_flag(uint8 bitflag) {
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1401 talk_flags = talk_flags & ~(1 << bitflag);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1803 print_b(LEVEL_INFORMATIONAL, actor->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:286 actors[i]->talk_flags = objlist->read1();
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:488 objlist->write1(actors[i]->talk_flags);
+   C++ scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:780 actor->talk_flags = 0;
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:597 cnpc->set_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:604 cnpc->clear_flag(pop_arg(i));
+   C++ scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1015 if (cnpc && (cnpc->get_talk_flags() & (1 << v[1])))
+   C++ scummvm-it/engines/ultima/nuvie/misc/live_state.cpp:310 json += Common::String::format("%02x", a ? a->get_talk_flags() : 0);
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1784 actor->set_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1801 lua_pushboolean(L, actor->get_flag((uint8)lua_tointeger(L, 2)));
+   C++ scummvm-it/engines/ultima/nuvie/script/script_actor.cpp:1818 actor->clear_flag((uint8)lua_tointeger(L, 2));
+   C++ scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1196 if ((lord_british->get_talk_flags() & U6_LORD_BRITISH_ORB_CHECK_FLAG) == 0) {
+
+=== i bit nuovi della F6.4 (seconda meta): chi altro li usa (fuori dal listato del lotto)
+  Manrel        bit 1: LIBERO   (nel listato del lotto: 0 accessi)
+  Penumbra      bit 4: LIBERO   (nel listato del lotto: 0 accessi)
+  Karina        bit 1: LIBERO   (nel listato del lotto: 0 accessi)
+  Sylaina       bit 1: LIBERO   (nel listato del lotto: 0 accessi)
+  de Hugh       bit 1: LIBERO   (nel listato del lotto: 0 accessi)
+Lua/C++ che toccano talk flag (vanno letti a mano): 26 righe
+ESITO: tutti liberi

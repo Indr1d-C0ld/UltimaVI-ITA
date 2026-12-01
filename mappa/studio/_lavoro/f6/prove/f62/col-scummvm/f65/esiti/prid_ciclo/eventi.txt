@@ -1,0 +1,14 @@
+1 caricamento {"slot": 1, "originale": 1} p1
+3 dialogo_inizio {"png": 61} p1
+4 parola {"png": 61, "pos": 865} p1
+5 scambio {"op": "tolto", "png": 61, "a": 1, "obj": 152, "q": 121, "qta": 1} p1
+6 scambio {"op": "passato", "png": 61, "a": 1, "obj": 64, "q": 11, "qta": 1, "da": 61} p1
+7 karma {"d": -5, "k": 76, "causa": "dialogo", "png": 61} p1
+8 parola {"png": 61, "pos": 1473} p1
+9 dialogo_fine {"png": 61, "domande": 2, "parole": 2, "sec": 14} p1
+10 dialogo_inizio {"png": 61} p1
+11 scambio {"op": "tolto", "png": 61, "a": 1, "obj": 64, "q": 11, "qta": 1} p1
+12 scambio {"op": "nuovo", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1} p1
+13 karma {"d": 7, "k": 83, "causa": "dialogo", "png": 61} p1
+14 dialogo_fine {"png": 61, "domande": 0, "parole": 0, "sec": 4} p1
+15 salvataggio {"slot": 0, "auto": 1} p1

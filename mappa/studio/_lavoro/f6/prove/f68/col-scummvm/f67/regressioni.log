@@ -1,0 +1,54 @@
+### comodita
+### carta
+sup: prima ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0
+sup: con la carta aperta da 12 s ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0
+sup: dopo i tasti ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0
+sup: alla fine ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0; eventi uso della sfera:       1 "cosa":"sfera_vista" 
+nuovo: ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0
+grep: /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/f67/sito_menu/privato/telemetria/preferenze: File o directory non esistente
+menu: ora 09:00 pos 303 352 0 mappa_mondo 1 purista 0; preferenze: 
+### canto
+d51b: ora 20:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 401 
+    ora 04:00 canto 401 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    file preferenze invariato
+nuovo, stile nuovo a 640x400, la strofa di 5 righe (501):
+    bivacchi riusciti: +1; log: Nuvie: Iolo sang the song 501 
+    ora 04:00 canto 501 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+menu: dopo «Modalita' purista» e «Salva»: ora 20:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]; preferenze: dispensa_sicura=si portachiavi=no reagenti_mancanti=no reagenti_compagnia=no parole_accentate=si ora_lune=no portali_combattimento=no diario_gioco=no mappa_mondo=no canto_bardo=no posizione_mappa_web=si 
+    bivacchi riusciti: +1; log: 
+    ora 04:00 canto 0 cantore 0 canto_bardo 0 purista 1 compagnia [1, 2, 3, 4]
+cron 1, il primo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/f67/sito_cron/privato/canto_bivacco.txt) 
+    ora 04:00 canto 0 cantore 0 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    il file: CANTO 1 78146160|Ecco "Sotto le|stelle"|per tutti quanti!|Avanti, avanti!|
+cron 2, il secondo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: Iolo sang the song 1 
+    ora 12:00 canto 1 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    il file: tolto
+cron 3, il terzo bivacco:
+    bivacchi riusciti: +0; log: Nuvie: no song to sing (/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/col-scummvm/f67/sito_cron/privato/canto_bivacco.txt) 
+    ora 20:00 canto 1 cantore 4 canto_bardo 1 purista 0 compagnia [1, 2, 3, 4]
+    riposo 12; il file: nessuno
+    la Cronaca:
+         1 p1 7-04-0161 20:00 partita   rif=None  Comincia il diario di Sir Thomas.
+         2 p1 7-04-0161 20:00 sessione  rif=None  Riprendi il viaggio (ScummVM).
+         3 p1 7-04-0161 20:00 traguardo rif=g_primi_passi Traguardo sbloccato: Il ritorno.
+         4 p1 7-05-0161 04:00 traguardo rif=accampamento Traguardo sbloccato: Sotto le stelle.
+         5 p1 7-05-0161 05:04 canto     rif=4     Al bivacco Iolo canta: «Ecco "Sotto le stelle" / per tutti quanti! / Avanti, avanti!»
+         6 p1 7-05-0161 20:00 sessione  rif=None  Chiudi il gioco dopo 1 min.
+         7 p1 7-05-0161 20:00 resoconto rif=sessione:1 Resoconto della sessione: 1 min, 1 giorno in Britannia, 2 traguardi.
+      memoria 0 canto_seq 1
+      memoria 1 canto {"attesa": [], "cantate": ["traguardo:accampamento"], "modelli": ["T3"], "attiva": null, "cantata": 1}
+### collaudo
+d51pre: ora 20:00 pos 349 479 0 canto 0 cantore 0 mappa_mondo 0 canto_bardo 0 diario_gioco 0 purista 1
+d51pre: dopo il bivacco ora 04:00 pos 349 478 0 canto 0 cantore 0 mappa_mondo 0 canto_bardo 0 diario_gioco 0 purista 1; log del motore: Nuvie: comfort mappa_mondo, new, takes the purist value Nuvie: comfort canto_bardo, new, takes the purist value 
+d51pre: file preferenze invariato
+d51pre: chiavi delle comodita' nel cfg.ini di ScummVM dopo l'uscita: 8 (ultima6/comodita/reagenti_mancanti=no ultima6/comodita/canto_bardo=no ultima6/comodita/reagenti_compagnia=no ultima6/comodita/portachiavi=no ultima6/comodita/mappa_mondo=no ultima6/comodita/diario_gioco=no ultima6/comodita/ora_lune=no ultima6/comodita/portali_combattimento=no )
+strum2: dopo 1 e KP2: note 1 ; ora 09:00 pos 303 352 0 canto 0 cantore 0 mappa_mondo 1 canto_bardo 1 diario_gioco 1 purista 0
+strum2: dopo 3 e W: note 1 3 
+strum2: dopo 4 e J: note 1 3 4 
+strum2: dopo 5, un clic sulla mappa e 6: note 1 3 4 5 6 ; ora 09:00 pos 303 352 0 canto 0 cantore 0 mappa_mondo 1 canto_bardo 1 diario_gioco 1 purista 0
+carta_j: ora 09:00 pos 303 352 0 canto 0 cantore 0 mappa_mondo 1 canto_bardo 1 diario_gioco 1 purista 0; salvataggi: 
+ripeti_pergamena: ora 09:00 pos 303 352 0 canto 0 cantore 0 mappa_mondo 1 canto_bardo 1 diario_gioco 1 purista 0
+### FINE

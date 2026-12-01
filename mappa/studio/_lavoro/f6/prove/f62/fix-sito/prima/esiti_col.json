@@ -1,0 +1,544 @@
+{
+ "cronaca": {
+  "partita": 1,
+  "traguardi": [
+   "bugia_ariana",
+   "cammino_incerto",
+   "g_lingua",
+   "g_png_10",
+   "g_primi_passi",
+   "g_runa_1",
+   "gargoyle_in_britannia",
+   "l_ambasciatore",
+   "le_malelingue",
+   "macchia_sull_anima",
+   "passo_falso",
+   "piccolo_amico",
+   "portale_personale",
+   "un_gargoyle_a_corte"
+  ],
+  "righe": [
+   [
+    "partita",
+    "Comincia il diario di Prova.",
+    null
+   ],
+   [
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    "quest",
+    "La Runa della Compassione: Ariana ti ha consegnato la Runa della Compassione. (già compiuto prima del diario)",
+    "runa_compassione/runa"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Una bugia a fin di bene? (già compiuto prima del diario).",
+    "bugia_ariana"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un portale tutto tuo (già compiuto prima del diario).",
+    "portale_personale"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Volti nuovi (già compiuto prima del diario).",
+    "g_png_10"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+    "g_runa_1"
+   ],
+   [
+    "reazione",
+    "Lord British sa che parli la lingua dei gargoyle.",
+    "R02"
+   ],
+   [
+    "gargoyle",
+    "Ora comprendi la lingua dei gargoyle.",
+    null
+   ],
+   [
+    "quest",
+    "Il mondo dei gargoyle: Hai studiato il vocabolario: ora capisci la lingua dei gargoyle.",
+    "terra_gargoyle/lingua"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Parlare con il nemico.",
+    "g_lingua"
+   ],
+   [
+    "reazione",
+    "Anya sa della bugia che hai detto ad Ariana.",
+    "R10"
+   ],
+   [
+    "karma",
+    "Il tuo karma scende: Cammino incerto.",
+    null
+   ],
+   [
+    "reazione",
+    "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+    "R03"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Le malelingue.",
+    "le_malelingue"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un passo falso.",
+    "passo_falso"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Cammino incerto.",
+    "cammino_incerto"
+   ],
+   [
+    "karma",
+    "Il tuo karma sale: Viandante onesto.",
+    null
+   ],
+   [
+    "karma",
+    "Il tuo karma scende: Cammino incerto.",
+    null
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Una macchia sull'anima.",
+    "macchia_sull_anima"
+   ],
+   [
+    "luogo",
+    "Arrivi per la prima volta al Santuario dell'Onestà.",
+    "Honesty"
+   ],
+   [
+    "reazione",
+    "Aganar apprende da te la morte di Beyvin.",
+    "R31"
+   ],
+   [
+    "compagnia",
+    "Beh Lem si unisce alla compagnia.",
+    "164"
+   ],
+   [
+    "reazione",
+    "Geoffrey vede Beh Lem nella tua compagnia.",
+    "R05"
+   ],
+   [
+    "quest",
+    "Il mondo dei gargoyle: Beh Lem si è unito alla compagnia per farti da guida.",
+    "terra_gargoyle/beh_lem"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un piccolo amico.",
+    "piccolo_amico"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un gargoyle a corte.",
+    "un_gargoyle_a_corte"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un gargoyle in Britannia.",
+    "gargoyle_in_britannia"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: L'ambasciatore.",
+    "l_ambasciatore"
+   ]
+  ],
+  "reazioni": [
+   "R02",
+   "R10",
+   "R03",
+   "R31",
+   "R05"
+  ]
+ },
+ "diario_gioco": "Diario di Prova\n\nCRONACA\n5 luglio 161\n10:00 Traguardo\nsbloccato: Il\nritorno.\n10:05 Lord\nBritish sa che\nparli la lingua\ndei gargoyle.\n10:05 Ora\ncomprendi la\nlingua dei\ngargoyle.\n10:05 Il mondo\ndei gargoyle: Hai\nstudiato il\nvocabolario: ora\ncapisci la lingua\ndei gargoyle.\n10:05 Traguardo\nsbloccato:\nParlare con il\nnemico.\n10:30 Anya sa\ndella bugia che\nhai detto ad\nAriana.\n11:00 Il tuo\nkarma scende:\nCammino incerto.\n11:00 Lord\nBritish ti\nrimprovera: a\ncorte giungono\nvoci sulle tue\nazioni.\n11:00 Traguardo\nsbloccato: Le\nmalelingue.\n11:00 Traguardo\nsbloccato: Un\npasso falso.\n11:00 Traguardo\nsbloccato:\nCammino incerto.\n11:30 Il tuo\nkarma sale:\nViandante onesto.\n12:00 Il tuo\nkarma scende:\nCammino incerto.\n12:00 Traguardo\nsbloccato: Una\nmacchia\nsull'anima.\n8 luglio 161\n13:00 Arrivi per\nla prima volta al\nSantuario\ndell'Onestà.\n13:00 Aganar\napprende da te la\nmorte di Beyvin.\n9 luglio 161\n14:00 Beh Lem si\nunisce alla\ncompagnia.\n14:00 Geoffrey\nvede Beh Lem\nnella tua\ncompagnia.\n14:00 Il mondo\ndei gargoyle: Beh\nLem si è unito\nalla compagnia\nper farti da\nguida.\n14:00 Traguardo\nsbloccato: Un\npiccolo amico.\n14:00 Traguardo\nsbloccato: Un\ngargoyle a corte.\n14:00 Traguardo\nsbloccato: Un\ngargoyle in\nBritannia.\n14:00 Traguardo\nsbloccato:\nL'ambasciatore.\n\nMISSIONI APERTE\nLa missione\ndell'Avatar\n(da cominciare)\nIl sovrano vuole\nessere certo che\nsiate davvero\nvoi: parlategli e\npreparatevi a\nrispondere su ciò\nche conteneva il\nlibro che vi\nmandò.\n\nLa Runa della\nCompassione\n(1 passo su 3)\nLa runa della\ncittà è stata\naffidata a una\ngiovanissima\nallieva di\nmusica:\nchiedetele di\nmostrarvela.\n\nIl mondo dei\ngargoyle\n(2 passi su 8)\nIn fondo a un\nsotterraneo vive\nda anni un umano\nche studia gli\ninvasori.\n",
+ "api_reazioni": {
+  "partita": 1,
+  "reazioni": [
+   {
+    "id": "R02",
+    "evento": 9,
+    "reale": "2026-10-08T22:54:02Z",
+    "gioco": "7-05-0161 10:05",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R10",
+    "evento": 13,
+    "reale": "2026-10-08T22:54:02Z",
+    "gioco": "7-05-0161 10:30",
+    "x": 379,
+    "y": 407,
+    "z": 0
+   },
+   {
+    "id": "R03",
+    "evento": 15,
+    "reale": "2026-10-08T22:54:02Z",
+    "gioco": "7-05-0161 11:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R31",
+    "evento": 23,
+    "reale": "2026-10-08T22:54:03Z",
+    "gioco": "7-08-0161 13:00",
+    "x": 930,
+    "y": 270,
+    "z": 0
+   },
+   {
+    "id": "R05",
+    "evento": 25,
+    "reale": "2026-10-08T22:54:04Z",
+    "gioco": "7-09-0161 14:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   }
+  ]
+ },
+ "livello_0": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+     "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+     "chiave": [
+      "Geoffrey index.php?png=7#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Aganar apprende da te la morte di Beyvin.",
+     "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+     "chiave": [
+      "Aganar index.php?png=39#0/6/930/270"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+     "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Anya sa della bugia che hai detto ad Ariana.",
+     "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+     "chiave": [
+      "Anya index.php?png=15#0/6/379/407"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British sa che parli la lingua dei gargoyle.",
+     "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "luogo:Luoghi 1",
+    "compagnia:Compagnia 1",
+    "karma:Karma 3",
+    "quest:Missioni 3",
+    "traguardo:Traguardi 14",
+    "gargoyle:g Lingue 1",
+    "partita:Partita 1",
+    "reazione:Voci 5"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 5 luglio 161, ore 10:05\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 5 luglio 161, ore 11:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 5 luglio 161, ore 10:30\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 8 luglio 161, ore 13:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDi Beh Lem, il gargoyle che viaggia con te · il 9 luglio 161, ore 14:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": null,
+    "sapere": "Che cosa sai di Mariah\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": null,
+    "sapere": "Che cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n10/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nla parlate\nVoci su di te\n5/18\nchi ti ha parlato delle tue imprese\nLe voci su di te\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nAnya ti ha parlato della bugia che hai detto ad Ariana.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAltre 13 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 176 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 00:54 7-09-0161 14:00 in Britannia: 9 luglio 161, ore 14:00 Incontri segreto",
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 00:54 7-05-0161 11:00 in Britannia: 5 luglio 161, ore 11:00 Virtù segreto",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 3/15 Incontri"
+  ],
+  "console_traguardi": []
+ },
+ "livello_1": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+     "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+     "chiave": [
+      "Geoffrey index.php?png=7#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Aganar apprende da te la morte di Beyvin.",
+     "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+     "chiave": [
+      "Aganar index.php?png=39#0/6/930/270"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+     "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Anya sa della bugia che hai detto ad Ariana.",
+     "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+     "chiave": [
+      "Anya index.php?png=15#0/6/379/407"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British sa che parli la lingua dei gargoyle.",
+     "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "luogo:Luoghi 1",
+    "compagnia:Compagnia 1",
+    "karma:Karma 3",
+    "quest:Missioni 3",
+    "traguardo:Traguardi 14",
+    "gargoyle:g Lingue 1",
+    "partita:Partita 1",
+    "reazione:Voci 5"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 5 luglio 161, ore 10:05\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 5 luglio 161, ore 11:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 5 luglio 161, ore 10:30\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 8 luglio 161, ore 13:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDi Beh Lem, il gargoyle che viaggia con te · il 9 luglio 161, ore 14:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": null,
+    "sapere": "Che cosa sai di Mariah\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": null,
+    "sapere": "Che cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n10/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nla parlate\nVoci su di te\n5/18\nchi ti ha parlato delle tue imprese\nLe voci su di te\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nAnya ti ha parlato della bugia che hai detto ad Ariana.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAltre 13 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 176 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 00:54 7-09-0161 14:00 in Britannia: 9 luglio 161, ore 14:00 Incontri segreto",
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 00:54 7-05-0161 11:00 in Britannia: 5 luglio 161, ore 11:00 Virtù segreto",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 3/15 Incontri"
+  ],
+  "console_traguardi": []
+ },
+ "livello_2": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Geoffrey vede Beh Lem nella tua compagnia.",
+     "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
+     "chiave": [
+      "Geoffrey index.php?png=7#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Aganar apprende da te la morte di Beyvin.",
+     "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
+     "chiave": [
+      "Aganar index.php?png=39#0/6/930/270"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+     "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Anya sa della bugia che hai detto ad Ariana.",
+     "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
+     "chiave": [
+      "Anya index.php?png=15#0/6/379/407"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Lord British sa che parli la lingua dei gargoyle.",
+     "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
+     "chiave": [
+      "Lord British index.php?png=5#0/6/307/352"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "luogo:Luoghi 1",
+    "compagnia:Compagnia 1",
+    "karma:Karma 3",
+    "quest:Missioni 3",
+    "traguardo:Traguardi 14",
+    "gargoyle:g Lingue 1",
+    "partita:Partita 1",
+    "reazione:Voci 5"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\nDella lingua dei gargoyle · il 5 luglio 161, ore 10:05\n\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"\nDelle voci sulle tue azioni · il 5 luglio 161, ore 11:00\n\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "15": {
+    "nome": "Anya",
+    "parlato": "Ti ha parlato di…\nDella bugia che hai detto ad Ariana · il 5 luglio 161, ore 10:30\nIl suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Anya\n1/6\n\n1 cosa scoperta su 6: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "39": {
+    "nome": "Aganar",
+    "parlato": "Ti ha parlato di…\nDella Runa dell'Onestà e di Beyvin · il 8 luglio 161, ore 13:00\nGli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Aganar\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "7": {
+    "nome": "Geoffrey",
+    "parlato": "Ti ha parlato di…\nDi Beh Lem, il gargoyle che viaggia con te · il 9 luglio 161, ore 14:00\nAlla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola, e quando il karma scende, di nuovo dopo che è risalito.",
+    "sapere": "Che cosa sai di Geoffrey\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "33": {
+    "nome": "Mariah",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Mariah\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "6": {
+    "nome": "Nystul",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\n\nCiò che il mondo dice di te e delle tue imprese: ognuno te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Nystul\n1/2\n\n1 cosa scoperta su 2: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n10/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nla parlate\nVoci su di te\n5/18\nchi ti ha parlato delle tue imprese\nLe voci su di te\nLord British ti ha parlato della lingua dei gargoyle.\nLord British ti ha parlato delle voci sulle tue azioni.\nGeoffrey ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nAnya ti ha parlato della bugia che hai detto ad Ariana.\nAganar ti ha parlato della Runa dell'Onestà e di Beyvin.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nMarney vede la runa che suo padre aveva nascosto.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nIl muro dei ritratti\n\nSpenti, i 176 abitanti non ancora conosciuti.\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 00:54 7-09-0161 14:00 in Britannia: 9 luglio 161, ore 14:00 Incontri segreto",
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 00:54 7-05-0161 11:00 in Britannia: 5 luglio 161, ore 11:00 Virtù segreto",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 3/15 Incontri"
+  ],
+  "console_traguardi": []
+ },
+ "php": []
+}

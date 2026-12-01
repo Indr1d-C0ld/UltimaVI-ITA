@@ -1,0 +1,170 @@
+## sv_poco: mod: nave da 350, Avatar 40, Dupre 30, Shamino 20, Iolo 60 (150, non basta); attesi tutti come prima
+   scenario /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_poco.json
+### sv_poco_f67_1 (binario f67, 8f9d19113ad2)
+   | narratore: Vedete una donna forte e nerboruta, dall'aria dura.
+   | png: "Salute, salute!" Vi dà una gran pacca sulla schiena.
+   | avatar: nave
+   | narratore: 1. Sir Thomas
+   | narratore: 2. Dupre
+   | narratore: 3. Shamino
+   | narratore: 4. Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Fentrissa si volta verso Sir Thomas: "Il prezzo dell'atto è di 350 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "La vostra compagnia non ha abbastanza denaro."
+   | png: "Mi sa che siete a corto di 200 monete d'oro."
+   | png: "Mi dispiace."
+   | avatar: ciao
+   | png: "Statemi bene." Fa un inchino, con le mani sui fianchi.
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 88/0 x40; flag 0x00
+   nel salvataggio, attore 2: 88/0 x30; flag 0x00
+   nel salvataggio, attore 3: 88/0 x20; flag 0x00
+   nel salvataggio, attore 4: 88/0 x60 128/0 x3; flag 0x00
+   nel salvataggio, attore 121: -; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 20}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 60}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 20}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 60}
+
+## sv_f66: mod: lo scenario della F6.6 (Avatar 100, Dupre 100, Shamino 0, Iolo 50); attesi Iolo 50 e, del motore, Shamino 1
+   scenario /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_f66.json
+### sv_f66_f67_1 (binario f67, 8f9d19113ad2)
+   | narratore: Vedete una donna forte e nerboruta, dall'aria dura.
+   | png: "Salute, salute!" Vi dà una gran pacca sulla schiena.
+   | avatar: nave
+   | narratore: 1. Sir Thomas
+   | narratore: 2. Dupre
+   | narratore: 3. Shamino
+   | narratore: 4. Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Fentrissa si volta verso Sir Thomas: "Il prezzo dell'atto è di 350 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "La vostra compagnia non ha abbastanza denaro."
+   | png: "Mi sa che siete a corto di 100 monete d'oro."
+   | png: "Mi dispiace."
+   | avatar: ciao
+   | png: "Statemi bene." Fa un inchino, con le mani sui fianchi.
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 3: +1
+   nel salvataggio, attore 1: 88/0 x100; flag 0x00
+   nel salvataggio, attore 2: 88/0 x100; flag 0x00
+   nel salvataggio, attore 3: 88/0 x1; flag 0x00
+   nel salvataggio, attore 4: 88/0 x50 128/0 x3; flag 0x00
+   nel salvataggio, attore 121: -; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 50}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 1}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 50}
+
+## sv_borse: mod: Avatar 60, Dupre 40 nella borsa, Shamino 30, Iolo 25 e 50 nella borsa (205, non basta); attesi 60, 40, 30, 75 sciolte
+   scenario /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_borse.json
+### sv_borse_f67_1 (binario f67, 8f9d19113ad2)
+   | narratore: Vedete una donna forte e nerboruta, dall'aria dura.
+   | png: "Salute, salute!" Vi dà una gran pacca sulla schiena.
+   | avatar: nave
+   | narratore: 1. Sir Thomas
+   | narratore: 2. Dupre
+   | narratore: 3. Shamino
+   | narratore: 4. Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Fentrissa si volta verso Sir Thomas: "Il prezzo dell'atto è di 350 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "La vostra compagnia non ha abbastanza denaro."
+   | png: "Mi sa che siete a corto di 145 monete d'oro."
+   | png: "Mi dispiace."
+   | avatar: ciao
+   | png: "Statemi bene." Fa un inchino, con le mani sui fianchi.
+   karma 81 -> 81; oggetti della compagnia cambiati: nessuno
+   nel salvataggio, attore 1: 88/0 x60; flag 0x00
+   nel salvataggio, attore 2: 88/0 x40; flag 0x00
+   nel salvataggio, attore 3: 88/0 x30; flag 0x00
+   nel salvataggio, attore 4: 88/0 x75 128/0 x3; flag 0x00
+   nel salvataggio, attore 121: -; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 60}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 75}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 60}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 75}
+
+## sv_basta: mod: 100 a testa, la colletta basta; attesi Avatar, Dupre, Shamino 0, Iolo 50, l'atto 149/1 all'Avatar
+   scenario /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_basta.json
+### sv_basta_f67_1 (binario f67, 8f9d19113ad2)
+   | narratore: Vedete una donna forte e nerboruta, dall'aria dura.
+   | png: "Salute, salute!" Vi dà una gran pacca sulla schiena.
+   | avatar: nave
+   | narratore: 1. Sir Thomas
+   | narratore: 2. Dupre
+   | narratore: 3. Shamino
+   | narratore: 4. Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Fentrissa si volta verso Sir Thomas: "Il prezzo dell'atto è di 350 monete d'oro. Vi interessa?"
+   | avatar: S
+   | narratore: La vostra compagnia fa una colletta per l'atto.
+   | png: "Eccellente!" Ricevuto l'oro, Fentrissa consegna l'atto a Sir Thomas.
+   | png: "Tenetela dritta sulla rotta."
+   | avatar: ciao
+   | png: "Statemi bene." Fa un inchino, con le mani sui fianchi.
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 1: -100, 88/0 di 2: -100, 88/0 di 3: -100, 88/0 di 4: -50, 149/1 di 1: +1
+   nel salvataggio, attore 1: -; flag 0x00
+   nel salvataggio, attore 2: -; flag 0x00
+   nel salvataggio, attore 3: -; flag 0x00
+   nel salvataggio, attore 4: 128/0 x3 88/0 x50; flag 0x00
+   nel salvataggio, attore 121: -; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 100}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 50}
+   evento {"t": "scambio", "op": "passato", "png": 121, "a": 1, "obj": 149, "q": 1, "qta": 1, "da": 121}
+
+## sv_poco_orig: controllo, build/ul6 (la colletta dell'originale): come sv_poco; atteso Iolo a 0
+   scenario /data/claude/ultima6/mappa/studio/_lavoro/f6/prove/f68/fentrissa/scenari/f68_poco.json
+### sv_poco_orig_f67_1 (binario f67, 8f9d19113ad2)
+   | narratore: Vedete una donna forte e nerboruta, dall'aria dura.
+   | png: "Salute, salute!" Vi dà una gran pacca sulla schiena.
+   | avatar: nave
+   | narratore: 1. Sir Thomas
+   | narratore: 2. Dupre
+   | narratore: 3. Shamino
+   | narratore: 4. Iolo
+   | png: "Chi di voi?"
+   | avatar: 1
+   | narratore: Fentrissa si volta verso Sir Thomas: "Il prezzo dell'atto è di 350 monete d'oro. Vi interessa?"
+   | avatar: S
+   | png: "La vostra compagnia non ha abbastanza denaro."
+   | png: "Mi sa che siete a corto di 200 monete d'oro."
+   | png: "Mi dispiace."
+   | avatar: ciao
+   | png: "Statemi bene." Fa un inchino, con le mani sui fianchi.
+   karma 81 -> 81; oggetti della compagnia cambiati: 88/0 di 4: -60
+   nel salvataggio, attore 1: 88/0 x40; flag 0x00
+   nel salvataggio, attore 2: 88/0 x30; flag 0x00
+   nel salvataggio, attore 3: 88/0 x20; flag 0x00
+   nel salvataggio, attore 4: 128/0 x3; flag 0x00
+   nel salvataggio, attore 121: -; flag 0x00
+   karma nel salvataggio 81
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 20}
+   evento {"t": "scambio", "op": "tolto", "png": 121, "a": 4, "obj": 88, "q": 0, "qta": 60}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 1, "obj": 88, "q": 0, "qta": 40}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 2, "obj": 88, "q": 0, "qta": 30}
+   evento {"t": "scambio", "op": "nuovo", "png": 121, "a": 3, "obj": 88, "q": 0, "qta": 20}
+

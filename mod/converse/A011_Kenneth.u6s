@@ -1,0 +1,118 @@
+; Kenneth - CONVERSE.A elemento 11, NPC 11
+; F3: il blocco "mu" (sillaba del mantra) e' spostato dopo "song,music": prima catturava
+;   "music"/"musica" e la canzone non si otteneva. "mu" digitato da solo resta al suo blocco
+;   (la chiave "music" non corrisponde a un input di 2 lettere).
+; F6.1, il silenzio di Matt (mappa/studio/PROGETTO_F6.md par. 3.1, decisione D4; bozza in
+;   mappa/studio/_lavoro/f6/missioni.md, appendice A): parole "matt,deaf,hear" in testa al ciclo
+;   L000. Con il bit 2 di Anya (Tiberius ha parlato, A026 L100) Kenneth svela il segreto del bardo,
+;   le mani sulla cassa del clavicembalo, e dice che deve suonare Ariana (L100): accende il bit 3 di
+;   Anya, che fa parlare Ariana (A013 L150). Senza il bit 2, una riga su Matt e basta. Kenneth non
+;   prende bit propri. Niente IF annidati.
+;   Dopo la scena (bit 1 di Matt, A013 L211) la stessa domanda porta a L110, una riga sola e nessun
+;   bit: il segreto del bardo messo alla prova, non piu' l'incarico per Ariana (collaudo F6.1).
+    SIDENT 11 "Kenneth"
+    SLOOK "a lively bard with laughter in his eyes.\n*"
+    SCONVERSE
+    TEXT "\"Welcome, $G! I am Sir Kenneth, and I'd gladly play a @song for thee.\""
+    SETF d3:235 EVAL 0 EVAL
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "matt,deaf,hear"
+    ANSWER
+    IF d3:14 d3:1 FLAG EVAL
+    JUMP L110
+    ENDIF
+    IF d3:15 d3:2 FLAG EVAL
+    JUMP L100
+    ENDIF
+    TEXT "\"Matt, Ariana's father? He comes to every concert she gives, and watches her hands as though he could hear them.\""
+    JUMP L000
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"@Kenneth's my name - don't wear it out.\""
+    JUMP L000
+    KEYWORDS "ken"
+    ANSWER
+    TEXT "\"I asked you not to wear it out! It's the only name I've got.\""
+    JUMP L000
+    KEYWORDS "job,teac,lear"
+    ANSWER
+    TEXT "\"My @wife and I teach young bards the arts of composition, performance, and improvisation.\"\n*\n\"We also give @concerts on occasion.\""
+    JUMP L000
+    KEYWORDS "perf,impr,compo,conc"
+    ANSWER
+    TEXT "\"Bards must be well versed in such matters.\""
+    JUMP L000
+    KEYWORDS "wife"
+    ANSWER
+    TEXT "\"Her name is Nan. Whatever you do, don't say anything to her about @spiders...\""
+    JUMP L000
+    KEYWORDS "nan,spid"
+    ANSWER
+    TEXT "\"She has quite an @imagination. Sometimes she lets it carry her away.\""
+    JUMP L000
+    KEYWORDS "imag"
+    ANSWER
+    TEXT "\"Usually it doesn't give her any trouble.\""
+    JUMP L000
+    KEYWORDS "comp"
+    ANSWER
+    TEXT "\"Yes, I know of the @Rune and @Mantra of Compassion.\""
+    JUMP L000
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"I've been trying to work the Mantra of Compassion into a song - but I don't know what '@mu' means.\""
+    JUMP L000
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"@Ariana has the rune, and they could hardly have found a sweeter child to give it to.\""
+    JUMP L000
+    KEYWORDS "aria,swee,chil"
+    ANSWER
+    TEXT "\"Once in a great while a student comes along with such a gift for learning that one need but offer a little guidance and step back to watch them learn.\"\n*\n\"To have such students is the most rewarding part of a teacher's job, and Ariana is one such.\""
+    JUMP L000
+    KEYWORDS "song,music"
+    ANSWER
+    TEXT "Kenneth plays a delightful little melody for you."
+    JUMP L000
+    KEYWORDS "mu"
+    ANSWER
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Until we meet again.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I like the confused look on your face too much to ruin it by telling you.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"Dost thou know what it means?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Nobody I know does either.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Tell me, what does it mean?\"\n"
+    ASK
+    TEXT "\n\"Hmmmm... No, I don't think that's it.\""
+    JUMP L000
+    ENDANSWER
+; --- F6: Matt ------------------------------------------------------------------------------
+L100:
+    TEXT "\"Tiberius sent thee? Then here is a bard's secret: music is not only for the ears.\""
+    WAIT
+    TEXT "\n\n\"Every note is a trembling: of the string, of the wood, of the very air. Lay thy hand upon a harpsichord while it plays, and thou wilt feel each one.\""
+    WAIT
+    TEXT "\n\n\"Let Matt rest his hands upon the case, and the music will run through his fingers.\""
+    WAIT
+    TEXT "\n\n\"But mark me: 'tis not my playing he longs for. It must be @Ariana who plays for him.\""
+    SETF d3:15 EVAL d3:3 EVAL
+    JUMP L000
+L110:
+    TEXT "\"So Ariana played for her father, and he felt every note!\" Kenneth's eyes shine. \"The bard's secret hath stood the test. I always said that child had a gift.\""
+    JUMP L000

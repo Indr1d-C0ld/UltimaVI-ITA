@@ -1,0 +1,40 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/css/pagine/personaggi.css	2026-10-07 03:15:53.405830819 +0200
++++ web/assets/css/pagine/personaggi.css	2026-10-09 21:53:12.310451056 +0200
+@@ -188,6 +188,37 @@
+ .adesso-agenda { color: var(--inchiostro); }
+ .mostra-mappa { white-space: nowrap; }
+ 
++/* la bottega (F6.6): l'insegna sull'etichetta di pergamena col filo nero (come nel libro «Botteghe» del Manuale), accanto
++   il mestiere in Narrativa e le ore in Lettura; il listino corto come la tabella della scheda (la voce in Pergamena, il
++   prezzo a destra) */
++.testa-bottega-scheda { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(5 * var(--px)); align-items: start;
++  margin: 0 0 calc(2 * var(--px)); }
++.insegna-scheda { display: block; line-height: 0; padding: var(--px); margin: var(--px) 0 0 var(--px); background: var(--c31);
++  box-shadow: 0 0 0 var(--px) var(--c00); }
++.testa-bottega-scheda .insegna-nome { margin: calc(2 * var(--px)) 0 var(--px); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
++  color: var(--inchiostro-scena); }
++.tessera.dal-foglio-sprite { background-image: var(--img-sprite, url(../../u6/sprite.png));
++  background-size: calc(var(--largo-foglio, 256) * var(--pt)) auto; }
++/* il contenitore ha il corpo dei caratteri del gioco: la domanda qui sotto, in em, segue la scala dei pixel (come nel
++   Manuale: 34em sono 272 pixel di gioco) */
++.foglio-listino-scheda { container-type: inline-size; max-width: calc(280 * var(--px)); font-size: var(--corpo); }
++.listino-scheda { width: 100%; margin: 0 0 calc(3 * var(--px)); }
++.listino-scheda td:first-child { overflow-wrap: anywhere; }
++.listino-scheda :is(th, td).numero { width: calc(64 * var(--px)); white-space: nowrap; }
++.listino-scheda tr.solo-nome td { color: var(--spento); }
++/* stretta (il telefono, la scala 3x): una voce per riga, il prezzo e «compra a» sotto col loro nome, come nel Manuale */
++@container (max-width: 34em) {
++  .listino-scheda, .listino-scheda tbody, .listino-scheda tr, .listino-scheda td, .listino-scheda td.numero { display: block; width: auto; }
++  .listino-scheda thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
++  .listino-scheda tr { padding: var(--px) 0 calc(2 * var(--px)); }
++  .listino-scheda tbody tr + tr > * { background: none; }
++  .listino-scheda tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
++  .listino-scheda td { padding: 0; }
++  .listino-scheda td.numero { text-align: left; }
++  .listino-scheda td.numero:empty { display: none; }
++  .listino-scheda td.numero::before { content: attr(data-colonna) ": "; font-family: var(--f-narrativa); color: var(--spento); }
++}
++
+ /* le missioni: i passi come nel Diario (l'ankh del font fatto, la casella vuota da fare) */
+ .missione-scheda { margin: 0 0 calc(4 * var(--px)); }
+ .missione-scheda h4 { margin: 0 0 var(--px); color: var(--inchiostro-scena); overflow-wrap: anywhere; }

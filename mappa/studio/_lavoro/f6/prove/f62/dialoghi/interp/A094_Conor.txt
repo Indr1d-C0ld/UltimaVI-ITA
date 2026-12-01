@@ -1,0 +1,20 @@
+mod/converse/A094_Conor.u6s: Conor (PNG 94) - modificato, 1958 byte di listato
+mondi provati (10, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_0          compagnia 1,2, oro 5000, tutti gli oggetti, bit 94:0, karma 75, lavoro 144 (lavora); 2 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 94:1, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga   23  SETF Conor (94) bit 1
+             ricco, colletta, compagno, povero, bit_altri, bit_0; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 33-33  SETF
+  righe 85-89  "I can't help you with that."

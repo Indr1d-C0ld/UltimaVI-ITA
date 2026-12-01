@@ -1,0 +1,26 @@
+Correzione «rifiniture» della F6.1 dopo il collaudo (8/10/2026, sera). Materiale privato come il resto di prove/.
+Display :93 (Xvfb mio, chiuso per PID alla fine), copie usa e getta in
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f61/fix-rifiniture (cancellate).
+Gioco: copie di build/ul6 (la build vera delle 20:39), SAVEGAME generati dal banco. ScummVM: copia del binario
+scummvm-it/scummvm (sha1 4d4fd3d31c1a), configurazione, salvataggi e XDG in scratch, slot «Salvataggio Originale».
+
+Ariana che va alla taverna mentre la compagnia la aspetta (scenario ../dialoghi/scenari/f61_arrivo.json: 18:50,
+   compagnia ferma a 381,406 nella Taverna del Cinghiale Blu, Ariana al Conservatorio a 290,394; il suo posto delle
+   19 e' 378,406 col lavoro 144, mappa/web/dati/personaggi.json, voce 13).
+
+   ScummVM (../col-scummvm/svm.sh con COL_SCRATCH e COL_DISPLAY=:93 miei: xvfb, binario, prepara arrivo
+   ../dialoghi/scenari/f61_arrivo.json, avvia arrivo; i salvataggi col tasto s, «Nuovo salvataggio», un nome, Invio):
+     60 volte la barra spaziatrice, dalle 18:50 alle 19:50 (l'ora letta in vivo.json ogni dieci).
+     Salvataggio delle 19:50 (svm_salvataggi/ultima6.002): attore 13 a 290,394 col lavoro 0x86, Avatar a 381,406.
+     Ariana non e' arrivata (schermata svm_a2_1950_ariana_assente.png).
+     Tre passi verso est (freccia destra tre volte), due turni, salvataggio delle 19:53 (svm_salvataggi/
+     ultima6.003): Avatar a 384,406, attore 13 a 378,406 col lavoro 0x90. Il posto 378,406 e' uscito dalla finestra
+     (x 379-389) e Ariana ci e' stata messa di colpo. Letti con ../col-scummvm/attori.py.
+   E' la prova del collaudo ScummVM (../col-scummvm/LEGGIMI.txt:40-45, salvataggi_arrivo/), con lo stesso esito.
+   La causa, letta nel codice: scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2022-2032
+   (actor_update_all, codice di Nuvie, in v2.9.0 alle righe 1891-1901): un attore a piu' di 0x27 caselle da
+   var_C/var_A (:2009-2010; con l'Avatar a 381, var_C = 360 e |290 - 360| = 70) col lavoro da 0x83 a 0x86 e' messo
+   nel posto dell'agenda solo se map_is_on_screen dice di no; se no non e' nemmeno scelto per muoversi (:2033-2051).
+   MapWindow::is_on_screen: scummvm-it/engines/ultima/nuvie/gui/widgets/map_window.cpp:444-452.
+   Il motore non e' toccato: la correzione e'
+   proposta per la F6.7, con le agende (D40).

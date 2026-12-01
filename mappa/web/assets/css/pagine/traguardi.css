@@ -1,0 +1,267 @@
+/* Traguardi: la sala delle medaglie (traguardi.php, assets/traguardi.js; PROGETTO_F5.md 5.5 e 4.2).
+   Solo i token di base.css (i colori della tavolozza hanno l'indice nel nome), misure in pixel di gioco (--px).
+   I componenti comuni (cartiglio, pulsanti del gioco, sigillo con l'ankh, barre di fiamma, bolli, scelte, avvisi)
+   sono in base.css: qui c'e' solo come la pagina li mette insieme. */
+
+/* ---------------------------------------------------------------------------------------------------------------
+   L'intestazione: l'Avatar di pietra (GYPSY.SHP 199, da scene/ con la tavolozza della scena) e il riepilogo
+   --------------------------------------------------------------------------------------------------------------- */
+/* la pagina e' un contenitore col corpo del gioco (1em = 8 pixel di gioco), cosi' la larghezza della pagina stretta
+   (in fondo al foglio) si conta in pixel di gioco a ogni scala; il contenuto torna al corpo di lettura */
+.pagina { container: pagina / inline-size; font-size: var(--corpo); }
+.pagina > .pagina-interna { font-size: var(--corpo-lettura); }
+/* filtri e medaglie: un contenitore anche lui col corpo del gioco, per contare le colonne in pixel di gioco sulla
+   larghezza vera delle griglie (la pagina meno i margini, fino ai 1100 px) */
+.elenco-traguardi { container: elenco / inline-size; font-size: var(--corpo); }
+.elenco-traguardi > :is(.filtri-traguardi, .griglia-traguardi) { font-size: var(--corpo-lettura); }
+.sala { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(8 * var(--px)) calc(12 * var(--px));
+  margin: 0 0 calc(10 * var(--px)); }
+/* l'illustrazione a pixel interi, ritagliata alle righe da --scena-da per --scena-alto; dove non entra in larghezza
+   resta al centro la statua, con lo spostamento arrotondato al pixel di gioco */
+.avatar-di-pietra { --scena-da: 14; --scena-alto: 118; flex: none; margin: 0; overflow: hidden; max-width: 100%;
+  width: calc(322 * var(--px)); height: calc((var(--scena-alto) + 2) * var(--px));
+  border: var(--px) solid var(--orlo); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); background: var(--c00); }
+.avatar-di-pietra img { display: block; max-width: none; width: calc(320 * var(--px)); height: calc(200 * var(--px));
+  margin-top: calc(-1 * var(--scena-da) * var(--px));
+  margin-left: min(0px, calc(50% - 160 * var(--px)));
+  margin-left: min(0px, round(down, 50% - 160 * var(--px), var(--px)));
+  image-rendering: pixelated; }
+
+.sala-riepilogo { flex: 1 1 calc(150 * var(--px)); min-width: 0; }
+.riepilogo-traguardi { margin: 0 0 calc(6 * var(--px)); }
+/* "23 su 146" in U6 Narrativa grande */
+.conto { margin: 0; font: var(--corpo-2)/calc(30 * var(--px)) var(--f-narrativa); color: var(--spento); }
+.conto .cifra-grande { margin-right: calc(2 * var(--px)); }
+.riepilogo-traguardi > .barra-fiamma { margin: calc(2 * var(--px)) 0; }
+.riepilogo-traguardi .nota-grigia { margin: 0; }
+
+/* le otto rune delle virtu': spente, velate dal retino del gioco (un pixel si' e uno no, del colore della carta);
+   accese quando la runa e' stata nello zaino (D15) */
+.rune-virtu h2 { margin-top: calc(6 * var(--px)); }
+.rune-virtu h2 .numero { margin-left: calc(2 * var(--px)); }
+.rune { display: flex; flex-wrap: wrap; gap: calc(3 * var(--px)); margin: calc(3 * var(--px)) 0 0; padding: 0; list-style: none; }
+.runa { position: relative; margin: 0; line-height: 0; }
+.runa::after { content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(var(--carta) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+.runa.accesa::after { content: none; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   I filtri: le quattordici categorie come pulsanti del gioco (la famiglia della categoria, la sua tessera), col
+   conto e la barra; la scelta e' premuta, su carta-2, con la riga blu 09 sotto il pulsante come nella barra dei
+   comandi. Sul telefono restano le sole tessere, e il nome della scelta si legge sotto
+   --------------------------------------------------------------------------------------------------------------- */
+.filtri-traguardi { margin: 0 0 calc(8 * var(--px)); }
+/* la colonna piu' stretta tiene la parola piu' lunga dei nomi («Combattimento», 83 pixel di gioco) accanto al pulsante.
+   Le colonne sono quante ne entrano larghe almeno 116 pixel di gioco (come con auto-fill), ma ognuna di un numero
+   intero di pixel di gioco: con 1fr partivano a x frazionarie (293,33 px a 1000 px) e pulsanti, tessere e nomi
+   sfumavano. L'avanzo, meno di un pixel di gioco per colonna, resta a destra. I 0,03 px in piu' tengono conto
+   dell'arrotondamento di Chromium a 1/64 di px: (1068 - 24) / 3 gli viene 347,984, e senza sarebbero 346 invece di 348 */
+.categorie-traguardi { --colonne: 1; --spazio: calc(6 * var(--px)); display: grid;
+  grid-template-columns: repeat(var(--colonne),
+    round(down, (100% - (var(--colonne) - 1) * var(--spazio)) / var(--colonne) + 0.03px, var(--px)));
+  gap: calc(2 * var(--px)) var(--spazio); margin: 0 0 calc(6 * var(--px)); }
+@container elenco (min-width: 29.75em) { .categorie-traguardi { --colonne: 2; } }   /* 2 * 116 + 6 pixel di gioco */
+@container elenco (min-width: 45em) { .categorie-traguardi { --colonne: 3; } }
+@container elenco (min-width: 60.25em) { .categorie-traguardi { --colonne: 4; } }
+@container elenco (min-width: 75.5em) { .categorie-traguardi { --colonne: 5; } }
+@container elenco (min-width: 90.75em) { .categorie-traguardi { --colonne: 6; } }
+@container elenco (min-width: 106em) { .categorie-traguardi { --colonne: 7; } }
+@container elenco (min-width: 121.25em) { .categorie-traguardi { --colonne: 8; } }    /* a scala 1x, fino ai 1100 px */
+/* righe di misura fissa (11 e 12 pixel di gioco, 27 con i margini), perche' niente cada a mezzo pixel: il nome sul
+   fondo della prima, sotto il conto e la barra centrata sul conto (2 pixel di gioco piu' in basso), il pulsante a un
+   pixel di gioco dall'alto. Un nome su due righe allunga la prima; le voci accanto, allungate con lui dalla griglia,
+   tengono le righe in alto e lo spazio in piu' sotto */
+.voce-categoria { display: grid; grid-template-columns: calc(22 * var(--px)) minmax(0, 1fr) auto;
+  grid-template-rows: minmax(calc(11 * var(--px)), auto) calc(12 * var(--px)); align-content: start;
+  grid-template-areas: "pulsante nome nome" "pulsante barra conta"; align-items: start; column-gap: calc(4 * var(--px));
+  width: 100%; min-height: calc(27 * var(--px)); padding: calc(2 * var(--px)) calc(3 * var(--px)) calc(2 * var(--px)) var(--px);
+  text-align: left; white-space: normal; }
+.voce-categoria > .pulsante { grid-area: pulsante; margin: var(--px) 0 var(--px) var(--px); }
+.voce-categoria .nome-cat { grid-area: nome; align-self: end; overflow-wrap: break-word; }
+.voce-categoria .barra-fiamma { grid-area: barra; margin-top: calc(3 * var(--px)); }
+.voce-categoria .conta-cat { grid-area: conta; margin-top: var(--px); color: var(--spento); }
+.voce-categoria:hover .nome-cat { color: var(--parola-chiave); }
+.voce-categoria[aria-pressed="true"] { background: var(--carta-2); }
+/* a lume di candela il rosso 0c sulla scelta (carta-2, 8e) farebbe 4,35:1: al passaggio il nome va nel salmone 40,
+   5,73:1, come i tag della riga evidenziata del Quaderno */
+:root[data-tema="candela"] .voce-categoria[aria-pressed="true"]:hover .nome-cat { color: var(--c40); }
+.voce-categoria[aria-pressed="true"] > .pulsante { transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.voce-categoria[aria-pressed="true"] > .pulsante::after { top: calc(21 * var(--px)); left: var(--px); }
+/* una categoria ancora senza traguardi: il pulsante velato dal retino, niente reazioni al puntatore */
+.voce-categoria:disabled { pointer-events: none; }
+.voce-categoria:disabled > .pulsante { box-shadow: none; }
+.voce-categoria:disabled > .pulsante::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: repeating-conic-gradient(var(--carta) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+.voce-categoria:disabled .nome-cat { color: var(--spento); }
+.categoria-scelta { display: none; margin: 0 0 calc(4 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+
+.filtri-riga { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--px)) calc(12 * var(--px)); }
+/* il livello di spoiler globale (D19), in Lettura sotto i filtri, con il pulsante che apre le Preferenze; e sotto la
+   griglia quante carte della scelta il livello tiene fuori */
+.livello-spoiler { margin: calc(4 * var(--px)) 0 0; }
+.livello-spoiler strong { font-weight: normal; color: var(--inchiostro); }
+.celati { margin: calc(6 * var(--px)) 0 0; }
+/* la griglia senza carte (una scelta vuota, o tutta coperta dal livello di spoiler): la frase prende tutta la riga, non
+   la prima colonna */
+.griglia-traguardi > .vuoto, .griglia-traguardi > .caricamento { grid-column: 1 / -1; }
+
+/* le barre di questa pagina: il riempimento (--pieno) si ferma a un pixel di gioco intero */
+.pagina-interna .barra-fiamma > span { width: var(--pieno, 0%); width: round(down, var(--pieno, 0%), var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Le medaglie. Sbloccato: il cartiglio del finale, la medaglia come il pulsante della categoria con la tessera e
+   il sigillo d'oro con l'ankh. Da sbloccare: il bordo grigio 17 (3,3:1 sulla pergamena, 4,4:1 a lume di candela)
+   e la casella vuota 410 nel posto scavato della medaglia. Segreto: lo stesso bordo tratteggiato a pixel e
+   «SEGRETO» in rune. Il contenuto di ogni carta parte a 11 pixel di gioco dal bordo, come dentro il cartiglio.
+   --------------------------------------------------------------------------------------------------------------- */
+/* le carte: quante colonne ne entrano larghe almeno 168 pixel di gioco, ognuna di un numero intero di pixel di gioco
+   (vedi le categorie) */
+.griglia-traguardi { --colonne: 1; --spazio: calc(6 * var(--px)); display: grid; gap: var(--spazio);
+  grid-template-columns: repeat(var(--colonne),
+    round(down, (100% - (var(--colonne) - 1) * var(--spazio)) / var(--colonne) + 0.03px, var(--px))); }
+@container elenco (min-width: 42.75em) { .griglia-traguardi { --colonne: 2; } }   /* 2 * 168 + 6 pixel di gioco */
+@container elenco (min-width: 64.5em) { .griglia-traguardi { --colonne: 3; } }
+@container elenco (min-width: 86.25em) { .griglia-traguardi { --colonne: 4; } }
+@container elenco (min-width: 108em) { .griglia-traguardi { --colonne: 5; } }
+@container elenco (min-width: 129.75em) { .griglia-traguardi { --colonne: 6; } }  /* a scala 1x, fino ai 1100 px */
+.traguardo { display: grid; grid-template-columns: calc(22 * var(--px)) minmax(0, 1fr); grid-template-rows: 1fr auto;
+  grid-template-areas: "medaglia corpo" "piede piede"; column-gap: calc(6 * var(--px)); align-items: start; min-width: 0; }
+.traguardo.da-sbloccare { border: var(--px) solid var(--c17);
+  padding: calc(10 * var(--px)) calc(11 * var(--px)) calc(8 * var(--px)) calc(10 * var(--px)); }
+.traguardo.segreto { border-color: transparent;
+  background:
+    linear-gradient(90deg, var(--c17) 50%, transparent 0) 0 0 / calc(4 * var(--px)) var(--px) repeat-x border-box,
+    linear-gradient(90deg, var(--c17) 50%, transparent 0) 0 100% / calc(4 * var(--px)) var(--px) repeat-x border-box,
+    linear-gradient(var(--c17) 50%, transparent 0) 0 0 / var(--px) calc(4 * var(--px)) repeat-y border-box,
+    linear-gradient(var(--c17) 50%, transparent 0) 100% 0 / var(--px) calc(4 * var(--px)) repeat-y border-box; }
+
+.corpo-traguardo { grid-area: corpo; min-width: 0; }
+.traguardo h3 { margin: calc(2 * var(--px)) 0; overflow-wrap: anywhere; hyphens: auto; }
+.traguardo.sbloccato h3 { color: var(--inchiostro-scena); }
+.traguardo h3 .testo-rune { color: var(--inchiostro-scena); }
+.traguardo .descrizione { margin: 0 0 calc(2 * var(--px)); font-size: .9375rem; line-height: 1.5rem; }
+/* la descrizione che il livello «Prudente» copre (spoiler 1): al suo posto una frase grigia */
+.traguardo .descrizione.velata { color: var(--spento); font-style: italic; }
+/* la barra e accanto «n/soglia»; se non entrano in una riga (la carta piu' stretta, la scala 3x sul telefono: nove
+   caratteri del font 8x8) il numero va sotto, e un numero piu' lungo di nove caratteri («10000/10000») va a capo
+   dopo la barra obliqua (<wbr>, traguardi.js), invece di spingere la carta fuori dalla pagina */
+.contatore { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--px)) calc(4 * var(--px));
+  margin: calc(3 * var(--px)) 0 calc(2 * var(--px)); }
+.contatore .barra-fiamma { flex: 1 1 calc(40 * var(--px)); min-width: calc(40 * var(--px)); }
+.contatore .numero { flex: 0 1 auto; min-width: 0; color: var(--spento); }
+.traguardo .a-mano { margin: calc(3 * var(--px)) 0 0; }
+.traguardo .a-mano .interruttore { margin: 0; align-items: flex-start; }
+
+/* la medaglia: il pulsante (20 pixel di gioco e l'ombra) o la casella, il sigillo sull'angolo in alto a destra */
+.medaglia { grid-area: medaglia; position: relative; width: calc(22 * var(--px)); height: calc(23 * var(--px)); }
+.medaglia .pulsante { position: absolute; left: var(--px); top: calc(2 * var(--px)); margin: 0; }
+.medaglia .sigillo-ankh { position: absolute; z-index: 1; left: calc(15 * var(--px)); top: calc(-3 * var(--px)); }
+/* da sbloccare: il posto della medaglia, 20 pixel di gioco scavati nella carta come le caselle dei moduli (buio 3e in
+   alto e a destra, 39 in basso e a sinistra: 11,83:1 e 3,15:1 sulla pergamena; a lume di candela tutto 39, 4,71:1),
+   con la casella vuota 410 dove starebbe la tessera. L'anello della 410 (34 e 37) sulla pergamena fa solo 1,22:1 e
+   1,58:1: a far vedere la casella e' il bordo scavato */
+.medaglia .casella { position: absolute; left: var(--px); top: calc(2 * var(--px)); width: calc(20 * var(--px));
+  height: calc(20 * var(--px)); padding: calc(2 * var(--px)); line-height: 0;
+  box-shadow: inset 0 var(--px) 0 var(--linea-campo), inset calc(-1 * var(--px)) 0 0 var(--linea-campo),
+    inset 0 calc(-1 * var(--px)) 0 var(--filo), inset var(--px) 0 0 var(--filo); }
+/* la brace corre intorno alla medaglia dell'ultimo sbloccato: i colori del fuoco e0-e7 che il motore fa ruotare;
+   con meno movimento resta ferma su e6 */
+.traguardo.ultimo .medaglia .pulsante { outline: var(--px) solid var(--ce6); outline-offset: var(--px);
+  animation: brace 1.2s steps(1) infinite; }
+@keyframes brace {
+  0% { outline-color: var(--ce0); } 12.5% { outline-color: var(--ce1); } 25% { outline-color: var(--ce2); }
+  37.5% { outline-color: var(--ce3); } 50% { outline-color: var(--ce4); } 62.5% { outline-color: var(--ce5); }
+  75% { outline-color: var(--ce6); } 87.5% { outline-color: var(--ce7); }
+}
+
+/* sotto: le date (quella reale e quella di Britannia, nel carattere del gioco), la categoria e i bolli */
+.piede-traguardo { grid-area: piede; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: calc(2 * var(--px)) calc(6 * var(--px)); margin-top: calc(3 * var(--px)); min-width: 0; }
+/* le date, i nomi e i bolli restano su una riga finche' entrano; nella carta piu' stretta (la scala 3x sul telefono,
+   una decina di caratteri del font 8x8) vanno a capo invece di uscire dalla carta: la data dopo la barra
+   («24/09/» e «2026», traguardi.js), e solo se non basta dove capita */
+.quando { margin: 0; color: var(--spento); }
+.quando .numero { display: block; overflow-wrap: anywhere; }
+.etichette { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--px) calc(3 * var(--px));
+  margin: 0 0 0 auto; min-width: 0; max-width: 100%; }
+.categoria-traguardo { display: inline-flex; align-items: center; gap: calc(2 * var(--px)); max-width: 100%;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
+.categoria-traguardo > .nome-categoria { min-width: 0; overflow-wrap: anywhere; }
+.etichette .bollo { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* «con aiuti» (D6a): il traguardo e' stato sbloccato in una partita che aveva gia' avuto un trucco vero; il bollo nel
+   colore della parola chiave (04, 0c a lume di candela), come la «stima» degli Annali, perche' si distingua dagli altri */
+.bollo.aiuti { color: var(--parola-chiave); }
+.riepilogo-traguardi .nota-aiuti { margin-top: calc(2 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Telefono
+   --------------------------------------------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  /* righe 22-121: la testa (dalla 26), l'erba e una fascia di lago (dalla 113; fermandosi alla 113 ne restava una
+     riga sola, che sembrava un difetto) */
+  .avatar-di-pietra { --scena-da: 22; --scena-alto: 100; }
+  .sala-riepilogo { flex-basis: 100%; }
+  /* la carta stretta: il titolo accanto alla medaglia, il resto sotto per tutta la larghezza. Il titolo sta a meta'
+     della medaglia, che qui e' alta 24 pixel di gioco: pari, come ogni titolo (10 per riga e i margini), cosi' il
+     centro cade a un pixel di gioco intero anche alle scale dispari */
+  .traguardo { grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas: "medaglia titolo" "testo testo" "barra barra" "mano mano" "vuoto vuoto" "piede piede"; }
+  .traguardo .medaglia { height: calc(24 * var(--px)); }
+  .corpo-traguardo { display: contents; }
+  .traguardo h3 { grid-area: titolo; align-self: center; }
+  .traguardo .descrizione { grid-area: testo; margin-top: calc(2 * var(--px)); }
+  .traguardo .contatore { grid-area: barra; }
+  .traguardo .a-mano { grid-area: mano; }
+  /* le categorie sono solo tessere, in colonne di 24 pixel di gioco sparse su tutta la riga: quante ne entrano
+     (--tessere, dalle regole qui sotto) e fra l'una e l'altra lo stesso spazio, arrotondato al pixel di gioco (con
+     space-between lo spazio era frazionario, 4,6 px a 375, e le tessere sfumavano). L'avanzo resta a destra */
+  .categorie-traguardi { --tessere: 3; grid-template-columns: repeat(var(--tessere), calc(24 * var(--px)));
+    column-gap: max(0px, round(down, (100% - var(--tessere) * 24 * var(--px)) / (var(--tessere) - 1) + 0.03px, var(--px)));
+    row-gap: calc(2 * var(--px)); }
+  .voce-categoria { display: block; width: calc(24 * var(--px)); min-height: 0;
+    padding: calc(2 * var(--px)) calc(2 * var(--px)) calc(3 * var(--px)) var(--px); }
+  .voce-categoria > .pulsante { margin-top: 0; }
+  .voce-categoria > :not(.pulsante) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); }
+  .categoria-scelta { display: block; }
+  /* quante tessere di 24 pixel di gioco (3em) entrano nella riga, fino alle quindici voci */
+  @container elenco (min-width: 12em) { .categorie-traguardi { --tessere: 4; } }
+  @container elenco (min-width: 15em) { .categorie-traguardi { --tessere: 5; } }
+  @container elenco (min-width: 18em) { .categorie-traguardi { --tessere: 6; } }
+  @container elenco (min-width: 21em) { .categorie-traguardi { --tessere: 7; } }
+  @container elenco (min-width: 24em) { .categorie-traguardi { --tessere: 8; } }
+  @container elenco (min-width: 27em) { .categorie-traguardi { --tessere: 9; } }
+  @container elenco (min-width: 30em) { .categorie-traguardi { --tessere: 10; } }
+  @container elenco (min-width: 33em) { .categorie-traguardi { --tessere: 11; } }
+  @container elenco (min-width: 36em) { .categorie-traguardi { --tessere: 12; } }
+  @container elenco (min-width: 39em) { .categorie-traguardi { --tessere: 13; } }
+  @container elenco (min-width: 42em) { .categorie-traguardi { --tessere: 14; } }
+  @container elenco (min-width: 45em) { .categorie-traguardi { --tessere: 15; } }
+
+  /* la pagina sotto i 140 pixel di gioco (la scala 3x sul telefono: circa 104 a 375 px e 116 a 412 px; la scala 2x
+     solo sotto i 312 px) */
+  @container pagina (max-width: 17.5em) {
+    /* margini stretti: la pagina lascia 3 pixel di gioco per lato invece di 8, le carte 2 dentro la cornice del
+       cartiglio (9 e 11 invece di 11 e 12); cosi' anche a 360 px nella carta entrano i 9 caratteri del font 8x8 di
+       «7-04-0161» (72 pixel di gioco), e la data reale va a capo solo dopo la barra («24/09/» e «2026») */
+    .pagina-interna { padding-left: calc(3 * var(--px)); padding-right: calc(3 * var(--px)); }
+    .traguardo.cartiglio { padding-left: calc(9 * var(--px)); padding-right: calc(11 * var(--px)); }
+    .traguardo.da-sbloccare { padding-left: calc(8 * var(--px)); padding-right: calc(10 * var(--px)); }
+    /* «Traguardi» in U6 Narrativa a 16 pixel di gioco e' largo 122 pixel di gioco: a 8 entra, invece di spezzarsi */
+    .pagina-interna > h1 { font-size: var(--corpo); line-height: var(--interlinea); }
+    /* accanto alla medaglia il titolo avrebbe 60 pixel di gioco, 7 lettere per riga: va sopra per tutta la larghezza,
+       e accanto alla medaglia resta la descrizione */
+    .traguardo { grid-template-areas: "titolo titolo" "medaglia testo" "barra barra" "mano mano" "vuoto vuoto" "piede piede"; }
+    .traguardo h3 { align-self: start; }
+    .traguardo .medaglia { margin-top: calc(4 * var(--px)); }
+    /* «Da sbloccare» qui va su due righe: centrate, con un avanzo dispari cadrebbero a mezzo pixel e sfumerebbero */
+    .filtri-riga .scelte > button { text-align: left; }
+  }
+}
+
+/* in stampa i filtri non servono (i pulsanti li toglie gia' base.css, ma qui le regole della pagina li vincerebbero) */
+@media print {
+  .filtri-traguardi, .celati { display: none; }
+  .traguardo.ultimo .medaglia .pulsante { outline: 0; }
+}

@@ -1,0 +1,88 @@
+
+== 1. Tiberius, cura: chi si cura ha meno del prezzo (29), karma 81, risposta si'
+       "I will heal thee without payment."
+  217    HEAL Avatar
+
+== 1. Tiberius, cura: lo stesso rispondendo no, Dupre con 5000
+       "I will heal thee without payment."
+  217    HEAL Avatar
+
+== 1. Tiberius, cura: si cura Dupre con 12, l'Avatar ne ha 5000
+       "I will heal thee without payment."
+  217    HEAL Dupre
+
+== 1. Tiberius, cura: col prezzo giusto (30) si paga
+  194    - Avatar perde 30 moneta d'oro (88)
+  195    HEAL Avatar
+
+== 1. Tiberius, cura: 29 monete ma karma 39
+  209  "I'm sorry. Without an offering I cannot heal thee."
+
+== 1. Tiberius, veleno: 9 monete (gratis) e 10 (si paga)
+       "I will cure thee without payment."
+  340    CURE Avatar
+  317    - Avatar perde 10 moneta d'oro (88)
+  318    CURE Avatar
+
+== 2. Dr Cat: «chal» senza nessun bit (il libro mai venduto) porta al gioco delle perle
+  435  "I think I've got time for a quick game of Nim..."
+  452  "Excellent! How much would you like to bet?" 
+  488    SETF Dr_ Cat (110) bit 4
+  555    - Avatar perde 30 moneta d'oro (88)
+In tutto: karma +0; bit Dr_ Cat (110) 4
+
+== 6. Dr Cat: bit 5, 6 e 7 accesi, posta di 100: comincia lui, ne prende 2, vince (comando del collaudo)
+  449  "Tell you what... I'm in a reckless mood. This time you can bet as much as you like."
+       "We start with ten pieces." He takes some colorful glass beads out of his pocket.
+       "Each player takes turns, taking one, two or three beads out of the pile."
+  483  "I'll play first this time."
+  547  "I'll take 2 beads."
+       There are 8 beads left. How many do you take? 
+  547  "I'll take 3 beads."
+       There are 4 beads left. How many do you take? 
+  547  "I'll take 3 beads."
+       "I won!"
+       "Don't take it too hard... I've had a lot of practice."
+  555    - Avatar perde 100 moneta d'oro (88)
+
+== 3. Wanda: paga, «di nuovo cosi' presto?» nella stessa conversazione, «ciao», e alla conversazione dopo paga ancora
+  152    - Avatar perde 15 moneta d'oro (88)
+  153    SETF Wanda (140) bit 7
+  115  "Again, so soon? Nay, come back later, when I've had a little time to @rest."
+   96  "'Twas a business doing pleasure with you... I hope you come again soon!"
+   97    CLEARF Wanda (140) bit 7
+  152    - Avatar perde 15 moneta d'oro (88)
+  153    SETF Wanda (140) bit 7
+   97    CLEARF Wanda (140) bit 7
+inventari: Avatar -15 moneta d'oro (88)
+
+== 3. Andreas: lo stesso (Avatar donna)
+  171    - Avatar perde 10 moneta d'oro (88)
+  173    SETF Andreas (139) bit 7
+   78    CLEARF Andreas (139) bit 7
+  171    - Avatar perde 10 moneta d'oro (88)
+  173    SETF Andreas (139) bit 7
+   78    CLEARF Andreas (139) bit 7
+inventari: Avatar -10 moneta d'oro (88); Andreas +10 moneta d'oro (88)
+
+== 4. Fentrissa: nave da 350, Avatar 100, Dupre 100, Shamino 0, Iolo 50 (l'interprete fa come ScummVM anche con --motore dos)
+  201    - Avatar perde 100 moneta d'oro (88)
+  201    - Dupre perde 100 moneta d'oro (88)
+  201    - Shamino perde 0 moneta d'oro (88)
+  201    - Iolo perde 50 moneta d'oro (88)
+  216    + Avatar riceve 100 moneta d'oro (88)
+  216    + Dupre riceve 100 moneta d'oro (88)
+  216    + Shamino riceve 1 moneta d'oro (88)
+       "It looks like you're 100 gold pieces short."
+inventari: Shamino +1 moneta d'oro (88); Iolo -50 moneta d'oro (88)
+
+== 5. Kador: «seduto», «ciao», «no»: -5 di karma e il bit 7 resta; alla conversazione dopo la ciotola torna subito
+compagnia 1,2, oro 1:100,2:0, karma 81, lavoro 144 (lavora)
+   84  The dog picks up a bowl in his mouth and holds it up to you.
+   91  After a while the dog sets down the bowl, lies down, and starts whimpering.
+   92    karma -5
+In tutto: karma -5; bit Kador (135) 0+7
+    6  *The dog gets up and brings you his bowl again, looking at you expectantly. Do you give him any money? 
+  105    - Avatar perde 5 moneta d'oro (88)
+  107    CLEARF Kador (135) bit 7
+In tutto: karma +0; bit Kador (135) 0

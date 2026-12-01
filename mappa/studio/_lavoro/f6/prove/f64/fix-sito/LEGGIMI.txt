@@ -1,0 +1,85 @@
+Correzione «sito» della F6.4 (i fili e l'obolo), 9 ottobre 2026, pomeriggio: i difetti che i collaudi ScummVM e sito hanno trovato nel generatore del sito (f6/prove/f64/sito/dati_f64.py) e in mappa/strumenti/genera_album.py.
+Materiale privato come il resto di prove/ (schermate e diari con testo tradotto da Origin). Il sito NON è pubblicato.
+Nessun listato e nessuna riga del .po toccati: la build vera in build/ul6 non va rifatta per questa correzione.
+
+Difetti e correzioni
+  1. «La Colomba di Cove» e «Le due sorelle» restavano 2 passi su 3 se si chiudeva il filo senza chiedere il nome
+     (collaudo ScummVM «snome»). Il bit 0 lo accende solo «nome» (mod/converse/A019_Lazeena.u6s:30,
+     sotto KEYWORDS "name" a :25; mod/converse/B035_Karina.u6s:89, in L001, a cui porta solo "name" a :21-23); la
+     chiusura no (Lazeena «arta» :56, L100 a :112-121; Karina «sorella»/«penumbra» :43, :46, poi :109-114).
+     Correzione in dati_f64.py: i passi colomba_di_cove/lazeena e due_sorelle/karina hanno la condizione
+     {"tipo":"una","di":[bit 0, bit 1]} (CONOSCIUTA_LAZEENA, CONOSCIUTA_KARINA), come il tesoro di Sylaina. Il testo
+     «Hai conosciuto...» resta. Le fonti dei due passi citano ora anche il SETF 1.
+  2. La scheda dei Personaggi dell'artigiano gargoyle (172) diceva, a ogni livello, la riga di dopo la chiusura di
+     «Troppo tardi?» (collaudi ScummVM e sito). genera_album.py, presentazione(): un IF che prova soltanto un bit del
+     PNG stesso («IF d3:235 N FLAG EVAL», SE_STESSO_IF) nella partita nuova è falso, e il suo ramo si salta fino al suo
+     ELSE (che vale) o al suo ENDIF, contando gli IF annidati. Su tutti i 200 listati della build l'unico IF del genere
+     dentro una risposta «job» è quello di mod/converse/B073_Goodscrafter.u6s:117: cambia solo la voce 172, che torna
+     come in f64/sito/prima/album.json («...Ma non avere più motivo, ormai, di fabbricare manufatti.»).
+  3. Il chiaro di colomba_di_cove/artegal tace il nome, ma la riga «Dove» diceva «Da Artegal» (collaudo sito): il
+     Diario scrive il nome del PNG del posto (diario.js presenza()/htmlDove()). Correzione: il posto senza il PNG
+     (luogo Cove, casella 570,364: restano «Sulla Mappa» e «Adesso»); la fonte cita lo stesso il letto di Artegal con
+     la chiave nuova 'png_fonte'. Fra i 17 indizi è l'unico in cui il PNG del posto non è nominato dal chiaro.
+  4. Il luogo di «Le due sorelle» diceva Moonglow, dove sta la sorella, cioè il passo nascosto (collaudo sito):
+     ora «Fra gli zingari». «Britain e Cove» di colomba_di_cove resta: Cove la dice già la sintesi (e Lazeena nel
+     gioco), e la regola delle parole vietate della sintesi (SPOILER_SINTESI del banco) non la vieta. Se si preferisce
+     togliere Cove anche da lì, basta cambiare il luogo in dati_f64.py e rilanciare.
+  5. confronta_elenchi() (il difetto il cui testo è arrivato troncato: ricostruito rilanciando il generatore) dava
+     «AVVISO: elenchi dei dialoghi: il bit 40/7 non e' nel piano del sito», a torto: il 40/7 (i fiori affidati,
+     originale, src/converse/A040_Manrel.u6s:113) è la condizione del passo fiori_per_beyvin/fiori, ma il piano
+     contava solo i bit nuovi. Ora (bit_del_piano()) conta anche i bit che le condizioni dei passi e dei traguardi
+     leggono, e confronta lo stato del §2.3 che gli elenchi dicono (prima parola di stato_di) con quello del passo.
+     Con gli elenchi di oggi: nessun avviso. Provato con un elenco finto: avvisa su un bit estraneo, su un bit nuovo
+     che manca e su uno stato diverso.
+
+File toccati
+  f6/prove/f64/sito/dati_f64.py            difetti 1, 3, 4, 5 (dati_f64.py.diff qui, dalla versione di prima
+                                           ricostruita: in memoria rifà esattamente i dati di prima e l'avviso sul 40/7)
+  mappa/strumenti/genera_album.py          difetto 2 (genera_album.py.diff)
+  f6/prove/f61/cronista/banco_cronista.py  gruppo F6.4 da 10 a 11 prove (banco_cronista.py.diff): chiusure_senza_nome
+                                           (nuova: i due fili chiusi senza nome); in
+                                           dati_delle_sei_missioni il luogo con le parole vietate della sintesi; in
+                                           indizi_delle_sei_missioni il PNG del «Dove» nominato dal chiaro; in
+                                           album_coi_fili il «lavoro» di ogni PNG uguale a f64/sito/prima/album.json;
+                                           in generatori_in_qualunque_ordine dati_f64.py senza avvisi
+  f6/prove/f64/sito/LEGGIMI.txt            gli «Aperto» chiusi e una nota della correzione
+  mappa/web/dati/catalogo.json, indizi.json, album.json   rigenerati nell'ordine: dati_f61.py --scrivi («gia' cosi'»),
+                                           dati_f62.py --scrivi («gia' cosi'»), dati_f64.py --scrivi (scritti),
+                                           genera_album.py (310 coppie, cambia solo il «lavoro» di 172). reazioni.json
+                                           non cambia. Le differenze sono solo quelle volute (controllate col generatore
+                                           di prima in memoria): le due condizioni e le loro fonti, il luogo, il png del
+                                           posto di Artegal. controlla_traguardi.py: «tutto torna»
+
+Strumenti (qui)
+  diario_partita.py SCRATCH SITO NOME [--artigiano] [--senza-fili]   il Diario (e la scheda dell'artigiano) nel sito di
+                                      prova di una partita vera giocata col cronista vero
+  svm/   svm.sh, svm_chiedi.py, freccia.png   da f62/col-scummvm/f64/, scratch f64/fix-sito/svm e display :92
+  Build di prova: «flock traduzione/.dialoghi.lock python3 tools/u6it.py build --out SCRATCH/build» (dialoghi.po
+  md5 28ee57d6..., lo stesso fino alla fine del lavoro).
+
+Esiti reali
+  Banco del cronista (esito_banco_dopo.txt): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.4 11/11
+  (744 controlli). Con --prima-f64 (esito_banco_prima_f64.txt): F6.4 2 su 11, come atteso (F6.2 11/12, come prima
+  della correzione). Le prove nuove sui dati di prima della correzione (esito_banco_dati_prima_della_correzione.txt,
+  dati in esiti/dati_prima_della_correzione/): 0 su 4, coi difetti detti uno per uno.
+  Sonde nel browser (esiti/esito_sonde.txt): 55 su 55; sui dati di prima della correzione 23 su 55
+  (esiti/esito_sonde_dati_prima_della_correzione.txt): ogni difetto si vede.
+  Verificatore completo del sito (esiti/esito_col.txt): 189 su 189.
+  ScummVM, partita «snome» (scenario del collaudo f62/col-scummvm/f64/scenari/f64col_senza_nome.json, slot «Salvataggio
+  Originale», cronista vero sulla copia del sito): Lazeena «artegal» -> strofa (Parla-donna: il nome non si sa),
+  Karina «penumbra», «s» -> saluto; vivo.json 19=0x02, 134=0x02, karma 81 -> 88 (esiti/vivo_snome.json). Il cronista
+  registra i sei passi delle due missioni, compresi «Hai conosciuto...» (esiti/cronaca_snome.txt); il diario in gioco
+  (J, schermate/gioco/snome_j_tutto.png; esiti/diario_gioco_snome.txt) fra le missioni aperte ha solo «La missione
+  dell'Avatar». Diario del sito ai tre livelli: le due missioni 3/3, compiute, fuori da «Cosa fare adesso», console
+  pulita (esiti/diario_snome.json, schermate/snome_diario_N.png).
+  ScummVM, partita «g2» (scenario f64/dialoghi-a/scenari/f64a_gargoyle_due.json: due statue, 172=0x01): l'artigiano a
+  «lavoro» dice «"Essere un artigiano." "Ma non avere più motivo, ormai, di fabbricare manufatti."»
+  (schermate/gioco/g2_artigiano_lavoro_tutto.png), e la scheda del sito a «Nessuno» dice lo stesso
+  (schermate/g2_scheda_172_0.png, esiti/diario_g2.json).
+  Processi (Xvfb :92, ScummVM, cronisti, php, chromium) chiusi per PID; scratch cancellata.
+
+Aperto
+  - colomba_di_cove ha ancora il luogo «Britain e Cove» (vedi il punto 4): una scelta, non un difetto per il banco.
+  - Il prompt di Sylaina spezzato in ScummVM (terzo difetto del collaudo ScummVM) è dei dialoghi, non del sito.
+  - Se i listati o il .po cambiano ancora: dati_f61.py --scrivi, dati_f62.py --scrivi, dati_f64.py --scrivi,
+    genera_album.py, poi il banco.

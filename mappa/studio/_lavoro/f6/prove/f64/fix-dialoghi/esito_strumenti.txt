@@ -1,0 +1,9 @@
+200 script, 0 falliti
+{'ident': 200, 'textstmt': 3578, 'stmt': 18648, 'text': 8039, 'jump': 5000, 'data': 176, 'junk': 33}
+400 prove, 0 divergenti
+controlli: [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+TUTTO OK
+ok  --json --mondo base --oggetti 1:104: un documento JSON valido
+ok  compatibilita': explore() da' (percorso, eventi) e i DELETE hanno 7 campi
+ok  tutti i 261 listati (src e mod) girano senza errori, istruzioni ignote o tabelle eseguite
+69 prove, 0 fallite

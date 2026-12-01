@@ -1,0 +1,18 @@
+eventi (id, reale, gioco, tipo, testo, rif):
+(1, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'partita', 'Comincia il diario di Sir Thomas.', None)
+(2, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'sessione', 'Riprendi il viaggio (ScummVM).', None)
+(3, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'quest', "Il silenzio di Matt: Hai promesso ad Anya di cercare un modo per ridare l'udito a Matt. (già compiuto prima del diario)", 'silenzio_matt/promessa')
+(4, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'quest', 'Il silenzio di Matt: Tiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma una sera alla taverna ha visto Matt battere il piede al tamburo di un trovatore, e ti ha mandato dai bardi. (già compiuto prima del diario)', 'silenzio_matt/tiberius')
+(5, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'quest', 'Il silenzio di Matt: Kenneth ti ha svelato un segreto da bardo: con le mani sul legno del clavicembalo si sente ogni nota. Ma per Matt deve suonare Ariana. (già compiuto prima del diario)', 'silenzio_matt/kenneth')
+(6, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'quest', 'Il silenzio di Matt: Hai fatto coraggio ad Ariana: suonerà per suo padre alla taverna, la sera. (già compiuto prima del diario)', 'silenzio_matt/coraggio')
+(7, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'traguardo', 'Traguardo sbloccato: Una promessa a una bambina (già compiuto prima del diario).', 'promessa_ariana')
+(8, '2026-10-08T17:59:41Z', '7-04-0161 19:30', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi')
+(9, '2026-10-08T18:02:25Z', '7-04-0161 19:30', 'incontro', 'Conosci Matt a Britain.', '14')
+(10, '2026-10-08T18:02:25Z', '7-04-0161 19:30', 'quest', "Il silenzio di Matt: Alla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.", 'silenzio_matt/musica')
+(11, '2026-10-08T18:02:25Z', '7-04-0161 19:30', 'traguardo', 'Traguardo sbloccato: Musica nelle mani.', 'musica_nelle_mani')
+(12, '2026-10-08T18:02:25Z', '7-04-0161 19:30', 'traguardo', 'Traguardo sbloccato: Promessa mantenuta.', 'promessa_mantenuta')
+(13, '2026-10-08T18:03:11Z', '7-04-0161 19:30', 'quest', 'Il silenzio di Matt: Anya ti ha detto grazie con le lacrime agli occhi, e ti ha preparato una torta.', 'silenzio_matt/grazie')
+(14, '2026-10-08T18:04:00Z', '7-04-0161 19:30', 'sessione', 'Chiudi il gioco dopo 4 min.', None)
+(15, '2026-10-08T18:04:00Z', '7-04-0161 19:30', 'resoconto', 'Resoconto della sessione: 4 min, 3 traguardi.', 'sessione:1')
+passi: [('silenzio_matt', 'coraggio', '7-04-0161 19:30'), ('silenzio_matt', 'grazie', '7-04-0161 19:30'), ('silenzio_matt', 'kenneth', '7-04-0161 19:30'), ('silenzio_matt', 'musica', '7-04-0161 19:30'), ('silenzio_matt', 'promessa', '7-04-0161 19:30'), ('silenzio_matt', 'tiberius', '7-04-0161 19:30')]
+traguardi: [('g_primi_passi', '7-04-0161 19:30'), ('musica_nelle_mani', '7-04-0161 19:30'), ('promessa_ariana', '7-04-0161 19:30'), ('promessa_mantenuta', '7-04-0161 19:30')]

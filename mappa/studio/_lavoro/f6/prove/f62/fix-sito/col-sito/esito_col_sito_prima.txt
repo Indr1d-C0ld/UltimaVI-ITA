@@ -1,0 +1,138 @@
+ok  cronista prima --una-volta (rc 0)
+ok  cronista prima --una-volta (rc 0)
+ok  cronista prima --una-volta (rc 0)
+ok  cronista prima --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  cronista oggi --una-volta (rc 0)
+ok  par. 5.1: le 16 righe di prima restano uguali
+ok  par. 5.1: i passi di prima restano
+ok  par. 5.1: i traguardi di prima restano
+ok  par. 5.1: nessuna chiave di memoria persa []
+ok  par. 5.1: memoria 1/valutati, nessun campo perso []
+ok  par. 5.1: memoria 0/valutati, nessun campo perso []
+ok  par. 5.1: memoria 1/liv, nessun campo perso []
+ok  par. 5.1: memoria 1/esp, nessun campo perso []
+ok  par. 5.1: memoria 1/profondita, nessun campo perso []
+ok  par. 5.1: memoria 1/punti, nessun campo perso []
+ok  par. 5.1: memoria 1/uccisioni_stimate, nessun campo perso []
+ok  par. 5.1: memoria 1/registro, nessun campo perso []
+ok  par. 5.1: memoria 1/posseduti, nessun campo perso []
+ok  par. 5.1: memoria 0/avanzamento, nessun campo perso []
+ok  par. 5.1: memoria 1/avanzamento, nessun campo perso []
+ok  par. 5.1: memoria 1/prec, nessun campo perso []
+ok  par. 5.1: memoria 1/sessione, nessun campo perso []
+ok  par. 5.1: memoria 1/stat, nessun campo perso []
+ok  par. 5.1: memoria 1/telemetria, nessun campo perso []
+ok  righe reazione [('reazione', 'R04'), ('reazione', 'R07'), ('reazione', 'R06'), ('reazione', 'R09')]
+ok  memoria reazioni ['R02', 'R04', 'R07', 'R06', 'R31', 'R09']
+ok  traguardi: le_malelingue sì, gli altri no
+ok  avanzamento di Sulla bocca di tutti [5, 15] (atteso [5, 15])
+ok  api reazioni: prima quelle con la riga, poi quelle senza ['R04', 'R07', 'R06', 'R09', 'R02', 'R31']
+ok  api reazioni: senza data R02 e R31
+ok  api statistiche della partita: ['R02', 'R04', 'R07', 'R06', 'R31', 'R09']
+ok  api statistiche, carriera: ['R02', 'R04', 'R07', 'R06', 'R31', 'R09']
+ok  livello 0, diario: la pagina si carica
+ok  livello 0, diario: console pulita []
+ok  livello 0, diario: nessuna reazione non sentita nel testo []
+ok  livello 0, annali: la pagina si carica
+ok  livello 0, annali: console pulita []
+ok  livello 0, annali: nessuna reazione non sentita nel testo []
+ok  livello 0, Annali: Voci su di te6/18
+ok  livello 0, traguardi: la pagina si carica
+ok  livello 0, traguardi: console pulita []
+ok  livello 0, traguardi: nessuna reazione non sentita nel testo []
+ok  livello 0, mappa: la pagina si carica
+ok  livello 0, mappa: console pulita []
+ok  livello 0, mappa: nessuna reazione non sentita nel testo []
+ok  livello 0, personaggi: la pagina si carica
+ok  livello 0, personaggi: console pulita []
+ok  livello 0, personaggi: nessuna reazione non sentita nel testo []
+ok  livello 0, scheda 5 Lord British: console pulita []
+ok  livello 0, scheda Lord British: nessuna reazione non sentita []
+NO  livello 0, scheda Lord British: la nota non annuncia una reazione al karma non sentita
+ok  livello 0, scheda 7 Geoffrey: console pulita []
+ok  livello 0, scheda Geoffrey: nessuna reazione non sentita []
+ok  livello 0, scheda 6 Nystul: console pulita []
+ok  livello 0, scheda Nystul: nessuna reazione non sentita []
+ok  livello 0, scheda Nystul: la nota non annuncia una reazione al karma non sentita
+NO  livello 0, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita
+ok  livello 0, scheda 15 Anya: console pulita []
+ok  livello 0, scheda Anya: nessuna reazione non sentita []
+ok  livello 0, scheda Anya: la nota non annuncia una reazione al karma non sentita
+ok  livello 0, scheda 39 Aganar: console pulita []
+ok  livello 0, scheda Aganar: nessuna reazione non sentita []
+ok  livello 0, scheda Aganar: la nota non annuncia una reazione al karma non sentita
+ok  livello 0, scheda 33 Mariah: console pulita []
+ok  livello 0, scheda Mariah: nessuna reazione non sentita []
+ok  livello 0, scheda 13 Ariana: console pulita []
+ok  livello 0, scheda Ariana: nessuna reazione non sentita []
+ok  livello 0, scheda 25 Cullen: console pulita []
+ok  livello 1, diario: la pagina si carica
+ok  livello 1, diario: console pulita []
+ok  livello 1, diario: nessuna reazione non sentita nel testo []
+ok  livello 1, annali: la pagina si carica
+ok  livello 1, annali: console pulita []
+ok  livello 1, annali: nessuna reazione non sentita nel testo []
+ok  livello 1, Annali: Voci su di te6/18
+ok  livello 1, traguardi: la pagina si carica
+ok  livello 1, traguardi: console pulita []
+ok  livello 1, traguardi: nessuna reazione non sentita nel testo []
+ok  livello 1, mappa: la pagina si carica
+ok  livello 1, mappa: console pulita []
+ok  livello 1, mappa: nessuna reazione non sentita nel testo []
+ok  livello 1, personaggi: la pagina si carica
+ok  livello 1, personaggi: console pulita []
+ok  livello 1, personaggi: nessuna reazione non sentita nel testo []
+ok  livello 1, scheda 5 Lord British: console pulita []
+ok  livello 1, scheda Lord British: nessuna reazione non sentita []
+NO  livello 1, scheda Lord British: la nota non annuncia una reazione al karma non sentita
+ok  livello 1, scheda 7 Geoffrey: console pulita []
+ok  livello 1, scheda Geoffrey: nessuna reazione non sentita []
+ok  livello 1, scheda 6 Nystul: console pulita []
+ok  livello 1, scheda Nystul: nessuna reazione non sentita []
+ok  livello 1, scheda Nystul: la nota non annuncia una reazione al karma non sentita
+NO  livello 1, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita
+ok  livello 1, scheda 15 Anya: console pulita []
+ok  livello 1, scheda Anya: nessuna reazione non sentita []
+ok  livello 1, scheda Anya: la nota non annuncia una reazione al karma non sentita
+ok  livello 1, scheda 39 Aganar: console pulita []
+ok  livello 1, scheda Aganar: nessuna reazione non sentita []
+ok  livello 1, scheda Aganar: la nota non annuncia una reazione al karma non sentita
+ok  livello 1, scheda 33 Mariah: console pulita []
+ok  livello 1, scheda Mariah: nessuna reazione non sentita []
+ok  livello 1, scheda 13 Ariana: console pulita []
+ok  livello 1, scheda Ariana: nessuna reazione non sentita []
+ok  livello 1, scheda 25 Cullen: console pulita []
+ok  livello 2, diario: la pagina si carica
+ok  livello 2, diario: console pulita []
+ok  livello 2, annali: la pagina si carica
+ok  livello 2, annali: console pulita []
+ok  livello 2, Annali: Voci su di te6/18
+ok  livello 2, traguardi: la pagina si carica
+ok  livello 2, traguardi: console pulita []
+ok  livello 2, mappa: la pagina si carica
+ok  livello 2, mappa: console pulita []
+ok  livello 2, personaggi: la pagina si carica
+ok  livello 2, personaggi: console pulita []
+ok  livello 2, scheda 5 Lord British: console pulita []
+ok  livello 2, scheda 7 Geoffrey: console pulita []
+ok  livello 2, scheda 6 Nystul: console pulita []
+NO  livello 2, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita
+ok  livello 2, scheda 15 Anya: console pulita []
+ok  livello 2, scheda 39 Aganar: console pulita []
+ok  livello 2, scheda 33 Mariah: console pulita []
+ok  livello 2, scheda 13 Ariana: console pulita []
+ok  livello 2, scheda 25 Cullen: console pulita []
+ok  nessun avviso di PHP (0)
+
+131 controlli, 5 non tornano
+  NO livello 0, scheda Lord British: la nota non annuncia una reazione al karma non sentita
+  NO livello 0, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita
+  NO livello 1, scheda Lord British: la nota non annuncia una reazione al karma non sentita
+  NO livello 1, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita
+  NO livello 2, scheda Nystul: la nota non dice «una volta sola» per R07, detta a ogni visita

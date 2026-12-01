@@ -1,0 +1,56 @@
+mod/converse/B035_Karina.u6s: Karina (PNG 134) - modificato, 2176 byte di listato
+mondi provati (17, 1.7 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 23 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 23 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 23 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 23 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 23 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 9 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 23 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 134:1, karma 75, lavoro 144 (lavora); 23 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 134:7, karma 75, lavoro 144 (lavora); 23 stati
+  bit_41_0       compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:0, karma 75, lavoro 144 (lavora); 23 stati
+  bit_41_4       compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:4, karma 75, lavoro 144 (lavora); 37 stati
+  bit_135_7      compagnia 1,2, oro 5000, tutti gli oggetti, bit 135:7, karma 75, lavoro 144 (lavora); 0 stati
+  dopo1          con i bit di bit_41_0 dopo --risposte emba,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:0,134:7, karma 75, lavoro 144 (lavora); 23 stati
+  dopo2          con i bit di bit_41_4 dopo --risposte sist,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:4,134:1, karma 75, lavoro 144 (lavora); 23 stati
+  dopo3          con i bit di bit_41_4 dopo --risposte emba,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:4,134:7, karma 75, lavoro 144 (lavora); 37 stati
+  dopo4          con i bit di bit_41_4 dopo --risposte sist,y,emba,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 41:4,134:1+7, karma 75, lavoro 144 (lavora); 23 stati
+
+Oggetti e oro tolti
+  riga  136  moneta d'oro (88) x 1 da Avatar
+             tutti i mondi tranne povero, bit_altri, bit_135_7; es. --risposte advi,y
+
+Oggetti e oro dati
+  riga  137  moneta d'oro (88) x 1 a Karina (il PNG)
+             tutti i mondi tranne povero, bit_altri, bit_135_7; es. --risposte advi,y
+
+Bit di dialogo
+  riga   89  SETF Karina (134) bit 0
+             tutti i mondi tranne bit_altri, bit_135_7; es. --risposte name
+  riga  114  SETF Karina (134) bit 1
+             bit_41_4, dopo3; es. --risposte sist,y
+  riga  151  SETF Karina (134) bit 7
+             tutti i mondi tranne bit_propri, bit_altri, bit_7, bit_135_7, dopo1, dopo3, dopo4; es. --risposte emba,y
+
+Karma
+  riga  113  +2
+             bit_41_4, dopo3; es. --risposte sist,y
+  riga  122  -2
+             tutti i mondi tranne bit_altri, bit_41_0, bit_135_7, dopo1; es. --risposte sist,y
+  riga  145  -5
+             tutti i mondi tranne bit_altri, bit_135_7; es. --risposte emba,n
+  riga  150  +10
+             tutti i mondi tranne bit_propri, bit_altri, bit_7, bit_135_7, dopo1, dopo3, dopo4; es. --risposte emba,y
+
+Lavoro cambiato
+  riga  153  WORKTYPE Karina -> 154
+             tutti i mondi tranne bit_altri, bit_135_7; es. --risposte emba,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  113  +2: con i bit Karina (134) 1 non si raggiunge piu': una volta sola
+  riga  150  +10: con i bit Karina (134) 7 non si raggiunge piu': una volta sola
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

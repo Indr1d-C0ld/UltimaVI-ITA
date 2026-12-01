@@ -1,0 +1,433 @@
+
+### NO1 Nomaan al ritorno con la Runa del Valore: R12, poi rune, tale, rat, hole: la runa ritrovata
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, bit 44:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+       
+       You show him the Rune of Valour. His eyes widen. "The Rune of Valour! The very one the rat ran off with!"*
+       
+       "How didst thou... nay, I'll not ask. Keep it, milord: 'tis in worthier hands than mine."
+   31    SETF Nomaan (44) bit 1
+
+> rune
+   91  "I won it in a tourney once - and now thou hast it. There's a fine @tale about it!"
+
+> tale
+  100  "I remember it as if it were yesterday..."
+       
+       "Zellivan held a tourney and I was awarded the Rune of Valour."
+       
+       "Afterwards, we were at the pub, celebrating."
+       
+       "I had drunk a full quart of ale, so my grip was a bit unsteady."
+       
+       "I was showing the rune around when it fell from my grasp onto the floor."
+       
+       "That's when the @rat ran out."
+
+> rat
+  114  "It scampered over, seized the trinket and ran back 'cross the floor."
+       
+       "We all leapt at it, but the little beast was too quick."
+       
+       "It was in the @hole before anybody could stop it."
+
+> hole
+  122  "It ran into a hole in the west wall of the pub, carrying the rune."
+       
+       "We tried everything - banging on the wall, digging, poking with a sword."
+       
+       "To no avail, though. We never saw it again, until thou didst show it me."
+
+> bye
+  139  "A fine morning to you, milord."
+  140    [BYE]
+
+In tutto: karma +0; bit Nomaan (44) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/fix-dialoghi/mondi/no1.json
+
+### NO2 la visita dopo: niente reazione, rune e hole sanno la runa ritrovata
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244,1:64.1, bit 44:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+
+> rune
+   91  "I won it in a tourney once - and now thou hast it. There's a fine @tale about it!"
+
+> hole
+  122  "It ran into a hole in the west wall of the pub, carrying the rune."
+       
+       "We tried everything - banging on the wall, digging, poking with a sword."
+       
+       "To no avail, though. We never saw it again, until thou didst show it me."
+
+> bye
+  139  "A fine morning to you, milord."
+  140    [BYE]
+
+In tutto: karma +0
+
+### NO3 il primo incontro con la runa: R12 dopo il saluto, poi rune
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "I am Nomaan. What is thy name, milord?"
+
+> Avatar
+   23  He bows stiffly. "Well met, milord."
+   24    SETF Nomaan (44) bit 0
+   30  You show him the Rune of Valour. His eyes widen. "The Rune of Valour! The very one the rat ran off with!"*
+       
+       "How didst thou... nay, I'll not ask. Keep it, milord: 'tis in worthier hands than mine."
+   31    SETF Nomaan (44) bit 1
+
+> rune
+   91  "I won it in a tourney once - and now thou hast it. There's a fine @tale about it!"
+
+> hole
+  122  "It ran into a hole in the west wall of the pub, carrying the rune."
+       
+       "We tried everything - banging on the wall, digging, poking with a sword."
+       
+       "To no avail, though. We never saw it again, until thou didst show it me."
+
+> bye
+  139  "A fine morning to you, milord."
+  140    [BYE]
+
+In tutto: karma +0; bit Nomaan (44) 0+1
+
+### NO4 senza la runa (bit 1 spento): le risposte originali
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, bit 44:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+
+> rune
+   94  "I won a rune in a tournament once."
+       
+       "'Tis gone now, though - and there's a fine @tale about it!"
+
+> hole
+  122  "It ran into a hole in the west wall of the pub, carrying the rune."
+       
+       "We tried everything - banging on the wall, digging, poking with a sword."
+       
+       "To no avail, though. We haven't seen the rune since."
+
+> bye
+  139  "A fine morning to you, milord."
+  140    [BYE]
+
+In tutto: karma +0
+
+### NO5 la bottega dopo R12: buy, arm (il ramo del negozio intatto)
+mod/converse/A044_Nomaan.u6s: Nomaan (PNG 44)
+compagnia 1,2, oro 5000, oggetti 1:244, bit 44:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a blond man with broad shoulders and a stern, unsmiling face.]
+   10  "Hello again, milord."
+
+> buy
+   41  "Certainly, milord."
+       
+       "Wouldst thou like @armaments or @ammunition?"
+
+> arm
+  316  1) Avatar
+       2) Dupre
+       "Which of you?" 
+
+> 0
+  299  "Changed your mind, eh?"
+       
+       "What else can I help thee with?"
+
+> bye
+  139  "A fine morning to you, milord."
+  140    [BYE]
+
+In tutto: karma +0
+
+### LE1 Lenora con la Runa della Giustizia: R13, poi rune, thief
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome again, worthy Avatar, to my hall."
+       
+       "So the Rune of Justice is found at last. Bear it justly, Avatar; and when thy quest is done, remember it was sent here for safekeeping."
+   27    SETF Lenora (59) bit 2
+
+> rune
+   56  "A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."
+
+> thie
+   65  "The thief is in the jail, awaiting the carriage of justice."
+
+> just
+   50  "Indeed, the @Rune of Justice itself was sent here for safekeeping."
+
+> rune
+   56  "A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."
+
+> bye
+  105  "May you find that which thou deservest on thy quest."
+  106    [BYE]
+
+In tutto: karma +0; bit Lenora (59) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/fix-dialoghi/mondi/le1.json
+
+### LE2 la visita dopo: niente reazione, rune sa la runa ritrovata
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0+2, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome again, worthy Avatar, to my hall."
+
+> rune
+   56  "A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."
+
+> bye
+  105  "May you find that which thou deservest on thy quest."
+  106    [BYE]
+
+In tutto: karma +0
+
+### LE3 Lenora offesa (bit 1) con la runa: niente R13, rune originale
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 59:0+1, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Well, Avatar. I graciously grant thee another interview."
+       
+       "I certainly hope thou wilt be more respectful this time."
+
+> rune
+   59  "A thief stole the rune from the grave of our most respected resident, the former Lord Mayor."
+       
+       "Even though the @thief was caught, we have not yet found the rune."
+
+> bye
+  105  "May you find that which thou deservest on thy quest."
+  106    [BYE]
+
+In tutto: karma +0
+
+### LE4 senza la runa: rune originale
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, bit 59:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome again, worthy Avatar, to my hall."
+
+> rune
+   59  "A thief stole the rune from the grave of our most respected resident, the former Lord Mayor."
+       
+       "Even though the @thief was caught, we have not yet found the rune."
+
+> bye
+  105  "May you find that which thou deservest on thy quest."
+  106    [BYE]
+
+In tutto: karma +0
+
+### LE5 primo incontro con la runa: saluto, R13, rune
+mod/converse/A059_Lenora.u6s: Lenora (PNG 59)
+compagnia 1,2, oro 5000, oggetti 1:245, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a tall, stern woman, with graying red hair and a perpetual scowl.]
+    9  "Welcome, worthy Avatar, to the Hall of Justice."
+       
+       "How may we assist thee in thy quest?"
+   22    SETF Lenora (59) bit 0
+   26  "So the Rune of Justice is found at last. Bear it justly, Avatar; and when thy quest is done, remember it was sent here for safekeeping."
+   27    SETF Lenora (59) bit 2
+
+> rune
+   56  "A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done."
+
+> bye
+  105  "May you find that which thou deservest on thy quest."
+  106    [BYE]
+
+In tutto: karma +0; bit Lenora (59) 0+2
+
+### BO1 Boskin con la Runa della Giustizia (ha gia' parlato): R14, poi rune
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+       
+       He grins through the bars. "So you found it under the plant! Now, about gettin' me out of 'ere..."
+   45    SETF Boskin (60) bit 2
+
+> rune
+   62  "You've got it already, ain't you? So what about lettin' me @go?"
+
+> bye
+  109  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  112    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+2
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/fix-dialoghi/mondi/bo1.json
+
+### BO2 la visita dopo: niente reazione, rune sa la runa ritrovata
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, bit 60:0+2, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> rune
+   62  "You've got it already, ain't you? So what about lettin' me @go?"
+
+> bye
+  109  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  112    [BYE]
+
+In tutto: karma +0
+
+### BO3 senza la runa: rune originale
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, bit 60:0, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "milord! Am I glad to see thee!"
+       
+       "You're me last light in a world of darkness."
+
+> rune
+   65  "I'll tell you where the rune is if you'll let me @go. I've got me kids to think of."
+
+> bye
+  109  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  112    [BYE]
+
+In tutto: karma +0
+
+### BO4 primo incontro con la runa: Who's there, R14, rune
+mod/converse/A060_Boskin.u6s: Boskin (PNG 60)
+compagnia 1,2, oro 5000, oggetti 1:245, karma 75, lavoro 144 (lavora)
+
+    6    [Vedete: a short, heavyset man dressed in rags.]
+    9  "Who's there?" the thief calls insolently.
+
+> Avatar
+   35  The thief's tone becomes more respectful as he recognizes you.
+       
+       "'Strewth, it's the Avatar!"
+       
+       "You've got to get me @out of 'ere, milord!"
+   40    SETF Boskin (60) bit 0
+   44  He grins through the bars. "So you found it under the plant! Now, about gettin' me out of 'ere..."
+   45    SETF Boskin (60) bit 2
+
+> rune
+   62  "You've got it already, ain't you? So what about lettin' me @go?"
+
+> bye
+  109  "Please, milord! Tell them to let me @go 'ome!"Tell them about me poor fatherless @kids! They'll listen to you!"
+  112    [BYE]
+
+In tutto: karma +0; bit Boskin (60) 0+2
+
+### MA1 Marney al ritorno con la Runa della Spiritualita': R17, poi rune
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   20  "I recognize you from before." She winks at you.
+       
+       
+       You show her the rune, and her hand flies to her mouth.*
+       
+       "In my own hope chest, all this time! Father hid it where only love would look."
+   26    SETF Marney (89) bit 1
+   28  "What can I do for you?"
+
+> rune
+   95  "My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew."
+
+> bye
+  203  "I am sorry that I wept. It is not your fault. Goodbye."
+  204    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1
+mondo dopo la conversazione scritto in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f62/fix-dialoghi/mondi/ma1.json
+
+### MA2 la visita dopo: niente reazione, rune sa la runa ritrovata
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, bit 89:0+1, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   20  "I recognize you from before." She winks at you.
+       
+       
+       "What can I do for you?"
+
+> rune
+   95  "My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew."
+
+> bye
+  203  "I am sorry that I wept. It is not your fault. Goodbye."
+  204    [BYE]
+
+In tutto: karma +0
+
+### MA3 primo incontro con la runa: R17, rune
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, oggetti 1:248, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   12  "Hello milord, welcome to my home."
+       
+       Her eyes are as blue as the ocean and her movements as rythmic as the tide.
+   17    SETF Marney (89) bit 0
+   25  You show her the rune, and her hand flies to her mouth.*
+       
+       "In my own hope chest, all this time! Father hid it where only love would look."
+   26    SETF Marney (89) bit 1
+   28  "What can I do for you?"
+
+> rune
+   95  "My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew."
+
+> bye
+  203  "I am sorry that I wept. It is not your fault. Goodbye."
+  204    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0+1
+
+### MA4 senza la runa: rune originale
+mod/converse/A089_Marney.u6s: Marney (PNG 89)
+compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora)
+
+    7    [Vedete: a tall, delicate looking female. Her smile puts you at ease.]
+   12  "Hello milord, welcome to my home."
+       
+       Her eyes are as blue as the ocean and her movements as rythmic as the tide.
+   17    SETF Marney (89) bit 0
+   28  "What can I do for you?"
+
+> rune
+   98  "I am sorry for our town. You see, my father was the caretaker of the rune stone."
+       
+       "After he died, we had no way of finding out where he put it."
+
+> bye
+  203  "I am sorry that I wept. It is not your fault. Goodbye."
+  204    [BYE]
+
+In tutto: karma +0; bit Marney (89) 0

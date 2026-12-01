@@ -1,0 +1,7 @@
+scritto /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f66/fix-generatore/fresco2.json: 83 botteghe, 450 voci, 6 giri (214 s)
+
+real	3m34,921s
+user	8m42,872s
+sys	0m3,279s
+
+cmp con web/dati/botteghe.json: identico al byte; poi genera_botteghe.py --controlla: «controllo: tutto torna (83 botteghe, 450 voci, 11 s)», esce con 0.

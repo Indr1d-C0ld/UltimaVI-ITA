@@ -1,0 +1,994 @@
+{
+ "sentite": [
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21",
+  "R22",
+  "R23",
+  "R24",
+  "R27",
+  "R26",
+  "R33",
+  "R30"
+ ],
+ "cronaca": {
+  "partita": 1,
+  "traguardi": [
+   "cammino_incerto",
+   "cavallo_parlante",
+   "g_karma_basso",
+   "g_png_10",
+   "g_primi_passi",
+   "g_runa_1",
+   "gargoyle_in_britannia",
+   "l_ambasciatore",
+   "le_malelingue",
+   "macchia_sull_anima",
+   "pace_quenton",
+   "passo_falso",
+   "piccolo_amico",
+   "portale_personale",
+   "skara_brae_ricorda",
+   "un_gargoyle_a_corte"
+  ],
+  "righe": [
+   [
+    "partita",
+    "Comincia il diario di Prova.",
+    null
+   ],
+   [
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    "quest",
+    "La Runa della Spiritualità: Hai conosciuto Marney, la figlia di Quenton. (già compiuto prima del diario)",
+    "runa_spiritualita/marney"
+   ],
+   [
+    "quest",
+    "La Runa della Spiritualità: Hai trovato la Runa della Spiritualità. (già compiuto prima del diario)",
+    "runa_spiritualita/runa"
+   ],
+   [
+    "quest",
+    "Uno spettro senza voce: Hai incontrato lo spettro di Quenton. (già compiuto prima del diario)",
+    "fantasma_quenton/fantasma"
+   ],
+   [
+    "quest",
+    "Uno spettro senza voce: Hai messo l'assassino di Quenton davanti alla verità. (già compiuto prima del diario)",
+    "fantasma_quenton/confronto"
+   ],
+   [
+    "quest",
+    "Uno spettro senza voce: Lo spirito di Quenton ha trovato pace. (già compiuto prima del diario)",
+    "fantasma_quenton/pace"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Riposa in pace (già compiuto prima del diario).",
+    "pace_quenton"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un portale tutto tuo (già compiuto prima del diario).",
+    "portale_personale"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Volti nuovi (già compiuto prima del diario).",
+    "g_png_10"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: La prima runa (già compiuto prima del diario).",
+    "g_runa_1"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un passo falso (già compiuto prima del diario).",
+    "passo_falso"
+   ],
+   [
+    "reazione",
+    "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+    "R17"
+   ],
+   [
+    "reazione",
+    "A Skara Brae, Marney sa chi ha ucciso suo padre.",
+    "R18"
+   ],
+   [
+    "reazione",
+    "Marta torna a dormire tutta la notte.",
+    "R19"
+   ],
+   [
+    "reazione",
+    "Gideon alza il boccale al vecchio Quen.",
+    "R20"
+   ],
+   [
+    "reazione",
+    "Yorl sa chi era l'assassino di Quenton.",
+    "R21"
+   ],
+   [
+    "reazione",
+    "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+    "R22"
+   ],
+   [
+    "reazione",
+    "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+    "R23"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Skara Brae ricorda Quenton.",
+    "skara_brae_ricorda"
+   ],
+   [
+    "compagnia",
+    "Beh Lem si unisce alla compagnia.",
+    "164"
+   ],
+   [
+    "reazione",
+    "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.",
+    "R24"
+   ],
+   [
+    "quest",
+    "Il mondo dei gargoyle: Beh Lem si è unito alla compagnia per farti da guida.",
+    "terra_gargoyle/beh_lem"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un piccolo amico.",
+    "piccolo_amico"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un gargoyle a corte.",
+    "un_gargoyle_a_corte"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Un gargoyle in Britannia.",
+    "gargoyle_in_britannia"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: L'ambasciatore.",
+    "l_ambasciatore"
+   ],
+   [
+    "karma",
+    "Il tuo karma scende: Cammino incerto.",
+    null
+   ],
+   [
+    "reazione",
+    "Dupre non è contento di come la gente guarda la compagnia.",
+    "R27"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Le malelingue.",
+    "le_malelingue"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Cammino incerto.",
+    "cammino_incerto"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Una macchia sull'anima.",
+    "macchia_sull_anima"
+   ],
+   [
+    "karma",
+    "Il tuo karma sale: Viandante onesto.",
+    null
+   ],
+   [
+    "karma",
+    "Il tuo karma scende: Cammino incerto.",
+    null
+   ],
+   [
+    "compagnia",
+    "Beh Lem lascia la compagnia.",
+    "164"
+   ],
+   [
+    "reazione",
+    "Shamino sa che hai parlato con un fuoco fatuo.",
+    "R26"
+   ],
+   [
+    "incontro",
+    "Conosci Smith a Britain.",
+    "132"
+   ],
+   [
+    "reazione",
+    "Chuckles ride: il cavallo ha parlato.",
+    "R33"
+   ],
+   [
+    "quest",
+    "L'indizio del giullare: Hai conosciuto Smith, il cavallo parlante della capanna di Iolo: l'ultima pergamena mandava da lui.",
+    "caccia_chuckles/smith"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Il cavallo parlante.",
+    "cavallo_parlante"
+   ],
+   [
+    "karma",
+    "Il tuo karma scende: Via dell'ombra.",
+    null
+   ],
+   [
+    "reazione",
+    "Chuckles canta una filastrocca sulla tua virtù perduta.",
+    "R30"
+   ],
+   [
+    "traguardo",
+    "Traguardo sbloccato: Sulla via dell'ombra.",
+    "g_karma_basso"
+   ]
+  ],
+  "reazioni": [
+   "R17",
+   "R18",
+   "R19",
+   "R20",
+   "R21",
+   "R22",
+   "R23",
+   "R24",
+   "R27",
+   "R26",
+   "R33",
+   "R30"
+  ]
+ },
+ "diario_gioco": "Diario di Prova\n\nCRONACA\n5 luglio 161\n10:10 A Skara\nBrae, Marney sa\nchi ha ucciso suo\npadre.\n10:15 Marta torna\na dormire tutta\nla notte.\n10:20 Gideon alza\nil boccale al\nvecchio Quen.\n10:25 Yorl sa chi\nera l'assassino\ndi Quenton.\n10:30 Trenton sa\nche i gargoyle\nnon c'entravano\ncon la morte di\nQuenton.\n10:35 Stivius\nammette che dei\ngargoyle parlava\nperché ne\nparlavano tutti.\n10:35 Traguardo\nsbloccato: Skara\nBrae ricorda\nQuenton.\n12:00 Beh Lem si\nunisce alla\ncompagnia.\n12:00 Dupre dorme\ncon un occhio\naperto da quando\nBeh Lem viaggia\ncon te.\n12:00 Il mondo\ndei gargoyle: Beh\nLem si è unito\nalla compagnia\nper farti da\nguida.\n12:00 Traguardo\nsbloccato: Un\npiccolo amico.\n12:00 Traguardo\nsbloccato: Un\ngargoyle a corte.\n12:00 Traguardo\nsbloccato: Un\ngargoyle in\nBritannia.\n12:00 Traguardo\nsbloccato:\nL'ambasciatore.\n12:30 Il tuo\nkarma scende:\nCammino incerto.\n12:30 Dupre non è\ncontento di come\nla gente guarda\nla compagnia.\n12:30 Traguardo\nsbloccato: Le\nmalelingue.\n12:30 Traguardo\nsbloccato:\nCammino incerto.\n12:30 Traguardo\nsbloccato: Una\nmacchia\nsull'anima.\n13:00 Il tuo\nkarma sale:\nViandante onesto.\n13:30 Il tuo\nkarma scende:\nCammino incerto.\n6 luglio 161\n14:00 Beh Lem\nlascia la\ncompagnia.\n14:00 Shamino sa\nche hai parlato\ncon un fuoco\nfatuo.\n15:00 Conosci\nSmith a Britain.\n15:00 Chuckles\nride: il cavallo\nha parlato.\n15:00 L'indizio\ndel giullare: Hai\nconosciuto Smith,\nil cavallo\nparlante della\ncapanna di Iolo:\nl'ultima\npergamena mandava\nda lui.\n15:00 Traguardo\nsbloccato: Il\ncavallo parlante.\n15:30 Il tuo\nkarma scende: Via\ndell'ombra.\n15:30 Chuckles\ncanta una\nfilastrocca sulla\ntua virtù\nperduta.\n15:30 Traguardo\nsbloccato: Sulla\nvia dell'ombra.\n\nMISSIONI APERTE\nLa missione\ndell'Avatar\n(da cominciare)\nIl sovrano vuole\nessere certo che\nsiate davvero\nvoi: parlategli e\npreparatevi a\nrispondere su ciò\nche conteneva il\nlibro che vi\nmandò.\n\nIl mondo dei\ngargoyle\n(1 passo su 8)\nIn fondo a un\nsotterraneo vive\nda anni un umano\nche studia gli\ninvasori.\n\nL'indizio del\ngiullare\n(1 passo su 8)\nIl giullare non\nvi dice\nl'indizio, ma vi\nlascia capire\ndove cominciare a\ncercare: nella\nstanza del mago\ndi corte.\n\nUno spettro senza\nvoce\n(3 passi su 5)\nGli spiriti non\nparlano ai vivi\nsenza l'aiuto\ndella magia:\nserve un\nincantesimo che\ndia voce ai\nmorti.\n",
+ "api_reazioni": {
+  "partita": 1,
+  "reazioni": [
+   {
+    "id": "R17",
+    "evento": 14,
+    "reale": "2026-10-09T04:49:25Z",
+    "gioco": "7-05-0161 10:05",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R18",
+    "evento": 15,
+    "reale": "2026-10-09T04:49:26Z",
+    "gioco": "7-05-0161 10:10",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R19",
+    "evento": 16,
+    "reale": "2026-10-09T04:49:26Z",
+    "gioco": "7-05-0161 10:15",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R20",
+    "evento": 17,
+    "reale": "2026-10-09T04:49:26Z",
+    "gioco": "7-05-0161 10:20",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R21",
+    "evento": 18,
+    "reale": "2026-10-09T04:49:27Z",
+    "gioco": "7-05-0161 10:25",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R22",
+    "evento": 19,
+    "reale": "2026-10-09T04:49:27Z",
+    "gioco": "7-05-0161 10:30",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R23",
+    "evento": 20,
+    "reale": "2026-10-09T04:49:27Z",
+    "gioco": "7-05-0161 10:35",
+    "x": 84,
+    "y": 515,
+    "z": 0
+   },
+   {
+    "id": "R24",
+    "evento": 23,
+    "reale": "2026-10-09T04:49:28Z",
+    "gioco": "7-05-0161 12:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R27",
+    "evento": 30,
+    "reale": "2026-10-09T04:49:28Z",
+    "gioco": "7-05-0161 12:30",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R26",
+    "evento": 37,
+    "reale": "2026-10-09T04:49:29Z",
+    "gioco": "7-06-0161 14:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R33",
+    "evento": 39,
+    "reale": "2026-10-09T04:49:29Z",
+    "gioco": "7-06-0161 15:00",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   },
+   {
+    "id": "R30",
+    "evento": 43,
+    "reale": "2026-10-09T04:49:30Z",
+    "gioco": "7-06-0161 15:30",
+    "x": 307,
+    "y": 352,
+    "z": 0
+   }
+  ]
+ },
+ "livello_0": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Chuckles canta una filastrocca sulla tua virtù perduta.",
+     "battuta": "\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Chuckles ride: il cavallo ha parlato.",
+     "battuta": "\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+     "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+     "chiave": [
+      "Shamino index.php?png=3#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre non è contento di come la gente guarda la compagnia.",
+     "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.",
+     "battuta": "\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+     "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+     "chiave": [
+      "Stivius index.php?png=84#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+     "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+     "chiave": [
+      "Trenton index.php?png=82#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Yorl sa chi era l'assassino di Quenton.",
+     "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+     "chiave": [
+      "Yorl index.php?png=86#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Gideon alza il boccale al vecchio Quen.",
+     "battuta": "\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"",
+     "chiave": [
+      "Gideon index.php?png=83#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marta torna a dormire tutta la notte.",
+     "battuta": "\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"",
+     "chiave": [
+      "Marta index.php?png=85#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "A Skara Brae, Marney sa chi ha ucciso suo padre.",
+     "battuta": "Le riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+     "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "incontro:Incontri 1",
+    "compagnia:Compagnia 2",
+    "karma:Karma 4",
+    "quest:Missioni 7",
+    "traguardo:Traguardi 16",
+    "partita:Partita 1",
+    "reazione:Voci 12"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "89": {
+    "nome": "Marney",
+    "parlato": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\nLe riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "85": {
+    "nome": "Marta",
+    "parlato": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marta\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "83": {
+    "nome": "Gideon",
+    "parlato": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Gideon\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "86": {
+    "nome": "Yorl",
+    "parlato": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "82": {
+    "nome": "Trenton",
+    "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "84": {
+    "nome": "Stivius",
+    "parlato": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "2": {
+    "nome": "Dupre",
+    "parlato": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\n\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "sapere": "Che cosa sai di Dupre\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "3": {
+    "nome": "Shamino",
+    "parlato": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Shamino\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "4": {
+    "nome": "Iolo",
+    "parlato": null,
+    "senza_battute": null,
+    "sapere": "Che cosa sai di Iolo\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "10": {
+    "nome": "Chuckles",
+    "parlato": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\n\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.\nLa tua aureola · il 6 luglio 161, ore 15:30\n\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\nLa tua aureola · il 6 luglio 161, ore 15:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "sapere": "Che cosa sai di Chuckles\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "5": {
+    "nome": "Lord British",
+    "parlato": null,
+    "senza_battute": null,
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n14/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n12/32\nchi ti ha parlato delle tue imprese\nLe voci su di te\nMarney ti ha parlato della runa nascosta da suo padre.\nMarney ti ha parlato di suo padre, che ha trovato pace.\nMarta ti ha parlato delle notti tornate tranquille.\nGideon ti ha parlato del vecchio Quen.\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\nDupre ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nDupre ti ha parlato di come la gente guarda la compagnia.\nShamino ti ha parlato dei fuochi fatui.\nChuckles ti ha parlato del cavallo che parla.\nChuckles ti ha parlato della tua aureola.\n\nAltre 20 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 172 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 06:49 7-05-0161 12:30 in Britannia: 5 luglio 161, ore 12:30 Virtù segreto",
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 06:49 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Incontri segreto",
+   "Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. Sbloccato il 09/10/2026 06:49 7-05-0161 10:35 in Britannia: 5 luglio 161, ore 10:35 Incontri",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+  ],
+  "console_traguardi": [],
+  "console_mappa": []
+ },
+ "livello_1": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Chuckles canta una filastrocca sulla tua virtù perduta.",
+     "battuta": "\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Chuckles ride: il cavallo ha parlato.",
+     "battuta": "\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+     "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+     "chiave": [
+      "Shamino index.php?png=3#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre non è contento di come la gente guarda la compagnia.",
+     "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.",
+     "battuta": "\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+     "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+     "chiave": [
+      "Stivius index.php?png=84#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+     "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+     "chiave": [
+      "Trenton index.php?png=82#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Yorl sa chi era l'assassino di Quenton.",
+     "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+     "chiave": [
+      "Yorl index.php?png=86#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Gideon alza il boccale al vecchio Quen.",
+     "battuta": "\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"",
+     "chiave": [
+      "Gideon index.php?png=83#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marta torna a dormire tutta la notte.",
+     "battuta": "\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"",
+     "chiave": [
+      "Marta index.php?png=85#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "A Skara Brae, Marney sa chi ha ucciso suo padre.",
+     "battuta": "Le riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+     "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "incontro:Incontri 1",
+    "compagnia:Compagnia 2",
+    "karma:Karma 4",
+    "quest:Missioni 7",
+    "traguardo:Traguardi 16",
+    "partita:Partita 1",
+    "reazione:Voci 12"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "89": {
+    "nome": "Marney",
+    "parlato": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\nLe riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "85": {
+    "nome": "Marta",
+    "parlato": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marta\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "83": {
+    "nome": "Gideon",
+    "parlato": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Gideon\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "86": {
+    "nome": "Yorl",
+    "parlato": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "82": {
+    "nome": "Trenton",
+    "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "84": {
+    "nome": "Stivius",
+    "parlato": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "2": {
+    "nome": "Dupre",
+    "parlato": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\n\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "sapere": "Che cosa sai di Dupre\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "3": {
+    "nome": "Shamino",
+    "parlato": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Shamino\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "4": {
+    "nome": "Iolo",
+    "parlato": null,
+    "senza_battute": null,
+    "sapere": "Che cosa sai di Iolo\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "10": {
+    "nome": "Chuckles",
+    "parlato": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\n\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.\nLa tua aureola · il 6 luglio 161, ore 15:30\n\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\nLa tua aureola · il 6 luglio 161, ore 15:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito e poi il karma ricade.",
+    "sapere": "Che cosa sai di Chuckles\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "5": {
+    "nome": "Lord British",
+    "parlato": null,
+    "senza_battute": null,
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n14/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n12/32\nchi ti ha parlato delle tue imprese\nLe voci su di te\nMarney ti ha parlato della runa nascosta da suo padre.\nMarney ti ha parlato di suo padre, che ha trovato pace.\nMarta ti ha parlato delle notti tornate tranquille.\nGideon ti ha parlato del vecchio Quen.\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\nDupre ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nDupre ti ha parlato di come la gente guarda la compagnia.\nShamino ti ha parlato dei fuochi fatui.\nChuckles ti ha parlato del cavallo che parla.\nChuckles ti ha parlato della tua aureola.\n\nAltre 20 voci da sentire: le mostra lo spoiler «Tutto» (Preferenze).\n\nIl muro dei ritratti\n\nE altri 172 da conoscere: i loro ritratti si vedono, spenti, con lo spoiler «Tutto» (Preferenze).\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 06:49 7-05-0161 12:30 in Britannia: 5 luglio 161, ore 12:30 Virtù segreto",
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 06:49 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Incontri segreto",
+   "Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. Sbloccato il 09/10/2026 06:49 7-05-0161 10:35 in Britannia: 5 luglio 161, ore 10:35 Incontri",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+  ],
+  "console_traguardi": [],
+  "console_mappa": []
+ },
+ "livello_2": {
+  "diario": {
+   "reazioni": [
+    {
+     "testo": "Chuckles canta una filastrocca sulla tua virtù perduta.",
+     "battuta": "\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Chuckles ride: il cavallo ha parlato.",
+     "battuta": "\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.",
+     "chiave": [
+      "Chuckles index.php?png=10#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Shamino sa che hai parlato con un fuoco fatuo.",
+     "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+     "chiave": [
+      "Shamino index.php?png=3#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre non è contento di come la gente guarda la compagnia.",
+     "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.",
+     "battuta": "\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"",
+     "chiave": [
+      "Dupre index.php?png=2#0/6/307/352"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
+     "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+     "chiave": [
+      "Stivius index.php?png=84#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Trenton sa che i gargoyle non c'entravano con la morte di Quenton.",
+     "battuta": "\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"",
+     "chiave": [
+      "Trenton index.php?png=82#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Yorl sa chi era l'assassino di Quenton.",
+     "battuta": "Stringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"",
+     "chiave": [
+      "Yorl index.php?png=86#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Gideon alza il boccale al vecchio Quen.",
+     "battuta": "\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"",
+     "chiave": [
+      "Gideon index.php?png=83#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marta torna a dormire tutta la notte.",
+     "battuta": "\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"",
+     "chiave": [
+      "Marta index.php?png=85#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "A Skara Brae, Marney sa chi ha ucciso suo padre.",
+     "battuta": "Le riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    },
+    {
+     "testo": "Marney vede la runa che suo padre aveva nascosto nella sua cassa del corredo.",
+     "battuta": "Le mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"",
+     "chiave": [
+      "Marney index.php?png=89#0/6/84/515"
+     ],
+     "icona": "Voci"
+    }
+   ],
+   "filtri": [
+    "sessione:Sessioni 1",
+    "incontro:Incontri 1",
+    "compagnia:Compagnia 2",
+    "karma:Karma 4",
+    "quest:Missioni 7",
+    "traguardo:Traguardi 16",
+    "partita:Partita 1",
+    "reazione:Voci 12"
+   ]
+  },
+  "console_diario": [],
+  "schede": {
+   "89": {
+    "nome": "Marney",
+    "parlato": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nLe mostrate la runa, e lei si porta una mano alla bocca. \"Nella mia cassa del corredo, per tutto questo tempo! Mio padre l'aveva nascosta dove l'avrebbe cercata solo l'amore.\"\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\nLe riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLa runa nascosta da suo padre · il 5 luglio 161, ore 10:05\nSuo padre, che ha trovato pace · il 5 luglio 161, ore 10:10\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marney\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "85": {
+    "nome": "Marta",
+    "parlato": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\"Avete saputo? Niente più lanterne che si spengono, niente più gelo in sala da pranzo. Ho dormito tutta la notte!\" \"Forse non dovremo trasferirci, dopotutto.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nLe notti tornate tranquille · il 5 luglio 161, ore 10:15\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Marta\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "83": {
+    "nome": "Gideon",
+    "parlato": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\"Dunque era il vecchio Quen, quello che Marta ha visto aggirarsi qui. E ora riposa.\" Alza il boccale. \"Alla tua, Quen, vecchio amico.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nIl vecchio Quen · il 5 luglio 161, ore 10:20\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Gideon\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "86": {
+    "nome": "Yorl",
+    "parlato": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\nStringe il gancio finché le nocche diventano bianche. \"Michael. Non mi è mai piaciuto come guardava la ragazza. Lo dicevo che ci voleva un testimone migliore... alla fine il migliore era Quen stesso.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nMichael · il 5 luglio 161, ore 10:25\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Yorl\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "82": {
+    "nome": "Trenton",
+    "parlato": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\"Ho saputo che i gargoyle non c'entravano affatto.\" Il suo sorriso appassisce ancora di più. \"Ho mandato mezzo paese a cercarli, mentre l'assassino passeggiava per le nostre strade. Skara Brae vi è debitrice.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nI gargoyle che non c'entravano · il 5 luglio 161, ore 10:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Trenton\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "84": {
+    "nome": "Stivius",
+    "parlato": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "senza_battute": "Ti ha parlato di…\nQuella notte · il 5 luglio 161, ore 10:35\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola.",
+    "sapere": "Che cosa sai di Stivius\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "2": {
+    "nome": "Dupre",
+    "parlato": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\n\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nBeh Lem, il gargoyle che viaggia con te · il 5 luglio 161, ore 12:00\nCome la gente guarda la compagnia · il 5 luglio 161, ore 12:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "sapere": "Che cosa sai di Dupre\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "3": {
+    "nome": "Shamino",
+    "parlato": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nI fuochi fatui · il 6 luglio 161, ore 14:00\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "sapere": "Che cosa sai di Shamino\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "4": {
+    "nome": "Iolo",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nIolo si interessa alla lingua dei gargoyle che hai imparato.\nQuando il tuo karma scende sotto 40, Iolo ne sente cantare.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nIolo si interessa alla lingua dei gargoyle che hai imparato.\nQuando il tuo karma scende sotto 40, Iolo ne sente cantare.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "sapere": "Che cosa sai di Iolo\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "10": {
+    "nome": "Chuckles",
+    "parlato": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\n\"Ehi oh, trallallà, il cavallo ha parlato! Valeva gli stivali che avete consumato?\" Si piega in due dalle risate.\nLa tua aureola · il 6 luglio 161, ore 15:30\n\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 30 o più) e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\nIl cavallo che parla · il 6 luglio 161, ore 15:00\nLa tua aureola · il 6 luglio 161, ore 15:30\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 30 o più) e poi il karma ricade.",
+    "sapere": "Che cosa sai di Chuckles\n1/1\n\n1 cosa scoperta su 1: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   },
+   "5": {
+    "nome": "Lord British",
+    "parlato": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "senza_battute": "Ti ha parlato di…\n\nNon ti ha ancora detto niente di te.\n\nAncora da sentire (lo spoiler «Tutto» le mostra prima del loro momento):\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\n\nCiò che il mondo dice di te e delle tue imprese: te lo dice una volta sola. Il richiamo per il karma basso, invece, te lo rifà se ci riparli col karma risalito (a 50 o più) e poi il karma ricade.",
+    "sapere": "Che cosa sai di Lord British\n1/3\n\n1 cosa scoperta su 3: i segni che il suo dialogo lascia nei flag del gioco (il primo è l'incontro), letti dall'ultimo stato che il diario ha visto.",
+    "console": []
+   }
+  },
+  "annali": "Abitanti conosciuti\n14/186\nMeditazioni ai santuari\n0\nLa lingua gargoyle\nnon ancora\nVoci su di te\n12/32\nchi ti ha parlato delle tue imprese\nLe voci su di te\nMarney ti ha parlato della runa nascosta da suo padre.\nMarney ti ha parlato di suo padre, che ha trovato pace.\nMarta ti ha parlato delle notti tornate tranquille.\nGideon ti ha parlato del vecchio Quen.\nYorl ti ha parlato di Michael.\nTrenton ti ha parlato dei gargoyle che non c'entravano.\nStivius ti ha parlato di quella notte.\nDupre ti ha parlato di Beh Lem, il gargoyle che viaggia con te.\nDupre ti ha parlato di come la gente guarda la compagnia.\nShamino ti ha parlato dei fuochi fatui.\nChuckles ti ha parlato del cavallo che parla.\nChuckles ti ha parlato della tua aureola.\n\nAncora da sentire:\n\nLord British loda chi ha ritrovato tutte e otto le rune delle virtù.\nLord British viene a sapere che hai imparato la lingua dei gargoyle.\nQuando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.\nGeoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.\nGeoffrey reagisce alla vista di un gargoyle nella tua compagnia.\nQuando il tuo karma scende sotto 20, Geoffrey te lo fa notare.\nNystul viene a sapere che hai portato a Mariah il libro da decifrare.\nMariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.\nAnya parla della runa che sua figlia ti ha prestato.\nAnya viene a sapere come hai avuto la runa di sua figlia. (in alternativa alla voce sopra: ne sentirai una sola)\nCullen il fornaio si accorge della topolina che viaggia con te.\nNomaan riconosce la runa che aveva perduto.\nLenora viene a sapere che la runa della sua città è stata ritrovata.\nBoskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.\nGwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.\nConor viene a sapere che cosa hai detto di lui a Lord Antonio.\nLord Aganar riconosce la runa che aveva affidato a un vecchio amico.\nGertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.\nQuando il tuo karma scende sotto 40, Shamino lo legge nella foresta.\nIolo si interessa alla lingua dei gargoyle che hai imparato.\nQuando il tuo karma scende sotto 40, Iolo ne sente cantare.\nIl muro dei ritratti\n\nSpenti, i 172 abitanti non ancora conosciuti.\n\nCol registro degli eventi\n\nQuesta partita è stata giocata prima del registro: queste cifre si contano dalla prossima sessione.\n\nmotore\nConversazioni per abitante, domande e parole chieste: dalla prossima sessione.\nmotore\nLibri, pergamene, cartelli e lapidi letti: dalla prossima sessione.",
+  "console_annali": [],
+  "traguardi": [
+   "Le malelingue Lascia scendere il karma tanto che qualcuno te lo faccia notare. Sbloccato il 09/10/2026 06:49 7-05-0161 12:30 in Britannia: 5 luglio 161, ore 12:30 Virtù segreto",
+   "Un gargoyle a corte Viaggia con un gargoyle nella compagnia, e senti che cosa ne pensa chi i gargoyle li ha sempre combattuti. Sbloccato il 09/10/2026 06:49 7-05-0161 12:00 in Britannia: 5 luglio 161, ore 12:00 Incontri segreto",
+   "Skara Brae ricorda Quenton Senti tutte le voci di Skara Brae sul vecchio Quenton, da sua figlia ai compaesani. Sbloccato il 09/10/2026 06:49 7-05-0161 10:35 in Britannia: 5 luglio 161, ore 10:35 Incontri",
+   "Sulla bocca di tutti Senti tutte le voci sulle imprese della tua missione, dal castello di Lord British alle città delle rune. 1/15 Incontri"
+  ],
+  "console_traguardi": [],
+  "console_mappa": []
+ },
+ "php": []
+}

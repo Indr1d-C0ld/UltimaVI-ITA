@@ -1,0 +1,70 @@
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 12 eventi, 4 passi e 4 traguardi.
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 13 in poi è la partita 2 (10 eventi, 5 passi e 1 traguardo).
+cronista: richiesta 1 (nuova) fatta: Dalla partita 1 di Banco nasce la partita 2: gli stati da adesso vanno lì (ultimo stato visto: 7-05-0161 10:20).
+cronista: richiesta 1 (dividi) fatta: La partita 1 di Banco è divisa: dall'evento 6 in poi è la partita 2 (1 evento, 0 passi e 0 traguardi).
+cronista: richiesta 1 (unisci) fatta: La partita 1 di Primo è unita alla partita 2 di Secondo: 5 eventi, 0 passi e 1 traguardo.
+cronista: /data/claude/ultima6/mappa/cronista.py
+sito:     /data/claude/ultima6/mappa/web
+copie:    /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f63/sito/banco_cronista_nss8svus
+
+storiche  catalogo_e_gia_compiuto        OK  (13 controlli, 0.1 s)
+storiche  traguardo_mai_valutato         OK  (4 controlli, 0.1 s)
+storiche  oggetti_insieme                OK  (3 controlli, 0.0 s)
+storiche  partite_unite                  OK  (8 controlli, 0.1 s)
+storiche  partita_divisa                 OK  (6 controlli, 1.2 s)
+storiche  giro_leggero                   OK  (3 controlli, 0.1 s)
+storiche  rami_del_registro              OK  (6 controlli, 0.0 s)
+storiche  riga_di_comando                OK  (5 controlli, 0.5 s)
+F6.1      passi_che_chiedono_posseduti   OK  (4 controlli, 0.0 s)
+F6.1      rune_in_momenti_diversi        OK  (8 controlli, 0.0 s)
+F6.1      partita_di_prima               OK  (7 controlli, 0.0 s)
+F6.1      rune_nel_dos                   OK  (3 controlli, 0.0 s)
+F6.1      rune_riportate_fra_due_salvataggi OK  (10 controlli, 0.0 s)
+F6.1      runa_onore_senza_salvataggio   OK  (11 controlli, 0.0 s)
+F6.1      rune_nelle_partite_unite       OK  (3 controlli, 0.0 s)
+F6.1      rune_dopo_la_divisione         OK  (3 controlli, 0.0 s)
+F6.1      il_silenzio_di_matt            OK  (12 controlli, 0.1 s)
+F6.1      le_rune_restituite             OK  (8 controlli, 0.0 s)
+F6.1      dati_del_catalogo              OK  (34 controlli, 0.0 s)
+F6.1      dati_degli_indizi              OK  (101 controlli, 0.0 s)
+F6.1      bit_accesi_dai_listati         OK  (26 controlli, 0.1 s)
+F6.1      fonti_che_esistono             OK  (119 controlli, 0.0 s)
+F6.2      reazione_una_volta             OK  (5 controlli, 0.0 s)
+F6.2      reazione_nel_dos               OK  (2 controlli, 0.0 s)
+F6.2      reazioni_senza_riga            OK  (6 controlli, 0.0 s)
+F6.2      karma_che_si_riaccende         OK  (5 controlli, 0.0 s)
+F6.2      anya_permesso_o_bugia          OK  (4 controlli, 0.1 s)
+F6.2      traguardi_delle_reazioni       OK  (6 controlli, 0.0 s)
+F6.2      reazioni_divise_e_unite        OK  (6 controlli, 1.2 s)
+F6.2      reazione_nel_diario_in_gioco   OK  (2 controlli, 0.0 s)
+F6.2      sito_senza_reazioni            OK  (3 controlli, 0.0 s)
+F6.2      dati_delle_reazioni            NON TORNA  (159 controlli, 0.0 s)
+    NO  R01: mod/converse/A005_Lord_British.u6s:118 e' il SETF del bit: 'TEXT "\\"All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten.\\"*\\n\\n"' (atteso 'SETF d3:235 EVAL d3:1 EVAL')
+    NO  R02: mod/converse/A005_Lord_British.u6s:124 e' il SETF del bit: 'TEXT "\\"I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe.\\"*\\n\\n"' (atteso 'SETF d3:235 EVAL d3:2 EVAL')
+    NO  R03: mod/converse/A005_Lord_British.u6s:129 e' il SETF del bit: 'TEXT "\\"Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt.\\"*\\n\\n"' (atteso 'SETF d3:235 EVAL d3:3 EVAL')
+    NO  R03: il CLEARF citato
+F6.2      dati_dei_traguardi_e_dell_indizio NON TORNA  (37 controlli, 0.8 s)
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 5/1 ([('mod/converse/A005_Lord_British.u6s', 119)])
+    NO  sulla_bocca_di_tutti: la fonte cita il SETF 5/2 ([('mod/converse/A005_Lord_British.u6s', 125)])
+    NO  le_malelingue: la fonte cita il SETF 5/3 ([('mod/converse/A005_Lord_British.u6s', 130)])
+    NO  otto_rune: la fonte cita l'IF di R01
+F6.2      album_senza_i_bit_delle_reazioni OK  (22 controlli, 0.3 s)
+F6.3      dati_delle_reazioni_r2_r3      NON TORNA  (1 controlli, 0.0 s)
+    NO  0 reazioni dei lotti R2 e R3 in reazioni.json
+F6.3      dati_dei_traguardi_r2_r3       NON TORNA  (1 controlli, 0.0 s)
+    NO  reazioni R2 e R3 in reazioni.json
+F6.3      skara_brae_ricorda_dal_vivo    NON TORNA  (1 controlli, 0.0 s)
+    NO  il lotto R2 e il traguardo
+F6.3      compagni_e_karma               NON TORNA  (1 controlli, 0.0 s)
+    NO  R24 e R27 in reazioni.json
+F6.3      r2_r3_dopo_un_caricamento      NON TORNA  (1 controlli, 0.0 s)
+    NO  R18 e R24 in reazioni.json
+F6.3      dati_allineati_ai_listati      NON TORNA  (7 controlli, 0.4 s)
+    NO  dati_f62.py: reazioni.json gia' cosi'
+    NO  dati_f62.py: catalogo.json gia' cosi'
+    NO  dati_f62.py: indizi.json gia' cosi'
+
+storiche  8 prove su 8, 48 controlli su 48
+F6.1      14 prove su 14, 349 controlli su 349
+F6.2      10 prove su 12, 249 controlli su 257
+F6.3      0 prove su 6, 4 controlli su 12

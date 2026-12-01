@@ -1,0 +1,14 @@
+Le due prove F6.5 che non tornano nel banco del cronista (14/10/2026, 14:47): che cosa cambierebbe righe_motori_f65.py
+in mappa/manuale/motori.json (senza scrivere), con mod/converse di oggi e senza il B022_Fentrissa.u6s nuovo di mod/.
+== mod: SCRATCH/mod_senza_b022
+  consegne-borsa _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:690'], nuove ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:704']
+  qualita-oggetti _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1639-1656'], nuove ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1653-1670']
+  resurrezione _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:744'], nuove ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:758']
+== mod: /data/claude/ultima6/mod/converse
+  consegne-borsa _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:690'], nuove ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:704']
+  qualita-oggetti _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1639-1656', 'src/converse/B022_Fentrissa.u6s:153'], nuove ['mod/converse/B022_Fentrissa.u6s:165', 'scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1653-1670']
+  resurrezione _fonte: tolte ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:744'], nuove ['scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:758']
+
+Cioe': le righe di scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp spostate di 14 (il lavoro sul motore della F6.8,
+file toccato alle 14:22) e il listato nuovo mod/converse/B022_Fentrissa.u6s (14:13, la colletta di Fentrissa). Nessuno dei file di
+questo lavoro c'entra; righe_motori_f65.py --scrivi e righe_motori_f67.py --scrivi li lancia chi chiude.

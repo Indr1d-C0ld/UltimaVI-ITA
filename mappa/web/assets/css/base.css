@@ -1,0 +1,774 @@
+/* =================================================================================================================
+   Britannia: il sistema grafico comune (F5.1). Il portale e' lo schermo del gioco allargato: fuori il nero del
+   monitor VGA, dentro la pergamena chiusa dalla cornice di fiamme, sopra il titolo sul nero (PROGETTO_F5.md 5.1).
+
+   Regole, per chi scrive i fogli delle pagine (la guida intera e' in mappa/studio/COMPONENTI.md):
+   - solo colori della tavolozza del gioco (assets/u6/tavolozza.json), con l'indice accanto: i token --cXX qui sotto
+     o i ruoli (--carta, --inchiostro...), mai un colore inventato; niente sfumature, i "gradienti" sono gradini;
+   - pixel interi: un pixel di gioco e' var(--px) (di serie 2 px); le immagini si ingrandiscono solo di fattori
+     interi con image-rendering: pixelated; i caratteri del gioco solo a 8, 16 o 24 volte il pixel di gioco, e a
+     partire da un pixel intero dello schermo: niente centrature del browser con avanzi dispari (margin: auto,
+     align-items: center, space-around, fr), margini arrotondati a --px e misure fuori griglia a --pixel-schermo;
+   - la luce viene da nord-est: chiaro in alto e a destra, scuro a sinistra e in basso, ombra verso sud-ovest;
+   - tre voci: U6 Pergamena per l'interfaccia (comandi, numeri, date, righe di cronaca), U6 Narrativa per titoli ed
+     etichette, U6 Lettura per ogni testo di piu' di due righe; U6 Rune per cartelli e iscrizioni;
+   - le icone sono tessere del gioco (.tessera), mai simboli Unicode o emoji;
+   - movimento poco e come nel gioco, spento con prefers-reduced-motion.
+
+   Tutto il foglio sta nel livello "base": qualunque regola dei fogli di pagina (e di Leaflet) lo vince, a
+   prescindere dalla specificita'. Solo @font-face e' fuori dal livello.
+   ================================================================================================================= */
+
+@font-face { font-family: "U6 Pergamena"; src: url(../u6/font/u6-pergamena.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "U6 Narrativa"; src: url(../u6/font/u6-narrativa.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "U6 Rune"; src: url(../u6/font/u6-rune.woff2) format("woff2"); font-display: swap; }
+/* URW Bookman (Light e Demi), licenza in assets/u6/font/LICENZA-URW-Bookman.txt */
+@font-face { font-family: "U6 Lettura"; src: url(../u6/font/lettura.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "U6 Lettura"; src: url(../u6/font/lettura-corsivo.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "U6 Lettura"; src: url(../u6/font/lettura-nero.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "U6 Lettura"; src: url(../u6/font/lettura-nero-corsivo.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+@layer base {
+
+/* ---------------------------------------------------------------------------------------------------------------
+   1. Token
+   --------------------------------------------------------------------------------------------------------------- */
+:root {
+  /* la tavolozza del gioco (ul6/U6PAL come in assets/u6/tavolozza.json): il nome dice l'indice */
+  --c00: #000000; --c01: #0000aa; --c02: #00aa00; --c03: #00aaaa; --c04: #aa0000; --c05: #aa00aa; --c06: #aa5500;
+  --c07: #aaaaaa; --c08: #555555; --c09: #5555ff; --c0a: #55ff55; --c0b: #55ffff; --c0c: #ff5555; --c0d: #ff55ff;
+  --c0e: #ffff55; --c0f: #ffffff;
+  --c13: #cbcbcb; --c14: #bababa; --c16: #9a9a9a; --c17: #868686; --c19: #656565; --c1b: #454545;
+  --c27: #df0000;
+  --c2d: #690000;
+  /* la pergamena e la rampa della fiamma della cornice, 32-3e */
+  --c31: #fff7c3;
+  --c32: #ffef86; --c33: #ffe749; --c34: #ffdf38; --c35: #ffd324; --c36: #ffcb14; --c37: #ffba00; --c38: #eb9200;
+  --c39: #d37100; --c3a: #be5500; --c3b: #aa3c00; --c3c: #962800; --c3d: #7d1800; --c3e: #690800;
+  /* il salmone dei pulsanti e l'inchiostro dei messaggi */
+  --c40: #eb925d; --c44: #b6381c; --c45: #aa2414; --c47: #920000; --c48: #820000; --c49: #6d0000;
+  --c6b: #049e00; --c6d: #047100;
+  --c77: #0071ff;
+  /* bruni: 80 la luce del salmone, 8f il fondo "a lume di candela" */
+  --c80: #ffcb7d; --c82: #ebaa69; --c83: #df9e61; --c8a: #82552c; --c8b: #6d4d24; --c8c: #5d411c; --c8d: #493818;
+  --c8e: #382c10; --c8f: #28200c;
+  --c98: #e300e7;
+  /* fuoco (e0-e7) e magia "BluGlo" (e8-ef): il motore li fa ruotare */
+  --ce0: #ff0000; --ce1: #ff1c00; --ce2: #ff4100; --ce3: #ff6100; --ce4: #ff7d00; --ce5: #ff9a00; --ce6: #ffbe00; --ce7: #ffdf00;
+  --ce8: #0010ff; --ce9: #1028ff; --cea: #1c45ff; --ceb: #2c5dff; --cec: #3875ff; --ced: #4586ff; --cee: #559aff; --cef: #61aaff;
+
+  /* i ruoli, che il tema "a lume di candela" ridefinisce (contrasti in PROGETTO_F5.md 5.3) */
+  --carta: var(--c31);              /* 31 il fondo dello schermo del gioco */
+  --carta-2: var(--c32);            /* 32 campi, righe evidenziate */
+  --inchiostro: var(--c48);         /* 48 testo, 9,92:1 */
+  --inchiostro-scena: var(--c3e);   /* 3e titoli, 11,83:1 */
+  --spento: var(--c19);             /* 19 testo secondario, 5,37:1 */
+  --parola-chiave: var(--c04);      /* 04 collegamenti e parole chiave, 7,14:1 (il 0c del gioco fa 2,89) */
+  --filo: var(--c39);               /* 39 bordi e righe, 3,15:1 */
+  --orlo: var(--c3d);               /* 3d contorno di barre e sigilli, 9,66:1 */
+  --linea-campo: var(--c3e);        /* 3e la riga sotto i campi */
+  --fuoco: var(--c09);              /* 09 fuoco da tastiera e voce scelta, 4,68:1 */
+  --vuoto-barra: var(--c32);        /* 32 la parte vuota delle barre */
+  /* i sei colori delle note e dei disegni (U6.COLORI_NOTE): almeno 3:1 sulla pergamena e a lume di candela */
+  --nota-oro: var(--c39); --nota-rosso: var(--c27); --nota-verde: var(--c6b); --nota-blu: var(--c77);
+  --nota-viola: var(--c98); --nota-bianco: var(--c17);
+
+  /* caratteri */
+  --f-pergamena: "U6 Pergamena", "Courier New", monospace;
+  --f-narrativa: "U6 Narrativa", "U6 Lettura", Georgia, serif;
+  --f-rune: "U6 Rune", "U6 Pergamena", monospace;
+  --f-lettura: "U6 Lettura", "URW Bookman", "Bookman Old Style", Georgia, serif;
+  --f-messaggi: var(--f-pergamena);   /* "testo leggibile" la porta sulla lettura */
+  --interlinea-messaggi: 1.25;
+
+  /* misure: un pixel di gioco e' --px (lo cambia la preferenza "scala dei pixel", su <html>). comune.js scrive anche
+     --pixel-schermo, un pixel dello schermo in px CSS (1/devicePixelRatio). Con la scala automatica --px ne e' un
+     numero intero; le misure che non sono multipli di --px (la lettura in rem, il logo, la fascia, le mezze misure)
+     si arrotondano a --pixel-schermo, perche' quel che viene dopo parta da un pixel intero dello schermo */
+  --pixel-schermo: 1px;
+  --px: 2px;
+  --tessera: calc(16 * var(--px));
+  --corpo: calc(8 * var(--px));           /* i caratteri del gioco: 8, 16 o 24 volte il pixel di gioco */
+  --corpo-2: calc(16 * var(--px));
+  --corpo-3: calc(24 * var(--px));
+  --interlinea: calc(10 * var(--px));     /* 1,25 em del corpo 8: la riga intera del font, accenti e discese */
+  --corpo-lettura: 1.0625rem;             /* 17 px, interlinea 28 (5.3) */
+  --interlinea-lettura: round(1.75rem, var(--pixel-schermo));   /* 28 px: a densita' 2,625 sarebbero 73,5 pixel */
+  /* la scala della mezza tessera in linea col testo (.tessera.mezza): la scrive comune.js perche' un pixel della
+     tessera sia il pixel intero dello schermo piu' vicino a 1 px CSS, cioe' circa 16 px come il testo di lettura
+     accanto, a ogni scala (con --px 2 e' .5) */
+  --s-mezza: .5;
+  --largo-pagina: 1100px;                 /* la colonna del contenuto (.pagina-interna) */
+
+  /* la testata e lo schermo; --alto-barra e' la barra fissa in basso del telefono: va sommata a tutto cio' che e'
+     ancorato in basso (e --basso-cornice, la cornice sotto, dove c'e') */
+  --px-cornice: var(--px);
+  --cornice: calc(16 * var(--px-cornice));
+  --alto-fascia: round(60px, var(--pixel-schermo));
+  --alto-comandi: calc(48 * var(--px));
+  --alto-testata: calc(var(--alto-fascia) + var(--cornice) + var(--alto-comandi));
+  --basso-cornice: var(--cornice);
+  --alto-barra: 0px;
+  --z-testata: 1000;
+}
+
+/* "a lume di candela" (D13): fondo 8f e testo pergamena, 14,86:1 */
+:root[data-tema="candela"] {
+  --carta: var(--c8f);              /* 8f */
+  --carta-2: var(--c8e);            /* 8e campi, 12,59:1 col testo */
+  --inchiostro: var(--c31);         /* 31 */
+  --inchiostro-scena: var(--c36);   /* 36 l'oro, qui si puo': 10,60:1 */
+  --spento: var(--c82);             /* 82, 8,05:1 */
+  --parola-chiave: var(--c0c);      /* 0c, il rosso del gioco: 5,13:1 */
+  --filo: var(--c39);               /* 39, 4,71:1 */
+  --orlo: var(--c3a);               /* 3a, 3,45:1 */
+  --linea-campo: var(--c39);
+  --fuoco: var(--c09);              /* 09, 3,17:1: basta per un segno che non e' testo */
+  --vuoto-barra: var(--c8e);
+}
+
+:root[data-leggibile] { --f-messaggi: var(--f-lettura); --interlinea-messaggi: 1.5; }
+
+/* testata compatta (la Mappa): niente fascia, niente cornice intorno, un orlo di fiamma sotto la barra */
+:root.testata-compatta {
+  --alto-fascia: 0px;
+  --alto-comandi: calc(26 * var(--px));
+  --alto-testata: calc(var(--alto-comandi) + 8 * var(--px-cornice));
+  --basso-cornice: 0px;
+  --cornice: 0px;
+}
+:root.testata-piena.senza-etichette { --alto-comandi: calc(38 * var(--px)); }
+
+/* schermi bassi (telefono in orizzontale): via la fascia e le etichette */
+@media (max-height: 560px) and (min-width: 701px) {
+  :root.testata-piena { --alto-fascia: 0px; --alto-comandi: calc(38 * var(--px)); }
+}
+
+/* telefono: la cornice a meta' pixel (16 px), la riga di data e il cielo in alto, le sezioni nella barra in basso.
+   Il mezzo pixel si arrotonda al pixel intero dello schermo (con --px di 5 pixel dello schermo, a densita' 2,625,
+   sarebbe 2,5), almeno uno */
+@media (max-width: 700px) {
+  :root { --px-cornice: max(var(--pixel-schermo), round(calc(var(--px) / 2), var(--pixel-schermo)));
+    --alto-comandi: calc(14 * var(--px)); --alto-barra: calc(28 * var(--px) + env(safe-area-inset-bottom, 0px)); }
+  :root.testata-compatta { --alto-comandi: calc(26 * var(--px)); }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   2. Fondamenta
+   --------------------------------------------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scrollbar-color: var(--filo) var(--carta-2);
+  cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, default; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--c00); color: var(--inchiostro);
+  font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: var(--interlinea-lettura); }
+a, button, summary, label, select, [role="button"], [role="tab"] { cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, pointer; }
+input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"],
+input[type="password"], textarea { cursor: text; }
+
+/* una parola piu' lunga della riga (alla scala 3x sul telefono) va a capo invece di uscire dalla pagina */
+h1, h2, h3, h4 { font-family: var(--f-narrativa); font-weight: normal; color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+h1 { font-size: var(--corpo-2); line-height: calc(20 * var(--px)); margin: calc(4 * var(--px)) 0 calc(6 * var(--px)); }
+h2 { font-size: var(--corpo); line-height: var(--interlinea); margin: calc(10 * var(--px)) 0 calc(4 * var(--px));
+  padding-bottom: var(--px); background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+h3, h4 { font-size: var(--corpo); line-height: var(--interlinea); margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+h3 { color: var(--inchiostro); }
+p { margin: 0 0 calc(4 * var(--px)); }
+small { font-size: .875em; }
+a { color: var(--parola-chiave); text-decoration: underline; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+strong, b { font-weight: 700; }
+/* il codice prende la voce del testo intorno: in Lettura (i suoi avanzamenti frazionari lo farebbero partire a una x
+   frazionaria, e il font a 8 pixel sfumerebbe), in Pergamena nelle tabelle e nelle righe del gioco; lo distingue il
+   fondo 32. Una riga di codice a se' in Pergamena: <code class="pergamena"> in un blocco suo */
+code, kbd { font-family: inherit; font-size: inherit; background: var(--carta-2); overflow-wrap: anywhere;
+  padding: 0 var(--px); color: var(--inchiostro); }
+blockquote { margin: calc(3 * var(--px)) 0; padding: var(--px) 0 var(--px) calc(6 * var(--px)); color: var(--spento);
+  background: linear-gradient(var(--filo), var(--filo)) 0 0 / calc(2 * var(--px)) 100% no-repeat; }
+hr { border: 0; height: var(--px); background: var(--filo); margin: calc(8 * var(--px)) 0; }
+::selection { background: var(--c09); color: var(--c0f); }   /* 0f su 09, 5,09:1 */
+:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: calc(2 * var(--px)); }
+#contenuto:focus { outline: none; }   /* ci arriva il collegamento "Vai al contenuto" */
+img { max-width: 100%; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   3. Piccoli aiuti
+   --------------------------------------------------------------------------------------------------------------- */
+/* solo per i lettori di schermo */
+.nascosto, .solo-lettori { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.salta { position: fixed; z-index: 3000; left: 8px; top: 8px; padding: calc(2 * var(--px)) calc(6 * var(--px));
+  background: var(--c31); color: var(--c48); font: var(--corpo)/var(--interlinea) var(--f-pergamena);
+  transform: translateY(-200%); }
+.salta:focus { transform: none; }
+
+.pergamena { font-family: var(--f-pergamena); font-size: var(--corpo); line-height: var(--interlinea); }
+.narrativa { font-family: var(--f-narrativa); font-size: var(--corpo); line-height: var(--interlinea); }
+.lettura { font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: var(--interlinea-lettura); }
+.messaggi { font-family: var(--f-messaggi); font-size: var(--corpo); line-height: var(--interlinea-messaggi); }
+.testo-rune { font-family: var(--f-rune); font-size: var(--corpo); line-height: var(--interlinea); letter-spacing: 0;
+  text-transform: none; font-variant: normal; }
+.testo-rune.grande { font-size: var(--corpo-2); line-height: calc(20 * var(--px)); }
+.parola-chiave { color: var(--parola-chiave); }
+.spento { color: var(--spento); }
+.numero { font-family: var(--f-pergamena); font-size: var(--corpo); line-height: var(--interlinea); font-variant-numeric: tabular-nums; }
+.cifra-grande { font-family: var(--f-narrativa); font-size: var(--corpo-3); line-height: calc(30 * var(--px));
+  color: var(--inchiostro-scena); }
+.nota-grigia { color: var(--spento); font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.vuoto { color: var(--spento); font-style: italic; }
+.errore-modulo { color: var(--parola-chiave); margin: calc(4 * var(--px)) 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   4. Lo schermo: fascia nera, testata con la barra dei comandi, cornice di fiamme, pagina
+   --------------------------------------------------------------------------------------------------------------- */
+.testata { position: fixed; z-index: var(--z-testata); top: 0; left: 0; right: 0; height: var(--alto-testata); }
+.fascia { height: var(--alto-fascia); background: var(--c00); display: flex; align-items: center; gap: calc(8 * var(--px));
+  padding: 0 calc(var(--cornice) + 4 * var(--px)); overflow: hidden; }
+.fascia .logo { display: block; flex: none; line-height: 0; }
+/* il logo a 1x: l'unica eccezione dichiarata alla regola dei pixel interi (PROGETTO_F5.md 5.1) */
+.fascia .logo img { display: block; width: 283px; height: 52px; image-rendering: pixelated;
+  width: round(283px, var(--pixel-schermo)); height: round(52px, var(--pixel-schermo)); }   /* il motto dopo, a x intera */
+/* il motto a meta' della fascia, ma arrotondato al pixel dello schermo: centrato dal browser (align-items) cadrebbe a
+   mezzo pixel quando l'avanzo e' dispari (densita' 1,25: 75 - 60 pixel dello schermo). Con il padding e non col
+   margine, che un foglio di pagina potrebbe cambiare */
+.motto { margin: 0; align-self: flex-start;
+  padding-top: max(0px, round(down, calc((var(--alto-fascia) - 20 * var(--px)) / 2), var(--pixel-schermo)));
+  color: var(--c31); font: var(--corpo)/var(--interlinea) var(--f-narrativa); white-space: nowrap; }
+.motto small { display: block; color: var(--c14); font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+/* il motto che non entra accanto al logo (con la scala 3x fra 701 e 880 px circa) va via: la fascia lo taglierebbe.
+   La classe la mette U6.adattaTestata misurando la fascia */
+:root.senza-motto .motto { display: none; }
+
+/* la cornice di fiamme (assets/u6/cornice.png, cornici.json): 297x191, parita' dispari su entrambi gli assi, quindi
+   larghezza e altezza come numero dispari di pixel della cornice; ancorata in basso a sinistra, il resto e' nero */
+.schermo { position: fixed; z-index: 0; left: 0; bottom: 0;
+  width: calc(var(--px-cornice) + round(down, 100% - var(--px-cornice), 2 * var(--px-cornice)));
+  height: calc(var(--px-cornice) + round(down, 100vh - var(--alto-fascia) - var(--px-cornice), 2 * var(--px-cornice)));
+  height: calc(var(--px-cornice) + round(down, 100dvh - var(--alto-fascia) - var(--px-cornice), 2 * var(--px-cornice)));
+  border-style: solid; border-color: transparent; border-width: var(--cornice);
+  border-image: var(--img-cornice, url(../u6/cornice.png)) 16 / var(--cornice) repeat;
+  background: var(--carta); image-rendering: pixelated; }
+
+/* la pagina scorre dentro la cornice */
+.pagina { position: fixed; z-index: 1; top: var(--alto-testata); left: var(--cornice); right: var(--cornice);
+  bottom: calc(var(--basso-cornice) + var(--alto-barra)); overflow: auto; overscroll-behavior: contain; }
+/* centrata con un margine arrotondato al pixel di gioco: con "auto" l'avanzo dispari (1287 px con la barra di
+   scorrimento, o 1504 pixel dello schermo a densita' 1,25) darebbe un margine di mezzo pixel e il testo del gioco
+   sfumerebbe. Una pagina piu' larga cambia --largo-pagina */
+.pagina-interna { max-width: var(--largo-pagina); margin: 0 auto;
+  margin-left: max(0px, round(down, calc((100% - var(--largo-pagina)) / 2), var(--px)));
+  padding: calc(2 * var(--px)) calc(8 * var(--px)) calc(20 * var(--px)); }
+.pagina h1 { margin-top: calc(2 * var(--px)); }
+
+/* la barra dei comandi: riga di data sopra i pulsanti, come nel gioco, e il cielo a destra */
+.barra-comandi { position: relative; height: var(--alto-comandi); margin: var(--cornice) var(--cornice) 0;
+  padding: 0 calc(6 * var(--px)); display: grid; column-gap: calc(8 * var(--px)); row-gap: calc(2 * var(--px));
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: var(--interlinea) auto;
+  grid-template-areas: "prima data dopo cielo pref" "prima nav dopo cielo pref";
+  align-items: start; white-space: nowrap; }
+.testata-prima { grid-area: prima; display: flex; align-items: center; gap: calc(4 * var(--px)); align-self: center; }
+.testata-dopo { grid-area: dopo; display: flex; align-items: center; gap: calc(6 * var(--px)); min-width: 0; align-self: center; }
+.riga-data { grid-area: data; margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); white-space: pre;
+  color: var(--inchiostro); }
+.riga-data.spento { color: var(--spento); }
+.sezioni { grid-area: nav; display: flex; align-items: flex-start; gap: calc(12 * var(--px)); }
+.cielo { grid-area: cielo; display: block; width: calc(144 * var(--px)); height: calc(20 * var(--px));
+  image-rendering: pixelated; align-self: center; }
+.comando-preferenze { grid-area: pref; }
+.gruppo { display: flex; align-items: flex-start; gap: calc(6 * var(--px)); margin: 0; padding: 0; list-style: none; }
+/* le voci sono flex e non blocchi: il pulsante in una riga di testo prenderebbe l'altezza della riga di lettura, e
+   centrato nella barra compatta cadrebbe a mezzo pixel */
+.gruppo > li { display: flex; margin: 0; }
+
+/* testata compatta: tutto su una riga, un orlo di fiamma sotto (le ultime 8 righe della cornice) */
+:root.testata-compatta .testata { background: var(--carta); border-bottom: calc(8 * var(--px-cornice)) solid transparent;
+  border-image: var(--img-cornice, url(../u6/cornice.png)) 0 16 8 16 / 0 0 calc(8 * var(--px-cornice)) 0 repeat; image-rendering: pixelated; }
+:root.testata-compatta .barra-comandi { margin: 0; height: var(--alto-comandi); column-gap: calc(4 * var(--px));
+  grid-template-columns: auto auto minmax(min(440px, 30%), 1fr) auto auto auto; grid-template-rows: 100%;
+  grid-template-areas: "prima nav dopo data cielo pref"; align-items: center; padding-top: var(--px); }
+:root.testata-compatta .sezioni { gap: calc(6 * var(--px)); }
+:root.testata-compatta .barra-comandi .gruppo { gap: calc(2 * var(--px)); }
+:root.testata-compatta .sezioni, :root.testata-compatta .comando-preferenze { align-self: center; }
+/* la riga di data e il cielo in alto con un margine arrotondato al pixel di gioco: centrati, con un avanzo dispari,
+   cadrebbero a mezzo pixel (7,5 e 2,5) */
+:root.testata-compatta :is(.riga-data, .cielo) { align-self: start;
+  margin-top: max(0px, round(down, calc((var(--alto-comandi) - var(--px) - var(--alto-voce)) / 2), var(--px))); }
+:root.testata-compatta .riga-data { --alto-voce: var(--interlinea); }
+:root.testata-compatta .cielo { --alto-voce: calc(20 * var(--px)); }
+
+/* quando non c'e' posto (U6.adattaTestata): prima il cielo, poi l'etichetta delle preferenze, poi quelle delle
+   sezioni, poi gli stacchi (barra-stretta, qui sotto), poi la data */
+:root.senza-cielo .cielo, :root.senza-data .riga-data { display: none; }
+:root.testata-compatta .comando .etichetta, :root.senza-etichette .barra-comandi .comando .etichetta,
+:root.senza-etichetta-preferenze .comando-preferenze .etichetta {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+/* e se ancora non entra (con la scala 3x e le sette sezioni di oggi, fra 701 e 860 px circa), prima di togliere la
+   data si stringono gli stacchi: fra le colonne della barra (restano anche intorno a quelle vuote), fra i gruppi e
+   fra i pulsanti, come nella testata compatta */
+:root.barra-stretta .barra-comandi { column-gap: calc(2 * var(--px)); }
+:root.barra-stretta .barra-comandi .sezioni { gap: calc(4 * var(--px)); }
+:root.barra-stretta .barra-comandi .gruppo { gap: calc(2 * var(--px)); }
+@media (max-height: 560px) and (min-width: 701px) {
+  :root.testata-piena .fascia { display: none; }
+  :root.testata-piena .barra-comandi .comando .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   5. Pulsanti del gioco: 20x20 pixel di gioco, faccia, luce in alto e a destra, buio a sinistra e in basso, ombra
+      fuori verso sud-ovest (come le tessere 384-415, lette pixel per pixel); la tessera dentro a 1:1
+   --------------------------------------------------------------------------------------------------------------- */
+.pulsante { --faccia: var(--c40); --luce: var(--c80); --buio: var(--c47); --ombra: var(--c06);   /* salmone 40 80 47 */
+  position: relative; display: inline-block; flex: none; vertical-align: middle;
+  width: calc(20 * var(--px)); height: calc(20 * var(--px)); margin: 0 0 var(--px) var(--px); padding: 0; border: 0;
+  background:
+    linear-gradient(var(--luce), var(--luce)) calc(18 * var(--px)) var(--px) / var(--px) var(--px) no-repeat,  /* angolo chiaro */
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / var(--px) calc(19 * var(--px)) no-repeat,           /* destra */
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / calc(19 * var(--px)) var(--px) no-repeat,           /* alto */
+    linear-gradient(var(--buio), var(--buio)) 0 100% / var(--px) calc(19 * var(--px)) no-repeat,           /* sinistra */
+    linear-gradient(var(--buio), var(--buio)) 0 100% / calc(19 * var(--px)) var(--px) no-repeat,           /* basso */
+    var(--faccia);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--ombra); }
+.pulsante[data-famiglia="magenta"] { --faccia: var(--c0d); --luce: var(--c0f); --buio: var(--c05); }   /* 0d 0f 05 */
+.pulsante[data-famiglia="blu"] { --faccia: var(--c09); --luce: var(--c0b); --buio: var(--c01); }       /* 09 0b 01 */
+.pulsante[data-famiglia="rosso"] { --faccia: var(--c04); --luce: var(--c0c); --buio: var(--c00); }     /* 04 0c 00 */
+.pulsante[data-famiglia="grigio"] { --faccia: var(--c07); --luce: var(--c0f); --buio: var(--c08); }    /* 07 0f 08 */
+.pulsante > .tessera { position: absolute; left: calc(2 * var(--px)); top: calc(2 * var(--px)); }
+/* le tessere che nel gioco sono gia' pulsanti (384-415): solo la faccia, senza il loro smusso, cioe' i 12x13 pixel
+   da (2, 1). Si ritaglia spostando lo sfondo e non con clip-path, che a una posizione frazionaria sfuma i bordi */
+.pulsante > .tessera.gia-pulsante { left: calc(4 * var(--px)); top: calc(3 * var(--px));
+  width: calc(12 * var(--pt)); height: calc(13 * var(--pt));
+  background-position: calc((var(--x, 0) + 2) * var(--pt) * -1) calc((var(--y, 0) + 1) * var(--pt) * -1); }
+/* sopra: la faccia prende il colore della luce; premuto: si sposta di un pixel verso l'ombra e la copre */
+:where(a, button):hover > .pulsante, button.pulsante:hover { --faccia: var(--luce); }
+:where(a, button):active > .pulsante, button.pulsante:active, .pulsante.premuto {
+  transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+
+/* la voce della barra dei comandi: il pulsante e sotto l'etichetta; la scelta ha la riga blu 09 sotto il pulsante
+   (command_bar.cpp:419-420) */
+.comando { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 0;
+  border: 0; background: none; box-shadow: none; text-shadow: none; color: var(--inchiostro); text-decoration: none;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+/* il pulsante centrato sopra l'etichetta a un numero intero di pixel di gioco: align-items: center, con un avanzo
+   dispari, lo metterebbe a mezzo pixel (e con --px di 3 o 5 pixel dello schermo la tessera sfumerebbe). Il minimo,
+   un pixel, lascia posto all'ombra a sinistra */
+.comando > .pulsante { margin: 0 0 calc(3 * var(--px)) max(var(--px), round(down, calc((100% - 20 * var(--px)) / 2), var(--px))); }
+.comando .etichetta { display: block; align-self: center; white-space: nowrap; padding-top: var(--px); }
+/* in riga: il pulsante e accanto l'etichetta (il rotolo "altro", il Quaderno); l'etichetta alla meta' della faccia,
+   5 pixel sotto il suo bordo (centrata con align-items cadrebbe a 5,5) */
+.comando.in-riga, .altro .comando { flex-direction: row; gap: calc(4 * var(--px)); align-items: flex-start; }
+:is(.comando.in-riga, .altro .comando) > .pulsante { margin: 0 0 var(--px) var(--px); }
+:is(.comando.in-riga, .altro .comando) .etichetta { align-self: flex-start; padding: 0; margin-top: calc(5 * var(--px)); }
+.comando[aria-current="page"] > .pulsante::after, .comando[data-scelto] > .pulsante::after {
+  content: ""; position: absolute; left: 0; top: calc(22 * var(--px)); width: calc(20 * var(--px)); height: var(--px);
+  background: var(--c09); }
+:where(a, button):active > .pulsante::after { top: calc(21 * var(--px)); left: var(--px); }
+.comando:hover .etichetta { color: var(--parola-chiave); }
+.comando:focus-visible { outline-offset: var(--px); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   6. Telefono: barra fissa in basso con quattro sezioni piu' "altro" (freccia magenta 388), che apre un rotolo
+   --------------------------------------------------------------------------------------------------------------- */
+.barra-telefono { display: none; }
+@media (max-width: 700px) {
+  .fascia { padding: 0 calc(var(--cornice) + 2 * var(--px)); }
+  .motto { display: none; }
+  .barra-comandi, :root.testata-compatta .barra-comandi { padding: 0 calc(4 * var(--px)); column-gap: calc(4 * var(--px)); }
+  :root.testata-piena .barra-comandi { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 100%;
+    grid-template-areas: "data dopo cielo"; align-items: center; }
+  :root.testata-compatta .barra-comandi { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "prima dopo"; }
+  .barra-comandi .sezioni, .barra-comandi .comando-preferenze { display: none; }
+  :root.testata-compatta .riga-data, :root.testata-compatta .cielo { display: none; }
+  /* il cielo sul telefono sta a pixel di cornice (1x, come il logo): a 2x non entra accanto alla data */
+  .cielo { width: calc(144 * var(--px-cornice)); height: calc(20 * var(--px-cornice)); }
+
+  .barra-telefono { display: block; position: fixed; z-index: var(--z-testata); left: var(--cornice); right: var(--cornice);
+    bottom: var(--basso-cornice); height: var(--alto-barra); padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--carta) linear-gradient(var(--filo), var(--filo)) 0 0 / 100% var(--px) no-repeat; }
+  /* le voci (--voci, lo scrive comune.php) in colonne di un numero intero di pixel di gioco, il gruppo centrato con un
+     margine arrotondato e ogni pulsante centrato nella sua colonna allo stesso modo: space-around le metteva a
+     frazioni di pixel, e le tessere sfumavano */
+  .barra-telefono > .gruppo { --voce: round(down, calc(100% / var(--voci, 5)), var(--px)); justify-content: flex-start; gap: 0;
+    padding: calc(4 * var(--px)) 0 0 max(0px, round(down, calc((100% - var(--voci, 5) * var(--voce)) / 2), var(--px))); }
+  .barra-telefono > .gruppo > li { flex: 0 0 var(--voce); min-width: 0; }
+  .barra-telefono > .gruppo .comando { margin-left: max(0px, round(down, calc((100% - 21 * var(--px)) / 2), var(--px))); }
+  .barra-telefono > .gruppo .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Il rotolo e' largo 128 pixel di gioco, a destra sopra "altro". Con la scala 3x sul telefono non entra (375 px sono
+   125 pixel di gioco): allora e' largo quanto lo schermo meno un pixel di gioco per lato (--largo-altro, arrotondato al
+   pixel di gioco perche' la cornice accorci al piu' di un pixel), si sposta verso il bordo destro quanto serve per non
+   uscire a sinistra, e i margini dentro la cornice cedono quel che manca a 128, fino alle fette (sinistra 9, destra
+   11): le voci, «Incantesimi» e «Statistiche» comprese, entrano fino a 118 pixel di gioco, cioe' 354 px con la scala
+   3x. Ancora piu' stretto (320 px) le etichette e «Preferenze» vanno a capo invece di finire sotto il rullo */
+.rotolo.altro { --largo-altro: min(calc(128 * var(--px)), round(down, 100vw - 2 * var(--px), var(--px)));
+  --cede-altro: calc((128 * var(--px) - var(--largo-altro)) / 2);
+  position: fixed; z-index: calc(var(--z-testata) + 1);
+  right: max(var(--px), min(calc(var(--cornice) + 2 * var(--px)), 100vw - var(--px) - var(--largo-altro)));
+  bottom: calc(var(--basso-cornice) + var(--alto-barra) + 2 * var(--px)); width: var(--largo-altro);
+  padding-left: max(calc(9 * var(--px)), calc(13 * var(--px)) - round(up, var(--cede-altro), var(--px)));
+  padding-right: max(calc(11 * var(--px)), calc(14 * var(--px)) - round(down, var(--cede-altro), var(--px)));
+  max-height: calc(100dvh - var(--alto-testata) - var(--alto-barra) - var(--basso-cornice) - 8px); overflow: auto; }
+.altro .comando .etichetta, .altro .pulsanti button { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.altro .gruppo-altro { display: grid; grid-template-columns: 1fr; gap: calc(2 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.altro .gruppo-altro::before { content: attr(aria-label); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.altro .comando[aria-current="page"] > .pulsante::after { top: calc(21 * var(--px)); }
+.altro .pulsanti { margin: calc(4 * var(--px)) 0 0; justify-content: flex-start; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   7. Tessere come icone: dal foglio ridotto assets/u6/icone.png (256 px di larghezza; l'altezza cresce col catalogo,
+      quindi background-size si da' con la sola larghezza). --x e --y sono la posizione a 1x (icone.json), --s la
+      scala in pixel di gioco (1 = 16 pixel di gioco). U6.tessera() e tessera_html() li scrivono da soli.
+   --------------------------------------------------------------------------------------------------------------- */
+/* --pt e' il pixel della tessera, --s pixel di gioco; se --s non e' intero (la mezza tessera) si arrotonda al pixel
+   intero dello schermo, almeno uno: con --px di 3 pixel dello schermo mezzo pixel ne varrebbe 1,5. round(up,
+   mod(--s, 1), 1) vale 0 per una scala intera e 1 per una frazionaria: la scala intera resta s volte --px, anche
+   quando --px (una scala scelta a mano su uno schermo a densita' frazionaria) non e' un numero intero di pixel */
+.tessera { --s: 1; display: inline-block; flex: none; vertical-align: middle;
+  --pt: max(var(--pixel-schermo), calc(var(--s) * var(--px) + round(up, mod(var(--s), 1), 1) *
+    (round(calc(var(--s) * var(--px)), var(--pixel-schermo)) - var(--s) * var(--px))));
+  width: calc(16 * var(--pt)); height: calc(16 * var(--pt));
+  background: var(--img-icone, url(../u6/icone.png)) no-repeat;
+  background-size: calc(256 * var(--pt)) auto;
+  background-position: calc(var(--x, 0) * var(--pt) * -1) calc(var(--y, 0) * var(--pt) * -1);
+  image-rendering: pixelated; }
+/* in linea col testo (5.3, l'unica eccezione): 16 px circa a ogni scala; U6.tesseraHtml(n, 0.5) la da' cosi' */
+.tessera.mezza { --s: var(--s-mezza, .5); }
+.tessera.doppia { --s: 2; }
+/* ripiego chiaro: la tessera non e' nel foglio ridotto (va aggiunta in estrai_grafica.py) */
+.tessera.mancante { background: none; outline: var(--px) dashed var(--spento); outline-offset: calc(-1 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   8. Pulsanti dei moduli, costruiti come "Continue" di VELLUM1.SHP: faccia 40, luce 80 in alto e a destra con
+      l'angolo 0f, buio 47 a sinistra e in basso, ombra 39 fuori; testo in 3e (5,38:1, l'oro del gioco farebbe
+      1,57), iniziale rossa e ombra 3d come decoro. Salva e' grigio con la tessera 409, Elimina rosso.
+   --------------------------------------------------------------------------------------------------------------- */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where(.comando, .pulsante, .come-link, .tag, .sigillo)) {
+  --faccia: var(--c40); --luce: var(--c80); --lampo: var(--c0f); --buio: var(--c47); --ombra: var(--c39);
+  --scritta: var(--c3e); --ombra-scritta: var(--c3d); --iniziale: var(--c04);
+  position: relative; display: inline-block; vertical-align: middle; margin: 0 0 var(--px) var(--px);
+  padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(3 * var(--px)) calc(6 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--scritta); text-align: center;
+  text-shadow: calc(-1 * var(--px)) var(--px) 0 var(--ombra-scritta); max-width: 100%;
+  border: 0; border-radius: 0; appearance: none;
+  background:
+    linear-gradient(var(--lampo), var(--lampo)) 100% 0 / calc(2 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--lampo), var(--lampo)) 100% 0 / var(--px) calc(2 * var(--px)) no-repeat,
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--luce), var(--luce)) 0 0 / 100% var(--px) no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 var(--px) / var(--px) 100% no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 100% / calc(100% - var(--px)) var(--px) no-repeat,
+    var(--faccia);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--ombra); }
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where(.comando, .pulsante, .come-link, .tag, .sigillo))::first-letter {
+  color: var(--iniziale); }
+/* l'iniziale e' una lettera: se il testo comincia con una cifra o un simbolo ("1º cerchio") comune.js mette al
+   pulsante la classe senza-iniziale */
+.senza-iniziale::first-letter { color: inherit; }
+/* il testo centrato serve ai pulsanti piu' larghi del testo; quando il testo va a capo il pulsante prende tutta la
+   larghezza e le righe centrate cadrebbero a mezzo pixel: comune.js gli da' la classe a-capo, e va a sinistra */
+.a-capo { text-align: left; }
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where(.comando, .pulsante, .come-link, .tag, .sigillo)):hover {
+  --faccia: var(--luce); }
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where(.comando, .pulsante, .come-link, .tag, .sigillo)):active {
+  transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; --luce: var(--buio); --lampo: var(--buio); }
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where(.comando, .pulsante, .come-link, .tag, .sigillo)):disabled {
+  --faccia: var(--c14); --luce: var(--c13); --lampo: var(--c13); --buio: var(--c16); --scritta: var(--c19);
+  --ombra-scritta: transparent; --iniziale: var(--c19); box-shadow: none; transform: none;
+  cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, not-allowed; }
+/* l'azione principale del modulo: come gli altri, con l'iniziale rossa piu' viva */
+:where(button).primario { --iniziale: var(--c27); }
+/* Salva: grigio (famiglia 07 0f 08), con la faccia della tessera 409 davanti */
+:where(button).salva { --faccia: var(--c07); --luce: var(--c0f); --buio: var(--c08); --scritta: var(--c00);
+  --ombra-scritta: var(--c14); --iniziale: var(--c00); padding-left: calc(18 * var(--px)); }
+:where(button).salva::after { content: ""; position: absolute; left: calc(3 * var(--px)); top: calc(2 * var(--px));
+  width: calc(11 * var(--px)); height: calc(11 * var(--px));
+  background: var(--img-icone, url(../u6/icone.png)) no-repeat calc(-83 * var(--px)) calc(-34 * var(--px)) / calc(256 * var(--px)) auto;
+  image-rendering: pixelated; }
+:where(button).salva:hover { --faccia: var(--c13); }
+/* Elimina: rosso (famiglia di "Attacca", 04 0c 00), testo pergamena 7,14:1 */
+:where(button).pericolo { --faccia: var(--c04); --luce: var(--c0c); --lampo: var(--c0e); --buio: var(--c2d);
+  --scritta: var(--c31); --ombra-scritta: var(--c00); --iniziale: var(--c0e); }
+:where(button).pericolo:hover { --faccia: var(--c27); }
+/* un pulsante che sembra un collegamento, dentro il testo */
+.come-link { display: inline; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; text-shadow: none;
+  font: inherit; color: var(--parola-chiave); text-decoration: underline; text-underline-offset: .15em; }
+/* pulsante di sola tessera (strumenti): .pulsante su <button>, con aria-label */
+button.pulsante { font: inherit; color: inherit; text-shadow: none; }
+
+.pulsanti { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: calc(4 * var(--px)) calc(6 * var(--px));
+  margin: calc(6 * var(--px)) 0 0; }
+/* gruppi di scelta (filtri, schede): la scelta e' premuta, con la riga blu sotto come nella barra dei comandi */
+.scelte, .schede { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(5 * var(--px)); }
+:where(.scelte, .schede) > :where(button):is(.attivo, [aria-pressed="true"], [aria-selected="true"]) {
+  transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; --luce: var(--buio); --lampo: var(--buio);
+  --faccia: var(--c80); }
+:where(.scelte, .schede) > :where(button):is(.attivo, [aria-pressed="true"], [aria-selected="true"])::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-3 * var(--px)); height: var(--px); background: var(--c09); }
+.schede { gap: 0 calc(3 * var(--px)); padding-bottom: calc(4 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   9. Campi: fondo 32, riga sotto in 3e, testo nel carattere di lettura; caselle col segno del gioco
+   --------------------------------------------------------------------------------------------------------------- */
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"],
+  input[type="url"], input[type="password"], input[type="date"], input[type="time"], textarea, select) {
+  font-family: var(--f-lettura); font-size: max(16px, var(--corpo-lettura)); color: var(--inchiostro);
+  line-height: 1.5; line-height: round(up, 1.5em, var(--px));   /* 26 px e non 25,5: il campo alto un numero intero di pixel di gioco */
+  background: var(--carta-2); border: 0; border-radius: 0; margin: 0;
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--linea-campo);
+  padding: var(--px) calc(4 * var(--px)) calc(2 * var(--px)); max-width: 100%; }
+:where(input, textarea)::placeholder { color: var(--spento); opacity: 1; }
+:where(textarea) { display: block; resize: vertical; }
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"],
+  input[type="password"], textarea, select):disabled { color: var(--spento); }
+/* la freccia della tendina: tre righe di pixel (5, 3, 1) in inchiostro */
+:where(select) { appearance: none; padding-right: calc(14 * var(--px));
+  background-image:
+    linear-gradient(var(--inchiostro), var(--inchiostro)), linear-gradient(var(--inchiostro), var(--inchiostro)),
+    linear-gradient(var(--inchiostro), var(--inchiostro));
+  background-repeat: no-repeat;
+  background-size: calc(5 * var(--px)) var(--px), calc(3 * var(--px)) var(--px), var(--px) var(--px);
+  background-position: right calc(4 * var(--px)) top 50%, right calc(5 * var(--px)) top calc(50% + var(--px)),
+    right calc(6 * var(--px)) top calc(50% + 2 * var(--px)); }
+:where(select) option { background: var(--carta); color: var(--inchiostro); }
+:where(input[type="search"])::-webkit-search-cancel-button { filter: grayscale(1); }
+/* il cursore (l'ora della Mappa): un binario come la barra di fiamma vuota, orlo e vuoto, e un pomello quadrato
+   come i pulsanti del gioco, faccia salmone 40 con la luce 80 in alto e a destra, il buio 47 a sinistra e in basso e
+   l'ombra 06 verso sud-ovest */
+:where(input[type="range"]) { --faccia: var(--c40); --luce: var(--c80); --buio: var(--c47); color: var(--inchiostro);
+  appearance: none; -webkit-appearance: none; display: inline-block; vertical-align: middle;
+  height: calc(12 * var(--px)); margin: 0; padding: 0 var(--px) 0 calc(2 * var(--px)); border: 0; background: none;
+  cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, pointer; }
+:where(input[type="range"]):hover { --faccia: var(--luce); }
+:where(input[type="range"]):disabled { --faccia: var(--c14); --luce: var(--c13); --buio: var(--c16); }
+:where(input[type="range"])::-webkit-slider-runnable-track { box-sizing: border-box; height: calc(6 * var(--px));
+  background: var(--vuoto-barra); border: var(--px) solid var(--orlo); border-radius: 0; }
+:where(input[type="range"])::-moz-range-track { box-sizing: border-box; height: calc(6 * var(--px));
+  background: var(--vuoto-barra); border: var(--px) solid var(--orlo); border-radius: 0; }
+:where(input[type="range"])::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: calc(10 * var(--px)); height: calc(10 * var(--px)); margin-top: calc(-3 * var(--px)); border: 0; border-radius: 0;
+  background:
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / var(--px) calc(100% - var(--px)) no-repeat,
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / calc(100% - var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 100% / var(--px) calc(100% - var(--px)) no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 100% / calc(100% - var(--px)) var(--px) no-repeat,
+    var(--faccia);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); }
+:where(input[type="range"])::-moz-range-thumb { box-sizing: border-box;
+  width: calc(10 * var(--px)); height: calc(10 * var(--px)); border: 0; border-radius: 0;
+  background:
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / var(--px) calc(100% - var(--px)) no-repeat,
+    linear-gradient(var(--luce), var(--luce)) 100% 0 / calc(100% - var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 100% / var(--px) calc(100% - var(--px)) no-repeat,
+    linear-gradient(var(--buio), var(--buio)) 0 100% / calc(100% - var(--px)) var(--px) no-repeat,
+    var(--faccia);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); }
+
+/* caselle di spunta e scelte: un quadrato scavato (buio in alto e a destra, luce in basso e a sinistra); spuntata
+   con l'ankh del font (i passi fatti del gioco), la scelta con il pallino */
+:where(input[type="checkbox"], input[type="radio"]) { appearance: none; flex: none; display: inline-grid; place-content: center;
+  width: calc(10 * var(--px)); height: calc(10 * var(--px)); margin: 0 calc(3 * var(--px)) 0 0; vertical-align: middle;
+  background: var(--carta-2); border: 0;
+  box-shadow: inset 0 var(--px) 0 var(--linea-campo), inset calc(-1 * var(--px)) 0 0 var(--linea-campo),
+    inset 0 calc(-1 * var(--px)) 0 var(--filo), inset var(--px) 0 0 var(--filo);
+  font: var(--corpo)/var(--corpo) var(--f-pergamena); color: var(--inchiostro); }
+:where(input[type="checkbox"]):checked::before { content: "\2625"; }
+:where(input[type="radio"]):checked::before { content: "\2022"; }
+:where(input[type="checkbox"], input[type="radio"]):disabled { background: var(--carta); color: var(--spento);
+  box-shadow: inset 0 0 0 var(--px) var(--spento); }
+.interruttore { display: flex; align-items: center; gap: 0; margin: calc(2 * var(--px)) 0; }
+.interruttore > input { margin-right: calc(4 * var(--px)); }
+.scelte-in-riga { display: flex; flex-wrap: wrap; gap: 0 calc(10 * var(--px)); }
+fieldset { border: 0; margin: calc(6 * var(--px)) 0 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: calc(2 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+label { color: inherit; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   10. Cornici: rotolo (NEWMAGIC.BMP, finestre di cronaca, dialoghi, avvisi), cartiglio (i cartigli del finale:
+       pagine di lettura, traguardi sbloccati), vellum (VELLUM1.SHP: schede alte). Fette e fondi da cornici.json.
+       La pergamena delle immagini e' trasparente: il fondo lo mette l'elemento (--fondo-cornice, di serie la carta),
+       dipinto solo dentro la sagoma. La cornice sta su ::before, cosi' U6.cornici puo' accorciarla alla parita'
+       giusta senza cambiare la misura dell'elemento. Solo repeat, mai round.
+   --------------------------------------------------------------------------------------------------------------- */
+.rotolo, .cartiglio, .vellum, dialog, .avviso { --fondo-cornice: var(--carta); position: relative; isolation: isolate; }
+.rotolo::before, .cartiglio::before, .vellum::before, dialog::before, .avviso::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; left: 0; right: var(--agg-largo, 0px); bottom: var(--agg-alto, 0px);
+  border-style: solid; border-color: transparent; image-rendering: pixelated; }
+.rotolo, dialog, .avviso { padding: calc(15 * var(--px)) calc(14 * var(--px)) calc(14 * var(--px)) calc(13 * var(--px)); }
+.rotolo::before, dialog::before, .avviso::before {
+  border-width: calc(13 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px));
+  border-image: var(--img-rotolo, url(../u6/rotolo.png)) 13 11 12 9 / calc(13 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px)) repeat;
+  background: linear-gradient(var(--fondo-cornice), var(--fondo-cornice)) calc(6 * var(--px)) 0 / calc(100% - 12 * var(--px)) 100% no-repeat border-box; }
+.cartiglio { padding: calc(11 * var(--px)) calc(12 * var(--px)) calc(9 * var(--px)) calc(11 * var(--px)); }
+.cartiglio::before {
+  border-width: calc(7 * var(--px)) calc(8 * var(--px)) calc(5 * var(--px)) calc(7 * var(--px));
+  border-image: var(--img-cartiglio, url(../u6/cartiglio.png)) 7 8 5 7 / calc(7 * var(--px)) calc(8 * var(--px)) calc(5 * var(--px)) calc(7 * var(--px)) repeat;
+  background: linear-gradient(var(--fondo-cornice), var(--fondo-cornice)) calc(2 * var(--px)) calc(4 * var(--px)) / calc(100% - 6 * var(--px)) calc(100% - 8 * var(--px)) no-repeat border-box; }
+.vellum { padding: calc(11 * var(--px)) calc(11 * var(--px)) calc(12 * var(--px)) calc(12 * var(--px)); }
+.vellum::before {
+  border-width: calc(7 * var(--px)) calc(7 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px));
+  border-image: var(--img-vellum, url(../u6/vellum.png)) 7 7 8 8 / calc(7 * var(--px)) calc(7 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px)) repeat;
+  background: linear-gradient(var(--fondo-cornice), var(--fondo-cornice)) calc(4 * var(--px)) calc(5 * var(--px)) / calc(100% - 9 * var(--px)) calc(100% - 10 * var(--px)) no-repeat border-box; }
+.rotolo > :first-child, .cartiglio > :first-child, .vellum > :first-child { margin-top: 0; }
+.rotolo > :last-child, .cartiglio > :last-child, .vellum > :last-child { margin-bottom: 0; }
+
+/* finestre di dialogo nel rotolo; il fondo della pagina si oscura col retino del gioco (un pixel si', uno no) */
+/* --sposta-x e --sposta-y le scrive comune.js: riportano a un pixel intero dello schermo il dialogo che il browser
+   centra a mezzo pixel */
+dialog { color: var(--inchiostro); background: transparent; border: 0; overflow: visible; max-height: none;
+  width: min(480px, calc(100vw - 24px)); translate: var(--sposta-x, 0px) var(--sposta-y, 0px); }
+dialog > form { max-height: calc(100vh - 80 * var(--px)); max-height: calc(100dvh - 80 * var(--px)); overflow: auto; }
+dialog::backdrop { background: repeating-conic-gradient(#000000 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px, 2px)) calc(2 * var(--px, 2px)); }   /* 00 */
+dialog h2 { margin-top: 0; }
+dialog label:not(.interruttore) { display: block; margin: calc(4 * var(--px)) 0; }
+dialog :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { width: 100%; margin-top: var(--px); }
+.preferenze { width: min(560px, calc(100vw - 24px)); }
+/* le scelte con una spiegazione su piu' righe (lo spoiler, il testo leggibile): la casella accanto alla prima riga, non
+   a meta'; lo scarto arrotondato al pixel dello schermo */
+.preferenze .interruttore { align-items: flex-start; }
+.preferenze .interruttore > input {
+  margin-top: max(0px, round(down, calc((var(--interlinea-lettura) - 10 * var(--px)) / 2), var(--pixel-schermo))); }
+/* l'esito del salvataggio del livello di spoiler (sul server): vuoto non occupa posto, e resta una regione viva */
+.preferenze .esito-spoiler { margin: 0; }
+.preferenze .esito-spoiler:not(:empty) { margin-top: calc(2 * var(--px)); }
+
+/* scheda semplice: un riquadro della pergamena con il filo di fiamma e l'ombra verso sud-ovest */
+.scheda { background: var(--carta); color: var(--inchiostro); border: var(--px) solid var(--filo);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); padding: calc(5 * var(--px)) calc(7 * var(--px)); }
+details.scheda > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   11. Avvisi: piccoli rotoli in basso a destra, sopra la barra del telefono; testo nel carattere dei messaggi
+   --------------------------------------------------------------------------------------------------------------- */
+.avvisi { position: fixed; z-index: 2000; right: calc(var(--cornice) + 4 * var(--px));
+  bottom: calc(var(--basso-cornice) + var(--alto-barra) + 4 * var(--px)); display: flex; flex-direction: column;
+  align-items: stretch; gap: calc(4 * var(--px)); width: min(calc(180 * var(--px)), calc(100vw - 24px)); pointer-events: none; }
+/* ogni avviso e' un rotolo (la cornice e' quella del §10, e U6.cornici lo misura come gli altri) */
+.avviso { pointer-events: auto; font-family: var(--f-messaggi); font-size: var(--corpo);
+  line-height: var(--interlinea-messaggi); color: var(--inchiostro); }
+.avviso strong { font-weight: normal; color: var(--inchiostro-scena); }
+/* in coda al testo il cursore dei messaggi: l'ankh che gira */
+.avviso::after { content: "\E000\E001\E002\E003"; display: inline-block; width: 1em; overflow: hidden; vertical-align: bottom;
+  margin-left: .5em; font-family: var(--f-pergamena); white-space: nowrap; animation: ankh-gira-indent .8s steps(4) infinite; }
+.avviso.via { visibility: hidden; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   12. Barre di fiamma: i gradini della rampa 34-3a, chiari in alto (luce da nord-est); la parte vuota la copre
+       l'ombra dello <span> che fa da riempimento (markup: <div class="barra-avanzamento"><span style="width:40%">)
+   --------------------------------------------------------------------------------------------------------------- */
+.barra-avanzamento, .barra-fiamma { position: relative; display: block; overflow: hidden; height: calc(8 * var(--px));
+  border: var(--px) solid var(--orlo);
+  background: linear-gradient(var(--c34) 0 var(--px), var(--c36) 0 calc(2 * var(--px)), var(--c37) 0 calc(3 * var(--px)),
+    var(--c38) 0 calc(4 * var(--px)), var(--c39) 0 calc(5 * var(--px)), var(--c3a) 0 100%); }
+.barra-avanzamento > span, .barra-fiamma > span { display: block; height: 100%; max-width: 100%;
+  box-shadow: 0 0 0 100vmax var(--vuoto-barra); }
+.barra-avanzamento.piccola, .barra-fiamma.piccola { height: calc(6 * var(--px));
+  background: linear-gradient(var(--c35) 0 var(--px), var(--c37) 0 calc(2 * var(--px)), var(--c39) 0 calc(3 * var(--px)), var(--c3b) 0 100%); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   13. Sigilli ed etichette: i tag come sigilli di ceralacca (04 con luce 0c e buio 2d, testo pergamena 7,14:1),
+       il sigillo d'oro con l'ankh (48 su 36, 7,08:1), il bollo per le etichette brevi
+   --------------------------------------------------------------------------------------------------------------- */
+.tag, .sigillo { display: inline-block; vertical-align: middle; margin: 0 calc(2 * var(--px)) calc(2 * var(--px)) 0;
+  padding: var(--px) calc(4 * var(--px)); border: 0; border-radius: 0;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--c31); text-decoration: none; text-shadow: none;
+  background: var(--c04);
+  box-shadow: inset calc(-1 * var(--px)) var(--px) 0 var(--c0c), inset var(--px) calc(-1 * var(--px)) 0 var(--c2d);
+  /* gli angoli tolti a gradino di un pixel: un lato in diagonale verrebbe sfumato */
+  clip-path: polygon(var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+    100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
+    var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px)); }
+button.tag, a.tag { cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, pointer; }
+/* col fuoco da tastiera niente ritaglio, che taglierebbe anche il contorno tratteggiato */
+.tag:focus-visible, .sigillo:focus-visible { clip-path: none; outline-offset: var(--px); }
+.tag:hover, .sigillo:is(a, button):hover { background: var(--c27); }
+.tag:is(.attivo, [aria-pressed="true"]) { background: var(--c48); box-shadow: inset var(--px) calc(-1 * var(--px)) 0 var(--c0c),
+  inset calc(-1 * var(--px)) var(--px) 0 var(--c2d); }
+/* il conto nel sigillo ("#rune 3"): lo stesso corpo 8 del tag (small lo porterebbe a 7 pixel di gioco), in 80;
+   sopra (fondo 27) e scelto (fondo 48) in 31 come il nome */
+.tag small { font-size: inherit; color: var(--c80); }
+.tag:is(:hover, .attivo, [aria-pressed="true"]) small { color: var(--c31); }
+.tag-in-linea { color: var(--parola-chiave); }
+.sigillo-ankh { display: inline-grid; place-content: center; flex: none; width: calc(12 * var(--px)); height: calc(12 * var(--px));
+  background: var(--c36); color: var(--c48); font: var(--corpo)/var(--corpo) var(--f-pergamena);
+  box-shadow: inset calc(-1 * var(--px)) var(--px) 0 var(--c33), inset var(--px) calc(-1 * var(--px)) 0 var(--c39);
+  /* gli angoli a due gradini di un pixel, senza diagonali */
+  clip-path: polygon(calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px),
+    calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)),
+    100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)),
+    calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)),
+    calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)),
+    0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px)); }
+.sigillo-ankh::before { content: "\2625"; }
+/* il bollo: la riga di testo (10 pixel di gioco: il bordo alto cade sulla prima riga, vuota, degli accenti) e sotto
+   due pixel, uno per le discendenti (la g, la p) e uno di stacco dal bordo, che altrimenti le coprirebbe anche su
+   una riga sola. Alto 12, pari: centrato in una fila flex resta a pixel interi. In una riga di testo sta sulla linea
+   di base di quello accanto (baseline e non middle: con l'altezza x del font, 5 pixel, middle lo metterebbe a mezzo
+   pixel con le scale 1x e 3x) */
+.bollo { display: inline-block; vertical-align: baseline; padding: 0 calc(2 * var(--px)) calc(2 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena);
+  color: var(--spento); box-shadow: inset 0 0 0 var(--px) currentColor; white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   14. Tabelle come la scheda del personaggio: etichette e numeri nel font del gioco, righe punteggiate a pixel
+   --------------------------------------------------------------------------------------------------------------- */
+.tabella-scheda { border-collapse: collapse; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.tabella-scheda caption { text-align: left; font-family: var(--f-narrativa); color: var(--inchiostro-scena); padding-bottom: calc(2 * var(--px)); }
+.tabella-scheda th { font-family: var(--f-narrativa); font-weight: normal; color: var(--inchiostro-scena); text-align: left;
+  vertical-align: bottom; padding: var(--px) calc(6 * var(--px)) calc(2 * var(--px)) 0;
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.tabella-scheda td { padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(2 * var(--px)) 0; vertical-align: top; }
+.tabella-scheda tbody tr + tr > * { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+.tabella-scheda :is(th, td).numero { text-align: right; font-family: var(--f-pergamena); font-variant-numeric: tabular-nums; }
+.tabella-scheda td:last-child, .tabella-scheda th:last-child { padding-right: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   15. Movimento del gioco: l'ankh che gira (glifi U+E000-E003 di U6 Pergamena, cursore dei messaggi,
+       msg_scroll.cpp:1014), la freccia di "continua" (U+E004), lo stato di caricamento
+   --------------------------------------------------------------------------------------------------------------- */
+.ankh-gira { display: inline-block; width: 1em; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+  font-family: var(--f-pergamena); line-height: inherit; }
+.ankh-gira::before { content: "\E000\E001\E002\E003"; display: inline-block; animation: ankh-gira .8s steps(4) infinite; }
+@keyframes ankh-gira { to { transform: translateX(-4em); } }
+@keyframes ankh-gira-indent { from { text-indent: 0; } to { text-indent: -4em; } }
+.prompt { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); margin: 0; white-space: nowrap; }
+.continua::after { content: "\E004"; font-family: var(--f-pergamena); margin-left: .25em; animation: lampeggia 1s steps(1) infinite; }
+@keyframes lampeggia { 50% { visibility: hidden; } }
+.caricamento { display: flex; align-items: baseline; gap: calc(3 * var(--px)); margin: calc(4 * var(--px)) 0;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+[aria-busy="true"] { cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png)) 2 2, progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   16. Stampa: via fiamme, nero e animazioni; restano i caratteri e l'inchiostro
+   --------------------------------------------------------------------------------------------------------------- */
+@media print {
+  :root, :root[data-tema="candela"] {
+    --carta: #ffffff !important; --carta-2: #ffffff !important;                      /* 0f */
+    --inchiostro: #820000 !important; --inchiostro-scena: #690800 !important;         /* 48 3e */
+    --spento: #656565 !important; --parola-chiave: #aa0000 !important;                /* 19 04 */
+    --filo: #d37100 !important; --orlo: #7d1800 !important; --vuoto-barra: #ffffff !important;   /* 39 3d 0f */
+    --alto-testata: 0px !important; --cornice: 0px !important; --basso-cornice: 0px !important; --alto-barra: 0px !important;
+  }
+  html, body { height: auto; overflow: visible; background: none; color: var(--inchiostro); }
+  .testata, .schermo, .barra-telefono, .altro, .avvisi, .salta, dialog, .cielo { display: none !important; }
+  .pagina { position: static; overflow: visible; }
+  .rotolo::before, .cartiglio::before, .vellum::before { display: none; }
+  .rotolo, .cartiglio, .vellum { padding: 4pt 0; }
+  :where(button, input, select, textarea) { display: none; }
+  .scheda { box-shadow: none; }
+  a { color: inherit; }
+  *, *::before, *::after { animation: none !important; }
+}
+
+}

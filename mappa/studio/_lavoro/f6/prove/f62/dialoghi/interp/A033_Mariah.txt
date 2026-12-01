@@ -1,0 +1,29 @@
+mod/converse/A033_Mariah.u6s: Mariah (PNG 33) - modificato, 5422 byte di listato
+mondi provati (14, 0.3 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 6 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 6 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 6 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 6 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 6 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 6 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 6 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:1, karma 75, lavoro 144 (lavora); 6 stati
+  bit_5          compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:5, karma 75, lavoro 144 (lavora); 2 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:7, karma 75, lavoro 144 (lavora); 6 stati
+  gargoyle       compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 6 stati
+  dopo1          con i bit di bit_1 dopo --risposte slee: compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:1+5, karma 75, lavoro 144 (lavora); 2 stati
+  dopo2          con i bit di bit_7 dopo --risposte slee: compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:5+7, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga   22  SETF Mariah (33) bit 0
+             tutti i mondi; es. --risposte name
+  riga  189  SETF Mariah (33) bit 5
+             tutti i mondi tranne bit_propri, bit_5, dopo1, dopo2; es. --risposte slee
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 12-13  She looks up from her books, her eyes shining.* "Is it true? Thou cans
+  righe 51-55  IF
+  righe 78-87  "I must have both halves of the tablet before I can tell you any more.
+  righe 92-94  "I'd be glad to look at it for thee." She examines the book. * "Oh! I'
+  righe 130-172  "What does the magic syllable 'Quas' mean?"

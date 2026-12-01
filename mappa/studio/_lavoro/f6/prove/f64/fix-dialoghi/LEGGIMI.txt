@@ -1,0 +1,57 @@
+F6.4, correzione «dialoghi» dopo i collaudi, 9/10/2026, pomeriggio. Materiale privato come il resto di prove/
+(schermate e salvataggi con testo di Origin tradotto).
+
+Il difetto (collaudo ScummVM, f6/prove/f62/col-scummvm/f64/LEGGIMI.txt, difetto 3, gravita' bassa)
+  Il dono a Sylaina: «Quanto le date? » ha 16 caratteri su una pergamena di 17 colonne, la prima cifra resta sulla riga
+  della domanda e le altre vanno sotto («Quanto le date? 3» / «0»). VERO. Lo stesso per Penumbra, che ha la stessa
+  traduzione (sette domande, A041_Penumbra.u6s:126-226); il collaudatore non l'aveva visto perche' l'aura costa 5 monete
+  e una cifra sola ci sta. Il motivo nel codice: scummvm-it/engines/ultima/nuvie/gui/widgets/msg_scroll.cpp, le cifre
+  entrano una alla volta con input_buf_add_char() -> parse_token(); a riga piena (scroll_width) mentre si parla il
+  motore apre una riga nuova.
+
+La correzione (solo traduzione/dialoghi.po, nessun listato)
+  B048_Sylaina  «\nHow much do you give her? »    «\nQuanto le date? »   -> «\nQuanto oro le date? »    (riga 41150)
+  A041_Penumbra «\n\nHow much do you give her? »  «\n\nQuanto le date? » -> «\n\nQuanto oro le date? »  (riga 10645)
+  La domanda va a capo prima di «date?» e la somma sta intera sulla seconda riga (11 cifre), come nell'inglese, dove la
+  domanda e' gia' su due righe. Nessuna riga del .po spostata: le righe citate dal sito restano giuste.
+  In piu', perche' un nuovo lancio di po_f64b.py non la disfi: f64/dialoghi-b/testi_f64b.py (la traduzione di Sylaina)
+  ed elenco.json rifatto con elenco_f64b.py (cambia solo la riga 216). Le copie di prima sono in prima/.
+
+Strumenti (si rilanciano da qui)
+  po_fix_dono.py      cambia le due msgstr e nient'altro: controlla che le voci siano nei listati di oggi (estrazione di
+                      u6it.py extract, solo dialoghi.po), che il catalogo riletto e riscritto torni identico byte per
+                      byte e che le righe diverse siano solo le due msgstr. --controlla, USCITA.po, --progetto, SEMPRE con
+                      flock /data/claude/ultima6/traduzione/.dialoghi.lock (esito in po_esito.txt). Rilanciato dice
+                      «gia' corretta».
+  verifica_prompt.py  rifa' l'a capo di parse_token() sulla traduzione di ogni TEXT seguito da INPUT/INPUTSTR e dice
+                      quante cifre stanno sulla riga della domanda; verifica_prompt.txt: prima 2 domande che si spezzano
+                      (Penumbra e Sylaina), dopo 0. Le domande «segue» (senza \n) dipendono dal testo di prima: quelle
+                      col nome del giocatore ($Y, Anya e Nomaan) dipendono dalla lunghezza del nome.
+  svm.sh, svm_chiedi.py, vai.py, freccia.png   da f64/dialoghi-b/, con lo scratch .../f64/fix-dialoghi e il
+                      display :91
+  scenari/            fix_sylaina_rc (= f64b_c_tesoro: 100 monete, la tavola), fix_sylaina_rc2 (= f64b_c2_homer: 20
+                      monete, bit 4 di Homer), fix_penumbra (Penumbra accanto alla compagnia, 100 monete all'Avatar)
+
+Prove (esiti reali)
+  Build di prova (build --out in scratch) contro una build fatta col .po di prima: diversi solo A041_Penumbra 5013 ->
+  5041 e B048_Sylaina 3092 -> 3096; la build «prima» ha gli stessi md5 di CONVERSE.A/B della build provata da dialoghi-b
+  e dal collaudo. qa.py 0 errori e i 13 avvisi di prima; roundtrip.py 200/0; reloc_test.py 400/0; test_build.py TUTTO
+  OK; test_u6interp.py 69/69 coi 261 listati (esito_strumenti.txt); u6interp B048_Sylaina teso,y,50000,20,bye come
+  prima (+5, bit 1, 20 monete dall'Avatar a Sylaina).
+  ScummVM (copia del binario sha1 4d4fd3d31c1a, slot «Salvataggio Originale», schermate/scummvm, esito_svm_*.txt):
+    rc   Sylaina «pirata», S, 30: «Quanto oro le» / «date? 30»; karma 81 -> 86, 147=0x03, Avatar 100 -> 70
+    rc2  «tesoro», S, 50: «date? 50», «Non avete tutto quel denaro.», «date? 20»; poi «tesoro», S, 0: «date? 0»;
+         karma 86, 147=0x03, Avatar 20 -> 0
+    pen  Penumbra «futuro», 12, 10, 0: «date? 12», «date? 10», «date? 0», «E sia.»; Avatar 100 -> 78, 41=0x01
+         Nota: prima della seconda domanda («Un altro po' d'oro...») la pergamena si ferma una volta con la freccia
+         prima del cursore, perche' la domanda ora occupa due righe: e' la stessa impaginazione dell'inglese.
+  Build vera: python3 tools/u6it.py build sotto il lucchetto, alle 14:17; CONVERSE.A/B identici alla build provata
+  (md5_build_vera.txt); SAVEGAME e CONFIG.U6 con gli md5 di prima (prima/md5_savegame_config.txt); nessun dialogo oltre
+  9700 byte (misura_build_vera.txt, Gideon 8648); verifica_segnaposto.py --build build/ul6 TUTTO OK.
+  ATTENZIONE: la build vera ha preso anche traduzione/scummvm.po e scummvm_extra.po, cambiati alle 14:09:47 da un'altra
+  sessione (non da questo lavoro): l'unico file diverso dalla build di prova e' u6it_cut.tab, una voce, la scena della
+  zingara («Con un sorriso arcano, ti porge la fiasca di liquidi...» al posto di «sorriso misterioso... dai liquidi»).
+  Sito: dati_f61.py, dati_f62.py, dati_f64.py senza --scrivi: «gia' cosi'» per catalogo, indizi e reazioni; nessun bit
+  cambiato, genera_album.py --uscita in scratch identico a web/dati/album.json; banco del cronista (--radice in
+  scratch): storiche 8/8, F6.1 14/14, F6.2 12/12, F6.3 6/6, F6.4 11/11 (esito_banco_cronista.txt).
+Processi chiusi per PID (Xvfb :91, ScummVM), scratch cancellato, niente commit.

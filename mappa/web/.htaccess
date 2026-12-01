@@ -1,0 +1,52 @@
+# Mappa di Britannia: area riservata (password condivisa delle aree private di Balthasar)
+Options -Indexes
+
+# solo HTTPS: in HTTP (per IP o per nome di rete locale, dove il vhost :80 non reindirizza)
+# si risponde 403 prima di chiedere la password, che altrimenti viaggerebbe in chiaro.
+# SSLRequireSSL e' un controllo d'accesso: scatta prima dell'autenticazione, un Redirect qui no.
+<IfModule mod_ssl.c>
+    SSLRequireSSL
+</IfModule>
+
+AuthType Basic
+AuthName "Mappa di Britannia - accesso riservato"
+AuthUserFile /data/html/ezine/.htpasswd
+Require valid-user
+
+# F5.3 (D18a): le schermate condivise. condivisa.php e' l'UNICA pagina senza password: mostra soltanto l'immagine
+# (e, se scelta, la didascalia) di un gettone revocabile, e risponde 404 a tutto il resto; l'immagine la legge PHP da
+# privato/, che resta negata. Le sezioni <Files> valgono dopo le cartelle e, con AuthMerging Off (di serie), il loro
+# Require prende il posto di "Require valid-user": qui nessuna password. HTTPS resta obbligatorio (SSLRequireSSL, qui
+# ripetuto). Il nome vale anche nelle sottocartelle: in privato/ e inc/ non deve mai esserci un file con questo nome.
+<Files "condivisa.php">
+    <IfModule mod_ssl.c>
+        SSLRequireSSL
+    </IfModule>
+    Require all granted
+</Files>
+
+# le richieste piu' grandi del sito (una pagina del quaderno di 50.000 caratteri, un disegno
+# di 5000 punti) stanno sotto i 300 KB: oltre 1 MB non e' il sito a scrivere
+LimitRequestBody 1048576
+
+# le risposte di api.php (la cronaca del diario cresce con la partita) viaggiano compresse;
+# la configurazione generale di mod_deflate comprime HTML, CSS e JS ma non il JSON
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE application/json
+    </IfModule>
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
+
+# le tessere non cambiano: cache lunga
+<IfModule mod_expires.c>
+    <FilesMatch "\.png$">
+        ExpiresActive On
+        ExpiresDefault "access plus 30 days"
+    </FilesMatch>
+</IfModule>

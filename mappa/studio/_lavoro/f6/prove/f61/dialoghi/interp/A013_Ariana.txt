@@ -1,0 +1,104 @@
+mod/converse/A013_Ariana.u6s: Ariana (PNG 13) - modificato, 5065 byte di listato
+mondi provati (51, 0.7 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 12 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 12 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 12 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 12 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 12 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 12 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 19 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 12 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 12 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 12 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 12 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 12 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 12 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 12 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 12 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 19 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 12 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 12 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0, karma 75, lavoro 144 (lavora); 13 stati
+  bit_1/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:1, karma 75, lavoro 144 (lavora); 12 stati
+  bit_2/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:2, karma 75, lavoro 144 (lavora); 12 stati
+  bit_4/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:4, karma 75, lavoro 144 (lavora); 8 stati
+  bit_5/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5, karma 75, lavoro 144 (lavora); 12 stati
+  bit_6/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6, karma 75, lavoro 144 (lavora); 14 stati
+  bit_7/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:7, karma 75, lavoro 144 (lavora); 25 stati
+  bit_14_1/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 14:1, karma 75, lavoro 144 (lavora); 12 stati
+  bit_15_3/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:3, karma 75, lavoro 144 (lavora); 19 stati
+  dopo1          con i bit di ricco/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4, karma 75, lavoro 144 (lavora); 8 stati
+  dopo2          con i bit di ricco/144 dopo --risposte name,rune,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+5+7, karma 75, lavoro 144 (lavora); 25 stati
+  dopo3          con i bit di ricco/144 dopo --risposte name,rune,y,y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4+5+7, karma 75, lavoro 144 (lavora); 17 stati
+  dopo4          con i bit di bit_propri/144 dopo --risposte y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+1+2+4+5+6, karma 75, lavoro 144 (lavora); 12 stati
+  dopo5          con i bit di bit_altri/144 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0,14:1,15:3, karma 75, lavoro 144 (lavora); 13 stati
+  dopo6          con i bit di bit_altri/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4,14:1,15:3, karma 75, lavoro 144 (lavora); 8 stati
+  dopo7          con i bit di bit_altri/144 dopo --risposte name,rune,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+5+7,14:1,15:3, karma 75, lavoro 144 (lavora); 25 stati
+  dopo8          con i bit di bit_altri/144 dopo --risposte name,rune,y,y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4+5+7,14:1,15:3, karma 75, lavoro 144 (lavora); 17 stati
+  dopo9          con i bit di bit_1/144 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+1, karma 75, lavoro 144 (lavora); 13 stati
+  dopo10         con i bit di bit_1/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+1+4, karma 75, lavoro 144 (lavora); 8 stati
+  dopo11         con i bit di bit_1/144 dopo --risposte name,rune,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+1+5+7, karma 75, lavoro 144 (lavora); 25 stati
+  dopo12         con i bit di bit_1/144 dopo --risposte name,rune,y,y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+1+4+5+7, karma 75, lavoro 144 (lavora); 17 stati
+  dopo13         con i bit di bit_2/144 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+2, karma 75, lavoro 144 (lavora); 13 stati
+  dopo14         con i bit di bit_2/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+2+4, karma 75, lavoro 144 (lavora); 8 stati
+  dopo15         con i bit di bit_2/144 dopo --risposte name,rune,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+2+5+7, karma 75, lavoro 144 (lavora); 25 stati
+  dopo16         con i bit di bit_2/144 dopo --risposte name,rune,y,y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+2+4+5+7, karma 75, lavoro 144 (lavora); 17 stati
+  dopo17         con i bit di bit_5/144 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+5, karma 75, lavoro 144 (lavora); 13 stati
+  dopo18         con i bit di bit_5/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4+5, karma 75, lavoro 144 (lavora); 8 stati
+  dopo19         con i bit di bit_6/144 dopo --risposte name: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+6, karma 75, lavoro 144 (lavora); 18 stati
+  dopo20         con i bit di bit_6/144 dopo --risposte name,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:0+4+6, karma 75, lavoro 144 (lavora); 12 stati
+  dopo21         con i bit di bit_7/144 dopo --risposte y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:4+6, karma 75, lavoro 144 (lavora); 10 stati
+  dopo22         con i bit di bit_7/144 dopo --risposte n,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:4+7, karma 75, lavoro 144 (lavora); 17 stati
+  dopo23         con i bit di bit_7/144 dopo --risposte n,rune,y,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5+7, karma 75, lavoro 144 (lavora); 25 stati
+  dopo24         con i bit di bit_7/144 dopo --risposte n,rune,y,y,song,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:4+5+7, karma 75, lavoro 144 (lavora); 17 stati
+  (altri 71 mondi «dopo» non provati: al piu' 24 per rapporto)
+
+Oggetti e oro tolti
+  riga  245  Runa della Compassione (243) x 1 da Avatar
+             bit_propri/144, bit_propri/0, bit_6/144, bit_7/144, dopo2, dopo3, dopo4, dopo7, dopo8, dopo11, dopo12, dopo15, dopo16, dopo19, dopo20, dopo21, dopo22, dopo23, dopo24; es. --risposte rune,y
+
+GIVE (da chi a chi)
+  riga  162  Runa della Compassione (243): Ariana -> Avatar
+             bit_propri/144, bit_propri/0, bit_7/144, dopo2, dopo3, dopo7, dopo8, dopo11, dopo12, dopo15, dopo16, dopo22, dopo23, dopo24; es. --risposte y
+
+Bit di dialogo
+  riga   39  SETF Ariana (13) bit 0
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, povero/144, bit_altri/144, poco_peso/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_altri/0, poco_peso/0, bit_1/144, bit_2/144, bit_4/144, bit_5/144, bit_6/144, bit_14_1/144, bit_15_3/144, dopo21; es. --risposte name
+  riga  112  SETF Ariana (13) bit 4
+             tutti i mondi tranne bit_propri/144, bit_propri/0, bit_4/144, dopo1, dopo3, dopo4, dopo6, dopo8, dopo10, dopo12, dopo14, dopo16, dopo18, dopo20, dopo21, dopo22, dopo24; es. --risposte song,y
+  riga  143  SETF Ariana (13) bit 7
+             tutti i mondi tranne bit_propri/144, bit_propri/0, bit_6/144, dopo4, dopo19, dopo20, dopo21; es. --risposte rune,y,y
+  riga  144  SETF Ariana (13) bit 5
+             tutti i mondi tranne bit_propri/144, bit_propri/0, bit_6/144, dopo4, dopo19, dopo20, dopo21; es. --risposte rune,y,y
+  riga  160  CLEARF Ariana (13) bit 7
+             bit_propri/144, bit_propri/0, bit_7/144, dopo2, dopo3, dopo7, dopo8, dopo11, dopo12, dopo15, dopo16, dopo22, dopo23, dopo24; es. --risposte y
+  riga  161  SETF Ariana (13) bit 6
+             bit_propri/144, bit_propri/0, bit_7/144, dopo2, dopo3, dopo7, dopo8, dopo11, dopo12, dopo15, dopo16, dopo22, dopo23, dopo24; es. --risposte y
+  riga  190  SETF Ariana (13) bit 1
+             bit_15_3/144; es. --risposte name,y
+  riga  213  SETF Matt (14) bit 1
+             bit_15_3/144; es. --risposte name,y
+  riga  214  SETF Matt (14) bit 0
+             bit_15_3/144; es. --risposte name,y
+
+Karma
+  riga  105  -5
+             tutti i mondi; es. --risposte song,n
+  riga  111  +10
+             tutti i mondi tranne bit_propri/144, bit_propri/0, bit_4/144, dopo1, dopo3, dopo4, dopo6, dopo8, dopo10, dopo12, dopo14, dopo16, dopo18, dopo20, dopo21, dopo22, dopo24; es. --risposte song,y
+  riga  158  -10
+             bit_propri/144, bit_propri/0, dopo2, dopo3, dopo7, dopo8, dopo11, dopo12, dopo15, dopo16, dopo23, dopo24; es. --risposte y
+  riga  215  +5
+             bit_15_3/144; es. --risposte name,y
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  111  +10: con i bit Ariana (13) 0+4 non si raggiunge piu': una volta sola
+  riga  215  +5: con i bit Ariana (13) 0+1, Matt (14) 0+1 non si raggiunge piu': una volta sola
+  riga  252  ADDKARMA +5: mai raggiunto in nessun mondo, nemmeno in quelli «dopo»: non verificato
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 124-125  "I already gave it to you, silly. I hope you can figure out how to use
+  righe 153-154  "Oh, you're carrying too much right now. You'd better come back for it
+  righe 177-178  "Don't forget: tonight at the tavern I'm going to play for Papa!"
+  righe 195-200  * "Tonight, when I go to help Mama at the tavern, I'll play for Papa. 
+  righe 248-272  She takes the rune in both hands and tucks it carefully back into her 

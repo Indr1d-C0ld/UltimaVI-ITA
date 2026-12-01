@@ -1,0 +1,33 @@
+{
+ "descrizione": "Homer (116), il mantello di tempesta (81), col patto fatto (bit 5: L003); Buccaneer's Den alle 10: indossato o impugnato dall'Avatar (ha una mano libera e niente sul corpo)",
+ "per": [
+  "F6.5 (mappa/studio/PROGETTO_F6.md par. 3.7; D31, D33, D34): consegne, Charlotte, Mortude"
+ ],
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   572,
+   610,
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Homer"
+  }
+ ],
+ "bit": {
+  "Homer": [
+   0,
+   5
+  ]
+ },
+ "oggetti": [
+  {
+   "obj": 81,
+   "a": "Avatar",
+   "dove": "pronto",
+   "unico": true
+  }
+ ]
+}

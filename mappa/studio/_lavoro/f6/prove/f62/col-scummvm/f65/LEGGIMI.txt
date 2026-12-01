@@ -1,0 +1,49 @@
+Collaudo ScummVM della F6.5 (consegne, resurrezione pagata, qualita' degli oggetti nei dialoghi), 9/10/2026.
+Materiale privato come il resto di prove/ (schermate e conversazioni con testo tradotto da Origin).
+
+Ambiente: copia del binario scummvm-it/scummvm (sha1 f23e99d4b769, con la D52) e una build di prova
+«tools/u6it.py build --out» in scratch dai listati di mod/converse (ultimi alle 16:32) e da traduzione/dialoghi.po
+(16:33): CONVERSE.A sha1 0bcf2f3b7840, CONVERSE.B e42923028f50, uguali nelle due sessioni (rifatta dopo il riavvio).
+Per ogni partita: SAVEGAME del banco (prova/banco/banco.py, con «annida» via f65/dialoghi-a/prepara_f65a.py) in una
+copia della build, slot «Salvataggio Originale» (--save-slot=1), Xvfb mio su :82, configurazione, salvataggi e XDG in
+scratch, un sito di prova INTERO (mappa/web copiata, tessere collegate, privato/ vuota) col cronista vero
+(--sito sulla copia). Processi chiusi per PID, scratch cancellato. Nessun file del progetto toccato.
+
+Strumenti
+  col65.py elenco | prova CASO... | mostra CASO...   i casi di casi.json, tutto da solo (esiti in esiti/CASO/:
+            esito.json, vivo_prima/dopo.json, eventi.txt dalla tabella telemetria del cronista, conversazioni.txt,
+            cronaca.txt con diario, passi, traguardi e conteggi; inventari, karma e flag dall'autosalvataggio)
+  mano65.py avvia NOME SCENARIO [--luce] | k NOME TASTI... | vivo NOME | ferma NOME   la stessa partita a mano
+  punta.py NOME CX CY    col cursore di T aperto, va sul fuoco fatuo piu' vicino (macchie blu) e preme Invio
+  scenari/  f65col_r6_secondo_morto, f65col_r7_799 (sopra r1_tiberius), f65col_tib_matt, f65col_fentrissa,
+            f65col_reagenti_iolo (comodita' «reagenti dai compagni»)
+  esito_banco_cronista.txt   banco del cronista (--radice in scratch): storiche 8/8, F6.1 14/14, F6.2 12/12,
+            F6.3 6/6, F6.3dos 9/9, F6.4 11/11, F6.5 4/4 (dati del sito non piu' cambiati dopo)
+
+Esiti (tutti col binario f23e99d4b769; uguali a quelli dell'originale riportati da dialoghi-a, dialoghi-b e motore)
+  Pridgarm, due chiavi 64 a Dupre (zaino 13/11 e 11/13, borsa 13/11 e 11/13), 64/11 in borsa con 64/13 nello
+    zaino, 64/11 nella borsa nella borsa: «Obbligato», tolta la 64/11, NEW 64/11 a Pridgarm, Dupre tiene la 64/13,
+    karma 81->88, bit 2 spento (0x01). Senza chiave: «Be', e dov'e'?», L005, niente cambia. Ciclo intero: lettera
+    152/121 tolta (resta la 152/46), 64/11 prestata (-5), poi resa (+7), Pridgarm tiene la 64/14.
+  Sandy (borsa, borsa nella borsa), Ephemerides (borsa nella borsa; poi L003 con la spada), Homer (mantello
+    indossato, borsa nella borsa; senza: «Non avete nessun mantello»), Morchella (scudo impugnato, borsa nella
+    borsa): oggetto tolto dal portatore, NEW al personaggio, premio (bit, karma, pezzo 405, lenti).
+  Charlotte: lana di Dupre (zaino, borsa), di Iolo (ultimo membro), all'Avatar e a Dupre («Chi di voi?» 2), a
+    Dupre, Shamino e Iolo in borsa («Chi di voi?» 3): lana tolta a chi vende, 10 monete a lui.
+  Mortude: bit 0 alla parola «nome», poi «E adesso che c'e'?». Anya e Nomaan: «12» sulla riga della domanda.
+  Resurrezione, sei guaritori (r1: corpo con 65 nella borsa di Dupre, 400 sciolte): -400 (Stephanie -350), paga
+    prima l'oro del corpo (D53 a), Shamino torna. r1 «no», r2 corpo nello zaino, r3 oro nel corpo, r4 colletta,
+    r5 povera («a corto di 290»), r6 due corpi (-800), r7 due corpi e 414 monete in tutto (la prima pagata anche
+    con le 15 del corpo di Iolo, poi «a corto di 386»): come l'originale e l'interprete.
+  D52: lettera con la sola 152/46 («Ci vuole una lettera»), Lord British (64/14 sola: chiave 64/1; libri 70 e 75:
+    prende il 75; il solo 70: «se vi capitasse»), Dr Cat (75 e 70: compra il 70; il solo 75: «errore»), fuoco fatuo
+    (151/77: offerta, «s», poi «n»: 1017 pepite in 7 NEW, bit 6; il solo 151/75 col bit 7: il saluto), Quenton
+    (58/1: «Non conoscete»; 58/1 e 58/72: Seance), Manrel (da' la 64/12, tiene la 64/14), Papa' (da' la 64/13,
+    tiene la 64/14, «Non avere chiave»), Fentrissa (due atti 149/128 e 149/129 tolti dal suo zaino, poi «l'ultima»),
+    Cullen e Shubin come prima.
+  Regressioni: scena di Matt (81->86->91, Matt 0x03, Anya 0x3f, torta 131), rune dalle borse (Ariana 0x45,
+    Whitsaber 0x11, 91), R09 di Anya (una riga «reazione»), obolo di Heftimus (10 monete, +2, 0x02, «Un cuore
+    grande»), Tiberius «matt» (F6.1), comodita' «reagenti dai compagni» (Luce: «Reagenti presi da Iolo», cenere
+    di Iolo 2->1, evento incantesimo «prestati» 128).
+  Cronista: nessun file non assorbito, nessun errore; sito_r6 servito con php: pagine e api 200, nessun avviso
+    (esiti/sito_r6/pagine_e_api.txt). ScummVM: log senza avvisi oltre VSync e Keybinder.

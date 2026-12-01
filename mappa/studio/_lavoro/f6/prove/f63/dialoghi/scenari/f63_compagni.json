@@ -1,0 +1,15 @@
+{
+ "descrizione": "I compagni e Chuckles: Beh Lem nella compagnia, la lingua gargoyle, il fuoco fatuo (bit 0 di 201) e Smith (bit 0 di 132) gia' incontrati, karma 30; alle 9 nella sala del trono con Lord British, Geoffrey, Nystul e Chuckles",
+ "per": [
+  "F6.3 (par. 3.3, lotto R3): alla prima domanda Dupre R24, Iolo R25, Shamino R26, Chuckles R33; alla seconda Dupre R27, Iolo R28, Shamino R29 (karma 30), Chuckles niente (R30 vuole il karma sotto 20)"
+ ],
+ "note": "Beh Lem unito come JOIN nell'originale (behlem_sherry del banco); lingua gargoyle a 0x1c4f; i bit di 201 e 132 come altare_fuoco_smith. Karma a 30: sotto la soglia dei compagni (40), sopra quella di Chuckles (20).",
+ "ora": "09:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "png": [{"attore": "Lord British"}, {"attore": "Geoffrey"}, {"attore": "Nystul"}, {"attore": "Chuckles"}],
+ "gargoyle": 1,
+ "karma": 30,
+ "bit": {"201": [0], "132": [0]},
+ "unisci": ["Beh Lem"],
+ "prova": {"schermate": []}
+}

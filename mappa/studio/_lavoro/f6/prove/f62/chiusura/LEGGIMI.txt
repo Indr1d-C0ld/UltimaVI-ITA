@@ -1,0 +1,11 @@
+Chiusura della F6.2 (9/10/2026, mattina): le misure dei dialoghi per mappa/studio/PROGETTO_F6.md par. 2.4.
+
+misura_dopo_f62.txt   python3 f6/prove/builder/misura.py build/ul6 300, sulla build vera di oggi
+misura_prima_f62.txt  la stessa misura su una build --out in scratch fatta da una radice finta: tools/ copiata,
+                      ul6 e src collegati, mod/converse e traduzione/dialoghi.po presi da f6/prima_f62/ (gli altri
+                      .po collegati a quelli di oggi, che la F6.2 non ha toccato)
+
+Rifatti alla chiusura, in sola lettura sul progetto: build --out di oggi uguale a build/ul6 (diff -rq), qa.py,
+roundtrip.py, test_build.py, test_u6interp.py, genera_album.py --uscita in scratch, controlla_traguardi.py,
+dati_f61.py e dati_f62.py senza --scrivi, banco_cronista.py --radice in scratch, fonti_f62.py di col-sito.
+Esiti in PROGETTO_F6.md par. 4.6, «Riprovato alla chiusura».

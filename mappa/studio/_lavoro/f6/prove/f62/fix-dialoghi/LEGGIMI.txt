@@ -1,0 +1,52 @@
+F6.2, correzione dei dialoghi dopo il collaudo (9 ottobre 2026, mattina). Materiale privato come il resto di
+prove/ (schermate e salvataggi con testo di Origin tradotto).
+
+Il difetto (schermate c1d__u01_nomaan, c1__h02_lenora, c1__i10_boskin, c2__l01_marney)
+  Dopo R12, R13, R14 e R17 la risposta a «runa» (con Nomaan anche «tana») diceva ancora la runa perduta, subito dopo
+  che il personaggio l'aveva riconosciuta. Verificato nei listati: le risposte non guardavano il bit «gia' detto»
+  (A044:89-91 e 117-121, A059:54-56, A060:60, A089:93-95 di prima della correzione). Vero.
+
+La correzione (come Aganar, D18 a allargata)
+  Davanti al TEXT originale: IF bit della reazione / TEXT nuovo / JUMP al ciclo / ENDIF. Niente parole chiave nuove,
+  niente karma ne' oggetti; le @parole sono quelle che l'originale gia' evidenzia in quella risposta.
+    Nomaan, bit 1, «rune»  «Una volta la vinsi in un torneo... e ora ce l'avete voi. C'è una bella @storia in proposito!»
+    Nomaan, bit 1, «hole»  l'ultima riga: «Ma fu inutile. Non l'abbiamo più rivista, finché non me l'avete mostrata voi.»
+    Lenora, bit 2, «rune»  «Un @ladro l'ha rubata dalla tomba del nostro precedente Sindaco. Ora ce l'avete voi: fate in
+                           modo che torni qui, a impresa compiuta.»
+    Boskin, bit 2, «rune»  «Ce l'avete già, no? E allora, che ne dite de lasciamme @andà?» (romanesco leggero, come
+                           «Diteje de lasciamme @andà a casa!» della sua traduzione)
+    Marney, bit 1, «rune»  «Mio padre era il custode della runa. L'aveva nascosta nella mia cassa del corredo, e io non
+                           l'ho mai saputo.»
+  Fatta nel generatore (../dialoghi/reazioni_f62.py, tabella DOPO, che ora comprende anche le tre di Aganar; prima della
+  modifica rigenerava i 14 listati di mod/converse identici al byte), poi --scrivi; il .po con ../dialoghi/po_f62.py
+  --progetto (5 voci aggiunte, nessuna tolta). Nei quattro listati la spiegazione sta in una riga di commento sopra la
+  variante e non in testa: cosi' non si spostano le righe dei blocchi delle reazioni citate da reazioni.json,
+  catalogo.json e indizi.json. elenco.json: la chiave aganar_dopo_R31 diventa dopo_la_reazione (8 voci, con listato e
+  reazione); nessuno la leggeva (cercato in mappa/ e tools/).
+  Diff: listati.diff, dialoghi.po.diff, reazioni_f62.py.diff, elenco.json.diff (rispetto a prima di questo lavoro).
+
+Prove (esiti reali)
+  interp_fix.sh   u6interp sui quattro listati (interp/percorsi.txt, 18 percorsi; rapporti completi interp/*.txt):
+                  reazione e subito dopo le risposte nuove; alla visita dopo, senza reazione, le risposte nuove; senza
+                  il bit (runa assente, Lenora offesa) quelle originali; bottega di Nomaan intatta. Rapporti completi
+                  uguali a quelli di ../dialoghi/interp salvo righe spostate e byte; Aganar identico.
+  ScummVM         copia del binario (sha1 4d4fd3d31c1a), slot «Salvataggio Originale», Xvfb :91 (svm.sh e
+                  svm_pagine.sh, copie di ../dialoghi); scenari/fx_citta1.json (cd_citta1 con Lenora e Boskin a 0x01)
+                  e cd_citta2 del collaudo. Schermate in schermate/scummvm/: Nomaan R12 e «tana», poi
+                  «runa»; Lenora R13, poi «runa»; Boskin R14 e subito «runa»; Marney R17 e subito «runa». Flag dal
+                  vivo.json: 0x03, 0x05, 0x05, 0x03.
+  Il resto        qa.py 0 errori e gli stessi 13 avvisi; roundtrip 200/200; reloc_test 400/400; test_build TUTTO OK;
+                  test_u6interp 69/69. Byte tradotti: Nomaan 4942, Lenora 3414, Boskin 2984, Marney 5064 (Lord British
+                  8442 resta il massimo). Build vera rifatta: SAVEGAME e CONFIG.U6 identici (md5_savegame_prima.txt),
+                  build/ul6 uguale alla build --out. dati_f62.py: reazioni.json, catalogo.json, indizi.json «gia'
+                  cosi'». genera_album.py in scratch: album identico. Banco del cronista: storiche 8/8, F6.1 14/14,
+                  F6.2 12/12 (esito_banco_cronista.txt).
+
+Aperti
+  - dati_f61.py dice «indizi.json: da scrivere»: le 5 voci nuove spostano di 20 righe la citazione del .po
+    nell'indizio rune_restituite/onore (traduzione/dialoghi.po:20427, 20432 -> 20447, 20452). Il file e' del SITO:
+    basta «python3 f6/prove/f61/cronista/dati_f61.py --scrivi», poi il banco. Il banco non controlla le righe del .po.
+  - Restano due rami dove Boskin, dopo R14, parla della runa come se non l'aveste: «andare» -> «s» (dice dov'e' nascosta,
+    -5 di karma, Iolo) o «n» («Allora nun dico niente»), e «bugia» -> L002 («Se ve dico dove sta la runa...»). E
+    Lenora a «liberare» chiude con «Meglio che resti perduta». Sono dell'originale (chi trovava la runa prima di patteggiare
+    li sentiva gia'), non segnalati dal collaudo: proposte a parte, da decidere.

@@ -1,0 +1,12 @@
+if ! test -f config.h; then \
+	rm -f configure.stamp; \
+	make configure.stamp; \
+fi
+if ! test -f engines/plugins_table.h; then \
+	rm -f configure.stamp; \
+	make configure.stamp; \
+fi
+if ! test -f engines/detection_table.h; then \
+	rm -f configure.stamp; \
+	make configure.stamp; \
+fi

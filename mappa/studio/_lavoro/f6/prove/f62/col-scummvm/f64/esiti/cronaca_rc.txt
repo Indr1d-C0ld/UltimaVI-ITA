@@ -1,0 +1,34 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba. (già compiuto prima del diario) [runa_onesta/chiave_cripta]
+     4 7-04-0161 12:00 quest      Un libro in una lingua sconosciuta: Hai conosciuto Sin'Vraal, il gargoyle esule nel deserto di cui ti ha parlato Mariah. (già compiuto prima del diario) [libro_profezie/sin_vraal]
+     5 7-04-0161 12:00 quest      La mappa strappata: Hai trovato il tesoro di Hawkins, e con esso l'altra metà della tavola d'argento. (già compiuto prima del diario) [mappa_strappata/tesoro]
+     6 7-04-0161 12:00 quest      I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin. (già compiuto prima del diario) [fiori_per_beyvin/fiori]
+     7 7-04-0161 12:00 quest      La carta di Nathaniel: Hai conosciuto Sylaina, la vedova del pirata Nathaniel. (già compiuto prima del diario) [carta_di_nathaniel/sylaina]
+     8 7-04-0161 12:00 quest      La carta di Nathaniel: Hai trovato il tesoro del Capitano Hawkins, dove portava anche la carta di Nathaniel. (già compiuto prima del diario) [carta_di_nathaniel/tesoro]
+     9 7-04-0161 12:00 quest      Il demone del deserto: Hai conosciuto il barone de Hugh, che a Serpent's Hold cerca guerrieri per il suo esercito. (già compiuto prima del diario) [demone_del_deserto/de_hugh]
+    10 7-04-0161 12:00 quest      Il demone del deserto: Hai conosciuto Sin'Vraal: il «demone» del deserto è un gargoyle. (già compiuto prima del diario) [demone_del_deserto/sin_vraal]
+    11 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+    12 7-04-0161 12:00 quest      La carta di Nathaniel: Hai detto a Sylaina dove portava la carta di suo marito: al tesoro del Capitano Hawkins. [carta_di_nathaniel/verita]
+    13 7-04-0161 12:00 quest      Il demone del deserto: Hai raccontato a de Hugh chi è davvero Sin'Vraal, e il barone ha rinunciato alla caccia. [demone_del_deserto/rinuncia]
+    14 7-04-0161 12:00 sessione   Chiudi il gioco dopo 9 min. [None]
+    15 7-04-0161 12:00 resoconto  Resoconto della sessione: 9 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    carta_di_nathaniel/sylaina [7-04-0161 12:00]
+    carta_di_nathaniel/tesoro [7-04-0161 12:00]
+    carta_di_nathaniel/verita [7-04-0161 12:00]
+    demone_del_deserto/de_hugh [7-04-0161 12:00]
+    demone_del_deserto/rinuncia [7-04-0161 12:00]
+    demone_del_deserto/sin_vraal [7-04-0161 12:00]
+    fiori_per_beyvin/fiori [7-04-0161 12:00]
+    libro_profezie/sin_vraal [7-04-0161 12:00]
+    mappa_strappata/tesoro [7-04-0161 12:00]
+    runa_onesta/chiave_cripta [7-04-0161 12:00]
+  conteggi karma e oro:
+    karma dialogo 147 n=1 somma=5.0
+    oro_speso 147 1 n=1 somma=30.0
+    karma dialogo 157 n=1 somma=2.0

@@ -1,0 +1,105 @@
+F6.7, lavoro motore 1 «agende e rifiniture» (9/10/2026, sera). Materiale privato come il resto di prove/ (schermate
+con testo tradotto da Origin, salvataggi di prova).
+
+Ambiente: Xvfb mio su :71, chiuso per PID alla fine; tutto il resto in
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f67/m1 (SCRATCH): una copia del binario
+scummvm-it/scummvm (sha1 finale c783fcb1518a), configurazione, salvataggi e XDG per ogni partita, un sito di prova per
+partita (dati/ copiati, privato/ vuota). Il gioco: python3 tools/u6it.py build --out SCRATCH/ul6 (uguale a build/ul6
+salvo u6it_gui.tab, che ha le 12 voci nuove «gui/tasto»), coi SAVEGAME del banco caricati dallo slot «Salvataggio
+Originale». Mai build/ul6, mai ~/.config/scummvm ne' ~/.local/share/scummvm, mai il sito vero. Niente commit.
+
+Che cosa e' cambiato (sorgenti in scummvm-it/, patch tools/scummvm-it.patch = git diff v2.9.0, md5 841a39ee5624):
+  a) D40, agende col giorno: Actor::getScheduleDayPos (engines/ultima/nuvie/actors/actor.cpp:1297-1331, chiamata da
+     getSchedulePos :1278-1279 per Ultima VI; actor.h:709), scritta nuova sulla regola dell'originale: indietro ora per ora e
+     giorno per giorno (al piu' una settimana) fino alla prima ora con voci di giorno 0 o di quel giorno, l'ultima di
+     quelle. Vale al cambio d'ora, quando passano piu' ore insieme (riposo) e al caricamento (ActorManager::load ->
+     updateSchedules). Il blocco commentato di Nuvie non e' toccato.
+     Arrivo come l'originale: u6/actor.lua (:1988-2011, e actor_update_all :2045-2060): meta fuori dalla finestra di 11x11
+     caselle attorno all'Avatar (e fuori schermo, per gli stili con la finestra grande) -> messo li' di colpo, come
+     prima; meta dentro -> Actor.walk_in_to_schedule (script/script_actor.cpp:1226-1242; Actor::walk_in_to_schedule,
+     actor.cpp:2020-2077): la strada cercata all'indietro dalla meta (A* di Nuvie, 64 passi al piu'), il PNG messo sul
+     primo passo libero tre caselle oltre il bordo della finestra, poi cammina con WalkInPathFinder (actor.cpp:2009-
+     2018), che gira attorno agli altri PNG. Un tentativo per PNG, meta, ora e riquadro 8x8 dell'Avatar.
+  b) D46, strumenti: usecode/u6_usecode.cpp:1667-1695 (play_instrument): le cifre suonano, ogni altro tasto chiude,
+     stampa il prompt ed e' consumato.
+  c) D47: views/view_manager.cpp:404, :415-420 (lock_input sulla finestra di testo e sul cartello);
+     views/scroll_widget_gump.cpp:177-181 (Invio = pagina giu', all'ultima pagina chiude); keybinding/keys.cpp:481-525
+     e :548-566 (aiuto dei tasti: tutti i tasti di ogni comando; Home, End, PgUp, PgDn, frecce, Invio, Spazio, Alt
+     sinistro dalla tabella u6it_gui.tab, msgctxt «gui/tasto», traduzione/scummvm_extra.po:2363-2412, 12 voci;
+     le vocali accentate diventano vocale e apostrofo, «Giu'»).
+  d) Vento sotto terra: core/weather.cpp:66-73 (Weather::load: calmo con la compagnia ai livelli 1-4, come
+     MapWindow::in_dungeon_level).
+  e) D51: misc/comforts.cpp:230-266 e :268-318: se le comodita' con una scelta (nel file preferenze, o se manca nelle
+     impostazioni) sono tutte al valore purista, quelle senza scelta prendono il valore purista. Il file non si
+     riscrive. Vale per ogni comodita' futura (mappa_mondo, canto_bardo).
+  f) core/converse_interpret.cpp:1639-1649: il commento di match_quality nomina i quattro maestri d'ascia, stesse 11
+     righe.
+  Sito: mappa/web/assets/comune.js:164, AGENDA_SCUMMVM_COL_GIORNO = true (l'unica riga).
+  ultima.dat rifatto con python3 tools/ultima_dat.py (md5 bccffddca5d7): rispetto a prima cambia solo u6/actor.lua.
+
+Strumenti di prova (qui):
+  svm.sh             copia di ../../f61/col-scummvm/svm.sh: gioco da SCRATCH/ul6, display :71, extra.ini nel dominio,
+                     SENZA_U6=1, DATI=cartella dell'extrapath
+  dat_traccia.py     una copia di ultima.dat che a ogni minuto scrive nel registro degli eventi le posizioni e i
+                     lavori di alcuni PNG (la Lua di ScummVM non ha io.stderr); DAT_SORGENTE per partire da un altro dat
+  traccia.py         legge quella traccia dai SEG-*.jsonl
+  sette_giorni.py    il collaudo dei sette giorni (esito in sette_giorni.txt)
+  caricamento.py     la regola al caricamento coi PNG del salvataggio del pacchetto (caricamento.txt)
+  arrivo.py          la regola d'arrivo coi casi misurati nell'originale da ../../agende/dos_arrivo.py (arrivo.txt)
+  ariana.sh          Ariana che arriva alla taverna (ariana_traccia.txt)
+  strumenti_testo.sh strumenti, finestra di testo, aiuto dei tasti
+  vento.sh           il vento sotto terra
+  comodita.sh        D51
+  sito_agende.js, confronta_sito.py   le posizioni del sito per una partita ScummVM accanto a quelle del gioco
+  scenari/           strumento.json, vento_sotto.json, base.json (per banco.py; gli altri scenari li scrivono gli
+                     script in SCRATCH/scenari)
+
+Esiti (binario finale; schermate in schermate/):
+  1. Sette giorni (sette_giorni.txt): 7 giorni x ore 0, 12, 19, 20 x 7 PNG (Thindle 100, zingari 133-137, Mandrake
+     180), partenza alle h-1:58 (h = 0: le 23:58 del giorno prima, il cambio a mezzanotte) coi PNG al posto della voce
+     in vigore secondo l'originale. 196 su 196 come la regola dell'originale, al caricamento (la riga delle h-1:59) e dopo il cambio
+     d'ora (le h:02). La regola di prima avrebbe dato un'altra voce in 108 di quei 196.
+     Confronto col motore di prima (un binario uguale salvo la regola, scummvm_vecchio in SCRATCH, e l'ultima.dat di
+     prima): sette_giorni_prima.txt, 4 casi, 4 su 28 come l'originale (gli zingari restano a Britain il 2º giorno a
+     mezzogiorno, Taynith va a Paws, Mandrake a Trinsic).
+  2. Caricamento (caricamento.txt): il salvataggio del pacchetto (zingari a Yew, Mandrake a letto a Paws) con l'ora
+     cambiata a 13/7 15:00, 12/7 22:00, 8/7 03:00, 11/7 12:30: 28 PNG su 28 alla voce dell'originale al primo minuto (al 4º
+     giorno gli zingari a 432,738 433,739 423,739 423,741 e Mandrake a 405,589, come nella P-B1 dell'originale). Col motore di
+     prima 15 su 28 (caricamento_prima.txt).
+  3. Arrivo (arrivo.txt; l'originale in ../../agende/dos_arrivo_serie*.txt): il 5º giorno, Taynith da Trinsic alla voce
+     [20, 5] (405,587). Compagnia a 403,584 (meta nella finestra): compare alle 20:01 a 399,591, fuori schermo, e
+     arriva alle 20:11 (originale: 396,604 alle 20:11, arriva alle 20:22). A 5 caselle (410,587 e 405,592, meta ancora
+     nella finestra): fa la strada, arriva alle 20:07 e alle 20:19. A 6 caselle (411,587 e 405,593, meta fuori):
+     messa li' alle 20:01 (originale: alle 20:12). Nel caso a 5 caselle a est la prima versione restava bloccata a 403,587
+     dietro un PNG fermo al banco (99, a 404,587): da qui WalkInPathFinder.
+     I casi DOS con Taynith messa altrove (p_x392, Britain, Yew) qui non si rifanno: caricando, ScummVM ricostruisce la
+     voce in vigore ([12, 4]) e la manda a Trinsic; l'originale tiene l'indice salvato in OBJLIST 0x10f1.
+  4. Ariana (ariana_traccia.txt; scenario ../../f61/dialoghi/scenari/f61_arrivo.json, compagnia ferma in taverna dalle
+     18:50): alle 19:01 compare a 373,412, otto caselle dall'Avatar, fuori schermo; entra dalla porta (383,411) alle
+     19:12-19:13, e' al suo posto 378,406 col lavoro 0x90 alle 19:22-19:23 (tre prove; originale: 363,412 alle 19:03, al posto
+     alle 19:14; i PNG di Nuvie fanno una casella al minuto, quelli dell'originale fino a tre). Parlandole:
+     «Eccovi! Papa' e' qui. Adesso suono per lui.», la scena intera, karma 81 -> 86, Matt 0x03. Col motore e la Lua
+     di prima resta a 290,394 col lavoro 0x86 fino alle 19:30 (ariana_traccia_prima.txt), come nel collaudo F6.1. Con lo
+     stile «original+_full_map» a 640x400 (finestra della mappa grande) compare a 359,412, 22 caselle, fuori dalla
+     finestra, e cammina (schermate/ariana_stile_grande.png).
+  5. Strumenti (strumenti_testo.sh, schermate/strumenti.png): Usa-liuto; 1 2 3 suonano e si resta (note nel registro
+     1-6); l: chiude col prompt, niente Guarda; Giu': chiude, la compagnia resta a 303,352; Invio: chiude senza
+     «cosa?»; Esc: chiude, niente menu.
+  6. Finestra di testo (use_text_gumps=yes, libro 110 lungo; schermate/finestra_testo.png): Giu' una riga, PagGiu' e
+     Invio una pagina, PagSu indietro, Fine e Inizio; la compagnia resta a 303,352; Invio sull'ultima pagina chiude
+     senza «cosa?»; Sinistra chiude senza muovere; rotella col puntatore fuori dalla finestra: scorre; clic fuori:
+     chiude; a finestra chiusa la freccia muove (304,352).
+  7. Aiuto dei tasti (H; schermate/aiuto_tasti_*.png): «Sinistra, KP4 - Cammina verso ovest», «Giu', KP2 - Cammina
+     verso sud», «Inizio - Tasto Inizio», «Fine - Tasto Fine», «PagSu», «PagGiu'», «KP Invio, Invio», «Spazio»,
+     «Alt sinistro», «Ctrl+q, q - Esci».
+  8. Vento sotto terra (vento.sh 0 e 2: la compagnia a 83,90,1 col byte 0x1bfa a 0, nord, o 2): «Vento:C»; in superficie
+     il salvataggio del pacchetto resta «Vento:N».
+  9. D51 (comodita.sh; schermate/comodita_d51.png; fa da comodita' nuova diario_gioco, tolta dalle scelte): file tutto
+     purista -> J risponde «cosa?» (spenta); file con portachiavi=si -> J legge il diario (accesa); niente file e
+     impostazioni del dominio tutte puriste -> spenta; niente di niente -> accesa; file con le sole dispensa e parole
+     accentate -> accesa. Il file non si riscrive.
+ 10. Sito (confronta_sito.txt): con la costante a true il sito mette i sette PNG, per una partita ScummVM, dove li
+     mette il gioco in tutti i 196 casi dei sette giorni; col comune.js di prima (costante false) in 88 su 196.
+ 11. Patch: git apply --cached --check su un indice di v2.9.0 intero; applicata con patch -p1 su git archive v2.9.0
+     (engines/engine.cpp, engines/ultima, devtools/create_ultima) i 93 file sono identici a scummvm-it. I nove .cpp
+     toccati ricompilati: nessun avviso. python3 tools/u6it.py check: ok, 208 voci dei menu (196 + 12).

@@ -1,0 +1,62 @@
+== 1 npc 39 chieste ['beyvin', 'runa', 'enumbra', 'penumbra', 'addio'] evidenziate []
+  narratore Vedete un gentiluomo dall'aria di chi è avvezzo al comando. 
+  png       "Salute a voi, Avatar. Posso aiutarvi in qualcos'altro?" 
+  narratore Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. 
+  png       "Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato." 
+  png       "Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto." 
+  avatar    beyvin 
+  png       "Beyvin non c'è più. Moonglow ha perso il suo uomo più onesto." 
+  avatar    runa 
+  png       "L'avevo affidata a Beyvin, l'uomo più onesto che abbia mai conosciuto. Ora che non c'è più, che serva alla vostra impresa." 
+  avatar    enumbra 
+  png       "Bella domanda..." 
+  avatar    penumbra 
+  png       "Non ho mai capito che cosa ci trovasse Beyvin, in lei." 
+  avatar    addio 
+  png       "Alla prossima, dunque." 
+== 2 npc 39 chieste [] evidenziate []
+  narratore Vedete un gentiluomo dall'aria di chi è avvezzo al comando. 
+  png       "Salute a voi, Avatar. Posso aiutarvi in qualcos'altro?" 
+  avatar     
+  png       "Alla prossima, dunque." 
+== 3 npc 44 chieste ['addio'] evidenziate []
+  narratore Vedete un uomo biondo, dalle spalle larghe e dal volto severo, senza un sorriso. 
+  png       "Sono Nomaan. Qual è il vostro nome, milord?" 
+  avatar     
+  narratore Fa un rigido inchino. "Lieto di conoscervi, milord." 
+  narratore Gli mostrate la Runa del Valore. Spalanca gli occhi. "La Runa del Valore! Proprio quella che si portò via il ratto!" 
+  png       "Come avete fatto... no, non ve lo chiedo. Tenetela, milord: è in mani più degne delle mie." 
+  avatar    addio 
+  png       "Buona giornata a voi, milord." 
+== 4 npc 59 chieste ['addio'] evidenziate []
+  narratore Vedete una donna alta e severa, dai capelli rossi ingrigiti e dal cipiglio perenne. 
+  png       "Vi do di nuovo il benvenuto nella mia sala, degno Avatar." 
+  png       "Dunque la Runa della Giustizia è stata ritrovata, finalmente. Portatela con giustizia, Avatar; e a impresa compiuta, ricordate che fu mandata qui perché la custodissimo." 
+  avatar    addio 
+  png       "Possiate trovare, nella vostra impresa, ciò che meritate." 
+== 5 npc 60 chieste ['addio'] evidenziate ['andà', 'figli']
+  narratore Vedete un uomo basso e tarchiato, vestito di stracci. 
+  png       "Quanto so' contento de vedervi, milord!" 
+  png       "Siete l'ultima luce che me resta in 'sto mondo de tenebre." 
+  narratore Sogghigna dietro le sbarre. "Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua..." 
+  avatar    addio 
+  png       "Ve prego, milord! Diteje de lasciamme andà a casa!" ['andà']
+  png       "Parlateje dei miei poveri figli senza padre! A voi ve daranno retta!" ['figli']
+== 6 npc 66 chieste ['addio'] evidenziate []
+  narratore Vedete una cantastorie vestita con semplicità. 
+  png       "Salve, Sir Thomas." 
+  png       "Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene." 
+  avatar    addio 
+  png       "Mi ha fatto piacere chiacchierare con voi." 
+== 7 npc 94 chieste ['addio'] evidenziate []
+  narratore Vedete un tipo robusto, con un'espressione di placida concentrazione. 
+  png       "Salve, Sir Thomas. Che piacere rivedervi." 
+  narratore Sembra un po' imbarazzato. 
+  png       "Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me." 
+  avatar    addio 
+  png       "Se posso aiutarvi in qualcos'altro, fatemelo sapere." 
+== 8 npc 44 chieste [] evidenziate []
+  narratore Vedete un uomo biondo, dalle spalle larghe e dal volto severo, senza un sorriso. 
+  png       "Salve di nuovo, milord." 
+  avatar     
+  png       "Buona giornata a voi, milord." 

@@ -1,0 +1,283 @@
+; Stivius - CONVERSE.A elemento 84, NPC 84
+    SIDENT 84 "Stivius"
+    SLOOK "a tiny little man with wild eyes."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Yeah. Ok. Yeah.\""
+    WAIT
+    TEXT "\nHe looks you up and down and then claps his hands together. \"Yeah. Ok. Yeah.\"\n"
+    WAIT
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L001
+L000:
+    TEXT "\"Back for some more wine?\"\n"
+    JUMP L900
+L001:
+    TEXT "\n\"What can I do you for?\"\n"
+L900:
+    IF d3:90 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\"Yeah. Ok. Yeah.\" He will not meet your eyes.*\n\n\"That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L002:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"@Stivius the wine merchant is mine.\"\n"
+    JUMP L002
+    KEYWORDS "stiv"
+    ANSWER
+    TEXT "\"Quite a name, eh?\"\n"
+    JUMP L002
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I make @wine.\""
+    KEYWORDS "buy,wine,merc"
+    ANSWER
+    TEXT "\"Yeah. Maybe you want to buy some.\"\n*\n"
+    JUMP L003
+    KEYWORDS "ghos"
+    ANSWER
+    TEXT "\"It's not just a @tale you've been hearing.\"\n"
+    JUMP L002
+    KEYWORDS "tale"
+    ANSWER
+    TEXT "\"Everyone knows that @Quenton haunts this town.\""
+    WAIT
+    TEXT "\n\n\"If I had been @murdered by those evil ones...but that's just gossip.\"\n"
+    JUMP L002
+    KEYWORDS "ones,murd"
+    ANSWER
+    TEXT "\"It was late one night and I had just returned from my fields.\""
+    WAIT
+    TEXT "\n\n\"'Course my path takes me right by @Gideon's garden.\""
+    WAIT
+    TEXT "\n\"I heard a @noise by the well and saw some @dark forms hunched there.\""
+    WAIT
+    TEXT "\n\n\"They had huge wings and @evil red eyes.\""
+    WAIT
+    TEXT "\n\n\"I ran like the wind to my doorway. I was sure I was dead.\"\n"
+    JUMP L002
+    KEYWORDS "quen"
+    ANSWER
+    TEXT "\"He was a nice enough soul. I sold many bottles to him.\"\n"
+    JUMP L002
+    KEYWORDS "gide,gard"
+    ANSWER
+    TEXT "\"Gideon runs the Haunting @Inn.\""
+    WAIT
+    TEXT "\n\n\"His @wife has a garden which you can see from my front door.\"\n"
+    JUMP L002
+    KEYWORDS "haun,inn"
+    ANSWER
+    TEXT "\"It's the Inn straight across the lane from here.\"\n"
+    JUMP L002
+    KEYWORDS "wife"
+    ANSWER
+    TEXT "\"She doesn't do much. Helps him run the place.\"\n"
+    JUMP L002
+    KEYWORDS "nois"
+    ANSWER
+    TEXT "\"Twas a strange @whispering, in a tongue I could not understand.\"\n"
+    JUMP L002
+    KEYWORDS "stra,whis,tong"
+    ANSWER
+    TEXT "\"It didn't sound like any language I ever heard.\""
+    WAIT
+    TEXT "\n\n\"More like one o' them guild @languages.\"\n"
+    JUMP L002
+    KEYWORDS "guil,lang"
+    ANSWER
+    TEXT "\"Like the one the @alchemist speaks.\"\n"
+    JUMP L002
+    KEYWORDS "alch"
+    ANSWER
+    TEXT "\"Go ask old @Horance. He can tell ya - if you can understand him!\"\n"
+    JUMP L002
+    KEYWORDS "hora"
+    ANSWER
+    TEXT "\"He lives over on @Ivers Rounding by himself.\n"
+    JUMP L002
+    KEYWORDS "iver,roun"
+    ANSWER
+    TEXT "\"You must be new to this village.\""
+    WAIT
+    TEXT "\n\"Go see @Marney, she'll get you there.\"\n"
+    JUMP L002
+    KEYWORDS "marn"
+    ANSWER
+    TEXT "\"She's the daughter of @Quenton - the ghost.\"\n"
+    JUMP L002
+    KEYWORDS "dark,form"
+    ANSWER
+    TEXT "\"I couldn't see too clearly. They were about man-@sized though.\"\n"
+    JUMP L002
+    KEYWORDS "man,size"
+    ANSWER
+    TEXT "\"Yes, but they were hunched down so it was hard to see them.\"\n"
+    JUMP L002
+    KEYWORDS "huge,wing,evil,red,eyes"
+    ANSWER
+    TEXT "His eyes widen. \"@Gargoyles they were!\""
+    WAIT
+    TEXT "\n\n\"Must'a been ten or @twelve of 'em.\"\n"
+    JUMP L002
+    KEYWORDS "ten,twel"
+    ANSWER
+    TEXT "\"Well, perhaps more like two or three.\""
+    WAIT
+    TEXT "\n\n\"I didn't stay around and count 'em.\"\n"
+    JUMP L002
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"Yes. Big, ugly, snarling beasts.\""
+    WAIT
+    TEXT "\n\"'Course, they were @kneeling when I saw 'em.\"\n"
+    JUMP L002
+    KEYWORDS "knee"
+    ANSWER
+    TEXT "\"You know, on their knees.\"\n"
+    JUMP L002
+    KEYWORDS "tren,bell"
+    ANSWER
+    TEXT "\"I don't care much for him. He's always trying to get me to sell him my wine cheaper.\"\n"
+    JUMP L002
+    KEYWORDS "deza"
+    ANSWER
+    TEXT "\"She's my sweetie.\""
+    WAIT
+    TEXT "\n\nHe clasps his hands next to his cheek. \"I count the hours until I can see her.\"\n"
+    JUMP L002
+    KEYWORDS "mich"
+    ANSWER
+    TEXT "\"I have never talked to him. He bought wine from me once but that's it.\"\n"
+    JUMP L002
+    KEYWORDS "lord,brit"
+    ANSWER
+    TEXT "\"Well, what's to say? I am glad he is again our ruler.\"\n"
+    JUMP L002
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Come back if you get thirsty.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Ask someone else about that.\"\n"
+    ENDANSWER
+    JUMP L002
+L003:
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L006
+    ENDIF
+L004:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L005:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L005
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L004
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+L006:
+    DECL 0 VAR
+    ASSIGN d3:1 EVAL
+L007:
+    DECL 0 SVAR
+    ASSIGN d2@L011 0 VAR d3:1 SUB DATA EVAL
+    TEXT "#0. $0\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    IF 0 VAR d3:7 LT EVAL
+    JUMP L007
+    ENDIF
+    TEXT "\"Which item?\" "
+    INPUTNUM 0 VAR
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    IF 0 VAR d3:6 GT EVAL
+    JUMP L006
+    ENDIF
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 SUB EVAL
+    SETNAME 3 VAR EVAL
+    DECL 0 SVAR
+    ASSIGN d2@L011 0 VAR DATA EVAL
+    DECL 1 VAR
+    ASSIGN d2@L009 0 VAR DATA EVAL
+    TEXT "$N smiles at $Y. \"For $0 it will cost you #1 gold. Interested?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    JUMP L006
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF 3 VAR CANCARRY d3:88 1 VAR WEIGHT ADD d2@L010 0 VAR DATA d3:1 WEIGHT LT EVAL
+    TEXT "\"You look pretty full to me.\""
+    WAIT
+    TEXT "\n"
+    JUMP L001
+    ENDIF
+    IF 3 VAR d3:88 OBJCOUNT d2@L009 0 VAR DATA GE EVAL
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d2@L009 0 VAR DATA EVAL
+    NEW 3 VAR EVAL d2@L010 0 VAR DATA EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "\"Excellent!\" After accepting $Y's gold, $N hands over the wine."
+    WAIT
+    TEXT "\n"
+    DECL 5 VAR
+    ASSIGN d3:1 EVAL
+    DECL 1 SVAR
+    ASSIGN d2@L011 0 VAR DATA EVAL
+    TEXT "\n"
+    JUMP L006
+    ELSE
+    TEXT "$N looks at $Y. \"You don't have enough gold.\""
+    WAIT
+    TEXT "\n"
+    JUMP L001
+    ENDIF
+L008:
+    IF 5 VAR EVAL
+    TEXT "\"Enjoy your $1.\""
+    WAIT
+    TEXT "\n"
+    JUMP L001
+    ENDIF
+    TEXT "\"Too bad, it's really good wine.\""
+    WAIT
+    TEXT "\n"
+    JUMP L001
+L009:
+    DATA "\n\x00\x14\x00\x1e\x00(\x00d\x00d\x00"
+L010:
+    DATA "s\x00s\x00s\x00s\x00s\x00s\x00"
+L011:
+    DATA "White Wine\x00Red Wine\x00Dry Wine\x00Sweet Wine\x00Skara Red\x00Skara Dry\x00"

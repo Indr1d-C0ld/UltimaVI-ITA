@@ -1,0 +1,29 @@
+Collaudo backup F6.9, 15/10/2026
+--- cron (env -i, cwd /) contro le sorgenti vere, dest nello scratch
+uscita=0
+uscita=0 secondi=4
+2026-10-15 15:10:28 INFO --- backup 2026-10-15_151028 in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/col-backup/cron/dest
+2026-10-15 15:10:35 INFO spazio: liberi 6885 MB, al massimo ne servono 2292 (sorgenti piu' 1 GiB)
+2026-10-15 15:28:04 INFO progetto: 55,306 (reg: 52,540, dir: 2,747, link: 19) file, 52,540 nuovi o cambiati (1,210,592,234 bytes byte copiati)
+2026-10-15 15:28:11 INFO privato: 3 (reg: 2, dir: 1) file, 2 nuovi o cambiati (92 bytes byte copiati)
+2026-10-15 15:28:11 INFO privato/appunti: 53248 byte copiati come byte, senza seguire collegamenti
+2026-10-15 15:28:12 INFO scummvm-salvataggi: 3 (reg: 1, dir: 2) file, 1 nuovi o cambiati (175,325 bytes byte copiati)
+2026-10-15 15:28:12 INFO scummvm-config: 2 (reg: 1, dir: 1) file, 1 nuovi o cambiati (54 bytes byte copiati)
+2026-10-15 15:28:54 INFO manifesto: 52554 file (1156 MB riletti, il resto ripreso dalla notte prima)
+2026-10-15 15:28:54 INFO fatto in 1106 s: 2026-10-15_151028 (0 avvisi); restano 1 istantanee; liberi 4513 MB
+2026-10-15 15:47:33 INFO --- backup 2026-10-15_154733 in /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f69/col-backup/cron/dest
+2026-10-15 15:47:35 INFO spazio: liberi 4469 MB, al massimo ne servono 2293 (sorgenti piu' 1 GiB)
+2026-10-15 15:47:36 INFO progetto: 55,307 (reg: 52,541, dir: 2,747, link: 19) file, 1 nuovi o cambiati (1,146 bytes byte copiati)
+2026-10-15 15:47:36 INFO privato: 3 (reg: 2, dir: 1) file, 0 nuovi o cambiati (0 bytes byte copiati)
+2026-10-15 15:47:36 INFO privato/appunti: 53248 byte copiati come byte, senza seguire collegamenti
+2026-10-15 15:47:36 INFO scummvm-salvataggi: 3 (reg: 1, dir: 2) file, 0 nuovi o cambiati (0 bytes byte copiati)
+2026-10-15 15:47:36 INFO scummvm-config: 2 (reg: 1, dir: 1) file, 0 nuovi o cambiati (0 bytes byte copiati)
+2026-10-15 15:47:37 INFO manifesto: 52555 file (0 MB riletti, il resto ripreso dalla notte prima)
+2026-10-15 15:47:37 INFO fatto in 3 s: 2026-10-15_154733 (0 avvisi); restano 2 istantanee; liberi 4460 MB
+--- rotazione
+== rotazione
+ok  rotazione: 150 giorni senza errori   [[]]
+ok  rotazione: alla fine   [20 istantanee, dalla 2027-01-24_044700 alla 2027-03-14_044700, 8 settimane ISO]
+ok  rotazione: spazio   [556K]
+   tenute: 2027-01-24 2027-01-31 2027-02-07 2027-02-14 2027-02-21 2027-02-28 2027-03-01 2027-03-02 2027-03-03 2027-03-04 2027-03-05 2027-03-06 2027-03-07 2027-03-08 2027-03-09 2027-03-10 2027-03-11 2027-03-12 2027-03-13 2027-03-14
+3/3 ok

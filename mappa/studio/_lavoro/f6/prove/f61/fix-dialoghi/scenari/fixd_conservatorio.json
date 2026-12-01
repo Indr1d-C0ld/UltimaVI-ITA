@@ -1,0 +1,13 @@
+{
+ "descrizione": "Correzione F6.1 dopo il collaudo: il giorno dopo la scena, alle 10:50 al Conservatorio accanto a Kenneth e Ariana; Matt ha sentito (0x03), Anya ha ringraziato e dato la torta (0x3f), Ariana ha riavuto la runa (0x57)",
+ "per": [
+  "Kenneth dopo la scena (A011 L110): «matt», «sordo», «udito» non mandano piu' da Ariana",
+  "Ariana dopo la scena con «papa» (A013 L250) e il riprestito della runa (A013 L240): la battuta non finisce piu' con una domanda"
+ ],
+ "note": "Ariana 0x57: conosciuta (0), coraggio (1), runa riportata (2), promessa dell'originale (4), runa data (6); bit 5 e 7 spenti come dopo il permesso vero. La runa 243 e' nel suo inventario, come nel salvataggio del pacchetto: con il bit 6 L003 porta a L240.",
+ "ora": "10:50",
+ "compagnia": {"pos": [289, 396, 0], "formazione": [[0, 0], [1, 0], [1, 1], [0, 1]]},
+ "flag": {"Anya": "0x3f", "Matt": "0x03", "Ariana": "0x57", "Kenneth": "0x01", "Tiberius": "0x01"},
+ "png": [{"attore": "Kenneth"}, {"attore": "Ariana"}],
+ "prova": {"schermate": []}
+}

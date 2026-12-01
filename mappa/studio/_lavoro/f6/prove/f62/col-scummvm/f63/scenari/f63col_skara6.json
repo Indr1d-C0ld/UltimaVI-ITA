@@ -1,0 +1,20 @@
+{
+ "descrizione": "Skara Brae dopo Quenton (Quenton e Michael bit 0 e 5), alle 10 nella piazza, con i sei paesani del lotto R2 fermi accanto alla compagnia; la Runa della Spiritualita' resta nella cassa di Marney",
+ "per": [
+  "collaudo ScummVM della F6.3: R18 al primo colloquio (senza R17), R19, R20, R21, R22 al primo incontro, R23 al primo incontro, una volta sola, col cronista: sei righe e «Skara Brae ricorda Quenton» dal vivo"
+ ],
+ "note": "Marney, Marta, Gideon, Yorl conosciuti (0x01), Trenton e Stivius no (0x00). I sei 'vicino' con lavoro 0 (fermi), come Chuckles in f63/sito/scenari/f63_sito_skara.json.",
+ "ora": "10:00",
+ "compagnia": {"pos": [85, 513, 0]},
+ "flag": {"Marney": "0x01", "Marta": "0x01", "Gideon": "0x01", "Yorl": "0x01", "Trenton": "0x00", "Stivius": "0x00"},
+ "bit": {"Quenton": [0, 5], "Michael": [0, 5]},
+ "png": [
+  {"attore": "Marney", "vicino": [-2, 0], "lavoro": 0},
+  {"attore": "Marta", "vicino": [2, 0], "lavoro": 0},
+  {"attore": "Gideon", "vicino": [0, 2], "lavoro": 0},
+  {"attore": "Yorl", "vicino": [0, -2], "lavoro": 0},
+  {"attore": "Trenton", "vicino": [-2, 2], "lavoro": 0},
+  {"attore": "Stivius", "vicino": [2, 2], "lavoro": 0}
+ ],
+ "prova": {"schermate": []}
+}

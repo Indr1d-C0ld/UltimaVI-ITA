@@ -1,0 +1,80 @@
+{
+ "prova": "s_mortude",
+ "scenario": "f65a_mortude",
+ "binario_sha1": "f23e99d4b769",
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:nome",
+  "Return",
+  "sleep:2",
+  "avanti:1",
+  "type:ciao",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "avanti:2",
+  "type:ciao",
+  "Return",
+  "sleep:2",
+  "avanti:2"
+ ],
+ "autosave_period": 59,
+ "karma": [
+  81,
+  81
+ ],
+ "flag_vivo": {
+  "1": "00",
+  "101": "01"
+ },
+ "compagnia_cambia": [],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "101": "0x01"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "101": []
+ },
+ "battute": [
+  "narratore: Vedete un uomo largo quasi quanto è alto.",
+  "png: \"Che c'è?\" brontola.",
+  "avatar: nome",
+  "png: \"Come dice l'insegna sulla mia porta: 'Mortude il Cordaio'.\"",
+  "avatar: ciao",
+  "png: \"Sì, sì.\" Se ne va arrancando e brontolando.",
+  "narratore: Vedete un uomo largo quasi quanto è alto.",
+  "png: \"E adesso che c'è?\" sospira.",
+  "avatar: ciao",
+  "png: \"Sì, sì.\" Se ne va arrancando e brontolando."
+ ]
+}

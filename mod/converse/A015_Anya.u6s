@@ -1,0 +1,515 @@
+; Anya - CONVERSE.A elemento 15, NPC 15
+; F6.1, il silenzio di Matt (mappa/studio/PROGETTO_F6.md par. 3.1, decisioni D4 e D5; bozza in
+;   mappa/studio/_lavoro/f6/missioni.md, appendice A; ritocchi della revisione, par. 8, solo nel .po).
+;   Bit di Anya, che prima usava solo lo 0 (liberi in src/ e mod/, nei dati del sito, nel Lua e nel
+;   C++: riverificato l'8/10/2026, PROGETTO_F6.md par. 2.3):
+;   1 l'Avatar ha promesso di provarci ("si'" a L005), e Anya lo manda da Tiberius;
+;   2 Tiberius ha spiegato (A026 L100); 3 Kenneth ha spiegato (A011 L100);
+;   4 Anya ha ringraziato dopo la scena (bit 1 di Matt, A013 L211): +5 di karma, una volta sola,
+;     perche' L230 si raggiunge solo col bit 4 spento e lo accende;
+;   5 la torta del ringraziamento e' stata data (con il controllo del peso come la vendita a L015;
+;     se l'Avatar non la puo' portare, Anya la tiene da parte e la da' a un saluto dopo, L235).
+;   Il bit 6 e' prenotato per le reazioni R09/R10 della F6.2, il 7 resta libero.
+;   Dopo la scena "marito" e "desiderio" non dicono piu' che "non accadra' mai" (L220); con la
+;   promessa fatta "desiderio" non ripete la domanda (L221). Il "no" alla domanda resta -5,
+;   ripetibile, come nell'originale. Niente IF annidati.
+; F6.2, il mondo si accorge di te: lotto R1, le imprese (mappa/studio/PROGETTO_F6.md par. 3.3; D12-D19 tutte (a)).
+;   R09/R10 prima del saluto (D17 a), subito dopo i blocchi di Matt, che saltano gia' via: una cosa per volta.
+;   Bit 6 di Anya, uno solo per le due (l'una o l'altra): R10 se Ariana ha dato la runa (bit 6 di Ariana) col
+;   permesso mai dato (bit 5 di Ariana: l'Avatar ha mentito), e salta a L002, niente benvenuto dopo il
+;   rimprovero; R09 se la runa e' stata data col permesso. Non toccano il karma (la bugia costa gia' -10,
+;   A013 L004) e restano vere anche con la runa riportata ad Ariana. Resta libero il 7.
+    SIDENT 15 "Anya"
+    SLOOK "a buxom woman who looks hard working, yet contented."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    IF 32 VAR d3:144 EQ EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"I'm sorry, $G, but I've just an hour to myself today.\""
+    WAIT
+    TEXT "\n\n\"I'll gladly talk with thee later.\"\n"
+    BYE
+L000:
+    IF d3:14 d3:1 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
+    JUMP L230
+    ENDIF
+    IF d3:235 d3:4 FLAG d3:235 d3:5 FLAG d3:0 EQ LAND EVAL
+    JUMP L235
+    ENDIF
+    IF d3:13 d3:6 FLAG d3:13 d3:5 FLAG LAND d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "Her smile fades when she sees you.*\n\n\"Ariana says thou didst tell her I had given thee leave to borrow her rune. I gave no such leave, $G.\"*\n\n\"I had thought honesty mattered more to thee.\""
+    SETF d3:235 EVAL d3:6 EVAL
+    JUMP L002
+    ENDIF
+    IF d3:13 d3:6 FLAG d3:13 d3:5 FLAG d3:0 EQ LAND d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Ariana tells me she lent thee her rune. She hath talked of naught else since: her rune, in the hands of the Avatar!\"*\n\n"
+    SETF d3:235 EVAL d3:6 EVAL
+    ENDIF
+    TEXT "\"Good $T, $G, and welcome to the Blue Boar Tavern. Art thou here for @business or @pleasure?\""
+    JUMP L002
+L001:
+    TEXT "\"Anything else I can do for thee?\""
+L002:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Anya.\""
+    JUMP L002
+    KEYWORDS "gyps"
+    ANSWER
+    TEXT "\"They pass by Britain occasionally. I believe they travel on the King's @Way.\""
+    JUMP L002
+    KEYWORDS "king,way"
+    ANSWER
+    TEXT "\"The King's Way is the oldest road in Britain.\""
+    JUMP L002
+    KEYWORDS "job,work"
+    ANSWER
+    TEXT "\"I run this tavern to support my @family. The hours are long, but my husband offers what help he can.\""
+    WAIT
+    TEXT "\n\n\"We make enough to pay for my daughter's schooling, so 'tis all worthwhile.\""
+    JUMP L002
+    KEYWORDS "fami,supp"
+    ANSWER
+    TEXT "\"My husband @Matt, and my daughter @Ariana.\""
+    JUMP L002
+    KEYWORDS "husb,matt"
+    ANSWER
+    IF d3:14 d3:1 FLAG EVAL
+    JUMP L220
+    ENDIF
+    TEXT "\"He had an accident as a child which left him deaf and dumb, but I love him all the same.\""
+    WAIT
+    TEXT "\n\n\"I only @wish he could hear our daughter play, just once.\""
+    WAIT
+    TEXT "\n\n\"But 'twill ne'er come to pass. He lives in a world of eternal silence.\""
+    JUMP L002
+    KEYWORDS "acci,deaf,dumb,wish,sile"
+    ANSWER
+    IF d3:14 d3:1 FLAG EVAL
+    JUMP L220
+    ENDIF
+    IF d3:235 d3:1 FLAG EVAL
+    JUMP L221
+    ENDIF
+    TEXT "Her face brightens suddenly. \"You have the look of one who practices the art of magic.\""
+    WAIT
+    TEXT "\n\n\"Perhaps thou couldst find some spell that might restore my husband's hearing!\""
+    WAIT
+    TEXT "\n\n\"I know 'tis a lot to ask, but wilt thou try?\" "
+    JUMP L005
+    KEYWORDS "daug,aria"
+    ANSWER
+    TEXT "\"Ariana is the light of my life. Seems she had scarce learned to walk when she first showed a gift for music.\""
+    WAIT
+    TEXT "\n\n\"She studies now with the @bards at the Conservatory.\""
+    JUMP L002
+    KEYWORDS "musi,bard,cons"
+    ANSWER
+    TEXT "\"Bless their hearts for teaching her well. She'll be no tavern wench when she grows older.\""
+    WAIT
+    TEXT "\n\n\"Perhaps she'll even be court musician to Lord British some day...\""
+    JUMP L002
+    KEYWORDS "mant"
+    ANSWER
+    TEXT "\"Thou shouldst ask my daughter of that. Methinks the bards have taught her of it.\""
+    JUMP L002
+    KEYWORDS "rune,comp,perm,borr"
+    ANSWER
+    IF d3:13 d3:7 FLAG d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+    IF d3:13 d3:5 FLAG EVAL
+    JUMP L004
+    ENDIF
+    TEXT "\"I already gave thee my permission to borrow the rune!\""
+    WAIT
+    TEXT "\n\"Do thou be careful not to lose the stone or let any harm befall it. Ariana would never forgive herself.\""
+    JUMP L002
+    KEYWORDS "plea"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"'Tis good to talk with thee again. Things have been slow around here since the @gypsies left.\""
+    ELSE
+    TEXT "\"Good! Perhaps thou might stay and talk with me a while, before I'm back about my work.\""
+    ENDIF
+    JUMP L002
+    KEYWORDS "cake"
+    ANSWER
+    JUMP L012
+    KEYWORDS "mead"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L006
+    KEYWORDS "ale"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L006
+    KEYWORDS "wine"
+    ANSWER
+    DECL 4 VAR
+    ASSIGN d3:2 EVAL
+    JUMP L006
+    KEYWORDS "rati"
+    ANSWER
+    JUMP L017
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Come back any time.\"\n"
+    BYE
+    ENDIF
+    TEXT "\"Well, 'tis time I was back about my work. Dishes to wash, food to cook, drinks to serve...\""
+    WAIT
+    TEXT "\n\n\"I thank thee for stopping by to brighten my day with thy conversation. Do thou come again.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+    KEYWORDS "y,buy,sell,busi"
+    ANSWER
+    TEXT "\"Wouldst thou like @ale, @mead, @wine, @rations, or perhaps a @cake?\""
+    JUMP L002
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I cannot help thee with that.\""
+    ENDANSWER
+    JUMP L002
+L003:
+    TEXT "\"Ah, twas the proudest moment of my life when they awarded my dear little Ariana the Rune of Compassion.\""
+    WAIT
+    TEXT "\n\n\"They said she was the most promising student they'd ever had at the Conservatory.\""
+    WAIT
+    TEXT "\n\n\"I'm sure she would show thee the rune, if thou wouldst care to see it.\""
+    JUMP L002
+L004:
+    TEXT "\"Thou dost wish to borrow the Rune of Compassion from my daughter?\" She pauses a while in thought."
+    WAIT
+    TEXT "\n\n\"Very well--thou dost have an honest face. I grant thee my permission.\""
+    CLEARF d3:13 EVAL d3:5 EVAL
+    JUMP L002
+L005:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Oh, thank you, $G!\""
+    SETF d3:235 EVAL d3:1 EVAL
+    WAIT
+    TEXT "\n\n\"Tiberius the healer hath tended Matt since he was a lad. If any knoweth what might be done, 'tis he.\""
+    WAIT
+    TEXT "\n\n\"By day he keepeth his shop north of here, and of an evening he taketh his supper with us.\""
+    KEYWORDS "n"
+    ANSWER
+    TEXT "Her look of hope changes to one of sorrow as she looks down at the floor to hide her embarrassment."
+    WAIT
+    TEXT "\n\n\"I'm sorry to have bothered thee,\" she says. \"I'm sure thou hast more important things to do.\""
+    SUBKARMA d3:5 EVAL
+    ENDANSWER
+    JUMP L002
+L006:
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L009
+    ENDIF
+L007:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L008:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L008
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L011
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L007
+    ENDIF
+L009:
+    SETNAME 3 VAR d3:0 NPC EVAL
+    DECL 1 VAR
+    ASSIGN d2@L024 4 VAR DATA EVAL
+    TEXT "\"That'll be #1 crowns, $Y. Wouldst thou like some?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    JUMP L010
+    KEYWORDS "n"
+    ANSWER
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L011
+    ENDANSWER
+L010:
+    DECL 9 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+    IF 9 VAR d3:88 OBJCOUNT 1 VAR LT EVAL
+    TEXT "\"I'm sorry, but you don't have enough gold.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    IF 9 VAR CANCARRY d3:88 1 VAR WEIGHT ADD d2@L025 4 VAR DATA d3:1 WEIGHT LT EVAL
+    TEXT "\"You don't have room to carry it.\""
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L011
+    ENDIF
+    DELETE 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 1 VAR EVAL
+    NEW 3 VAR d3:0 NPC EVAL d2@L025 4 VAR DATA EVAL d3:0 EVAL d3:1 EVAL
+    SETNAME 3 VAR d3:0 NPC EVAL
+    TEXT "\"Fine!\" After accepting $Y's gold, $N hands over the purchase."
+    WAIT
+    DECL 5 VAR
+    ASSIGN d3:1 EVAL
+    DECL 1 SVAR
+    ASSIGN d2@L026 4 VAR DATA EVAL
+    TEXT "\n\n"
+    JUMP L011
+L011:
+    IF 5 VAR EVAL
+    TEXT "\"Enjoy your $1.\""
+    WAIT
+    ENDIF
+    TEXT "\n\n"
+    JUMP L001
+L012:
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L015
+    ENDIF
+L013:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L014:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L014
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L016
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L013
+    ENDIF
+L015:
+    SETNAME 3 VAR d3:0 NPC EVAL
+    TEXT "$N asks $Y, \"It'll be 8 gold for the cake. Is that alright?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    DECL 9 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+    IF 9 VAR d3:88 OBJCOUNT d3:8 LT EVAL
+    TEXT "\"I'm sorry, but you don't have enough gold.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    IF 9 VAR CANCARRY d3:88 d3:8 WEIGHT ADD d3:131 d3:1 WEIGHT LT EVAL
+    TEXT "\"You don't have room to carry it.\""
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L016
+    ENDIF
+    DELETE 9 VAR EVAL d3:88 EVAL d3:0 EVAL d3:8 EVAL
+    NEW 9 VAR EVAL d3:131 EVAL d3:0 EVAL d3:1 EVAL
+    SETNAME 9 VAR EVAL
+    TEXT "$N gives $Y the cake."
+    WAIT
+    DECL 5 VAR
+    ASSIGN d3:1 EVAL
+    TEXT "\n\n"
+    JUMP L016
+    KEYWORDS "n"
+    ANSWER
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L016
+    ENDANSWER
+L016:
+    IF 5 VAR EVAL
+    TEXT "\"I hope thou dost enjoy it!\""
+    WAIT
+    ENDIF
+    TEXT "\n\n"
+    JUMP L001
+L017:
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L020
+    ENDIF
+L018:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L019:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L019
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L001
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L018
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+L020:
+    SETNAME 3 VAR EVAL
+    IF 3 VAR CANCARRY d3:88 d3:4 WEIGHT ADD d3:129 d3:1 WEIGHT LT 3 VAR d3:88 OBJCOUNT d3:4 LT LOR EVAL
+    DECL 9 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L021
+    ENDIF
+    TEXT "\"My price is 4 gold for each ration. How many do you want, $Y?\" "
+    INPUT 9 VAR
+    IF 9 VAR d4:200 GT EVAL
+    DECL 9 VAR
+    ASSIGN d4:200 EVAL
+    ENDIF
+    DECL 8 VAR
+    ASSIGN 9 VAR EVAL
+    IF 9 VAR d3:0 EQ EVAL
+    JUMP L001
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+L021:
+    DECL 6 VAR
+    ASSIGN d3:0 EVAL
+    DECL 7 VAR
+    ASSIGN d3:0 EVAL
+    IF 3 VAR CANCARRY d3:88 d3:4 WEIGHT ADD d3:129 9 VAR WEIGHT LT EVAL
+    DECL 6 VAR
+    ASSIGN d3:1 EVAL
+    DECL 0 VAR
+    ASSIGN d3:1 EVAL
+    DECL 9 VAR
+    ASSIGN 9 VAR d3:1 SUB EVAL
+    JUMP L022
+    ENDIF
+    IF 3 VAR d3:88 OBJCOUNT 9 VAR d3:4 MUL LT EVAL
+    DECL 7 VAR
+    ASSIGN d3:1 EVAL
+    DECL 9 VAR
+    ASSIGN 9 VAR d3:1 SUB EVAL
+    JUMP L022
+    ENDIF
+    JUMP L023
+L022:
+    IF 9 VAR EVAL
+    JUMP L021
+    ENDIF
+    IF 6 VAR EVAL
+    SETNAME 3 VAR EVAL
+    TEXT "\"You haven't any room in your pack.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    IF 7 VAR EVAL
+    SETNAME 3 VAR EVAL
+    TEXT "\"I'm sorry, but you don't have enough gold.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+L023:
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL 9 VAR d3:4 MUL EVAL
+    NEW 3 VAR EVAL d3:129 EVAL d3:0 EVAL 9 VAR EVAL
+    IF 8 VAR 9 VAR EQ EVAL
+    SETNAME 3 VAR EVAL
+    TEXT "$N hands the rations to $Y."
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+    ENDIF
+    SETNAME 3 VAR EVAL
+    TEXT "She hands $Y #9 mutton ration\\s."
+    WAIT
+    TEXT "\n\n"
+    IF 0 VAR EVAL
+    TEXT "\"That's all you can carry.\""
+    ELSE
+    TEXT "\"That's all you can afford.\""
+    ENDIF
+    WAIT
+    TEXT "\n\n"
+    JUMP L001
+; --- F6: Matt dopo la scena, la promessa gia' fatta, il ringraziamento -------------------
+L220:
+    TEXT "\"My Matt hath lived in silence since he was a boy. Yet he hath felt our Ariana play, and 'twas thy doing.\""
+    WAIT
+    TEXT "\n\n\"Now he taps out her tunes on the tables while I serve. The customers stare. I think him the happiest man in Britain.\""
+    JUMP L002
+L221:
+    TEXT "\"Thou art still trying for my Matt? Bless thee. Whatever comes of it, I'll not forget thy kindness.\""
+    JUMP L002
+L230:
+    TEXT "Anya hurries over, wiping her hands on her apron. Her eyes are red, but she is smiling.\n*\n\"I saw it, $G. Mine own Matt, with his hands on that old harpsichord, and our Ariana playing for him.\""
+    WAIT
+    TEXT "\n\n\"Thou didst not find a spell. Thou didst find something better.\""
+    SETF d3:235 EVAL d3:4 EVAL
+    ADDKARMA d3:5 EVAL
+    WAIT
+    TEXT "\n\n\"And I've baked thee a cake.\""
+    JUMP L236
+L235:
+    TEXT "\"Ah, $G! I've kept thy cake for thee.\""
+L236:
+    IF d3:1 CANCARRY d3:131 d3:1 WEIGHT LT EVAL
+    TEXT " \"But thou canst carry no more! Come back for it when thy pack is lighter.\""
+    JUMP L002
+    ENDIF
+    NEW d3:1 EVAL d3:131 EVAL d3:0 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:5 EVAL
+    TEXT "\n\nShe presses the cake into your hands. \"And put away thy gold. Not for this one.\""
+    JUMP L002
+L024:
+    DATA "\x04\x00\x03\x00\x06\x00"
+L025:
+    DATA "t\x00u\x00s\x00"
+L026:
+    DATA "Mead\x00Ale\x00Wine\x00"

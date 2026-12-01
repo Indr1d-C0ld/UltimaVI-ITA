@@ -1,0 +1,113 @@
+; Marta - CONVERSE.A elemento 85, NPC 85
+; F6.3, il mondo si accorge di te: lotti R2 e R3 (mappa/studio/PROGETTO_F6.md par. 3.3 e roadmap F6.3;
+;   D12-D19 tutte (a)). Ogni reazione una volta sola, col suo bit "gia' detto", al piu' una per conversazione;
+;   niente karma, oggetti o parole chiave nuove. Bit liberi riverificati il 9/10/2026 (f6/prove/f63/dialoghi/
+;   bit_f63.py, bit_prima.txt).
+;   R19 (lotto R2) dopo L001, prima di "What is it you need?": il fantasma di Quenton ha trovato pace (bit 5 di
+;   Quenton, mod/converse/A091_Quenton.u6s:125), bit 1 di Marta.
+;   Col bit acceso hanno una variante che non smentisce la reazione (D18 a, allargata come nella F6.2), con
+;   una riga di commento sopra ciascuna, le risposte a "haun", "ghos".
+    SIDENT 85 "Marta"
+    SLOOK "a rather plump woman with darting eyes."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Hello. How are you this $T?\""
+    WAIT
+    TEXT "\n"
+    JUMP L001
+L000:
+    TEXT "\"Hello again. Are you well $T?\""
+    WAIT
+    TEXT "\n"
+L001:
+    IF d3:91 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    TEXT "\n\"Have you heard? No more lanterns going out, no more chill in the dining room. I slept the whole night through!\"*\n\n\"Perhaps we needn't move after all.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+    TEXT "\n"
+    PORTRAIT d3:235 EVAL
+    TEXT "\"What is it you need?\"\n"
+L002:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Marta.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L002
+    KEYWORDS "mart"
+    ANSWER
+    TEXT "\"It is a plain name, but I must live with it.\"\n"
+    JUMP L002
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Oh dear, my husband runs the inn. I tend my @garden.\"\n"
+    JUMP L002
+    KEYWORDS "gard"
+    ANSWER
+    TEXT "\"You've not seen it? I have the loveliest @roses.\"\n"
+    JUMP L002
+    KEYWORDS "rose"
+    ANSWER
+    TEXT "\"Red as the evening sun on the sea.\"\n"
+    JUMP L002
+    KEYWORDS "yorl"
+    ANSWER
+    TEXT "\"He's a messy person - and smelly too.\"\n"
+    JUMP L002
+    KEYWORDS "dela,marn"
+    ANSWER
+    TEXT "\"My dear little one? She is an angel - well minded, kind, thoughtful.\""
+    WAIT
+    TEXT "\n\n\"She's a dear.\"\n"
+    JUMP L002
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"Nasty creatures, or so I hear. Can stomp a garden to pieces in minutes.\"\n"
+    JUMP L002
+    KEYWORDS "gide"
+    ANSWER
+    TEXT "\"My husband talks a bit too much, but I love him.\"\n"
+    JUMP L002
+    KEYWORDS "haun"
+    ANSWER
+;   F6.3: dopo R19 (bit 1) la risposta a "haun" non smentisce la reazione (D18 a, allargata)
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"I wanted to move from this house as soon as we could. Now that the nights are quiet... we shall see.\"\n"
+    JUMP L002
+    ENDIF
+    TEXT "\"I want to move from this house as soon as we can.\"\n"
+    JUMP L002
+    KEYWORDS "deza"
+    ANSWER
+    TEXT "\"I cut myself one time in the garden. She healed it.\"\n"
+    JUMP L002
+    KEYWORDS "hora"
+    ANSWER
+    TEXT "\"Another strange man. We have so many here.\"\n"
+    JUMP L002
+    KEYWORDS "mich"
+    ANSWER
+    TEXT "\"He never comes into town.\"\n"
+    JUMP L002
+    KEYWORDS "ghos"
+    ANSWER
+;   F6.3: dopo R19 (bit 1) la risposta a "ghos" non smentisce la reazione (D18 a, allargata)
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"It was the scariest thing I ever saw! But it has not come back, not once.\"\n"
+    JUMP L002
+    ENDIF
+    TEXT "\"It was the scariest thing I ever saw! I'm sure it's still lurking about somewhere...\"\n"
+    JUMP L002
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"You will have to ask another that.\"\n"
+    ENDANSWER
+    JUMP L002

@@ -1,0 +1,17 @@
+{
+ "descrizione": "Skara Brae dopo Quenton (come skara_brae_quenton) con Beh Lem nella compagnia, il karma a 35, il fuoco fatuo e Smith incontrati, Chuckles accanto alla compagnia; alle 10 nella piazza",
+ "per": [
+  "F6.3, sito e cronista: R22 (Trenton), R18 (Marney), R24 e poi R27 (Dupre), R26 (Shamino), R33 (Chuckles) nella ScummVM, col cronista vero su un sito di prova (f6/prove/f63/sito/LEGGIMI.txt)"
+ ],
+ "note": "Da banco/scenari/skara_brae_quenton.json: bit 0 e 5 di Quenton e di Michael, i paesani al posto dell'agenda delle 10; in piu' Beh Lem unito, karma 35, bit 0 dei byte 201 (fuoco fatuo) e 132 (Smith), Chuckles a due caselle.",
+ "ora": "10:00",
+ "karma": 35,
+ "compagnia": {"pos": [85, 513, 0]},
+ "bit": {"Quenton": [0, 5], "Michael": [0, 5], "201": [0], "132": [0]},
+ "png": [
+  {"attore": "Marney"}, {"attore": "Marta"}, {"attore": "Gideon"}, {"attore": "Yorl"}, {"attore": "Trenton"},
+  {"attore": "Stivius"}, {"attore": "Chuckles", "vicino": [0, 2], "lavoro": 0}
+ ],
+ "unisci": ["Beh Lem"],
+ "prova": {"schermate": []}
+}

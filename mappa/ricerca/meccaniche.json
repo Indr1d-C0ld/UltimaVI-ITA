@@ -1,0 +1,2489 @@
+{
+ "fonti_lette": [
+  "mappa/ricerca/BRIEF_RICERCA.md",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/usecode.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/player.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/lang/en/game.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua (solo creazione del personaggio: forza/destrezza/intelligenza, nessuna traccia di quest)",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_01..circle_08/*.lua (tutti gli 81 script)",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/common.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/actor.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/lang.lua",
+  "scummvm-it/devtools/create_ultima/files/ultima6/scripts/common/intro_common.lua (solo intestazioni: intro)",
+  "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp",
+  "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.h",
+  "scummvm-it/engines/ultima/nuvie/usecode/u6_object_types.h",
+  "scummvm-it/engines/ultima/nuvie/save/obj_list.h",
+  "scummvm-it/engines/ultima/nuvie/save/save_game.cpp (partita nuova)",
+  "scummvm-it/engines/ultima/nuvie/core/player.cpp",
+  "scummvm-it/engines/ultima/nuvie/core/player.h",
+  "scummvm-it/engines/ultima/nuvie/core/party.cpp",
+  "scummvm-it/engines/ultima/nuvie/core/party.h",
+  "scummvm-it/engines/ultima/nuvie/core/weather.cpp",
+  "scummvm-it/engines/ultima/nuvie/core/game_clock.cpp",
+  "scummvm-it/engines/ultima/nuvie/core/game_clock.h",
+  "scummvm-it/engines/ultima/nuvie/core/converse.cpp",
+  "scummvm-it/engines/ultima/nuvie/core/converse.h",
+  "scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp (opcode karma, resurrezione, join/leave, livelli)",
+  "scummvm-it/engines/ultima/nuvie/core/events.cpp (parlare con altari e statue)",
+  "scummvm-it/engines/ultima/nuvie/core/timed_event.cpp (riposo)",
+  "scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp (caricamento OBJLIST)",
+  "scummvm-it/engines/ultima/nuvie/actors/actor.cpp (morte e resurrezione)",
+  "scummvm-it/engines/ultima/nuvie/actors/u6_actor.cpp (morte, torce)",
+  "scummvm-it/engines/ultima/nuvie/actors/actor.h",
+  "scummvm-it/engines/ultima/nuvie/gui/widgets/karma_bar.cpp",
+  "scummvm-it/engines/ultima/nuvie/misc/live_state.cpp",
+  "scummvm-it/engines/ultima/nuvie/gui/widgets/map_window.cpp (eclissi)",
+  "src/manuale_ultima6.txt",
+  "src/converse/B090_Mondain.u6s",
+  "src/converse/B091_Minax.u6s",
+  "src/converse/B092_Exodus.u6s",
+  "src/converse/B093_Honesty.u6s",
+  "src/converse/B094_Compassion.u6s",
+  "src/converse/B095_Valor.u6s",
+  "src/converse/B096_Justice.u6s",
+  "src/converse/B097_Sacrifice.u6s",
+  "src/converse/B098_Honor.u6s",
+  "src/converse/B099_Spirituality.u6s",
+  "src/converse/B100_Humility.u6s",
+  "src/converse/B101_Singularity.u6s",
+  "src/converse/B103_Guard.u6s",
+  "src/converse/A005_Lord_British.u6s (parti su chiave e Sfera)",
+  "mod/converse/A035_Ephemerides.u6s (lenti)",
+  "src/converse/B071_Lensmaker.u6s (lente)",
+  "src/converse/B068_Draxinusom.u6s (amuleto)",
+  "src/converse/B084_Captain_John.u6s (vocabolario)",
+  "src/converse/B003_Marissa.u6s / A068_Michelle.u6s (mongolfiera)",
+  "src/converse/B017_Homer.u6s (mappa)",
+  "src/converse/B102_Wisp.u6s (Armageddon)",
+  "mod/converse/A091_Quenton.u6s (intestazione)",
+  "ul6/LZOBJBLK, ul6/LZDNGBLK, ul6/BASETILE, ul6/SAVEGAME/OBJLIST, ul6/GAME.EXE (stringhe)",
+  "mappa/web/dati/luoghi.json, personaggi.json, oggetti_0-5.json, libri.json",
+  "traduzione/glossario.md, traduzione/scummvm_extra.po (nomi delle fasce di karma)"
+ ],
+ "quest": [
+  {
+   "id": "ritorno_in_britannia",
+   "titolo": "Il ritorno in Britannia",
+   "tipo": "principale",
+   "luogo": "Castello di Lord British, santuari delle virtù, Terra dei Gargoyle, Isola del Codex",
+   "png": [
+    5,
+    183,
+    167,
+    170,
+    35,
+    200,
+    189,
+    190,
+    191
+   ],
+   "sintesi": "I gargoyle hanno occupato i santuari delle virtù e Britannia è in guerra. L'Avatar deve liberare i santuari, capire le ragioni dei gargoyle e, con il Cubo del Vortice, le otto pietre lunari e le due lenti, restituire il Codex al Vortice.",
+   "passi": [
+    {
+     "id": "udienza",
+     "testo": "Lord British ti ha riconosciuto e ti ha consegnato la chiave del castello.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 7
+     },
+     "fonte": "src/converse/A005_Lord_British.u6s:59",
+     "certezza": "alta",
+     "nota": "La chiave (obj 64, qualità 1) nasce alla riga 58; il bit 7 si accende solo dopo le tre domande del Compendio. La partita comincia nella sala del trono (307,352,0) con Dupre, Shamino e Iolo (OBJLIST 0xfe0: 1,2,3,4)."
+    },
+    {
+     "id": "otto_rune",
+     "testo": "Hai riunito le otto rune delle virtù.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 242
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 243
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 244
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 245
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 247
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 248
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 249
+       }
+      ]
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A013_Ariana.u6s:121; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A064_Selganor.u6s:165; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A092_Antonio.u6s:107",
+     "certezza": "media",
+     "nota": "Le rune non si consumano (u6_usecode.cpp:712-765 non le distrugge), ma il giocatore può posarle: meglio memorizzare ogni runa appena vista (quest 'otto_rune')."
+    },
+    {
+     "id": "santuari_liberati",
+     "testo": "Gli otto santuari delle virtù sono di nuovo liberi.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "compiuti tutti gli 8 passi della quest 'santuari' (condizione memorizzata dal cronista, non osservabile in un solo istante)",
+      "stato": "quest santuari",
+      "test": "8/8"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:712-765",
+     "certezza": "media",
+     "nota": "La liberazione in sé toglie dalla mappa il campo di forza (obj 51) con qualità = virtù: il cronista non lo vede, vedi la quest 'santuari'."
+    },
+    {
+     "id": "lingua_gargoyle",
+     "testo": "Hai studiato il vocabolario: ora capisci la lingua dei gargoyle.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "byte lingua gargoyle (OBJLIST 0x1c5f) diverso da 0",
+      "stato": "gargoyle @ OBJLIST 0x1c5f",
+      "test": "!= 0"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2963-2971; scummvm-it/engines/ultima/nuvie/core/player.cpp:129-130",
+     "certezza": "alta",
+     "nota": "Il vocabolario (obj 97) lo dà il Capitano John (src/converse/B084_Captain_John.u6s:176). Nessun dialogo scrive la variabile 21: solo l'uso del vocabolario accende il byte."
+    },
+    {
+     "id": "terra_gargoyle",
+     "testo": "Hai messo piede nella terra dei gargoyle.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 128,
+      "y": 128,
+      "z": 5,
+      "r": 128
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2559-2563 (scale/grotte da z=4 a z=5); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:103,105,113,114 (portali rossi verso z=5)",
+     "certezza": "alta",
+     "nota": "z=5 è tutta la Terra dei Gargoyle (256x256): il raggio 128 la copre per intero."
+    },
+    {
+     "id": "amuleto",
+     "testo": "Re Draxinusom ti ha messo al collo l'Amuleto della Sottomissione.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 76
+     },
+     "fonte": "src/converse/B068_Draxinusom.u6s:113",
+     "certezza": "alta",
+     "nota": "Stesso punto: karma +10 (riga 114). L'amuleto, una volta indossato, non si toglie più (u6_usecode.cpp:2954-2961)."
+    },
+    {
+     "id": "cubo",
+     "testo": "Hai trovato il Cubo del Vortice.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 62
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: a terra a (147,57,4), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "lente_gargoyle",
+     "testo": "Il fabbricante di lenti ha rifatto la Lente gargoyle.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 396
+     },
+     "fonte": "src/converse/B071_Lensmaker.u6s:125",
+     "certezza": "alta",
+     "nota": "Serve la lente rotta (obj 395), a terra a (124,194,5), tolta alla riga 115. Ephemerides trattiene poi la Lente gargoyle (mod/converse/A035_Ephemerides.u6s:145-146) finché non gli porti una spada di vetro: in quell'intervallo la 396 manca dall'inventario."
+    },
+    {
+     "id": "lente_britannia",
+     "testo": "Ephemerides ha fuso una spada di vetro nella Lente di Britannia.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 394
+     },
+     "fonte": "mod/converse/A035_Ephemerides.u6s:192",
+     "certezza": "alta",
+     "nota": "Alle righe 189-191: bit 6 di Ephemerides (35), spada di vetro (obj 48) tolta, Lente gargoyle restituita."
+    },
+    {
+     "id": "pietre_lunari",
+     "testo": "Hai raccolto tutte e otto le pietre lunari.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "le 8 voci della tabella pietre lunari (OBJLIST 0x1c1b, 8 x 6 byte) valgono tutte (0,0,0); in alternativa: 8 oggetti 73 nell'inventario, contenitori (Cubo) compresi",
+      "stato": "pietra_lunare[0..7] @ OBJLIST 0x1c1b",
+      "test": "tutte == (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "Una pietra raccolta e poi riseppellita altrove torna diversa da zero (u6_usecode.cpp:1035); meglio memorizzare ogni raccolta (quest 'pietre_lunari')."
+    },
+    {
+     "id": "singolarita",
+     "testo": "L'Altare della Singolarità ti ha mandato nelle catacombe dei tre principi.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 200,
+      "bit": 2
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:156",
+     "certezza": "alta",
+     "nota": "Con karma < 40 l'altare congeda l'Avatar prima della domanda (riga 32)."
+    },
+    {
+     "id": "catacombe",
+     "testo": "Hai ascoltato Mondain, Minax ed Exodus nelle catacombe.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 189,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 190,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 191,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "src/converse/B090_Mondain.u6s:114; src/converse/B091_Minax.u6s:113; src/converse/B092_Exodus.u6s:111",
+     "certezza": "alta",
+     "nota": "Il bit 0 delle statue si accende anche se si saluta con 'bye' senza ripetere il mantra. L'altare non controlla questi bit prima di dare la Sacra Ricerca."
+    },
+    {
+     "id": "sacra_ricerca",
+     "testo": "La tua Sacra Ricerca è cominciata: il Codex ti attende.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "quest_flag (OBJLIST 0x1bf1) diverso da 0: la Sacra Ricerca è attiva",
+      "stato": "quest_flag @ OBJLIST 0x1bf1",
+      "test": "!= 0"
+     },
+     "fonte": "src/converse/B101_Singularity.u6s:122-124; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117",
+     "certezza": "alta",
+     "nota": "Il byte si scrive alla fine della conversazione (converse.cpp:117). Karma +10 alla riga 122. Il menu segreto di Iolo può impostarlo a mano (src/converse/A004_Iolo.u6s:421)."
+    },
+    {
+     "id": "camera_codex",
+     "testo": "Hai varcato la barriera e sei davanti al Codex.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 923,
+      "y": 854,
+      "z": 0,
+      "r": 6
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390 (barriera obj 416 a (923,872,0), passa solo con quest_flag)",
+     "certezza": "alta",
+     "nota": "La camera del Codex va da x 915 a 931, y 846 a 862 (muri in ul6/LZOBJBLK); il Codex è a (923,851,0)."
+    },
+    {
+     "id": "lenti_poste",
+     "testo": "Hai disposto le due lenti ai lati del Codex.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "con l'Avatar nella camera del Codex, le Lenti 394 e 396 non sono più nell'inventario (il gioco le vuole esattamente a (921,851,0) la 394 e a (925,851,0) la 396)",
+      "stato": "inventario + luogo",
+      "test": "394 e 396 assenti, Avatar entro 11 caselle da (923,851,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:804-812",
+     "certezza": "media",
+     "nota": "Il cronista vede solo l'inventario: la posizione esatta delle lenti sulla mappa non è osservabile."
+    },
+    {
+     "id": "finale",
+     "testo": "Il Codex è tornato nel Vortice: la tua missione in Britannia è compiuta.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "uso del Cubo del Vortice con le 8 pietre lunari dentro (una per frame 0-7), Avatar entro 11 caselle dal Codex e lenti al loro posto: il Codex sparisce dalla mappa e parte il finale, poi il gioco esce. Traccia utile: ultimo stato con quest_flag attivo, Avatar nella camera del Codex, 394/396/62 fuori dall'inventario, e subito dopo il gioco che si chiude (ScummVM: Game::quit; nell'originale GAME.EXE avvia END.EXE)",
+      "stato": "evento di fine partita",
+      "test": "vedi descrizione"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:813-837; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua:1-514",
+     "certezza": "media",
+     "nota": "Nessun byte di OBJLIST registra la vittoria e la partita non viene salvata: serve un segnale esplicito (es. il motore patchato che scrive 'finale' nello stato vivo prima di play_cutscene)."
+    }
+   ]
+  },
+  {
+   "id": "otto_rune",
+   "titolo": "Le otto rune",
+   "tipo": "secondaria",
+   "luogo": "Britannia",
+   "png": [
+    13,
+    64,
+    92
+   ],
+   "sintesi": "Ogni santuario si libera usando la sua runa accanto al campo di forza e pronunciando il mantra. Le rune sono sparse per le città: alcune te le affidano i loro custodi, altre vanno cercate.",
+   "passi": [
+    {
+     "id": "runa_242",
+     "testo": "Hai la Runa dell'Onestà. La trovi fra le ossa di un sotterraneo.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 242
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); iniziale: dentro un mucchio d'ossa a (219,147,2), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_243",
+     "testo": "Hai la Runa della Compassione. Te la consegna Ariana a Britain.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 243
+     },
+     "fonte": "src/converse/A013_Ariana.u6s:121",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_244",
+     "testo": "Hai la Runa del Valore. Si trova a Jhelom.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 244
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); iniziale: a terra a (157,843,0) Jhelom, ul6/LZOBJBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_245",
+     "testo": "Hai la Runa della Giustizia. Si trova a Yew.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 245
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); iniziale: a terra a (237,156,0) Yew, ul6/LZOBJBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_246",
+     "testo": "Hai la Runa del Sacrificio. Te la consegna Selganor.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 246
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:165",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_247",
+     "testo": "Hai la Runa dell'Onore. Si trova a Trinsic.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 247
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); iniziale: a terra a (411,739,0) Trinsic, ul6/LZOBJBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_248",
+     "testo": "Hai la Runa della Spiritualità. Si trova a Skara Brae.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 248
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); iniziale: in un forziere a (81,493,0) Skara Brae, ul6/LZOBJBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "runa_249",
+     "testo": "Hai la Runa dell'Umiltà. Te la consegna Antonio.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 249
+     },
+     "fonte": "src/converse/A092_Antonio.u6s:107",
+     "certezza": "alta"
+    }
+   ]
+  },
+  {
+   "id": "santuari",
+   "titolo": "Santuari da liberare",
+   "tipo": "secondaria",
+   "luogo": "gli otto santuari delle virtù",
+   "png": [
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199
+   ],
+   "sintesi": "Un campo di forza magico sigilla ogni santuario occupato dai gargoyle. Solo la runa della virtù, usata accanto al campo mentre si pronuncia il mantra giusto, lo dissolve.",
+   "passi": [
+    {
+     "id": "santuario_0",
+     "testo": "Il Santuario dell'Onestà è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 192,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 0 della tabella delle pietre lunari (OBJLIST 0x1c1b: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[0] @ OBJLIST 0x1c1b",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B093_Honesty.u6s:87 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 242 + mantra accanto al campo di forza obj 51 qualità 0 a (935,263,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 192) o la raccolta della pietra lunare che sta sotto il campo (voce 0 a (0,0,0))."
+    },
+    {
+     "id": "santuario_1",
+     "testo": "Il Santuario della Compassione è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 193,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 1 della tabella delle pietre lunari (OBJLIST 0x1c21: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[1] @ OBJLIST 0x1c21",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B094_Compassion.u6s:85 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 243 + mantra accanto al campo di forza obj 51 qualità 1 a (503,359,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 193) o la raccolta della pietra lunare che sta sotto il campo (voce 1 a (0,0,0))."
+    },
+    {
+     "id": "santuario_2",
+     "testo": "Il Santuario del Valore è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 194,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 2 della tabella delle pietre lunari (OBJLIST 0x1c27: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[2] @ OBJLIST 0x1c27",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B095_Valor.u6s:85 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 244 + mantra accanto al campo di forza obj 51 qualità 2 a (159,943,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 194) o la raccolta della pietra lunare che sta sotto il campo (voce 2 a (0,0,0))."
+    },
+    {
+     "id": "santuario_3",
+     "testo": "Il Santuario della Giustizia è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 195,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 3 della tabella delle pietre lunari (OBJLIST 0x1c2d: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[3] @ OBJLIST 0x1c2d",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B096_Justice.u6s:85 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 245 + mantra accanto al campo di forza obj 51 qualità 3 a (295,39,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 195) o la raccolta della pietra lunare che sta sotto il campo (voce 3 a (0,0,0))."
+    },
+    {
+     "id": "santuario_4",
+     "testo": "Il Santuario del Sacrificio è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 196,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 4 della tabella delle pietre lunari (OBJLIST 0x1c33: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[4] @ OBJLIST 0x1c33",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B097_Sacrifice.u6s:87 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 246 + mantra accanto al campo di forza obj 51 qualità 4 a (831,167,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 196) o la raccolta della pietra lunare che sta sotto il campo (voce 4 a (0,0,0))."
+    },
+    {
+     "id": "santuario_5",
+     "testo": "Il Santuario dell'Onore è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 197,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 5 della tabella delle pietre lunari (OBJLIST 0x1c39: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[5] @ OBJLIST 0x1c39",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B098_Honor.u6s:85 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 247 + mantra accanto al campo di forza obj 51 qualità 5 a (327,823,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 197) o la raccolta della pietra lunare che sta sotto il campo (voce 5 a (0,0,0))."
+    },
+    {
+     "id": "santuario_6",
+     "testo": "Il Santuario della Spiritualità è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 198,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 6 della tabella delle pietre lunari (OBJLIST 0x1c3f: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[6] @ OBJLIST 0x1c3f",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B099_Spirituality.u6s:85 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 248 + mantra accanto al campo di forza obj 51 qualità 6 a (23,23,1), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 198) o la raccolta della pietra lunare che sta sotto il campo (voce 6 a (0,0,0))."
+    },
+    {
+     "id": "santuario_7",
+     "testo": "Il Santuario dell'Umiltà è di nuovo libero.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 199,
+        "bit": 0
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "voce 7 della tabella delle pietre lunari (OBJLIST 0x1c45: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+        "stato": "pietra_lunare[7] @ OBJLIST 0x1c45",
+        "test": "== (0,0,0)"
+       }
+      ]
+     },
+     "fonte": "src/converse/B100_Humility.u6s:87 (meditazione); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "La liberazione vera (runa 249 + mantra accanto al campo di forza obj 51 qualità 7 a (919,935,0), u6_usecode.cpp:736-753) toglie il campo e le uova di gargoyle nel raggio di 20 caselle, ma lascia tracce solo sulla mappa. Si usano due indizi: la meditazione all'altare (bit 0 del santuario 199) o la raccolta della pietra lunare che sta sotto il campo (voce 7 a (0,0,0))."
+    }
+   ]
+  },
+  {
+   "id": "cammino_virtu",
+   "titolo": "Il cammino delle virtù",
+   "tipo": "secondaria",
+   "luogo": "gli otto santuari delle virtù",
+   "png": [
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199
+   ],
+   "sintesi": "Parlando con l'altare di un santuario libero si medita pronunciando il mantra: la prima volta per giro il karma sale di 10, e chi ha abbastanza esperienza sale di livello.",
+   "passi": [
+    {
+     "id": "meditazione_0",
+     "testo": "Hai meditato all'altare dell'Onestà.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 192,
+      "bit": 0
+     },
+     "fonte": "src/converse/B093_Honesty.u6s:87",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 86 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 89-98)."
+    },
+    {
+     "id": "meditazione_1",
+     "testo": "Hai meditato all'altare della Compassione.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 193,
+      "bit": 0
+     },
+     "fonte": "src/converse/B094_Compassion.u6s:85",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 84 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 87-96)."
+    },
+    {
+     "id": "meditazione_2",
+     "testo": "Hai meditato all'altare del Valore.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 194,
+      "bit": 0
+     },
+     "fonte": "src/converse/B095_Valor.u6s:85",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 84 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 87-96)."
+    },
+    {
+     "id": "meditazione_3",
+     "testo": "Hai meditato all'altare della Giustizia.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 195,
+      "bit": 0
+     },
+     "fonte": "src/converse/B096_Justice.u6s:85",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 84 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 87-96)."
+    },
+    {
+     "id": "meditazione_4",
+     "testo": "Hai meditato all'altare del Sacrificio.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 196,
+      "bit": 0
+     },
+     "fonte": "src/converse/B097_Sacrifice.u6s:87",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 86 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 89-98)."
+    },
+    {
+     "id": "meditazione_5",
+     "testo": "Hai meditato all'altare dell'Onore.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 197,
+      "bit": 0
+     },
+     "fonte": "src/converse/B098_Honor.u6s:85",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 84 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 87-96)."
+    },
+    {
+     "id": "meditazione_6",
+     "testo": "Hai meditato all'altare della Spiritualità.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 198,
+      "bit": 0
+     },
+     "fonte": "src/converse/B099_Spirituality.u6s:85",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 84 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 87-96)."
+    },
+    {
+     "id": "meditazione_7",
+     "testo": "Hai meditato all'altare dell'Umiltà.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 199,
+      "bit": 0
+     },
+     "fonte": "src/converse/B100_Humility.u6s:87",
+     "certezza": "alta",
+     "nota": "Karma +10 alla riga 86 (solo se il bit era spento). Da memorizzare: quando tutti e 8 i bit sono accesi il santuario li spegne tutti e riaccende solo il proprio (righe 89-98)."
+    },
+    {
+     "id": "ciclo_completo",
+     "testo": "Hai meditato presso tutti gli otto altari delle virtù.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "nello stesso istante 7 dei bit 0 dei PNG 192-199 passano da acceso a spento e ne resta acceso uno solo (il santuario azzera il giro quando tutti e 8 sono accesi); oppure: il cronista ha già visto accendersi tutti e 8 i bit",
+      "stato": "flag bit 0 PNG 192-199",
+      "test": "reset del giro"
+     },
+     "fonte": "src/converse/B093_Honesty.u6s:89-98",
+     "certezza": "alta"
+    }
+   ]
+  },
+  {
+   "id": "pietre_lunari",
+   "titolo": "Le pietre lunari",
+   "tipo": "secondaria",
+   "luogo": "gli otto santuari delle virtù",
+   "png": [],
+   "sintesi": "Sotto ogni santuario c'è una pietra lunare: dove è sepolta si apre il portale lunare di quella fase. Raccoglierla chiude il portale, seppellirla altrove ne apre uno nuovo.",
+   "passi": [
+    {
+     "id": "pietra_0",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Onestà.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 0 della tabella delle pietre lunari (OBJLIST 0x1c1b: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[0] @ OBJLIST 0x1c1b",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 0 vale (935,262,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 0) giace a (935,263,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_1",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Compassione.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 1 della tabella delle pietre lunari (OBJLIST 0x1c21: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[1] @ OBJLIST 0x1c21",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 1 vale (503,358,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 1) giace a (503,359,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_2",
+     "testo": "Hai raccolto la pietra lunare del Santuario del Valore.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 2 della tabella delle pietre lunari (OBJLIST 0x1c27: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[2] @ OBJLIST 0x1c27",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 2 vale (159,942,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 2) giace a (159,943,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_3",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Giustizia.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 3 della tabella delle pietre lunari (OBJLIST 0x1c2d: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[3] @ OBJLIST 0x1c2d",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 3 vale (295,38,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 3) giace a (295,39,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_4",
+     "testo": "Hai raccolto la pietra lunare del Santuario del Sacrificio.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 4 della tabella delle pietre lunari (OBJLIST 0x1c33: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[4] @ OBJLIST 0x1c33",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 4 vale (831,166,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 4) giace a (831,167,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_5",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Onore.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 5 della tabella delle pietre lunari (OBJLIST 0x1c39: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[5] @ OBJLIST 0x1c39",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 5 vale (327,822,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 5) giace a (327,823,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_6",
+     "testo": "Hai raccolto la pietra lunare del Santuario della Spiritualità.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 6 della tabella delle pietre lunari (OBJLIST 0x1c3f: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[6] @ OBJLIST 0x1c3f",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 6 vale (23,22,1) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 6) giace a (23,23,1) sotto il campo di forza."
+    },
+    {
+     "id": "pietra_7",
+     "testo": "Hai raccolto la pietra lunare del Santuario dell'Umiltà.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "voce 7 della tabella delle pietre lunari (OBJLIST 0x1c45: x, y, z come 3 interi a 16 bit LE) azzerata: la pietra è stata raccolta",
+      "stato": "pietra_lunare[7] @ OBJLIST 0x1c45",
+      "test": "== (0,0,0)"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1014-1024 (Prendi: set_moonstone(frame,(0,0,0))); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428, 409-417 (salvataggio in 0x1c1b)",
+     "certezza": "media",
+     "nota": "All'inizio la voce 7 vale (919,934,0) (ul6/SAVEGAME/OBJLIST): lì appare il portale lunare. La pietra (obj 73 frame 7) giace a (919,935,0) sotto il campo di forza."
+    },
+    {
+     "id": "pietre_nel_cubo",
+     "testo": "Le otto pietre lunari riposano nel Cubo del Vortice.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "il Cubo del Vortice (obj 62) contiene 8 oggetti 73 con frame 0..7 tutti diversi (richiede di leggere il contenuto dei contenitori e il frame)",
+      "stato": "contenuto obj 62",
+      "test": "8 pietre, frame 0-7"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:813-820",
+     "certezza": "media",
+     "nota": "Il frame della pietra non è fra i dati attuali del cronista (numero, qualità, quantità): senza frame si può solo contare 8 oggetti 73."
+    }
+   ]
+  },
+  {
+   "id": "sfera_delle_lune",
+   "titolo": "La pietra nera",
+   "tipo": "secondaria",
+   "luogo": "Castello di Lord British",
+   "png": [
+    5
+   ],
+   "sintesi": "L'Avatar arriva in Britannia con una strana pietra nera. Lord British sa come usarla: messa a terra vicino a sé apre portali rossi verso molte destinazioni.",
+   "passi": [
+    {
+     "id": "possesso",
+     "testo": "Hai con te la Sfera delle Lune.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 87
+     },
+     "fonte": "ul6/LZOBJBLK (inventario iniziale dell'attore 1); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1059",
+     "certezza": "alta",
+     "nota": "La sfera funziona solo se è nell'inventario della compagnia (u6_usecode.cpp:1059, 2604)."
+    },
+    {
+     "id": "spiegazione",
+     "testo": "Lord British ti ha spiegato come usare la pietra nera.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 5,
+      "bit": 5
+     },
+     "fonte": "src/converse/A005_Lord_British.u6s:160",
+     "certezza": "alta",
+     "nota": "Senza questo bit (0x20) la sfera risponde 'Non riuscite a capire come si usa' (u6_usecode.cpp:1070-1073; u6_usecode.h:38)."
+    },
+    {
+     "id": "primo_portale_rosso",
+     "testo": "Hai attraversato il tuo primo portale rosso.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "con la Sfera nell'inventario, la posizione dell'Avatar salta in un solo passo su una delle destinazioni della tabella red_moongate_tbl: (899,499,0) (935,262,0) (435,395,0) (503,358,0) (147,883,0) (919,934,0) (68,45,5) (307,352,0) (188,45,5) (159,942,0) (739,699,0) (227,131,0) (23,22,1) (128,86,5) (108,221,5) (923,876,0) (295,38,0) (75,507,0) (327,822,0) (387,787,0) (831,166,0) (667,67,0)",
+      "stato": "salto di posizione",
+      "test": "destinazione in tabella"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:90-122, 2599-2614",
+     "certezza": "media",
+     "nota": "La destinazione dipende da dove si posa la sfera: casella relativa (dx+3) + (dy+2)*5 (u6_usecode.cpp:1097-1113). La destinazione 8 (307,352,0) coincide con il punto di rinascita: non confonderla con una morte."
+    },
+    {
+     "id": "portale_verso_gargoyle",
+     "testo": "Un portale rosso ti ha portato nella terra dei gargoyle.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "salto di posizione su (68,45,5), (188,45,5), (128,86,5) o (108,221,5) con la Sfera nell'inventario",
+      "stato": "salto di posizione",
+      "test": "destinazione z=5"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:103,105,113,114, 2608-2614",
+     "certezza": "media"
+    }
+   ]
+  },
+  {
+   "id": "mappa_strappata",
+   "titolo": "La mappa strappata",
+   "tipo": "secondaria",
+   "luogo": "Britannia (isola della Grotta dei Pirati)",
+   "png": [
+    76,
+    138,
+    185,
+    156,
+    116
+   ],
+   "sintesi": "Una vecchia mappa è stata divisa in nove pezzi, sparsi fra pirati, marinai e sotterranei. Ricomposta, indica un punto preciso dove scavare.",
+   "passi": [
+    {
+     "id": "pezzo_400",
+     "testo": "Un pezzo era addosso a un cadavere in fondo ai sotterranei.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 400
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: nel cadavere a (248,40,4), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_401",
+     "testo": "Whitsaber ti ha dato un pezzo di mappa.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 401
+     },
+     "fonte": "src/converse/A076_Whitsaber.u6s:128",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_402",
+     "testo": "Arturos ti ha dato un pezzo di mappa.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 402
+     },
+     "fonte": "src/converse/B039_Arturos.u6s:266",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_403",
+     "testo": "Un pezzo era in una borsa nascosta in una cassa sotterranea.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 403
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: in una borsa dentro una cassa a (237,53,1), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_404",
+     "testo": "Ybarra ti ha dato un pezzo di mappa.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 404
+     },
+     "fonte": "src/converse/B086_Ybarra.u6s:128",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_405",
+     "testo": "Morchella ti ha dato un pezzo di mappa.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 405
+     },
+     "fonte": "src/converse/B057_Morchella.u6s:92",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_406",
+     "testo": "Un pezzo giaceva a terra in un sotterraneo.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 406
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: a terra a (149,5,3), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_407",
+     "testo": "Un pezzo era nella stiva della nave naufragata.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 407
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: nella stiva del relitto a (426,933,0), ul6/LZOBJBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "pezzo_408",
+     "testo": "Homer ti ha consegnato l'ultimo pezzo.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 408
+     },
+     "fonte": "src/converse/B017_Homer.u6s:232",
+     "certezza": "alta",
+     "nota": "Homer (116) lo cede solo se la compagnia ha già i pezzi 400-407 (B017_Homer.u6s:8)."
+    },
+    {
+     "id": "scavo",
+     "testo": "Hai scavato proprio dove indicava la mappa.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 211,
+      "z": 1,
+      "r": 2
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1291-1297 (in superficie si scava solo a (707,835,0)); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1312-1316 (buca se sotto c'è una scala); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2512-2571 (discesa nella buca)",
+     "certezza": "media",
+     "nota": "Si scava con pala (104) o piccone (103) impugnati. La buca porta alla scala a (179,211,1): (707&7)|(707>>2&0xF8) = 179, (835&7)|(835>>2&0xF8) = 211. Da verificare che la zona non sia raggiungibile per altre vie."
+    },
+    {
+     "id": "tomba_hawkins",
+     "testo": "Hai trovato la tomba del capitano Hawkins.",
+     "condizione": {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 201,
+      "z": 1,
+      "r": 2
+     },
+     "fonte": "ul6/LZDNGBLK (lapide obj 255 a (179,201,1), testo libro 114: \"Qui giace il capitano Hawkins\")",
+     "certezza": "media"
+    }
+   ]
+  },
+  {
+   "id": "mongolfiera",
+   "titolo": "Il pallone volante",
+   "tipo": "secondaria",
+   "luogo": "Minoc e dintorni",
+   "png": [
+    102,
+    68
+   ],
+   "sintesi": "I progetti di una macchina volante chiedono un grande involucro di seta, una navicella di vimini, un calderone e una corda. Riunito tutto, basta usare i progetti.",
+   "passi": [
+    {
+     "id": "progetti",
+     "testo": "Hai trovato i progetti della mongolfiera.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 270
+     },
+     "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (Prendi); iniziale: nel cadavere a (179,221,4), ul6/LZDNGBLK",
+     "certezza": "alta"
+    },
+    {
+     "id": "involucro",
+     "testo": "Marissa ti ha cucito l'involucro di seta.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 421
+     },
+     "fonte": "src/converse/B003_Marissa.u6s:126",
+     "certezza": "alta",
+     "nota": "Marissa (102) vuole stoffa di seta (obj 241, tolta alla riga 116) e 75 monete (riga 115)."
+    },
+    {
+     "id": "navicella",
+     "testo": "Michelle ti ha intrecciato la navicella.",
+     "condizione": {
+      "tipo": "oggetto",
+      "obj": 422
+     },
+     "fonte": "src/converse/A068_Michelle.u6s:351",
+     "certezza": "alta"
+    },
+    {
+     "id": "calderone_corda",
+     "testo": "Hai con te un calderone e una corda.",
+     "condizione": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 147
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 284
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1956-1964",
+     "certezza": "alta",
+     "nota": "Calderoni (147) e corde (284) si trovano in giro per il mondo."
+    },
+    {
+     "id": "costruita",
+     "testo": "Hai montato la mongolfiera.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 420
+       },
+       {
+        "tipo": "altro",
+        "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 423 (mongolfiera gonfia) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+        "stato": "veicolo (attore 0) obj_n",
+        "test": "== 423"
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1967-1978 (spariscono 421, 422, 147, 284 e nasce la mongolfiera obj 420 a terra)",
+     "certezza": "media",
+     "nota": "La mongolfiera nasce sulla mappa, non nell'inventario: si vede solo quando la si raccoglie (420) o la si usa (veicolo 423)."
+    },
+    {
+     "id": "in_volo",
+     "testo": "Voli sopra Britannia in mongolfiera.",
+     "condizione": {
+      "tipo": "altro",
+      "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 423 (mongolfiera gonfia) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+      "stato": "veicolo (attore 0) obj_n",
+      "test": "== 423"
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2100-2107",
+     "certezza": "alta",
+     "nota": "Si gonfia solo in superficie o nella terra dei gargoyle (u6_usecode.cpp:2003-2006) e va dove soffia il vento (core/player.cpp:310-322)."
+    }
+   ]
+  }
+ ],
+ "incontri": [
+  {
+   "npc": 192,
+   "nome": "Altare dell'Onestà",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:85-98",
+   "nota": "Si parla con l'altare (obj 393, qualità 192) a (935,263,0): events.cpp:666-676. Livello: intelligenza +3."
+  },
+  {
+   "npc": 193,
+   "nome": "Altare della Compassione",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B094_Compassion.u6s:83-96",
+   "nota": "Si parla con l'altare (obj 393, qualità 193) a (503,359,0): events.cpp:666-676. Livello: destrezza +3."
+  },
+  {
+   "npc": 194,
+   "nome": "Altare del Valore",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B095_Valor.u6s:83-96",
+   "nota": "Si parla con l'altare (obj 393, qualità 194) a (159,943,0): events.cpp:666-676. Livello: forza +3."
+  },
+  {
+   "npc": 195,
+   "nome": "Altare della Giustizia",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B096_Justice.u6s:83-96",
+   "nota": "Si parla con l'altare (obj 393, qualità 195) a (295,39,0): events.cpp:666-676. Livello: intelligenza +1, destrezza +1."
+  },
+  {
+   "npc": 196,
+   "nome": "Altare del Sacrificio",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B097_Sacrifice.u6s:85-98",
+   "nota": "Si parla con l'altare (obj 393, qualità 196) a (831,167,0): events.cpp:666-676. Livello: forza +1, destrezza +1."
+  },
+  {
+   "npc": 197,
+   "nome": "Altare dell'Onore",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B098_Honor.u6s:83-96",
+   "nota": "Si parla con l'altare (obj 393, qualità 197) a (327,823,0): events.cpp:666-676. Livello: intelligenza +1, forza +1."
+  },
+  {
+   "npc": 198,
+   "nome": "Altare della Spiritualità",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B099_Spirituality.u6s:83-96",
+   "nota": "Si parla con l'altare (obj 393, qualità 198) a (23,23,1): events.cpp:666-676. Livello: intelligenza +1, forza +1, destrezza +1."
+  },
+  {
+   "npc": 199,
+   "nome": "Altare dell'Umiltà",
+   "bit_conosciuto": null,
+   "altri_bit": {
+    "0": "meditazione compiuta in questo giro (non 'conosciuto'): karma +10 alla prima volta; azzerato su tutti gli altari quando si completa il giro degli otto"
+   },
+   "fonte": "src/converse/B100_Humility.u6s:85-98",
+   "nota": "Si parla con l'altare (obj 393, qualità 199) a (919,935,0): events.cpp:666-676. Livello: solo il livello."
+  },
+  {
+   "npc": 200,
+   "nome": "Altare della Singolarità",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "2": "ha risposto bene a 'per chi cerchi il Codex' ed è stato mandato nelle catacombe"
+   },
+   "fonte": "src/converse/B101_Singularity.u6s:6, 156",
+   "nota": "Altare a (127-128,47-48,5). Karma < 40: congedo immediato (riga 32). Il mantra giusto accende la Sacra Ricerca (quest_flag) e dà karma +10 (righe 122-124)."
+  },
+  {
+   "npc": 189,
+   "nome": "Statua di Mondain",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "0": "colloquio concluso (mantra del principio insegnato o congedo): acceso a fine dialogo"
+   },
+   "fonte": "src/converse/B090_Mondain.u6s:114",
+   "nota": "Statua (obj 397-399, qualità 189) a (67,11,4) nelle catacombe sotto la terra dei gargoyle."
+  },
+  {
+   "npc": 190,
+   "nome": "Statua di Minax",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "0": "colloquio concluso (mantra del principio insegnato o congedo): acceso a fine dialogo"
+   },
+   "fonte": "src/converse/B091_Minax.u6s:113",
+   "nota": "Statua (obj 397-399, qualità 190) a (187,10,4) nelle catacombe sotto la terra dei gargoyle."
+  },
+  {
+   "npc": 191,
+   "nome": "Statua di Exodus",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "0": "colloquio concluso (mantra del principio insegnato o congedo): acceso a fine dialogo"
+   },
+   "fonte": "src/converse/B092_Exodus.u6s:111",
+   "nota": "Statua (obj 397-399, qualità 191) a (83,219,3) nelle catacombe sotto la terra dei gargoyle."
+  },
+  {
+   "npc": 5,
+   "nome": "Lord British",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "5": "ha spiegato la pietra nera: da qui la Sfera delle Lune funziona (u6_usecode.cpp:1070)",
+    "7": "ha riconosciuto l'Avatar (domande del Compendio) e consegnato la chiave"
+   },
+   "fonte": "src/converse/A005_Lord_British.u6s:5, 59, 160"
+  },
+  {
+   "npc": 91,
+   "nome": "Quenton",
+   "bit_conosciuto": 0,
+   "altri_bit": {
+    "7": "Seduta spiritica lanciata sul suo corpo (lo accende lo script dell'incantesimo)"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:6-8; mod/converse/A091_Quenton.u6s:3,90",
+   "nota": "Doppione possibile con il catalogo dei dialoghi (A091 modificato in F3)."
+  }
+ ],
+ "traguardi": [
+  {
+   "id": "terra_dei_gargoyle",
+   "titolo": "Il mondo di sotto",
+   "descrizione": "Metti piede nella terra dei gargoyle.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 128,
+    "y": 128,
+    "z": 5,
+    "r": 128
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2559-2563; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:103,105,113,114",
+   "certezza": "alta"
+  },
+  {
+   "id": "profondita",
+   "titolo": "Nelle viscere della terra",
+   "descrizione": "Scendi fino al quarto livello dei sotterranei.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 128,
+    "y": 128,
+    "z": 4,
+    "r": 128
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:489-509 (scale); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2555-2563 (grotte e buche)",
+   "certezza": "alta"
+  },
+  {
+   "id": "santuario_spiritualita",
+   "titolo": "Il santuario fuori dal mondo",
+   "descrizione": "Raggiungi il Santuario della Spiritualità, a cui non porta nessuna strada.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 23,
+    "y": 23,
+    "z": 1,
+    "r": 3
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:110 (pietra lunare 6 a (23,22,1)); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:116 (portale rosso 16); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_07/gate_travel.lua:9-11",
+   "certezza": "media",
+   "nota": "Ci si arriva con un portale lunare, con la Sfera o con Viaggio nel portale (fase 7); si esce dal portale fisso a (24,29,1)."
+  },
+  {
+   "id": "portale_lunare",
+   "titolo": "Viaggio lunare",
+   "descrizione": "Attraversa un portale lunare blu.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la posizione dell'Avatar salta in un passo su una delle 8 voci non nulle della tabella pietre lunari (OBJLIST 0x1c1b)",
+    "stato": "salto di posizione",
+    "test": "arrivo su una pietra lunare"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2615-2643",
+   "certezza": "media",
+   "nota": "La destinazione dipende dalle fasi delle lune (u6_usecode.cpp:2625-2638); se la pietra di quella fase è stata raccolta si resta fermi. Anche Viaggio nel portale porta lì."
+  },
+  {
+   "id": "portale_rosso",
+   "titolo": "Il portale rosso",
+   "descrizione": "Attraversa un portale rosso aperto dalla Sfera delle Lune.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "salto di posizione su una destinazione di red_moongate_tbl con la Sfera (87) nell'inventario",
+    "stato": "salto di posizione",
+    "test": "destinazione in tabella"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:90-122, 2599-2614",
+   "certezza": "media"
+  },
+  {
+   "id": "respinto",
+   "titolo": "Passaggio negato",
+   "descrizione": "Tenta di raggiungere il Codex senza essere in una Sacra Ricerca.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "luogo",
+      "x": 923,
+      "y": 873,
+      "z": 0,
+      "r": 1
+     },
+     {
+      "tipo": "altro",
+      "descrizione": "quest_flag (OBJLIST 0x1bf1) uguale a 0",
+      "stato": "quest_flag",
+      "test": "== 0"
+     }
+    ]
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390",
+   "certezza": "media",
+   "nota": "La barriera (obj 416) è a (923,872,0): chi ci arriva senza quest_flag viene respinto."
+  },
+  {
+   "id": "camera_del_codex",
+   "titolo": "Davanti al Codex",
+   "descrizione": "Entra nella camera del Codex.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "luogo",
+    "x": 923,
+    "y": 854,
+    "z": 0,
+    "r": 6
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390",
+   "certezza": "alta"
+  },
+  {
+   "id": "catacombe_principi",
+   "titolo": "Le catacombe dei principi",
+   "descrizione": "Ascolta le tre statue che custodiscono Controllo, Passione e Diligenza.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 189,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 190,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 191,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B090_Mondain.u6s:114; src/converse/B091_Minax.u6s:113; src/converse/B092_Exodus.u6s:111",
+   "certezza": "alta"
+  },
+  {
+   "id": "tesoro_hawkins",
+   "titolo": "Il tesoro di Hawkins",
+   "descrizione": "Scava dove indica la mappa ricomposta.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 211,
+      "z": 1,
+      "r": 2
+     },
+     {
+      "tipo": "luogo",
+      "x": 179,
+      "y": 201,
+      "z": 1,
+      "r": 2
+     }
+    ]
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1291-1316; ul6/LZDNGBLK (lapide a (179,201,1))",
+   "certezza": "media"
+  },
+  {
+   "id": "prigione",
+   "titolo": "Una notte in cella",
+   "descrizione": "Fatti arrestare dalle guardie e svegliati in cella la mattina dopo.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "luogo",
+      "x": 231,
+      "y": 186,
+      "z": 0,
+      "r": 0
+     },
+     {
+      "tipo": "altro",
+      "descrizione": "ora di gioco fra le 8:00 e le 8:05 (l'arresto fa avanzare il tempo fino alle 8)",
+      "stato": "ora",
+      "test": "8:00-8:05"
+     }
+    ]
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2396-2457",
+   "certezza": "media",
+   "nota": "Arrendersi alla guardia sposta la compagnia a (231,186,0) (prigione di Yew), toglie i grimaldelli (obj 63) e chiude la porta (actor.lua:2426-2457)."
+  },
+  {
+   "id": "nave",
+   "titolo": "Al timone",
+   "descrizione": "Prendi il mare con una nave.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 412 (nave) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+    "stato": "veicolo (attore 0) obj_n",
+    "test": "== 412"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1843-1852",
+   "certezza": "alta",
+   "nota": "Per salire serve l'atto di proprietà (obj 149) con la stessa qualità della nave (u6_usecode.cpp:1823-1831)."
+  },
+  {
+   "id": "atto_navale",
+   "titolo": "Una nave tutta tua",
+   "descrizione": "Possiedi l'atto di proprietà di una nave.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 149
+   },
+   "fonte": "src/converse/A028_Arty.u6s:205",
+   "certezza": "alta",
+   "nota": "Atti in vendita anche da Peer, Trebor e Fentrissa (inventari iniziali)."
+  },
+  {
+   "id": "scialuppa",
+   "titolo": "Remi in acqua",
+   "descrizione": "Sali su una scialuppa.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 414 (scialuppa) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+    "stato": "veicolo (attore 0) obj_n",
+    "test": "== 414"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1843-1852",
+   "certezza": "alta"
+  },
+  {
+   "id": "zattera",
+   "titolo": "Alla deriva",
+   "descrizione": "Affidati a una zattera.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 415 (zattera) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+    "stato": "veicolo (attore 0) obj_n",
+    "test": "== 415"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1843-1852; scummvm-it/engines/ultima/nuvie/core/player.cpp:322-330",
+   "certezza": "alta",
+   "nota": "In acqua profonda la zattera va dove la porta la corrente."
+  },
+  {
+   "id": "naufragio",
+   "titolo": "Naufragio",
+   "descrizione": "Perdi la nave in battaglia e resta a galla su una zattera.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "a bordo, l'obj_n dell'attore 0 passa da 412 (nave) a 415 (zattera) senza scendere",
+    "stato": "veicolo (attore 0) obj_n",
+    "test": "412 -> 415"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1083-1096",
+   "certezza": "alta"
+  },
+  {
+   "id": "mongolfiera",
+   "titolo": "Ad aria calda",
+   "descrizione": "Vola in mongolfiera.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la compagnia è a bordo: attore 0 con tipo di lavoro 2 (giocatore, OBJLIST 0x11f1) e obj_n 423 (mongolfiera gonfia) in OBJLIST 0x400 (2 byte: obj_n = b0 + (b1&3)<<8)",
+    "stato": "veicolo (attore 0) obj_n",
+    "test": "== 423"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2100-2107",
+   "certezza": "alta"
+  },
+  {
+   "id": "cavallo",
+   "titolo": "In sella",
+   "descrizione": "Monta a cavallo.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "un membro della compagnia ha obj_n 431 (cavallo con cavaliere) in OBJLIST 0x400 + 2*attore",
+    "stato": "obj_n membri",
+    "test": "== 431"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2285-2290",
+   "certezza": "alta",
+   "nota": "Sherry e Beh Lem si rifiutano (u6_usecode.cpp:2248-2253)."
+  },
+  {
+   "id": "libro_di_magia",
+   "titolo": "Il primo libro di magia",
+   "descrizione": "Procurati un libro degli incantesimi.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 57
+   },
+   "fonte": "src/converse/A036_Xiao.u6s:408; src/converse/A058_Nicodemus.u6s:370; src/converse/A088_Horance.u6s:557; src/converse/B029_Rudyom.u6s:361",
+   "certezza": "alta",
+   "nota": "Ce n'è anche uno nel castello di Lord British a (300,367,0)."
+  },
+  {
+   "id": "ottavo_cerchio",
+   "titolo": "L'ottavo cerchio",
+   "descrizione": "Scrivi nel tuo libro un incantesimo dell'ottavo cerchio.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 112
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 113
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 114
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 115
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 116
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 117
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 118
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 119
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 120
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 58,
+      "qual": 121
+     }
+    ]
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:80-88, 543-552",
+   "certezza": "media",
+   "nota": "Gli incantesimi sono oggetti 58 con qualità = (cerchio-1)*16 + (n-1); l'ottavo cerchio va da 112 a 121. Vanno letti anche dentro il libro (contenitore)."
+  },
+  {
+   "id": "armageddon",
+   "titolo": "Il segreto dei fuochi fatui",
+   "descrizione": "Ottieni l'incantesimo che nessun manuale riporta.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 58,
+    "qual": 112
+   },
+   "fonte": "src/converse/B102_Wisp.u6s:56",
+   "certezza": "alta",
+   "nota": "Armageddon uccide tutti tranne l'Avatar, Lord British e chi lancia (armageddon.lua:8-13); dopo non si resuscita più nessuno (resurrect.lua:5, help.lua:3)."
+  },
+  {
+   "id": "resurrezione_appresa",
+   "titolo": "In Mani Corp",
+   "descrizione": "Impara l'incantesimo che riporta in vita.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 58,
+    "qual": 117
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:548",
+   "certezza": "media"
+  },
+  {
+   "id": "viaggio_nel_portale",
+   "titolo": "Vas Rel Por",
+   "descrizione": "Impara a viaggiare fra le pietre lunari con la magia.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 58,
+    "qual": 100
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:536; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_07/gate_travel.lua:9-11",
+   "certezza": "media"
+  },
+  {
+   "id": "eclissi",
+   "titolo": "Il sole oscurato",
+   "descrizione": "Lancia un'eclissi e oscura il giorno.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "timer 15 (eclissi) in OBJLIST 0x1c12 maggiore di 0",
+    "stato": "timer[15] @ OBJLIST 0x1c12",
+    "test": "> 0"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/eclipse.lua:3; scummvm-it/engines/ultima/nuvie/core/weather.cpp:150-155",
+   "certezza": "alta",
+   "nota": "Il timer parte da 20 (0x14) e scende di 1 a turno (game_clock.cpp:346-352); durante l'eclissi la luce è quella della notte e le torce si accendono (u6_actor.cpp:1656-1657)."
+  },
+  {
+   "id": "tempo_fermo",
+   "titolo": "Il tempo sospeso",
+   "descrizione": "Ferma il tempo con la magia.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "timer 14 (ferma tempo) in OBJLIST 0x1c11 maggiore di 0",
+    "stato": "timer[14] @ OBJLIST 0x1c11",
+    "test": "> 0"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/time_stop.lua:3",
+   "certezza": "alta"
+  },
+  {
+   "id": "seance_quenton",
+   "titolo": "Voce dall'aldilà",
+   "descrizione": "Parla con un morto grazie alla Seduta spiritica.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 91,
+    "bit": 7
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:6-8",
+   "certezza": "alta",
+   "nota": "Possibile doppione con il catalogo dei dialoghi (Quenton, A091)."
+  },
+  {
+   "id": "corno_argento",
+   "titolo": "Il richiamo d'argento",
+   "descrizione": "Trova il corno che evoca i serpenti d'argento.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 313
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/usecode.lua:41-65; ul6/LZDNGBLK (a terra a (72,193,5))",
+   "certezza": "alta"
+  },
+  {
+   "id": "primo_nemico",
+   "titolo": "Primo sangue",
+   "descrizione": "Abbatti la prima creatura malvagia.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "l'esperienza dell'Avatar (OBJLIST 0xc02) supera per la prima volta il valore di inizio partita",
+    "stato": "esperienza attore 1",
+    "test": "aumenta"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1073-1079, 975-977",
+   "certezza": "alta",
+   "nota": "Si guadagna esperienza solo uccidendo creature malvagie o caotiche: (for+des+int+pf+danno+bonus)/4 della specie. Unica altra via: il menu segreto di Iolo (A004_Iolo.u6s:383)."
+  },
+  {
+   "id": "livello_4",
+   "titolo": "Il primo gradino",
+   "descrizione": "Sali al quarto livello meditando a un santuario.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "livello dell'attore 1 (OBJLIST 0xff1 + 1) >= 4",
+    "stato": "livello attore 1 @ OBJLIST 0xff2",
+    "test": ">= 4"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:109-111",
+   "certezza": "alta",
+   "nota": "L'Avatar parte dal livello 3 con 370 punti (save_game.cpp:476-483). Servono 100/200/400/800/1600/3200/6400 punti per lasciare i livelli 1-7 (tabella L006 di B093)."
+  },
+  {
+   "id": "livello_6",
+   "titolo": "Esperienza da vendere",
+   "descrizione": "Porta l'Avatar al sesto livello.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "livello dell'attore 1 (OBJLIST 0xff1 + 1) >= 6",
+    "stato": "livello attore 1 @ OBJLIST 0xff2",
+    "test": ">= 6"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:109-111",
+   "certezza": "alta"
+  },
+  {
+   "id": "livello_8",
+   "titolo": "L'ottavo livello",
+   "descrizione": "Porta l'Avatar al livello massimo.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "livello dell'attore 1 (OBJLIST 0xff1 + 1) >= 8",
+    "stato": "livello attore 1 @ OBJLIST 0xff2",
+    "test": ">= 8"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:104-111",
+   "certezza": "alta",
+   "nota": "Oltre il livello 8 gli altari non concedono altro (riga 104)."
+  },
+  {
+   "id": "compagno_livello_8",
+   "titolo": "Maestri d'armi",
+   "descrizione": "Porta un compagno al livello massimo.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "un membro della compagnia diverso dall'Avatar ha livello 8 (OBJLIST 0xff1 + attore)",
+    "stato": "livello membri",
+    "test": ">= 8"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:49-58, 104-111",
+   "certezza": "alta",
+   "nota": "All'altare si sceglie chi medita (righe 32-58)."
+  },
+  {
+   "id": "esperienza_6400",
+   "titolo": "Seimilaquattrocento",
+   "descrizione": "Accumula 6400 punti esperienza con l'Avatar.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "esperienza dell'attore 1 (OBJLIST 0xc00 + 2*1, intero a 16 bit LE) >= 6400",
+    "stato": "esperienza attore 1 @ OBJLIST 0xc02",
+    "test": ">= 6400"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:975-977",
+   "certezza": "alta"
+  },
+  {
+   "id": "compagnia_completa",
+   "titolo": "Otto in cammino",
+   "descrizione": "Riunisci una compagnia di otto persone.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "numero di membri (OBJLIST 0xff0) uguale a 8",
+    "stato": "numero membri @ OBJLIST 0xff0",
+    "test": "== 8"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/party.h:151-153; scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1014-1027",
+   "certezza": "alta"
+  },
+  {
+   "id": "kal_lor",
+   "titolo": "Kal Lor!",
+   "descrizione": "L'oscurità ti avvolge... e ti risvegli davanti al trono di Lord British.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "la posizione dell'Avatar salta da lontano a (307,352,0), i membri tornano a PF pieni, l'ora avanza a un orario in cui Lord British siede sul trono (8-12 o 14-18) e l'esperienza dell'Avatar scende a esperienza*karma/100 se il karma è sotto 98",
+    "stato": "salto di posizione + PF + esperienza",
+    "test": "vedi descrizione"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:3725-3770, 3709-3714",
+   "certezza": "media",
+   "nota": "Anche l'incantesimo Aiuto (Kal Lor, help.lua) porta lì e guarisce, ma nel motore Lua non toglie esperienza (il manuale dice il contrario). La destinazione 8 della Sfera è lo stesso punto."
+  },
+  {
+   "id": "compagno_caduto",
+   "titolo": "Un compagno è caduto",
+   "descrizione": "Perdi un compagno in battaglia.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "un membro sparisce dall'elenco della compagnia (OBJLIST 0xfe0/0xff0) mentre il suo stato (OBJLIST 0x800 + attore) ha il bit 0x10 (morto) e 0x80 (in compagnia)",
+    "stato": "stato attore @ OBJLIST 0x800",
+    "test": "0x10 e 0x80 accesi"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/actors/u6_actor.cpp:1448, 1480-1481; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1070",
+   "certezza": "media",
+   "nota": "Karma -5 alla morte di un compagno (actor.lua:1070); il corpo (obj 339) ha qualità = numero dell'attore."
+  },
+  {
+   "id": "resurrezione",
+   "titolo": "Ritorno alla vita",
+   "descrizione": "Riporta in vita un compagno caduto.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "un attore con stato 0x80 (in compagnia) perde il bit 0x10 (morto) e rientra nell'elenco",
+    "stato": "stato attore @ OBJLIST 0x800",
+    "test": "0x10 spento"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1524-1560; scummvm-it/engines/ultima/nuvie/core/party.cpp:227-247; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/resurrect.lua:9-15",
+   "certezza": "media"
+  },
+  {
+   "id": "karma_60",
+   "titolo": "Sentiero della Virtù",
+   "descrizione": "Porta il karma ad almeno 60.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "karma_min",
+    "valore": 60
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/gui/widgets/karma_bar.cpp:35-38, 72-75",
+   "certezza": "alta",
+   "nota": "Fasce di 20 punti con i nomi della barra del karma (scummvm_extra.po)."
+  },
+  {
+   "id": "karma_80",
+   "titolo": "Esemplare di Virtù",
+   "descrizione": "Porta il karma ad almeno 80.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "karma_min",
+    "valore": 80
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/gui/widgets/karma_bar.cpp:35-38, 72-75",
+   "certezza": "alta",
+   "nota": "Da 80 in su gli altari rispondono 'Le vostre azioni sono d'esempio per tutti' (B093_Honesty.u6s:14-18)."
+  },
+  {
+   "id": "karma_99",
+   "titolo": "Anima senza macchia",
+   "descrizione": "Raggiungi il karma massimo.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "karma_min",
+    "valore": 99
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/player.cpp:240-242; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:249-254",
+   "certezza": "alta",
+   "nota": "Il karma non supera 99. Con 98 o più la morte non toglie esperienza (actor.lua:3711)."
+  },
+  {
+   "id": "karma_basso",
+   "titolo": "Via dell'ombra",
+   "descrizione": "Lascia scendere il karma sotto 20.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "karma (OBJLIST 0x1bf9) minore di 20",
+    "stato": "karma",
+    "test": "< 20"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/player.cpp:245-247; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2292, 2325",
+   "certezza": "alta"
+  },
+  {
+   "id": "prima_meditazione",
+   "titolo": "Il primo mantra",
+   "descrizione": "Medita per la prima volta all'altare di un santuario.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "una",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 192,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 193,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 194,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 195,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 196,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 197,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 198,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 199,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:87; src/converse/B094_Compassion.u6s:85; src/converse/B095_Valor.u6s:85; src/converse/B096_Justice.u6s:85; src/converse/B097_Sacrifice.u6s:87; src/converse/B098_Honor.u6s:85; src/converse/B099_Spirituality.u6s:85; src/converse/B100_Humility.u6s:87",
+   "certezza": "alta"
+  },
+  {
+   "id": "otto_meditazioni",
+   "titolo": "Il pellegrinaggio delle otto virtù",
+   "descrizione": "Medita presso tutti e otto gli altari.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "reset del giro: 7 dei bit 0 dei PNG 192-199 si spengono insieme e ne resta acceso uno (oppure il cronista ha visto accendersi tutti e 8)",
+    "stato": "flag bit 0 PNG 192-199",
+    "test": "reset del giro"
+   },
+   "fonte": "src/converse/B093_Honesty.u6s:89-98",
+   "certezza": "alta"
+  },
+  {
+   "id": "sacra_ricerca",
+   "titolo": "La Sacra Ricerca",
+   "descrizione": "L'Altare della Singolarità ti affida la Sacra Ricerca.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "quest_flag (OBJLIST 0x1bf1) diverso da 0: la Sacra Ricerca è attiva",
+    "stato": "quest_flag @ OBJLIST 0x1bf1",
+    "test": "!= 0"
+   },
+   "fonte": "src/converse/B101_Singularity.u6s:123-124; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117",
+   "certezza": "alta"
+  },
+  {
+   "id": "otto_rune",
+   "titolo": "Le rune delle virtù",
+   "descrizione": "Riunisci le otto rune.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 242
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 243
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 244
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 245
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 246
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 247
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 248
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 249
+     }
+    ]
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A013_Ariana.u6s:121; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A064_Selganor.u6s:165; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2276-2318 (comando Prendi); src/converse/A092_Antonio.u6s:107",
+   "certezza": "media",
+   "nota": "Condizione istantanea: se una runa viene posata non vale più; conviene memorizzare le singole rune."
+  },
+  {
+   "id": "mappa_completa",
+   "titolo": "La mappa ricomposta",
+   "descrizione": "Riunisci i nove pezzi della mappa.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "oggetto",
+      "obj": 400
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 401
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 402
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 403
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 404
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 405
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 406
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 407
+     },
+     {
+      "tipo": "oggetto",
+      "obj": 408
+     }
+    ]
+   },
+   "fonte": "src/converse/B017_Homer.u6s:8, 232",
+   "certezza": "alta"
+  },
+  {
+   "id": "pietra_nera",
+   "titolo": "Il segreto della pietra nera",
+   "descrizione": "Scopri come si usa la Sfera delle Lune.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "flag",
+    "npc": 5,
+    "bit": 5
+   },
+   "fonte": "src/converse/A005_Lord_British.u6s:160; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1070",
+   "certezza": "alta"
+  },
+  {
+   "id": "portale_personale",
+   "titolo": "Un portale tutto tuo",
+   "descrizione": "Seppellisci una pietra lunare in un luogo di tua scelta.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "una voce della tabella pietre lunari (OBJLIST 0x1c1b + 6*i) diversa sia da (0,0,0) sia dal valore iniziale del santuario",
+    "stato": "pietra_lunare[i]",
+    "test": "!= 0 e != santuario"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1025-1041; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:423-428",
+   "certezza": "alta",
+   "nota": "Si seppellisce usando la pietra su erba, palude e simili (tile 1-7 o 0x10-0x6f, u6_usecode.cpp:1030): il portale di quella fase apparirà lì."
+  },
+  {
+   "id": "lingua_gargoyle",
+   "titolo": "Parli gargoyle?",
+   "descrizione": "Impara la lingua dei gargoyle.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "byte lingua gargoyle (OBJLIST 0x1c5f) diverso da 0",
+    "stato": "gargoyle @ OBJLIST 0x1c5f",
+    "test": "!= 0"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2963-2971; src/converse/B084_Captain_John.u6s:176",
+   "certezza": "alta",
+   "nota": "Da quel momento 14 dialoghi di gargoyle cambiano (variabile 21)."
+  },
+  {
+   "id": "spada_di_vetro",
+   "titolo": "Fragile come il vetro",
+   "descrizione": "Procurati una spada di vetro.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 48
+   },
+   "fonte": "src/converse/A070_Dale.u6s:115",
+   "certezza": "alta",
+   "nota": "Colpisce sempre con 255 danni ma si frantuma al primo colpo (actor.lua:481, 786, 1535-1538)."
+  },
+  {
+   "id": "hic",
+   "titolo": "Hic!",
+   "descrizione": "Bevi tanto da barcollare.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "contatore alcol (OBJLIST 0x1c17) maggiore di 3",
+    "stato": "alcol @ OBJLIST 0x1c17",
+    "test": "> 3"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1578-1582; scummvm-it/engines/ultima/nuvie/core/player.cpp:343-348",
+   "certezza": "alta",
+   "nota": "Ogni vino, idromele o birra bevuto dal giocatore aggiunge 1; ogni ora ne toglie 1 (actor.lua:2106). Sopra 3 si inciampa e compare 'Hic!'."
+  },
+  {
+   "id": "accampamento",
+   "titolo": "Sotto le stelle",
+   "descrizione": "Accampati e riposa fino a guarire.",
+   "segreto": false,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "il contatore di riposo (OBJLIST 0x1bf2) passa da 0 a 12",
+    "stato": "riposo @ OBJLIST 0x1bf2",
+    "test": "0 -> 12"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/timed_event.cpp:747-768",
+   "certezza": "media",
+   "nota": "Dopo un riposo con guarigione il contatore vale 12 e scende di 1 all'ora (game_clock.cpp:202-204)."
+  },
+  {
+   "id": "profeta_lampo",
+   "titolo": "Profezia lampo",
+   "descrizione": "Completa l'impresa entro un anno dal ritorno in Britannia.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "fine partita con data di gioco precedente al 4/7/162 (inizio: 4/7/161, ore 8:00)",
+    "stato": "data di gioco al finale",
+    "test": "< 4/7/162"
+   },
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua:2-4, 411-475; ul6/SAVEGAME/OBJLIST (0x1bf3: 0,8,4,7,161)",
+   "certezza": "media",
+   "nota": "Il finale stampa il tempo trascorso da quella data."
+  },
+  {
+   "id": "finale",
+   "titolo": "La saggezza condivisa",
+   "descrizione": "Restituisci il Codex al Vortice.",
+   "segreto": true,
+   "condizione": {
+    "tipo": "altro",
+    "descrizione": "vedi passo 'finale' della quest 'ritorno_in_britannia'",
+    "stato": "evento di fine partita",
+    "test": "vedi quest"
+   },
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:813-837; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua",
+   "certezza": "media"
+  }
+ ],
+ "dubbi": [
+  "Tutte le fonti del motore sono la reimplementazione Nuvie (ScummVM): per il gioco originale le tracce su OBJLIST dovrebbero coincidere (Nuvie legge e scrive lo stesso formato), ma il comportamento esatto non è verificato.",
+  "Stato del cronista: servono campi non ancora previsti dal brief (livello/esperienza/stato 0x800 dei membri, obj_n dell'attore 0, tabella pietre lunari, timer, alcol, contatore di riposo); per questo molte condizioni sono di tipo 'altro' con i campi 'stato' e 'test'.",
+  "Inventario: per incantesimi, pietre nel Cubo e contenuto delle borse il cronista deve scendere nei contenitori; il frame (che distingue le 8 pietre lunari) non è fra i dati previsti.",
+  "Liberazione dei santuari: il campo di forza è sulla stessa casella dell'altare e della pietra. Non ho verificato se si possa parlare con l'altare o prendere la pietra a campo ancora attivo: se sì, gli indizi usati per 'santuario liberato' possono scattare prima della liberazione.",
+  "Il bit 0 degli altari si azzera a fine giro: il cronista deve memorizzare le accensioni (condizioni con memoria), non rivalutare lo stato istantaneo.",
+  "Fine partita: nessuna traccia persistente. In ScummVM il gioco chiama Game::quit dopo la sequenza finale; nell'originale GAME.EXE avvia END.EXE. Serve un segnale esplicito dal motore.",
+  "Kal Lor: nel motore Lua l'incantesimo Aiuto non toglie esperienza, mentre il manuale dice che 'di solito costa molti punti esperienza'. La destinazione 8 della Sfera coincide con il punto di rinascita (307,352,0).",
+  "Menu segreto di Iolo (A004): può cambiare quest_flag, karma, livelli, esperienza e attributi. Andrebbe riconosciuto (bit o evento) per non sbloccare passi e traguardi con il trucco.",
+  "Catacombe: il bit 0 di Mondain, Minax ed Exodus si accende anche salutando senza ripetere il mantra.",
+  "Scavo del tesoro: (179,211,1) ha anche altre scale vicine; non ho verificato che la zona sia raggiungibile solo scavando.",
+  "Prigione: posizione e ora (231,186,0, 8:00) sono quelle dello script Lua; nel gioco originale potrebbero differire.",
+  "Incantesimi scritti nel libro con quantità/qualità: nei dialoghi la qualità viene da tabelle (DATA); non ho controllato che tutte le 80 qualità siano raggiungibili.",
+  "Doppioni possibili con i cataloghi dei dialoghi: Lord British (bit 5 e 7), Quenton (bit 7), Captain John, Draxinusom, Lensmaker, Ephemerides, Homer e le rune date dai PNG."
+ ],
+ "tracce": [
+  {
+   "meccanica": "Struttura di OBJLIST: attori (256 voci)",
+   "descrizione": "Gli array per attore che il motore carica da OBJLIST: servono al cronista per posizione, veicolo, stato, livello, esperienza e PF di ogni membro.",
+   "traccia": "0x000 obj_flags (1 byte); 0x100 posizione (3 byte: x = b0 + (b1&3)<<8, y = (b1>>2) + (b2&0xf)<<6, z = b2>>4); 0x400 obj_n+frame (2 byte: obj_n = b0 + (b1&3)<<8, frame = b1>>2); 0x800 stato (0x01 protetto, 0x02 paralizzato, 0x04 addormentato, 0x08 avvelenato, 0x10 morto, 0x60 allineamento, 0x80 in compagnia); 0x900 forza; 0xa00 destrezza; 0xb00 intelligenza; 0xc00 esperienza (2 byte LE); 0xe00 PF; 0xf00 nomi compagnia (16 x 14); 0xfe0 elenco compagnia (16); 0xff0 numero membri; 0xff1 livello; 0x11f1 tipo di lavoro (2 = giocatore); 0x12f1 modo di combattimento; 0x13f1 punti magia; 0x14f1 punti movimento; 0x15f1 obj_n originale (2 byte); 0x17f1 bit di flag dei dialoghi; 0x19f1 flag di movimento.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/actors/actor_manager.cpp:104-313; scummvm-it/engines/ultima/nuvie/save/obj_list.h:28-36; scummvm-it/engines/ultima/nuvie/actors/actor.h:75-83; scummvm-it/engines/ultima/nuvie/core/party.cpp:89-110",
+   "riconoscimento": "Attore 1 = Avatar, attore 0 = veicolo. Gli attori da 203 in su sono temporanei (actor_manager.cpp:105-106, 753-757)."
+  },
+  {
+   "meccanica": "Struttura di OBJLIST: coda globale",
+   "descrizione": "I byte globali di stato dopo gli array degli attori.",
+   "traccia": "0x1bf1 quest_flag; 0x1bf2 contatore di riposo; 0x1bf3 minuto, ora, giorno, mese, anno (2 byte); 0x1bf9 karma; 0x1bfa vento (0-7, 0xff calma); 0x1c03-0x1c12 16 timer (0 luce, 1 infravisione, 13 tempesta/Nega magia, 14 ferma tempo, 15 eclissi); 0x1c13 oggetto svanito (2 byte); 0x1c17 alcol; 0x1c1b pietre lunari (8 x 6 byte); 0x1c4b timer del barile di polvere (2 byte); 0x1c5f lingua gargoyle; 0x1c69 modo combattimento; 0x1c6a solo (0xff = compagnia); 0x1c6c barra comandi; 0x1c71 sesso.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/save/obj_list.h:36-51; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:51-59, 365-421; scummvm-it/engines/ultima/nuvie/core/game_clock.cpp:59-99; scummvm-it/engines/ultima/nuvie/core/game_clock.h:36-42; scummvm-it/engines/ultima/nuvie/core/player.cpp:84-101",
+   "riconoscimento": "Partita nuova del pacchetto (ul6/SAVEGAME/OBJLIST): quest_flag 0, ora 8:00 del 4/7/161, karma 81, timer a 0, alcol 0, gargoyle 0, pietre lunari ai santuari, compagnia 1-2-3-4, Avatar livello 3 con 370 punti."
+  },
+  {
+   "meccanica": "Liberazione dei santuari (runa + mantra)",
+   "descrizione": "Si usa la runa della virtù, si scrive il mantra (AHM, MU, RA, BEH, CAH, SUMM, OM, LUM): se l'Avatar è a una casella dal campo di forza con qualità = indice della runa, il campo sparisce e con lui le uova di gargoyle entro 20 caselle.",
+   "traccia": "Solo sulla mappa: tolto l'oggetto 51 (campo di forza, qualità 0-7) dalla casella dell'altare e tolte le uova (obj 335) con gargoyle. Nessun byte di OBJLIST, nessun flag, la runa resta.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:712-765, 767-784; ul6/LZOBJBLK (campi obj 51 con qualità 0-7 sugli 8 altari)",
+   "riconoscimento": "Indiretto: meditazione all'altare (bit 0 del PNG 192+i) o raccolta della pietra lunare che sta sotto il campo (voce i della tabella 0x1c1b a zero). Dissolvi campo non funziona sul campo dei santuari (dispel_field.lua:13 agisce solo su 317-320)."
+  },
+  {
+   "meccanica": "Meditazione agli altari e salita di livello",
+   "descrizione": "Parlando con l'altare (obj 393, la sua qualità è il PNG 192-199) si sceglie chi medita e si pronuncia il mantra. Prima volta nel giro: karma +10. Se chi medita ha livello <= 7 ed esperienza >= soglia (100, 200, 400, 800, 1600, 3200, 6400 per i livelli 1-7) sale di un livello e guadagna attributi diversi per altare.",
+   "traccia": "Bit 0 del PNG 192+i acceso; karma +10 (0x1bf9); livello +1 (0xff1+attore) e forza/destrezza/intelligenza (0x900/0xa00/0xb00+attore). Quando tutti gli 8 bit sono accesi vengono spenti tutti e resta acceso solo quello dell'altare appena usato.",
+   "fonte": "src/converse/B093_Honesty.u6s:1-126 (stessa struttura in B094-B100); scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:1063-1108; scummvm-it/engines/ultima/nuvie/core/events.cpp:666-676",
+   "riconoscimento": "Passaggio 0->1 del bit 0 di un PNG 192-199 = meditazione nuova. Aumento di livello di un membro mentre si parla con un altare = crescita per virtù (l'unica altra via è il menu segreto di Iolo). Karma: sotto 40 'hai molto da imparare', sotto 80 'ammirevole', da 80 'd'esempio a tutti'."
+  },
+  {
+   "meccanica": "Esperienza",
+   "descrizione": "Si guadagna solo uccidendo creature con allineamento malvagio o caotico: (forza + destrezza + intelligenza + PF + danno + bonus) / 4 della specie, a chi colpisce (anche con incantesimi).",
+   "traccia": "OBJLIST 0xc00 + 2*attore (16 bit) cresce.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1073-1079, 975-977, 3599-3602, 3633-3636, 3660-3663",
+   "riconoscimento": "Salto di esperienza = uccisione; il salto indica la specie (es. drago 73, demone 68). Alla morte dell'Avatar l'esperienza diventa esperienza*karma/100 se il karma è sotto 98 (actor.lua:3709-3714)."
+  },
+  {
+   "meccanica": "Pietre lunari e portali lunari blu",
+   "descrizione": "Otto pietre (obj 73, frame 0-7 = Onestà...Umiltà). Dove una pietra è sepolta, quando le lune sono in cielo, appare un portale lunare (obj 85). Entrandoci si arriva alla pietra scelta dalla fase di Trammel o di Felucca. Prendere una pietra ne azzera la posizione; usarla la seppellisce dove sta l'Avatar.",
+   "traccia": "OBJLIST 0x1c1b + 6*i: x, y, z (tre interi a 16 bit LE). All'inizio (935,262,0) (503,358,0) (159,942,0) (295,38,0) (831,166,0) (327,822,0) (23,22,1) (919,934,0). Raccolta: (0,0,0). Sepolta: posizione dell'Avatar al momento dell'uso.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:101-112, 379-389, 409-417, 423-451; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1013-1044, 2615-2643; scummvm-it/engines/ultima/nuvie/core/weather.cpp:70-88",
+   "riconoscimento": "Voce i a zero = pietra i raccolta; voce i diversa dall'iniziale e non zero = portale spostato dal giocatore. Viaggio: posizione che salta su una voce non nulla. Con la tabella tutta a zero non si viaggia più con i portali blu."
+  },
+  {
+   "meccanica": "Sfera delle Lune e portali rossi",
+   "descrizione": "La Sfera (obj 87) è nell'inventario iniziale dell'Avatar. Funziona solo dopo che Lord British l'ha spiegata; si posa a terra entro poche caselle e apre un portale rosso (obj 84, temporaneo) la cui destinazione dipende dalla casella scelta rispetto all'Avatar.",
+   "traccia": "Bit 5 (0x20) del PNG 5. Nessun byte per il viaggio: solo la posizione che salta su una voce di red_moongate_tbl.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:90-122, 1049-1122, 2599-2614; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.h:38; src/converse/A005_Lord_British.u6s:160",
+   "riconoscimento": "Salto di posizione su una delle 22 destinazioni con la Sfera nell'inventario. Le destinazioni a z=5 sono (68,45) Santuario del Controllo, (188,45) della Passione, (128,86), (108,221) della Diligenza; (923,876,0) davanti alla barriera del Codex; (23,22,1) Spiritualità; (307,352,0) il castello."
+  },
+  {
+   "meccanica": "Viaggio nel portale (incantesimo)",
+   "descrizione": "Vas Rel Por chiede una fase (1-8) e porta la compagnia alla pietra lunare di quella fase, se è sepolta.",
+   "traccia": "Solo la posizione (salto su una voce non nulla della tabella 0x1c1b).",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_07/gate_travel.lua:1-15",
+   "riconoscimento": "Come il portale blu: non si distingue da un viaggio a piedi nel portale."
+  },
+  {
+   "meccanica": "Mappa a pezzi e scavo",
+   "descrizione": "Nove oggetti distinti 400-408 'pezzo di mappa' (stesso nome, tile 1751-1759). Nessun usecode: la mappa si ricompone solo nella testa del giocatore. In superficie si può scavare solo a (707,835,0), che apre una buca sopra la scala di (179,211,1) vicino alla tomba di Hawkins.",
+   "traccia": "Pezzi: oggetti 400-408 nell'inventario. Scavo: buca (obj 308, temporanea) sulla mappa, poi Avatar a z=1 presso (179,211).",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1225-1350; src/converse/B017_Homer.u6s:8, 232; ul6/BASETILE (obj 400-408 -> tile 1751-1759)",
+   "riconoscimento": "Quante parti: numero di oggetti distinti fra 400 e 408 nell'inventario (0-9). Tesoro: luogo (179,211,1) o (179,201,1)."
+  },
+  {
+   "meccanica": "Lingua gargoyle",
+   "descrizione": "Usare il vocabolario gargoyle (obj 97, dal Capitano John) accende la conoscenza della lingua. I dialoghi la leggono nella variabile 21 e la riscrivono a fine conversazione, ma nessun dialogo la modifica.",
+   "traccia": "OBJLIST 0x1c5f da 0 a 1.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2963-2971; scummvm-it/engines/ultima/nuvie/core/player.cpp:94-95, 129-130; scummvm-it/engines/ultima/nuvie/core/converse.cpp:118, 244; scummvm-it/engines/ultima/nuvie/core/converse.h:64",
+   "riconoscimento": "Byte 0x1c5f diverso da 0 = lingua nota (irreversibile)."
+  },
+  {
+   "meccanica": "Sacra Ricerca (quest_flag) e barriera del Codex",
+   "descrizione": "L'Altare della Singolarità, dopo la domanda sul Codex e il mantra dei tre principi, attiva la Sacra Ricerca. La barriera (obj 416) sulla via del Codex lascia passare solo con il flag.",
+   "traccia": "OBJLIST 0x1bf1 da 0 a 1 (scritto a fine conversazione); karma +10.",
+   "fonte": "src/converse/B101_Singularity.u6s:13-20, 102-127; scummvm-it/engines/ultima/nuvie/core/converse.cpp:117; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2378-2390",
+   "riconoscimento": "quest_flag diverso da 0. Il menu segreto di Iolo può impostarlo a mano (A004_Iolo.u6s:405-422): se il flag compare senza il bit 2 del PNG 200, sospettare il trucco."
+  },
+  {
+   "meccanica": "Codex, lenti e Cubo del Vortice (finale)",
+   "descrizione": "Nella camera del Codex (923,851,0): Lente di Britannia (394, concava) esattamente a (921,851,0), Lente gargoyle (396, convessa) a (925,851,0), Cubo (62) a terra con dentro le 8 pietre (una per frame). Usando il Cubo entro 11 caselle dal Codex (obj 59, qualità 128) il Codex sparisce, parte il finale e il gioco esce.",
+   "traccia": "Nessun byte di OBJLIST: il Codex tolto dalla mappa, poi la sequenza finale. Nell'originale GAME.EXE stampa 'The Codex has vanished!' e avvia END.EXE.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:786-849; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/ending.lua:1-514; ul6/GAME.EXE (stringhe 'end.exe', 'The Codex has vanished!')",
+   "riconoscimento": "Serve un segnale dal motore. Indizi: Avatar nella camera, quest_flag attivo, 394, 396 e 62 fuori dall'inventario, poi fine del processo di gioco. Il finale calcola il tempo trascorso dal 4/7/161."
+  },
+  {
+   "meccanica": "Eclissi e altri timer magici",
+   "descrizione": "Eclissi imposta il timer 15 a 20 turni: il giorno diventa notte e le torce si accendono. Ferma tempo: timer 14 a 10. Nega magia e mantello della tempesta: timer 13. Luce/Grande luce: timer 0; Infravisione: timer 1.",
+   "traccia": "OBJLIST 0x1c03 + n: 0x1c12 eclissi, 0x1c11 ferma tempo, 0x1c10 tempesta, 0x1c03 luce, 0x1c04 infravisione. Scendono di 1 per turno.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/eclipse.lua:3; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/time_stop.lua:3; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_06/negate_magic.lua:3; scummvm-it/engines/ultima/nuvie/core/weather.cpp:150-155; scummvm-it/engines/ultima/nuvie/core/game_clock.cpp:86-99, 346-352; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2934-2952",
+   "riconoscimento": "Timer 15 > 0 = eclissi in corso (fra ore 6 e 18 in superficie è l'unico modo di avere il buio di giorno)."
+  },
+  {
+   "meccanica": "Mongolfiera",
+   "descrizione": "Usando i progetti (270) con involucro di seta (421), navicella (422), calderone (147) e corda (284) nella compagnia, i quattro pezzi spariscono e nasce a terra la mongolfiera (420). Usata, diventa mongolfiera gonfia (423) e la compagnia sale a bordo; si muove col vento.",
+   "traccia": "Inventario: spariscono 421, 422, 147, 284. A bordo: attore 0 con obj_n 423 e tipo di lavoro 2.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1930-2109; scummvm-it/engines/ultima/nuvie/core/player.cpp:310-322",
+   "riconoscimento": "Veicolo 423 = in volo. Solo in superficie o a z=5."
+  },
+  {
+   "meccanica": "Navi, scialuppe e zattere",
+   "descrizione": "Salire su una nave (412) richiede l'atto (149) con la qualità della nave; scialuppa (414) e zattera (415) vanno messe in acqua. A bordo il veicolo è l'attore 0; i PF della nave sono lo scafo. Se la nave affonda diventa una zattera con 10 PF.",
+   "traccia": "Attore 0: obj_n 412/414/415 in OBJLIST 0x400, tipo di lavoro 2 in 0x11f1, posizione in 0x100.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1759-1854; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1083-1096; scummvm-it/engines/ultima/nuvie/core/party.cpp:124-127, 753-774",
+   "riconoscimento": "obj_n dell'attore 0 = tipo di veicolo; passaggio 412 -> 415 a bordo = naufragio."
+  },
+  {
+   "meccanica": "Cavalli",
+   "descrizione": "Usare un cavallo temporaneo trasforma chi lo usa in 'cavallo con cavaliere'; smontando torna normale e lascia un cavallo.",
+   "traccia": "obj_n del membro = 431 (OBJLIST 0x400 + 2*attore).",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2236-2294",
+   "riconoscimento": "obj_n 431 su un membro della compagnia."
+  },
+  {
+   "meccanica": "Morte dell'Avatar (Kal Lor) e incantesimo Aiuto",
+   "descrizione": "L'Avatar non muore davvero: fuga nel buio, 'KAL LOR!', i compagni morti risorgono (salvo dopo Armageddon), tutti guariscono, la compagnia riappare a (307,352,0) e il tempo avanza finché Lord British è sul trono. L'esperienza dell'Avatar scende a esperienza*karma/100 se il karma è sotto 98. L'incantesimo Aiuto fa lo stesso senza toccare l'esperienza.",
+   "traccia": "Posizione dell'Avatar -> (307,352,0); PF di tutti al massimo; ora in 8-11 o 14-17; esperienza (0xc02) ridotta.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1218-1235, 3709-3770; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_01/help.lua:1-10",
+   "riconoscimento": "Salto a (307,352,0) + guarigione completa. Se l'esperienza cala è una morte; se no Aiuto o portale rosso numero 8."
+  },
+  {
+   "meccanica": "Morte e resurrezione dei compagni",
+   "descrizione": "Un compagno ucciso lascia un corpo (qualità = numero dell'attore) con il suo inventario, esce dall'elenco ma conserva il bit 'in compagnia'. Karma -5. Torna con Resurrezione sul corpo, con i guaritori (RESURRECT nei dialoghi) o alla morte dell'Avatar.",
+   "traccia": "OBJLIST 0x800 + attore: bit 0x10 acceso, 0x80 acceso; attore tolto da 0xfe0 e 0xff0 calato; posizione (0,0,0). Resurrezione: 0x10 spento, attore di nuovo nell'elenco con 1 PF.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/actors/u6_actor.cpp:1436-1487; scummvm-it/engines/ultima/nuvie/actors/actor.cpp:1510-1580; scummvm-it/engines/ultima/nuvie/core/party.cpp:184-247; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1067-1071; scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:686-712",
+   "riconoscimento": "Membro che sparisce dall'elenco con bit 0x10 = caduto; ricompare = risorto."
+  },
+  {
+   "meccanica": "Furti, guardie e prigione",
+   "descrizione": "In superficie prendere un oggetto non 'libero da prendere' è un furto: karma -1. Se un PNG neutrale sveglio è entro 5 caselle grida 'Al ladro!!!' e chiama le guardie (karma -5 in più). Anche colpire un PNG neutrale che parla lo fa gridare aiuto. Arrendersi alla guardia porta in cella a Yew fino alle 8 del mattino; rifiutare scatena il combattimento.",
+   "traccia": "Karma -1 o -6 al momento della presa; in caso di arresto posizione (231,186,0), ora 8, grimaldelli (63) tolti, chiave qualità 9 spostata nella scrivania.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2228-2242, 2276-2358, 2396-2486; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/pickpocket.lua:19-20",
+   "riconoscimento": "Calo di karma di 1 subito dopo un 'Prendi' in superficie = furto; di 6 = furto visto; Borseggio: -5."
+  },
+  {
+   "meccanica": "Karma: dove sale e dove scende (fuori dai dialoghi)",
+   "descrizione": "Sale: meditazione (+10 la prima volta per giro), Singolarità (+10), Amuleto della Sottomissione (+10, B068:114), più gli ADDKARMA dei dialoghi. Scende: compagno morto -5, specchio rotto -10, furto -1, guardie chiamate -5, Borseggio -5, più i SUBKARMA dei dialoghi. Limiti 0-99.",
+   "traccia": "OBJLIST 0x1bf9.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1070, 1140-1143, 2292, 2325; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/pickpocket.lua:20; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:242-254; scummvm-it/engines/ultima/nuvie/core/player.cpp:240-247; scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp:676-681",
+   "riconoscimento": "Variazioni di karma a conversazione chiusa = meccaniche (furto, morte, specchio); dentro un dialogo = ADDKARMA/SUBKARMA."
+  },
+  {
+   "meccanica": "Alcol",
+   "descrizione": "Vino (115), idromele (116) e birra (117) bevuti dal giocatore aumentano l'ebbrezza di 1; ogni ora cala di 1. Sopra 3 si barcolla a caso con 'Hic!'.",
+   "traccia": "OBJLIST 0x1c17.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1575-1589; scummvm-it/engines/ultima/nuvie/core/player.cpp:91-92, 343-348; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2106",
+   "riconoscimento": "Byte 0x1c17 > 3."
+  },
+  {
+   "meccanica": "Riposo",
+   "descrizione": "Accampandosi (solo fuori dalle città, senza nemici né estranei vicini) chi ha mangiato guarisce, ma solo una volta ogni 12 ore.",
+   "traccia": "OBJLIST 0x1bf2 = 12 dopo un riposo con guarigione, poi -1 all'ora.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/core/timed_event.cpp:745-770; scummvm-it/engines/ultima/nuvie/core/party.cpp:854-902; scummvm-it/engines/ultima/nuvie/core/game_clock.cpp:202-204",
+   "riconoscimento": "Passaggio del contatore da 0 a 12."
+  },
+  {
+   "meccanica": "Incantesimi nel libro",
+   "descrizione": "Ogni incantesimo è un oggetto 58 con qualità = (cerchio-1)*16 + (numero-1), messo nel libro degli incantesimi (57). Armageddon (112) lo dà solo il fuoco fatuo.",
+   "traccia": "Oggetti 58 dentro l'obj 57 nell'inventario.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua:80-88, 461-556; src/converse/B102_Wisp.u6s:56",
+   "riconoscimento": "Qualità 0-9 cerchio 1, 16-25 cerchio 2, ... 112-121 cerchio 8. Il cronista deve leggere il contenuto del libro."
+  },
+  {
+   "meccanica": "Armageddon",
+   "descrizione": "Uccide ogni attore vivo tranne l'Avatar, Lord British e chi lancia; da quel momento nessuno risorge. Il flag non si salva (load_game lo rimette a falso) ma i morti restano.",
+   "traccia": "Nessun byte dedicato: attori con bit 0x10 (tutti i compagni fuori dall'elenco).",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_08/armageddon.lua:1-13; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:393, 548-551",
+   "riconoscimento": "Non riconoscibile con certezza dallo stato attuale del cronista."
+  },
+  {
+   "meccanica": "Seduta spiritica",
+   "descrizione": "Seance su un corpo fa parlare il morto (qualità del corpo = PNG); sul fantasma di Quenton (91) accende il suo bit 7 e apre il dialogo.",
+   "traccia": "Bit 7 del PNG 91.",
+   "fonte": "scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_05/seance.lua:1-12",
+   "riconoscimento": "Bit 7 di Quenton acceso."
+  },
+  {
+   "meccanica": "Sotterranei e nomi dei dungeon",
+   "descrizione": "Grotte e buche portano al livello sotto (dalla superficie con la conversione dei superblocchi); da z=4 si scende a z=5, la terra dei gargoyle. Se Shamino è in compagnia e vivo annuncia il nome del sotterraneo (qualità dell'ingresso: 1 Deceit ... 9-11 santuari di Controllo, Passione, Diligenza, 12 Tomba dei Re, 19 Grotta dei Pirati).",
+   "traccia": "Solo z della posizione.",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:65-88, 477-510, 2512-2575",
+   "riconoscimento": "Cambio di z; z=5 terra dei gargoyle."
+  },
+  {
+   "meccanica": "Specchio",
+   "descrizione": "Guardarsi davanti a uno specchio mostra il proprio ritratto; romperlo costa 10 di karma.",
+   "traccia": "Karma -10 (lo specchio resta, con frame 2).",
+   "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2492-2506; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:1140-1143",
+   "riconoscimento": "Calo di karma di 10 fuori dai dialoghi durante un combattimento."
+  }
+ ]
+}

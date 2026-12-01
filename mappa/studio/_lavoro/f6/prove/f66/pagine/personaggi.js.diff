@@ -1,0 +1,135 @@
+--- studio/_lavoro/f6/prima_f66_f67/mappa/web/assets/personaggi.js	2026-10-09 03:46:57.543024721 +0200
++++ web/assets/personaggi.js	2026-10-09 21:49:23.253230439 +0200
+@@ -405,7 +405,11 @@
+    F6.2: «Ti ha parlato di…» (il mondo si accorge di te, PROGETTO_F6.md §3.3): nella scheda le reazioni che quel
+    personaggio ti ha detto (dati/reazioni.json; sentite secondo il cronista, api.php?azione=reazioni, o secondo i flag
+    dell'ultimo stato), con la battuta e quando; con «Tutto» anche quelle che non hai ancora sentito, col riassunto e senza
+-   la battuta. I bit «già detto» non contano in «Che cosa sai di…»: genera_album.py li toglie dall'album. */
++   la battuta. I bit «già detto» non contano in «Che cosa sai di…»: genera_album.py li toglie dall'album.
++   F6.6 (PROGETTO_F6.md §3.8, D35 a): la sezione «Bottega» nella scheda di chi vende o compra (dati/botteghe.json, con
++   U6.Botteghe di comune.js): l'insegna, le ore al banco e «adesso» con la regola del motore della partita, il listino
++   corto e il collegamento al libro «Botteghe» del Manuale; in ScummVM quanto si e' speso li' (il libro mastro:
++   api.php?azione=conteggi, oro_speso per PNG). Lo spoiler per voce come nel Manuale. */
+ (function () {
+   'use strict';
+ 
+@@ -464,6 +468,10 @@
+   // F6.2: le reazioni di dati/reazioni.json per PNG (in ordine di file) e quelle sentite nella partita: id -> {reale,
+   // gioco} dalla cronaca (api.php?azione=reazioni), o {} se lo dicono solo i flag dell'ultimo stato
+   var reazioniDi = {}, sentite = {};
++  // F6.6: le botteghe (dati/botteghe.json intero, e per PNG), il foglio degli sprite per le insegne che icone.png non ha,
++  // e la spesa per PNG della partita dal libro mastro (null: nessun dato, come nel DOS)
++  var bottDati = null, bottegheDi = {}, spriteBott = null, spesoPng = null, spesoDi = null;
++  var VOCI_SCHEDA = 6;
+   var reg = { attiva: 'album', q: '', npc: '', pagina: 1, voci: [], totale: 0, caricata: null, aperte: {} };
+   var testi = {};                 // id -> la conversazione intera (azione conversazione), per non chiederla due volte
+   var scelta = {
+@@ -971,6 +979,73 @@
+       (adesso && adesso.nonArriva ? ' Ma nel DOS, adesso, ' + nome + ' può non arrivare: viene da lontano, e la compagnia dell\'Avatar è già ' +
+         c.luogo + '.' : '')) + '</p>';
+   }
++  // --- la bottega (F6.6) ------------------------------------------------------------------------------------------------
++  // una missione ('quest/passo', o 'quest': basta un suo passo) compiuta nella partita
++  function fattoMissione(m) {
++    m = String(m || '');
++    if (m.indexOf('/') >= 0) return !!fatti[m];
++    return Object.keys(fatti).some(function (k) { return k.indexOf(m + '/') === 0; });
++  }
++  // la sezione «Bottega»: l'insegna e la citta', le ore al banco e «adesso» (con la regola del motore della partita; la
++  // compagnia di Dr Cat la dice gia' «Dove e quando»), le prime voci del listino come la tabella della scheda, la spesa in
++  // ScummVM, il listino completo nel Manuale. '' se lo spoiler nasconde la bottega
++  function testoBottega(v) {
++    var b = bottegheDi[v.id], l = livelloSpoiler();
++    if (!b) return '';
++    var vista = U6.Botteghe.vista(b, l, conosciuto, fattoMissione);
++    if (vista === 'nascosta') return '';
++    var ins = U6.Botteghe.insegna(b, bottDati), q = momentoAdesso(), p = png[v.id] || null;
++    var s = U6.Botteghe.settimana(b, p, q.regola, trovaPng), html = '<div class="testa-bottega-scheda"><span class="insegna-scheda">' +
++      U6.Botteghe.tesseraHtml(b, bottDati, 1, spriteBott) + '</span><div><p class="insegna-nome">' + esc(b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + '</p>' +
++      '<p>' + esc(b.citta + (b.luogo ? ', ' + b.luogo : '')) + '. Al banco ' + esc(U6.Botteghe.testoOre(s)) + '.</p></div></div>';
++    var a = q.ora !== null ? U6.Botteghe.adesso(b, p, q, trovaPng, stato && stato.stato) : null;
++    if (a) {
++      var t = U6.Botteghe.testoStato(a, q, !!a.compagnia && !(conosciuto(a.compagnia.con) || l === 2));
++      html += '<p>Adesso (le ' + String(q.ora).padStart(2, '0') + ':00' + (q.regola === 'dos' && U6.Botteghe.colGiorno(b, p, trovaPng) ? ' del ' + q.settimana + 'º giorno della settimana' : '') +
++        '): ' + esc(t) + '.</p>';
++    }
++    var vv = U6.Botteghe.voci(b, l, fattoMissione), prime = vv.voci.slice(0, VOCI_SCHEDA), altre = vv.voci.length - prime.length;
++    var conCompra = prime.some(function (x) { return x.v.tipo === 'compra'; });
++    if (prime.length) {
++      html += '<div class="foglio-listino-scheda"><table class="tabella-scheda listino-scheda"><caption class="nascosto">Il listino, in monete d\'oro</caption><thead><tr>' +
++        '<th scope="col">Voce</th><th scope="col" class="numero">Prezzo</th>' + (conCompra ? '<th scope="col" class="numero">Compra a</th>' : '') +
++        '</tr></thead><tbody>' + prime.map(function (x) {
++          var c = x.modo === 'nome' ? '—' : U6.Botteghe.cifra(x.v), compra = x.v.tipo === 'compra';
++          return '<tr' + (x.modo === 'nome' ? ' class="solo-nome"' : '') + '><td>' + esc(U6.Botteghe.cosa(x.v)) + '</td><td class="numero" data-colonna="Prezzo">' +
++            (compra ? '' : esc(c)) + '</td>' + (conCompra ? '<td class="numero" data-colonna="Compra a">' + (compra ? esc(c) : '') + '</td>' : '') + '</tr>';
++        }).join('') + '</tbody></table></div>';
++    }
++    var resto = [];
++    if (altre > 0) resto.push(altre === 1 ? 'un\'altra voce' : 'altre ' + altre + ' voci');
++    if (vv.nascoste) resto.push(vv.nascoste === 1 ? 'una voce che si scopre più avanti' : vv.nascoste + ' voci che si scoprono più avanti');
++    html += '<p class="nota-grigia">' + (resto.length ? maiuscola(resto.join(' e ')) + ': ' : '') +
++      '<a href="manuale.php#n' + v.id + '">' + (resto.length ? 'il' : 'Il') + ' listino completo, con le note, nel Manuale</a>.</p>';
++    if (spesoPng && spesoPng[v.id] > 0) {
++      html += '<p>Avete speso qui ' + esc(U6.Botteghe.monete(spesoPng[v.id])) + ' <span class="nota-grigia">(il libro mastro di ScummVM)</span>.</p>';
++    }
++    return html;
++  }
++  // la spesa per PNG della partita (il libro mastro: lo scrive il cronista dagli scambi del registro di ScummVM; il ponte
++  // del DOS non vede i dialoghi). Si chiede a ogni lettura della partita; la scheda si ridisegna solo se cambia
++  function caricaSpesa() {
++    var n = stato && stato.partita;
++    if (!n) { spesoPng = null; spesoDi = null; return; }
++    U6.api('conteggi', null, { partita: n, metriche: 'oro_speso' }).then(function (c) {
++      if (!stato || stato.partita !== n) return;
++      var m = null;
++      if (c && !c.errore && c.tabella) {
++        m = {};
++        (c.metriche && c.metriche.oro_speso || []).forEach(function (x) {
++          if (/^\d+$/.test(String(x.k1))) m[x.k1] = (m[x.k1] || 0) + (+x.somma || 0);
++        });
++      }
++      var impronta = n + ':' + JSON.stringify(m);
++      if (impronta === spesoDi) return;
++      spesoPng = m;
++      spesoDi = impronta;
++      ridisegnaScheda();
++    }, function () { /* niente libro mastro: la scheda resta com'e' */ });
++  }
+   // la Mappa centrata dove sta a quell'ora (l'indirizzo #livello/zoom/x/y; ora e png sono per la Mappa della F5.4; giorno,
+   // per una voce legata a un giorno della settimana, perche' la Mappa scelga l'agenda di quel giorno)
+   function pulsanteMappa(id, ora, giorno, x, y, z) {
+@@ -1157,8 +1232,10 @@
+         'Il ritratto che hai scelto alla creazione dell\'Avatar, il ' + (stato.avatar.ritratto + 1) + 'º dei dodici.' :
+         'Il ritratto dell\'Avatar arriva col primo stato della partita.') + '</p>');
+     }
++    var bottega = testoBottega(v);
+     return testa +
+       sezione('Dove e quando', testoAgenda(v)) +
++      (bottega ? sezione('Bottega', bottega, 'sezione-bottega') : '') +
+       sezione('Il primo incontro', testoIncontro(v)) +
+       sezione('Missioni', testoMissioni(v)) +
+       sezione('Che cosa sai di ' + v.nome, testoSapere(v)) +
+@@ -1776,6 +1853,7 @@
+       appunti = r[1];
+       calcolaNoti();
+       calcolaSentite(r[0][1]);
++      caricaSpesa();
+       scriviPartite();
+       disegnaBarre();
+       disegnaAlbum();
+@@ -1808,8 +1886,14 @@
+   }
+ 
+   Promise.all([U6.dati('album'), U6.dati('personaggi'), U6.dati('catalogo'), U6.dati('luoghi'), U6.spoilerPronto(),
+-    U6.dati('reazioni').catch(function () { return null; })])
++    U6.dati('reazioni').catch(function () { return null; }), U6.dati('botteghe').catch(function () { return null; }),
++    U6.dati('sprite').catch(function () { return null; })])
+     .then(function (r) {
++      // F6.6: le botteghe per PNG (senza botteghe.json la scheda non ha «Bottega»)
++      bottDati = r[6] && Array.isArray(r[6].botteghe) ? r[6] : null;
++      bottegheDi = {};
++      (bottDati ? bottDati.botteghe : []).forEach(function (b) { if (b && typeof b.png === 'number') bottegheDi[b.png] = b; });
++      if (r[7] && r[7].foglio) spriteBott = { tessera: r[7].tessera || {}, foglio: r[7].foglio, lato: +r[7].lato || 16, largo: (+r[7].colonne || 16) * (+r[7].lato || 16) };
+       // F6.2: le reazioni per PNG (reazioni.json c'e' dalla F6.2: senza, la scheda non ha «Ti ha parlato di…»)
+       reazioniDi = {};
+       ((r[5] && Array.isArray(r[5].reazioni)) ? r[5].reazioni : []).forEach(function (x) {

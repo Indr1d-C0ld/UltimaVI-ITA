@@ -1,0 +1,53 @@
+{
+ "descrizione": "Correzione dialoghi F6.4 (rc2 del collaudo ScummVM): come f64b_c2_homer di dialoghi-b. F6.4b (C2): alle 12 nella sala del trono, accanto alla compagnia Sylaina (0x01); Homer col bit 4 (il mantello consegnato), nessuna tavola d'argento, 20 monete all'Avatar; il mantello di tempesta nello zaino di Shamino",
+ "per": [
+  "la somma del dono a Sylaina intera anche dopo «Non avete tutto quel denaro.» (50 rifiutato, poi 20, come la partita rc2)"
+ ],
+ "note": "Il mantello 81 nella compagnia, da solo, non basterebbe (ce ne sono altri due nel mondo): qui vale il bit 4 di Homer.",
+ "ora": "12:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "flag": {
+  "Sylaina": "0x01"
+ },
+ "bit": {
+  "Homer": [
+   0,
+   4
+  ]
+ },
+ "png": [
+  {
+   "attore": "Sylaina",
+   "vicino": [
+    -2,
+    0
+   ]
+  }
+ ],
+ "monete": [
+  {
+   "a": "Avatar",
+   "quantita": 20,
+   "dove": "zaino"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 81,
+   "a": "Shamino",
+   "dove": "zaino"
+  }
+ ],
+ "prova": {
+  "schermate": []
+ }
+}

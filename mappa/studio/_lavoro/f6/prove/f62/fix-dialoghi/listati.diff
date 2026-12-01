@@ -1,0 +1,68 @@
+--- a/mod/converse/A044_Nomaan.u6s
++++ b/mod/converse/A044_Nomaan.u6s
+@@ -86,6 +86,11 @@
+     JUMP L001
+     KEYWORDS "rune"
+     ANSWER
++;   F6.2: dopo R12 (bit 1) la risposta a "rune" sa che la runa e' ritrovata (D18 a, allargata, come Aganar)
++    IF d3:235 d3:1 FLAG EVAL
++    TEXT "\"I won it in a tourney once - and now thou hast it. There's a fine @tale about it!\""
++    JUMP L001
++    ENDIF
+     TEXT "\"I won a rune in a tournament once.\""
+     WAIT
+     TEXT "\n\n\"'Tis gone now, though - and there's a fine @tale about it!\""
+@@ -118,6 +123,11 @@
+     WAIT
+     TEXT "\n\n\"We tried everything - banging on the wall, digging, poking with a sword.\""
+     WAIT
++;   F6.2: dopo R12 (bit 1) la risposta a "hole" sa che la runa e' ritrovata (D18 a, allargata, come Aganar)
++    IF d3:235 d3:1 FLAG EVAL
++    TEXT "\n\n\"To no avail, though. We never saw it again, until thou didst show it me.\""
++    JUMP L001
++    ENDIF
+     TEXT "\n\n\"To no avail, though. We haven't seen the rune since.\""
+     JUMP L001
+     KEYWORDS "mant"
+--- a/mod/converse/A059_Lenora.u6s
++++ b/mod/converse/A059_Lenora.u6s
+@@ -51,6 +51,11 @@
+     JUMP L000
+     KEYWORDS "rune"
+     ANSWER
++;   F6.2: dopo R13 (bit 2) la risposta a "rune" sa che la runa e' ritrovata (D18 a, allargata, come Aganar)
++    IF d3:235 d3:2 FLAG EVAL
++    TEXT "\"A @thief stole it from the grave of our former Lord Mayor. Now it is in thy keeping: see that it cometh back here when thy quest is done.\""
++    JUMP L000
++    ENDIF
+     TEXT "\"A thief stole the rune from the grave of our most respected resident, the former Lord Mayor.\""
+     WAIT
+     TEXT "\n\n\"Even though the @thief was caught, we have not yet found the rune.\""
+--- a/mod/converse/A060_Boskin.u6s
++++ b/mod/converse/A060_Boskin.u6s
+@@ -57,6 +57,11 @@
+     JUMP L001
+     KEYWORDS "rune"
+     ANSWER
++;   F6.2: dopo R14 (bit 2) la risposta a "rune" sa che la runa e' ritrovata (D18 a, allargata, come Aganar)
++    IF d3:235 d3:2 FLAG EVAL
++    TEXT "\"You've got it already, ain't you? So what about lettin' me @go?\""
++    JUMP L001
++    ENDIF
+     TEXT "\"I'll tell you where the rune is if you'll let me @go. I've got me kids to think of.\""
+     JUMP L001
+     KEYWORDS "kids,fami,feed,farm,hars,out,here"
+--- a/mod/converse/A089_Marney.u6s
++++ b/mod/converse/A089_Marney.u6s
+@@ -90,6 +90,11 @@
+     JUMP L002
+     KEYWORDS "rune"
+     ANSWER
++;   F6.2: dopo R17 (bit 1) la risposta a "rune" sa che la runa e' ritrovata (D18 a, allargata, come Aganar)
++    IF d3:235 d3:1 FLAG EVAL
++    TEXT "\"My father was the caretaker of the rune stone. He hid it in my hope chest, and I never knew.\"\n"
++    JUMP L002
++    ENDIF
+     TEXT "\"I am sorry for our town. You see, my father was the caretaker of the rune stone.\""
+     WAIT
+     TEXT "\n\n\"After he died, we had no way of finding out where he put it.\"\n"

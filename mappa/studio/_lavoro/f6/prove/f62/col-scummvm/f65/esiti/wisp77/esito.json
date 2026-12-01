@@ -1,0 +1,389 @@
+{
+ "caso": "wisp77",
+ "scenario": "f65/motore/scenari/fuoco_libro_77.json",
+ "binario_sha1": "f23e99d4b769",
+ "a_mano": true,
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    3,
+    "dialogo_inizio",
+    {
+     "png": 205
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 1,
+     "obj": 89,
+     "q": 0,
+     "qta": 255
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 1,
+     "obj": 89,
+     "q": 0,
+     "qta": 179
+    },
+    1
+   ],
+   [
+    6,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 2,
+     "obj": 89,
+     "q": 0,
+     "qta": 255
+    },
+    1
+   ],
+   [
+    7,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 2,
+     "obj": 89,
+     "q": 0,
+     "qta": 17
+    },
+    1
+   ],
+   [
+    8,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 3,
+     "obj": 89,
+     "q": 0,
+     "qta": 255
+    },
+    1
+   ],
+   [
+    9,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 3,
+     "obj": 89,
+     "q": 0,
+     "qta": 22
+    },
+    1
+   ],
+   [
+    10,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 205,
+     "a": 4,
+     "obj": 89,
+     "q": 0,
+     "qta": 34
+    },
+    1
+   ],
+   [
+    11,
+    "dialogo_fine",
+    {
+     "png": 205,
+     "domande": 0,
+     "parole": 0,
+     "sec": 95
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 205,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete una strana sfera di energia luminosa."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Il volume che 'voi' portate, con lo schema di simboli che rappresenta i suoni 'Il libro perduto dei mantra', è una fonte primaria di informazioni ad alta densità.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Desiderate che 'io' trovi un cliente disposto a fare uno scambio per esso, in questo momento?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Per qualche istante il fuoco fatuo pulsa, senza dire nulla."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Fatto,\" dice infine il fuoco fatuo, \"i Rklbwm hanno espresso il desiderio di possedere questa informazione.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Sperando senza dubbio in un affare, i Rklbwm hanno offerto una piccola quantità della sostanza 'oro' in luogo delle consuete informazioni utili.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ma di certo 'voi' desiderate che 'io' disponga perché i Rklbwm forniscano informazioni di valore per 'voi'.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"'Io' presumo correttamente?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "N"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Molto bene.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"'Voi' non avete inviato abbastanza unità di vita per trasportare molta sostanza, ma la decisione spetta a 'voi'.\""
+     },
+     {
+      "chi": "narratore",
+      "testo": "Il fuoco fatuo brilla per un istante un poco più intensamente, e d'un tratto tutti si accorgono che i loro zaini sono diventati più pesanti."
+     },
+     {
+      "chi": "png",
+      "testo": "\"Fare affari con voi è stato un piacere.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 21:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 21:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 21:00",
+    "quest",
+    "Voci da un altro piano: Un fuoco fatuo ti ha spiegato come si paga Xorinia. (già compiuto prima del diario)",
+    "fuochi_fatui/pagamento"
+   ],
+   [
+    1,
+    "7-04-0161 21:00",
+    "quest",
+    "Voci da un altro piano: Hai trovato Il libro perduto dei mantra, una fonte d'informazione abbastanza densa per Xorinia. (già compiuto prima del diario)",
+    "fuochi_fatui/libro"
+   ],
+   [
+    1,
+    "7-04-0161 21:00",
+    "traguardo",
+    "Traguardo sbloccato: Mantra perduti (già compiuto prima del diario).",
+    "mantra_perduti"
+   ],
+   [
+    1,
+    "7-04-0161 21:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 21:04",
+    "quest",
+    "Voci da un altro piano: Hai venduto il libro ai Rklbwm, con Xorinia a fare da tramite.",
+    "fuochi_fatui/scambio"
+   ],
+   [
+    1,
+    "7-04-0161 21:04",
+    "traguardo",
+    "Traguardo sbloccato: Affari interplanari.",
+    "affari_xorinia"
+   ],
+   [
+    1,
+    "7-04-0161 21:04",
+    "traguardo",
+    "Traguardo sbloccato: Febbre dell'oro.",
+    "febbre_dell_oro"
+   ],
+   [
+    1,
+    "7-04-0161 21:05",
+    "sessione",
+    "Chiudi il gioco dopo 5 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 21:05",
+    "resoconto",
+    "Resoconto della sessione: 5 min, 5 minuti in Britannia, 3 traguardi.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "fuochi_fatui",
+    "libro",
+    "7-04-0161 21:00"
+   ],
+   [
+    1,
+    "fuochi_fatui",
+    "pagamento",
+    "7-04-0161 21:00"
+   ],
+   [
+    1,
+    "fuochi_fatui",
+    "scambio",
+    "7-04-0161 21:04"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "affari_xorinia",
+    "7-04-0161 21:04"
+   ],
+   [
+    1,
+    "febbre_dell_oro",
+    "7-04-0161 21:04"
+   ],
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 21:00"
+   ],
+   [
+    1,
+    "mantra_perduti",
+    "7-04-0161 21:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "oggetti_ricevuti",
+    "205",
+    "89",
+    7,
+    1017.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": [],
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia_cambia": [
+  [
+   [
+    89,
+    0,
+    1
+   ],
+   434
+  ],
+  [
+   [
+    89,
+    0,
+    2
+   ],
+   272
+  ],
+  [
+   [
+    89,
+    0,
+    3
+   ],
+   277
+  ],
+  [
+   [
+    89,
+    0,
+    4
+   ],
+   34
+  ]
+ ],
+ "salvataggi": []
+}

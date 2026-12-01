@@ -1,0 +1,93 @@
+F6.8, lavoro motore A: le rifiniture del motore rimaste aperte dalla F6.7 (14/10/2026). Materiale privato come il resto
+di prove/. Ripreso da zero dopo il riavvio della macchina: i sorgenti di scummvm-it, la patch e il .po erano ancora
+uguali alla copia di prima (f6/prima_f68/scummvm.diff = git diff v2.9.0, stesso file; traduzione/ uguale), quindi
+nessun tentativo a meta' da raccogliere. Niente commit; nessuna scrittura in build/ul6, ~/.config/scummvm,
+~/.local/share/scummvm, /data/html/u6mappa o nella campagna.
+
+Che cosa e' cambiato (sorgenti in scummvm-it/engines/ultima/nuvie, N: qui sotto)
+
+1. Le correzioni della F6.7 che valevano anche per Martian Dreams e Savage Empire ora controllano il gioco
+   (get_game_type() == NUVIE_GAME_U6); negli altri due giochi il codice torna quello di Nuvie:
+   - N:views/view_manager.cpp:404-405 (open_sign_gump) e :420-423 (open_scroll_gump): il lock_input della finestra;
+   - N:views/scroll_widget_gump.cpp:177-182: Invio gira la pagina (ScrollWidgetGump::KeyDown);
+   - N:views/scroll_view_gump.cpp:126-127 e N:views/sign_view_gump.cpp:130-133: il filtro dei tasti tenuti e dei
+     modificatori (HandleEvent; quello del cartello per simmetria, perche' nasce dallo stesso lock);
+   - N:keybinding/keys.cpp:432-438: un modificatore da solo non e' un tasto sbagliato (KeyBinder::HandleEvent; fuori
+     da Ultima VI torna la condizione di Nuvie, solo Alt e Ctrl);
+   - N:keybinding/keys.cpp:539-541 e 553-561: l'aiuto dei tasti (buildKeyHelp); fuori da Ultima VI le righe di Nuvie (il primo
+     tasto, il nome e la descrizione di ScummVM), con le stesse istruzioni dell'originale.
+   I commenti che righe_motori_f67.py usa come ancora sono rimasti uguali (vedi sotto).
+2. N:misc/comforts.cpp:71-72: il commento di canto_bardo dice «when the party lies down to sleep» invece di «before the
+   sleep» (il canto viene dopo la riga della guardia, cioe' dopo TimedRest::sleep()). Sempre due righe, perche'
+   righe_motori_f67.py prende il commento a due righe sopra la voce.
+3. Lo stile nuovo traduce la pergamena dei messaggi: MsgScrollNewUI::display_string (N:gui/widgets/msg_scroll_new_ui.cpp:
+   103-139) traduce la stringa intera appena arriva, come la riceve lo stile originale, e solo dopo sposta gli a capo
+   finali in testa alla stringa dopo; poi la mostra senza tradurla di nuovo con MsgScroll::display_translated_string
+   (N:gui/widgets/msg_scroll.cpp:393-397, N:gui/widgets/msg_scroll.h:309-311), che e' il corpo di prima di
+   MsgScroll::display_string senza translate(). Lo stile originale passa ancora da display_string, che traduce e
+   chiama display_translated_string: stesso testo, stessi pixel (prove sotto). Nessuna voce nuova nel .po: le chiavi
+   sono quelle che lo stile originale gia' usava.
+4. NEW di 0 di un oggetto che si impila non crea nulla, come l'originale (N:core/converse_interpret.cpp:502-509, la funzione
+   stacks, e :526-530 in op_create_new), solo in Ultima VI; nessun evento «scambio» nel registro (la quantita' vera e' 0).
+   Per un oggetto che non si impila NEW 0 resta com'era (ne crea uno): nell'originale non e' provato, e per quegli oggetti
+   Nuvie da' gia' lo stesso risultato con 0 e con 1. Martian Dreams e Savage Empire hanno il loro op_create_new
+   (WOUConverseInterpret), non toccato.
+5. Il primo tasto «perso» dopo il saluto non e' un difetto ne' nostro ne' di Nuvie: e' il tasto che chiude la pausa di
+   pagina (la freccia in giu' in fondo alla pergamena). Con Parla, la descrizione di Dupre riempie la pergamena e il
+   gioco aspetta un tasto prima di «"Si', Sir Thomas?"» e «dite:»; l'originale vero fa lo stesso, con la stessa freccia, e
+   anche li' la «a» chiude la pausa e la «b» si scrive (esiti/saluto/svm_d_*.png). La F6.7 non lo aveva
+   visto perche' la schermata era presa dopo il tasto. Il registro dei tasti di una ScummVM con dei warning() di prova,
+   poi tolti, dice lo stesso (esiti/saluto/registro_tasti.txt: «scroll KeyDown key=97 page_break=1 input_mode=0»,
+   poi «process_page_break» e solo dopo «set_input_mode 1»). Nota a margine: con Parla una freccia sposta il mirino e
+   Invio sceglie (nell'originale anche), quindi «t, Giu', Invio» comincia il dialogo all'Invio, non alla freccia.
+
+Martian Dreams e Savage Empire: i file dei giochi non ci sono su questa macchina (cercati in tutto il disco), quindi
+nessuna prova nel gioco; letto il codice: con game_type diverso da NUVIE_GAME_U6 le sei funzioni del punto 1 fanno
+esattamente le righe di v2.9.0 (lo si vede nella patch: le righe di Nuvie sono tornate tali e quali nel ramo non U6),
+la pergamena nuova fa cio' che faceva (senza tabelle translate() rende la stringa com'e', e display_translated_string e'
+il corpo di prima), NEW e' quello di WOUConverseInterpret. Resta il limite noto della F5: le tabelle della traduzione
+restano in memoria per la sessione, quindi un gioco di Nuvie avviato dal launcher dopo Ultima VI italiano le vede.
+
+Binario, patch, albero pulito
+  scummvm-it/scummvm sha1 949bbcb90f561c6359c893925830e4a81ac8da1d (prima 8f9d19113ad2); make -j8 senza avvisi
+  (esiti/make_finale.log); make -n non ricompila nulla. ultima.dat non cambia (nessun Lua toccato).
+  tools/scummvm-it.patch = git diff v2.9.0, 102 file (prima 101: in piu' msg_scroll_new_ui.cpp), md5 1b290cc5bbdc.
+  Albero pulito: git archive v2.9.0 in scratch, git apply --check e git apply (solo i due avvisi di spazi delle righe
+  Lua di prima), i 102 file identici a scummvm-it; configure --disable-all-engines --enable-engine=ultima,ultima6
+  --enable-release e make -j8 di tutto ScummVM: rc 0, nove avvisi, tutti fuori da engines/ (backends/imgui, common,
+  graphics); la patch finale riapplicata sopra e tutta nuvie ricompilata (130 file): nessun avviso. Il binario
+  (sha1 6743837465fa) fa la colletta di Fentrissa e lo stile nuovo come quello di scummvm-it (esiti/albero_pulito.txt,
+  esiti/esito_albero_pulito_6743837465fa.txt, esiti/stile/nuovo_albero_pulito_6743837465fa.png).
+
+Prove nel gioco (prove.sh, svm.sh; display :73, tutto in scratch; prima = 8f9d19113ad2, dopo = 949bbcb90f56
+o, nella prima tornata, dbe93c7565b9, che differisce solo per commenti e per l'if di open_sign_gump su una riga)
+  fentrissa (punto 4): nave da 350, Avatar 100, Dupre 100, Shamino 0, Iolo 50 (scenari/fentrissa.json).
+    Listato originale (copia di build/ul6, CONVERSE.B 278419a5a365): prima Shamino 1 e Iolo 0, con l'evento
+      «nuovo» qta 1 a Shamino; dopo Shamino nessuna moneta, Iolo 0, nessun evento per Shamino.
+    Listato di mod/converse/B022 di oggi (scratch ul6, CONVERSE.B ba4326ec5c9c, la condizione LE di un altro lavoro):
+      prima Shamino 1, Iolo 50; dopo Shamino nessuna, Iolo 50, e il registro dice solo i tre «nuovo» veri.
+    Il dialogo e' lo stesso nei due binari: «Mi sa che siete a corto di 100 monete d'oro.» (esiti/fentrissa/).
+  nuovo (punto 3, stile nuovo 640x400): prima «Break off combat!», «Read the map:», «Use-», «Choose the place on the
+    map.», «Done», «Look-what?»; dopo «Cessate la lotta!», «Leggi la carta:», «Usa-», «Scegliete il punto sulla
+    carta.», «Lat. 1 N, long. 1 O», «Fatto», «Guarda-cosa?» (esiti/stile/nuovo_*.png).
+  originale (punto 3, stile originale, gli stessi tasti): la pergamena coi due binari differisce al piu' di 16 pixel,
+    il cursore che gira (esiti/stile/originale_pergamena_prima_sopra_dopo_sotto.png).
+  libro, cartello, maiuscole, aiuto (punto 1, Ultima VI): uguali coi due binari, a parte cursori e animazioni: il libro
+    lungo con use_text_gumps resta aperto con Maiuscole, Ctrl e Alt da soli, Giu' e PagGiu' tenuti scorrono, Invio
+    tenuto gira una pagina, Invio la successiva, Esc chiude; il cartello resta aperto con Invio tenuto e coi
+    modificatori, la «a» lo chiude; Maiuscole da sola non dice «cosa?» e non interrompe Guarda; l'aiuto (H) ha i nomi
+    italiani e tutti i tasti di ogni comando (esiti/u6/).
+  saluto (punto 5): vedi sopra; scenari/dupre.json (copia di f67/m2/scenari/carta_magia.json).
+
+Le righe di mappa/manuale/motori.json: esiti/righe_motori_prova.txt (i due script girati su copie in scratch: escono
+con 0 e cambiano solo numeri di riga nei campi _fonte; quello di B022_Fentrissa viene dal listato di mod/ dell'altro
+lavoro). Li lancia chi chiude, con --scrivi, poi mappa/strumenti/genera_manuale.py.
+
+File
+  svm.sh      copia di ../../f67/m2/svm.sh (display :73, SCRATCH di questo lavoro, BIN= e GIOCO=)
+  prove.sh    i casi qui sopra, coi due binari
+  scenari/    dupre.json, fentrissa.json (= f66/col-listino/scenari/cl_fentrissa.json), libro.json (= f67/m1/scenari/
+              strumento.json), cartello.json (= f67/fix-motore/scenari/cartello.json), sfera.json (= f67/m2/scenari/
+              carta_superficie.json)
+  esiti/      schermate, esiti a video, make_finale.log, albero_pulito.txt, righe_motori_prova.txt e
+              modifiche_rispetto_a_prima_f68.diff (i dieci sorgenti cambiati, rispetto a f6/prima_f68/scummvm.diff)

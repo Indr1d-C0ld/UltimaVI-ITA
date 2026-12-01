@@ -1,0 +1,15 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'quest', 'Un uovo per la torta: Hai portato un uovo di drago anche a Shubin.', 'torta/shubin']
+  diario [1, '7-04-0161 10:01', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:01', 'resoconto', 'Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.', 'sessione:1']
+  passi:
+    [1, 'torta', 'shubin', '7-04-0161 10:00']
+    [1, 'torta', 'uovo', '7-04-0161 10:00']
+  traguardi: ['g_primi_passi', 'uovo_drago']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'karma', 'dialogo', '153', 1, 5.0]
+    [1, 'oggetti_dati', '153', '417', 1, 1.0]

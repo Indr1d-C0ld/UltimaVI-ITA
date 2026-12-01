@@ -1,0 +1,42 @@
+mod/converse/B074_Healer.u6s: Healer (PNG 173) - modificato, 2808 byte di listato
+mondi provati (28, 0.0 s):
+  base/143       compagnia 1,2, oro 5000, karma 75, lavoro 143 (gironzola); 0 stati
+  ricco/143      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  solo/143       compagnia 1, oro 5000, karma 75, lavoro 143 (gironzola); 0 stati
+  colletta/143   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  compagno/143   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 143 (gironzola); 0 stati
+  povero/143     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 143 (gironzola); 0 stati
+  bit_propri/143 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 143 (gironzola); 0 stati
+  bit_altri/143  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 143 (gironzola); 0 stati
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 0 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 0 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 0 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 0 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 0 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 0 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 0 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 0 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 0 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 173:0, karma 75, lavoro 144 (lavora); 0 stati
+  bit_2/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 173:2, karma 75, lavoro 144 (lavora); 0 stati
+  bit_172_1/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit 172:1, karma 75, lavoro 144 (lavora); 0 stati
+  gargoyle/144   compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+
+Bit di dialogo
+  riga   48  SETF Healer (173) bit 0
+             gargoyle/144; es. --risposte (subito)
+  riga   67  SETF Healer (173) bit 0
+             gargoyle/144; es. --risposte bye
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 28-36  "To be unwilling to help you, False Prophet."
+  righe 39-42  "To be happy to see you again, noble one."
+  righe 83-84  "The goodscrafter? To see him at work again, and to be glad of it."
+  righe 117-264  "To be unfamiliar with human anatomy..."

@@ -1,0 +1,11 @@
+{
+ "descrizione": "F6.4b (A): alle 12 nella sala del trono, accanto alla compagnia Manrel (fiori gia' affidati, 0x81), Penumbra (gia' incontrata, 0x01) e Karina (0x01); la Runa dell'Onesta' nella borsa di Dupre, nessun mazzo di fiori nella compagnia",
+ "per": ["F6.4 (PROGETTO_F6.md par. 3.4): Manrel al 'no' e poi al 'si'' con la runa come prova (+2, bit 1); il saluto di Penumbra per Karina (bit 4); Karina che lo riceve (+2, bit 1) e poi la risposta di sempre"],
+ "note": "Come f62_citta_a: i personaggi spostati accanto alla compagnia col loro inventario, all'ora in cui sono tutti svegli (12:00). La runa 242 unica (tolta dalla cripta), nella borsa di Dupre: nell'originale OBJINPARTY guarda nelle borse.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Manrel": "0x81", "Penumbra": "0x01", "Karina": "0x01"},
+ "png": [{"attore": "Manrel", "vicino": [-2, 0]}, {"attore": "Penumbra", "vicino": [2, 0]}, {"attore": "Karina", "vicino": [-2, 2]}],
+ "oggetti": [{"obj": 242, "a": "Dupre", "dove": "borsa", "unico": true}],
+ "prova": {"schermate": []}
+}

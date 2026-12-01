@@ -1,0 +1,27 @@
+{
+ "descrizione": "Morchella (156), lo scudo magico del Serpente (16); Buccaneer's Den alle 10: nella borsa di Dupre; prepara_f65a.py --annida lo sposta in una borsa nuova dentro quella",
+ "per": [
+  "F6.5 (mappa/studio/PROGETTO_F6.md par. 3.7; D31, D33, D34): consegne, Charlotte, Mortude"
+ ],
+ "ora": "10:00",
+ "compagnia": {
+  "pos": [
+   593,
+   934,
+   0
+  ]
+ },
+ "png": [
+  {
+   "attore": "Morchella"
+  }
+ ],
+ "oggetti": [
+  {
+   "obj": 16,
+   "a": "Dupre",
+   "dove": "borsa",
+   "unico": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+mod/converse/A066_Gwenno.u6s: Gwenno (PNG 66) - modificato, 2826 byte di listato
+mondi provati (12, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 2 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 2 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 2 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 2 stati
+  bit_1          compagnia 1,2, oro 5000, tutti gli oggetti, bit 66:1, karma 75, lavoro 144 (lavora); 2 stati
+  bit_64_6       compagnia 1,2, oro 5000, tutti gli oggetti, bit 64:6, karma 75, lavoro 144 (lavora); 2 stati
+  in_compagnia   compagnia 1,2,66, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 64:6,66:1, karma 75, lavoro 144 (lavora); 2 stati
+
+Bit di dialogo
+  riga    8  SETF Gwenno (66) bit 0
+             tutti i mondi; es. --risposte (subito)
+  riga   17  SETF Gwenno (66) bit 1
+             bit_altri, bit_64_6; es. --risposte (subito)
+
+Compagnia
+  riga  123  JOIN Gwenno: esito 0
+             tutti i mondi tranne in_compagnia; es. --risposte join,y
+  riga  149  LEAVE Gwenno: esito 0
+             in_compagnia; es. --risposte leav
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 61-65  Iolo says "You're only saying that because it's true." He gives her a 
+  righe 125-126  "Not while you're in that thing!"
+  righe 129-130  "You have enough travelling with you already." * "If you ask one of th
+  righe 151-152  "Let's get our feet back on solid ground first, okay?"
+  righe 159-160  She gives Iolo a big hug before she leaves. * "Remember to keep your s

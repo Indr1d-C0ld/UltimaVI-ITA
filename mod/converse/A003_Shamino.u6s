@@ -1,0 +1,111 @@
+; Shamino - CONVERSE.A elemento 3, NPC 3
+; F6.3, il mondo si accorge di te: lotti R2 e R3 (mappa/studio/PROGETTO_F6.md par. 3.3 e roadmap F6.3;
+;   D12-D19 tutte (a)). Ogni reazione una volta sola, col suo bit "gia' detto", al piu' una per conversazione;
+;   niente karma, oggetti o parole chiave nuove. Bit liberi riverificati il 9/10/2026 (f6/prove/f63/dialoghi/
+;   bit_f63.py, bit_prima.txt).
+;   Lotto R3: Shamino parla solo se interrogato, dopo il suo saluto; le battute reggono anche se era presente
+;   (regola 17). Due reazioni, la prima salta oltre la seconda:
+;   bit 1 R26, l'Avatar ha parlato con un fuoco fatuo: bit 0 del byte 201, acceso dal fuoco fatuo a ogni colloquio
+;     (src/converse/B102_Wisp.u6s:12). Lo slot 201 e' fisso anche nell'originale: i fuochi fatui veri prendono gli slot
+;     temporanei dal 224, e il bit resta dopo che se ne vanno, dopo un salvataggio e un caricamento
+;     (f6/prove/f63/dialoghi/prova_r26.txt). La battuta e' quella corretta dalla revisione (Shamino ama la
+;     Foresta Profonda, :24, :28);
+;   bit 2 R29, karma sotto 40; il bit si rispegne col karma a 50 o piu' (D14 a). Non nomina una causa.
+    SIDENT 3 "Shamino"
+    SLOOK "a quiet man, who almost seems to be a creature of the forest.\n*"
+    SCONVERSE
+    TEXT "\"Yes, my friend?\""
+    IF 20 VAR d3:50 GE EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    ENDIF
+    IF d3:201 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"So the wisps can speak! All my years in the woods, and I never heard one say a word. I'll not pass through Spiritwood the same way again.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+    ENDIF
+    IF 20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Shamino Salle' Dacil.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I help my @friends when they need it.\"\n*\n\"The rest of my time I prefer to spend exploring the @woods.\""
+    JUMP L000
+    KEYWORDS "frie"
+    ANSWER
+    TEXT "\"Though we have spent much time apart between your several visits to our realm, still I consider you one of my closest friends.\""
+    JUMP L000
+    KEYWORDS "wood,expl"
+    ANSWER
+    TEXT "\"I prefer the Deep @Forest.\"\n*\n\"Spiritwood isn't as dense, and it has those strange @wisps everywhere.\""
+    JUMP L000
+    KEYWORDS "deep,fore"
+    ANSWER
+    TEXT "\"It is @home to me.\"\n\n*\"I love walking in the dark shadows of the trees, and studying the nature of the forest @creatures.\""
+    JUMP L000
+    KEYWORDS "home"
+    ANSWER
+    TEXT "\"A home needs not @walls to make it so.\""
+    JUMP L000
+    KEYWORDS "wall"
+    ANSWER
+    TEXT "\"When folk ask why I have no walls in my home, I ask where are the @trees in theirs!\" He smiles."
+    JUMP L000
+    KEYWORDS "tree"
+    ANSWER
+    TEXT "\"In many ways they are the lifesblood of the realm. Without trees, we could not long endure.\""
+    JUMP L000
+    KEYWORDS "crea"
+    ANSWER
+    TEXT "\"Those that dwell in the woods have lives of their own, more interesting to me than the ways of townfolk.\"\n*\n\"There is much to be learned from the animals, if you will but listen.\"\n"
+    IF d3:2 INPARTY EVAL
+    WAIT
+    PORTRAIT d3:2 EVAL
+    TEXT "\nDupre says \"Now Shamino's going on about talking to animals... The whole world's going batty!\""
+    WAIT
+    PORTRAIT d3:235 EVAL
+    ENDIF
+    JUMP L000
+    KEYWORDS "wisp"
+    ANSWER
+    TEXT "\"I know little of their nature. I believe there are some @mages who have investigated them, however.\""
+    JUMP L000
+    KEYWORDS "mage"
+    ANSWER
+    TEXT "\"Perhaps one of the members of the council could tell you more.\""
+    JUMP L000
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"I feel that Lord @British does not understand their true nature.\""
+    JUMP L000
+    KEYWORDS "lord,brit"
+    ANSWER
+    TEXT "\"I know him better than you might think.\""
+    JUMP L000
+    KEYWORDS "join"
+    ANSWER
+    TEXT "\"I'll follow you wherever you might choose to lead - you know that.\""
+    JUMP L000
+    KEYWORDS "leav"
+    ANSWER
+    TEXT "\"I feel you need my guidance through the wild parts of Britannia. I'd best stay with you.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"A pleasure.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Ask Dupre about that.\""
+    ENDANSWER
+    JUMP L000

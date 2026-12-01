@@ -1,0 +1,13 @@
+== 1 npc 15 chieste [] evidenziate []
+  narratore Vedete una donna formosa, dall'aria laboriosa ma serena. 
+  narratore Il suo sorriso si spegne quando vi vede. 
+  png       "Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato, milord." 
+  png       "Credevo che l'onestà vi stesse più a cuore." 
+  avatar     
+  png       "Beh, è ora che torni al lavoro. Piatti da lavare, cibo da cucinare, bevande da servire..." 
+  png       "Grazie di avermi rallegrato la giornata con la vostra conversazione. Tornate a trovarmi." 
+== 2 npc 15 chieste [] evidenziate ['affari', 'piacere']
+  narratore Vedete una donna formosa, dall'aria laboriosa ma serena. 
+  png       "Salute a voi, milord: vi do il benvenuto alla Taverna del Cinghiale Blu. Siete qui per affari o per piacere?" ['affari', 'piacere']
+  avatar     
+  png       "Tornate quando volete." 

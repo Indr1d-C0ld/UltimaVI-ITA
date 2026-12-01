@@ -1,0 +1,16 @@
+partite [[1, 'Sir Thomas', 'ScummVM', None]]
+  diario [1, '7-04-0161 10:00', 'partita', 'Comincia il diario di Sir Thomas.', None]
+  diario [1, '7-04-0161 10:00', 'sessione', 'Riprendi il viaggio (ScummVM).', None]
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Il ritorno.', 'g_primi_passi']
+  diario [1, '7-04-0161 10:00', 'traguardo', 'Traguardo sbloccato: Non è ancora il momento.', 'non_ancora']
+  diario [1, '7-04-0161 10:00', 'compagnia', 'Shamino torna in vita e riprende il suo posto nella compagnia.', '3']
+  diario [1, '7-04-0161 10:00', 'sessione', 'Chiudi il gioco dopo 1 min.', None]
+  diario [1, '7-04-0161 10:00', 'resoconto', 'Resoconto della sessione: 1 min, 2 traguardi.', 'sessione:1']
+  passi:
+  traguardi: ['g_primi_passi', 'non_ancora']
+  memoria: [[1, 'oggetti', '[74, 87]'], [1, 'reazioni', '[]'], [1, 'senza_riga', '[]']]
+  conteggi:
+    [1, 'oro_speso', '26', '1', 1, 100.0]
+    [1, 'oro_speso', '26', '2', 1, 95.0]
+    [1, 'oro_speso', '26', '4', 1, 205.0]
+    [1, 'resurrezioni', 'guaritore', '3', 1, 0.0]

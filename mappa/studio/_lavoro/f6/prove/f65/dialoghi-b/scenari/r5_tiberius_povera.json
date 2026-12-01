@@ -1,0 +1,44 @@
+{
+ "descrizione": "F6.5 R5 (Tiberius): la compagnia povera. Il corpo (65 monete) nella borsa di Dupre, Dupre 30 nella borsa, Iolo 15, Avatar 0",
+ "per": [
+  "F6.5: con meno di 400 in tutto «Siete a corto di ... monete», niente cambia (prova B3)"
+ ],
+ "note": "In tutto 110 monete contando le 65 del corpo: atteso «a corto di 290 monete», niente tolto, Shamino ancora caduto.",
+ "ora": "10:00",
+ "togli": [
+  {
+   "obj": 335,
+   "pos": [
+    307,
+    350,
+    0
+   ]
+  }
+ ],
+ "png": [
+  {
+   "attore": "Tiberius",
+   "vicino": [
+    1,
+    0
+   ],
+   "lavoro": 144
+  }
+ ],
+ "prova": {
+  "schermate": [
+   {
+    "nome": "zaino_dupre",
+    "tasti": [
+     "F2",
+     "sleep:1.5"
+    ]
+   }
+  ]
+ },
+ "morto": {
+  "attore": "Shamino",
+  "portatore": "Dupre",
+  "dove": "borsa"
+ }
+}

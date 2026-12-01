@@ -1,0 +1,51 @@
+F6.8, correzione «motore» dopo i collaudi (15/10/2026)
+=====================================================
+Due difetti trovati dai collaudatori (col-scummvm, col-sito). Tutti e due veri sul file di oggi, tutti
+corretti e riprovati con la prova del collaudatore. Copie dei file di prima in prima/ (nuvie.cpp). Scratch:
+/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f68/fix-motore (tmpfs: gli esiti
+che contano sono copiati in esiti/). Display :93 (Xvfb mio, chiuso per PID). Nessun commit.
+
+1. SALVATAGGIO RAPIDO SULLO SLOT 1 SENZA MESSAGGIO (scummvm-it/engines/ultima/nuvie/nuvie.cpp, collaudo col-scummvm)
+---------------------------------------------------------------------------------------------------------------
+Difetto: quickSave scartava il Common::Error di saveGameState; sullo slot 1 nessun messaggio.
+Correzione: nuvie.cpp:426-435, l'errore si tiene; se non e' kNoError la pergamena scrive "\n" + la descrizione
+tradotta (getTranslatedDesc, convertita come le stringhe di _() della stessa funzione) + "\n\n" e quickSave rende
+false. Il commento di saveGameState (:318-324) dice dove compare il messaggio. Vale anche per un salvataggio rapido
+che fallisce per altri motivi (prima muto anche lui).
+Prove (rapidi.sh: copia di col-scummvm/slot_col.sh, display :93, piu' il caso rapidi3 con F11 quick_save 3; punto 4
+della campagna, copia):
+  - binario di prima a9b258e800a7 (esiti/rapidi_prima.log): F11 solo «creazione salvataggio rapido 1».
+  - binario nuovo 28bee249a35a (esiti/rapidi_dopo.log): F11 «creazione salvataggio rapido 1» poi «Autorizzazione di
+    scrittura negata (Salvataggio Originale)» e il prompt; nessun ultima6.001, SAVEGAME della copia 375d3b390497 invariata.
+    F12 (quick_load 1) riporta a 306,350 come prima. Controllo: quick_save 3 scrive ultima6.003 e «Partita salvata»
+    (latest_save=3).
+  - binario dell'albero pulito b050a975ca1e (esiti/rapidi_pulito.log): uguale.
+  - schermate: esiti/schermate/confronto_f11.png (prima | dopo slot 1 | dopo slot 3), pulito_f11.png.
+Compilazione: make -j8, ricompilati solo nuvie.o e version.o, nessun avviso; make -n non ha altro. Nessun Lua
+toccato: ultima.dat non cambia. tools/scummvm-it.patch = git diff v2.9.0: 102 file come prima, md5 9e9aa0199f25
+(prima f2ba154b2b0e). Albero pulito: git archive v2.9.0, git apply (solo i due avvisi di spazi delle righe Lua),
+i 102 file identici a scummvm-it; configure --disable-all-engines --enable-engine=ultima,ultima6 --enable-release,
+make -j8 di tutto: rc 0, nove avvisi, nessuno in engines/ (esiti/pulito_avvisi.txt: backends/imgui 5,
+common/formats/prodos 1, graphics/macgui 2, graphics/managed_surface 1, gli stessi dei lavori motore A e B).
+tools/test_build.py: TUTTO OK; u6it.py check: ok (esiti/test_build.log, check.log).
+Nota: durante il lavoro un «git add -N .» aveva segnato anche dati/fonts.dat e dati/ultima.dat (non tracciati):
+tolti dall'indice con git reset (i file non cambiano, md5 uguali), la patch e' di 102 file come prima.
+
+2. IL «LIMITE NOTO» DI NEW DI 0 (tools/README.md e due testi, collaudo col-sito)
+------------------------------------------------------------------------------
+Vero: dalla F6.8 tools/u6interp.py:1561-1567 con --motore dos non crea nulla (test_u6interp.py), e il registro di
+fentrissa (prove_interprete.log:662-663) da' la moneta in piu' solo col motore scummvm. In piu' il lavoro motore A
+ha tenuto la correzione in ScummVM (core/converse_interpret.cpp:526-530): la nostra ScummVM non crea la moneta.
+Riscritti:
+  - tools/README.md:410-419: nell'originale niente, l'interprete con --motore dos niente, con --motore scummvm una come
+    Nuvie v2.9.0, la nostra ScummVM dalla F6.8 niente: l'interprete scummvm su questo punto va come Nuvie, da
+    allineare.
+  - traduzione/bug_originali.md:398: stato «corretto nella F6.8» (solo ScummVM), con la riga del motore, la prova
+    del lavoro motore A e l'interprete come sopra.
+  - f68/fentrissa/LEGGIMI.txt:56-59: col dos 165 esatte, col scummvm 138 + 27 con la moneta, solo scummvm.
+
+APERTI
+------
+  - tools/u6interp.py con --motore scummvm crea ancora la moneta di NEW di 0 come Nuvie v2.9.0, la nostra ScummVM
+    no: va allineato (file del lavoro sito, non toccato qui); poi README e bug_originali da ritoccare di nuovo.
+  - build/ul6 e il manuale li rifa' chi chiude.

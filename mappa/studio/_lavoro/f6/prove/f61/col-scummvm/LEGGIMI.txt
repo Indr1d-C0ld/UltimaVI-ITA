@@ -1,0 +1,49 @@
+Collaudo ScummVM della F6.1 (8/10/2026, sera). Materiale privato come il resto di prove/ (schermate e
+conversazioni con testo tradotto da Origin, salvataggi ScummVM).
+
+Ambiente: copia del binario scummvm-it/scummvm (sha1 4d4fd3d31c1a, build «Oct 8 2026 13:51:01»), copie di
+build/ul6 (la build vera delle 20:39) col SAVEGAME del banco caricato dallo slot «Salvataggio Originale»
+(--save-slot=1), Xvfb :82, configurazione/salvataggi/XDG e un sito di prova (dati/ copiati, privato/ vuota) per
+ogni partita in scratch; il cronista vero con --sito sulla copia. Tutto chiuso per PID e cancellato alla fine.
+
+Strumenti
+  svm.sh       xvfb | binario | prepara NOME SCENARIO | avvia NOME | cron NOME | cronstop NOME | ferma NOME |
+               k AZIONI | vivo NOME PNG... --obj | chiudi   (uso nell'intestazione)
+  ritaglia.sh  mette in fila le pergamene dei messaggi di piu' schermate
+  attori.py    posizione e lavoro di attori in un salvataggio ScummVM (ultima6.NNN)
+
+Partite e esiti (schermate/, registro/)
+  catena  (dialoghi/scenari/f61_catena.json, 10:00 in taverna): Tiberius «matt» riga generica; Anya «marito»,
+          «desiderio», «s» -> 0x02, «desi» riga nuova; Tiberius «udito» -> Anya 0x07; Kenneth «sentire» -> 0x0f,
+          clic su «Ariana» evidenziata: la parola va nella riga, Invio, Kenneth risponde con «aria,bamb,...»;
+          Ariana sconosciuta: nome, coraggio, «n» senza karma (81), «papà» digitato arriva «pap» e riapre il
+          coraggio, «s» -> Ariana 0x03, promemoria; «padre» -> promemoria. Cronista: passi promessa, tiberius,
+          kenneth, coraggio; diario in gioco (J) con le righe nuove e «Il silenzio di Matt (4 passi su 6)».
+          Salvataggio normale (slot 2) e ricaricamento: «Partita salvata», «Partita caricata», flag uguali;
+          Comodita' si apre. Registro: caricamento slot 1 originale, salvataggi auto e slot 2, caricamento slot 2.
+  scena   (banco matt_scena, 19:30): scena in 12 pagine, karma 81 -> 86, Matt 0x03, riga della promessa;
+          «papa» dopo la scena; Anya: grazie, karma 91, 0x3f, torta all'Avatar; «marito» riga nuova; Tiberius a
+          cena. Registro: karma +5 png 13 e +5 png 15 (causa dialogo), scambio nuovo 131 a 1 da png 15. Cronista:
+          musica, grazie, «Conosci Matt», Musica nelle mani, Promessa mantenuta; diario senza la missione.
+  dopo    (dialoghi/scenari/f61_dopo_scena.json): Matt fa i gesti; Anya da' la torta tenuta da parte senza
+          karma; Ariana «padre» dopo la scena.
+  rune    (banco rune_borsa): Ariana «restituire», «s»: tolta dalla borsa di Dupre, karma 86, 0x45; «runa», «s»:
+          riprestata all'Avatar; «rendere», «s»: ripresa senza karma. Whitsaber «runa», «s»: tolta dalla borsa di
+          Iolo, karma 91, 0x11, battuta della casa; riprestito; «ripor», «s»: ripresa senza karma. Registro:
+          tolto a 2 / nuovo a 13, passato da 13 a 1, tolto a 1 / nuovo a 13, e lo stesso per 247 (a 4, 76, 1).
+          Cronista: In buone mani non c'e' prima della restituzione, compare dopo; Parola d'onore; passi
+          compassione e onore; memoria 'oggetti' [74, 87, 243, 247] resta dopo le restituzioni.
+  cli/menu (banco karma_50): senza OBJLIST da riga di comando «Il percorso non esiste (Salvataggio Originale:
+          SAVEGAME/OBJLIST)», poi esce senza cadere; Esc > Carica partita > slot 1 e Ctrl+F5 > Carica > slot 1 a
+          partita aperta: messaggi in italiano, il gioco continua, nessun evento «caricamento»; OBJLIST rimesso:
+          «Partita caricata».
+  arrivo  (dialoghi/scenari/f61_arrivo.json, 18:50, compagnia ferma in taverna): DIFETTO. Alle 19:50 Ariana e'
+          ancora al Conservatorio, 290,394, lavoro 0x86 (salvataggi_arrivo/ultima6.002); l'originale la porta alla
+          taverna alle 19:15. Appena la compagnia si sposta di tre caselle (384,407) e il suo posto 378,406 esce
+          dallo schermo, Ariana vi e' messa di colpo col lavoro 0x90 (ultima6.003) e la scena parte. Causa:
+          actor_update_all, scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2022-2029 (codice
+          di Nuvie, v2.9.0 righe 1891-1895).
+
+Patch: tools/scummvm-it.patch = git diff v2.9.0 (md5 uguali); git apply --cached --check su un indice di v2.9.0
+in scratch (albero intero) passa; applicata su git archive v2.9.0 (engines/engine.cpp, engines/ultima,
+devtools/create_ultima) i 90 file sono identici a scummvm-it. Nessun sorgente piu' recente di engines/engine.o.

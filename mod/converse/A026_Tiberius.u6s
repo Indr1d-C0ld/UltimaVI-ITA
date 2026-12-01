@@ -1,0 +1,459 @@
+; Tiberius - CONVERSE.A elemento 26, NPC 26
+; F6.1, il silenzio di Matt (mappa/studio/PROGETTO_F6.md par. 3.1, decisione D4; bozza in
+;   mappa/studio/_lavoro/f6/missioni.md, appendice A, con i ritocchi della revisione, par. 8).
+;   Parole "hear,deaf,matt" in testa al ciclo L000, prima di "heal" e delle chiavi corte italiane
+;   "si" e "no". Con il bit 1 di Anya (la promessa, A015 L005) dice che nessun incantesimo ridara'
+;   l'udito a Matt, racconta di averlo visto battere il piede al tamburo di un trovatore e manda
+;   l'Avatar da Kenneth (L100): accende il bit 2 di Anya. Senza il bit 1, una riga su Matt e basta.
+;   Il trovatore col tamburo e' di Origin (Sionnach, "a troubadour with a drum", B080); la bozza
+;   parlava di una fiera che nessun listato nomina (revisione, L4 di critica_fedelta.md).
+;   "as a child" come Anya (src/converse/A015_Anya.u6s:48), non "as a boy" della bozza (revisione, L10).
+;   Tiberius non prende bit propri. La risposta non dipende dal lavoro (variabile 32): ne parla
+;   anche la sera, quando cena alla taverna di Matt. Niente IF annidati.
+;   Dopo la scena (bit 1 di Matt, A013 L211) la stessa domanda porta a L110, una riga sola e nessun
+;   bit: non manda piu' dai bardi (collaudo F6.1, scenario matt_scena in ScummVM). La riga non dice
+;   se Tiberius c'era: la scena e' all'ora della sua cena alla taverna.
+; F6.5, la resurrezione pagata (mappa/studio/PROGETTO_F6.md par. 3.7 punto 2, decisioni D32 a e D53 a;
+;   prove P-B5 in mappa/studio/_lavoro/f6/prove_dos_f60.md par. 3). Nell'originale chi porta il corpo e ha
+;   400 monete era resuscitato gratis: al "si'" il controllo OBJCOUNT saltava a L021 senza togliere nulla
+;   (src/converse/A026_Tiberius.u6s:321-324), e RESURRECT (:394) non tocca l'oro, nell'originale (prove B1, B4, B5) e in Nuvie
+;   (core/converse_interpret.cpp:744-770). Pagava solo chi non le aveva, con la colletta (:331-385).
+;   Ora nel ramo ELSE un DELETE di 400 monete dal portatore, prima di RESURRECT. OBJCOUNT e DELETE
+;   guardano gli stessi posti (inventario, borse anche annidate, l'oro dentro il corpo: B4, B5, A5, d1),
+;   quindi si toglie sempre quanto il controllo ha contato. DELETE prende le pile nell'ordine
+;   dell'inventario: se il corpo viene prima dell'oro del portatore (il caso normale, raccolto con G va in
+;   testa) paga per primo il morto, con l'oro che ha nel corpo, come gia' fa la colletta (d1, d3, d5, sd1,
+;   sd5): accettato con la D53 (a). La colletta resta com'e'. Nessun testo nuovo: come nelle cure a
+;   pagamento dell'originale, l'oro si toglie senza una riga che lo dica.
+    SIDENT 26 "Tiberius"
+    SLOOK "a rotund man in monk's robes."
+    WAIT
+    SCONVERSE
+    TEXT "\n"
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE 32 VAR d3:144 EQ LAND EVAL
+    JUMP L016
+    ENDIF
+    TEXT "\"Greetings, my child"
+    IF 23 VAR EVAL
+    TEXT "ren"
+    ENDIF
+    TEXT ". What can I do for thee today?\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "hear,deaf,matt"
+    ANSWER
+    IF d3:14 d3:1 FLAG EVAL
+    JUMP L110
+    ENDIF
+    IF d3:15 d3:1 FLAG EVAL
+    JUMP L100
+    ENDIF
+    TEXT "\"Matt, Anya's husband? A good man, and a patient one. He lost his hearing as a child.\""
+    JUMP L000
+    KEYWORDS "heal"
+    ANSWER
+    JUMP L001
+    KEYWORDS "cure"
+    ANSWER
+    JUMP L009
+    KEYWORDS "resu"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"But thou weepest for no reason! None of thy party is dead!\""
+    JUMP L000
+    ELSE
+    SETNAME 0 VAR EVAL
+    JUMP L017
+    ENDIF
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Tiberius, healer for this town.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"It is my responsibility to care for the sick and injured.\""
+    WAIT
+    TEXT "\n\n\"I attempt to @heal, @cure, or if needed, @resurrect the fallen.\""
+    JUMP L000
+    KEYWORDS "bye,no"
+    ANSWER
+    TEXT "\"Go in peace, my child"
+    IF 23 VAR EVAL
+    TEXT "ren"
+    ENDIF
+    TEXT ".\"\n"
+    BYE
+    KEYWORDS "yes"
+    ANSWER
+    TEXT "\"What can I do for thee?\""
+    JUMP L000
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I beg thy pardon?\""
+    JUMP L000
+    ENDANSWER
+L001:
+    IF 32 VAR d3:144 NE EVAL
+    TEXT "\"Come to my shop when I'm open!\""
+    JUMP L000
+    ENDIF
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L002
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    JUMP L006
+    ELSE
+    TEXT "\"Fret not, for thou art well.\""
+    JUMP L008
+    ENDIF
+L002:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L004
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L003
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L003:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L002
+L004:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"Fret not, for all of you are well!\""
+    JUMP L008
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L006
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L005:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L006
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L005
+    ENDIF
+L006:
+    SETNAME 3 VAR EVAL
+    TEXT "\"I see thy injury, $Y.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 30 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:30 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "Laying hands upon $Y, Tiberius mends the wounds."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:30 EVAL
+    HEAL 3 VAR EVAL
+    JUMP L000
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:30 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "\"If thou wilt not pay, I cannot heal thee.\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L007:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"I'm sorry. Without an offering I cannot heal thee.\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art poor, but thy cause is just.\""
+    WAIT
+    TEXT "\n\n\"I will heal thee without payment.\""
+    WAIT
+    TEXT "\n\nLaying hands upon $Y, Tiberius mends the wounds."
+    HEAL 3 VAR EVAL
+    JUMP L008
+    ENDIF
+L008:
+    WAIT
+    TEXT "\n\n\"Is there aught else I can do for thee?\""
+    JUMP L000
+L009:
+    IF 32 VAR d3:144 NE EVAL
+    TEXT "\"Come to my shop when I'm open!\""
+    JUMP L000
+    ENDIF
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L010
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    JUMP L014
+    ELSE
+    TEXT "\"Fret not, for thou art well.\""
+    JUMP L008
+    ENDIF
+L010:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L012
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED d3:0 EQ EVAL
+    JUMP L011
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L011
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L011:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L010
+L012:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"Fret not, for all of you are well.\""
+    JUMP L008
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L014
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L013:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L014
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L013
+    ENDIF
+L014:
+    SETNAME 3 VAR EVAL
+    TEXT "\"I sense that thou art poisoned, $Y.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 10 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:10 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "Laying hands upon $Y, Tiberius removes the poison."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:10 EVAL
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:10 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "\"If thou wilt not pay, I cannot heal thee.\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L015:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"I'm sorry. Without an offering I cannot heal thee.\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art poor, but thy cause is just.\""
+    WAIT
+    TEXT "\n\n\"I will cure thee without payment.\""
+    WAIT
+    TEXT "\n\nLaying hands upon $Y, Tiberius removes the poison."
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF
+L016:
+    SETNAME 0 VAR EVAL
+    TEXT "\"I see that $Y carries a parted friend.\""
+    WAIT
+    TEXT "\n\n"
+L017:
+    IF 32 VAR d3:144 NE EVAL
+    TEXT "\"Come to my shop when I'm open!\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Wilt thou make an offering of 400 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 0 VAR d3:88 OBJCOUNT d4:400 LT EVAL
+    JUMP L018
+    ELSE
+    DELETE 0 VAR EVAL d3:88 EVAL d3:0 EVAL d4:400 EVAL
+    JUMP L021
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then there is naught I can do save grieve with thee.\""
+    JUMP L000
+    ENDANSWER
+L018:
+    DECL 1 VAR
+    ASSIGN d4:400 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+L019:
+    IF 3 VAR 23 VAR GT EVAL
+    TEXT "\"That ain't enough money.\""
+    WAIT
+    TEXT "\n\n\"Thou art #1 gold piece\\s short.\""
+    WAIT
+    TEXT "\n\n\"Go see a gravedigger. I'll reckon his price'll be lower.\""
+    JUMP L000
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 3 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    IF 5 VAR 1 VAR LT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR 5 VAR ADD EVAL
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 ADD EVAL
+    JUMP L019
+    ELSE
+    TEXT "Your party takes up a collection for their fallen comrade."
+    DECL 1 VAR
+    ASSIGN d4:400 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L020
+    ENDIF
+L020:
+    IF 3 VAR 4 VAR EQ EVAL
+    DELETE 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 1 VAR EVAL
+    WAIT
+    TEXT "\n\n"
+    JUMP L021
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 3 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DELETE 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 ADD EVAL
+    JUMP L020
+L021:
+    TEXT "Tiberius lays hands upon the corpse..."
+    WAIT
+    TEXT "\n\n\"Doman...\""
+    WAIT
+    TEXT "\n\n\"thixus...\""
+    WAIT
+    TEXT "\n\n\"anretu!\""
+    RESURRECT 0 VAR EVAL
+    WAIT
+    TEXT "\n\nAnd the dead live again!"
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE EVAL
+    SETNAME 0 VAR EVAL
+    WAIT
+    TEXT "\n\n\"I see that $Y carries another slain friend.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L017
+    ELSE
+    JUMP L000
+    ENDIF
+; --- F6: Matt ------------------------------------------------------------------------------
+L100:
+    TEXT "\"So Anya hath asked thee too.\" Tiberius sighs."
+    WAIT
+    TEXT "\n\n\"I have tried every spell I know upon him. I can mend wounds, purge poison, even raise the dead; but no spell in all the Compendium giveth back what was lost in childhood.\""
+    WAIT
+    TEXT "\n\n\"And yet...\" He rubs his chin. \"One evening at the tavern, when a troubadour beat his drum, I saw Matt tap his foot in time. What the ear cannot hear, the bones may yet feel.\""
+    WAIT
+    TEXT "\n\n\"I am no musician. Ask the bards at the Conservatory: Kenneth knoweth more of music than any man in Britain.\""
+    SETF d3:15 EVAL d3:2 EVAL
+    JUMP L000
+L110:
+    TEXT "\"So Matt hath felt his daughter's music at last.\" Tiberius smiles. \"No spell in all the Compendium could have done that. The bards knew better than I.\""
+    JUMP L000

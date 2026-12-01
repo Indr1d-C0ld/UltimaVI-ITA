@@ -1,0 +1,13 @@
+{
+ "descrizione": "Collaudo ScummVM F6.4, regressione: alle 12 nella sala del trono, senza nessuna delle imprese dei fili, accanto alla compagnia Manrel (conosciuto, fiori non ancora affidati, 0x01), Lazeena (0x01, Artegal mai incontrato), Sylaina (0x01, nessun tesoro), de Hugh (0x01, Sin'Vraal mai incontrato), Boskin (0x01, nessuna runa), Penumbra (0x01) e Lenora (0x01); 100 monete all'Avatar",
+ "per": [
+  "F6.4: i rami dell'originale dei listati toccati, senza le condizioni nuove: Manrel chiave e fiori (L001, che la F6.4 ha cambiato), poi la parola fiori; Lazeena 'arte' e 'rima'; Sylaina 'pirata' e 'tesoro'; de Hugh 'demone'; Boskin 'bugia' col patto; Lenora 'liberare'; Penumbra l'aura per cinque monete (F5.7)"
+ ],
+ "note": "Come f64b_a_runa (f6/prove/f64/dialoghi-b/scenari/). La tavola d'argento 389 resta dov'e' (nel tesoro), la runa 245 sotto la pianta.",
+ "ora": "12:00",
+ "togli": [{"obj": 335, "pos": [307, 350, 0]}],
+ "flag": {"Manrel": "0x01", "Lazeena": "0x01", "Artegal": "0x00", "Sylaina": "0x01", "de Hugh": "0x01", "Boskin": "0x01", "Penumbra": "0x01", "Lenora": "0x01"},
+ "png": [{"attore": "Manrel", "vicino": [-2, 0]}, {"attore": "Lazeena", "vicino": [2, 0]}, {"attore": "Sylaina", "vicino": [-2, 2]}, {"attore": "de Hugh", "vicino": [2, 2]}, {"attore": "Boskin", "vicino": [-2, -2]}, {"attore": "Penumbra", "vicino": [2, -2]}, {"attore": "Lenora", "vicino": [0, 3]}],
+ "monete": [{"a": "Avatar", "quantita": 100, "dove": "zaino"}],
+ "prova": {"schermate": []}
+}

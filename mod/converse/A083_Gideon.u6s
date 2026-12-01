@@ -1,0 +1,317 @@
+; Gideon - CONVERSE.A elemento 83, NPC 83
+; F6.3, il mondo si accorge di te: lotti R2 e R3 (mappa/studio/PROGETTO_F6.md par. 3.3 e roadmap F6.3;
+;   D12-D19 tutte (a)). Ogni reazione una volta sola, col suo bit "gia' detto", al piu' una per conversazione;
+;   niente karma, oggetti o parole chiave nuove. Bit liberi riverificati il 9/10/2026 (f6/prove/f63/dialoghi/
+;   bit_f63.py, bit_prima.txt).
+;   R20 (lotto R2) dopo il saluto: il fantasma di Quenton ha trovato pace (bit 5 di Quenton,
+;   mod/converse/A091_Quenton.u6s:125), bit 1 di Gideon. Il salto del primo incontro va a L900, il blocco, come il
+;   ritorno.
+;   Col bit acceso hanno una variante che non smentisce la reazione (D18 a, allargata come nella F6.2), con
+;   una riga di commento sopra ciascuna, le risposte a "ghos,dini,lant,spec,scre".
+    SIDENT 83 "Gideon"
+    SLOOK "a man bent over with age. An old brown tunic hangs loosely on him."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    JUMP L000
+    ENDIF
+    TEXT "He looks at you, then looks over his shoulder and shouts to someone behind him."
+    WAIT
+    TEXT "\n\n\"There, I told you, Marta. New people, new food for our souls.\""
+    WAIT
+    TEXT "\n\nHe turns back to you. \"Welcome to the @Haunting @Inn.\""
+    WAIT
+    TEXT "\n\n\"Come and sit, for you must have many @tales.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L900
+L000:
+    TEXT "\"Is it you, $P?\" he says, leaning close and staring you in the eyes."
+    WAIT
+    TEXT "\n\n\"Of course it is! Welcome back, traveler.\"\n"
+L900:
+    IF d3:91 d3:5 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\"So it was old Quen that Marta saw, wandering about. And now he's gone to his rest.\" He raises his mug. \"To you, Quen, old mate.\"\n"
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L001:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"@Gideon, my friend, Gideon's what I'm called by one and all.\"\n"
+    JUMP L001
+    KEYWORDS "tale"
+    ANSWER
+    TEXT "\"Yes, let us swap stories for a while...\"\n"
+    JUMP L001
+    KEYWORDS "Gide"
+    ANSWER
+    TEXT "\"Tis an old family name meaning 'one who spreads the @word.'\""
+    WAIT
+    TEXT "\n\n\"My @wife tells me I spread too many of them around.\"\n"
+    JUMP L001
+    KEYWORDS "lodg,room,inn"
+    ANSWER
+    JUMP L002
+    KEYWORDS "word"
+    ANSWER
+    TEXT "\"The word I spread is one of kindness to all souls!\"\n"
+    JUMP L001
+    KEYWORDS "stra,bedr,drin,well,skif,race,samp,ware,odd,empt"
+    ANSWER
+    TEXT "\"Yes.\"\n"
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"My @wife would say it is to annoy the customers with idle @banter. She's dear.\""
+    WAIT
+    TEXT "\n\n\"I have @rooms for let.\"\n"
+    JUMP L001
+    KEYWORDS "wife"
+    ANSWER
+    TEXT "\"When I was a young man I visited the @shrine to contemplate an emptiness I felt inside.\""
+    WAIT
+    TEXT "\n\n\"Marta was there, so beautiful and shy.\""
+    WAIT
+    TEXT "\n\n\"We sat in silence together for hours.\""
+    WAIT
+    TEXT "\n\n\"Finally, she could take no more and turned and kissed me.\""
+    WAIT
+    TEXT "\n\nA shout comes from the room behind him."
+    WAIT
+    TEXT "\n\nHe answers, \"No, @Marta, our guests are not asleep yet.\"\n"
+    JUMP L001
+    KEYWORDS "haun"
+    ANSWER
+    TEXT "\"That name used to be just words.\""
+    WAIT
+    TEXT "\n\n\"But now, with what @Marta saw...\"\n"
+    JUMP L001
+    KEYWORDS "shri"
+    ANSWER
+    TEXT "\"The shrine of Spirituality. It is where we go when we are troubled.\""
+    WAIT
+    TEXT "\n\n\"You should visit it sometime.\"\n"
+    JUMP L001
+    KEYWORDS "shou,mart,what,saw"
+    ANSWER
+    TEXT "\"She hasn't come out of that room since she saw that darn ghost in the dining room a few nights ago.\""
+    WAIT
+    TEXT "\n\n\"She told me the lanterns went out and a spectre drifted in front of her.\""
+    WAIT
+    TEXT "\n\n\"She let out such a @scream that I heard her from our bedroom.\""
+    WAIT
+    TEXT "\n\nHe shakes his head and glances at the room behind him.\n"
+    JUMP L001
+    KEYWORDS "ghos,dini,lant,spec,scre"
+    ANSWER
+;   F6.3: dopo R20 (bit 1) la risposta a "ghos,dini,lant,spec,scre" non smentisce la reazione (D18 a, allargata)
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"My Marta doesn't spook that easy. After all, she's woke up next to me all these years.\"*\n\n\"I nearly locked the @cupboard where we keep the wine. But it was old Quen she saw, rest his soul.\"\n"
+    JUMP L001
+    ENDIF
+    TEXT "\"My Marta doesn't spook that easy. After all, she's woke up next to me all these years.\""
+    WAIT
+    TEXT "\n\n\"At first I thought maybe I should lock the @cupboard where we keep the wine.\""
+    WAIT
+    TEXT "\n\n\"But I don't think my Marta's been nippin'. I wish I knew what she saw.\"\n"
+    JUMP L001
+    KEYWORDS "cup,wine"
+    ANSWER
+    TEXT "\"If you've never had @Stivius' wine, you're in for a treat.\"\n"
+    JUMP L001
+    KEYWORDS "hora"
+    ANSWER
+    TEXT "\"He's the alchemist who lives on @Iver's Rounding.\""
+    WAIT
+    TEXT "\n\n\"You'll need a boat to get there though.\"\n"
+    JUMP L001
+    KEYWORDS "iver,roun"
+    ANSWER
+    TEXT "\"It was named after a famous pirate who beached his craft there during a storm.\"\n"
+    JUMP L001
+    KEYWORDS "stiv,wine"
+    ANSWER
+    TEXT "\"He lives next door. Strange fellow...\""
+    WAIT
+    TEXT "\n\n\"I think he's sampled too much of his own wares.\"\n"
+    JUMP L001
+    KEYWORDS "idle,bant"
+    ANSWER
+    TEXT "\"I'm sure by now you've heard such banter about old Quenton.\""
+    WAIT
+    TEXT "\n\n\"He was a dear soul.\" Gideon looks past you into the distance."
+    WAIT
+    TEXT "\n\n\"I could not believe it was him by the well.\" His eyes become watery."
+    WAIT
+    TEXT "\n\n\"He lay so quiet, no sign of pain on his face, and just an @amulet in his bloody hand.\""
+    WAIT
+    TEXT "\nHe looks at the floor and mumbles. \"@Quen, I miss you, old mate.\"\n"
+    JUMP L001
+    KEYWORDS "quen,old,mate"
+    ANSWER
+    TEXT "\"We came to this island many years ago.\""
+    WAIT
+    TEXT "\n\n\"As children we'd take the boats and race around the point.\""
+    WAIT
+    TEXT "\n\n\"Marta and I took care of him when @Mondain's henchmen killed his wife @Elisabeth.\""
+    WAIT
+    TEXT "\n\n\"We care for his daughter, Marney, now. She's such a brave girl.\" He pauses a moment then continues."
+    WAIT
+    TEXT "\n\n\"Neither I nor the @travelers staying here heard anything the night he was @killed.\"\n"
+    JUMP L001
+    KEYWORDS "kill"
+    ANSWER
+    TEXT "He looks at you a moment, then leans closer. \"They say that Quenton was killed by a Gargoyle.\""
+    WAIT
+    TEXT "\n\n\"I've heard these beasts eat their prey. Why did they leave Quenton alone then?\"\n"
+    JUMP L001
+    KEYWORDS "mond,henc"
+    ANSWER
+    TEXT "\"Yes, Quenton and Yorl were out fishing when a few of those evil ones landed here.\""
+    WAIT
+    TEXT "\n\n\"They were fleeing Lord British's men and apparently thought our hamlet was safe haven.\""
+    WAIT
+    TEXT "\n\n\"They went around asking for some person named Relthor, or @Renthar... something like that.\"\n"
+    JUMP L001
+    KEYWORDS "elis"
+    ANSWER
+    TEXT "\"She was an angel to view. Blonde hair, green eyes, tall slender body. Marney could be her twin.\""
+    WAIT
+    TEXT "\n\n\"I can still see Elisa's brave face as the men led her to their boat.\""
+    WAIT
+    TEXT "\n\n\"They said that after she got them past their pursuers she would be freed.\" He hides his face in his hands."
+    WAIT
+    TEXT "\n\n\"Our beliefs held us still.\""
+    WAIT
+    TEXT "\n\n\"She turned and handed @something to her crying little @girl.\""
+    WAIT
+    TEXT "\n\n\"Then she @boarded the skiff, and they were gone.\"\n"
+    JUMP L001
+    KEYWORDS "marn,cryi,litt,brav,girl"
+    ANSWER
+    TEXT "\"She, like her mother, is strong in her @beliefs.\""
+    WAIT
+    TEXT "\n\n\"When we buried her father, she sang a song she wrote for him.\" He softly sings."
+    WAIT
+    TEXT "\n\n\"'You put your love in my heart, and now it's fallen apart, but all alone in the dark, I will remove the pain.'\""
+    WAIT
+    TEXT "\n\n\"'There is a sting in my eyes, and your name in my cries, but still I realize, that you are part of me.'\"\n"
+    JUMP L001
+    KEYWORDS "boar,skif"
+    ANSWER
+    TEXT "\"Elisabeth bowed her head as they sailed off.\" He looks absently at the floor and attempts to clear his throat."
+    WAIT
+    TEXT "\n\nSpeaking again, his voice is a whisper. \"They found her body along the @coast south of here.\"\n"
+    JUMP L001
+    KEYWORDS "coas,sout"
+    ANSWER
+    TEXT "He looks at you, his eyes red and his lip quivering. He simply nods.\n"
+    JUMP L001
+    KEYWORDS "hand,some"
+    ANSWER
+    TEXT "\"I couldn't see what it was.\"\n "
+    JUMP L001
+    KEYWORDS "relt,rent,pers"
+    ANSWER
+    TEXT "\"We had no such person in this town. Not by that name.\"\n"
+    JUMP L001
+    KEYWORDS "beli,stil"
+    ANSWER
+    TEXT "\"We are a peaceful people.\""
+    WAIT
+    TEXT "\n\"We believe that all men have hearts that can possess either good or evil.\""
+    WAIT
+    TEXT "\n\n\"These evil ones believed that by tearing down others, they could become more powerful.\""
+    WAIT
+    TEXT "\n\n\"The truth is, when you tear down another's ladder you become no higher, they just become lower.\""
+    WAIT
+    TEXT "\n\n\"It is harder to build your ladder on your own, but you will see farther in the end.\"\n"
+    JUMP L001
+    KEYWORDS "trav,murd"
+    ANSWER
+    TEXT "\"I questioned them about the night of the murder.\""
+    WAIT
+    TEXT "\n\n\"Still, of all of us, my Marta and I had the best vantage point from which to witness, or even hear, the murder.\""
+    WAIT
+    TEXT "\n\n\"Yet we saw and heard nothing.\"\n"
+    JUMP L001
+    KEYWORDS "amul"
+    ANSWER
+    TEXT "\"We went and told Yorl what had happened.\""
+    WAIT
+    TEXT "\n\n\"When he returned with us to the well, he removed the amulet from Quenton's hand and took it to Marney.\""
+    WAIT
+    TEXT "\n\n\"It took courage to tell her the news.\"\n"
+    JUMP L001
+    KEYWORDS "tren,bell"
+    ANSWER
+    TEXT "\"He means well, it's just his attitude is all wrong for the job.\""
+    WAIT
+    TEXT "\n\n\"He should spend some time in New @Magincia.\"\n"
+    JUMP L001
+    KEYWORDS "new,magi"
+    ANSWER
+    TEXT "\"You should sail there someday.\"\n"
+    JUMP L001
+    KEYWORDS "yorl"
+    ANSWER
+    TEXT "His eyes light up \"He is one of the friendliest people in this hamlet.\""
+    WAIT
+    TEXT "\n\n\"You must go see him, down by the pier.\" He stares absently at your shirt pocket."
+    WAIT
+    TEXT "\n\n\"He's been like a father to Marney.\"\n"
+    JUMP L001
+    KEYWORDS "deza"
+    ANSWER
+    TEXT "\"She's a dear soul. I sometimes feel sorry for her. I mean, her weight and all.\""
+    WAIT
+    TEXT "\n\n\"Still, she is one of the most interesting people I've ever met.\"\n"
+    JUMP L001
+    KEYWORDS "mich"
+    ANSWER
+    TEXT "\"Now there's a sad soul. He was so young when he got tangled up with the wrong group of kids.\""
+    WAIT
+    TEXT "\n\n\"Had he been raised by someone with a good heart, he might have been one of Lord @British's greatest knights.\"\n"
+    JUMP L001
+    KEYWORDS "lord,brit"
+    ANSWER
+    TEXT "\"I'm just an innkeep. Ask @Yorl: his father used to sail for our ruler.\"\n"
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Come back, dear souls.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Ask someone else about that.\"\n"
+    ENDANSWER
+    JUMP L001
+L002:
+    DECL 0 VAR
+    ASSIGN 23 VAR d3:1 ADD d3:4 MUL EVAL
+    TEXT "\"#0 gold for a room and a meal. Interested?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF d3:1 d3:88 OBJCOUNT 0 VAR LT EVAL
+    TEXT "\"I'm sorry, but we require cash in advance for our rooms.\n\""
+    BYE
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "You sleep in a comfortable bed...\n"
+    SLEEP
+    TEXT "\nYou wake rested and eat a large breakfast."
+    WAIT
+    TEXT "\n\n\"Good morning, my friend"
+    IF 23 VAR EVAL
+    TEXT "s"
+    ENDIF
+    TEXT ".\"\n"
+    JUMP L001
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Perhaps some other time, then.\n"
+    JUMP L001
+    ENDANSWER

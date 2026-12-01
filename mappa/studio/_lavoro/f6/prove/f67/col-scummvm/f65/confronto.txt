@@ -1,0 +1,42 @@
+pridgarm_zaino_13_11       DIVERSO
+   registro (scambio, karma, dialogo, flag) diverso
+      F6.5 {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   F6.7 {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+pridgarm_zaino_11_13       DIVERSO
+   registro (scambio, karma, dialogo, flag) diverso
+      F6.5 {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   F6.7 {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+pridgarm_borsa_13_11       DIVERSO
+   registro (scambio, karma, dialogo, flag) diverso
+      F6.5 {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   F6.7 {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+pridgarm_borsa_11_13       DIVERSO
+   registro (scambio, karma, dialogo, flag) diverso
+      F6.5 {"t": "scambio", "op": "passato", "png": 61, "a": 61, "obj": 64, "q": 11, "qta": 1, "da": 2}
+   F6.7 {"t": "scambio", "op": "tolto", "png": 61, "a": 2, "obj": 64, "q": 11, "qta": 1}
+pridgarm_lettera_altra     uguale: 8 righe di dialogo, karma 81, 5 eventi
+pridgarm_lettera           uguale: 9 righe di dialogo, karma 76, 8 eventi
+lb_chiave_libri            uguale: 14 righe di dialogo, karma 81, 8 eventi
+lb_libro_70                uguale: 11 righe di dialogo, karma 81, 5 eventi
+drcat_libri                uguale: 9 righe di dialogo, karma 81, 7 eventi
+drcat_libro_75             uguale: 8 righe di dialogo, karma 81, 5 eventi
+quenton_altro              uguale: 6 righe di dialogo, karma 81, 5 eventi
+quenton_seance             uguale: 12 righe di dialogo, karma 81, 10 eventi
+manrel_chiave              uguale: 11 righe di dialogo, karma 81, 7 eventi
+papa_chiave                uguale: 9 righe di dialogo, karma 81, 7 eventi
+cullen_pane                uguale: 29 righe di dialogo, karma 81, 13 eventi
+shubin_uovo                uguale: 13 righe di dialogo, karma 86, 8 eventi
+fuoco_libro_75             manca un esito (F6.5 True, F6.7 False)
+fuoco_libro_77             manca un esito (F6.5 True, F6.7 False)
+d31_pridgarm_zaino_13_11   manca un esito (F6.5 True, F6.7 False)
+d31_pridgarm_zaino_11_13   manca un esito (F6.5 True, F6.7 False)
+d31_pridgarm_borsa_13_11   manca un esito (F6.5 True, F6.7 False)
+d31_pridgarm_borsa_11_13   manca un esito (F6.5 True, F6.7 False)
+
+ESITO: 12 uguali, 4 diversi, 6 senza esito
+
+I quattro casi di Pridgarm contro gli esiti d31_* della F6.5 (il listato della D31, DELETE 64/11 e NEW, oggi in build/ul6):
+pridgarm_zaino_13_11       uguale a d31 (registro, dialogo, karma, flag, inventari)
+pridgarm_zaino_11_13       uguale a d31 (registro, dialogo, karma, flag, inventari)
+pridgarm_borsa_13_11       uguale a d31 (registro, dialogo, karma, flag, inventari)
+pridgarm_borsa_11_13       uguale a d31 (registro, dialogo, karma, flag, inventari)

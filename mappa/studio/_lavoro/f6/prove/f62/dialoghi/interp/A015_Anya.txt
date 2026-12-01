@@ -1,0 +1,105 @@
+mod/converse/A015_Anya.u6s: Anya (PNG 15) - modificato, 6530 byte di listato
+mondi provati (51, 91.6 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 746 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 746 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 1199 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1290 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 746 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 315 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 657 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 863 stati
+  poco_peso/144  compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora), portata 10; 710 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 0 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 0 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 0 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 0 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 0 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 0 stati
+  poco_peso/0    compagnia 1,2, oro 5000, karma 75, lavoro 0, portata 10; 0 stati
+  bit_0/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0, karma 75, lavoro 144 (lavora); 746 stati
+  bit_1/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:1, karma 75, lavoro 144 (lavora); 657 stati
+  bit_4/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:4, karma 75, lavoro 144 (lavora); 746 stati
+  bit_5/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:5, karma 75, lavoro 144 (lavora); 746 stati
+  bit_6/144      compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:6, karma 75, lavoro 144 (lavora); 746 stati
+  bit_13_5/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5, karma 75, lavoro 144 (lavora); 746 stati
+  bit_13_6/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6, karma 75, lavoro 144 (lavora); 746 stati
+  bit_13_7/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:7, karma 75, lavoro 144 (lavora); 746 stati
+  bit_14_1/144   compagnia 1,2, oro 5000, tutti gli oggetti, bit 14:1, karma 75, lavoro 144 (lavora); 657 stati
+  dopo1          con i bit di ricco/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+1, karma 75, lavoro 144 (lavora); 657 stati
+  dopo2          con i bit di bit_altri/144 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5+6+7,14:1,15:4+5, karma 75, lavoro 144 (lavora); 863 stati
+  dopo3          con i bit di bit_altri/144 dopo --risposte rune: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6+7,14:1,15:4+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo4          con i bit di bit_altri/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5+6+7,14:1,15:0+4+5, karma 75, lavoro 144 (lavora); 863 stati
+  dopo5          con i bit di bit_altri/144 dopo --risposte rune,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6+7,14:1,15:0+4+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo6          con i bit di bit_4/144 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:4+5, karma 75, lavoro 144 (lavora); 746 stati
+  dopo7          con i bit di bit_4/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+4+5, karma 75, lavoro 144 (lavora); 746 stati
+  dopo8          con i bit di bit_4/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:1+4+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo9          con i bit di bit_4/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+1+4+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo10         con i bit di bit_5/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+5, karma 75, lavoro 144 (lavora); 746 stati
+  dopo11         con i bit di bit_5/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:1+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo12         con i bit di bit_5/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+1+5, karma 75, lavoro 144 (lavora); 657 stati
+  dopo13         con i bit di bit_6/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+6, karma 75, lavoro 144 (lavora); 746 stati
+  dopo14         con i bit di bit_6/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:1+6, karma 75, lavoro 144 (lavora); 657 stati
+  dopo15         con i bit di bit_6/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 15:0+1+6, karma 75, lavoro 144 (lavora); 657 stati
+  dopo16         con i bit di bit_13_5/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5,15:0, karma 75, lavoro 144 (lavora); 746 stati
+  dopo17         con i bit di bit_13_5/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5,15:1, karma 75, lavoro 144 (lavora); 657 stati
+  dopo18         con i bit di bit_13_5/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:5,15:0+1, karma 75, lavoro 144 (lavora); 657 stati
+  dopo19         con i bit di bit_13_6/144 dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6,15:6, karma 75, lavoro 144 (lavora); 746 stati
+  dopo20         con i bit di bit_13_6/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6,15:0+6, karma 75, lavoro 144 (lavora); 746 stati
+  dopo21         con i bit di bit_13_6/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6,15:1+6, karma 75, lavoro 144 (lavora); 657 stati
+  dopo22         con i bit di bit_13_6/144 dopo --risposte acci,y,bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:6,15:0+1+6, karma 75, lavoro 144 (lavora); 657 stati
+  dopo23         con i bit di bit_13_7/144 dopo --risposte bye: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:7,15:0, karma 75, lavoro 144 (lavora); 746 stati
+  dopo24         con i bit di bit_13_7/144 dopo --risposte acci,y: compagnia 1,2, oro 5000, tutti gli oggetti, bit 13:7,15:1, karma 75, lavoro 144 (lavora); 657 stati
+  (altri 44 mondi «dopo» non provati: al piu' 24 per rapporto)
+
+Oggetti e oro tolti
+  riga  275  moneta d'oro (88) x 3/4/6 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, poco_peso/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte mead,y
+  riga  344  moneta d'oro (88) x 8 da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte cake,y
+  riga  460  moneta d'oro (88) x 4/8/12/20/40/80/200/400... da Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte rati,1
+
+Oggetti e oro dati
+  riga  276  idromele (116) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, poco_peso/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte mead,y
+  riga  276  birra (117) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, poco_peso/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte ale,y
+  riga  276  vino (115) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, poco_peso/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte wine,y
+  riga  345  torta (131) x 1 a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte cake,y
+  riga  461  porzione di carne (129) x 1/2/3/5/10/20/50/100... a Avatar, Dupre, Shamino, Iolo
+             tutti i mondi tranne povero/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0; es. --risposte rati,1
+  riga  506  torta (131) x 1 a Avatar
+             bit_altri/144, bit_4/144, bit_14_1/144; es. --risposte (subito)
+
+Bit di dialogo
+  riga   45  SETF Anya (15) bit 6
+             dopo2, dopo4; es. --risposte (subito)
+  riga   50  SETF Anya (15) bit 6
+             bit_13_6/144, dopo3, dopo5; es. --risposte (subito)
+  riga  172  SETF Anya (15) bit 0
+             tutti i mondi tranne bit_propri/144, base/0, ricco/0, solo/0, colletta/0, compagno/0, povero/0, bit_propri/0, bit_altri/0, poco_peso/0, bit_0/144, dopo1, dopo4, dopo5, dopo7, dopo9, dopo10, dopo12, dopo13, dopo15, dopo16, dopo18, dopo20, dopo22, dopo23; es. --risposte bye
+  riga  194  CLEARF Ariana (13) bit 5
+             bit_altri/144, dopo2, dopo4; es. --risposte rune
+  riga  201  SETF Anya (15) bit 1
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, povero/144, poco_peso/144, bit_0/144, bit_4/144, bit_5/144, bit_6/144, bit_13_5/144, bit_13_6/144, bit_13_7/144, dopo6, dopo7, dopo10, dopo13, dopo16, dopo19, dopo20, dopo23; es. --risposte acci,y
+  riga  494  SETF Anya (15) bit 4
+             bit_altri/144, bit_14_1/144; es. --risposte (subito)
+  riga  507  SETF Anya (15) bit 5
+             bit_altri/144, bit_4/144, bit_14_1/144; es. --risposte (subito)
+
+Karma
+  riga  211  -5
+             base/144, ricco/144, solo/144, colletta/144, compagno/144, povero/144, poco_peso/144, bit_0/144, bit_4/144, bit_5/144, bit_6/144, bit_13_5/144, bit_13_6/144, bit_13_7/144, dopo6, dopo7, dopo10, dopo13, dopo16, dopo19, dopo20, dopo23; es. --risposte acci,n
+  riga  495  +5
+             bit_altri/144, bit_14_1/144; es. --risposte (subito)
+
+Karma una volta sola? (si rifa' la visita con i bit del percorso gia' accesi)
+  riga  495  +5: con i bit Anya (15) 4+5 non si raggiunge piu': una volta sola
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  righe 446-450  "You haven't any room in your pack."
+  righe 503-504  "But thou canst carry no more! Come back for it when thy pack is light

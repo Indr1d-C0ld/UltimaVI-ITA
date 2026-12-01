@@ -1,0 +1,91 @@
+mod/converse/A026_Tiberius.u6s: Tiberius (PNG 26) - modificato, 3994 byte di listato
+mondi provati (38, 29.6 s):
+  base/144       compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 178 stati
+  ricco/144      compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 269 stati
+  ricco_senza_corpo/144 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 178 stati
+  solo/144       compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 18 stati
+  colletta/144   compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 238 stati
+  colletta_senza_corpo/144 compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 278 stati
+  compagno/144   compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 269 stati
+  compagno_senza_corpo/144 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354 solo a 2, karma 75, lavoro 144 (lavora); 178 stati
+  povero/144     compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 242 stati
+  povero_senza_corpo/144 compagnia 1,2, oro 0, tutti gli oggetti tranne 339,354, karma 75, lavoro 144 (lavora); 154 stati
+  karma_basso/144 compagnia 1,2, oro 0, karma 10, lavoro 144 (lavora); 70 stati
+  bit_propri/144 compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 269 stati
+  bit_propri_senza_corpo/144 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit propri ff, karma 75, lavoro 144 (lavora); 178 stati
+  bit_altri/144  compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 269 stati
+  bit_altri_senza_corpo/144 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit altri ff, karma 75, lavoro 144 (lavora); 178 stati
+  corpo_oro/144  compagnia 1,2, oro 1:400,2:30, oggetti 1:339.3,1:88x65 nel corpo, karma 75, lavoro 144 (lavora); 270 stati
+  colletta_corpo/144 compagnia 1,2,4, oro 1:60,2:150,4:450, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 144 (lavora); 273 stati
+  base/0         compagnia 1,2, oro 5000, karma 75, lavoro 0; 2 stati
+  ricco/0        compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 0; 4 stati
+  ricco_senza_corpo/0 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, karma 75, lavoro 0; 2 stati
+  solo/0         compagnia 1, oro 5000, karma 75, lavoro 0; 2 stati
+  colletta/0     compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 0; 4 stati
+  colletta_senza_corpo/0 compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti tranne 339,354, karma 75, lavoro 0; 2 stati
+  compagno/0     compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 0; 4 stati
+  compagno_senza_corpo/0 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354 solo a 2, karma 75, lavoro 0; 2 stati
+  povero/0       compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 0; 4 stati
+  povero_senza_corpo/0 compagnia 1,2, oro 0, tutti gli oggetti tranne 339,354, karma 75, lavoro 0; 2 stati
+  karma_basso/0  compagnia 1,2, oro 0, karma 10, lavoro 0; 2 stati
+  bit_propri/0   compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 0; 4 stati
+  bit_propri_senza_corpo/0 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit propri ff, karma 75, lavoro 0; 2 stati
+  bit_altri/0    compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 0; 4 stati
+  bit_altri_senza_corpo/0 compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit altri ff, karma 75, lavoro 0; 2 stati
+  corpo_oro/0    compagnia 1,2, oro 1:400,2:30, oggetti 1:339.3,1:88x65 nel corpo, karma 75, lavoro 0; 4 stati
+  colletta_corpo/0 compagnia 1,2,4, oro 1:60,2:150,4:450, oggetti 2:339.3,2:88x65 nel corpo, karma 75, lavoro 0; 4 stati
+  bit_14_1/144   compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 14:1, karma 75, lavoro 144 (lavora); 178 stati
+  bit_15_1/144   compagnia 1,2, oro 5000, tutti gli oggetti tranne 339,354, bit 15:1, karma 75, lavoro 144 (lavora); 295 stati
+  karma_39/144   compagnia 1,2, oro 5000, tutti gli oggetti, karma 39, lavoro 144 (lavora); 269 stati
+  karma_40/144   compagnia 1,2, oro 5000, tutti gli oggetti, karma 40, lavoro 144 (lavora); 269 stati
+
+Oggetti e oro tolti
+  riga  194  moneta d'oro (88) x 30 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, ricco_senza_corpo/144, solo/144, colletta/144, colletta_senza_corpo/144, compagno/144, compagno_senza_corpo/144, bit_propri/144, bit_propri_senza_corpo/144, bit_altri/144, bit_altri_senza_corpo/144, corpo_oro/144, colletta_corpo/144, bit_14_1/144, bit_15_1/144, karma_39/144, karma_40/144; es. --risposte heal,y
+  riga  317  moneta d'oro (88) x 10 da Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, ricco_senza_corpo/144, solo/144, colletta/144, colletta_senza_corpo/144, compagno/144, compagno_senza_corpo/144, bit_propri/144, bit_propri_senza_corpo/144, bit_altri/144, bit_altri_senza_corpo/144, corpo_oro/144, colletta_corpo/144, bit_14_1/144, bit_15_1/144, karma_39/144, karma_40/144; es. --risposte cure,y
+  riga  360  moneta d'oro (88) x 400 da Avatar, Dupre
+             ricco/144, compagno/144, bit_propri/144, bit_altri/144, corpo_oro/144, karma_39/144, karma_40/144; es. --risposte y
+  riga  410  moneta d'oro (88) x 5/25/125/135/155/195 da Shamino, Iolo
+             colletta/144, colletta_corpo/144; es. --risposte y
+  riga  419  moneta d'oro (88) x 5/30/50/60/170/185/190/200... da Avatar, Dupre, Shamino
+             colletta/144, colletta_corpo/144; es. --risposte y
+
+Servizi
+  riga  195  HEAL Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, ricco_senza_corpo/144, solo/144, colletta/144, colletta_senza_corpo/144, compagno/144, compagno_senza_corpo/144, bit_propri/144, bit_propri_senza_corpo/144, bit_altri/144, bit_altri_senza_corpo/144, corpo_oro/144, colletta_corpo/144, bit_14_1/144, bit_15_1/144, karma_39/144, karma_40/144; es. --risposte heal,y
+  riga  217  HEAL Avatar, Dupre, Shamino
+             colletta/144, colletta_senza_corpo/144, povero/144, povero_senza_corpo/144, colletta_corpo/144; es. --risposte heal,1,y
+  riga  318  CURE Avatar, Dupre, Shamino, Iolo
+             base/144, ricco/144, ricco_senza_corpo/144, solo/144, colletta/144, colletta_senza_corpo/144, compagno/144, compagno_senza_corpo/144, bit_propri/144, bit_propri_senza_corpo/144, bit_altri/144, bit_altri_senza_corpo/144, corpo_oro/144, colletta_corpo/144, bit_14_1/144, bit_15_1/144, karma_39/144, karma_40/144; es. --risposte cure,y
+  riga  340  CURE Avatar, Dupre, Shamino
+             colletta/144, colletta_senza_corpo/144, povero/144, povero_senza_corpo/144, colletta_corpo/144; es. --risposte cure,1,y
+  riga  431  RESURRECT Avatar, Dupre
+             ricco/144, colletta/144, compagno/144, bit_propri/144, bit_altri/144, corpo_oro/144, colletta_corpo/144, karma_39/144, karma_40/144; es. --risposte y
+
+Bit di dialogo
+  riga   76  SETF Tiberius (26) bit 0
+             tutti i mondi; es. --risposte name
+  riga  455  SETF Anya (15) bit 2
+             bit_15_1/144; es. --risposte hear
+
+Compagnia
+  riga  431  RIENTRA Shamino: esito 0
+             corpo_oro/144, colletta_corpo/144; es. --risposte y
+
+Avvisi
+  riga  194  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             corpo_oro/144; es. --risposte n,heal,1,y
+  riga  194  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             colletta_corpo/144; es. --risposte n,heal,2,y
+  riga  317  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             corpo_oro/144; es. --risposte n,cure,1,y
+  riga  317  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             colletta_corpo/144; es. --risposte n,cure,2,y
+  riga  360  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Avatar: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             corpo_oro/144; es. --risposte y
+  riga  419  DELETE prende moneta d'oro (88) anche da dentro il corpo che porta Dupre: paga il morto (nei due motori DELETE segue l'ordine dell'inventario, e il corpo raccolto sta in testa: prove d1, d5, sd1, sd5 di prove_dos_f60.md §3.4-3.5; D53)
+             colletta_corpo/144; es. --risposte y
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

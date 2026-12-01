@@ -1,0 +1,166 @@
+--- /tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/f64/fix-sito/dati_f64_prima.py	2026-10-09 14:28:49.214724441 +0200
++++ dati_f64.py	2026-10-09 13:59:22.781063857 +0200
+@@ -355,6 +355,14 @@
+ # listato scrive davvero (condizione_tesoro()): se cambia, si avvisa.
+ TESORO = {'tipo': 'una', 'di': [{'tipo': 'oggetto', 'obj': 389}, flag(116, 4)]}
+ 
++# Il primo passo di due missioni, «Hai conosciuto...»: il bit 0 lo accende solo la parola «nome» (A019_Lazeena.u6s:30,
++# sotto KEYWORDS "name" a :25; B035_Karina.u6s:89, in L001, a cui porta solo KEYWORDS "name" a :21-23), ma la chiusura
++# non lo chiede: Lazeena a «arta» (:56, poi L100 a :112-121), Karina al sì dopo «sorella» o «penumbra» (:43, :46, poi
++# :109-114). Chi chiude il filo senza aver chiesto il nome l'ha conosciuta lo stesso: il passo vale anche col bit di
++# chiusura, come il tesoro qui sopra (correzione del collaudo F6.4, 9/10/2026: senza, le missioni restavano 2 su 3).
++CONOSCIUTA_LAZEENA = {'tipo': 'una', 'di': [flag(19, 0), flag(19, 1)]}
++CONOSCIUTA_KARINA = {'tipo': 'una', 'di': [flag(134, 0), flag(134, 1)]}
++
+ # Le sei missioni (§3.4, fili.md §4.1-4.6, §9): testi del sito al «tu», senza il genere dell'Avatar (§2.2 regola 10);
+ # la sintesi si legge a ogni livello di spoiler, quindi non dice le soluzioni.
+ MISSIONI = [
+@@ -362,7 +370,8 @@
+      'sintesi': "Lazeena, la cantastorie della Taverna del Cinghiale Blu, si fa chiamare la Colomba e viene da Cove. Nelle "
+                 "sue rime canta del suo Artegal, partito per il Santuario della Compassione e mai tornato.",
+      'passi': [
+-         P('lazeena', "Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba.", flag(19, 0), 'giocatore'),
++         P('lazeena', "Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba.", CONOSCIUTA_LAZEENA,
++           'giocatore'),
+          P('artegal', "A Cove, sentito il nome di Lazeena, il ferito senza nome ha ritrovato per un attimo la memoria: è "
+            "Artegal, e chiede che la sua Colomba sappia che è vivo.", flag(123, 1), 'mondo', nuovi=[(123, 0), (123, 1)]),
+          P('sollievo', "Hai portato a Lazeena la notizia che Artegal è vivo, e lei ha cantato una strofa di sollievo.",
+@@ -413,12 +422,14 @@
+          P('rinuncia', "Hai raccontato a de Hugh chi è davvero Sin'Vraal, e il barone ha rinunciato alla caccia.",
+            flag(157, 1), 'mondo', nuovi=[(157, 1)]),
+      ]},
+-    {'id': 'due_sorelle', 'titolo': 'Le due sorelle', 'ordine': 120, 'luogo': 'Fra gli zingari e a Moonglow',
++    # il luogo si legge a ogni livello di spoiler, come la sintesi: non dice Moonglow, dove sta la sorella (il passo
++    # nascosto; collaudo F6.4, 9/10/2026)
++    {'id': 'due_sorelle', 'titolo': 'Le due sorelle', 'ordine': 120, 'luogo': 'Fra gli zingari',
+      'sintesi': "Karina, la giovane figlia di Zoltan, re degli zingari, ama la vita sulla strada ma sente la mancanza "
+                 "della sorella, e chiede a chi incontra se ne ha notizie.",
+      'passi': [
+-         P('karina', "Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella.", flag(134, 0),
+-           'giocatore'),
++         P('karina', "Hai conosciuto Karina, la figlia di Zoltan, che sente la mancanza della sorella.",
++           CONOSCIUTA_KARINA, 'giocatore'),
+          P('penumbra', "Penumbra, la sorella di Karina, ti ha affidato un saluto per lei.", flag(41, 4), 'giocatore',
+            nuovi=[(41, 4)]),
+          P('saluto', "Hai portato a Karina il saluto di Penumbra.", flag(134, 1), 'giocatore', nuovi=[(134, 1)]),
+@@ -443,7 +454,8 @@
+ # (con le parole da scrivere, che devono rispondere davvero: 'parole', come [(PNG, bit del blocco, [parole italiane])],
+ # controllate sulle righe KEYWORDS che portano a quel SETF; o (listato, chiave inglese, [parole]) per una riga data).
+ # {ORE} nel testo e' l'orario del personaggio, {SETTIMANA} il testo degli zingari. Il terzo livello dice il karma come
+-# lo dà il listato ({KARMA}: «Il karma sale di N, la prima volta.»).
++# lo dà il listato ({KARMA}: «Il karma sale di N, la prima volta.»). Il PNG del posto il Diario lo nomina (dal chiaro in
++# su, «Da Lazeena»): lo si mette solo se il chiaro dice gia' chi e'; se no 'png_fonte' lo cita soltanto nelle fonti.
+ def D(luogo, x, y, z, png, ore='auto'):
+     return {'luogo': luogo, 'x': x, 'y': y, 'z': z, 'png': png, 'ore': ore}
+ 
+@@ -461,7 +473,11 @@
+         'fonti': ['setf', 'personaggi'],
+     },
+     'colomba_di_cove/artegal': {
+-        'dove': D('Cove', 570, 364, 0, 123, ore=None),
++        # il posto senza il PNG: diario.js scrive il nome del PNG del posto («Da Artegal»), e fino a questo passo per
++        # chi gioca e' il ferito senza nome («persona che dorme»; collaudo F6.4, 9/10/2026). La casella resta (la Mappa
++        # e «Adesso»); il letto si cita lo stesso nelle fonti (png_fonte)
++        'dove': D('Cove', 570, 364, 0, None, ore=None),
++        'png_fonte': 123,
+         'indizi': [
+             "Chi partì per il santuario forse non è andato lontano: fra i feriti di una spedizione c'è chi non sa più dire "
+             "il proprio nome.",
+@@ -963,12 +979,14 @@
+                     sys.exit('%s: in %s manca «%s»' % (chiave, l.rel, t))
+                 nums.append(trovate[0])
+             fonti.append('%s:%s (%s)' % (l.rel, righe_testo(nums), perche))
+-        elif x == 'personaggi' and persona:
+-            if persona.get('agenda'):
+-                fonti.append('mappa/web/dati/personaggi.json (agenda di %s)' % (persona.get('nome') or d['png']))
++        elif x == 'personaggi' and (persona or v.get('png_fonte') is not None):
++            # png_fonte: il PNG da cui vengono casella e ore quando il posto non lo nomina (il ferito di Cove)
++            chi = persona or png[v['png_fonte']]
++            if chi.get('agenda'):
++                fonti.append('mappa/web/dati/personaggi.json (agenda di %s)' % (chi.get('nome') or chi['id']))
+             else:
+                 fonti.append('mappa/web/dati/personaggi.json (%s a %d,%d, senza agenda)' % (
+-                    persona.get('nome') or d['png'], persona['x'], persona['y']))
++                    chi.get('nome') or chi['id'], chi['x'], chi['y']))
+         elif x == 'giorno':
+             fonti.append('mappa/web/assets/comune.js:%s (U6.Agenda: la regola del DOS col giorno della settimana, '
+                          'ScummVM che non lo guarda finché la F6.7 non lo fa seguire, chi viene da lontano che può non '
+@@ -1133,26 +1151,72 @@
+     return fuori
+ 
+ 
++def stati_dell_elenco(x, fuori):
++    """{(PNG, bit): {'mondo'|'giocatore'}}: lo stato (§2.3) che un elenco dice per un bit, dalla prima parola del suo
++    'stato_di' («mondo (Lazeena sa che Artegal vive) e giocatore (karma)» -> mondo)."""
++    if isinstance(x, dict):
++        n, b, s = x.get('npc'), x.get('bit'), x.get('stato_di')
++        m = re.match(r'\s*(mondo|giocatore)\b', s) if isinstance(s, str) else None
++        if m and isinstance(n, int) and isinstance(b, int) and not isinstance(n, bool) and not isinstance(b, bool):
++            fuori.setdefault((n, b), set()).add(m.group(1))
++        for v in x.values():
++            stati_dell_elenco(v, fuori)
++    elif isinstance(x, list):
++        for v in x:
++            stati_dell_elenco(v, fuori)
++    return fuori
++
++
++def bit_del_piano():
++    """Le coppie (PNG, bit) del piano del sito: i bit nuovi della F6.4 (quelli che scrivono gli agenti dei dialoghi) e
++    tutti quelli che le condizioni dei passi e dei traguardi leggono, anche dell'originale (40/7, i fiori affidati;
++    116/4, il mantello a Homer); e lo stato (§2.3) dei passi con un solo bit."""
++    nuovi = {nb for m in MISSIONI for p in m['passi'] for nb in p['nuovi']} | {(47, 1)}
++    letti, stato = set(), {}
++    for m in MISSIONI:
++        for p in m['passi']:
++            letti |= {(f['npc'], f['bit']) for f in foglie(p['condizione']) if f['tipo'] == 'flag'}
++            if p['condizione'].get('tipo') == 'flag':
++                stato[(p['condizione']['npc'], p['condizione']['bit'])] = p['stato_di']
++    for t in TRAGUARDI:
++        letti |= {(f['npc'], f['bit']) for f in foglie(t['condizione']) if f['tipo'] == 'flag'}
++    return nuovi, nuovi | letti, stato
++
++
+ def confronta_elenchi(percorsi):
++    """Le coppie PNG/bit degli elenchi degli agenti dei dialoghi contro il piano del sito (solo avvisi: il formato e'
++    il loro). Un bit di un PNG dei fili che il piano non conosce (il bit 0, «conosciuto», si lascia: lo leggono per la
++    bugia o il nome); un bit nuovo del piano che gli elenchi non nominano, se nominano il PNG; uno stato (§2.3) diverso
++    da quello del passo. Dal collaudo F6.4 (9/10/2026) il piano comprende anche i bit dell'originale che le condizioni
++    leggono: prima il 40/7 dei fiori, letto da Manrel e condizione del passo fiori_per_beyvin/fiori, dava un avviso a
++    torto."""
+     lette = []
+-    tutte = set()
++    tutte, stati = set(), {}
+     for p in percorsi:
+         if os.path.exists(p):
+             try:
+-                tutte |= coppie_dell_elenco(json.load(open(p, encoding='utf-8')), set())
+-                lette.append(os.path.relpath(p, PROGETTO))
++                x = json.load(open(p, encoding='utf-8'))
+             except ValueError as e:
+                 avvisi.append('%s: non si legge (%s)' % (p, e))
++                continue
++            tutte |= coppie_dell_elenco(x, set())
++            for k, v in stati_dell_elenco(x, {}).items():
++                stati.setdefault(k, set()).update(v)
++            lette.append(os.path.relpath(p, PROGETTO))
+     if not lette:
+         return 'non ce ne sono ancora: valgono i listati'
+-    piano = {nb for m in MISSIONI for p in m['passi'] for nb in p['nuovi']} | {(47, 1)}
+-    miei = {n for n, _ in piano}
++    nuovi, piano, stato = bit_del_piano()
++    miei = {n for n, _ in nuovi}
+     for n, b in sorted(tutte):
+         if n in miei and (n, b) not in piano and b != 0:
+             avvisi.append('elenchi dei dialoghi: il bit %d/%d non e\' nel piano del sito' % (n, b))
+-    for n, b in sorted(piano - tutte):
++    for n, b in sorted(nuovi - tutte):
+         if any(x == n for x, _ in tutte):
+             avvisi.append('elenchi dei dialoghi: il bit %d/%d del piano non compare negli elenchi' % (n, b))
++    for (n, b), ss in sorted(stati.items()):
++        if (n, b) in stato and ss != {stato[(n, b)]}:
++            avvisi.append('elenchi dei dialoghi: lo stato del bit %d/%d e\' %s, nel piano del sito %s' % (
++                n, b, '/'.join(sorted(ss)), stato[(n, b)]))
+     return '%d coppie PNG/bit (%s)' % (len(tutte), ', '.join(lette))
+ 
+ 

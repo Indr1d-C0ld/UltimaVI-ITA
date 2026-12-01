@@ -1,0 +1,24 @@
+mod/converse/A006_Nystul.u6s: Nystul (PNG 6) - modificato, 1620 byte di listato
+mondi provati (11, 0.0 s):
+  base           compagnia 1,2, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  ricco          compagnia 1,2, oro 5000, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  solo           compagnia 1, oro 5000, karma 75, lavoro 144 (lavora); 1 stati
+  colletta       compagnia 1,2,3,4, oro 1:5,2:200,3:200,4:200, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  compagno       compagnia 1,2, oro 5000, tutti gli oggetti solo a 2, karma 75, lavoro 144 (lavora); 1 stati
+  povero         compagnia 1,2, oro 0, tutti gli oggetti, karma 75, lavoro 144 (lavora); 1 stati
+  bit_propri     compagnia 1,2, oro 5000, tutti gli oggetti, bit propri ff, karma 75, lavoro 144 (lavora); 0 stati
+  bit_altri      compagnia 1,2, oro 5000, tutti gli oggetti, bit altri ff, karma 75, lavoro 144 (lavora); 1 stati
+  bit_7          compagnia 1,2, oro 5000, tutti gli oggetti, bit 6:7, karma 75, lavoro 144 (lavora); 0 stati
+  bit_33_7       compagnia 1,2, oro 5000, tutti gli oggetti, bit 33:7, karma 75, lavoro 144 (lavora); 1 stati
+  dopo1          con i bit di bit_altri dopo --risposte (subito): compagnia 1,2, oro 5000, tutti gli oggetti, bit 6:7,33:7, karma 75, lavoro 144 (lavora); 0 stati
+
+Bit di dialogo
+  riga   14  SETF Nystul (6) bit 7
+             tutti i mondi tranne bit_propri, bit_7, dopo1; es. --risposte (subito)
+  riga   65  SETF Nystul (6) bit 0
+             tutti i mondi tranne bit_propri, bit_7, dopo1; es. --risposte y
+  riga   71  SETF Nystul (6) bit 1
+             dopo1; es. --risposte (subito)
+
+Righe mai eseguite in nessun mondo, entro 6 risposte e 3 parole chiave per percorso
+  nessuna

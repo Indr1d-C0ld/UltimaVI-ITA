@@ -1,0 +1,19 @@
+partita 1
+     1 7-04-0161 12:00 partita    Comincia il diario di Sir Thomas. [None]
+     2 7-04-0161 12:00 sessione   Riprendi il viaggio (ScummVM). [None]
+     3 7-04-0161 12:00 quest      La Colomba di Cove: A Cove, sentito il nome di Lazeena, il ferito senza nome ha ritrovato per un attimo la memoria: è Artegal, e chiede che la sua Colomba sappia che è vivo. (già compiuto prima del diario) [colomba_di_cove/artegal]
+     4 7-04-0161 12:00 traguardo  Traguardo sbloccato: Il ritorno. [g_primi_passi]
+     5 7-04-0161 12:00 incontro   Conosci Lazeena a Britain. [19]
+     6 7-04-0161 12:00 quest      La Colomba di Cove: Hai conosciuto Lazeena, la cantastorie che si fa chiamare la Colomba. [colomba_di_cove/lazeena]
+     7 7-04-0161 12:00 quest      La Colomba di Cove: Hai portato a Lazeena la notizia che Artegal è vivo, e lei ha cantato una strofa di sollievo. [colomba_di_cove/sollievo]
+     8 7-04-0161 12:00 sessione   Chiudi il gioco dopo 5 min. [None]
+     9 7-04-0161 12:00 resoconto  Resoconto della sessione: 5 min, 1 traguardo. [sessione:1]
+  traguardi: ['g_primi_passi']
+  memoria reazioni: []
+  memoria senza_riga: []
+  passi:
+    colomba_di_cove/artegal [7-04-0161 12:00]
+    colomba_di_cove/lazeena [7-04-0161 12:00]
+    colomba_di_cove/sollievo [7-04-0161 12:00]
+  conteggi karma e oro:
+    karma dialogo 19 n=1 somma=5.0

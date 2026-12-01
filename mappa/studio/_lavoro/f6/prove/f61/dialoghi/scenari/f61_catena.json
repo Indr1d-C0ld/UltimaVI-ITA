@@ -1,0 +1,18 @@
+{
+ "descrizione": "F6.1, i passi 1-4 di Matt in una visita sola: alle 10 alla Taverna del Cinghiale Blu, bit a zero; Anya e Matt al lavoro, Tiberius, Kenneth e Ariana accanto alla compagnia",
+ "per": [
+  "F6.1 (PROGETTO_F6.md par. 3.1): la promessa ad Anya, Tiberius, Kenneth e il coraggio di Ariana, nei due motori"
+ ],
+ "note": "Come matt_inizio del banco, ma Tiberius, Kenneth e Ariana accanto all'Avatar col lavoro dell'agenda delle 10 (Tiberius 144, Kenneth 149, Ariana 146). Alle 10 per tutti e tre vale la prima voce dell'agenda, quindi anche ScummVM li lascia dove sono (LEGGIMI del banco, «ScummVM e le agende»); Anya e Matt al posto dell'agenda, come in matt_inizio. Ariana sconosciuta (0x00): si prova anche il primo saluto, che ora prosegue a L150.",
+ "ora": "10:00",
+ "compagnia": {"pos": [381, 406, 0], "formazione": [[0, 0], [1, 0], [1, 1], [0, 1]]},
+ "flag": {"Anya": "0x00", "Ariana": "0x00", "Matt": "0x00", "Kenneth": "0x00", "Tiberius": "0x00"},
+ "png": [
+  {"attore": "Anya"},
+  {"attore": "Matt"},
+  {"attore": "Tiberius", "vicino": [0, -1]},
+  {"attore": "Kenneth", "vicino": [1, -1]},
+  {"attore": "Ariana", "vicino": [-1, 1]}
+ ],
+ "prova": {"schermate": []}
+}

@@ -1,0 +1,535 @@
+{
+ "caso": "q_manrel_chiave",
+ "descrizione": "Manrel da' la chiave della cripta (GIVE 64/12) avendo prima una 64/14",
+ "scenario": "f65/motore/scenari/manrel_chiave.json",
+ "binario_sha1": "f23e99d4b769",
+ "converse_a": "0bcf2f3b7840",
+ "converse_b": "e42923028f50",
+ "autosave_period": 74,
+ "pid_scummvm": 80215,
+ "pid_cronista": 80211,
+ "secondi_tasti": 26.4,
+ "karma": [
+  81,
+  81
+ ],
+ "compagnia": [
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 930,
+    "y": 540,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 932,
+    "y": 540,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 930,
+    "y": 539,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 929,
+    "y": 539,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "nome": "Sir Thomas",
+    "x": 930,
+    "y": 540,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 370,
+    "for": 23,
+    "des": 17,
+    "int": 16,
+    "pm": 32,
+    "pmmax": 32,
+    "stato": 0,
+    "obj": 410
+   },
+   {
+    "n": 2,
+    "nome": "Dupre",
+    "x": 931,
+    "y": 539,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 374,
+    "for": 26,
+    "des": 20,
+    "int": 17,
+    "pm": 0,
+    "pmmax": 0,
+    "stato": 0,
+    "obj": 376
+   },
+   {
+    "n": 3,
+    "nome": "Shamino",
+    "x": 931,
+    "y": 538,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 373,
+    "for": 21,
+    "des": 23,
+    "int": 18,
+    "pm": 9,
+    "pmmax": 9,
+    "stato": 0,
+    "obj": 377
+   },
+   {
+    "n": 4,
+    "nome": "Iolo",
+    "x": 929,
+    "y": 539,
+    "z": 0,
+    "liv": 3,
+    "pf": 90,
+    "pfmax": 90,
+    "esp": 372,
+    "for": 20,
+    "des": 26,
+    "int": 17,
+    "pm": 8,
+    "pmmax": 8,
+    "stato": 0,
+    "obj": 386
+   }
+  ]
+ ],
+ "dialogo_alla_fine": 0,
+ "flag_vivo": {
+  "1": "00",
+  "40": "81"
+ },
+ "compagnia_cambia": [
+  [
+   [
+    64,
+    12,
+    1
+   ],
+   1
+  ],
+  [
+   [
+    139,
+    0,
+    1
+   ],
+   1
+  ]
+ ],
+ "autosalvataggio": "ultima6.000",
+ "karma_salvato": 81,
+ "flag_salvati": {
+  "1": "0x00",
+  "40": "0x81"
+ },
+ "inventari_salvati": {
+  "1": [
+   [
+    64,
+    12,
+    0,
+    0
+   ],
+   [
+    139,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    0
+   ]
+  ],
+  "40": [
+   [
+    64,
+    14,
+    0,
+    0
+   ]
+  ]
+ },
+ "tasti": [
+  "t",
+  "Right",
+  "Return",
+  "sleep:2",
+  "shot:1_parla",
+  "space",
+  "sleep:1.5",
+  "avanti:1",
+  "shot:2_saluto",
+  "type:crip",
+  "Return",
+  "sleep:2",
+  "shot:3_domanda",
+  "s",
+  "sleep:2",
+  "shot:4_domanda",
+  "s",
+  "sleep:2",
+  "shot:5_risposta",
+  "avanti:3",
+  "sleep:1",
+  "shot:6",
+  "type:bye",
+  "Return",
+  "sleep:2",
+  "shot:7_fine",
+  "space",
+  "sleep:2",
+  "congedo",
+  "  (dialogo alla fine del congedo: 0)"
+ ],
+ "cronista": {
+  "eventi": [
+   [
+    1,
+    "caricamento",
+    {
+     "slot": 1,
+     "originale": 1
+    },
+    1
+   ],
+   [
+    2,
+    "dialogo_inizio",
+    {
+     "png": 40
+    },
+    1
+   ],
+   [
+    3,
+    "parola",
+    {
+     "png": 40,
+     "pos": 1065
+    },
+    1
+   ],
+   [
+    4,
+    "scambio",
+    {
+     "op": "nuovo",
+     "png": 40,
+     "a": 1,
+     "obj": 139,
+     "q": 0,
+     "qta": 1
+    },
+    1
+   ],
+   [
+    5,
+    "scambio",
+    {
+     "op": "passato",
+     "png": 40,
+     "a": 1,
+     "obj": 64,
+     "q": 12,
+     "qta": 1,
+     "da": 40
+    },
+    1
+   ],
+   [
+    6,
+    "parola",
+    {
+     "png": 40,
+     "pos": 1258
+    },
+    1
+   ],
+   [
+    7,
+    "dialogo_fine",
+    {
+     "png": 40,
+     "domande": 2,
+     "parole": 2,
+     "sec": 20
+    },
+    1
+   ],
+   [
+    8,
+    "salvataggio",
+    {
+     "slot": 0,
+     "auto": 1
+    },
+    1
+   ]
+  ],
+  "conversazioni": [
+   {
+    "npc": 40,
+    "righe": [
+     {
+      "chi": "narratore",
+      "testo": "Vedete un gentiluomo che fuma la pipa, con il simbolo del Codex tatuato sulla fronte.",
+      "evidenziate": [
+       "tatuato"
+      ]
+     },
+     {
+      "chi": "png",
+      "testo": "\"Vi saluto, milord.\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "crip",
+      "parola": "crip",
+      "risposta": 1,
+      "chiavi": "beyv,serr,chia,port,crip,lock,key,door,cryp"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Oh, avete fatto visita alla tomba di mio cugino?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "narratore",
+      "testo": "Vi guarda con sospetto. \"Non è che vorreste la chiave della sua cripta, eh?\""
+     },
+     {
+      "chi": "avatar",
+      "testo": "S"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Be', forse avete le vostre ragioni... D'accordo, potete avere la chiave.\""
+     },
+     {
+      "chi": "png",
+      "testo": "\"Ma dovete prendere questi fiori e lasciarli laggiù.\"",
+      "evidenziate": [
+       "fiori"
+      ]
+     },
+     {
+      "chi": "avatar",
+      "testo": "bye",
+      "parola": "bye",
+      "risposta": 1,
+      "chiavi": "addi,arri,ciao,bye"
+     },
+     {
+      "chi": "png",
+      "testo": "\"Parlare con voi è stato un piacere.\""
+     }
+    ]
+   }
+  ],
+  "partite": [
+   [
+    1,
+    "Sir Thomas",
+    "ScummVM",
+    null
+   ]
+  ],
+  "diario": [
+   [
+    1,
+    "7-04-0161 10:00",
+    "partita",
+    "Comincia il diario di Sir Thomas.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "sessione",
+    "Riprendi il viaggio (ScummVM).",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "traguardo",
+    "Traguardo sbloccato: Il ritorno.",
+    "g_primi_passi"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "La Runa dell'Onestà: Manrel ti ha affidato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba.",
+    "runa_onesta/chiave_cripta"
+   ],
+   [
+    1,
+    "7-04-0161 10:00",
+    "quest",
+    "I fiori per Beyvin: Manrel ti ha affidato dei fiori da lasciare sulla tomba di suo cugino Beyvin.",
+    "fiori_per_beyvin/fiori"
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "sessione",
+    "Chiudi il gioco dopo 1 min.",
+    null
+   ],
+   [
+    1,
+    "7-04-0161 10:01",
+    "resoconto",
+    "Resoconto della sessione: 1 min, 1 minuto in Britannia, 1 traguardo.",
+    "sessione:1"
+   ]
+  ],
+  "passi": [
+   [
+    1,
+    "fiori_per_beyvin",
+    "fiori",
+    "7-04-0161 10:00"
+   ],
+   [
+    1,
+    "runa_onesta",
+    "chiave_cripta",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "traguardi": [
+   [
+    1,
+    "g_primi_passi",
+    "7-04-0161 10:00"
+   ]
+  ],
+  "memoria": [
+   [
+    1,
+    "oggetti",
+    "[74, 87]"
+   ],
+   [
+    1,
+    "reazioni",
+    "[]"
+   ],
+   [
+    1,
+    "senza_riga",
+    "[]"
+   ]
+  ],
+  "conteggi": [
+   [
+    1,
+    "oggetti_ricevuti",
+    "40",
+    "139",
+    1,
+    1.0
+   ],
+   [
+    1,
+    "oggetti_ricevuti",
+    "40",
+    "64",
+    1,
+    1.0
+   ]
+  ]
+ },
+ "cronista_log": "",
+ "resti_non_assorbiti": []
+}

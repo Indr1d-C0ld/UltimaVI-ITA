@@ -1,0 +1,58 @@
+21c21,24
+<    con il livello «Tutto». Le figure si disegnano dai fogli ridotti (icone.png e sprite.png), mai da tessere.png. */
+---
+>    con il livello «Tutto». Le figure si disegnano dai fogli ridotti (icone.png e sprite.png), mai da tessere.png.
+>    F6.2: nel riquadro del sapere, «Voci su di te» (il mondo si accorge di te, PROGETTO_F6.md §3.3): le reazioni sentite
+>    (memoria 'reazioni' del cronista, nel riassunto; nella carriera l'unione) su quelle di dati/reazioni.json, contate per
+>    bit «già detto» (le due di Anya sullo stesso bit sono una voce sola); le altre, col riassunto, solo con «Tutto». */
+480,481c483,485
+<       dato('album'), dato('sprite'), dato('libri')]).then(function (r) {
+<       var n = { ogg: r[0] || {}, png: {}, inc: {}, luoghi: {}, specie: {}, album: {}, sprite: r[6] || {}, libri: r[7] || {}, bestiario: r[4] || [] };
+---
+>       dato('album'), dato('sprite'), dato('libri'), dato('reazioni')]).then(function (r) {
+>       var n = { ogg: r[0] || {}, png: {}, inc: {}, luoghi: {}, specie: {}, album: {}, sprite: r[6] || {}, libri: r[7] || {}, bestiario: r[4] || [],
+>         reazioni: (r[8] && Array.isArray(r[8].reazioni)) ? r[8].reazioni : [] };
+1738c1742
+<       var c = r[1], tutti = [], noti = {};
+---
+>       var c = r[1], tutti = [], noti = {}, voci = vociSuDiTe();
+1764c1768,1770
+<         { nome: 'La lingua gargoyle', tessera: 690, valore: gargoyle ? 'la parlate' : 'non ancora' }
+---
+>         { nome: 'La lingua gargoyle', tessera: 690, valore: gargoyle ? 'la parlate' : 'non ancora' },
+>         voci.tutte ? { nome: 'Voci su di te', tessera: 403, valore: voci.sentite + '/' + voci.tutte,
+>           nota: 'chi ti ha parlato delle tue imprese' } : null
+1775a1782
+>       html += voci.html;
+1793a1801,1831
+>   }
+> 
+>   // F6.2: le voci su di te. Una voce e' un bit «già detto» (R09 e R10 di Anya ne hanno uno: l'una o l'altra); sentita
+>   // se il cronista ricorda una sua reazione. Con «Nessuno» e «Prudente» si elencano solo le sentite (una reazione non
+>   // sentita non si mostra prima del suo momento); con «Tutto» anche le altre, spente, col riassunto e senza la battuta
+>   function vociSuDiTe() {
+>     var tutte = (N && N.reazioni) || [], dette = {}, chiavi = {}, sentite = {};
+>     (riassunto.reazioni || []).forEach(function (id) { dette[id] = true; });
+>     tutte.forEach(function (x) {
+>       var k = x.npc + '/' + x.bit;
+>       chiavi[k] = true;
+>       if (dette[x.id]) sentite[k] = true;
+>     });
+>     var n = Object.keys(sentite).length, tot = Object.keys(chiavi).length;
+>     if (!tot) return { tutte: 0, sentite: 0, html: '' };
+>     var tutto = U6.spoiler() >= 2;
+>     var righe = tutte.filter(function (x) { return dette[x.id]; }).map(function (x) {
+>       return '<li><strong>' + esc(nomePng(x.npc)) + '</strong> ti ha parlato ' + esc(x.argomento) + '.</li>';
+>     });
+>     var altre = tutte.filter(function (x) { return !dette[x.id] && !sentite[x.npc + '/' + x.bit]; });
+>     var html = '<h3>Le voci su di te</h3>' + (righe.length ? '<ul class="voci-su-di-te">' + righe.join('') + '</ul>' :
+>       vuoto('Nessuno ti ha ancora parlato delle tue imprese.'));
+>     if (altre.length && tutto) {
+>       html += '<p class="nota-grigia">Ancora da sentire:</p><ul class="voci-su-di-te spente">' + altre.map(function (x) {
+>         return '<li class="nota-grigia">' + esc(x.riassunto || nomePng(x.npc) + ' ' + x.argomento) + '</li>';
+>       }).join('') + '</ul>';
+>     } else if (tot > n) {
+>       html += '<p class="nota-grigia">' + (tot - n === 1 ? 'Un\'altra voce da sentire: la mostra' : 'Altre ' + (tot - n) + ' voci da sentire: le mostra') +
+>         ' lo spoiler «Tutto» <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">(Preferenze)</button>.</p>';
+>     }
+>     return { tutte: tot, sentite: n, html: html };

@@ -1,0 +1,70 @@
+[
+{
+ "id": "silenzio_matt",
+ "titolo": "Il silenzio di Matt",
+ "tipo": "secondaria",
+ "ordine": 113,
+ "luogo": "Britain",
+ "sintesi": "Anya, che gestisce la Taverna del Cinghiale Blu, ha un solo desiderio: che il marito Matt, sordomuto da un incidente d'infanzia, senta suonare almeno una volta la figlia Ariana. Spera che tu conosca un incantesimo capace di ridargli l'udito.",
+ "passi": [
+  {
+   "id": "promessa",
+   "testo": "Hai promesso ad Anya di cercare un modo per ridare l'udito a Matt.",
+   "condizione": {"tipo": "flag", "npc": 15, "bit": 1},
+   "fonte": "mod/converse/A015_Anya.u6s (L005, SETF 1); src/converse/A015_Anya.u6s:54-61, 152-164"
+  },
+  {
+   "id": "tiberius",
+   "testo": "Tiberius, il guaritore, ti ha detto che nessun incantesimo restituisce ciò che si è perso da bambini; ma ha visto Matt battere il piede al ritmo dei tamburi, e ti ha mandato dai bardi.",
+   "condizione": {"tipo": "flag", "npc": 15, "bit": 2},
+   "fonte": "mod/converse/A026_Tiberius.u6s (parole hear,deaf,matt; L100, SETF 2 di Anya)"
+  },
+  {
+   "id": "kenneth",
+   "testo": "Kenneth ti ha svelato un segreto da bardo: con le mani sul legno del clavicembalo si sente ogni nota. Ma per Matt deve suonare Ariana.",
+   "condizione": {"tipo": "flag", "npc": 15, "bit": 3},
+   "fonte": "mod/converse/A011_Kenneth.u6s (parole matt,deaf,hear; L100, SETF 3 di Anya)"
+  },
+  {
+   "id": "coraggio",
+   "testo": "Hai fatto coraggio ad Ariana: suonerà per suo padre alla taverna, la sera.",
+   "condizione": {"tipo": "flag", "npc": 13, "bit": 1},
+   "fonte": "mod/converse/A013_Ariana.u6s (L150, L200-L201: SETF 1)"
+  },
+  {
+   "id": "musica",
+   "testo": "Alla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.",
+   "condizione": {"tipo": "flag", "npc": 14, "bit": 1},
+   "fonte": "mod/converse/A013_Ariana.u6s (L210-L211: SETF 1 e 0 di Matt, ADDKARMA 5); mappa/web/dati/oggetti_0.json (clavicembalo a 383,402,0)"
+  },
+  {
+   "id": "grazie",
+   "testo": "Anya ti ha ringraziato con le lacrime agli occhi, e con una torta.",
+   "condizione": {"tipo": "flag", "npc": 15, "bit": 4},
+   "fonte": "mod/converse/A015_Anya.u6s (L000, L230: SETF 4, ADDKARMA 5; L236: torta 131 con CANCARRY, SETF 5)"
+  }
+ ]
+},
+{
+ "id": "rune_restituite",
+ "titolo": "Le rune restituite",
+ "tipo": "secondaria",
+ "ordine": 114,
+ "luogo": "Trinsic e Britain",
+ "sintesi": "Due rune non le hai strappate a un nemico, le hai avute in prestito: quella dell'Onore dal piedistallo di Trinsic, dove Lord Whitsaber confida che chi la prende la riporti, e quella della Compassione dalle mani della piccola Ariana. Quando non ti servono più si possono restituire, e riavere se occorre.",
+ "passi": [
+  {
+   "id": "onore",
+   "testo": "Hai riportato la Runa dell'Onore a Lord Whitsaber, che la custodisce in casa sua.",
+   "condizione": {"tipo": "flag", "npc": 76, "bit": 4},
+   "fonte": "mod/converse/A076_Whitsaber.u6s (L190-L200: GIVE dal portatore, HASOBJ, SETF 4, ADDKARMA 5 la prima volta); src/converse/A076_Whitsaber.u6s:114-118"
+  },
+  {
+   "id": "compassione",
+   "testo": "Hai restituito la Runa della Compassione ad Ariana.",
+   "condizione": {"tipo": "flag", "npc": 13, "bit": 2},
+   "fonte": "mod/converse/A013_Ariana.u6s (L003, L230: GIVE dal portatore, HASOBJ, SETF 2, ADDKARMA 5 la prima volta)"
+  }
+ ]
+}
+]

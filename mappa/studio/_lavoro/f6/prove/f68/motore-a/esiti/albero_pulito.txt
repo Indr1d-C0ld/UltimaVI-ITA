@@ -1,0 +1,19 @@
+== configure
+Creating engines/engines.mk
+Creating engines/detection_table.h
+Creating engines/plugins_table.h
+Creating config.h
+Creating config.mk
+== make (prima passata, patch intermedia: tutto ScummVM)
+      2 backends/imgui/imgui_widgets.cpp: cast from type ‘const char* const*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+      3 backends/imgui/imgui_widgets.cpp: cast from type ‘const char*’ to type ‘void*’ casts away qualifiers [-Wcast-qual]
+      1 common/formats/prodos.cpp: ‘char* strncpy(char*, const char*, size_t)’ specified bound 16 equals destination size [-Wstringop-truncation]
+      1 graphics/macgui/macwindowborder.cpp: ‘offsets.Graphics::BorderOffsets::lowerScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+      1 graphics/macgui/macwindowborder.cpp: ‘offsets.Graphics::BorderOffsets::upperScrollHeight’ may be used uninitialized [-Wmaybe-uninitialized]
+      1 graphics/managed_surface.cpp: ‘Graphics::ManagedSurface& Graphics::ManagedSurface::operator=(const Graphics::ManagedSurface&)’ is deprecated: Use copyFrom() or a move constructor instead [-Wdeprecated-declarations]
+    LINK     scummvm
+rc=0
+== make (seconda passata, patch finale md5 1b290cc5bbdc: i 102 file riapplicati, tutta nuvie ricompilata)
+130
+0
+    LINK     scummvm
