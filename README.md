@@ -1,9 +1,9 @@
 # Ultima VI in italiano
 
 Traduzione italiana completa di **Ultima VI: The False Prophet** (Origin Systems, 1990), che si gioca con una
-ScummVM modificata. Accanto al gioco c'è un **sito di accompagnamento** che segue la partita dal vivo: mappa di
-Britannia con la posizione della compagnia, diario scritto da solo, missioni, traguardi, statistiche e manuale
-tradotto.
+ScummVM modificata. Accanto al gioco c'è un **compagno di viaggio**, un sito che segue la partita dal vivo: mappa di
+Britannia con la posizione della compagnia, diario scritto da solo, missioni, 411 traguardi, album dei personaggi,
+manuale e Compendio tradotti, bestiario, incantesimi e statistiche.
 
 <p align="center">
   <img src="docs/immagini/zingara.png" width="640" alt="La zingara della creazione del personaggio, in italiano">
@@ -34,19 +34,34 @@ tradotto.
 | ![La carta di Britannia, tasto W](docs/immagini/carta.png) | ![Il menu Comodità](docs/immagini/comodita.png) |
 | La carta di Britannia (tasto W) | Le comodità, spegnibili una per una |
 
-## Il sito di accompagnamento
+## Il compagno di viaggio
 
-Un piccolo sito in PHP, da servire in locale, che il **cronista** (`mappa/cronista.py`) aggiorna mentre si
-gioca:
+Accanto al gioco c'è «Britannia, compagno di viaggio»: un sito in PHP da servire in locale. Il **cronista**
+(`mappa/cronista.py`) lo aggiorna mentre si gioca. Tre livelli di spoiler valgono per tutto il sito: «Nessuno»,
+«Prudente» (di serie: i passi da compiere si scoprono uno alla volta) e «Tutto».
 
-- **Mappa** navigabile di tutti i livelli, con la compagnia dal vivo, botteghe, orari dei personaggi e appunti
-  da disegnare;
-- **Diario** della partita, scritto dagli eventi del gioco: dialoghi, oggetti, bivacchi, sotterranei;
-- **Missioni** (38, divise in passi) e **traguardi** (più di 250), con indizi a tre livelli di spoiler;
-- **Statistiche**, **Personaggi**, **Archivio** di schermate e salvataggi, **Quaderno** di appunti;
-- **Manuale** e Compendio tradotti, ricettario degli incantesimi, bestiario e listino delle botteghe.
+| Pagina | Che cosa contiene |
+|---|---|
+| **Mappa** | tutta Britannia, sotterranei compresi, con la compagnia che si muove dal vivo; botteghe, orari dei personaggi, libri e cartelli; appunti e disegni sopra la carta |
+| **Diario di viaggio** | la cronaca della partita, scritta dagli eventi del gioco (dialoghi, oggetti, bivacchi, sotterranei), e 38 missioni divise in passi |
+| **Traguardi** | 411 traguardi in 15 categorie (missioni, viaggi, sotterranei, incontri, virtù, magia, combattimento e bestiario, segreti, sfide…) e le otto rune delle virtù |
+| **Personaggi** | l'album dei 186 abitanti di Britannia, che si svela man mano che li si incontra: per ciascuno agenda, primo incontro, missioni e conversazioni; la scheda di ogni compagno |
+| **Manuale** | sei libri su uno scaffale: il Compendio tradotto pagina per pagina con la scansione dell'originale (e l'inglese a fronte, se si vuole), il manuale d'uso, il bestiario, le domande del Compendio, «La ScummVM italiana» e il listino delle 83 botteghe |
+| **Incantesimi** | il libro di magia, un Cerchio per pagina, con sillabe, reagenti ed effetti; l'elenco completo e i reagenti |
+| **Annali** | statistiche, record e battaglie della partita o di tutta la carriera, e la «Cronaca dell'Avatar» da stampare |
+| **Archivio** | le schermate scattate in gioco (Alt+S) e i salvataggi, con il confronto fra due |
+| **Quaderno** | tutti gli appunti, con tag, ricerca ed esportazione |
 
 ![La Mappa del sito, con la scheda di una taverna](docs/immagini/sito-mappa.png)
+
+| | |
+|---|---|
+| ![La pagina Traguardi](docs/immagini/sito-traguardi.png) | ![L'album dei Personaggi](docs/immagini/sito-personaggi.png) |
+| Traguardi: 411 in 15 categorie | Personaggi: l'album degli abitanti di Britannia |
+| ![Il Compendio tradotto con la scansione](docs/immagini/sito-compendio.png) | ![Il Bestiario](docs/immagini/sito-bestiario.png) |
+| Manuale: il Compendio con la scansione dell'originale | Manuale: il bestiario |
+| ![Il ricettario degli incantesimi](docs/immagini/sito-incantesimi.png) | ![Il diario nel gioco](docs/immagini/diario.png) |
+| Incantesimi: il libro di magia, un Cerchio per pagina | Il diario anche dentro il gioco (tasto J) |
 
 ## Come si prepara
 
