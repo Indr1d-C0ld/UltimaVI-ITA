@@ -42,6 +42,7 @@ Una `msgstr` vuota lascia il testo originale: con i cataloghi vuoti la build
 Giocare:
 
     ./avvia.sh           # il sito su http://127.0.0.1:8090/, il browser e gioca.sh insieme
+    tools/crea_collegamento.sh   # il collegamento ad avvia.sh sul desktop e nel menu (icona in tools/collegamento/)
     ./gioca.sh           # la ScummVM di scummvm-it con lo stato per il sito e il cronista (mappa/LEGGIMI.md)
     scummvm-it/scummvm --extrapath=scummvm-it/dati --themepath=scummvm-it/gui/themes --path=build/ul6 ultima:ultima6
 

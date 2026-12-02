@@ -112,6 +112,13 @@ progetto.
    browser. Le parti si possono anche avviare separatamente: `mappa/servi.sh 8090` per il solo sito, `./gioca.sh` per
    il solo gioco (il cronista scrive il diario anche a sito spento).
 
+6. Se vuoi, crea un collegamento sul desktop e nel menu dei giochi, con la sua icona (l'ankh d'oro col
+   tricolore). Lancia `avvia.sh` in un terminale; `--togli` lo rimuove.
+
+   ```bash
+   tools/crea_collegamento.sh
+   ```
+
 I dettagli sono in [`tools/README.md`](tools/README.md) (traduzione, build, ScummVM) e in
 [`mappa/LEGGIMI.md`](mappa/LEGGIMI.md) (sito e cronista).
 
