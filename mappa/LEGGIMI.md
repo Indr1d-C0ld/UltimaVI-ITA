@@ -40,6 +40,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 
 ## Come gira
 
+    ../avvia.sh          # il sito (servi.sh), il browser e gioca.sh, tutto insieme
     ../gioca.sh          # ScummVM di scummvm-it: stato dal vivo + cronista
 
 - **ScummVM** scrive `vivo.json` ogni secondo (`engines/ultima/nuvie/misc/live_state.cpp`),
@@ -328,9 +329,14 @@ il gruppo esiste e chi lancia ne fa parte.
 Dalla radice del progetto, col server integrato di PHP:
 
     mappa/pubblica.sh                  # prepara sito/
-    mappa/servi.sh                     # il sito su http://127.0.0.1:8080/ (server integrato di PHP; i moduli
+    ./avvia.sh                         # sito su http://127.0.0.1:8090/, browser e gioco insieme; il sito resta
+                                       # acceso dopo il gioco, Ctrl+C lo spegne (U6_PORTA, U6_BROWSER=no)
+
+oppure le parti una per una:
+
+    mappa/servi.sh 8090                # il solo sito (server integrato di PHP, di serie sulla 8080; i moduli
                                        # mbstring, pdo_sqlite e gd che mancano li estrae in scummvm-dipendenze/php/)
-    ./gioca.sh
+    ./gioca.sh                         # il solo gioco col cronista
 
 Senza Apache non c'è la password di `.htaccess`.
 

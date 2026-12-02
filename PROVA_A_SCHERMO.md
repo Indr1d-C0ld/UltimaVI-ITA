@@ -4,8 +4,7 @@ Il gioco, il cronista e il sito sono stati provati su questa macchina solo senza
 lista di ciò che resta da guardare con gli occhi; basta mezz'ora. Per ogni punto che non torna, annota
 che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sito).
 
-    mappa/servi.sh &        # il sito su http://127.0.0.1:8080/
-    ./gioca.sh              # il gioco, col cronista
+    ./avvia.sh              # il sito su http://127.0.0.1:8090/, il browser e il gioco col cronista
 
 ## 1. Avvio e scene
 

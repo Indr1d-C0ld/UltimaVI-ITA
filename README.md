@@ -94,21 +94,23 @@ progetto.
    python3 tools/u6it.py build
    ```
 
-4. Prepara e servi il sito su http://127.0.0.1:8080/:
+4. Prepara il sito (una volta, e di nuovo solo se cambiano i file di `mappa/web/`):
 
    ```bash
    mappa/pubblica.sh
    ```
 
-   ```bash
-   mappa/servi.sh &
-   ```
-
-5. Gioca, con il cronista che aggiorna il sito:
+5. Gioca. Questo comando accende il sito su http://127.0.0.1:8090/, lo apre nel browser e avvia il gioco con il
+   cronista che lo aggiorna:
 
    ```bash
-   ./gioca.sh
+   ./avvia.sh
    ```
+
+   Il sito resta acceso anche dopo che il gioco si chiude, per rileggere il diario: si spegne con Ctrl+C nel
+   terminale. Se la porta è occupata se ne sceglie un'altra (`U6_PORTA=8091 ./avvia.sh`); `U6_BROWSER=no` non apre il
+   browser. Le parti si possono anche avviare separatamente: `mappa/servi.sh 8090` per il solo sito, `./gioca.sh` per
+   il solo gioco (il cronista scrive il diario anche a sito spento).
 
 I dettagli sono in [`tools/README.md`](tools/README.md) (traduzione, build, ScummVM) e in
 [`mappa/LEGGIMI.md`](mappa/LEGGIMI.md) (sito e cronista).
