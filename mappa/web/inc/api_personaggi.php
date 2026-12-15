@@ -214,7 +214,7 @@ try {
         }, $st->fetchAll(PDO::FETCH_ASSOC));
     }
 } catch (PDOException $e) {
-    rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+    guasto_cronaca($e);
 }
 
 // i passi spuntati a mano (come l'azione spunte, solo i passi): la stessa spunta in due partite unite vale una volta

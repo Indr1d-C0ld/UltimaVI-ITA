@@ -48,7 +48,7 @@ italiane dei dialoghi sono in `traduzione/dialoghi.po` (per titoli e descrizioni
 dialogo in gioco: leggi quello (e confrontalo con `src/converse/`, il commento in testa spiega
 la modifica). Oggi: A011 Kenneth, A035 Ephemerides, A056 Andrea, A075 Sandy, A090 Michael,
 A091 Quenton, B004 Arbeth, B037 Taynith, B055 Amanda, B069 Naxatilor.
-Tutti i percorsi sono relativi a `/data/claude/ultima6/`.
+Tutti i percorsi sono relativi alla cartella del progetto.
 
 ## Cosa produrre
 

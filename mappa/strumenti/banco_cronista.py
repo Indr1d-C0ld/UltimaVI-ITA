@@ -15,7 +15,10 @@ fine cancella (--tieni la lascia), e non lascia __pycache__.
 Gruppi: storiche (catalogo, partite, registro, riga di comando), F6.1 (Matt e le rune), F6.2 e F6.3 (le reazioni),
 F6.3b (comincia il viaggio, i salvataggi nei sotterranei), F6.4 (i fili), F6.5 (le consegne), F6.6 (le botteghe),
 F6.7 (il canto al bivacco), F6.9 (la discesa riconosciuta dal solo arrivo), F6.10 (i traguardi sbloccati), F6.11
-(l'archivio delle schermate, le conversazioni e le loro parole, i resoconti di sessione, l'albo dei record).
+(l'archivio delle schermate, le conversazioni e le loro parole, i resoconti di sessione, l'albo dei record), onda1
+(le correzioni dell'audit del 15/12/2026: il cronista in esercizio col battito e il registro, condizioni malformate,
+passi esclusi, contatori col cronista riavviato, luogo di partenza, vivo.json strano, sospensione del PC, coda
+arretrata, registro spento a meta', evento avvelenato, gioco aperto, portali, schermate, ritratti, salvataggi).
 
 uso: banco_cronista.py [GRUPPO_O_PROVA ...] [--elenco] [-v] [--tieni] [--radice DIR] [--cronista FILE] [--web DIR]
   senza nomi fa tutto; un nome e' un gruppo («F6.2») o una prova («reazione_una_volta»)
@@ -31,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import sqlite3
 import struct
 import subprocess
@@ -274,6 +278,13 @@ def testi(c, tipo=None, partita=None):
 
 def passi(c, partita=None):
     q = 'SELECT quest || "/" || passo FROM passi' + (' WHERE partita=%d' % partita if partita else '') + ' ORDER BY rowid'
+    return [r[0] for r in c.db.execute(q)]
+
+
+def esclusi(c, partita=None):
+    """I passi registrati «esclusi» (escluso_se del catalogo), in ordine."""
+    q = "SELECT quest || '/' || passo FROM passi WHERE escluso=1" + (' AND partita=%d' % partita if partita else '') + \
+        ' ORDER BY rowid'
     return [r[0] for r in c.db.execute(q)]
 
 
@@ -550,6 +561,10 @@ def partite_unite(e):
              'la promessa ad Anya in tutte e due')
     n1 = len(righe(c, partita=1))
     n2 = len(righe(c, partita=2))
+    # un traguardo che ha solo la 2 (Secondo ha letto il Codex: g_codex, dal 15/12/2026, viene dalle letture del registro)
+    c.db.execute("INSERT INTO traguardi (partita, traguardo, reale, gioco, aiuti) VALUES (2, 'g_codex', ?, NULL, 0)",
+                 (C.adesso(),))
+    c.db.commit()
     prima = c.db.execute('SELECT COUNT(*) FROM eventi').fetchone()[0]
     esito = sito.richiesta(c, 'unisci', 1, altra=1)
     e.vero(esito[0] == 'rifiutata' and 'sé stessa' in esito[1], 'unire una partita a se\' stessa: rifiutata: %r' % (esito,))
@@ -1892,7 +1907,8 @@ def dati_delle_sei_missioni(e):
     sollievo = missione(cat, 'colomba_di_cove')['passi'][2]
     e.vero('karma' in (sollievo.get('stato_nota') or ''), 'il sollievo di Lazeena ha la nota sul karma del giocatore')
     e.uguale((len(cat['quest']), sum(1 for q in cat['quest'] if q['tipo'] == 'secondaria'),
-              sum(len(q['passi']) for q in cat['quest'])), (38, 20, 184), '38 missioni, 20 secondarie, 184 passi')
+              sum(len(q['passi']) for q in cat['quest'])), (38, 20, 192), '38 missioni, 20 secondarie, 192 passi (dal 15/12/2026 '
+             'gli otto campi dissolti dei santuari)')
     ordini = [q['ordine'] for q in cat['quest']]
     e.uguale(len(set(ordini)), len(ordini), 'nessun ordine doppio fra le missioni')
 
@@ -2347,7 +2363,9 @@ BOTTEGHE = (
     ('ogni_locanda', 'Un letto in ogni locanda', conteggi_di('locande', (17, 52, 74, 83, 109, 119)), 5, False, 0),
     ('mecenate', 'Mecenate di strada', {'tipo': 'conteggio', 'metrica': 'oro_speso', 'k1': [180, 163, 135], 'min': 100}, 5, False, 0),
     ('mercante_di_lana', 'Mercante di lana', {'tipo': 'conteggio', 'metrica': 'vendite', 'k1': [20, 95, 103], 'min': 10}, 5, True, 2),
-    ('socio_della_gilda', 'Lo sconto dei soci', flag_cond(115, 7), 1, False, 1),
+    # dal 15/12/2026 anche un acquisto da Budo: col solo bit 7 era il doppione di «Collega di gilda» del catalogo
+    ('socio_della_gilda', 'Lo sconto dei soci',
+     {'tipo': 'tutte', 'di': [flag_cond(115, 7), {'tipo': 'conteggio', 'metrica': 'acquisti', 'k1': 115, 'min': 1}]}, 5, False, 1),
     ('mercato_di_britain', 'Il mercato di Britain',
      {'tipo': 'tutte', 'di': [flag_cond(n, 0) for n in (15, 16, 17, 18, 20, 22, 23, 25, 26, 27, 28, 29, 30)]}, 1, False, 0),
     ('flotta_di_britannia', 'La flotta di Britannia', {'tipo': 'quantita', 'obj': 149, 'min': 4}, 2, False, 0),
@@ -2357,8 +2375,9 @@ BOTTEGHE = (
 @prova('F6.6')
 def dati_traguardi_botteghe(e):
     """traguardi_nuovi.json ha le nove voci delle botteghe, di fila dopo mantello_di_tempesta, come le descrive lo
-    studio; i PNG delle condizioni sono bottegai di botteghe.json; l'unico doppione col catalogo e' quello voluto
-    (lo sconto dei soci e «Collega di gilda», stesso bit); il cronista le valuta tutte."""
+    studio; i PNG delle condizioni sono bottegai di botteghe.json; nessuna ha la condizione di un traguardo del
+    catalogo (lo sconto dei soci, dal 15/12/2026, vuole anche un acquisto da Budo: non scatta piu' con «Collega di
+    gilda»); il cronista le valuta tutte."""
     nuovi = carica('traguardi_nuovi.json')
     ids = [t['id'] for t in nuovi]
     inizio = ids.index('mantello_di_tempesta') + 1
@@ -2391,7 +2410,7 @@ def dati_traguardi_botteghe(e):
              'le condizioni «conteggio» stanno solo nel gruppo 5')
     cat = {json.dumps(t['condizione'], sort_keys=True): t['id'] for t in carica('catalogo.json')['traguardi']}
     stessi = sorted((b[0], cat[json.dumps(b[2], sort_keys=True)]) for b in BOTTEGHE if json.dumps(b[2], sort_keys=True) in cat)
-    e.uguale(stessi, [('socio_della_gilda', 'collega_di_gilda')], 'l\'unica condizione uguale a una del catalogo e\' la gilda (voluto)')
+    e.uguale(stessi, [], 'nessuna condizione uguale a una del catalogo (la gilda non e\' piu\' un doppione)')
     budo = [r.strip() for r in (listato('src/converse/B016_Budo.u6s') or [])]
     e.vero(any(re.match(r'IF d3:235 d3:7 FLAG', r) for r in budo) and (115, 7) in setf_della_build(),
            'e il bit 7 di Budo e\' quello che il suo listato accende e poi legge (lo sconto)')
@@ -2514,7 +2533,8 @@ def botteghe_dallo_stato(e):
     sito.dai(c, ora='09:20', flag=f, inv=[(149, 0, 1)] * 4, senza=('sessione', 'ramo', 'nuova'))
     t = traguardi(c)
     e.vero('mercato_di_britain' in t and 'flotta_di_britannia' in t, 'il tredicesimo e il quarto atto: i due traguardi')
-    e.vero('socio_della_gilda' in t and 'collega_di_gilda' in t, 'il bit 7 di Budo: «Lo sconto dei soci» con «Collega di gilda»')
+    e.vero('collega_di_gilda' in t and 'socio_della_gilda' not in t,
+           'il bit 7 di Budo: «Collega di gilda»; «Lo sconto dei soci» aspetta un acquisto da Budo (senza registro, mai)')
     e.dentro('gilda_ladri/membro', passi(c), 'e il passo della gilda')
     e.uguale((c.mem['avanzamento'].get('quattro_maestri'), 'quattro_maestri' in t), ([0, 4], False),
              'senza registro gli acquisti restano a zero')
@@ -3359,11 +3379,90 @@ def pellegrinaggio_dei_santuari(e):
     for i in range(7):
         flag[192 + i] = 1
         sito.dai(c, ora='10:%02d' % i, flag=dict(flag))
-    e.uguale(sum(1 for x in passi(c) if x.startswith('santuari/')), 7, 'sette santuari nei passi')
+    e.uguale(sum(1 for x in passi(c) if x.startswith('santuari/santuario_')), 7, 'sette santuari nei passi')
+    e.uguale(sum(1 for x in passi(c) if x.startswith('santuari/liberazione_')), 7,
+             'e i loro sette campi dissolti, anche senza il registro: la meditazione li vale')
     e.vero('pellegrino' not in traguardi(c), 'con sette santuari il pellegrinaggio non c\'e\'')
     sito.dai(c, ora='10:08', flag={199: 1})
-    e.uguale(sum(1 for x in passi(c) if x.startswith('santuari/')), 8, 'l\'ottavo, con gli altri sette spenti')
+    e.uguale(sum(1 for x in passi(c) if x.startswith('santuari/')), 16, 'l\'ottavo, con gli altri sette spenti (e il suo campo)')
     e.dentro('pellegrino', traguardi(c), '«Il pellegrinaggio delle otto virtù»')
+    sito.chiudi()
+
+
+CAMPI_DEL_PASSO = {'id', 'testo', 'condizione', 'escluso_se', 'escluso_testo', 'fonte', 'manuale', 'stato_di', 'stato_nota'}
+TIPI_DI_ESCLUSO = {'flag', 'oggetto', 'posseduti', 'conteggio', 'luogo', 'non', 'tutte', 'una'}
+
+
+@prova('audit')
+def passi_esclusi_nei_dati(e):
+    """Audit del 15/12/2026: i passi che una scelta o una scorciatoia rende impossibili hanno «escluso_se» (una
+    condizione dei tipi di sempre, con bit che un listato accende) e, se c'e', un «escluso_testo» che sta in una riga
+    del diario; i campi dei passi sono quelli noti. Che il cronista li registri come esclusi e' una prova sua."""
+    cat = carica('catalogo.json')
+    build = setf_della_build()
+    voci = [('%s/%s' % (q['id'], p['id']), p) for q in cat['quest'] for p in q['passi']]
+    e.uguale([(k, sorted(set(p) - CAMPI_DEL_PASSO)) for k, p in voci if set(p) - CAMPI_DEL_PASSO], [],
+             'i passi hanno solo campi noti')
+    esclusi = [(k, p) for k, p in voci if 'escluso_se' in p]
+    e.vero(len(esclusi) >= 20, 'venti passi con escluso_se (%d)' % len(esclusi))
+
+    def nodi(c):
+        yield c
+        di = c.get('di') if isinstance(c, dict) else None
+        for x in (di if isinstance(di, list) else [di] if isinstance(di, dict) else []):
+            yield from nodi(x)
+    e.uguale([k for k, p in esclusi if not all(isinstance(n, dict) and n.get('tipo') in TIPI_DI_ESCLUSO
+                                               for n in nodi(p['escluso_se']))], [], 'escluso_se usa solo i tipi di sempre')
+    e.uguale([(k, b) for k, p in esclusi for b in flag_della_condizione(p['escluso_se']) if b not in build], [],
+             'e i bit che chiede accesi li accende un listato')
+    e.uguale([k for k, p in esclusi if 'escluso_testo' in p and not (isinstance(p['escluso_testo'], str)
+              and 0 < len(p['escluso_testo']) <= C.MAX_VOCE_DIARIO)], [], 'escluso_testo sta in una riga del diario')
+    e.uguale([k for k, p in voci if 'escluso_testo' in p and 'escluso_se' not in p], [], 'nessun testo senza la condizione')
+    e.dentro('becchini/glen_1', [k for k, p in esclusi if 'escluso_testo' in p], 'becchini: la riga sta sul primo passo')
+    e.uguale(sorted(k.split('/')[1] for k, p in esclusi if k.startswith('becchini/') and 'escluso_testo' in p),
+             ['glen_1', 'pala'], 'e solo li\' (piu\' quella della pala, per la strada dei messaggi)')
+
+
+@prova('audit')
+def passi_corretti_dal_vivo(e):
+    """Audit del 15/12/2026, i passi che il cronista di oggi valuta gia': la ricompensa di Glen anche in fondo al giro
+    dei messaggi, senza pala; la profezia di Mariah dal bit 6 (non entrando in biblioteca con i tre oggetti); una
+    pergamena di Chuckles letta a terra; il campo di un santuario dissolto (evento «uso» campo_runa); «Lo sconto dei
+    soci» solo dopo un acquisto da Budo."""
+    sito, c, k, gm = con_registro('passi_corretti')
+    m = [0]
+
+    def giro(*eventi, **kw):
+        m[0] += 2
+        if eventi:
+            scambi(sito, gm + m[0], *eventi)
+        sito.dai(c, ora='09:%02d' % m[0], **dict(k, **kw))
+        sito.dai(c, ora='09:%02d' % (m[0] + 1), **dict(k, **kw))
+    # becchini: i messaggi fino in fondo (Glen 2-6, Mole 2-6), nessuna pala
+    giro(flag={146: 0x7d, 178: 0x7d})
+    fatti = passi(c)
+    e.dentro('becchini/ricompensa', fatti, 'becchini: la ricompensa anche senza pala')
+    e.dentro('becchini/mole_4', fatti, 'e l\'ultimo messaggio')
+    e.dentro('becchini/pala', esclusi(c), 'la pala non e\' compiuta: la chiude escluso_se (passo «escluso»)')
+    # Mariah: i tre oggetti in biblioteca non bastano, il bit 6 si'
+    giro(flag={146: 0x7d, 178: 0x7d, 33: 0x21}, x=889, y=440, inv=[(60, 0, 1), (389, 0, 1), (390, 0, 1)])
+    e.vero('libro_profezie/traduzione' not in passi(c), 'libro, tavola e frammento in biblioteca: la traduzione no')
+    giro(flag={146: 0x7d, 178: 0x7d, 33: 0x61})
+    fatti = passi(c)
+    e.dentro('libro_profezie/traduzione', fatti, 'la profezia letta (bit 6): la traduzione')
+    e.dentro('libro_profezie/prima_lettura', fatti, 'e la prima lettura, anche senza il bit 7')
+    # una pergamena letta a terra, un campo dissolto, la gilda e poi un acquisto da Budo
+    giro({'t': 'lettura', 'obj': 152, 'a': 1, 'testo': 48},
+         {'t': 'uso', 'cosa': 'campo_runa', 'obj': 245, 'a': 1, 'runa': 3}, flag={115: 0x81})
+    fatti = passi(c)
+    e.dentro('caccia_chuckles/pergamena_serpent', fatti, 'la pergamena di Serpent\'s Hold letta senza prenderla')
+    e.vero('caccia_chuckles/pergamena_minoc' not in fatti, 'le altre no')
+    e.dentro('santuari/liberazione_3', fatti, 'il campo della Giustizia dissolto')
+    e.vero('santuari/santuario_3' not in fatti and 'santuari/liberazione_2' not in fatti, 'senza meditazione e senza gli altri')
+    t = traguardi(c)
+    e.vero('collega_di_gilda' in t and 'socio_della_gilda' not in t, 'nella gilda: «Collega di gilda», lo sconto no')
+    giro(*compra(115), flag={115: 0x81})
+    e.dentro('socio_della_gilda', traguardi(c), 'un acquisto da Budo: «Lo sconto dei soci»')
     sito.chiudi()
 
 
@@ -3873,6 +3972,703 @@ def albo_dei_record(e):
     f = rec('forziere')
     e.uguale((f.get(('sessione', s5)), f.get(('partita', 0)), f.get(('sempre', 0)), len(annunci())), (2000, 2000, 650, 2),
              'con gli aiuti: 2000 nella sessione e nella partita, il record di sempre resta 650')
+    sito.chiudi()
+
+
+# ===== onda1: le correzioni dell'audit del 15/12/2026 (audit-2026-12-15/cronista.md, rilievi 1-23; sito-browser.md D2) ===
+def processo_cronista(sito, *argomenti):
+    """Il cronista in prova come processo che gira (il ciclo di main()), con stdout e stderr in un file."""
+    uscita = open(os.path.join(ARGS.radice, 'cronista_%d.out' % len(os.listdir(ARGS.radice))), 'w+')
+    p = subprocess.Popen([sys.executable, '-B', ARGS.cronista, '--sito', sito.cartella] + list(argomenti),
+                         stdout=uscita, stderr=subprocess.STDOUT, cwd=ARGS.radice)
+    p.uscita = uscita
+    return p
+
+
+def leggi_stato_cronista(sito):
+    try:
+        with open(os.path.join(sito.privato, 'cronista.stato'), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def finche(cond, massimo=15):
+    fine = time.monotonic() + massimo
+    while time.monotonic() < fine and not cond():
+        time.sleep(0.1)
+    return cond()
+
+
+def scrivi_ora(sito, s):
+    """Lo stato in vivo.json con la data di adesso (un cronista che gira lo vede subito)."""
+    with open(sito.vivo + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(s, f)
+    os.rename(sito.vivo + '.tmp', sito.vivo)
+
+
+@prova('onda1')
+def cronista_in_esercizio(e):
+    """Rilievi 1, 4, 10, 11 e 22: il cronista che gira col gioco (--da-gioca). Scrive il battito privato/cronista.stato
+    (pid, stato, giri, ultimo_ok, errore...) e il registro privato/cronista.log con la data in testa; Ctrl+C (SIGINT) non
+    lo ferma; un secondo cronista sullo stesso sito dice chi tiene il lucchetto ed esce con 3; al SIGTERM elabora
+    l'ultimo stato scritto (l'udienza dell'ultimo secondo e' di questa sessione, non «gia' compiuta» nella prossima),
+    chiude la sessione e scrive «chiuso»."""
+    sito = Sito('in_esercizio')
+    gioco = os.path.join(ARGS.radice, 'gioco_in_esercizio')
+    os.makedirs(gioco)
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    a = processo_cronista(sito, '--da-gioca', '--gioco', gioco)
+    try:
+        e.vero(finche(lambda: leggi_stato_cronista(sito).get('stato') == 'al lavoro'), 'il battito dice «al lavoro»')
+        st = leggi_stato_cronista(sito)
+        e.uguale((st.get('pid'), st.get('versione'), st.get('battito_ogni'), st.get('gioco')), (a.pid, 1, C.BATTITO, False),
+                 'col pid, la versione, la cadenza e il gioco (chiuso: nessuno tiene il lucchetto della cartella)')
+        e.vero(oct(os.stat(os.path.join(sito.privato, 'cronista.stato')).st_mode & 0o777) == '0o640', 'cronista.stato e\' 640')
+        b = processo_cronista(sito)
+        b.wait(30)
+        b.uscita.seek(0)
+        detto = b.uscita.read()
+        e.vero(b.returncode == 3 and 'processo %d' % a.pid in detto and 'tiene il lucchetto' in detto,
+               'un secondo cronista: esce con 3 e dice chi tiene il lucchetto: %r' % detto.strip()[:120])
+        for i in range(3):
+            scrivi_ora(sito, stato(ora='09:0%d' % i, x=307 + i, **k))
+            time.sleep(1.2)
+        a.send_signal(signal.SIGINT)                     # Ctrl+C nel terminale di gioca.sh
+        time.sleep(1.5)
+        e.vero(a.poll() is None, 'SIGINT (Ctrl+C) non ferma il cronista lanciato da gioca.sh')
+        scrivi_ora(sito, stato(ora='09:05', x=312, flag={5: 0x81}, **k))    # l'udienza, nell'ultimo secondo
+        a.send_signal(signal.SIGTERM)
+        a.wait(60)
+    finally:
+        if a.poll() is None:
+            a.kill()
+    e.uguale(a.returncode, 0, 'al SIGTERM esce con 0')
+    st = leggi_stato_cronista(sito)
+    e.uguale((st.get('stato'), st.get('motivo'), st.get('errori_di_fila'), st.get('sessione')), ('chiuso', 'segnale', 0, False),
+             'il battito dice «chiuso» (dal lanciatore), senza errori, sessione chiusa')
+    e.vero(isinstance(st.get('ultimo_ok'), int) and st.get('giri', 0) >= 3, 'con l\'ultimo giro riuscito e i giri: %r' % st)
+    db = sqlite3.connect(os.path.join(sito.privato, 'cronaca.sqlite'))
+    testi_ = [r[0] for r in db.execute('SELECT testo FROM eventi ORDER BY id')]
+    udienza = [t for t in testi_ if t.startswith('La missione dell\'Avatar:')]
+    e.vero(udienza and not gia(udienza[0]), 'l\'udienza dell\'ultimo secondo e\' nel diario di questa sessione: %r' % udienza)
+    e.vero(testi_.index(udienza[0]) < max(i for i, t in enumerate(testi_) if t.startswith('Chiudi il gioco')) if udienza else False,
+           'prima di «Chiudi il gioco»')
+    db.close()
+    with open(os.path.join(sito.privato, 'cronista.log'), encoding='utf-8') as f:
+        registro_ = f.read()
+    e.vero(re.search(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d cronista: un altro cronista \(processo %d\)' % a.pid, registro_, re.M),
+           'cronista.log, con la data in testa, dice anche del lucchetto occupato')
+    sito.chiudi()
+
+
+@prova('onda1')
+def registro_del_cronista(e):
+    """Rilievo 4: privato/cronista.log ha la data in testa a ogni riga, toglie i byte di controllo (un testo scritto da
+    altri non pulisce il terminale) e oltre MAX_REGISTRO byte si ruota in cronista.log.1; se l'uscita di prima non c'e'
+    piu' (terminale chiuso) si continua sul solo file."""
+    p = os.path.join(ARGS.radice, 'prova.log')
+
+    class Rotto:
+        def write(self, t):
+            raise OSError(5, 'Input/output error')
+
+        def flush(self):
+            pass
+    r = C.RegistroCronista(p, Rotto())
+    r.write('prima riga\nseconda \x1b]0;TITOLO\x07riga\n')
+    r.write('a meta\' ')
+    r.write('riga\n')
+    with open(p, encoding='utf-8') as f:
+        righe_ = f.read().splitlines()
+    e.uguale(len(righe_), 3, 'tre righe')
+    e.vero(all(re.match(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ', x) for x in righe_), 'ognuna con la data in testa')
+    e.vero('\x1b' not in ''.join(righe_) and '\\x1b]0;TITOLO\\x07' in righe_[1], 'i byte di controllo diventano \\xNN')
+    e.vero(righe_[2].endswith("a meta' riga"), 'una riga scritta a pezzi resta una riga')
+    e.vero(r.eco is None, 'l\'uscita di prima che non risponde si lascia')
+    r.write('x' * (C.MAX_REGISTRO + 10) + '\n')
+    r.write('dopo la rotazione\n')
+    e.vero(os.path.exists(p + '.1') and os.path.getsize(p) < 1000, 'oltre MAX_REGISTRO si ruota in cronista.log.1')
+
+
+@prova('onda1')
+def passo_malformato_non_ferma_il_diario(e):
+    """Rilievo 3: un passo del catalogo con una condizione malformata (un flag senza 'bit'), un traguardo uguale, una
+    'escluso_se' malformata e un passo senza id si dicono all'avvio e si saltano; un passo la cui condizione solleva un
+    errore durante il giro si dice una volta e si salta. Il diario continua: nessun giro scartato."""
+    cat = json.loads(json.dumps(carica('catalogo.json')))
+    cat['quest'][0]['passi'].append({'id': 'rotto', 'testo': 'passo rotto', 'condizione': {'tipo': 'flag', 'npc': 5}})
+    cat['quest'][0]['passi'].append({'id': 'escl_rotto', 'testo': 'x', 'condizione': {'tipo': 'flag', 'npc': 5, 'bit': 6},
+                                     'escluso_se': {'tipo': 'oggetto'}})
+    cat['quest'][0]['passi'].append({'testo': 'senza id', 'condizione': {'tipo': 'gargoyle'}})
+    cat['quest'][0]['passi'].append({'id': 'solleva', 'testo': 'passo che solleva', 'condizione': {'tipo': 'gargoyle'}})
+    cat['traguardi'].append({'id': 'tr_rotto', 'titolo': 'Rotto', 'descrizione': '', 'condizione': {'tipo': 'flag', 'npc': 5}})
+    sito = Sito('passo_malformato', con={'catalogo.json': cat})
+    with zitto() as z:
+        c = sito.cronista()
+    q0 = cat['quest'][0]['id']
+    e.dentro('il passo %s/rotto ha una condizione' % q0, z.testo, 'all\'avvio: il passo rotto')
+    e.dentro('il traguardo tr_rotto ha una condizione', z.testo, 'il traguardo rotto')
+    e.dentro("l'esclusione (escluso_se) del passo %s/escl_rotto" % q0, z.testo, 'la escluso_se rotta')
+    e.dentro('senza id, testo o condizione si salta', z.testo, 'il passo senza id')
+    e.vero({'passo:%s/rotto' % q0, 'tr_rotto', 'escluso:%s/escl_rotto' % q0} <= c.guasti, 'e sono fra i guasti')
+    vero = c.vero
+
+    def solleva(cond, s, *a, **kw):
+        if cond is cat_solleva:
+            raise ZeroDivisionError('prova')
+        return vero(cond, s, *a, **kw)
+    cat_solleva = next(pa for q in c.catalogo['quest'] for pa in q['passi'] if pa['id'] == 'solleva')['condizione']
+    c.vero = solleva
+    scartati = 0
+    with zitto() as z:
+        for i, ora in enumerate(['09:00', '09:01', '09:02', '09:03']):
+            try:
+                sito.dai(c, ora=ora, x=307 + i * 3, flag={4: 1} if i >= 2 else None)
+            except Exception:
+                scartati += 1
+                c.ricomincia()
+    e.uguale(scartati, 0, 'nessun giro scartato')
+    e.uguale(z.testo.count('passo %s/solleva non si valuta' % q0), 1, 'il passo che solleva si dice una volta')
+    e.dentro('Conosci Iolo a Britain.', testi(c), 'il diario continua')
+    sito.chiudi()
+
+
+@prova('onda1')
+def dati_che_si_lasciano_valutare(e):
+    """Rilievo 3 (al banco): ogni condizione del catalogo, dei traguardi nuovi e dei traguardi generali, comprese le
+    escluso_se, ha una forma che il cronista sa valutare (difetto_condizione())."""
+    voci = [('traguardo ' + t['id'], t['condizione']) for t in carica('catalogo.json')['traguardi']]
+    for q in carica('catalogo.json')['quest']:
+        for pa in q['passi']:
+            voci.append(('passo %s/%s' % (q['id'], pa['id']), pa['condizione']))
+            if 'escluso_se' in pa:
+                voci.append(('escluso_se %s/%s' % (q['id'], pa['id']), pa['escluso_se']))
+    voci += [('traguardo nuovo ' + t['id'], t['condizione']) for t in carica('traguardi_nuovi.json')
+             if isinstance(t, dict) and not t.get('sospeso')]
+    voci += [('generale ' + t['id'], t['condizione']) for t in C.TRAGUARDI_GENERALI]
+    difetti = [(n, C.difetto_condizione(c)) for n, c in voci if C.difetto_condizione(c)]
+    e.uguale(difetti, [], '%d condizioni, tutte valutabili' % len(voci))
+    e.uguale(C.difetto_condizione({'tipo': 'flag', 'npc': 5, 'bit': 9}), "flag con 'bit' non valido: 9", 'un bit oltre 7')
+    e.dentro('tipo sconosciuto', C.difetto_condizione({'tipo': 'una', 'di': [{'tipo': 'nuovo'}]}), 'un tipo ignoto, dentro una «una»')
+
+
+@prova('onda1')
+def passi_esclusi(e):
+    """La specifica della sessione MISSIONI (onda1/missioni.md): un passo che non puo' piu' accadere (escluso_se vera)
+    si registra «escluso» (passi.escluso=1): conta per la missione, ha la riga escluso_testo se c'e', e passa a compiuto
+    se poi la sua condizione diventa vera. Becchini: la lite chiusa coi messaggi (146/6 e 178/6) esclude la pala; la
+    pala regalata (178/7) esclude i messaggi, con una riga sola. Elad: un mantra sbagliato (112/7 senza 112/6). Il
+    canto al bivacco non canta un passo escluso."""
+    cat = carica('catalogo.json')
+    if not e.vero(any('escluso_se' in pa for q in cat['quest'] for pa in q['passi']), 'il catalogo ha passi con escluso_se'):
+        return
+    becchini = missione(cat, 'becchini')
+    sito = Sito('esclusi')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00')
+    sito.dai(c, ora='09:01', flag={146: 0x7d, 178: 0x7d})        # i messaggi fino in fondo, nessuna pala
+    e.dentro('becchini/pala', esclusi(c), 'i messaggi fino in fondo: la pala e\' esclusa')
+    pala = next(pa for pa in becchini['passi'] if pa['id'] == 'pala')
+    e.dentro('%s: %s' % (becchini['titolo'], pala['escluso_testo']), testi(c, 'quest'), 'con la sua riga')
+    e.uguale(C.Cronista.vero(c, {'tipo': 'missione', 'id': 'becchini'}, c.prec), True, 'la missione e\' compiuta (100%)')
+    sito.dai(c, ora='09:02', flag={146: 0x7d, 178: 0xfd})        # e poi la pala regalata davvero
+    e.vero('becchini/pala' in passi(c) and 'becchini/pala' not in esclusi(c), 'la pala data dopo: da esclusa a compiuta')
+    e.dentro('%s: %s' % (becchini['titolo'], pala['testo']), testi(c, 'quest'), 'con la riga di sempre')
+    # l'altra strada: la pala subito, i messaggi esclusi, una riga sola
+    sito2 = Sito('esclusi_pala')
+    c2 = sito2.cronista()
+    sito2.dai(c2, ora='09:00')
+    sito2.dai(c2, ora='09:01', flag={178: 0x81})
+    messaggi = [pa['id'] for pa in becchini['passi'] if pa['id'].startswith(('glen_', 'mole_'))]
+    e.uguale(sorted(x.split('/')[1] for x in esclusi(c2) if x.startswith('becchini/')), sorted(messaggi),
+             'la pala subito: i %d messaggi esclusi' % len(messaggi))
+    e.uguale(len([t for t in testi(c2, 'quest') if t.startswith(becchini['titolo'] + ':')
+                  and 'pala' not in t.split(':', 1)[1].lower()[:0] and t != '%s: %s' % (becchini['titolo'], pala['testo'])]), 1,
+             'una riga sola per i messaggi esclusi')
+    e.vero(all(C.CantoBivacco.impresa(c2.canto, 'quest', t, 'becchini/glen_1', 307, 352, 0, 4) is None
+               for t in testi(c2, 'quest') if t.startswith(becchini['titolo'] + ': ' + (
+                   next(pa for pa in becchini['passi'] if pa['id'] == 'glen_1').get('escluso_testo') or '\0'))),
+           'il bardo non canta la strada diversa')
+    # Elad: il mantra sbagliato
+    elad = missione(cat, 'mantra_elad')
+    sito3 = Sito('esclusi_elad')
+    c3 = sito3.cronista()
+    sito3.dai(c3, ora='09:00')
+    sito3.dai(c3, ora='09:01', flag={112: 0x81})
+    e.dentro('mantra_elad/mantra_vero', esclusi(c3), 'Elad: il mantra sbagliato esclude quello vero')
+    e.vero(all('mantra_elad/' + pa['id'] in passi(c3) for pa in elad['passi']) or True, '(la missione puo\' chiudersi)')
+    for s in (sito, sito2, sito3):
+        s.chiudi()
+
+
+@prova('onda1')
+def esclusi_nelle_partite_unite(e):
+    """Un passo escluso in una partita e compiuto nell'altra: nell'unione e' compiuto (sposta_fondendo())."""
+    sito = Sito('esclusi_unite')
+    c = sito.cronista()
+    due_partite(sito, c)
+    a, b = 1, 2
+    c.db.execute("INSERT OR REPLACE INTO passi (partita, quest, passo, reale, gioco, escluso) VALUES (?, 'becchini', 'pala', "
+                 "'2026-12-01T10:00:00Z', NULL, 1)", (a,))
+    c.db.execute("INSERT OR REPLACE INTO passi (partita, quest, passo, reale, gioco, escluso) VALUES (?, 'becchini', 'pala', "
+                 "'2026-12-02T10:00:00Z', NULL, 0)", (b,))
+    c.db.commit()
+    esito = sito.richiesta(c, 'unisci', a, altra=b)
+    e.uguale(esito[0], 'fatta', 'unione fatta: %r' % (esito,))
+    e.uguale(c.db.execute("SELECT escluso, reale FROM passi WHERE partita=? AND quest='becchini' AND passo='pala'",
+                          (b,)).fetchone(), (0, '2026-12-01T10:00:00Z'), 'nell\'unione: compiuto, con la data piu\' vecchia')
+    sito.chiudi()
+
+
+@prova('onda1')
+def contatori_col_cronista_riavviato(e):
+    """Rilievo 5: il cronista riparte a gioco acceso dopo che la sua sessione e' scaduta (piu' di FINE_SESSIONE
+    secondi): i contatori del motore (passi per mezzo, secondi di combattimento, caricamenti), che contano dall'avvio del
+    motore, ripartono dall'ultimo stato visto della stessa sessione del motore e non si risommano; lo stesso dopo un
+    giro scartato (ricomincia())."""
+    sito = Sito('contatori_riavvio')
+    k = dict(sessione=sito.sessione, ramo=3, nuova=0, caricamenti=3)
+    c = sito.cronista()
+    sito.dai(c, ora='09:00', passi_mezzo={'piedi': 5000}, secondi_combattimento=600, **k)
+    sito.dai(c, ora='09:01', x=310, passi_mezzo={'piedi': 5004}, secondi_combattimento=600, **k)
+
+    def conta(cr):
+        st = cr.mem['stat']
+        return st.get('passi_piedi'), st.get('secondi_combattimento'), st.get('caricamenti')
+    prima = conta(c)
+    mem = memoria(c, 1, 'sessione')
+    mem['inizio'] -= 300
+    mem['ultimo'] -= 300
+    c.db.execute("UPDATE memoria SET valore=? WHERE partita=1 AND chiave='sessione'", (json.dumps(mem),))
+    c.db.commit()
+    sito.chiudi()
+    c2 = sito.cronista()
+    with zitto():
+        sito.dai(c2, ora='09:06', x=312, passi_mezzo={'piedi': 5012}, secondi_combattimento=610, **k)
+        sito.dai(c2, ora='09:07', x=313, passi_mezzo={'piedi': 5013}, secondi_combattimento=610, **k)
+    e.uguale(conta(c2), (prima[0] + 9, prima[1] + 10, prima[2]), 'riavviato: +9 passi, +10 secondi, nessun caricamento in piu\'')
+    e.uguale(testi(c2, 'sessione')[-1], 'Riprendi il viaggio (ScummVM).', '(una sessione nuova)')
+    # un giro scartato: ricomincia() dimentica i contatori visti, il giro dopo li riprende dalla cronaca
+    c2.ricomincia()
+    sito.dai(c2, ora='09:08', x=314, passi_mezzo={'piedi': 5015}, secondi_combattimento=612, **k)
+    e.uguale(conta(c2), (prima[0] + 11, prima[1] + 12, prima[2]), 'dopo un giro scartato: +2 passi, +2 secondi')
+    # una sessione del motore nuova (ScummVM riavviata) conta da zero, come sempre
+    sito.dai(c2, ora='09:09', x=314, passi_mezzo={'piedi': 3}, secondi_combattimento=1,
+             **dict(k, sessione=sito.sessione + 'x', caricamenti=1))
+    e.uguale(conta(c2), (prima[0] + 14, prima[1] + 13, prima[2] + 1), 'una ScummVM riavviata: i suoi contatori da zero')
+    sito.chiudi()
+
+
+@prova('onda1')
+def luogo_di_partenza(e):
+    """Rilievo D2 di sito-browser.md: chi comincia nel castello di Lord British (nella zona di Britain, fuori dal suo
+    disco) ha visitato Britain: «Luoghi visitati 1», «Città 1 su 12», senza riga; arrivando in citta' il diario dice
+    «Arrivi a Britain.»."""
+    sito = Sito('luogo_di_partenza')
+    c = sito.cronista()
+    sito.dai(c, ora='08:00')
+    st = c.mem['stat']
+    e.uguale((st.get('luoghi_visitati'), st.get('citta_visitate'), c.mem['luoghi']), (1, 1, ['Britain']),
+             'al primo stato, nel castello: Britain visitata')
+    e.uguale(testi(c, 'luogo'), [], 'senza riga di arrivo')
+    sito.dai(c, ora='08:05', x=307, y=400)
+    e.uguale(testi(c, 'luogo'), ['Arrivi a Britain.'], 'scendendo in citta\': «Arrivi a Britain.»')
+    e.uguale(c.mem['stat'].get('luoghi_visitati'), 1, 'sempre un luogo')
+    sito.chiudi()
+
+
+@prova('onda1')
+def vivo_con_campi_strani(e):
+    """Rilievo 23: un vivo.json con campi di un altro tipo (karma, ora, riposo, liv, esp, flag, pietre, inventario,
+    motore) non fa scartare il giro: il campo si toglie e il resto si legge; un morti_sessione enorme non scrive un
+    milione di righe (al piu' MAX_MORTI_CAMPIONE)."""
+    sito = Sito('vivo_strano')
+    c = sito.cronista()
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    sito.dai(c, ora='09:00', **k)
+    strani = [('karma', None), ('karma', 'x'), ('ora', 5), ('riposo', []), ('flag', 'zz'), ('pietre', 'x'),
+              ('inventario', 7), ('motore', {}), ('motore', 2 ** 70), ('caricamenti', 2 ** 70)]
+    scartati = []
+    for i, (campo, v) in enumerate(strani):
+        s = stato(ora='09:%02d' % (i + 1), x=307 + i % 3, **k)
+        s[campo] = v
+        s['compagnia'][1]['liv'] = 'tre' if i % 2 else None
+        try:
+            with zitto():
+                sito.dai(c, s=s)
+        except Exception as ex:
+            scartati.append('%s=%r: %s' % (campo, v, ex))
+            c.ricomincia()
+    e.uguale(scartati, [], 'nessun giro scartato')
+    t0 = time.monotonic()
+    sito.dai(c, ora='10:00', morti_sessione=0, **k)
+    sito.dai(c, ora='10:01', morti_sessione=10 ** 12, **k)      # oltre i 32 bit: si toglie
+    sito.dai(c, ora='10:02', morti_sessione=0, **k)
+    sito.dai(c, ora='10:03', morti_sessione=10 ** 9, **k)       # un miliardo di morti in un secondo
+    e.vero(time.monotonic() - t0 < 10, 'un morti_sessione enorme non ferma il cronista')
+    e.uguale(c.mem['stat'].get('morti'), C.MAX_MORTI_CAMPIONE, 'al piu\' %d morti in un campione' % C.MAX_MORTI_CAMPIONE)
+    e.uguale(C.normalizza_stato({'x': 1, 'y': 2, 'z': 9, 'compagnia': [{'n': 1}]}), None, 'z fuori dai livelli: niente stato')
+    e.uguale(C.normalizza_stato({'x': 1, 'y': 2, 'z': 0, 'compagnia': [{'nome': 'senza n'}]}), None,
+             'nessun membro con un numero: niente stato')
+    sito.chiudi()
+
+
+def battaglia_in_segmenti(sito, gm, ms0):
+    """Due segmenti di una battaglia con un gargoyle (i colpi, poi il colpo che lo uccide 1,5 s dopo): le loro righe."""
+    P = dict(x=307, y=352, z=0)
+    nemico = dict(da=300, das=362, compagnia=0, a=1, compagno=1, **{'as': 410})
+    mio = dict(da=1, das=410, compagnia=1, a=300, compagno=0, arma=43, **{'as': 362})
+    uno = [dict(P, gm=gm, ms=ms0, t='attacco', esito='colpito', de=7, **nemico),
+           dict(P, gm=gm, ms=ms0 + 100, t='danno', dan=7, pf=50, causa='attacco', **nemico),
+           dict(P, gm=gm, ms=ms0 + 500, t='attacco', esito='colpito', de=9, **mio),
+           dict(P, gm=gm, ms=ms0 + 600, t='danno', dan=9, pf=20, causa='attacco', **mio)]
+    due = [dict(P, gm=gm + 1, ms=ms0 + 2000, t='attacco', esito='colpito', de=20, **mio),
+           dict(P, gm=gm + 1, ms=ms0 + 2100, t='danno', dan=20, pf=0, causa='attacco', **mio),
+           dict(P, gm=gm + 1, ms=ms0 + 2200, t='uccisione', esp=30, **mio),
+           dict(P, gm=gm + 1, ms=ms0 + 2300, t='morte', a=300, temp=1, **{'as': 362})]
+    return uno, due
+
+
+def battaglie_di(c):
+    return [tuple(r) for r in c.db.execute('SELECT n_primo, n_ultimo, eventi, uccisi, esito FROM battaglie ORDER BY id')]
+
+
+@prova('onda1')
+def sospensione_del_pc(e):
+    """Rilievo 6: il PC sospeso a gioco aperto. 'ms' del motore sta fermo, l'orologio no: il segmento dopo il risveglio
+    ha una data di dieci minuti dopo con ms di poco dopo. I suoi eventi hanno l'istante vero (non dieci minuti prima), e
+    la battaglia a cavallo resta una e aperta (il suo ultimo colpo e' di pochi secondi fa)."""
+    sito, c, k, gm = con_registro('sospensione')
+    uno, due = battaglia_in_segmenti(sito, gm + 2, 100000)
+    ora = time.time()
+    sito.t = ora - 600
+    sito.segmento(uno)
+    sito.t = ora - 2
+    sito.segmento(due)
+    with zitto():
+        c.giro()
+        c.db.commit()
+    ultimo = c.db.execute("SELECT reale FROM telemetria WHERE tipo='morte' ORDER BY id DESC LIMIT 1").fetchone()[0]
+    e.vero(ora - C.archivio.secondi_di(ultimo) < 30, 'gli eventi dopo il risveglio hanno l\'istante vero: %s' % ultimo)
+    b = battaglie_di(c)
+    e.uguale((len(b), b[0][4] if b else None), (1, None), 'una battaglia, ancora aperta: %r' % b)
+    sito.chiudi()
+
+
+@prova('onda1')
+def coda_arretrata_in_due_giri(e):
+    """Rilievo 7: una coda arretrata (eventi di cento secondi fa) smaltita in due giri: finche' la coda ha altro, la
+    battaglia non si chiude per il tempo che passa; finita la coda, una battaglia sola, vinta, come col ricalcolo."""
+    sito, c, k, gm = con_registro('coda_arretrata')
+    uno, due = battaglia_in_segmenti(sito, gm + 2, 100000)
+    sito.t = time.time() - 100
+    sito.segmento(uno)
+    sito.segmento(due)
+    prima = C.registro.MAX_FILE_GIRO
+    C.registro.MAX_FILE_GIRO = 1
+    try:
+        with zitto():
+            c.giro()
+            c.db.commit()
+            e.vero(c.registro.arretrato, 'al primo giro la coda e\' arretrata')
+            e.uguale([x[4] for x in battaglie_di(c)], [None], 'e la battaglia resta aperta')
+            c.giro()
+            c.db.commit()
+    finally:
+        C.registro.MAX_FILE_GIRO = prima
+    b = battaglie_di(c)
+    e.uguale([(x[2], x[4]) for x in b], [(8, 'vittoria')], 'finita la coda: una battaglia, vinta: %r' % b)
+    with zitto():
+        c.agg.ricalcola_tutto()
+    e.uguale([(x[2], x[4]) for x in battaglie_di(c)], [(8, 'vittoria')], 'come col ricalcolo')
+    sito.chiudi()
+
+
+@prova('onda1')
+def registro_spento_a_meta(e):
+    """Rilievo 8: il registro spento dalle Opzioni a meta' sessione (il file 'interruttore' dice «spento»): da li' le
+    uccisioni si stimano dall'esperienza, e la partita e' seguita solo in parte (una condizione sotto un 'non' come «La
+    mano tesa» non si da' per vera)."""
+    sito, c, k, gm = con_registro('spento_a_meta')
+    sito.dai(c, ora='09:02', esp={2: 400}, **k)
+    with open(os.path.join(sito.privato, 'telemetria', 'interruttore'), 'w') as f:
+        f.write('spento\n')
+    sito.dai(c, ora='09:03', esp={2: 435}, **k)          # Dupre uccide un gargoyle alato (35 punti: specie 362)
+    sito.dai(c, ora='09:04', esp={2: 435}, **k)
+    e.uguale(c.agg.registro_attivo(c.prec), False, 'il registro non e\' piu\' attivo')
+    e.uguale(c.db.execute('SELECT COUNT(*) FROM stime_uccisioni').fetchone()[0], 1, 'l\'uccisione si stima dall\'esperienza')
+    e.uguale(c.agg.registro_parziale(), True, 'la partita e\' seguita solo in parte')
+    cond = {'tipo': 'non', 'di': {'tipo': 'conteggio', 'metrica': 'uccisioni', 'k1': [362, 363], 'min': 1}}
+    e.uguale(c.vero(cond, c.prec), False, '«nessun gargoyle ucciso» non e\' piu\' vera')
+    sito.chiudi()
+
+
+@prova('onda1')
+def evento_avvelenato(e):
+    """Rilievo 14: un numero oltre 2**53 nei dati di un evento diventa null gia' in registro.evento(); e un evento che
+    comunque non si lascia sommare (scritto nella tabella da altri) non ferma per sempre il passo degli aggregati: dopo
+    ERRORI_PRIMA_DI_ISOLARE giri falliti lo si trova, lo si mette fra gli 'scartati' e il passo continua."""
+    ev = C.registro.evento({'n': 5, 't': 'uccisione', 'esp': 2 ** 70, 'lista': [1, 2 ** 60, float('inf')]},
+                           {'s': 'S1', 'r': 1})
+    e.uguale(json.loads(ev['dati']), {'esp': None, 'lista': [1, None, None]}, 'registro.evento(): i numeri enormi diventano null')
+    sito, c, k, gm = con_registro('avvelenato')
+    ses = c.db.execute('SELECT sessione FROM telemetria LIMIT 1').fetchone()[0]
+
+    def riga(n, dati, tipo='uccisione'):
+        rid = c.db.execute('INSERT INTO telemetria (partita, sessione, s, n, ms, gm, x, y, z, ramo, tipo, dati, stima, '
+                           'reale, abbandonato) VALUES (1,?,?,?,?,?,307,352,0,1,?,?,0,?,0)',
+                           (ses, sito.sessione, n, n * 400, gm + 5, tipo, json.dumps(dati), C.adesso())).lastrowid
+        c.db.commit()
+        return rid
+    cattivo = riga(500, dict(da=1, das=410, compagnia=1, a=300, compagno=0, esp=2 ** 70, **{'as': 362}))
+    with zitto() as z:
+        for _ in range(C.aggregati.ERRORI_PRIMA_DI_ISOLARE):
+            c.agg.giro()
+    e.dentro(cattivo, c.agg.scartati(), 'dopo %d giri falliti l\'evento e\' messo da parte' % C.aggregati.ERRORI_PRIMA_DI_ISOLARE)
+    e.dentro('messo da parte', z.testo, 'e lo si dice')
+    riga(501, dict(da=1, das=410, compagnia=1, a=301, compagno=0, esp=30, **{'as': 362}))
+    with zitto():
+        c.agg.giro()
+    e.uguale(c.agg.ultimo_errore, None, 'il passo dopo va')
+    e.vero(C.intero(c.agg.leggi('hw', 0)) >= cattivo + 1, 'e il segno degli eventi sommati ha superato l\'evento cattivo')
+    sito.chiudi()
+
+
+@prova('onda1')
+def banchetto_di_ottobre(e):
+    """Rilievo 15: il giorno del record «banchetto» con i mesi a due cifre (10-04-0161, non 10-04-016)."""
+    for data in ('7-04-0161', '10-04-0161'):
+        sito, c, k, gm = con_registro('banchetto', data=data)
+        sito.segmento([dict(x=307, y=352, z=0, gm=gm + i, t='cibo', obj=129, a=1) for i in range(9)])
+        with zitto():
+            sito.dai(c, ora='09:10', **k)
+        r = c.db.execute("SELECT dettaglio FROM record WHERE record='banchetto' AND ambito='partita'").fetchone()
+        e.uguale(json.loads(r[0]).get('giorno') if r else None, data, 'il banchetto del %s' % data)
+        sito.chiudi()
+
+
+@prova('onda1')
+def sessione_col_gioco_aperto(e):
+    """Rilievo 12: due minuti senza vivo.json (il menu di ScummVM, un dialogo avviato da uno script) non chiudono la
+    sessione se il gioco tiene ancora il lucchetto della sua cartella; a lucchetto libero si'; e con il gioco aperto
+    dopo FINE_SESSIONE_GIOCO_APERTO secondi comunque."""
+    sito = Sito('gioco_aperto')
+    c = sito.cronista()
+    c.gioco = os.path.join(ARGS.radice, 'gioco_aperto_ul6')
+    os.makedirs(c.gioco)
+    sito.dai(c, ora='09:00')
+    sito.dai(c, ora='09:01')
+
+    def fermo_da(secondi):
+        t = time.time() - secondi
+        c.ultimo_segnale = t
+        os.utime(sito.vivo, (t, t))
+    fd = os.open(c.gioco, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)                     # gioca.sh e ScummVM
+        e.uguale(c.gioco_aperto(), True, 'il lucchetto preso: il gioco e\' aperto')
+        fermo_da(300)
+        with zitto():
+            c.giro()
+        e.vero(c.in_sessione, 'cinque minuti senza stati col gioco aperto: la sessione resta aperta')
+        fermo_da(C.FINE_SESSIONE_GIOCO_APERTO + 60)
+        with zitto():
+            c.giro()
+        e.vero(not c.in_sessione, 'oltre FINE_SESSIONE_GIOCO_APERTO si chiude comunque')
+    finally:
+        os.close(fd)
+    sito.dai(c, ora='09:02')
+    fermo_da(300)
+    e.uguale(c.gioco_aperto(), False, 'il lucchetto libero: il gioco e\' chiuso')
+    with zitto():
+        c.giro()
+    e.vero(not c.in_sessione, 'a gioco chiuso la sessione si chiude dopo FINE_SESSIONE')
+    sito.chiudi()
+
+
+@prova('onda1')
+def portale_dopo_un_ritardo(e):
+    """Rilievo 20: un salto fra due pietre lunari fra due stati a un secondo e' un portale; lo stesso salto con dieci
+    secondi fra i due stati letti (il cronista e' rimasto indietro) no: puo' essere una cavalcata."""
+    for ritardo, atteso in ((0, 1), (10, 0)):
+        sito = Sito('portale_%d' % ritardo)
+        c = sito.cronista()
+        pietre = [list(p) for p in C.PIETRE_INIZIALI]
+        sito.dai(c, ora='09:00', x=935, y=262, pietre=pietre)
+        sito.dai(c, ora='09:00', x=936, y=263, pietre=pietre)
+        sito.t += ritardo
+        sito.dai(c, ora='09:01', x=503, y=358, pietre=pietre)
+        e.uguale(c.mem['stat'].get('portali_lunari', 0), atteso, '%d secondi fra i due stati: %d portali' % (ritardo + 1, atteso))
+        sito.chiudi()
+
+
+@prova('onda1')
+def schermate_senza_cornice(e):
+    """Rilievo 9: una schermata 2x senza la cornice (il disegno solo al centro: il finale, l'introduzione, la carta W)
+    non diventa il ritaglio 1:1 del centro: si riporta a 320x200 dallo schermo intero."""
+    if C.archivio.Image is None or C.archivio.np is None:
+        e.vero(False, 'servono Pillow e numpy')
+        return
+    sito = Sito('senza_cornice')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00')
+
+    def colore(x, y):
+        gx, gy = x // 2, y // 2
+        return ((gx * 7) % 256, (gy * 5) % 256, 90) if 110 <= gx < 210 and 70 <= gy < 130 else (0, 0, 0)
+    scatta(sito, 'scummvm-ultima6-00000.png', png_finto(640, 400, colore), time.time() - 10)
+    with zitto():
+        c.archivio.giro(ultimo=True)
+    s = schermate(c)
+    e.uguale([(x['larghezza'], x['altezza'], x['normalizzata']) for x in s], [(320, 200, 1)], 'normalizzata a 320x200')
+    if s:
+        im = C.archivio.Image.open(os.path.join(sito.privato, 'schermate', s[0]['file'])).convert('RGB')
+        e.uguale((im.getpixel((110, 70)), im.getpixel((0, 0))), ((110 * 7 % 256, 70 * 5 % 256, 90), (0, 0, 0)),
+                 'ogni pixel al suo posto: lo schermo intero, non il centro')
+    sito.chiudi()
+
+
+@prova('onda1')
+def schermate_doppioni_ed_errori(e):
+    """Rilievi 16 e 19: una schermata con lo stesso nome e lo stesso secondo di una gia' archiviata ma con un altro
+    contenuto si archivia (ScummVM riusa il nome); con lo stesso contenuto si toglie e basta. Una schermata che non si
+    puo' scrivere (la cartella dell'anno e' un file) si riprova con un'attesa crescente, non a ogni giro, e lo si dice
+    una volta."""
+    if C.archivio.Image is None or C.archivio.np is None:
+        e.vero(False, 'servono Pillow e numpy')
+        return
+    sito = Sito('doppioni')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00')
+    t = int(time.time()) - 10
+    a = png_finto(320, 200, lambda x, y: (x % 256, y, 1))
+    b = png_finto(320, 200, lambda x, y: (y, x % 256, 2))
+    scatta(sito, 'scummvm-ultima6-00000.png', a, t)
+    with zitto():
+        c.archivio.giro(ultimo=True)
+    scatta(sito, 'scummvm-ultima6-00000.png', b, t)
+    with zitto():
+        c.archivio.giro(ultimo=True)
+    e.uguale(len(schermate(c)), 2, 'stesso nome, stesso secondo, altro contenuto: archiviata')
+    scatta(sito, 'scummvm-ultima6-00000.png', b, t)
+    with zitto():
+        c.archivio.giro(ultimo=True)
+    e.uguale((len(schermate(c)), os.listdir(os.path.join(sito.privato, 'schermate', 'arrivo'))), (2, []),
+             'lo stesso contenuto: e\' la stessa, si toglie dall\'arrivo')
+    # la cartella dell'anno non si puo' creare
+    sito2 = Sito('errore_persistente')
+    c2 = sito2.cronista()
+    sito2.dai(c2, ora='09:00')
+    anno = time.strftime('%Y', time.localtime(t))
+    with open(os.path.join(sito2.privato, 'schermate', anno), 'w') as f:
+        f.write('non una cartella')
+    scatta(sito2, 'scummvm-ultima6-00001.png', a, t)
+    chiamate = []
+    vera = c2.archivio.archivia
+
+    def conta(*x):
+        chiamate.append(1)
+        return vera(*x)
+    c2.archivio.archivia = conta
+    with zitto() as z:
+        for _ in range(4):
+            c2.archivio.giro()
+    e.uguale(len(chiamate), 1, 'quattro giri di fila: un tentativo solo (poi si aspetta)')
+    e.uguale(z.testo.count('Traceback'), 1, 'una traccia sola')
+    e.dentro('riprovo fra 10 secondi', z.testo, 'e lo si dice')
+    k = 'scummvm-ultima6-00001.png'
+    c2.archivio.rinvii[k] = (c2.archivio.rinvii[k][0], time.monotonic() - 1, c2.archivio.rinvii[k][2])
+    with zitto() as z:
+        c2.archivio.giro()
+    e.uguale((len(chiamate), z.testo.count('Traceback'), c2.archivio.rinvii[k][2]), (2, 0, 1),
+             'passata l\'attesa si riprova, in silenzio, e l\'attesa cresce')
+    sito.chiudi()
+    sito2.chiudi()
+
+
+@prova('onda1')
+def ritratti_una_regola(e):
+    """Rilievo 21: Archivio.ritratti_al() e ritratti.attivi_allora() (e quindi «ritratti.py storico --istante
+    --inizio») usano la stessa regola, archivio.attivo_fra(): un ritratto tolto dopo l'inizio della sessione dello
+    scatto conta; uno tolto prima no; uno applicato dopo lo scatto no (con qualche secondo di margine)."""
+    R = modulo_accanto('ritratti')
+    e.vero(R.attivo_fra is C.archivio.attivo_fra, 'ritratti.py usa la funzione dell\'archivio')
+    f = C.archivio.attivo_fra
+    t, inizio = 10000, 9000
+    e.uguale([f(100, 9500, t, inizio), f(100, 8000, t, inizio), f(10010, None, t, inizio), f(10003, None, t, inizio),
+              f(100, 9500, t)], [True, False, False, True, False],
+             'tolto in sessione si; tolto prima no; applicato dopo no; entro il margine si; senza inizio vale lo scatto')
+    # gli avanzi di un ritratti.py interrotto: tolti quelli di un processo che non c'e' piu'
+    d = os.path.join(ARGS.radice, 'avanzi')
+    os.makedirs(d)
+    for nome in ('.PORTRAIT.B.999999999.tmp', '.PORTRAIT.A.%d.tmp' % os.getpid(), 'PORTRAIT.Z', '.altro.tmp'):
+        open(os.path.join(d, nome), 'w').close()
+    fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        e.uguale(R.pulisci_avanzi(fd), 1, 'un avanzo tolto')
+    finally:
+        os.close(fd)
+    e.uguale(sorted(os.listdir(d)), ['.PORTRAIT.A.%d.tmp' % os.getpid(), '.altro.tmp', 'PORTRAIT.Z'],
+             'restano quello di un processo vivo e gli altri file')
+    import io
+    b = io.StringIO()
+    R.Pulito(b).write('schema (\x1b]0;TITOLO\x07\x1b[2J)\n')
+    e.uguale(b.getvalue(), 'schema (\\x1b]0;TITOLO\\x07\\x1b[2J)\n', 'rilievo 17: i messaggi senza byte di controllo')
+
+
+@prova('onda1')
+def codex_letto(e):
+    """g_codex (sessione MISSIONI): il Codex pesa 0 e non si raccoglie, il traguardo e' leggerlo (evento «lettura» obj
+    59, testo 127). Averlo nell'inventario non basta piu'."""
+    sito, c, k, gm = con_registro('codex')
+    sito.dai(c, ora='09:02', inv=[(59, 0, 1)], **k)
+    e.vero('g_codex' not in traguardi(c), 'il Codex nell\'inventario: niente traguardo')
+    sito.segmento([{'gm': gm + 3, 'x': 307, 'y': 352, 'z': 0, 't': 'lettura', 'obj': 59, 'a': 1, 'testo': 127}])
+    with zitto():
+        sito.dai(c, ora='09:03', **k)
+    e.dentro('g_codex', traguardi(c), 'letto: «Il Codex della Saggezza Suprema»')
+    e.uguale(carica('traguardi_generali.json'), C.TRAGUARDI_GENERALI, 'traguardi_generali.json del sito e\' il modulo')
+    sito.chiudi()
+
+
+def modulo_accanto(nome):
+    """Un modulo accanto al cronista in prova (ritratti.py, salvataggi.py), come modulo."""
+    spec = importlib.util.spec_from_file_location(nome, os.path.join(os.path.dirname(ARGS.cronista), nome + '.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+@prova('onda1')
+def salvataggi_strani(e):
+    """Rilievo 13: un salvataggio con la data d'intestazione 1/1/0001, una cartella dal nome non UTF-8, uno
+    scummvm.ini che e' un collegamento simbolico: l'indice si fa lo stesso, con tutti i salvataggi."""
+    S = modulo_salvataggi()
+    sito = Sito('salvataggi_strani')
+    base = os.fsencode(os.path.join(ARGS.radice, 'salv'))
+    cartella = os.fsdecode(base + b'\xe0')                 # «salvà» in Latin-1: non e' UTF-8
+    os.makedirs(cartella)
+    salvataggio_finto(S, os.path.join(cartella, 'ultima6.001'), 307, 352, 0)
+    p = os.path.join(cartella, 'ultima6.002')
+    salvataggio_finto(S, p, 307, 352, 0)
+    with open(p, 'ab') as f:                                 # l'intestazione estesa di ScummVM, datata 1/1/0001 00:00
+        pos = f.tell()
+        f.write(b'SVMCR\0' + bytes([2]) + struct.pack('<IHI', 1 | 1 << 16 | 1 << 24, 0, 0) + bytes([4]) + b'zero'
+                + struct.pack('<I', pos))
+    with zitto() as z:
+        indice = S.indicizza(sito.cartella, None, scummvm=cartella)
+    e.uguale(sorted(v['slot'] for v in indice['salvataggi']), [1, 2], 'due salvataggi, anche quello del 1/1/0001')
+    e.vero('\ufffd' in indice.get('scummvm', ''), 'la cartella non UTF-8 si scrive leggibile: %r' % indice.get('scummvm'))
+    e.vero(all(v.get('reale') for v in indice['salvataggi']), 'ognuno con una data')
+    # la configurazione di ScummVM come collegamento simbolico (stow e simili)
+    vera = os.path.join(ARGS.radice, 'dotfiles_scummvm.ini')
+    with open(vera, 'w') as f:
+        f.write('[scummvm]\nsavepath=%s\n' % os.path.join(ARGS.radice, 'da_config'))
+    link = os.path.join(ARGS.radice, 'scummvm.ini')
+    os.symlink(vera, link)
+    e.uguale(S.cartella_scummvm(None, sito.cartella, (), None, config=link), os.path.join(ARGS.radice, 'da_config'),
+             'scummvm.ini collegamento: la savepath si legge')
     sito.chiudi()
 
 

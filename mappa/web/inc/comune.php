@@ -9,6 +9,11 @@
  */
 declare(strict_types=1);
 
+// l'Host ammesso (DNS rebinding) e le intestazioni di sicurezza (CSP...), con qualunque server: inc/sicurezza.php
+require_once __DIR__ . '/sicurezza.php';
+u6_controlla_host();
+u6_intestazioni(U6_CSP_PAGINE);
+
 /*
  * Le nove sezioni in tre gruppi, come le famiglie dei pulsanti del gioco (PROGETTO_F5.md 5.4).
  * 'tessera' e' il numero della tessera (tessere.png, e nel foglio ridotto icone.png), 'famiglia' il colore del
@@ -23,7 +28,7 @@ const SEZIONI = [
     'personaggi' => ['file' => 'personaggi.php', 'nome' => 'Personaggi', 'tessera' => 385, 'famiglia' => 'magenta',
         'gruppo' => 'compagnia'],
     'traguardi' => ['file' => 'traguardi.php', 'nome' => 'Traguardi', 'tessera' => 592, 'famiglia' => 'magenta', 'gruppo' => 'compagnia'],
-    'statistiche' => ['file' => 'statistiche.php', 'nome' => 'Statistiche', 'tessera' => 861, 'famiglia' => 'magenta',
+    'statistiche' => ['file' => 'statistiche.php', 'nome' => 'Annali', 'tessera' => 861, 'famiglia' => 'magenta',
         'gruppo' => 'compagnia', 'pronta' => false],
     'manuale' => ['file' => 'manuale.php', 'nome' => 'Manuale', 'tessera' => 570, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
     'incantesimi' => ['file' => 'incantesimi.php', 'nome' => 'Incantesimi', 'tessera' => 568, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
@@ -134,8 +139,8 @@ function impostazioni_salvate(): ?array
             $st = $pdo->prepare('SELECT valore FROM impostazioni WHERE chiave = ?');
             $st->execute(['spoiler']);
             $valore = $st->fetchColumn();
-        } catch (PDOException $e) {
-            if (!str_contains($e->getMessage(), 'no such table')) {
+        } catch (Throwable $e) {     // anche Error: senza pdo_sqlite le costanti PDO::SQLITE_* non esistono
+            if (!($e instanceof PDOException) || !str_contains($e->getMessage(), 'no such table')) {
                 return null;
             }
         }
@@ -363,6 +368,14 @@ function pannello_preferenze(): string
     <h2 id="titolo-preferenze">Preferenze</h2>
     <p class="nota-grigia">Si applicano subito. Fondo, scala e testo valgono per questo browser; lo spoiler vale ovunque
       apriate il sito.</p>
+    <!-- lo spoiler per primo (onda 1, D19): e' la scelta che cambia di piu' il sito, e sul telefono finiva sotto la piega -->
+    <fieldset>
+      <legend>Spoiler</legend>
+      {$spoiler}
+      <p class="nota-grigia">Quanto il sito anticipa di ciò che non avete ancora visto: nel Diario, nei Traguardi e
+        nelle altre sezioni. Si salva sul server, quindi vale su ogni dispositivo.</p>
+      <p class="nota-grigia esito-spoiler" id="esito-spoiler" role="status"></p>
+    </fieldset>
     <fieldset>
       <legend>Fondo</legend>
       <label class="interruttore"><input type="radio" name="tema" value="pergamena"> Pergamena, come nel gioco</label>
@@ -379,13 +392,6 @@ function pannello_preferenze(): string
       <legend>Testo</legend>
       <label class="interruttore"><input type="checkbox" name="leggibile"> Testo leggibile: i messaggi nel carattere di
         lettura invece che nei caratteri a 8 pixel del gioco</label>
-    </fieldset>
-    <fieldset>
-      <legend>Spoiler</legend>
-      {$spoiler}
-      <p class="nota-grigia">Quanto il sito anticipa di ciò che non avete ancora visto: nel Diario, nei Traguardi e
-        nelle altre sezioni. Si salva sul server, quindi vale su ogni dispositivo.</p>
-      <p class="nota-grigia esito-spoiler" id="esito-spoiler" role="status"></p>
     </fieldset>
     <fieldset id="preferenze-avvisi"{$lune}>
       <legend>Avvisi</legend>

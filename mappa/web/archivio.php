@@ -15,7 +15,7 @@ const TESSERA_CERCA = 403;
 
 testata('archivio');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna">
     <h1>Archivio</h1>
     <div class="schede schede-archivio" role="tablist" aria-label="Archivio">

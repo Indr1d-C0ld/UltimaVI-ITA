@@ -360,3 +360,7 @@
   .pannello-partite:not([open]), .azioni-cosa, .apri-resoconto-riga { display: none !important; }
   .voce-partita.mostrata { background-color: transparent; }
 }
+
+/* Onda 1, D9: il cartiglio della prima visita al posto della scheda con gli zeri */
+.sezione-diario .primo-viaggio { margin: 0 0 calc(6 * var(--px)); max-width: 52rem; }
+.sezione-diario .primo-viaggio h2 { margin-top: 0; }

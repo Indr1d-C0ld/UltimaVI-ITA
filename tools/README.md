@@ -1,6 +1,12 @@
 # Ultima VI in italiano — strumenti
 
-La cartella `ul6/` (gioco originale, v4.5) non viene mai modificata.
+La cartella `ul6/` (gioco originale, v4.5) non viene mai modificata. `u6it.py` controlla all'inizio di
+`extract`, `build` e `check` che i file che legge siano quelli della versione 4.5 inglese per DOS (la copia di GOG,
+`IMPRONTE` in `u6it.py`): con un'altra versione si ferma e dice che cosa fare, invece di fare una build in parte
+inglese.
+
+I percorsi `mappa/studio/_lavoro/…` citati qui (prove e script delle fasi) sono appunti di lavoro che restano sulla
+macchina di chi sviluppa: non sono nel repository.
 
 | Cartella | Contenuto |
 |---|---|
@@ -8,7 +14,7 @@ La cartella `ul6/` (gioco originale, v4.5) non viene mai modificata.
 | `src/converse/` | listati leggibili dei 200 script di dialogo (generati) |
 | `src/U6.CH.png` | il font, 16×16 caratteri da 8×8 pixel (generato) |
 | `traduzione/` | cataloghi `.po`, `charset.tsv`, `glossario.md`, `BRIEF_AGENTI.md`, `bug_originali.md` |
-| `traduzione/lotti/` | i 15 lotti in cui sono stati tradotti i dialoghi (già riuniti in `dialoghi.po`) |
+| `traduzione/lotti/` | i 15 lotti in cui sono stati tradotti i dialoghi (già riuniti in `dialoghi.po`: `unisci_lotti.py` di serie fa solo un rapporto, e con `--scrivi` riempie le sole voci ancora vuote, senza mai toccare le correzioni fatte dopo) |
 | `mod/converse/*.u6s` | listati modificati (quest, bug); prevalgono sull'originale |
 | `mod/U6.CH.png` | font del gioco con le lettere accentate |
 | `build/ul6/` | il gioco ricostruito, per la ScummVM di `scummvm-it/` |
@@ -29,15 +35,25 @@ La cartella `ul6/` (gioco originale, v4.5) non viene mai modificata.
 
 ## Uso
 
-    python3 tools/u6it.py extract   # rigenera src/ e aggiorna i .po senza perdere le traduzioni
+    python3 tools/u6it.py extract   # rigenera src/ e aggiorna i .po senza perdere le traduzioni (*)
     python3 tools/u6it.py check     # verifica i cataloghi, non scrive nulla
-    python3 tools/u6it.py build     # scrive build/ul6 (rifà la cartella dal pacchetto originale)
+    python3 tools/u6it.py build     # scrive build/ul6 (rifà la cartella dal pacchetto originale) (**)
     python3 tools/qa.py traduzione/dialoghi.po     # controllo qualità dei dialoghi
     python3 tools/estrai_scummvm.py                # aggiorna scummvm.po dai sorgenti di scummvm-it
     python3 tools/ultima_dat.py                    # rifà scummvm-it/dati/ultima.dat con i nostri Lua
 
 Una `msgstr` vuota lascia il testo originale: con i cataloghi vuoti la build
 è identica al byte all'originale.
+
+(*) Se il testo inglese di una voce cambia (un listato di `mod/converse/` ritoccato), la vecchia traduzione non
+ha più la sua voce: `extract` la mette in `traduzione/NOME.po.perse` (non tracciato), lo dice, e se la voce torna
+com'era la riprende da lì. Quelle che restano in `.perse` vanno rimesse a mano sulla voce nuova.
+
+(**) La build prima calcola tutto, poi scrive in `build/ul6.nuova` e solo alla fine prende il posto di
+`build/ul6`: un errore nei cataloghi lascia la build di prima intera. A gioco aperto si rifiuta (lo stesso lucchetto
+`flock` di `gioca.sh`); con `--out` non cancella una cartella che non è vuota e non è una build (manca `U6IT.TXT`).
+Avvisa delle traduzioni che non entrano nel gioco (voce inglese sparita, in ogni catalogo) e dei listati di
+`mod/converse/` con un nome che non è quello di nessuno script.
 
 Giocare:
 
@@ -48,11 +64,27 @@ Giocare:
 
 ## Collaudi
 
-    cd tools
-    python3 roundtrip.py    # 200 script: byte -> token -> byte e byte -> listato -> byte
-    python3 reloc_test.py   # testi allungati e accorciati: salti e tabelle restano coerenti
-    python3 test_build.py   # traduzioni e mod finti su tutti i tipi di file
-    python3 test_u6interp.py  # l'interprete dei listati: regole del motore, dialoghi della F5.7 e della F6
+Tutti insieme, con un riassunto e un codice d'uscita vero (0 solo se tutto torna):
+
+    tools/collauda.sh                # tutto, banco del cronista compreso (un paio di minuti)
+    tools/collauda.sh --senza-banco  # senza il banco
+    tools/collauda.sh --statici      # solo ciò che non vuole il gioco: sintassi dei .py, .json, shellcheck, .po, QA
+
+Uno per uno (da qualunque cartella; escono con 1 se falliscono). `test_build.py` e `test_u6interp.py` vogliono i
+listati di `src/converse/`: su un clone appena fatto prima `python3 tools/u6it.py extract` (che `collauda.sh` lancia
+da sé se mancano).
+
+    python3 tools/roundtrip.py      # 200 script: byte -> token -> byte e byte -> listato -> byte
+    python3 tools/reloc_test.py     # testi allungati e accorciati: salti e tabelle restano coerenti
+    python3 tools/test_build.py     # traduzioni e mod finti su tutti i tipi di file
+    python3 tools/test_u6interp.py  # l'interprete dei listati: regole del motore, dialoghi della F5.7 e della F6
+    python3 mappa/strumenti/banco_cronista.py   # il cronista su siti usa e getta (vuole anche scummvm-it/)
+
+Prima di spingere il ramo pubblico su GitHub: `tools/prima_di_pubblicare.sh` (di serie controlla il ramo
+`pubblico`). Fallisce se nei file o nei messaggi dei commit ci sono nomi e percorsi della macchina o del server di
+casa, indirizzi email che non sono «noreply», commit firmati con un indirizzo vero, o file che restano locali
+(gioco, build, sito, appunti di lavoro). Altre parole da fermare, una per riga, in
+`tools/prima_di_pubblicare.locale` (non tracciato).
 
 ## Regole per chi traduce
 
@@ -108,7 +140,8 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
 `tools/scummvm-it.patch`, che:
 
 - riconosce la variante italiana dal file `U6IT.TXT` che la build aggiunge;
-- stampa `|` (0x7c, la é) e `{` (0x7b, la ì) nei dialoghi;
+- stampa `|` (0x7c, la é) e `{` (0x7b, la ì) nei dialoghi, solo con le tabelle della traduzione
+  (onda 1: prima valeva per tutti i giochi di Nuvie, e nell'Ultima VI FM-Towns `{` è un comando);
 - sostituisce i testi del motore con le tabelle `u6it_msg.tab` (finestra dei
   messaggi) e `u6it_cut.tab` (scene) scritte dalla build nella cartella del
   gioco (`engines/ultima/nuvie/misc/translation.cpp`): corrispondenza esatta,
@@ -235,6 +268,35 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   prima di spostarne gli a capo, e `MsgScroll::display_translated_string`, `gui/widgets/msg_scroll.cpp`
   e `.h`, la mostra senza tradurla di nuovo). Prima vi restavano in inglese «Look-what?», «Use-»,
   «Done», «Break off combat!». Nessuna voce nuova nel `.po`.
+- **onda 1 dell'audit del 15/12/2026** (`audit-2026-12-15/onda1/motore.md`, fuori dal progetto):
+  - i **nomi stampati da soli** non passano dalla tabella: `MsgScroll::display_name()`
+    (`gui/widgets/msg_scroll.h`, con `TranslationPause`) per i nomi degli attori e della compagnia
+    (`core/events.cpp`, `actors/actor.cpp`, `usecode/u6_usecode.cpp`), il nome con l'a capo in
+    `select_actor_or_obj_with_projectile` (`u6/magic.lua`) e un ottavo argomento `true` di
+    `image_print` per il nome dell'Avatar nell'introduzione (`u6/intro.lua`; un motore di serie lo
+    ignora). Prima il carpentiere «Peer» diventava «Sguardo lontano», un Avatar «Bard» «Bardo»;
+  - **vento**: `Weather::save_wind` aveva Est e Sud scambiati (difetto di Nuvie); ora il salvataggio
+    rilegge il vento salvato (`traduzione/bug_originali.md`);
+  - **file scritti interi**: `vivo.json`, i segmenti, le conversazioni, l'interruttore e le preferenze
+    passano da `write_whole_file()` (`misc/telemetry.cpp`): `NOME.tmp` con un flusso semplice, poi
+    `rename()` solo se ogni byte è arrivato. Il flusso atomico di ScummVM rinominava anche dopo un
+    errore, e con il disco pieno pubblicava un file troncato. `vivo.json` non si riscrive se è uguale
+    all'ultimo, salvo un battito ogni 5 secondi (`LIVE_STATE_BEAT`);
+  - le **tabelle della traduzione** si rileggono a ogni avvio del motore e si liberano alla fine
+    (`translation_reset()`, `nuvie.cpp`): un gioco di Nuvie avviato dal launcher dopo Ultima VI
+    italiano non le vede più, e l'Ultima VI italiano avviato dopo un gioco senza tabelle non resta
+    in inglese;
+  - la configurazione si cancella per ultima (`~NuvieEngine`): uscendo dal menu iniziale il registro
+    la leggeva già distrutta; le stringhe e gli array statici del registro, di `vivo.json` e delle
+    preferenze si liberano alla fine del motore (`telemetry_shutdown`, `live_state_release`,
+    `preferences_forget_config`): lasciati alla fine del processo, si distruggevano dopo `g_system` (con
+    `MALLOC_PERTURB_` un segfault a ogni uscita con `U6_TELEMETRIA`); Ctrl+Q nell'introduzione e nel menu
+    iniziale chiudeva ScummVM con un segfault (`Events::quitDialog` con `map_window` nullo, difetto di
+    Nuvie): ora chiede l'uscita a ScummVM; la pila Lua non cresce più (`script.cpp`, `pop_boolean`/`pop_integer`
+    e i `lua_pop` di `player_before_move_action`, `moonstone_get_loc`, `magic_get_spell_list`);
+  - l'undicesima comodità `barra_karma` e il libro di magia che conta i reagenti dei compagni
+    (`mappa/studio/COMODITA.md`); `ultima.dat` gira anche su un motore di serie (`translate` di
+    ripiego in `common/common.lua`, `Actor.walk_in_to_schedule` controllata in `u6/actor.lua`).
 
 La patch tocca 103 file (dalla F6.9 anche
 `engines/ultima/metaengine.cpp`); i file nuovi entrano in `git diff` con `git add -N`. Tutti i
@@ -244,8 +306,8 @@ finestra di testo, dell'aiuto dei tasti e dei modificatori da soli della F6.7 (D
 `keybinding/keys.cpp`, `buildKeyHelp` e `KeyBinder::HandleEvent`), che prima valevano anche per
 Martian Dreams e Savage Empire; in quei due giochi ora va il codice di Nuvie v2.9.0, riga per riga
 (letto dal codice: i loro file non sono su questa macchina; `mappa/studio/_lavoro/f6/prove/f68/motore-a/LEGGIMI.txt`).
-Resta della F5 che le tabelle della traduzione restano in memoria per tutta la sessione: un gioco di
-Nuvie avviato dal launcher dopo Ultima VI italiano le vede.
+Fino all'onda 1 le tabelle della traduzione restavano in memoria per tutta la sessione di ScummVM;
+ora `translation_reset()` le rilegge a ogni avvio del motore (sopra).
 
 Gli script Lua modificati e il font delle conversazioni viaggiano in
 `scummvm-it/dati/ultima.dat` (`tools/ultima_dat.py`, che parte di serie da
@@ -258,7 +320,17 @@ Gli script Lua modificati e il font delle conversazioni viaggiano in
 
 `tools/compila_scummvm.sh` compila senza permessi di amministratore: scarica con `apt-get download` i
 pacchetti `-dev` che mancano e li estrae in `scummvm-dipendenze/`, poi `./configure` e `make`;
-`--configura` rifà anche `./configure`.
+`--configura` rifà anche `./configure`. Si ferma con il rimedio se mancano `g++`, `make` o `apt-get`, se in
+`scummvm-it/` non c'è la patch (si compilerebbe la ScummVM di serie, che non riconosce la build italiana), se una
+libreria di sistema a cui puntano i collegamenti `.so` non c'è o è di un'altra versione, o se il progetto sta in una
+cartella con spazi nel nome. Uno scaricamento interrotto si riprende al lancio dopo (`scummvm-dipendenze/.scaricati`).
+
+Rifare la patch dopo una modifica al motore (i file nuovi vanno prima segnati con `git add -N`):
+
+    git -C scummvm-it add -N engines/ultima/nuvie/FILE_NUOVO.cpp
+    git -C scummvm-it diff > tools/scummvm-it.patch
+
+`tools/collauda.sh` avvisa quando la patch non è più il diff di `scummvm-it/`.
 
 ## Grafica
 
@@ -651,8 +723,8 @@ Correzioni fatte:
 **Spento dal 25/11/2026**: il crontab è tolto e `~/backup-u6` cancellato; il progetto ora è un repository git.
 Lo script resta e si può lanciare a mano; quello che segue descrive com'era.
 
-Dal 15/10/2026 (F6.9) ogni notte `tools/backup.py` copia in `~/backup-u6` (cartella 0700) tutto ciò che non si
-rifà da solo: il progetto non è un repository git.
+Dal 15/10/2026 (F6.9) al 25/11/2026 ogni notte `tools/backup.py` copiava in `~/backup-u6` (cartella 0700) tutto
+ciò che non si rifà da solo: allora il progetto non era un repository git. Lanciato a mano fa ancora così.
 
 **Attenzione: è sullo stesso disco.** Il backup salva dagli errori
 (un file cancellato o riscritto, una build sbagliata, un database rovinato, un salvataggio perso),
@@ -710,8 +782,8 @@ Quanto costa (15/10/2026, con la macchina carica di altri lavori): la prima ista
 la seconda, un quarto d'ora dopo, 25 s e 25 MB (261 file cambiati, più cartelle e manifesto). Ventidue istantanee
 con poche novità stanno sotto i 2 GB.
 
-Il crontab dell'utente (una riga, con il suo commento; `PROGETTO` è il percorso assoluto della cartella del
-progetto):
+Il crontab che lo lanciava (tolto il 25/11/2026; una riga, con il suo commento; `PROGETTO` è il percorso assoluto
+della cartella del progetto), da rimettere se si vuole di nuovo il backup notturno:
 
     # Ultima VI in italiano: backup notturno in ~/backup-u6 (tools/backup.py; vedi tools/README.md, «Backup»)
     47 4 * * * /usr/bin/python3 PROGETTO/tools/backup.py --silenzioso >> $HOME/backup-u6/cron.log 2>&1
@@ -739,7 +811,7 @@ Dopo il ripristino del progetto: `python3 tools/u6it.py build` (rifà `build/ul6
 all'originale, se l'originale è cambiato dopo il backup (non è un errore) o se è diverso senza motivo (errore); i
 database fidati si confrontano per contenuto (`iterdump`), perché l'API di backup può cambiare qualche byte.
 
-Prove: `mappa/studio/_lavoro/f6/prove/f69/backup/banco_backup.py` (41 prove su sorgenti finte nello scratch: esclusioni,
+Prove (appunti di lavoro locali, non nel repository): `mappa/studio/_lavoro/f6/prove/f69/backup/banco_backup.py` (41 prove su sorgenti finte nello scratch: esclusioni,
 collegamenti non seguiti, `appunti/` con collegamenti e FIFO, database sotto scrittura, collegamenti fisici alla notte
 prima, SIGTERM a metà, lucchetto, spazio, sorgente mancante, backup interrotto, rotazione, ripristino),
 `mappa/studio/_lavoro/f6/prove/f69/backup/verifica_filtri.py` (i filtri di rsync e la regola in Python del confronto

@@ -162,7 +162,7 @@ function ritratti_convalida(string $png): string
                 $rgb = ($k['red'] << 16) | ($k['green'] << 8) | $k['blue'];
             }
             if ($alfa !== 0) {
-                rispondi(400, ['errore' => "il ritratto non puo' avere parti trasparenti (pixel $x,$y)"]);
+                rispondi(400, ['errore' => "il ritratto non può avere parti trasparenti (pixel $x,$y)"]);
             }
             if (!isset($ammessi[$rgb])) {
                 rispondi(400, ['errore' => sprintf('colore #%06x fuori dalla tavolozza del gioco (pixel %d,%d)', $rgb, $x, $y)]);
@@ -187,7 +187,7 @@ function ritratti_cartella(): void
     }
     if (is_link(RITRATTI_CARTELLA) || (file_exists(RITRATTI_CARTELLA) && !is_dir(RITRATTI_CARTELLA))) {
         error_log('api_ritratti.php: ' . RITRATTI_CARTELLA . ' non e\' una cartella');
-        rispondi(500, ['errore' => 'la cartella dei ritratti non e\' una cartella']);
+        rispondi(500, ['errore' => 'la cartella dei ritratti non è una cartella']);
     }
     if (!is_dir(RITRATTI_CARTELLA) && !@mkdir(RITRATTI_CARTELLA, 0750) && !is_dir(RITRATTI_CARTELLA)) {
         rispondi(503, ['errore' => 'la cartella dei ritratti non si crea', 'riprova' => true]);
@@ -306,7 +306,7 @@ case 'ritratto_carica':
             ON CONFLICT(chiave) DO UPDATE SET caricato = excluded.caricato, attivo = 1');
         $st->execute([$chiave, $adesso]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     rispondi(200, ['chiave' => $chiave, 'caricato' => $adesso, 'attivo' => true,
         'immagine' => ritratti_url($chiave, $adesso)]);
@@ -318,7 +318,7 @@ case 'ritratto_elimina':
         $st = ritratti_tabella(db())->prepare('DELETE FROM ritratti WHERE chiave = ?');
         $st->execute([$chiave]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     // il file dopo la riga: senza riga ritratti.py non lo guarda. unlink toglie anche un link, senza seguirlo
     $f = ritratti_file($chiave);
@@ -339,7 +339,7 @@ case 'ritratto_attiva':
         $st = ritratti_tabella(db())->prepare('UPDATE ritratti SET attivo = ? WHERE chiave = ?');
         $st->execute([$attivo ? 1 : 0, $chiave]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     if ($st->rowCount() === 0) {
         rispondi(404, ['errore' => 'nessun ritratto personale per questa chiave']);

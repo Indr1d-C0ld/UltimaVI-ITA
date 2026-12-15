@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Controllo qualita' dei cataloghi dei dialoghi.
+"""Controllo qualita' dei cataloghi della traduzione.
 
   qa.py FILE.po [FILE.po...]     errori ed avvisi; esce con 1 se ci sono errori
 
-Le regole vengono dai collaudi nel gioco e dal glossario.
+Le regole vengono dai collaudi nel gioco e dal glossario. Per i dialoghi (dialoghi.po, oggetti.po,
+libri.po) valgono tutti i controlli; per le voci del motore e dei menu (msgctxt "motore...", "gui...",
+"scena" di scummvm.po e scummvm_extra.po) solo quello dei segnaposto di printf, che sono le sole regole
+che la build pretende anche li'. In piu', nei dialoghi:
+  - i nomi dei personaggi uguali a una voce della tabella del motore (msgctxt "motore"): la pergamena
+    traduce ogni stringa che stampa, anche un nome da solo, e il carpentiere «Peer» diventava
+    «Sguardo lontano» (audit del 15/12/2026, motore.md rilievo 2);
+  - vocativi e participi che fissano il genere dell'Avatar («amico mio», «siete il benvenuto»), fuori
+    dai rami dei listati che dipendono dal sesso dell'Avatar (IF 16 VAR, in src/converse o mod/converse).
 """
 import collections
 import os
@@ -16,6 +24,54 @@ ACCENTED = set('àèéìòù')
 SLOTS = set('[]_{|=')                 # glifi diventati lettere accentate
 PLACEHOLDER = re.compile(r'\$[A-Z0-9]|#[0-9]')
 AT_WORD = re.compile(r'@([A-Za-zàèéìòù\']+)')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# segnaposto di printf e di string.format di Lua: la stessa espressione di tools/u6it.py (SVM_FMT)
+SVM_FMT = re.compile(r'%[-\d.l]*[sdcxuf%]')
+# contesti delle voci del motore e dei menu di ScummVM (scummvm.po, scummvm_extra.po)
+MOTORE = ('motore', 'gui', 'scena')
+# genere dell'Avatar: vocativi (fra punteggiatura) e participi riferiti a chi ascolta
+GENERE = re.compile(
+    r'(?:^|(?<=[,"!?.:;*])\s*)(amico mio|amica mia|mio caro|mia cara|caro amico|cara amica|vecchio mio|'
+    r'ragazzo mio|figliolo|giovanotto)(?=\s*[,.!?;:"])'
+    r'|\b(siete (?:il|la) benvenut[oa]|siete (?:stat|sicur|cert|pront|stanc|venut|tornat|arrivat|giunt|degn)[oa]'
+    r'|ben ?tornat[oa]|(?<!il )(?<!la )benvenut[oa])\b', re.I)
+TEXT_U6S = re.compile(r'^\s*TEXT "(.*)"\s*$')
+
+
+def rami_di_genere(sid, cache={}):
+    """I TEXT del listato di sid che stanno dentro un IF sul sesso dell'Avatar (IF 16 VAR ...); None senza listato."""
+    if sid not in cache:
+        cache[sid] = None
+        for d in ('mod', 'src'):
+            p = os.path.join(ROOT, d, 'converse', sid + '.u6s')
+            if os.path.exists(p):
+                out, pila = set(), []
+                for riga in open(p, encoding='latin-1'):
+                    s = riga.strip()
+                    if s.startswith('IF '):
+                        pila.append(s.startswith('IF 16 VAR'))
+                    elif s == 'ENDIF':
+                        if pila:
+                            pila.pop()
+                    elif any(pila):
+                        m = TEXT_U6S.match(riga)
+                        if m:
+                            out.add(m.group(1).encode('latin-1').decode('unicode_escape'))
+                cache[sid] = out
+                break
+    return cache[sid]
+
+
+def tabella_motore():
+    """La tabella che la pergamena usa senza contesto: msgid -> msgstr delle voci "motore" dei due cataloghi."""
+    out = {}
+    for nome in ('scummvm.po', 'scummvm_extra.po'):
+        p = os.path.join(ROOT, 'traduzione', nome)
+        if os.path.exists(p):
+            for (ctxt, msgid), e in u6po.read(p).items():
+                if ctxt == 'motore' and e.msgstr:
+                    out[msgid] = e.msgstr
+    return out
 
 
 def accettati_tsv():
@@ -48,6 +104,7 @@ def check(entries):
     accettati = set()
     keywords = collections.defaultdict(list)   # sid -> chiavi tradotte (o originali)
     atwords = []                               # (sid, parola, ctxt)
+    motore = None                              # tabella del motore, letta al primo nome
 
     for (ctxt, msgid), e in entries.items():
         sid, _, kind = ctxt.partition('|')
@@ -56,6 +113,20 @@ def check(entries):
         # un avviso gia' esaminato e accettato in traduzione/qa_accettati.tsv non si ripete (gli errori si')
         if any(ctxt == c and msgid.startswith(m) for c, m in ACCETTATI):
             accettati.add(where)
+        if ctxt.partition('/')[0] in MOTORE:
+            # voci del motore: la build rifiuta segnaposti di printf diversi (tools/u6it.py, SVM_FMT);
+            # l'ordine conta, perche' printf li riempie in fila
+            if t and SVM_FMT.findall(t) != SVM_FMT.findall(msgid):
+                err.append('%s: segnaposto di printf diversi %s -> %s'
+                           % (where, SVM_FMT.findall(msgid), SVM_FMT.findall(t)))
+            continue
+        if kind == 'nome':
+            mostrato = t or msgid
+            if motore is None:
+                motore = tabella_motore()
+            if mostrato in motore and motore[mostrato] != mostrato:
+                warn.append('%s: il nome %r e\' anche una voce del motore (-> %r): la pergamena lo stampa tradotto'
+                            % (where, mostrato, motore[mostrato]))
         if kind == 'parole':
             keys = (t or msgid).split(',')
             keywords[sid] += keys
@@ -102,6 +173,13 @@ def check(entries):
             warn.append('%s: traduzione molto piu\' lunga dell\'originale' % where)
         for w in AT_WORD.findall(t):
             atwords.append((sid, w, where))
+        if not kind:
+            m = GENERE.search(t)
+            if m:
+                rami = rami_di_genere(sid)
+                # solo i personaggi con un listato, e fuori dai rami per l'Avatar uomo o donna
+                if rami is not None and msgid not in rami:
+                    warn.append('%s: «%s» fissa il genere: se e\' detto all\'Avatar, riformulare' % (where, m.group(0).strip()))
 
     for sid, w, where in atwords:
         base = w.lower().translate(str.maketrans('àèéìòù', 'aeeiou'))

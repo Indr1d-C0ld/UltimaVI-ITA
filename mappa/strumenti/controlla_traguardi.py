@@ -11,7 +11,7 @@ Riscontra il file con il contratto F5.2 (punti A e B) e con studio/traguardi_ver
     ingressi che esistono, profondita' non oltre il fondo dell'ingresso, traversate fra ingressi della stessa rete,
     «sito» e «carriera» solo nei traguardi di carriera, la chiave dei «punti» uguale all'id;
   - gruppi (traguardi_verificati.md 12.4): conteggio solo nel gruppo 5, cavalca solo nel 4, nel gruppo 1 solo tipi e
-    statistiche che il cronista aveva gia'; conteggi per gruppo 97 + 67 + 5 + 2 + 84, per categoria dello studio e
+    statistiche che il cronista aveva gia'; conteggi per gruppo 96 + 67 + 5 + 2 + 85, per categoria dello studio e
     segreti (12.1), nessun sospeso, dodici di carriera, 56 segreti, 255 traguardi (i 246 della F5 e i 9 delle
     botteghe della F6.6, traguardi_verificati.md 7.1);
   - testi: titolo, descrizione, segreto, esito sospeso e ambito uguali al documento, riga per riga;
@@ -40,7 +40,7 @@ CAMPI = ['id', 'titolo', 'descrizione', 'condizione', 'segreto', 'spoiler', 'cat
          'gruppo', 'sospeso', 'carriera', 'fonte']
 CATEGORIE = ['missioni', 'viaggi', 'sotterranei', 'incontri', 'virtu', 'crescita', 'combattimento', 'magia',
              'economia', 'vita', 'curiosita', 'segreti', 'sfide', 'carriera']
-GRUPPI = {1: 97, 2: 67, 3: 5, 4: 2, 5: 84}           # F6.6: +2 nel gruppo 1, +1 nel 2, +6 nel 5
+GRUPPI = {1: 96, 2: 67, 3: 5, 4: 2, 5: 85}           # F6.6: +2 nel gruppo 1, +1 nel 2, +6 nel 5; 15/12/2026: socio_della_gilda dal 1 al 5
 SOSPESI = set()      # i quattro sospesi della F5 sono sbloccati il 1/12/2026 (traguardi_verificati.md 12.1)
 TOTALE = 255         # i 246 della F5.2 e i 9 delle botteghe (F6.6): le righe del file
 SEGRETI = 56         # 55 della F5.2 e mercante_di_lana (F6.6)

@@ -960,7 +960,7 @@ def cornici(pal):
 # (in pixel, a 1x). Le posizioni non si muovono quando cresce il catalogo: nelle prime righe le tessere di ICONE, in
 # ordine di numero (cambiano solo se si cambia ICONE, e il foglio di stile puo' scriverle a mano); poi, da una riga
 # nuova, quelle che solo il catalogo dei traguardi assegna ai singoli traguardi (campo «tessera», PROGETTO_F5.md
-# 4.2: catalogo.json, traguardi_generali.json e i 257 traguardi nuovi di traguardi_nuovi.json, tutti, anche quelli
+# 4.2: catalogo.json, traguardi_generali.json e i 255 traguardi nuovi di traguardi_nuovi.json, tutti, anche quelli
 # dei gruppi che le pagine non mostrano ancora, perche' le loro tessere non spostino le altre quando arriveranno);
 # poi, da un'altra riga nuova, le figure della pagina Personaggi (campo «sprite» di album.json, scritto da
 # genera_album.py: la tessera rivolta in basso di ogni abitante) che non stanno gia' sopra, in ordine di numero;
@@ -1219,8 +1219,16 @@ def tavolozza_json(pal):
 
 def main():
     global USCITA
+    if len(sys.argv) > 2 or sys.argv[1:2] in (['-h'], ['--help']):
+        sys.exit(__doc__)
     if len(sys.argv) > 1:
         USCITA = sys.argv[1]
+    if not os.path.isfile(os.path.join(GIOCO, 'MAPTILES.VGA')):
+        sys.exit('estrai_grafica.py: manca il gioco originale in %s (README, «Come si prepara», passo 1)'
+                 % os.path.normpath(GIOCO))
+    if not os.path.isdir(BUILD):
+        print('estrai_grafica.py: manca %s: le forme tradotte (menu, pulsanti) non si fanno; prima '
+              '«python3 tools/u6it.py build»' % os.path.normpath(BUILD), file=sys.stderr)
     os.makedirs(USCITA, exist_ok=True)
     pal = tavolozza()
     print('carta:', carta(pal))

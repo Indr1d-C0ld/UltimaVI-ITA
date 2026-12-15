@@ -673,3 +673,19 @@ body.pannello-chiuso .pannello-strumento { right: calc(2 * var(--px)); }
   #pannello, .coordinate, .pannello-strumento, .leaflet-control-container, #mappa::after { display: none; }
   #mappa { right: 0; bottom: 0; }
 }
+
+/* Onda 1, D8: il segno dell'Avatar a gioco spento, l'ultima posizione nota, in grigio (con il titolo che lo dice) */
+.segno-sprite.avatar-fermo > img { filter: grayscale(1); opacity: .85; }
+
+/* Onda 1, D9: la prima visita. Il cartiglio «Il primo viaggio» sulla carta, in alto, a destra dei pulsanti dello zoom;
+   e senza nessuno stato del gioco la barra del karma e la riga «nessuno stato» non si mostrano (restano al loro posto,
+   vuote, perche' la colonna non cambi misura quando lo stato arriva) */
+.primo-viaggio { position: fixed; z-index: 960; top: calc(var(--alto-testata) + 6 * var(--px)); left: calc(24 * var(--px));
+  width: min(calc(100vw - var(--largo-colonna) - 32 * var(--px)), 34rem); max-height: calc(100dvh - var(--alto-testata) - var(--alto-barra) - var(--alto-cassetto) - 12 * var(--px));
+  overflow: auto; font: var(--corpo-lettura)/var(--interlinea-lettura) var(--f-lettura); }
+.primo-viaggio h2 { margin-top: 0; }
+body.pannello-chiuso .primo-viaggio { width: min(calc(100vw - 32 * var(--px)), 34rem); }
+body.senza-stato .striscia-karma, body.senza-stato .sotto-compagnia { visibility: hidden; }
+@media (max-width: 1024px), (orientation: portrait) and (max-width: 1200px) {
+  .primo-viaggio { left: calc(4 * var(--px)); width: calc(100vw - 8 * var(--px)); }
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Backup notturno di Ultima VI in italiano (F6.9).
+"""Backup di Ultima VI in italiano (F6.9). Era notturno, col crontab; dal 25/11/2026 il backup automatico e'
+spento: si lancia a mano quando serve (tools/README.md, «Backup»).
 
 Fa una copia di tutto cio' che non si rifa' da solo in ~/backup-u6 (cartella 0700):
 
@@ -17,7 +18,7 @@ ogni settimana, piu' sempre la piu' recente (vedi tools/README.md, «Backup»).
 
 Regole:
 - non si segue mai un collegamento simbolico: rsync li copia come collegamenti, e i file di appunti/ si aprono uno per uno con O_NOFOLLOW, cartella per cartella;
-- i .sqlite di randolph (cronaca.sqlite) si copiano con l'API di backup di SQLite, che da' una copia coerente anche
+- i .sqlite di chi gioca (cronaca.sqlite) si copiano con l'API di backup di SQLite, che da' una copia coerente anche
   a database aperto; quelli di altri utenti (www-data) e tutto appunti/ si copiano come byte, senza aprirli con
   SQLite (lo schema non e' fidato), tenendo il lucchetto di lettura di SQLite mentre si copia;
 - un lucchetto (flock su ~/backup-u6/.lucchetto) tiene fuori una seconda copia;
@@ -28,7 +29,7 @@ Uscite: 0 tutto bene (anche con avvisi), 1 qualcosa e' andato storto (l'istantan
 AAAA-MM-GG_HHMMSS.incompleta e non si usa), 2 argomenti sbagliati, 3 un altro backup e' in corso,
 4 spazio insufficiente.
 
-    python3 tools/backup.py                 # un backup (lo lancia il crontab ogni notte)
+    python3 tools/backup.py                 # un backup (a mano; il crontab notturno e' spento)
     python3 tools/backup.py --elenca        # le istantanee
     python3 tools/backup.py --verifica      # rilegge l'ultima istantanea e la confronta col suo MANIFESTO.md5
 Il ripristino: tools/backup_ripristina.py.
@@ -426,7 +427,7 @@ def copia_sqlite_api(src, tmp):
 
 
 def copia_sqlite(parte, radice, dest_parte, prec_parte, reg, elenco, inizio):
-    """I .sqlite che rsync ha saltato. Di randolph: API di backup. Di altri: byte, con O_NOFOLLOW. Un
+    """I .sqlite che rsync ha saltato. Di chi gioca: API di backup. Di altri: byte, con O_NOFOLLOW. Un
     collegamento simbolico che si chiama *.sqlite si copia come collegamento."""
     mio = os.getuid()
     non_fidata = NON_FIDATA.get(parte)

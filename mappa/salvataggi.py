@@ -74,7 +74,27 @@ class Errore(Exception):
 
 
 def istante(t):
-    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    try:
+        return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    except (ValueError, OverflowError, OSError):
+        return None                  # un istante fuori dal calendario (rilievo 13 dell'audit del 15/12/2026)
+
+
+def testi_validi(v):
+    """v con i testi che si possono scrivere in UTF-8: un nome di file o di cartella con byte non UTF-8 (che Python
+    tiene come surrogati) diventa leggibile, con il carattere di sostituzione al posto dei byte strani, invece di far
+    fallire la scrittura dell'indice intero (rilievo 13 dell'audit del 15/12/2026)."""
+    if isinstance(v, str):
+        try:
+            v.encode('utf-8')
+            return v
+        except UnicodeEncodeError:
+            return v.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace')
+    if isinstance(v, list):
+        return [testi_validi(x) for x in v]
+    if isinstance(v, dict):
+        return {testi_validi(k): testi_validi(x) for k, x in v.items()}
+    return v
 
 
 def adesso():
@@ -494,7 +514,9 @@ def leggi_ini(percorso):
     dominio in corso. {} se il file non si legge."""
     r = {}
     try:
-        testo = leggi(percorso, MAX_INI)[0]
+        # la configurazione e' di chi gioca: la si legge anche se e' un collegamento simbolico (i file di
+        # configurazione tenuti con stow e simili; rilievo 13 dell'audit del 15/12/2026), purche' porti a un file vero
+        testo = leggi(os.path.realpath(percorso), MAX_INI)[0]
     except OSError:
         return r
     if testo.startswith(b'\xef\xbb\xbf'):
@@ -682,11 +704,14 @@ def voce_scummvm(percorso, luoghi, sotto=None):
     if 'quando' in testa:
         try:
             t = time.mktime(datetime.datetime(*testa['quando']).timetuple())
-            # l'intestazione ha i minuti, il file i secondi: la data del file se e' dello stesso minuto
-            reale = st.st_mtime if 0 <= st.st_mtime - t < 60 else t
-        except (ValueError, OverflowError):
+            # l'intestazione ha i minuti, il file i secondi: la data del file se e' dello stesso minuto; una data
+            # d'intestazione fuori dal calendario (1/1/0001, un orologio a zero) non vale, vale quella del file
+            if istante(t) is not None and t > 0:
+                reale = st.st_mtime if 0 <= st.st_mtime - t < 60 else t
+        except (ValueError, OverflowError, OSError):
             pass
-    v = {'id': 'scummvm-' + nome, 'motore': 'ScummVM', 'nome': testa.get('descrizione') or nome, 'reale': istante(reale)}
+    v = {'id': 'scummvm-' + nome, 'motore': 'ScummVM', 'nome': testa.get('descrizione') or nome,
+         'reale': istante(reale) or istante(st.st_mtime)}
     v.update(riassunto(ol, blocchi))
     v['percorso'] = percorso
     v['slot'] = int(NOME_SCUMMVM.match(nome).group(2))
@@ -711,7 +736,15 @@ def voci(sito, gioco=GIOCO, scummvm=None, argomenti=(), config=None):
     luoghi = carica_luoghi(sito)
     sotto = Sotterranei(gioco, sito) if gioco else None      # i nomi dei sotterranei: si carica solo se servono
     cartella = cartella_scummvm(None, sito, argomenti, scummvm, config)
-    r = [v for v in (voce_scummvm(p, luoghi, sotto) for p in salvataggi_scummvm(cartella)) if v]
+    r = []
+    for p in salvataggi_scummvm(cartella):
+        try:
+            v = voce_scummvm(p, luoghi, sotto)
+        except Exception as e:       # un salvataggio strano non toglie l'indice agli altri
+            print('salvataggi: %s saltato (%s: %s)' % (testi_validi(p), type(e).__name__, e), file=sys.stderr)
+            continue
+        if v:
+            r.append(v)
     r.sort(key=lambda v: (v.get('reale') or '', v['id']), reverse=True)
     return sal, r, cartella
 
@@ -722,6 +755,7 @@ def indicizza(sito, gioco=GIOCO, scummvm=None, argomenti=(), config=None):
     indice = {'aggiornato': adesso(), 'salvataggi': elenco}
     if cartella:
         indice['scummvm'] = cartella
+    indice = testi_validi(indice)
     scrivi_json(os.path.join(sal, 'indice.json'), indice)
     return indice
 

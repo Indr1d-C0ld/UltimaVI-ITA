@@ -34,6 +34,11 @@ export U6_CONVERSAZIONI="${U6_CONVERSAZIONI-$(dirname "$U6_TELEMETRIA")/conversa
 # all'avvio e riscrive quando si salvano le Comodita' o le Opzioni di gioco (mappa/studio/COMODITA.md)
 export U6_PREFERENZE="${U6_PREFERENZE:-$U6_TELEMETRIA}"
 
+SCUMMVM_IT="$QUI/scummvm-it/scummvm"
+[ -d "$GIOCO" ] || { echo "gioca.sh: manca $GIOCO: prima «python3 tools/u6it.py build» (README)" >&2; exit 1; }
+[ -x "$SCUMMVM_IT" ] || { echo "gioca.sh: manca la ScummVM italiana ($SCUMMVM_IT): prima «tools/compila_scummvm.sh» (README, passo 2)" >&2; exit 1; }
+[ -f "$QUI/scummvm-it/dati/ultima.dat" ] || { echo "gioca.sh: manca scummvm-it/dati/ultima.dat: prima «python3 tools/ultima_dat.py»" >&2; exit 1; }
+
 # il lucchetto lo eredita ScummVM (descrittore 9): cronista, ritratti.py e salvataggi.py partono senza
 exec 9<"$GIOCO" || exit 1
 if command -v flock >/dev/null && ! flock -n 9; then
@@ -65,21 +70,58 @@ indicizza() {
 }
 indicizza "$@"
 
-CRONISTA=
-# anche se il lanciatore finisce male (un segnale), il cronista si ferma: SIGTERM, a cui fa l'ultimo giro
-trap '[ -n "$CRONISTA" ] && kill "$CRONISTA" 2>/dev/null' EXIT
-python3 "$QUI/mappa/cronista.py" --sito "$SITO" 9<&- &
+# Il cronista e ScummVM partono in background e il lanciatore li aspetta: cosi' i segnali li decide lui.
+# Ctrl+C nel terminale (SIGINT), un kill del lanciatore (SIGTERM) o il terminale chiuso (SIGHUP) diventano un SIGTERM
+# a ScummVM, che per SDL e' una richiesta di uscita come la chiusura della finestra (una scena puo' non darle retta:
+# allora si continua a giocare, col cronista); il lanciatore aspetta che ScummVM esca davvero e solo allora ferma il
+# cronista. Il cronista (--da-gioca) non si ferma per SIGINT e SIGHUP: lo ferma il lanciatore; se il lanciatore muore
+# senza fermarlo (SIGKILL), il cronista se ne accorge e si ferma da se' quando il gioco non tiene piu' il lucchetto.
+# Lo stato del cronista e' in privato/cronista.stato (JSON), il suo registro in privato/cronista.log.
+CRONISTA='' SCUMMVM='' SENTINELLA='' ESITO=0
+REGISTRO_CRONISTA="$SITO/privato/cronista.log"
+trap '[ -n "$SENTINELLA" ] && kill "$SENTINELLA" 2>/dev/null; [ -n "$CRONISTA" ] && kill "$CRONISTA" 2>/dev/null' EXIT
+trap '[ -n "$SCUMMVM" ] && kill -TERM "$SCUMMVM" 2>/dev/null' INT TERM HUP
+python3 "$QUI/mappa/cronista.py" --sito "$SITO" --gioco "$GIOCO" --da-gioca 9<&- &
 CRONISTA=$!
+# se il cronista non parte (errore all'avvio, un altro cronista che non lascia il lucchetto) lo si dice, senza far
+# aspettare il gioco: una sentinella guarda dopo qualche secondo
+(
+    sleep 6
+    if ! kill -0 "$CRONISTA" 2>/dev/null; then
+        echo "gioca.sh: il cronista non e' partito: si gioca senza diario. Le sue ultime parole (in $REGISTRO_CRONISTA):" >&2
+        tail -n 5 "$REGISTRO_CRONISTA" 2>/dev/null | sed 's/^/    /' >&2
+    fi
+) 9<&- &
+SENTINELLA=$!
 # --themepath: temi e translations.dat, per le finestre di ScummVM (salvataggio, aiuto dei tasti) in italiano;
 # --screenshotpath: la cartella d'arrivo dell'Archivio (prima di "$@", che puo' cambiarla)
-"$QUI/scummvm-it/scummvm" --extrapath="$QUI/scummvm-it/dati" --themepath="$QUI/scummvm-it/gui/themes" --path="$GIOCO" \
-    --screenshotpath="$ARRIVO" "$@" ultima:ultima6
-# ScummVM chiuso: il cronista archivia le schermate rimaste nell'arrivo, chiude la sessione ed esce
-# (al piu' un minuto); poi l'indice dei salvataggi, con quelli appena fatti
-kill "$CRONISTA" 2>/dev/null
-for _ in $(seq 600); do
-    kill -0 "$CRONISTA" 2>/dev/null || break
-    sleep 0.1
+"$SCUMMVM_IT" --extrapath="$QUI/scummvm-it/dati" --themepath="$QUI/scummvm-it/gui/themes" --path="$GIOCO" \
+    --screenshotpath="$ARRIVO" "$@" ultima:ultima6 &
+SCUMMVM=$!
+# wait si interrompe a ogni segnale preso dalla trap: si torna ad aspettare finche' ScummVM e' vivo
+while kill -0 "$SCUMMVM" 2>/dev/null; do
+    wait "$SCUMMVM"
 done
+wait "$SCUMMVM"
+ESITO=$?
+SCUMMVM=
+kill "$SENTINELLA" 2>/dev/null
+SENTINELLA=
+# ScummVM chiuso: il cronista elabora l'ultimo stato, archivia le schermate rimaste nell'arrivo, chiude la sessione ed
+# esce; poi l'indice dei salvataggi, con quelli appena fatti. Con una partita lunga l'ultimo giro puo' durare: dopo un
+# minuto non lo si aspetta piu' (finisce da solo, e il cronista della partita dopo aspetta che abbia finito)
+if kill "$CRONISTA" 2>/dev/null; then
+    for i in $(seq 600); do
+        kill -0 "$CRONISTA" 2>/dev/null || break
+        [ "$i" = 50 ] && echo "gioca.sh: il cronista chiude la sessione..." >&2
+        sleep 0.1
+    done
+    if kill -0 "$CRONISTA" 2>/dev/null; then
+        echo "gioca.sh: il cronista non ha ancora finito (processo $CRONISTA): finira' da solo" >&2
+    else
+        wait "$CRONISTA" 2>/dev/null || echo "gioca.sh: il cronista e' uscito con un errore (vedi $REGISTRO_CRONISTA)" >&2
+    fi
+fi
 CRONISTA=
 indicizza "$@"
+exit "$ESITO"

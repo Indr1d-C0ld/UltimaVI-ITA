@@ -1,7 +1,12 @@
-"""Collaudo di build: traduzioni e modifiche finte in una cartella temporanea."""
+"""Collaudo di build: traduzioni e modifiche finte in una cartella temporanea.
+
+Vuole ul6/ (il gioco originale) e src/converse/ (i listati, li scrive «python3 tools/u6it.py extract»).
+Si lancia da dove si vuole; esce con 0 solo se tutti i controlli tornano.
+"""
 import os
 import re
 import shutil
+import sys
 import tempfile
 
 import u6conv
@@ -9,6 +14,14 @@ import u6it
 import u6lib
 import u6lzw
 import u6po
+
+try:
+    u6it.controlla_originale()
+except u6it.BuildError as e:
+    sys.exit('test_build.py: %s' % e)
+if not os.path.isfile(os.path.join(u6it.SRC, 'converse', 'A007_Geoffrey.u6s')):
+    sys.exit('test_build.py: mancano i listati in %s: prima «python3 tools/u6it.py extract»'
+             % os.path.join(u6it.SRC, 'converse'))
 
 tmp = tempfile.mkdtemp()
 u6it.TRAD = os.path.join(tmp, 'traduzione')
@@ -101,3 +114,4 @@ u6po.write(NARR, [])
 shutil.rmtree(tmp)  # /tmp e' un tmpfs piccolo: niente cartelle lasciate a ogni collaudo
 print('controlli:', ok)
 print('TUTTO OK' if all(ok) else 'FALLITO')
+sys.exit(0 if all(ok) else 1)

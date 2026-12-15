@@ -434,7 +434,7 @@
  {
   "id": "tre_fiamme",
   "titolo": "Verità, Amore, Coraggio",
-  "descrizione": "Raggiungi le tre fiamme sacre dei Principi: al Lycaeum, all'Abbazia dell'Empatia e a Serpent's Hold.",
+  "descrizione": "Raggiungi le tre fiamme sacre dei Principi: al Lycaeum, a Empath Abbey e a Serpent's Hold.",
   "condizione": {
    "tipo": "punti",
    "chiave": "tre_fiamme",
@@ -3245,7 +3245,7 @@
  {
   "id": "gente_del_covo",
   "titolo": "Filibustieri",
-  "descrizione": "Fai conoscenza con il Covo dei Bucanieri: Budo, Homer, Johann, Shawn, Petroph, Enrik e Fentrissa.",
+  "descrizione": "Fai conoscenza con la gente di Buccaneer's Den: Budo, Homer, Johann, Shawn, Petroph, Enrik e Fentrissa.",
   "condizione": {
    "tipo": "tutte",
    "di": [
@@ -3376,7 +3376,7 @@
  {
   "id": "gente_dell_abbazia",
   "titolo": "I custodi dell'Amore",
-  "descrizione": "Fai conoscenza con chi vive attorno all'Abbazia dell'Empatia: Glen, Sylaina, Stephanie, Faren, Zeke, Eckhart, Mole e Sionnach.",
+  "descrizione": "Fai conoscenza con chi vive attorno a Empath Abbey: Glen, Sylaina, Stephanie, Faren, Zeke, Eckhart, Mole e Sionnach.",
   "condizione": {
    "tipo": "tutte",
    "di": [
@@ -3519,7 +3519,7 @@
  },
  {
   "id": "capitana_thechu",
-  "titolo": "La capitana della Black Thechu",
+  "titolo": "La capitana della Thechu Nera",
   "descrizione": "Trova Phoenix nel suo nascondiglio sotterraneo e fatti dire il suo nome.",
   "condizione": {
    "tipo": "flag",
@@ -4166,6 +4166,7 @@
    "tipo": "conteggio",
    "metrica": "usi",
    "k1": "campo_runa",
+   "distinte": true,
    "min": 8
   },
   "segreto": false,
@@ -4532,7 +4533,7 @@
  {
   "id": "ogni_taverna",
   "titolo": "Un boccale in ogni taverna",
-  "descrizione": "Compra da bere o da mangiare in ognuna delle nove taverne di Britannia: da Anya a Britain, Rob a Moonglow, Arvin a Jhelom, Andrea a Yew, Lawrence a Trinsic, Dunbar a New Magincia, Dr Cat a Paws, Shawn a Buccaneer's Den e Amanda a Serpent's Hold.",
+  "descrizione": "Compra da bere o da mangiare in ognuna delle nove taverne di Britannia: da Anya a Britain, Rob a Moonglow, Arvin a Jhelom, Andrea a Yew, Lawrence a Trinsic, Dunbar a New Magincia, Dr. Cat a Paws, Shawn a Buccaneer's Den e Amanda a Serpent's Hold.",
   "condizione": {
    "tipo": "tutte",
    "di": [
@@ -4746,17 +4747,28 @@
  {
   "id": "socio_della_gilda",
   "titolo": "Lo sconto dei soci",
-  "descrizione": "Entra nella gilda dei ladri: da socio, Budo ti fa lo sconto su tutte le sue merci.",
+  "descrizione": "Entra nella gilda dei ladri e compra qualcosa da Budo con lo sconto dei soci.",
   "condizione": {
-   "tipo": "flag",
-   "npc": 115,
-   "bit": 7
+   "tipo": "tutte",
+   "di": [
+    {
+     "tipo": "flag",
+     "npc": 115,
+     "bit": 7
+    },
+    {
+     "tipo": "conteggio",
+     "metrica": "acquisti",
+     "k1": 115,
+     "min": 1
+    }
+   ]
   },
   "segreto": false,
   "spoiler": 1,
   "categoria": "economia",
   "tessera": 574,
-  "gruppo": 1,
+  "gruppo": 5,
   "sospeso": false,
   "carriera": false,
   "fonte": "traguardi_verificati.md §7.1"
@@ -5671,8 +5683,8 @@
  },
  {
   "id": "codici_dei_gargoyle",
-  "titolo": "I codici dei gargoyle",
-  "descrizione": "Riunisci i cinque codici della Sala della Conoscenza: del Rituale, del Mondo Sotterraneo, dell'Amministrazione, della Prosperità e della Famiglia.",
+  "titolo": "I libri dei gargoyle",
+  "descrizione": "Riunisci i cinque libri della Sala della Conoscenza: del Rituale, del Mondo Sotterraneo, dell'Amministrazione, della Prosperità e della Famiglia.",
   "condizione": {
    "tipo": "tutte",
    "di": [
@@ -6480,7 +6492,7 @@
  },
  {
   "id": "un_fine_settimana",
-  "titolo": "Un fine settimana a Britannia",
+  "titolo": "Un fine settimana in Britannia",
   "descrizione": "Arriva al finale in meno di venti ore di gioco reale.",
   "condizione": {
    "tipo": "tutte",

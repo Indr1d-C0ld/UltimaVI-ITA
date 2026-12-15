@@ -110,7 +110,10 @@
     var trovati = voci.filter(function (v) { return corrisponde(v, parole); })
       .sort(function (a, b) { return (b.modificata || '').localeCompare(a.modificata || ''); });
     el('conteggio').textContent = trovati.length + (trovati.length === 1 ? ' appunto' : ' appunti');
-    riscrivi(el('elenco-appunti'), trovati.map(riga).join('') || '<li class="vuoto">Nessun appunto corrisponde.</li>', 'data-id');
+    // onda 1: il quaderno vuoto non parla di una ricerca che non c'e'
+    riscrivi(el('elenco-appunti'), trovati.map(riga).join('') || '<li class="vuoto">' + (!voci.length ?
+      'Ancora nessun appunto: apri una nuova pagina, o posa una nota sulla Mappa.' : parole.length ?
+      'Nessun appunto risponde alla ricerca.' : 'Nessun appunto corrisponde.') + '</li>', 'data-id');
   }
 
   // lo stato del salvataggio sotto il foglio: 'in-corso' mostra l'ankh che gira, 'errore' lo scrive in rosso

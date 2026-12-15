@@ -139,7 +139,8 @@
       });
       if (veleno.length || deboli.length) {
         avvisi.push({ tipo: 'salute', titolo: veleno.length ? 'Veleno' + (deboli.length ? ' e salute bassa' : '') : 'Salute bassa',
-          testo: ((veleno.length ? elenco(veleno) + (veleno.length > 1 ? ' sono avvelenati' : ' è avvelenato') + '. ' : '') +
+          // «Veleno: Jaana.»: il nome prima del participio darebbe «Jaana è avvelenato» (onda 1, testi 13)
+          testo: ((veleno.length ? 'Veleno: ' + elenco(veleno) + '. ' : '') +
             (deboli.length ? 'Salute bassa: ' + elenco(deboli) + '.' : '')).trim() });
       }
     }

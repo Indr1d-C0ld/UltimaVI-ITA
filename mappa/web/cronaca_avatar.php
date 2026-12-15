@@ -9,7 +9,7 @@ require __DIR__ . '/inc/comune.php';
 
 testata('statistiche');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna cronaca-avatar">
     <p class="comandi-cronaca"><a href="statistiche.php">Torna agli Annali</a>
       <button type="button" id="stampa" class="primario">Stampa</button></p>

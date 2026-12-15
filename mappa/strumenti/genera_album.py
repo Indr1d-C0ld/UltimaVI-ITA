@@ -67,6 +67,37 @@ SE_STESSO = 235
 # un IF che prova soltanto un bit del PNG del dialogo: «IF d3:235 d3:1 FLAG EVAL» (non quelli con altre condizioni,
 # ne' «... FLAG d3:0 EQ», il bit spento, che nella partita nuova e' vero)
 SE_STESSO_IF = re.compile(r'^\s*IF (?:d3:)?235 (?:d3:)?\d+ FLAG EVAL\s*$')
+# altri IF che nella partita nuova sono falsi (audit del 15/12/2026, contenuti.md rilievo 6): il PNG nella compagnia
+# (Julia), il PNG senza piu' un oggetto che all'inizio ha (Peer e Trebor senza atti di proprieta': «ma le avete
+# comprate tutte voi!»), il PNG all'osteria (variabile 32 = 138: Arty, che al lavoro e' il costruttore di navi)
+FALSO_IF = [re.compile(r'^\s*IF (?:d3:)?235 INPARTY EVAL\s*$'),
+            re.compile(r'^\s*IF (?:d3:)?235 (?:d[34]:)?\d+ (?:d3:)?0 HASOBJ (?:d3:)?0 EQ EVAL\s*$'),
+            re.compile(r'^\s*IF (?:d3:)?235 (?:d3:)?149 .*HASOBJ (?:LOR )?(?:d3:)?0 EQ EVAL\s*$'),
+            re.compile(r'^\s*IF 32 VAR (?:d3:)?138 EQ EVAL\s*$')]
+# IF presi per veri senza fermarsi al loro ELSE: gli atti di proprieta' (149) che Peer e Trebor hanno all'inizio, e la
+# variabile che quel ramo accende («IF 1 VAR EVAL»: navi «e» scialuppe)
+PRIMO_RAMO_IF = re.compile(r'^\s*IF ((?:d3:)?235 (?:d3:)?149 .*HASOBJ .*LOR|1 VAR) EVAL\s*$')
+# e una variabile che il saluto mette a 1 solo col PNG nella compagnia (Gorn: «IF d3:235 INPARTY EVAL», poi
+# «DECL 0 VAR» e «ASSIGN d3:1 EVAL»): il suo «IF 0 VAR EVAL» e' falso come l'INPARTY
+
+
+def falsi_del_listato(righe):
+    """Le righe IF che nella partita nuova sono false: FALSO_IF e gli «IF n VAR EVAL» delle variabili accese solo dentro
+    un IF d3:235 INPARTY."""
+    falsi, dentro, decl = set(), False, None
+    for r in righe:
+        if FALSO_IF[0].match(r):
+            dentro, decl = True, None
+            continue
+        if dentro:
+            m = re.match(r'\s*DECL (\d+) VAR\s*$', r)
+            if m:
+                decl = m.group(1)
+            elif decl is not None and re.match(r'\s*ASSIGN (?:d3:)?1 EVAL\s*$', r):
+                falsi.add('IF %s VAR EVAL' % decl)
+            elif re.match(r'\s*(ENDIF|ELSE)\b', r):
+                dentro = False
+    return falsi
 # i listati di chi parla da attore temporaneo (core/converse.cpp, get_script_num: fuoco fatuo e guardia)
 ATTORI_TEMPORANEI = {201, 202}
 # bit che non sono scoperte ma un numero: Penumbra tiene nei bit 1-3 la fascia di karma dell'ultima lettura + 1
@@ -112,14 +143,23 @@ def presentazione(righe, ctx, po):
     bit del PNG stesso (IF d3:235 N FLAG EVAL: le varianti di dopo un filo o una reazione, F6.2-F6.4) nella partita
     nuova e' falso, e il suo ramo si salta fino al suo ELSE o al suo ENDIF. Cosi' la scheda dei Personaggi non anticipa
     come finisce una missione (il Fabbricante gargoyle della F6.4, mod/converse/B073_Goodscrafter.u6s, risposta «job»:
-    collaudo del 9/10/2026)."""
+    collaudo del 9/10/2026). Allo stesso modo si saltano gli IF di falsi_del_listato() (audit del 15/12/2026)."""
+    falsi = falsi_del_listato(righe)
     for i, r in enumerate(righe):
         m = re.match(r'\s*KEYWORDS "(.*)"', r)
         if not m or 'job' not in m.group(1).split(','):
             continue
         pezzi = []
         salta = 0           # dentro il ramo di un IF sul bit del PNG stesso: la profondita' degli IF annidati
+        aperti = 0          # IF presi per veri (il primo ramo) ancora aperti: il loro ELSE si salta fino all'ENDIF
+        oltre = 0           # dentro un ELSE da saltare: la profondita'
         for r2 in righe[i + 1:]:
+            if oltre:
+                if re.match(r'\s*IF\b', r2):
+                    oltre += 1
+                elif re.match(r'\s*ENDIF\b', r2):
+                    oltre -= 1
+                continue
             if salta:
                 if re.match(r'\s*IF\b', r2):
                     salta += 1
@@ -128,8 +168,18 @@ def presentazione(righe, ctx, po):
                 elif salta == 1 and re.match(r'\s*ELSE\b', r2):
                     salta = 0           # il ramo ELSE, che nella partita nuova vale
                 continue
-            if SE_STESSO_IF.match(r2):
+            if SE_STESSO_IF.match(r2) or any(f.match(r2) for f in FALSO_IF) or r2.strip() in falsi:
                 salta = 1
+                continue
+            # un IF da prendere per vero, con un ELSE e il testo che segue il suo ENDIF (Peer: «Vendo navi e scialuppe.»)
+            if re.match(r'\s*IF\b', r2) and PRIMO_RAMO_IF.match(r2):
+                aperti += 1
+                continue
+            if aperti and re.match(r'\s*ELSE\b', r2):
+                aperti, oltre = aperti - 1, 1
+                continue
+            if aperti and re.match(r'\s*ENDIF\b', r2):
+                aperti -= 1
                 continue
             # si prende il primo ramo: ci si ferma all'ELSE di una condizione o alla risposta successiva
             if re.match(r'\s*(KEYWORDS|JUMP|BYE|ENDANSWER|ASK|ELSE|L\d+:)', r2):

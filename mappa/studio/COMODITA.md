@@ -13,6 +13,10 @@ carta di Britannia, `mappa_mondo`, tasto W e sfera di cristallo (lavoro motore 2
 § «Carta di Britannia»). F6.7, D29 e D30: il canto del bardo al bivacco, `canto_bardo` (lavoro motore 3,
 14 ottobre 2026; § «Canto del bardo»). F6.7, D51: le comodità nuove nascono spente per chi gioca già nella
 modalità purista (lavoro motore 1, 9 ottobre 2026; § «Le comodità nuove e la modalità purista»).
+Onda 1 dell'audit del 15/12/2026 (sessione MOTORE): l'undicesima comodità, `barra_karma` (la barra del
+karma e i suoi annunci, che erano l'unica aggiunta visibile anche nella purista); il libro degli
+incantesimi conta anche i reagenti dei compagni accanto quando `reagenti_compagnia` è accesa; un
+compagno ammaliato non presta più reagenti né chiavi.
 
 Solo ScummVM (la nostra, `scummvm-it`) e solo Ultima VI. Nel menu di gioco (Esc) c'è un
 pulsante nuovo, **Comodità**, fra «Opzioni di gioco» e «Trucchi». Apre una finestra con una
@@ -42,13 +46,14 @@ Lua e in questo documento.
 | `dispensa_sicura` | Dispensa sicura | `Safe pantry:` | `kComfortSafePantry` | sì | **com'è** | al bivacco, come l'originale (prova P9), non si mangiano mai l'aglio (67) né l'uovo di drago (417) e non si bevono vino (115), idromele (116) e birra (117); ordine di preferenza dei cibi; il messaggio dice che cosa si mangia o che cosa si conserva; conferma al doppio clic su aglio e uovo. Spenta: come Nuvie | 3 | **fatta** (`TimedRest::eat`, `use_food`) |
 | `portachiavi` | Portachiavi di compagnia | `Party keyring:` | `kComfortPartyKeyring` | sì | no | una porta si **sblocca** (non si apre) se la chiave ce l'ha chiunque della compagnia: «sbloccata con la chiave di Iolo» | 9 | **fatta** (`use_door`, `use_container`) |
 | `reagenti_mancanti` | Quali reagenti mancano | `Tell missing reagents:` | `kComfortMissingReagents` | sì | no | quando un incantesimo non parte, il gioco dice quali reagenti mancano, con i nomi del glossario | 10 (a) | **fatta** (`Magic::cast`) |
-| `reagenti_compagnia` | Reagenti dai compagni | `Reagents from companions:` | `kComfortPartyReagents` | sì | no | chi lancia prende i reagenti che gli mancano da un compagno accanto | 10 (b) | **fatta** (`Magic::cast`) |
+| `reagenti_compagnia` | Reagenti dai compagni | `Reagents from companions:` | `kComfortPartyReagents` | sì | no | chi lancia prende i reagenti che gli mancano da un compagno accanto (vivo, sveglio, non paralizzato e, dall'onda 1, non ammaliato: `comfort_companion_near`); dall'onda 1 anche il numero accanto all'incantesimo nel libro conta i reagenti dei compagni accanto, che prima mostrava 0 per un incantesimo che si poteva lanciare (`SpellView::set_spell_caster`) | 10 (b) | **fatta** (`Magic::cast`, `views/spell_view.cpp`) |
 | `parole_accentate` | Parole accentate cliccabili | `Clickable accented words:` | `kComfortAccentedWords` | sì | **com'è** | le parole chiave con l'accento diventano pulsanti interi (prima «virt» per *virtù*, 32 casi); nella pergamena classica il clic prende la parola anche sulla prima lettera | 11 | **fatta** (`ConverseGump`, `MsgScroll`, `Font`) |
 | `ora_lune` | Data e lune dagli orologi | `Date and moons on clocks:` | `kComfortClockMoons` | sì | no | guardando un orologio o una meridiana anche la data e la meta dei portali lunari (con la regola dell'originale, sotto) | 24 | **fatta** (`look_clock`) |
 | `portali_combattimento` | Portali in combattimento | `Moongates in combat mode:` | `kComfortMoongateCombat` | sì | no | accesa: il portale lunare funziona anche in modo combattimento, come ha sempre fatto ScummVM. Spenta: in modo combattimento ci si ferma sopra il portale, senza messaggio, come nell'originale | — (prova P8) | **fatta** (`enter_moongate`) |
 | `diario_gioco` | Diario nel gioco (tasto J) | `In-game journal (J key):` | `kComfortGameJournal` | sì | no | il tasto **J** legge nella pergamena dei messaggi, pagina per pagina come i libri, il diario che il cronista scrive in `privato/diario_gioco.txt` (le ultime righe della cronaca e le missioni aperte); Esc a fine pagina salta alle missioni, poi chiude. Spenta: J è un tasto sconosciuto («cosa?»), come nell'originale | 28 | **fatta** (`misc/journal.cpp`, `ActionJournal`) |
 | `mappa_mondo` | Carta di Britannia (W) | `Map of Britannia (W key):` | `kComfortWorldMap` | sì | no | il tasto **W**, in superficie, apre sulla finestra della mappa `WORLDMAP.BMP`, la carta di Origin che l'originale non mostra mai (un pixel per grado del sestante), con la compagnia che lampeggia e un mirino che le frecce muovono di un grado; Invio scrive i gradi come il sestante. La **sfera di cristallo**, in superficie, fa scegliere il punto sulla carta invece di chiedere i gradi. Sotto terra W dice una riga e la sfera chiede i gradi. Spenta: W è un tasto sconosciuto («cosa?») e la sfera chiede i gradi, come nell'originale | 32 | **fatta** (`gui/widgets/world_map.cpp`, `ActionWorldMap`, `use_crystal_ball`) |
 | `canto_bardo` | Il bardo canta le gesta | `Bard sings our deeds:` | `kComfortBardSong` | sì | no | al bivacco, finiti i pasti e dopo la riga di chi monta di guardia, il bardo della compagnia (Iolo, se no Gwenno o Leodon) canta nella pergamena la strofa che il cronista scrive in `privato/canto_bivacco.txt` sulle ultime imprese; `vivo.json` dice quale strofa ha cantato e chi (`canto`, `cantore`), e il cronista la scrive nella Cronaca. Senza file, o con un file vecchio o che non torna, la riga di sempre. Spenta: «Iolo suona una melodia.», come oggi (l'originale dice «Iolo fa musica.») | D29, D30 | **fatta** (`misc/bard_song.cpp`, `TimedRest`) |
+| `barra_karma` | Barra del karma | `Karma bar:` | `kComfortKarmaBar` | sì | no | la barra a cinque tacche del karma nel margine dello schermo (nello stile nuovo sopra la mappa) e le righe «Il tuo spirito si fa più leggero…» / «Un'ombra scende sul tuo spirito…» quando cambia fascia. Spenta: niente barra e niente righe, come l'originale e Nuvie; riaccesa, la fascia di quel momento non viene annunciata | audit 15/12/2026, rilievo 7 | **fatta** (`gui/widgets/karma_bar.cpp`) |
 
 Il pulsante del menu è `Comforts` → «Comodità»; i due pulsanti sono `Purist mode` →
 «Modalità purista» e `All on` → «Tutte accese».
@@ -82,10 +87,10 @@ l'aglio. Tipi nuovi vanno prima concordati con il cronista; campi nuovi, facolta
 ci sono già passano così come sono (`registro.py`, `evento()`): si documentano in `TELEMETRIA.md`.
 
 Anche `vivo.json` le porta, nel campo **`comodita`**: `{"dispensa_sicura":1,"portachiavi":0,…,
-"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi dieci) nel suo ordine e in fondo
+"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi undici) nel suo ordine e in fondo
 **`purista`**: 1 se `comforts_purist_mode()`, cioè se tutte stanno al valore della purista
 (`portachiavi`, `reagenti_mancanti`, `reagenti_compagnia`, `ora_lune`, `portali_combattimento`,
-`diario_gioco`, `mappa_mondo` e `canto_bardo` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
+`diario_gioco`, `mappa_mondo`, `canto_bardo` e `barra_karma` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
 scorre le chiavi la salta. Il campo si aggiorna a ogni scrittura, cioè anche subito dopo «Salva».
 Al sito serve, per esempio, per sapere se in ScummVM al bivacco aglio, uovo e bevande restano
 nello zaino, come nell'originale (`dispensa_sicura` a 1), e se i portali in combattimento fanno come
@@ -136,6 +141,7 @@ Esempio:
     diario_gioco=no
     mappa_mondo=no
     canto_bardo=no
+    barra_karma=no
     posizione_mappa_web=si
 
 (questa è la modalità purista con la dispensa e le parole accentate accese, come la dà il

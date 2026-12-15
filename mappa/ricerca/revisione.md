@@ -197,10 +197,32 @@ registrati di una quest) renderebbe automatici `pellegrino` e permetterebbe di r
   dialogo successivo), Finn 163/7 (idem), Andreas 139/7 e Wanda 140/7 (fino al congedo), Kador 135/7
   (fino al pagamento, nello stesso dialogo), Pridgarm 61/2, Selganor 64/7. Un diario cominciato a
   partita avanzata non recupera ciò che si è spento prima.
-- **`profezia_lampo`** conta i giorni dall'inizio del diario, non dall'inizio del gioco (4/7/161):
+- **`profezia_lampo`** («Entro l'anno» dal 15/12/2026: il titolo «Profezia lampo» si confondeva con «In un lampo») conta i giorni dall'inizio del diario, non dall'inizio del gioco (4/7/161):
   con un diario aperto a partita avanzata è più indulgente.
 - **Menu dei bari di Iolo**: può accendere qualunque bit, dare oggetti, cambiare karma e quest_flag
   (A004:173-205, 405-436): passi e traguardi ottenuti così risultano come veri.
+
+## Audit del 15/12/2026: correzioni dell'onda 1 (missioni e traguardi)
+
+Dal rapporto `audit-2026-12-15/contenuti.md` (rilievi 1-15) e da `testi.md`; resoconto completo in
+`audit-2026-12-15/onda1/missioni.md`.
+
+- **Passi morti → `escluso_se`.** Venti passi hanno ora una condizione che li chiude come «strada diversa» o
+  «occasione perduta» (con `escluso_testo` per la riga del diario): `becchini` (la pala chiude in un colpo i messaggi;
+  la pala non serve se la lite si chiude coi messaggi), `mantra_elad/mantra_vero` (mantra sbagliato),
+  `runa_compassione/permesso` (bugia ad Ariana), le scorciatoie di `runa_onesta`, `runa_giustizia` e `cubo_ciclopi`
+  (runa o cubo già in mano). Il campo lo valuta il cronista (specifica nel resoconto); finché non lo fa, i passi restano
+  aperti come prima.
+- **Correzioni con i tipi di sempre.** `becchini/ricompensa` = bit 6 di Glen (arriva anche in fondo ai messaggi);
+  `libro_profezie/prima_lettura` = bit 7 o 6 di Mariah, `traduzione` = bit 6, nuovo, «profezia letta», acceso con il
+  7 in L004 (`mod/converse/A033_Mariah.u6s`): Nystul smette di sollecitare; `runa_onesta/cripta` vale anche con la runa
+  in mano; le sette pergamene di Chuckles valgono anche lette a terra (`conteggio letture`, testo = qualità − 1).
+- **Santuari**: otto passi nuovi `liberazione_0`…`7` (il campo dissolto: evento `uso campo_runa`, o la meditazione,
+  che senza campo dissolto non si fa): 192 passi.
+- **Traguardi**: `otto_parole` con `distinte` (le rune diverse); `socio_della_gilda` vuole anche un acquisto da Budo
+  (gruppo 5): col solo bit 7 era il doppione di `collega_di_gilda`; `profezia_lampo` → «Entro l'anno»; `g_codex`
+  («Tieni fra le mani il Codex», impossibile: peso 0) diventa «Leggi il Codex» nel modulo del cronista.
+- **Indizi**: il livello 1 delle catacombe e di Naxatilor non dà più risposta, luogo e parola chiave.
 
 ## Note per il cronista e il sito (file non toccati)
 

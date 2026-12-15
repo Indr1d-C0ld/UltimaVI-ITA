@@ -6,6 +6,11 @@ La superficie (1024 tile, 16384 px) va dallo zoom 0 al 6; i livelli sotterranei
 (256 tile, 4096 px) dal 2 al 6. Oltre il 6 ingrandisce il browser, a pixel netti.
 
   genera_tessere.py CARTELLA_MAPPE CARTELLA_USCITA
+
+CARTELLA_MAPPE deve avere u6-map-level-0.png ... u6-map-level-5.png, le mappe intere di ogni livello a un
+pixel per pixel di gioco (palette di U6PAL). Nessuno strumento del progetto le produce e le copie usate per le
+tessere di oggi non ci sono piu': per questo le tessere (mappa/web/tessere/) sono tracciate nel repository e
+questo strumento serve solo a chi ha quelle immagini. Le tessere tracciate restano la fonte da usare.
 """
 import os
 import sys
@@ -49,7 +54,12 @@ def _palette_image(pal):
 
 
 def main():
+    if len(sys.argv) != 3 or sys.argv[1] in ('-h', '--help'):
+        sys.exit(__doc__)
     src, out = sys.argv[1], sys.argv[2]
+    mancano = [n for n in ('u6-map-level-%d.png' % lv for lv in range(6)) if not os.path.isfile(os.path.join(src, n))]
+    if mancano:
+        sys.exit('genera_tessere.py: in %s mancano %s (vedi l\'uso: genera_tessere.py --help)' % (src, ', '.join(mancano)))
     for level in range(6):
         pyramid(os.path.join(src, 'u6-map-level-%d.png' % level), out, level)
 

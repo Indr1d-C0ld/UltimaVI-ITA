@@ -13,7 +13,7 @@ italiani accettati (per esempio "resistenza" per `resi`).
 - **What valued item canst one find near the spawning grounds of Hydras?** — Quale prezioso ingrediente si trova presso i luoghi dove si riproducono le idre?  
   risposta: `nigh,mush` → italiano accettato: `bell,fung,nigh,mush`
 - **How canst one fend off rotworms?** — Come si tengono lontani i vermi putridi?  
-  risposta: `torc,fire,flam,burn,pass` → italiano accettato: `torc,fuoc,fiam,bruc,torc,fire,flam,burn,pass`
+  risposta: `torc,fire,flam,burn,pass` → italiano accettato: `torc,fuoc,fiam,bruc,fire,flam,burn,pass`
 - **How doth sea serpents attack?** — Come attaccano i serpenti marini?  
   risposta: `fire,ball,swip,tail` → italiano accettato: `pall,sfer,fuoc,coda,fire,ball,swip,tail`
 - **What creature art wisps oft mistaken for?** — Con quale creatura si confondono spesso i fuochi fatui?  
@@ -22,7 +22,7 @@ italiani accettati (per esempio "resistenza" per `resi`).
   risposta: `beak` → italiano accettato: `becc,beak`
 - **Where hath images of the silver serpent been seen?** — Dove sono state viste immagini del serpente d'argento?  
   risposta: `tomb,wall,anci,monu` → italiano accettato: `tomb,pare,mura,muri,anti,monu,wall,anci`
-- **What art reapers remnants of?** — Di che cosa sono i resti, i mietitori?  
+- **What art reapers remnants of?** — I mietitori: di che cosa sono i resti?  
   risposta: `anci,ench,fore` → italiano accettato: `fore,inca,bosc,anti,anci,ench`
 
 ## Mariah (Lycaeum): le sillabe magiche

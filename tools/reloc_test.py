@@ -1,5 +1,9 @@
-"""Collaudo rilocazione: testi allungati/accorciati, poi rilettura e confronto strutturale."""
+"""Collaudo rilocazione: testi allungati/accorciati, poi rilettura e confronto strutturale.
+
+  python3 tools/reloc_test.py   (legge ul6/; esce con 1 se una prova diverge)
+"""
 import copy
+import sys
 
 import u6conv
 from roundtrip import scripts
@@ -45,3 +49,4 @@ for name, k, s in scripts():
                 i = next(i for i in range(min(len(a), len(c))) if a[i] != c[i]) if len(a) == len(c) else 'len %d/%d' % (len(a), len(c))
                 print(name, k, how, 'diverge a', i)
 print(n, 'prove,', bad, 'divergenti')
+sys.exit(1 if bad or n == 0 else 0)

@@ -308,19 +308,17 @@
     return Array.isArray(di) ? di.some(conNon) : conNon(di);
   }
 
-  // le due date di uno sblocco, nel carattere del gioco: quella reale e quella di Britannia nella forma della riga di
-  // data del gioco ("7-04-0161 08:10"), per esteso al passaggio del puntatore e per i lettori di schermo. Nella carta
-  // piu' stretta la data reale va a capo dopo una barra (<wbr>), non a meta' di un numero
+  // la data di uno sblocco (onda 1, D14: prima erano due date nude, una sopra l'altra, senza dire quale fosse quale):
+  // quella di Britannia per esteso («in Britannia il 7 giugno 161, ore 15:15»); la data reale nel suggerimento e per i
+  // lettori di schermo. Senza la data di Britannia (un traguardo segnato a mano) si vede la data reale
   function quando(s) {
-    var d = s.gioco ? String(s.gioco).split(' ') : [], r = U6.dataReale(s.reale).replace(',', '');
-    var html = r ? '<span class="numero"><span class="nascosto">' + (s.manuale ? 'Segnato a mano il ' : 'Sbloccato il ') +
-      '</span>' + esc(r).replace(/\//g, '/<wbr>') + '</span>' : '';
+    var d = s.gioco ? String(s.gioco).split(' ') : [], r = U6.dataReale(s.reale);
+    var reale = r ? (s.manuale ? 'Segnato a mano il ' : 'Sbloccato il ') + r : '';
     if (d.length === 2) {
-      var esteso = 'in Britannia: ' + U6.dataGioco(d[0], d[1]);
-      html += '<span class="numero" title="' + esc(esteso) + '"><span aria-hidden="true">' + esc(s.gioco) + '</span>' +
-        '<span class="nascosto">' + esc(esteso) + '</span></span>';
+      return '<p class="quando"' + (reale ? ' title="' + esc(reale) + '"' : '') + '>in Britannia il ' + esc(U6.dataGioco(d[0], d[1])) +
+        (reale ? '<span class="nascosto">. ' + esc(reale) + '</span>' : '') + '</p>';
     }
-    return html ? '<p class="quando">' + html + '</p>' : '';
+    return reale ? '<p class="quando">' + esc(reale) + '</p>' : '';
   }
 
   // --- disegno -----------------------------------------------------------------------------------------------
@@ -399,8 +397,8 @@
         'Anticipa un luogo o un fatto della storia: la descrizione si legge quando lo sblocchi, o con lo spoiler «Tutto».' :
         esc(t.descrizione || '');
       // nel documento prima il testo (il titolo e' quello che si cerca), poi la medaglia; la griglia li rimette in fila
-      return '<article class="traguardo ' + (s ? 'sbloccato cartiglio' : 'da-sbloccare') + (t.segreto && !s ? ' segreto' : '') +
-        (t.id === recente ? ' ultimo' : '') + '">' +
+      return '<article id="t-' + esc(t.id) + '" tabindex="-1" class="traguardo ' + (s ? 'sbloccato cartiglio' : 'da-sbloccare') + (t.segreto && !s ? ' segreto' : '') +
+        (t.id === recente ? ' ultimo' : '') + (t.id === daMostrare ? ' evidenziato' : '') + '">' +
         '<div class="corpo-traguardo"><h3>' + titolo + '</h3>' +
         '<p class="descrizione' + (velata ? ' velata' : '') + '">' + descrizione + '</p>' +
         (q ? '<div class="contatore" data-id="' + esc(t.id) + '">' + barra(q.n, q.max, q.etichetta, true, false, leggiMisura(t, q)[1]) +
@@ -416,8 +414,8 @@
         '<p class="etichette"><span class="categoria-traguardo">' + U6.tesseraHtml(c.tessera, 0.5) +
           '<span class="nome-categoria">' + esc(c.breve || c.nome) + '</span></span>' + bolli(t, s, nascosto) + '</p></div>' +
         '</article>';
-    }).join('') || '<p class="vuoto">' + (celati.segreto + celati.anticipa ? 'Nessun traguardo da mostrare in questa scelta.' :
-      'Nessun traguardo in questa scelta.') + '</p>');
+    }).join('') || '<p class="vuoto">' + (celati.segreto + celati.anticipa ? 'Nessun traguardo da mostrare con questi filtri e questo livello di spoiler.' :
+      'Nessun traguardo con questi filtri: cambiate categoria o stato.') + '</p>');
     // quanti ne tiene fuori il livello di spoiler
     var nota = el('celati');
     nota.hidden = !(celati.segreto + celati.anticipa);
@@ -462,7 +460,8 @@
     d.className = 'avviso';
     d.innerHTML = vinti.length === 1 ? '<strong>Traguardo sbloccato</strong><br>' + esc(vinti[0].titolo) :
       '<strong>' + vinti.length + ' traguardi sbloccati</strong><br>' +
-      vinti.slice(0, 3).map(function (t) { return esc(t.titolo); }).join(', ') + ' e altri ' + (vinti.length - 3);
+      vinti.slice(0, 3).map(function (t) { return esc(t.titolo); }).join(', ') +
+      (vinti.length - 3 === 1 ? ' e un altro' : ' e altri ' + (vinti.length - 3));
     el('avvisi').appendChild(d);
     setTimeout(function () { d.classList.add('via'); }, 6000);
     setTimeout(function () { d.remove(); }, 7000);
@@ -533,7 +532,7 @@
       // aggiorna aggiornaContatori
       var barre = tutti.filter(function (t) { return progresso(t); }).map(function (t) { return t.id; });
       var f = JSON.stringify([p, nuovi, carr, barre, ai]);
-      if (f !== firma) { firma = f; disegna(); } else aggiornaContatori();
+      if (f !== firma) { firma = f; disegna(); if (daMostrare) mostraChiesto(); } else aggiornaContatori();
       aggiornaRune();
     });
   }
@@ -563,13 +562,52 @@
     if (!b) return;
     filtroStato = b.dataset.stato;
     premi('filtro-stato', 'data-stato', filtroStato);
+    scriviHash();
     disegna();
   });
   el('filtro-categorie').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]');
     if (!b || b.disabled) return;
     filtroCat = b.dataset.cat;
+    scriviHash();
     disegna();
+  });
+
+  // Onda 1, D13: i filtri stanno nell'indirizzo (#cat=missioni&stato=si), cosi' restano ricaricando e si possono
+  // mandare; #t=<id> apre la griglia su quella carta (dal Diario: «Traguardo sbloccato»), con i filtri che la mostrano
+  var daMostrare = null;
+  function leggiHash() {
+    var h = new URLSearchParams(location.hash.slice(1));
+    var st = h.get('stato'), cat = h.get('cat'), t = h.get('t');
+    filtroStato = st === 'si' || st === 'no' ? st : '';
+    filtroCat = cat && /^[a-z0-9_]+$/.test(cat) ? cat : '';
+    daMostrare = t && /^[A-Za-z0-9_.:-]+$/.test(t) ? t : null;
+    premi('filtro-stato', 'data-stato', filtroStato);
+  }
+  function scriviHash() {
+    var h = new URLSearchParams();
+    if (filtroCat) h.set('cat', filtroCat);
+    if (filtroStato) h.set('stato', filtroStato);
+    daMostrare = null;
+    var nuovo = h.toString();
+    if (nuovo !== location.hash.slice(1)) history.replaceState(history.state, '', nuovo ? '#' + nuovo : location.pathname + location.search);
+  }
+  // dopo il disegno: la carta chiesta in vista e col fuoco. Se i filtri dell'indirizzo la escludevano, si tolgono; se
+  // la tiene fuori il livello di spoiler, lo si dice
+  function mostraChiesto() {
+    if (!daMostrare || !perId[daMostrare]) return;
+    var c = document.getElementById('t-' + daMostrare);
+    if (!c && (filtroCat || filtroStato)) { filtroCat = ''; filtroStato = ''; premi('filtro-stato', 'data-stato', ''); disegna(); c = document.getElementById('t-' + daMostrare); }
+    if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); }
+    else el('celati').textContent = 'Il traguardo chiesto non si mostra con questo livello di spoiler. ' + el('celati').textContent;
+    daMostrare = null;
+  }
+  leggiHash();
+  // solo un indirizzo dei filtri (con «=»): «Vai al contenuto» porta a #contenuto e non deve azzerarli
+  window.addEventListener('hashchange', function () {
+    if (location.hash && location.hash.indexOf('=') < 0) return;
+    leggiHash();
+    if (applicata) { disegna(); mostraChiesto(); }
   });
   // il livello di spoiler cambiato nelle Preferenze (o in un'altra scheda): si ridisegna, se c'e' gia' qualcosa
   document.addEventListener('u6:spoiler', function () { if (applicata) disegna(); });
@@ -620,6 +658,6 @@
       }
     });
     giro();
-    setInterval(giro, 5000);
+    U6.giro(giro, 5000);   // fermo a scheda nascosta, ogni 15 s a gioco spento (onda 1, D4)
   });
 }());

@@ -28,7 +28,7 @@
     sessione: ['Sessioni', 890, 'salmone'], luogo: ['Luoghi', 614, 'salmone'], livello: ['Profondità', 630, 'salmone'],
     incontro: ['Incontri', 402, 'salmone'], compagnia: ['Compagnia', 384, 'magenta'],
     livello_personaggio: ['Crescita', 527, 'magenta'], karma: ['Karma', 872, 'magenta'], oggetto: ['Oggetti', 623, 'salmone'],
-    quest: ['Missioni', 691, 'salmone'], traguardo: ['Traguardi', 0, 'magenta'], morte: ['Morte', 892, 'rosso'],
+    quest: ['Missioni', 691, 'salmone'], traguardo: ['Traguardi', 0, 'magenta'], morte: ['Cadute', 892, 'rosso'],
     finale: ['Finale', 570, 'blu'], veicolo: ['Viaggi', 688, 'salmone'], viaggio: ['Portali', 605, 'blu'],
     gargoyle: ['Lingue', 0, 'blu'], partita: ['Partita', 409, 'grigio'],
     // le righe nuove della F5 (5.5): compaiono da sole quando il cronista comincia a scriverle
@@ -342,6 +342,10 @@
     if (e.tipo === 'record' && conStatistiche) {
       azioni.push('<a href="statistiche.php#riquadro-record" data-chiave="albo:' + e.id + '">nell\'albo</a>');
     }
+    // un traguardo sbloccato (rif = l'id): la sua carta nella pagina Traguardi (onda 1, D13)
+    if (e.tipo === 'traguardo' && e.rif != null && /^[A-Za-z0-9_.:-]+$/.test(String(e.rif))) {
+      azioni.push('<a href="traguardi.php#t=' + encodeURIComponent(String(e.rif)) + '" data-chiave="traguardo:' + e.id + '">fra i traguardi</a>');
+    }
     var scatto = e.tipo === 'schermata' && conArchivio && /^schermata:([1-9]\d{0,17})$/.exec(String(e.rif));
     if (scatto) {
       azioni.push('<a href="archivio.php#schermata=' + scatto[1] + '" data-chiave="archivio:' + e.id + '">nell\'archivio</a>');
@@ -459,7 +463,8 @@
     if (voci.length) {
       html += '<h4 class="titolo-bollettini">' + (boll.length === 1 ? 'Il bollettino della battaglia' : 'I bollettini delle battaglie') +
         '</h4><ol class="bollettini">' + voci.join('') + '</ol>' + (boll.length > MAX_BOLLETTINI ?
-        '<p class="nota-grigia altre-battaglie">E altre ' + (boll.length - MAX_BOLLETTINI) + ' battaglie.</p>' : '');
+        '<p class="nota-grigia altre-battaglie">' + (boll.length - MAX_BOLLETTINI === 1 ? 'E un\'altra battaglia.' :
+          'E altre ' + (boll.length - MAX_BOLLETTINI) + ' battaglie.') + '</p>' : '');
     }
     return html || '<p class="vuoto">Il resoconto di questa sessione è vuoto.</p>';
   }
@@ -514,12 +519,21 @@
     return html.join('');
   }
 
+  var attesaConta = 0, contaDetta = '';
   function disegnaCronaca() {
-    var q = ricerca();
+    var q = ricerca(), vis = eventi.filter(function (e) { return visibile(e, q); });
     // la cronaca vuota perche' niente risponde alla ricerca (o ai filtri) lo dice, invece di dire che non c'e' niente
-    riscrivi('cronaca', htmlEventi(eventi.filter(function (e) { return visibile(e, q); }).reverse()) ||
+    riscrivi('cronaca', htmlEventi(vis.slice().reverse()) ||
       (eventi.length ? '<li class="vuoto">Nessun evento risponde alla ricerca o ai filtri scelti.</li>' :
-      '<li class="vuoto">Ancora nessun evento. Avvia il gioco con <code>gioca.sh</code>: il cronista annota tutto da solo.</li>'));
+      '<li class="vuoto">Ancora nessun evento. Avviate il gioco con <code>./avvia.sh</code>: il cronista annota tutto da solo.</li>'));
+    // onda 1, D18: con una ricerca, quanti eventi rispondono, detto una volta quando la scrittura si ferma
+    clearTimeout(attesaConta);
+    var testo = q ? (vis.length === 1 ? '1 evento' : vis.length + ' eventi') + ' su ' + eventi.length : '';
+    attesaConta = setTimeout(function () {
+      if (testo === contaDetta) return;
+      contaDetta = testo;
+      el('conta-ricerca').textContent = testo;
+    }, 700);
   }
 
   // eventi arrivati col giro periodico: vanno in cima senza riscrivere le righe gia' presenti
@@ -541,16 +555,22 @@
     b.setAttribute('aria-pressed', String(acceso));
   }
 
+  // Onda 1, D1: il filtro «Sessioni» conta le sessioni come la scheda in cima, cioe' le righe che le aprono (come
+  // cronista.py, APRE_SESSIONE), non anche quelle che le chiudono
+  var APRE_SESSIONE = /^(Comincia|Riprendi) il viaggio/;
   function disegnaFiltri() {
-    var presenti = {};
-    eventi.forEach(function (e) { presenti[e.tipo] = (presenti[e.tipo] || 0) + 1; });
+    var presenti = {}, conta = {};
+    eventi.forEach(function (e) {
+      presenti[e.tipo] = (presenti[e.tipo] || 0) + 1;
+      if (e.tipo !== 'sessione' || APRE_SESSIONE.test(String(e.testo))) conta[e.tipo] = (conta[e.tipo] || 0) + 1;
+    });
     var tipi = Object.keys(TIPI).filter(function (k) { return presenti[k]; });
     var bottoni = el('filtro-eventi').querySelectorAll('button[data-tipo]');
     // stessi tipi di prima: si aggiornano solo i conteggi e i bottoni restano quelli (fuoco compreso)
     if (bottoni.length === tipi.length && tipi.every(function (k, i) { return bottoni[i].dataset.tipo === k; })) {
       tipi.forEach(function (k, i) {
         statoFiltro(bottoni[i], k);
-        bottoni[i].querySelector('.conta').textContent = presenti[k];
+        bottoni[i].querySelector('.conta').textContent = conta[k] || 0;
       });
       return;
     }
@@ -558,7 +578,7 @@
       var acceso = filtri[k] !== false;
       return '<button type="button" class="comando filtro' + (acceso ? ' attivo' : '') + '" data-tipo="' + k + '" aria-pressed="' +
         acceso + '" title="' + esc(TIPI[k][0]) + '"><span class="pulsante" data-famiglia="' + TIPI[k][2] + '">' + segnoTipo(k) +
-        '</span><span class="etichetta"><span class="nome-filtro">' + esc(TIPI[k][0]) + '</span> <span class="conta">' + presenti[k] +
+        '</span><span class="etichetta"><span class="nome-filtro">' + esc(TIPI[k][0]) + '</span> <span class="conta">' + (conta[k] || 0) +
         '</span></span></button>';
     }).join(''));
   }
@@ -859,7 +879,7 @@
     if (livello === 0) return h + '<p class="nota-grigia">Con lo spoiler «Nessuno» il diario non dice dove andare né chi cercare.</p>';
     var st = vivo && vivo.stato;
     if (!st || !numero(st.x) || !numero(st.y)) {
-      return h + '<p class="nota-grigia">Lo stato dal vivo non c\'è ancora: arriva quando il gioco è acceso con <code>gioca.sh</code>.</p>';
+      return h + '<p class="nota-grigia">Lo stato dal vivo non c\'è ancora: arriva quando il gioco è acceso con <code>./avvia.sh</code>.</p>';
     }
     if (partita && partite.length && partite[0].id !== partita) {
       return h + '<p class="nota-grigia">Il gioco dal vivo è un\'altra partita (n. ' + esc(partite[0].id) + ', ' + esc(partite[0].avatar) +
@@ -974,13 +994,20 @@
 
   // la scheda del personaggio: etichetta e valore, come FOR: e DES: nel gioco
   function disegnaStat(stat, p) {
+    // onda 1, D9: nessuna partita ancora: il cartiglio della prima visita al posto degli zeri
+    var benvenuto = el('primo-viaggio'), primo = !partite.length && typeof U6.primoViaggio === 'function';
+    if (benvenuto) {
+      if (primo && !benvenuto.innerHTML) benvenuto.innerHTML = U6.primoViaggio();
+      benvenuto.hidden = !primo;
+      el('statistiche').hidden = primo;
+    }
     var ore = Math.floor((stat.secondi_di_gioco || 0) / 3600), min = Math.floor(((stat.secondi_di_gioco || 0) % 3600) / 60);
     var voci = [
       ['Sessioni', stat.sessioni || 0], ['Tempo di gioco', ore + ' h ' + String(min).padStart(2, '0') + ' min'],
       ['Giorni in Britannia', stat.giorni || 0], ['Passi', Math.round(stat.passi || 0).toLocaleString('it-IT')],
-      ['Persone conosciute', stat.png_conosciuti || 0], ['Luoghi visitati', stat.luoghi_visitati || 0],
-      // solo le morti dell'Avatar: le «Cadute» degli Annali contano anche i compagni caduti
-      ['Città', (stat.citta_visitate || 0) + ' su 12'], ['Morti dell\'Avatar', stat.morti || 0]
+      ['Abitanti conosciuti', stat.png_conosciuti || 0], ['Luoghi visitati', stat.luoghi_visitati || 0],
+      // solo le cadute dell'Avatar: il filtro «Cadute» e gli Annali contano anche i compagni caduti
+      ['Città', (stat.citta_visitate || 0) + ' su 12'], ['Cadute dell\'Avatar', stat.morti || 0]
     ];
     el('statistiche').innerHTML = voci.map(function (v) {
       return '<div class="stat"><dt>' + esc(v[0]) + '</dt><dd class="numero">' + esc(v[1]) + '</dd></div>';
@@ -1585,6 +1612,6 @@
     return Promise.all([caricaNomi(), caricaAnnotazioni().catch(function () { /* senza annotazioni i link dicono tutti 'annota' */ }),
       caricaIndizi(), typeof U6.spoilerPronto === 'function' ? U6.spoilerPronto().catch(function () {}) : null]);
   }).then(function () { scriviSpoiler(); return giro(); }).then(function () {
-    setInterval(giro, 5000);
+    U6.giro(giro, 5000);   // fermo a scheda nascosta, ogni 15 s a gioco spento (onda 1, D4)
   });
 }());

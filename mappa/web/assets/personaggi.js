@@ -213,7 +213,7 @@
       barra('Indossato', p.indossato, p.massimo_indossato) + barra('Portato', p.portato, p.massimo, troppo ? 'salute-critica' : '') +
       '<p class="nota-grigia">In pietre, come la riga dell\'inventario del gioco: indossa ' + p.indossato + ' su ' + nd(p.massimo_indossato) +
       ' (la forza) e porta in tutto ' + p.portato + ' su ' + nd(p.massimo) + ' (la forza per due), contenitori compresi.' +
-      (troppo ? ' È sovraccarico: non può prendere altro.' : '') + '</p>';
+      (troppo ? ' Troppo carico: non può prendere altro.' : '') + '</p>';
   }
   function testoIndossati(m, img) {
     if (m.indossati === null) return '<p class="nota-grigia">Oggetti indossati: ' + ND + '</p>';
@@ -437,9 +437,9 @@
     0: 'è immobile', 12: 'pascola', 14: 'è immobile', 15: 'fa la guardia', 16: 'fa la guardia', 17: 'sta di vedetta',
     0x86: 'è in cammino', 0x87: 'sta in piedi', 0x88: 'sta in piedi', 0x89: 'sta in piedi', 0x8a: 'sta in piedi',
     0x8b: 'fa la ronda', 0x8c: 'fa la ronda', 0x8d: 'va avanti e indietro', 0x8e: 'va avanti e indietro',
-    0x8f: 'gironzola', 0x90: 'lavora', 0x91: 'dorme', 0x92: 'sta seduto', 0x93: 'mangia', 0x94: 'lavora nei campi',
+    0x8f: 'gironzola', 0x90: 'lavora', 0x91: 'dorme', 0x92: 'siede', 0x93: 'mangia', 0x94: 'lavora nei campi',
     0x95: 'suona', 0x96: 'chiacchiera', 0x98: 'suona la campana', 0x99: 'attacca briga', 0x9a: 'dà la caccia ai topi',
-    0x9b: 'attacca il gruppo'
+    0x9b: 'attacca la compagnia'
   };
   var NOMI_SPOILER = ['Nessuno', 'Prudente', 'Tutto'];
   // la finestra della mappa del gioco: 11x11 tessere intorno all'Avatar (map_window.cpp)
@@ -1148,7 +1148,7 @@
     return '<ul class="appunti-scheda">' + lista.slice(0, 20).map(function (a) {
       return '<li><a href="quaderno.php#appunto=' + (+a.id || 0) + '">' + esc(a.titolo || 'Senza titolo') + '</a>' +
         ((a.tag || []).length ? ' ' + a.tag.map(function (t) { return '<span class="tag-in-linea">#' + esc(t) + '</span>'; }).join(' ') : '') + '</li>';
-    }).join('') + '</ul>' + (lista.length > 20 ? '<p class="nota-grigia">E altre ' + (lista.length - 20) + '.</p>' : '');
+    }).join('') + '</ul>' + (lista.length > 20 ? '<p class="nota-grigia">' + (lista.length - 20 === 1 ? 'E un\'altra.' : 'E altre ' + (lista.length - 20) + '.') + '</p>' : '');
   }
   // le schermate dove probabilmente c'e': era nella compagnia, o stava (secondo l'agenda) nella finestra del gioco
   function schermateDi(v) {

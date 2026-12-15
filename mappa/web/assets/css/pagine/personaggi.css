@@ -457,3 +457,7 @@ mark.cercata { background-color: var(--carta-2); box-shadow: 0 0 0 var(--px) var
   .bosco, .comandi-album, .livello-spoiler, .scelta-vista, .compagnia-adesso { display: none; }
   .vista { box-shadow: 0 0 0 var(--pv, var(--px)) #000000; }   /* 00 */
 }
+
+/* Onda 1, D16: il conto accanto alle barre in una colonna di larghezza fissa (sette caratteri di Pergamena, «152/180»),
+   allineato a destra: le barre di un elenco finiscono tutte allo stesso punto invece di accorciarsi col conto */
+.barra-album .conto-barra, .barra-compagno .numero { min-width: calc(7 * 8 * var(--px)); text-align: right; }

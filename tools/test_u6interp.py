@@ -20,9 +20,12 @@ listato originale di Fentrissa: Iolo perde le sue 50 monete e Shamino resta a 0.
 
     cd tools; python3 test_u6interp.py
 """
+import os
 import sys
 
 import u6interp
 
 if __name__ == '__main__':
+    if not os.path.isdir(u6interp.SRC) or not any(f.endswith('.u6s') for f in os.listdir(u6interp.SRC)):
+        sys.exit('test_u6interp.py: mancano i listati in %s: prima «python3 tools/u6it.py extract»' % u6interp.SRC)
     sys.exit(0 if u6interp.verifica() else 1)

@@ -92,24 +92,102 @@ const MEMORIE_STATISTICHE = ['stat', 'avanzamento', 'uccisioni_stimate', 'profon
     // F6.2: le reazioni sentite (il mondo si accorge di te: gli id di dati/reazioni.json, memoria 'reazioni' del cronista)
     'reazioni'];
 
+// l'Host ammesso (DNS rebinding) e le intestazioni di sicurezza, con qualunque server (inc/sicurezza.php)
+require_once __DIR__ . '/inc/sicurezza.php';
+u6_controlla_host();
+u6_intestazioni(U6_CSP_API);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+/** La risposta JSON, ed esce. Un testo non UTF-8 (un parametro, una riga della cronaca) diventa U+FFFD, non un corpo vuoto. */
 function rispondi(int $codice, array $dati): never
 {
+    $json = json_encode($dati, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) {
+        error_log('api.php: json_encode: ' . json_last_error_msg());
+        $codice = 500;
+        $json = '{"errore":"risposta non codificabile in JSON","riprova":false}';
+    }
     http_response_code($codice);
-    echo json_encode($dati, JSON_UNESCAPED_UNICODE);
+    echo $json;
     exit;
+}
+
+// i moduli senza i quali nessuna azione funziona: meglio dirlo subito che morire a meta' (servi.sh li carica)
+foreach (['pdo_sqlite' => 'php-sqlite3', 'mbstring' => 'php-mbstring'] as $modulo => $pacchetto) {
+    if (!extension_loaded($modulo)) {
+        rispondi(500, ['errore' => "manca il modulo PHP $modulo (pacchetto $pacchetto; mappa/servi.sh lo carica da sé)",
+            'riprova' => false]);
+    }
+}
+
+// i parametri sono tutti testi: un vettore (x[]=...) non e' mai valido, e cosi' nessuna conversione lo incontra
+foreach ($_GET as $k => $v) {
+    if (!is_string($v)) {
+        rispondi(400, ['errore' => 'parametro ' . preg_replace('/[^A-Za-z0-9_]/', '', (string)$k) . ' non valido']);
+    }
+}
+
+/**
+ * Il codice di SQLite di un'eccezione (primario: 5 BUSY, 6 LOCKED, 26 NOTADB...), o null se non si riconosce. Le
+ * eccezioni del costruttore di PDO non hanno errorInfo: il codice e' nel messaggio («SQLSTATE[HY000] [14] ...»).
+ */
+function codice_sqlite(Throwable $e): ?int
+{
+    $c = $e instanceof PDOException ? ($e->errorInfo[1] ?? null) : null;
+    if (!is_int($c) && preg_match('/(?:General error: |SQLSTATE\[\w+\] \[)(\d+)/', $e->getMessage(), $m)) {
+        $c = (int)$m[1];
+    }
+    return is_int($c) ? $c & 0xff : null;
+}
+
+/**
+ * Il guasto passa da se'? Un database occupato o bloccato, un giornale da ripristinare (lo fa il cronista quando
+ * riparte), un errore di I/O, una tabella non ancora creata: si'. Un file che non e' un database (26), rovinato (11)
+ * o che non si apre (14, i permessi): no, e riprovare ogni 5 secondi non serve a niente.
+ */
+function guasto_passeggero(Throwable $e): bool
+{
+    return !in_array(codice_sqlite($e), [11, 14, 26], true);
+}
+
+/** Che cosa non va, per chi legge l'errore. */
+function motivo_guasto(Throwable $e): string
+{
+    return match (codice_sqlite($e)) {
+        26 => 'il file non è un database SQLite',
+        11 => 'il database è rovinato',
+        14 => 'il file non si apre (permessi della cartella o del file?)',
+        default => 'errore di SQLite ' . (codice_sqlite($e) ?? '?'),
+    };
+}
+
+/** La cronaca non si legge: 503 con 'riprova' solo se il guasto passa da se' (guasto_passeggero()). */
+function guasto_cronaca(Throwable $e): never
+{
+    error_log('api.php: cronaca: ' . $e->getMessage());
+    if (guasto_passeggero($e)) {
+        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+    }
+    rispondi(503, ['errore' => 'cronaca illeggibile: ' . motivo_guasto($e) . ' (privato/cronaca.sqlite)', 'riprova' => false]);
 }
 
 /**
  * Gli appunti non si aprono o non si scrivono: 503, come per la cronaca, con 'riprova' (un file bloccato oltre
- * l'attesa torna da se'). Se manca la cartella privato/appunti (la crea pubblica.sh) riprovare non serve, e lo si dice.
+ * l'attesa torna da se'). Se manca la cartella privato/appunti (la crea pubblica.sh) o il guasto non passa da se'
+ * (guasto_passeggero()) riprovare non serve, e lo si dice.
  */
-function appunti_guasti(string $errore = 'appunti momentaneamente illeggibili: riprova fra poco'): never
+function appunti_guasti(string $errore = 'appunti momentaneamente illeggibili: riprova fra poco', ?Throwable $e = null): never
 {
     if (!is_dir(dirname(DB_APPUNTI))) {
-        rispondi(503, ['errore' => 'manca la cartella degli appunti (privato/appunti, la crea pubblica.sh)']);
+        rispondi(503, ['errore' => 'manca la cartella degli appunti (privato/appunti, la crea pubblica.sh)', 'riprova' => false]);
+    }
+    if ($e !== null) {
+        error_log('api.php: appunti: ' . $e->getMessage());
+        if (!guasto_passeggero($e)) {
+            rispondi(503, ['errore' => 'appunti illeggibili: ' . motivo_guasto($e) . ' (privato/appunti/appunti.sqlite)',
+                'riprova' => false]);
+        }
     }
     rispondi(503, ['errore' => $errore, 'riprova' => true]);
 }
@@ -127,7 +205,7 @@ function leggi_appunti(callable $leggi, mixed $vuota): mixed
     try {
         return $leggi(db());
     } catch (PDOException $e) {
-        appunti_guasti();
+        appunti_guasti(e: $e);
     }
 }
 
@@ -136,15 +214,34 @@ function leggi_appunti(callable $leggi, mixed $vuota): mixed
 set_exception_handler(function (Throwable $e): void {
     error_log('api.php: ' . $e::class . ': ' . $e->getMessage() . ' (' . $e->getFile() . ':' . $e->getLine() . ')');
     if ($e instanceof PDOException) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     rispondi(500, ['errore' => 'errore interno']);
 });
 
+// la versione dello schema degli appunti (PRAGMA user_version): db() crea e aggiorna le tabelle solo se il file e' piu'
+// vecchio, non a ogni richiesta. Chi cambia lo schema qui sotto la alza di uno
+const SCHEMA_APPUNTI = 1;
+
+/** Gli appunti (creati se mancano, con lo schema aggiornato una volta sola): una connessione per richiesta. */
 function db(): PDO
 {
-    $pdo = new PDO('sqlite:' . DB_APPUNTI, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-    $pdo->exec('PRAGMA busy_timeout = 3000');
+    static $pdo = null;
+    if ($pdo !== null) {
+        return $pdo;
+    }
+    $nuova = new PDO('sqlite:' . DB_APPUNTI, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $nuova->exec('PRAGMA busy_timeout = 3000');
+    if ((int)$nuova->query('PRAGMA user_version')->fetchColumn() < SCHEMA_APPUNTI) {
+        schema_appunti($nuova);
+        $nuova->exec('PRAGMA user_version = ' . SCHEMA_APPUNTI);
+    }
+    return $pdo = $nuova;
+}
+
+/** Le tabelle degli appunti: tutte IF NOT EXISTS, e le colonne aggiunte dopo, cosi' vale per ogni file vecchio. */
+function schema_appunti(PDO $pdo): void
+{
     $pdo->exec('CREATE TABLE IF NOT EXISTS appunti (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         tipo TEXT NOT NULL,
@@ -185,12 +282,17 @@ function db(): PDO
     // privato/appunti/ritratti/<chiave>.png); li gestisce inc/api_ritratti.php, li applica ritratti.py
     $pdo->exec('CREATE TABLE IF NOT EXISTS ritratti (chiave TEXT PRIMARY KEY, caricato TEXT NOT NULL,
         attivo INTEGER NOT NULL DEFAULT 1)');
-    return $pdo;
 }
 
+/** La cronaca in sola lettura (una connessione per richiesta), o null se non c'e' o e' vuota (il cronista la sta creando). */
 function cronaca(): ?PDO
 {
-    if (!is_readable(DB_CRONACA)) {
+    static $pdo = null;
+    if ($pdo !== null) {
+        return $pdo;
+    }
+    clearstatcache(true, DB_CRONACA);
+    if (!is_readable(DB_CRONACA) || filesize(DB_CRONACA) === 0) {
         return null;
     }
     $pdo = new PDO('sqlite:' . DB_CRONACA, null, null,
@@ -216,7 +318,9 @@ function con_unite(PDO $cr): bool
 /** Partita unita -> partita in cui e' stata unita (solo quelle unite). */
 function unioni(PDO $cr): array
 {
-    return con_unite($cr) ? $cr->query('SELECT id, unita_in FROM partite WHERE unita_in IS NOT NULL')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
+    static $note = [];
+    return $note[spl_object_id($cr)] ??= con_unite($cr)
+        ? $cr->query('SELECT id, unita_in FROM partite WHERE unita_in IS NOT NULL')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
 }
 
 /**
@@ -261,7 +365,7 @@ function gruppo_letto(int $id): array
     try {
         return gruppo(cronaca(), $id);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 }
 
@@ -591,7 +695,7 @@ function metriche_chieste(): array
         $m[$x] = true;
     }
     if (count($m) > MAX_METRICHE) {
-        rispondi(400, ['errore' => 'troppe metriche (al piu\' ' . MAX_METRICHE . ')']);
+        rispondi(400, ['errore' => 'troppe metriche (al più ' . MAX_METRICHE . ')']);
     }
     return array_keys($m);
 }
@@ -1173,13 +1277,18 @@ function nome_chiave(string $tipo, string $k, ?string $avatar): string
     }
 }
 
-/** Un valore per il CSV all'italiana: i decimali con la virgola. */
+/**
+ * Un valore per il CSV all'italiana: i decimali con la virgola. Un testo che un foglio di calcolo leggerebbe come
+ * formula (comincia con = + - @, tabulazione o a capo: il nome dell'Avatar lo sceglie chi gioca) prende davanti un
+ * apostrofo, che il foglio mostra come testo; i numeri scritti come testo («-3») restano numeri.
+ */
 function cella_csv(mixed $v): string
 {
     if (is_float($v)) {
         return str_replace('.', ',', rtrim(rtrim(sprintf('%.3f', $v), '0'), '.'));
     }
-    return (string)($v ?? '');
+    $t = (string)($v ?? '');
+    return $t !== '' && strpbrk($t[0], "=+-@\t\r\n") !== false && !is_numeric($t) ? "'" . $t : $t;
 }
 
 function corpo(): array
@@ -1194,12 +1303,22 @@ function corpo(): array
     return $in;
 }
 
+/**
+ * Un intero fra $min e $max: un int, un float senza decimali (dal JSON) o un testo di sole cifre (col segno meno);
+ * niente «1e3», «1.5», « 1» o booleani.
+ */
 function intero(mixed $v, int $min, int $max): int
 {
-    if (!is_numeric($v) || (int)$v < $min || (int)$v > $max) {
+    $n = match (true) {
+        is_int($v) => $v,
+        is_float($v) && is_finite($v) && floor($v) === $v && abs($v) < 9.0e15 => (int)$v,
+        is_string($v) && preg_match('/^-?[0-9]{1,18}$/D', $v) === 1 => (int)$v,
+        default => null,
+    };
+    if ($n === null || $n < $min || $n > $max) {
         rispondi(400, ['errore' => 'valore non valido']);
     }
-    return (int)$v;
+    return $n;
 }
 
 /** Un id (partita, evento): intero positivo, anche scritto come stringa di cifre; niente decimali o booleani. */
@@ -1225,7 +1344,7 @@ function nessuno(array $in, string $campo): null
 
 function testo(mixed $v, int $max, string $campo): string
 {
-    if ($v !== null && !is_scalar($v)) {
+    if (($v !== null && !is_scalar($v)) || (is_string($v) && !mb_check_encoding($v, 'UTF-8'))) {
         rispondi(400, ['errore' => "$campo non valido"]);
     }
     $s = trim((string)($v ?? ''));
@@ -1272,14 +1391,51 @@ function con_tag(array $righe): array
 }
 
 // ------------------------------------------------------------------ Archivio (F5.3): funzioni
-/** Testo per la ricerca: minuscolo, senza accenti (come U6.normalizza del sito). */
+// le lettere latine accentate (minuscole) e la loro lettera di base: la scomposizione NFD senza i segni, come
+// registro.per_cercare() del cronista (generata da unicodedata per U+00C0-024F e U+1E00-1EFF), per i PHP senza intl
+const SENZA_ACCENTI = [
+    'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a', 'ç' => 'c', 'è' => 'e', 'é' => 'e',
+    'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'ñ' => 'n', 'ò' => 'o', 'ó' => 'o',
+    'ô' => 'o', 'õ' => 'o', 'ö' => 'o', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'ý' => 'y', 'ÿ' => 'y',
+    'ā' => 'a', 'ă' => 'a', 'ą' => 'a', 'ć' => 'c', 'ĉ' => 'c', 'ċ' => 'c', 'č' => 'c', 'ď' => 'd', 'ē' => 'e',
+    'ĕ' => 'e', 'ė' => 'e', 'ę' => 'e', 'ě' => 'e', 'ĝ' => 'g', 'ğ' => 'g', 'ġ' => 'g', 'ģ' => 'g', 'ĥ' => 'h',
+    'ĩ' => 'i', 'ī' => 'i', 'ĭ' => 'i', 'į' => 'i', 'ĵ' => 'j', 'ķ' => 'k', 'ĺ' => 'l', 'ļ' => 'l', 'ľ' => 'l',
+    'ń' => 'n', 'ņ' => 'n', 'ň' => 'n', 'ō' => 'o', 'ŏ' => 'o', 'ő' => 'o', 'ŕ' => 'r', 'ŗ' => 'r', 'ř' => 'r',
+    'ś' => 's', 'ŝ' => 's', 'ş' => 's', 'š' => 's', 'ţ' => 't', 'ť' => 't', 'ũ' => 'u', 'ū' => 'u', 'ŭ' => 'u',
+    'ů' => 'u', 'ű' => 'u', 'ų' => 'u', 'ŵ' => 'w', 'ŷ' => 'y', 'ź' => 'z', 'ż' => 'z', 'ž' => 'z', 'ơ' => 'o',
+    'ư' => 'u', 'ǎ' => 'a', 'ǐ' => 'i', 'ǒ' => 'o', 'ǔ' => 'u', 'ǖ' => 'u', 'ǘ' => 'u', 'ǚ' => 'u', 'ǜ' => 'u',
+    'ǟ' => 'a', 'ǡ' => 'a', 'ǣ' => 'æ', 'ǧ' => 'g', 'ǩ' => 'k', 'ǫ' => 'o', 'ǭ' => 'o', 'ǯ' => 'ʒ', 'ǰ' => 'j',
+    'ǵ' => 'g', 'ǹ' => 'n', 'ǻ' => 'a', 'ǽ' => 'æ', 'ǿ' => 'ø', 'ȁ' => 'a', 'ȃ' => 'a', 'ȅ' => 'e', 'ȇ' => 'e',
+    'ȉ' => 'i', 'ȋ' => 'i', 'ȍ' => 'o', 'ȏ' => 'o', 'ȑ' => 'r', 'ȓ' => 'r', 'ȕ' => 'u', 'ȗ' => 'u', 'ș' => 's',
+    'ț' => 't', 'ȟ' => 'h', 'ȧ' => 'a', 'ȩ' => 'e', 'ȫ' => 'o', 'ȭ' => 'o', 'ȯ' => 'o', 'ȱ' => 'o', 'ȳ' => 'y',
+    'ḁ' => 'a', 'ḃ' => 'b', 'ḅ' => 'b', 'ḇ' => 'b', 'ḉ' => 'c', 'ḋ' => 'd', 'ḍ' => 'd', 'ḏ' => 'd', 'ḑ' => 'd',
+    'ḓ' => 'd', 'ḕ' => 'e', 'ḗ' => 'e', 'ḙ' => 'e', 'ḛ' => 'e', 'ḝ' => 'e', 'ḟ' => 'f', 'ḡ' => 'g', 'ḣ' => 'h',
+    'ḥ' => 'h', 'ḧ' => 'h', 'ḩ' => 'h', 'ḫ' => 'h', 'ḭ' => 'i', 'ḯ' => 'i', 'ḱ' => 'k', 'ḳ' => 'k', 'ḵ' => 'k',
+    'ḷ' => 'l', 'ḹ' => 'l', 'ḻ' => 'l', 'ḽ' => 'l', 'ḿ' => 'm', 'ṁ' => 'm', 'ṃ' => 'm', 'ṅ' => 'n', 'ṇ' => 'n',
+    'ṉ' => 'n', 'ṋ' => 'n', 'ṍ' => 'o', 'ṏ' => 'o', 'ṑ' => 'o', 'ṓ' => 'o', 'ṕ' => 'p', 'ṗ' => 'p', 'ṙ' => 'r',
+    'ṛ' => 'r', 'ṝ' => 'r', 'ṟ' => 'r', 'ṡ' => 's', 'ṣ' => 's', 'ṥ' => 's', 'ṧ' => 's', 'ṩ' => 's', 'ṫ' => 't',
+    'ṭ' => 't', 'ṯ' => 't', 'ṱ' => 't', 'ṳ' => 'u', 'ṵ' => 'u', 'ṷ' => 'u', 'ṹ' => 'u', 'ṻ' => 'u', 'ṽ' => 'v',
+    'ṿ' => 'v', 'ẁ' => 'w', 'ẃ' => 'w', 'ẅ' => 'w', 'ẇ' => 'w', 'ẉ' => 'w', 'ẋ' => 'x', 'ẍ' => 'x', 'ẏ' => 'y',
+    'ẑ' => 'z', 'ẓ' => 'z', 'ẕ' => 'z', 'ẖ' => 'h', 'ẗ' => 't', 'ẘ' => 'w', 'ẙ' => 'y', 'ẛ' => 'ſ', 'ạ' => 'a',
+    'ả' => 'a', 'ấ' => 'a', 'ầ' => 'a', 'ẩ' => 'a', 'ẫ' => 'a', 'ậ' => 'a', 'ắ' => 'a', 'ằ' => 'a', 'ẳ' => 'a',
+    'ẵ' => 'a', 'ặ' => 'a', 'ẹ' => 'e', 'ẻ' => 'e', 'ẽ' => 'e', 'ế' => 'e', 'ề' => 'e', 'ể' => 'e', 'ễ' => 'e',
+    'ệ' => 'e', 'ỉ' => 'i', 'ị' => 'i', 'ọ' => 'o', 'ỏ' => 'o', 'ố' => 'o', 'ồ' => 'o', 'ổ' => 'o', 'ỗ' => 'o',
+    'ộ' => 'o', 'ớ' => 'o', 'ờ' => 'o', 'ở' => 'o', 'ỡ' => 'o', 'ợ' => 'o', 'ụ' => 'u', 'ủ' => 'u', 'ứ' => 'u',
+    'ừ' => 'u', 'ử' => 'u', 'ữ' => 'u', 'ự' => 'u', 'ỳ' => 'y', 'ỵ' => 'y', 'ỷ' => 'y', 'ỹ' => 'y',
+];
+
+/**
+ * Testo per la ricerca: minuscolo, senza accenti (come U6.normalizza del sito e la colonna 'cerca' del cronista,
+ * registro.per_cercare()). Con l'estensione intl la scomposizione NFD; senza (il PHP di servi.sh di solito non l'ha) la
+ * tabella SENZA_ACCENTI e i segni combinanti tolti: «città» e «citta» si trovano a vicenda in tutti e due i casi.
+ */
 function piano(string $s): string
 {
     $s = mb_strtolower($s);
     if (class_exists('Normalizer')) {
         return preg_replace('/\p{Mn}+/u', '', Normalizer::normalize($s, Normalizer::FORM_D) ?: $s) ?? $s;
     }
-    return $s;
+    return preg_replace('/\p{Mn}+/u', '', strtr($s, SENZA_ACCENTI)) ?? $s;
 }
 
 /** Un file JSON dei dati del sito (luoghi, personaggi): l'array decodificato, vuoto se manca o e' guasto. */
@@ -1352,7 +1508,11 @@ function url_sito(): string
 {
     $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
     $host = (string)($_SERVER['HTTP_HOST'] ?? '');
-    if (!preg_match('/^([A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*|\[[0-9A-Fa-f:.]+\])(:\d{1,5})?$/', $host)) {
+    // solo un nome ammesso (inc/sicurezza.php); dove il controllo non vale (Apache senza U6_HOST) basta che sia un nome
+    // ben fatto, perche' li' e' Apache a scegliere il sito dal nome
+    $buono = u6_host_controllato() ? u6_host_ammesso($host)
+        : preg_match('/^([A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*|\[[0-9A-Fa-f:.]+\])(:\d{1,5})?$/D', $host) === 1;
+    if (!$buono) {
         $host = (string)($_SERVER['SERVER_NAME'] ?? 'localhost');
     }
     return ($https ? 'https' : 'http') . '://' . $host . radice();
@@ -1999,7 +2159,7 @@ case 'appunto_salva':
     $corpo = testo($in['testo'] ?? '', $tipo === 'mappa' ? 4000 : 50000, 'testo');
     if ($titolo === '') {
         if ($tipo === 'mappa') {
-            rispondi(400, ['errore' => 'il titolo e\' obbligatorio']);
+            rispondi(400, ['errore' => 'il titolo è obbligatorio']);
         }
         $titolo = 'Senza titolo';
     }
@@ -2013,6 +2173,11 @@ case 'appunto_salva':
         $id = intero($in['id'], 1, PHP_INT_MAX);
         $st = $pdo->prepare('UPDATE appunti SET tipo=?, livello=?, x=?, y=?, titolo=?, testo=?, colore=?, tag=?, rif=?, modificata=? WHERE id=?');
         $st->execute([$tipo, $livello, $x, $y, $titolo, $corpo, $colore, tag($in['tag'] ?? []), $rif, $adesso, $id]);
+        if ($st->rowCount() === 0) {
+            // eliminato nel frattempo (un'altra scheda, un altro dispositivo): niente e' stato salvato, e lo si dice;
+            // la pagina puo' offrire di salvarlo come nuovo (senza id)
+            rispondi(404, ['errore' => "l'appunto n. $id non c'è più (eliminato altrove?): salvatelo come nuovo", 'sparito' => true]);
+        }
     } else {
         // un evento del diario (e una schermata dell'Archivio) ha una sola annotazione: un doppio clic, un'altra
         // scheda o una pagina tornata dalla cache ritrovano quella gia' scritta (BEGIN IMMEDIATE: la ricerca e
@@ -2079,6 +2244,9 @@ case 'disegno_salva':
         $id = intero($in['id'], 1, PHP_INT_MAX);
         $st = $pdo->prepare('UPDATE disegni SET livello=?, tipo=?, colore=?, spessore=?, punti=?, testo=?, titolo=?, tag=?, modificata=? WHERE id=?');
         $st->execute([...$campi, $adesso, $id]);
+        if ($st->rowCount() === 0) {
+            rispondi(404, ['errore' => "il disegno n. $id non c'è più (eliminato altrove?)", 'sparito' => true]);
+        }
     } else {
         $st = $pdo->prepare('INSERT INTO disegni (livello, tipo, colore, spessore, punti, testo, titolo, tag, creata, modificata) VALUES (?,?,?,?,?,?,?,?,?,?)');
         $st->execute([...$campi, $adesso, $adesso]);
@@ -2117,6 +2285,18 @@ case 'spunta':
     // spunta nata in una partita poi unita resterebbe accesa per sempre
     [$viva, $ids] = gruppo_letto($partita);
     if (!empty($in['valore'])) {
+        // solo su una partita che c'e': una spunta su un numero inventato resterebbe orfana per sempre
+        try {
+            $cr = cronaca();
+            $st = $cr && colonne($cr, 'partite') ? $cr->prepare('SELECT 1 FROM partite WHERE id = ?') : null;
+            $st?->execute([$viva]);
+            $esiste = $st && $st->fetchColumn() !== false;
+        } catch (PDOException $e) {
+            guasto_cronaca($e);
+        }
+        if (!$esiste) {
+            rispondi(400, ['errore' => "la partita n. $partita non esiste"]);
+        }
         $st = db()->prepare('INSERT OR REPLACE INTO spunte (tipo, partita, chiave, reale) VALUES (?,?,?,?)');
         $st->execute([$tipo, $viva, $chiave, $adesso]);
     } else {
@@ -2137,7 +2317,7 @@ case 'partite':
     $esiti = $da_dividere = [];
     try {
         $cr = cronaca();
-        if ($cr) {
+        if ($cr && colonne($cr, 'partite')) {       // senza la tabella (il cronista la sta creando): niente partite
             $unite = con_unite($cr);
             $conta = fn(string $tabella): array =>
                 $cr->query("SELECT partita, COUNT(*) FROM $tabella GROUP BY partita")->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -2168,7 +2348,7 @@ case 'partite':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     foreach ($richieste as $r) {
         $e = $esiti[(int)$r['id']] ?? null;
@@ -2193,7 +2373,7 @@ case 'partita_richiesta':
     try {
         $cr = cronaca();
         $partite = [];   // id => unita_in (null se viva), dalla piu' recente
-        if ($cr) {
+        if ($cr && colonne($cr, 'partite')) {
             $partite = $cr->query('SELECT id, ' . (con_unite($cr) ? 'unita_in' : 'NULL') . ' FROM partite ORDER BY ultimo DESC, id DESC')
                 ->fetchAll(PDO::FETCH_KEY_PAIR);
         }
@@ -2251,7 +2431,7 @@ case 'partita_richiesta':
         $st->execute([$id, $cosa, $partita, $altra, $evento, $adesso]);
         $pdo->exec('COMMIT');
     } catch (PDOException $e) {
-        appunti_guasti('cronaca o appunti momentaneamente illeggibili: riprova fra poco');
+        appunti_guasti('cronaca o appunti momentaneamente illeggibili: riprova fra poco', $e);
     }
     rispondi(200, ['id' => $id]);
 
@@ -2260,12 +2440,28 @@ case 'partita_richiesta':
 // meno di 20 s), eta, stato, provviste (provviste()), scheda (scheda_compagnia(): per ogni membro attributi, stato, peso
 // portato e massimo, indossati per posto, reagenti), cronaca (cronaca_per_avvisi(): sessione aperta, inizio e ultimo
 // punto salvato, o null)}; {attivo: false} senza stato
+// se_dopo=VERSIONE (la 'versione' della risposta precedente): se vivo.json non e' cambiato da allora la risposta e'
+// solo {invariato: true, attivo, eta, versione}, senza leggere il file ne' la cronaca (la Mappa chiede ogni 1,5 s).
+// 'versione' e' null finche' il file e' stato scritto in questo stesso secondo (un'altra scrittura nello stesso secondo
+// non cambierebbe la data): allora il giro dopo riceve tutto
 case 'vivo':
     // scritto dal gioco (la ScummVM di scummvm-it); l'eta' dice se e' in corso
-    if (!is_readable(STATO_VIVO)) {
+    clearstatcache(true, STATO_VIVO);
+    $info = is_readable(STATO_VIVO) ? @stat(STATO_VIVO) : false;
+    if ($info === false) {
         rispondi(200, ['attivo' => false]);
     }
-    $stato = json_decode(file_get_contents(STATO_VIVO) ?: '', true);
+    $eta = time() - (int)$info['mtime'];
+    $versione = $eta >= 1 ? $info['mtime'] . '-' . $info['size'] . '-' . $info['ino'] : null;
+    if ($versione !== null && ($_GET['se_dopo'] ?? '') === $versione) {
+        rispondi(200, ['invariato' => true, 'attivo' => $eta < 20, 'eta' => $eta, 'versione' => $versione]);
+    }
+    $grezzo = (string)@file_get_contents(STATO_VIVO);
+    $stato = json_decode($grezzo, true);
+    if (!is_array($stato) && $grezzo !== '' && !mb_check_encoding($grezzo, 'UTF-8')) {
+        // un nome scritto in Latin-1 (Ren\xe9) e non in UTF-8: lo si converte invece di spegnere lo stato dal vivo
+        $stato = json_decode(mb_convert_encoding($grezzo, 'UTF-8', 'ISO-8859-1'), true);
+    }
     if (!is_array($stato)) {                      // scrittura a meta': riprova al giro dopo
         rispondi(200, ['attivo' => false, 'riprova' => true]);
     }
@@ -2290,9 +2486,8 @@ case 'vivo':
     // (proposta 25), la sessione aperta e l'ultimo punto salvato dalla cronaca; anche questi senza l'inventario intero
     $scheda = scheda_compagnia($stato);
     unset($stato['inventario']);                  // al sito basta la parte visibile
-    $eta = time() - (int)filemtime(STATO_VIVO);
-    rispondi(200, ['attivo' => $eta < 20, 'eta' => $eta, 'stato' => $stato, 'provviste' => $provviste, 'scheda' => $scheda,
-        'cronaca' => cronaca_per_avvisi()]);
+    rispondi(200, ['attivo' => $eta < 20, 'eta' => $eta, 'versione' => $versione, 'stato' => $stato, 'provviste' => $provviste,
+        'scheda' => $scheda, 'cronaca' => cronaca_per_avvisi()]);
 
 // il rotolo della Mappa (F5.4): le ultime righe della cronaca della partita giocata per ultima (o di 'partita'), in
 // ordine, senza traguardi, passi e memoria. 'ultimi' (1-200, di serie 30) dice quante; con 'dopo' solo quelle nuove
@@ -2303,7 +2498,7 @@ case 'cronaca_righe':
     $dopo = isset($_GET['dopo']) ? intero($_GET['dopo'], 0, PHP_INT_MAX) : 0;
     try {
         $pdo = cronaca();
-        if (!$pdo) {
+        if (!$pdo || !colonne($pdo, 'partite') || !colonne($pdo, 'eventi')) {
             rispondi(200, ['partita' => 0, 'eventi' => [], 'altri' => false]);
         }
         $chiesta = isset($_GET['partita']) ? intero($_GET['partita'], 1, PHP_INT_MAX) : 0;
@@ -2324,7 +2519,7 @@ case 'cronaca_righe':
         rispondi(200, ['partita' => $partita, 'eventi' => array_reverse($altri ? array_slice($eventi, 0, $ultimi) : $eventi),
             'altri' => $altri]);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 
 // ------------------------------------------------------------------ cronaca (sola lettura)
@@ -2337,7 +2532,8 @@ case 'cronaca':
 case 'cronaca_sintesi':
     $conEventi = $azione === 'cronaca';
     $dopo = isset($_GET['dopo']) ? intero($_GET['dopo'], 0, PHP_INT_MAX) : 0;
-    $limite = isset($_GET['limite']) ? intero($_GET['limite'], 1, 5000) : null;
+    // al piu' 5000 righe per volta anche senza 'limite' (le pagine chiedono a pezzi; 'altri' dice se ne restano)
+    $limite = isset($_GET['limite']) ? intero($_GET['limite'], 1, 5000) : 5000;
     $vuota = ['partite' => [], 'partita' => 0, 'traguardi' => [], 'passi' => [], 'stat' => [], 'oggetti' => [],
         'avanzamento' => (object)[], 'traguardi_carriera' => [], 'tempo_non_visto' => false, 'aiuti' => ['si' => false, 'dal' => null]];
     if ($conEventi) {
@@ -2345,7 +2541,7 @@ case 'cronaca_sintesi':
     }
     try {
         $pdo = cronaca();
-        if (!$pdo) {
+        if (!$pdo || !colonne($pdo, 'partite') || !colonne($pdo, 'eventi')) {
             rispondi(200, $vuota);
         }
         // la partita attiva e' quella con l'ultimo segnale piu' recente, non per forza l'ultima creata;
@@ -2419,7 +2615,7 @@ case 'cronaca_sintesi':
     } catch (PDOException $e) {
         // tipicamente un journal lasciato da un cronista interrotto a meta' di un commit: una connessione
         // in sola lettura non puo' ripristinarlo, lo fa il cronista quando riparte. Le pagine riprovano.
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2622,7 +2818,7 @@ case 'statistiche':
             $risposta['rami'] = ['caricamenti' => (int)$c, 'abbandonati' => (int)$a, 'secondi_abbandonati' => (int)round((float)$d)];
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2659,7 +2855,7 @@ case 'reazioni':
                 'z' => isset($r['z']) ? (int)$r['z'] : null];
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2687,7 +2883,7 @@ case 'sessioni':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2720,7 +2916,7 @@ case 'serie':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2746,7 +2942,7 @@ case 'calore':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2781,7 +2977,7 @@ case 'record':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2823,7 +3019,7 @@ case 'tracce':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2859,7 +3055,7 @@ case 'conteggi':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2881,7 +3077,7 @@ case 'battaglie':
             $risposta['battaglie'] = array_slice($b, 0, $limite);
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2943,7 +3139,7 @@ case 'bestiario':
             $risposta['specie'] = (object)$specie;
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -2991,17 +3187,37 @@ case 'karma_eventi':
             }
             usort($righe, fn(array $a, array $b): int => strcmp((string)$a['reale'], (string)$b['reale']) ?: (($a['n'] ?? 0) <=> ($b['n'] ?? 0)));
             $risposta['altri'] = count($righe) > MAX_EVENTI_KARMA;
-            $dopo = $cr->prepare('SELECT id FROM eventi WHERE partita = ? AND reale >= ? ORDER BY reale, id LIMIT 1');
-            $prima = $cr->prepare('SELECT id FROM eventi WHERE partita = ? AND reale <= ? ORDER BY reale DESC, id DESC LIMIT 1');
-            // gli ultimi MAX_EVENTI_KARMA: il grafico arriva fino a oggi
-            foreach (array_slice($righe, -MAX_EVENTI_KARMA) as $e) {
-                $d = $e['dati'];
-                $dopo->execute([$viva, $e['reale']]);
-                $id = $dopo->fetchColumn();
-                if ($id === false) {
-                    $prima->execute([$viva, $e['reale']]);
-                    $id = $prima->fetchColumn();
+            // la riga del diario di ogni segno: la prima della partita da quell'istante (reale >= istante, in ordine di
+            // reale e id), o se non ce n'e' l'ultima prima. Le righe della partita si leggono una volta sola, in ordine, e
+            // ogni segno si cerca per bisezione: con due query per segno (600 segni) e senza un indice su (partita, reale)
+            // ci volevano da 10 a 17 secondi su una partita lunga
+            $segni = array_slice($righe, -MAX_EVENTI_KARMA);
+            $reali = $ids_diario = [];
+            if ($segni) {
+                $st = $cr->prepare('SELECT reale, id FROM eventi WHERE partita = ? AND reale IS NOT NULL ORDER BY reale, id');
+                $st->execute([$viva]);
+                while (($x = $st->fetch(PDO::FETCH_NUM)) !== false) {
+                    $reali[] = (string)$x[0];
+                    $ids_diario[] = (int)$x[1];
                 }
+            }
+            $quante = count($reali);
+            // gli ultimi MAX_EVENTI_KARMA: il grafico arriva fino a oggi
+            foreach ($segni as $e) {
+                $d = $e['dati'];
+                $basso = 0;
+                $alto = $quante;                      // il primo indice con reale >= istante (strcmp, come BINARY di SQLite)
+                $istante = (string)$e['reale'];
+                while ($basso < $alto) {
+                    $mezzo = intdiv($basso + $alto, 2);
+                    if (strcmp($reali[$mezzo], $istante) < 0) {
+                        $basso = $mezzo + 1;
+                    } else {
+                        $alto = $mezzo;
+                    }
+                }
+                // nessuna da quell'istante: tutte sono prima, e l'ultima e' la piu' vicina
+                $id = $basso < $quante ? $ids_diario[$basso] : ($quante ? $ids_diario[$quante - 1] : false);
                 $risposta['eventi'][] = ['reale' => $e['reale'], 'gioco' => gioco_da_minuti(numero($e['gm'] ?? null)),
                     'x' => numero($e['x'] ?? null), 'y' => numero($e['y'] ?? null), 'z' => numero($e['z'] ?? null),
                     'd' => numero($d['d'] ?? null), 'k' => numero($d['k'] ?? null),
@@ -3010,7 +3226,7 @@ case 'karma_eventi':
             }
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -3162,7 +3378,7 @@ case 'confronto':
             $risposta['partite'][] = $voce;
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     rispondi(200, $risposta);
 
@@ -3236,7 +3452,13 @@ case 'esporta':
                 $dati['passi'] = $st->fetchAll(PDO::FETCH_ASSOC);
             }
             header('Content-Disposition: attachment; filename="' . $nome_file . '"');
-            echo json_encode($dati, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+            $json = json_encode($dati, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
+                | JSON_INVALID_UTF8_SUBSTITUTE);
+            if ($json === false) {
+                header_remove('Content-Disposition');
+                rispondi(500, ['errore' => 'esportazione non codificabile in JSON', 'riprova' => false]);
+            }
+            echo $json;
             exit;
         }
         header('Content-Type: text/csv; charset=utf-8');
@@ -3246,22 +3468,23 @@ case 'esporta':
         fputcsv($out, ['Sezione', 'Partita', 'Avatar', 'Voce', 'Chiave 1', 'Nome della chiave 1', 'Chiave 2', 'Nome della chiave 2',
             'Lettura', 'Numero', 'Somma', 'Massimo', 'Stima'], ';', '"', '');
         foreach ($vive as $pid => $p) {
-            fputcsv($out, ['Registro degli eventi', $pid, $p['avatar'] ?? '', ['assente' => 'prima del registro: valgono le statistiche',
+            fputcsv($out, ['Registro degli eventi', $pid, cella_csv($p['avatar'] ?? ''), ['assente' => 'prima del registro: valgono le statistiche',
                 'parziale' => 'dal ' . ($p['registro']['dal'] ?? '?'), 'completo' => 'tutta la partita'][$p['registro']['stato']] ?? '',
                 '', '', '', '', '', '', '', '', ''], ';', '"', '');
         }
         foreach ($stat as $pid => $voci) {
             ksort($voci);
             foreach ($voci as $k => $v) {
-                fputcsv($out, ['Statistiche', $pid, $vive[$pid]['avatar'] ?? '', $k, '', '', '', '', '', cella_csv($v), '', '', ''], ';', '"', '');
+                fputcsv($out, ['Statistiche', $pid, cella_csv($vive[$pid]['avatar'] ?? ''), cella_csv($k), '', '', '', '', '', cella_csv($v), '', '', ''], ';', '"', '');
             }
         }
         foreach ($cubo as $l => $metriche) {
             foreach ($metriche as $m => $righe) {
                 [$t1, $t2] = CHIAVI_METRICHE[$m] ?? ['sigla', 'sigla'];
                 foreach ($righe as $r) {
-                    fputcsv($out, ['Conteggi', $viva === 0 ? 'tutte' : $viva, $viva === 0 ? '' : (string)$avatar, $m,
-                        $r['k1'], nome_chiave($t1, $r['k1'], $avatar), $r['k2'], nome_chiave($t2, $r['k2'], $avatar), $l,
+                    fputcsv($out, ['Conteggi', $viva === 0 ? 'tutte' : $viva, $viva === 0 ? '' : cella_csv($avatar), $m,
+                        cella_csv($r['k1']), cella_csv(nome_chiave($t1, (string)$r['k1'], $avatar)), cella_csv($r['k2']),
+                        cella_csv(nome_chiave($t2, (string)$r['k2'], $avatar)), $l,
                         cella_csv($r['n']), cella_csv($r['somma']), cella_csv($r['massimo']), $r['stima'] ? 'stima' : ''], ';', '"', '');
                 }
             }
@@ -3269,7 +3492,7 @@ case 'esporta':
         fclose($out);
         exit;
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 
 // ------------------------------------------------------------------ impostazioni del sito
@@ -3289,7 +3512,7 @@ case 'impostazioni':
             $st = db()->prepare("INSERT OR REPLACE INTO impostazioni (chiave, valore) VALUES ('spoiler', ?)");
             $st->execute([(string)(int)$v]);
         } catch (PDOException $e) {
-            appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+            appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
         }
         rispondi(200, ['ok' => true]);
     }
@@ -3306,7 +3529,7 @@ case 'impostazioni':
 case 'schermate':
     $pagina = intero($_GET['pagina'] ?? 1, 1, 100000);
     $f = ['partita' => isset($_GET['partita']) && $_GET['partita'] !== '' ? intero($_GET['partita'], 0, PHP_INT_MAX) : 0,
-        'q' => array_values(array_filter(preg_split('/\s+/u', piano(testo($_GET['q'] ?? '', 200, 'ricerca'))) ?: [])),
+        'q' => array_values(array_filter(preg_split('/\s+/u', piano(testo($_GET['q'] ?? '', 200, 'testo da cercare'))) ?: [])),
         'tag' => mb_strtolower(trim(testo($_GET['tag'] ?? '', 30, 'tag'), " #\t")),
         'luogo' => testo($_GET['luogo'] ?? '', 60, 'luogo'),
         'z' => isset($_GET['z']) && $_GET['z'] !== '' ? intero($_GET['z'], 0, 5) : null,
@@ -3327,7 +3550,7 @@ case 'schermate':
         $tutte = tutte_le_schermate($cr);
         $viva = $f['partita'] && $cr ? gruppo($cr, $f['partita'])[0] : 0;
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     if ($tutte === null) {
         rispondi(200, $risposta);
@@ -3456,7 +3679,7 @@ case 'schermata':
             usort($v['diario'], fn(array $a, array $b): int => [$a['reale'], (int)$a['id']] <=> [$b['reale'], (int)$b['id']]);
         }
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     [$v['annotazione'], $c] = leggi_appunti(function (PDO $pdo) use ($id): array {
         $st = $pdo->prepare("SELECT id, tipo, titolo, testo, colore, tag, rif, creata, modificata FROM appunti
@@ -3484,7 +3707,7 @@ case 'immagine':
         $cr = cronaca();
         $r = $cr ? riga_schermata($cr, $id) : null;
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     $vero = $r ? file_schermata($tipo === 'intera' ? $r['file'] : $r['miniatura']) : null;
     if ($vero === null) {
@@ -3507,15 +3730,15 @@ case 'condividi':
         $cr = cronaca();
         $r = $cr ? riga_schermata($cr, $id) : null;
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
     if (!$r || file_schermata($r['file']) === null) {
         rispondi(404, ['errore' => 'schermata sconosciuta']);
     }
     if (serve_conferma($r) && ($in['confermo_ritratto'] ?? null) !== true) {
         rispondi(409, ['errore' => (int)$r['ritratto_personale']
-            ? 'la schermata contiene (o puo\' contenere) un ritratto personale: serve la conferma esplicita'
-            : 'la schermata non si e\' potuta controllare (e\' la finestra com\'era, con un filtro): serve la conferma esplicita',
+            ? 'la schermata contiene (o può contenere) un ritratto personale: serve la conferma esplicita'
+            : "la schermata non si è potuta controllare (è la finestra com'era, con un filtro): serve la conferma esplicita",
             'serve_conferma' => true]);
     }
     $confermata = ($in['confermo_ritratto'] ?? null) === true ? 1 : 0;
@@ -3541,7 +3764,7 @@ case 'condividi':
         }
         $pdo->exec('COMMIT');
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     rispondi(200, voce_condivisione($c));
 
@@ -3553,7 +3776,7 @@ case 'revoca':
         $st = db()->prepare('UPDATE condivisioni SET revocata = ? WHERE id = ? AND revocata IS NULL');
         $st->execute([$adesso, $id]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco');
+        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
     }
     rispondi(200, ['revocate' => $st->rowCount()]);
 
@@ -3695,7 +3918,7 @@ case 'conversazioni':
             'pagine' => (int)ceil($totale / CONV_PER_PAGINA), 'per_pagina' => CONV_PER_PAGINA, 'totale' => $totale,
             'conversazioni' => $voci, 'per_png' => $per_png]);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 
 // conversazione&id=N: una conversazione intera, la voce di 'conversazioni' con le righe ({chi: png|avatar|narratore,
@@ -3724,7 +3947,7 @@ case 'conversazione':
         rispondi(200, ['conversazione' => $v + ['righe' => $c['righe'], 'chieste' => $chieste,
             'evidenziate_non_chieste' => $non_chieste]]);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 
 // parole&partita=N&npc=M: le parole di un PNG nella partita (la viva e quelle unite; dalla tabella parole_png del
@@ -3847,7 +4070,7 @@ case 'parole':
         rispondi(200, ['partita' => $partita, 'npc' => $npc, 'nome' => nome_png($npc), 'tabella' => true, 'origine' => $origine,
             'chieste' => $chieste, 'viste' => $viste, 'mai_chieste' => $mai]);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
 
 // resoconto&sessione=S: il resoconto della sessione che il cronista scrive alla chiusura (tabella resoconti: testo e
@@ -3862,7 +4085,7 @@ case 'resoconto':
             $chieste[] = id_valido(trim($s), 'sessioni');
         }
         if (count($chieste) > MAX_RESOCONTI) {
-            rispondi(400, ['errore' => 'troppe sessioni (al piu\' ' . MAX_RESOCONTI . ')']);
+            rispondi(400, ['errore' => 'troppe sessioni (al più ' . MAX_RESOCONTI . ')']);
         }
         $chieste = array_values(array_unique($chieste));
     } else {
@@ -3887,8 +4110,95 @@ case 'resoconto':
         }
         rispondi(200, ($molti ? ['resoconti' => (object)$trovati] : ['resoconto' => $trovati[(string)$chieste[0]] ?? null]) + ['tabella' => true]);
     } catch (PDOException $e) {
-        rispondi(503, ['errore' => 'cronaca momentaneamente illeggibile', 'riprova' => true]);
+        guasto_cronaca($e);
     }
+
+// ------------------------------------------------------------------ salute (sola lettura)
+// salute: che cosa funziona e che cosa no, per le pagine che ricevono un errore che non passa e per chi installa il sito:
+// moduli di PHP, cartelle, i due database (grandezza, tabelle, versione dello schema), l'eta' dello stato dal vivo, il
+// cronista (il battito privato/cronista.stato che scrive cronista.py: formato in LEGGIMI.md, «Il cronista e' vivo?»).
+// 'problemi' li elenca in parole; vuoto se va tutto bene. Nessun percorso del disco esce di qui
+case 'salute':
+    $problemi = [];
+    $moduli = [];
+    foreach (['pdo_sqlite', 'mbstring', 'gd', 'intl', 'zlib'] as $m) {
+        $moduli[$m] = extension_loaded($m);
+    }
+    if (!$moduli['gd']) {
+        $problemi[] = 'manca il modulo PHP gd: i ritratti personali non si caricano';
+    }
+    $cartelle = ['privato' => is_dir(DIR_PRIVATA), 'appunti' => is_dir(dirname(DB_APPUNTI)),
+        'appunti_scrivibile' => is_dir(dirname(DB_APPUNTI)) && is_writable(dirname(DB_APPUNTI)), 'schermate' => is_dir(DIR_SCHERMATE)];
+    if (!$cartelle['privato']) {
+        $problemi[] = 'manca la cartella privato/ (la crea mappa/pubblica.sh)';
+    } elseif (!$cartelle['appunti']) {
+        $problemi[] = 'manca la cartella privato/appunti (la crea mappa/pubblica.sh): niente appunti';
+    } elseif (!$cartelle['appunti_scrivibile']) {
+        $problemi[] = 'il server non può scrivere in privato/appunti: gli appunti non si salvano';
+    }
+    // la cronaca: aperta qui con un'attesa breve, per non restare appesi a un cronista che scrive
+    clearstatcache();
+    $cronaca = ['c_e' => is_file(DB_CRONACA), 'byte' => is_file(DB_CRONACA) ? filesize(DB_CRONACA) : 0, 'leggibile' => false,
+        'tabelle' => 0, 'schema' => null, 'partite' => 0, 'errore' => null];
+    if ($cronaca['c_e'] && $cronaca['byte'] > 0) {
+        try {
+            $cr = new PDO('sqlite:' . DB_CRONACA, null, null,
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY]);
+            $cr->exec('PRAGMA busy_timeout = 500');
+            $cronaca['tabelle'] = (int)$cr->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'")->fetchColumn();
+            $cronaca['schema'] = (int)$cr->query('PRAGMA user_version')->fetchColumn();
+            $cronaca['partite'] = colonne($cr, 'partite') ? (int)$cr->query('SELECT COUNT(*) FROM partite')->fetchColumn() : 0;
+            $cronaca['leggibile'] = true;
+        } catch (PDOException $e) {
+            $cronaca['errore'] = guasto_passeggero($e) ? 'occupata o momentaneamente illeggibile' : motivo_guasto($e);
+            if (!guasto_passeggero($e)) {
+                $problemi[] = 'la cronaca non si legge: ' . $cronaca['errore'];
+            }
+        }
+    }
+    $appunti = ['c_e' => is_file(DB_APPUNTI), 'byte' => is_file(DB_APPUNTI) ? filesize(DB_APPUNTI) : 0, 'schema' => null,
+        'schema_atteso' => SCHEMA_APPUNTI, 'errore' => null];
+    if ($appunti['c_e']) {
+        try {
+            $ap = new PDO('sqlite:' . DB_APPUNTI, null, null,
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY]);
+            $ap->exec('PRAGMA busy_timeout = 500');
+            $appunti['schema'] = (int)$ap->query('PRAGMA user_version')->fetchColumn();
+        } catch (PDOException $e) {
+            $appunti['errore'] = guasto_passeggero($e) ? 'occupati o momentaneamente illeggibili' : motivo_guasto($e);
+            if (!guasto_passeggero($e)) {
+                $problemi[] = 'gli appunti non si leggono: ' . $appunti['errore'];
+            }
+        }
+    }
+    $vivo = ['c_e' => is_file(STATO_VIVO), 'eta' => is_file(STATO_VIVO) ? time() - (int)filemtime(STATO_VIVO) : null];
+    // il cronista: il suo battito (vivo se recente e non chiuso), o almeno il lucchetto
+    $battito_file = DIR_PRIVATA . '/cronista.stato';
+    $b = is_file($battito_file) && filesize($battito_file) <= 65536 ? json_decode((string)@file_get_contents($battito_file), true) : null;
+    $cronista = ['battito' => is_array($b), 'vivo' => null, 'stato' => null, 'eta_battito' => null, 'errore' => null,
+        'errori_di_fila' => null, 'fine' => null, 'motivo' => null, 'lucchetto' => is_file(DIR_PRIVATA . '/cronista.lock')];
+    if (is_array($b)) {
+        $ogni = is_int($b['battito_ogni'] ?? null) && $b['battito_ogni'] > 0 ? $b['battito_ogni'] : 5;
+        $cronista['stato'] = is_string($b['stato'] ?? null) ? $b['stato'] : null;
+        $cronista['eta_battito'] = is_int($b['battito'] ?? null) ? time() - $b['battito'] : null;
+        $cronista['vivo'] = in_array($cronista['stato'], ['avvio', 'al lavoro', 'in chiusura'], true)
+            && $cronista['eta_battito'] !== null && $cronista['eta_battito'] <= 3 * $ogni + 5;
+        $cronista['errore'] = is_array($b['errore'] ?? null) && is_string($b['errore']['testo'] ?? null)
+            ? ['quando' => is_int($b['errore']['quando'] ?? null) ? gmdate('Y-m-d\TH:i:s\Z', $b['errore']['quando']) : null,
+                'testo' => mb_substr($b['errore']['testo'], 0, 500)] : null;
+        $cronista['errori_di_fila'] = is_int($b['errori_di_fila'] ?? null) ? $b['errori_di_fila'] : null;
+        $cronista['fine'] = is_int($b['fine'] ?? null) ? gmdate('Y-m-d\TH:i:s\Z', $b['fine']) : null;
+        $cronista['motivo'] = is_string($b['motivo'] ?? null) ? mb_substr($b['motivo'], 0, 200) : null;
+        if ($cronista['stato'] === 'fermo') {
+            $problemi[] = 'il cronista si è fermato' . ($cronista['motivo'] ? ' (' . $cronista['motivo'] . ')' : '');
+        } elseif (!$cronista['vivo'] && $cronista['stato'] !== 'chiuso') {
+            $problemi[] = 'il cronista non dà segni di vita da ' . ($cronista['eta_battito'] ?? '?') . ' secondi';
+        } elseif ($cronista['vivo'] && ($cronista['errori_di_fila'] ?? 0) > 0) {
+            $problemi[] = 'il cronista è vivo ma sbaglia (' . $cronista['errori_di_fila'] . ' errori di fila)';
+        }
+    }
+    rispondi(200, ['php' => ['versione' => PHP_VERSION, 'server' => PHP_SAPI, 'moduli' => $moduli], 'cartelle' => $cartelle,
+        'cronaca' => $cronaca, 'appunti' => $appunti, 'vivo' => $vivo, 'cronista' => $cronista, 'problemi' => $problemi]);
 
 // ------------------------------------------------------------------ Personaggi e ritratti (F5.3, altri file)
 // le azioni della pagina Personaggi e dei ritratti sostitutivi stanno in inc/ (negata all'accesso diretto): qui solo

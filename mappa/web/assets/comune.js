@@ -1087,6 +1087,27 @@
     if (radice.querySelectorAll) radice.querySelectorAll('button').forEach(segnaIniziale);
   }
 
+  // --- i giri periodici delle pagine ------------------------------------------------------------------------------
+  // Onda 1, D4: U6.giro(fn, ms) chiama fn ogni ms millisecondi (una volta finita la precedente, se fn rende una promessa);
+  // a scheda nascosta si ferma e, tornando visibile, riparte subito; a gioco spento (lo dice cielo.js con l'evento
+  // u6:gioco, ogni 20 s) aspetta almeno 15 s fra un giro e l'altro. Il primo giro lo fa chi chiama.
+  var giocoSpento = false;
+  document.addEventListener('u6:gioco', function (e) { giocoSpento = !(e.detail && e.detail.attivo); });
+  function giro(fn, ms) {
+    var t = 0, ultimo = Date.now();
+    var fai = function () { ultimo = Date.now(); Promise.resolve().then(fn).catch(function () {}).then(prossimo); };
+    function prossimo() {
+      clearTimeout(t);
+      if (!document.hidden) t = setTimeout(fai, giocoSpento ? Math.max(ms, 15000) : ms);
+    }
+    document.addEventListener('visibilitychange', function () {
+      clearTimeout(t);
+      if (document.hidden) return;
+      if (Date.now() - ultimo >= ms) fai(); else prossimo();
+    });
+    prossimo();
+  }
+
   // --- testata: posto per le voci, "altro" del telefono, pannello delle preferenze ----------------------------
   var TELEFONO = '(max-width: 700px)';
 
@@ -1097,14 +1118,47 @@
   // richiamata quando qualcosa nella barra compare o cambia misura (lo fa cielo.js per la riga di data e il cielo).
   // Nella fascia nera, se il motto accanto al logo non entra (fra 701 e 880 px circa con la scala 3x), va via il
   // motto (classe senza-motto): la fascia lo taglierebbe a meta'.
+  // Onda 1 (D3, D10): le etichette sono la cosa piu' utile della barra (la pistola e' la Mappa, la piuma il Quaderno), quindi
+  // prima del loro si sacrificano il cielo e gli stacchi; e, tolte le etichette, il cielo torna se adesso c'e' posto (a
+  // 1280 la riga di data restava orfana con 600 px vuoti). Nella testata compatta (la Mappa) le etichette ci sono quando
+  // entrano (classe con-etichette, che alza la barra: base.css). Quando le classi cambiano, l'evento u6:testata dice
+  // alle pagine che l'altezza della testata puo' essere cambiata (la Mappa ridimensiona la carta).
   function adattaTestata() {
-    var r = document.documentElement, barra = document.querySelector('.barra-comandi'), fascia = document.querySelector('.fascia');
-    var passi = ['senza-cielo', 'senza-etichetta-preferenze', 'senza-etichette', 'barra-stretta', 'senza-data'];
-    passi.concat('senza-motto').forEach(function (c) { r.classList.remove(c); });
+    var r = document.documentElement, prima = r.className, barra = document.querySelector('.barra-comandi'), fascia = document.querySelector('.fascia');
+    var passi = ['senza-cielo', 'barra-stretta', 'senza-etichetta-preferenze', 'senza-etichette', 'senza-data'];
+    var trabocca = function () { return barra.scrollWidth > barra.clientWidth + 1; };
+    passi.concat('senza-motto', 'con-etichette').forEach(function (c) { r.classList.remove(c); });
     if (fascia && fascia.scrollWidth > fascia.clientWidth + 1) r.classList.add('senza-motto');
-    if (!barra) return;
-    if (window.matchMedia(TELEFONO).matches) passi = ['senza-cielo', 'senza-data'];
-    for (var i = 0; i < passi.length && barra.scrollWidth > barra.clientWidth + 1; i++) r.classList.add(passi[i]);
+    if (barra) {
+      var telefono = window.matchMedia(TELEFONO).matches;
+      if (r.classList.contains('testata-compatta')) {
+        // sulla Mappa: con le etichette se entrano, se no come prima (solo le tessere)
+        if (!telefono) { r.classList.add('con-etichette'); if (trabocca()) r.classList.remove('con-etichette'); }
+      } else {
+        if (telefono) passi = ['senza-cielo', 'senza-data'];
+        for (var i = 0; i < passi.length && trabocca(); i++) r.classList.add(passi[i]);
+        // quel che si e' tolto per primo torna, se adesso c'e' posto
+        ['senza-cielo', 'barra-stretta'].forEach(function (c) {
+          if (!r.classList.contains(c) || r.classList.contains('senza-data')) return;
+          r.classList.remove(c);
+          if (trabocca()) r.classList.add(c);
+        });
+      }
+    }
+    if (r.className !== prima) document.dispatchEvent(new CustomEvent('u6:testata'));
+  }
+
+  // Onda 1, D9: il cartiglio «Il primo viaggio», per il sito senza partita (Mappa e Diario): che cosa fara' il sito, come
+  // si parte e le pagine che servono gia' adesso. Restituisce il contenuto (HTML): il riquadro lo mette la pagina
+  function primoViaggio() {
+    return '<h2 id="titolo-primo-viaggio" class="titolo-primo-viaggio">Il primo viaggio</h2>' +
+      '<p>Questo sito accompagna la vostra partita di Ultima VI. Mentre giocate, il cronista annota luoghi, incontri, ' +
+      'missioni e traguardi nel Diario, e la Mappa mostra dov\'è la compagnia, dal vivo.</p>' +
+      '<p>Per partire avviate il gioco con <code>./avvia.sh</code> nella cartella del progetto, o con il collegamento ' +
+      '«Ultima VI in italiano» sul desktop: sito, gioco e cronista partono insieme.</p>' +
+      '<p>Intanto si possono già aprire il <a href="manuale.php">Manuale</a> (il Compendio e i comandi), gli ' +
+      '<a href="incantesimi.php">Incantesimi</a> con i loro reagenti e i <a href="personaggi.php">Personaggi</a>, ' +
+      'ancora in sagoma finché non li incontrerete. Sulla Mappa ci sono già luoghi e botteghe.</p>';
   }
 
   function avviaAltro() {
@@ -1192,6 +1246,33 @@
     if (!c.id) c.id = 'contenuto';
     if (!c.hasAttribute('tabindex')) c.setAttribute('tabindex', '-1');
     a.setAttribute('href', '#' + c.id);
+    avviaTastiera();
+  }
+
+  // Onda 1, D5: la pagina scorre dentro .pagina (fissa), e col fuoco sul body (all'apertura, dopo un dialogo chiuso o un
+  // elemento tolto) PagGiu', le frecce, lo spazio, Inizio e Fine non facevano nulla finche' non si cliccava. Adesso, col
+  // fuoco sul body, quei tasti scorrono la pagina. Il fuoco resta dov'e': il primo Tab porta ancora a «Vai al contenuto»
+  // e alla testata (mettere il fuoco sulla pagina li avrebbe saltati). La Mappa (testata compatta) no: li' c'e' la carta.
+  function scorrevole() {
+    if (document.documentElement.classList.contains('testata-compatta')) return null;
+    var p = document.querySelector('.pagina');
+    if (!p) return null;
+    if (!p.hasAttribute('tabindex')) p.setAttribute('tabindex', '-1');
+    return p;
+  }
+  function avviaTastiera() {
+    var p = scorrevole();
+    if (!p) return;
+    var PASSI = { PageDown: 1, PageUp: -1, ' ': 1, ArrowDown: 0.1, ArrowUp: -0.1, Home: -1e9, End: 1e9 };
+    document.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !(e.key in PASSI)) return;
+      if (document.activeElement && document.activeElement !== document.body) return;
+      if (p.scrollHeight <= p.clientHeight + 1) return;   // scorre il documento (zoom forte: base.css): ci pensa il browser
+      e.preventDefault();
+      var passo = PASSI[e.key] * (e.key === ' ' && e.shiftKey ? -1 : 1);
+      var dy = Math.abs(passo) < 1 ? Math.sign(passo) * 40 : Math.abs(passo) === 1 ? passo * p.clientHeight * 0.875 : passo;
+      p.scrollBy({ top: dy, behavior: 'auto' });
+    });
   }
 
   function avvia() {
@@ -1232,7 +1313,7 @@
     // F5.1: sistema grafico
     preferenze: preferenze, impostaPreferenze: impostaPreferenze, pixel: pixel, icone: icone,
     tessera: tessera, tesseraHtml: tesseraHtml, rune: rune, COLORI_NOTE: COLORI_NOTE, INDICI_NOTE: INDICI_NOTE,
-    NOMI_NOTE: NOMI_NOTE, cornici: cornici, adattaTestata: adattaTestata,
+    NOMI_NOTE: NOMI_NOTE, cornici: cornici, giro: giro, adattaTestata: adattaTestata, primoViaggio: primoViaggio,
     // F5.2: livello di spoiler, immagini con la versione
     spoiler: spoiler, impostaSpoiler: impostaSpoiler, spoilerPronto: spoilerPronto, immagine: immagine,
     // F6.0: le agende col giorno della settimana (D40); F6.6: le botteghe (D35-D39)

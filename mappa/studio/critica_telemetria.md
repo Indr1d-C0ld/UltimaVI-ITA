@@ -1,6 +1,6 @@
 # Critica dello studio «Telemetria e sezione Statistiche»
 
-*24 settembre 2026 · critico dell'area «telemetria» · verifica di `studio/telemetria.md` sul codice e sui dati reali.*
+*24 settembre 2026 · critico dell'area «telemetria» · verifica di `studio/telemetria_studio.md` sul codice e sui dati reali.*
 *Nel progetto non è stato modificato nulla: ho solo letto file.*
 
 *Nota sulle versioni.* Dopo la stesura dello studio (10:30), `mappa/` è cambiata più volte, anche durante questa verifica. `cronista.py` ha avuto tre versioni: 10:53, 15:08 e 15:13. Ho citato quella delle 15:13, con md5 `720e1d78…`. `app.js`, `traguardi.js`, `catalogo.json` e gli altri dati rigenerati sono delle 15:06-15:08. Il motore C++ e gli script Lua non sono cambiati dalle 07:45. Le citazioni di `mappa/` qui sotto valgono per quelle versioni, e per `cronista.py` indico anche la funzione, perché il file è in pieno lavoro. Lo studio cita versioni precedenti. Il §0-bis dice che cosa ne segue.

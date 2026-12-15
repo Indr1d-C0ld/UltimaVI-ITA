@@ -143,6 +143,38 @@
       .then(function () { if (canvas.hidden !== prima) U6.adattaTestata(); });   // la barra ha un pezzo in piu' (o in meno)
   }
 
+  // Onda 1: il cronista e' vivo? A gioco acceso, al piu' una volta al minuto, si chiede api.php?azione=salute (il
+  // battito privato/cronista.stato di cronista.py); se due volte di fila il cronista non da' segni di vita mentre il
+  // gioco va, un avviso discreto in basso lo dice (si gioca, ma il diario non si aggiorna). A gioco spento, o con un
+  // cronista che non scrive il battito (piu' vecchio), niente avviso
+  var CRONISTA_OGNI = 60000, cronistaProssimo = 0, cronistaMuto = 0;
+  function avvisoCronista(testo, titolo) {
+    var a = U6.el('avviso-cronista');
+    if (!testo) { if (a) a.hidden = true; return; }
+    if (!a) {
+      a = document.createElement('p');
+      a.id = 'avviso-cronista';
+      a.className = 'avviso-cronista';
+      a.setAttribute('role', 'status');
+      document.body.appendChild(a);
+    }
+    a.textContent = testo;
+    a.title = titolo || '';
+    a.hidden = false;
+  }
+  function controllaCronista(attivo) {
+    if (!attivo) { cronistaMuto = 0; avvisoCronista(''); return; }
+    if (Date.now() < cronistaProssimo) return;
+    cronistaProssimo = Date.now() + CRONISTA_OGNI;
+    U6.api('salute').then(function (s) {
+      var c = s && s.cronista;
+      if (!c || !c.battito || c.vivo !== false) { cronistaMuto = 0; avvisoCronista(''); return; }
+      if (++cronistaMuto < 2) { cronistaProssimo = 0; return; }   // si riprova al giro dopo, prima di dirlo
+      avvisoCronista('Il cronista non risponde: il gioco è acceso, ma il diario non si aggiorna.',
+        (s.problemi || []).join('; ') + '. Chiudete e riaprite il gioco con ./avvia.sh.');
+    }).catch(function () { /* senza l'azione salute (un sito piu' vecchio) nessun avviso */ });
+  }
+
   var timer = 0;
   function interroga() {
     clearTimeout(timer);
@@ -155,6 +187,11 @@
         // nessuno stato sul server: si resta sull'ultimo noto a questo browser, o su niente
         var c = U6.leggi('cielo', null);
         aggiorna(c && c.stato, false);
+      }
+      // se il gioco e' acceso, anche senza stato (U6.giro rallenta i giri delle pagine a gioco spento: onda 1, D4)
+      if (r && !r.riprova) {
+        document.dispatchEvent(new CustomEvent('u6:gioco', { detail: { attivo: !!(r.stato && r.attivo) } }));
+        controllaCronista(!!(r.stato && r.attivo));
       }
     }).catch(function () { /* rete o sessione: si riprova al giro dopo */ }).then(function () {
       if (!document.hidden) timer = setTimeout(interroga, INTERVALLO);

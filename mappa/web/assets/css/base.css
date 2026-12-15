@@ -138,6 +138,8 @@
   --cornice: 0px;
 }
 :root.testata-piena.senza-etichette { --alto-comandi: calc(38 * var(--px)); }
+/* la Mappa quando le etichette entrano (U6.adattaTestata, onda 1 D10): la barra si alza quanto un'etichetta */
+:root.testata-compatta.con-etichette { --alto-comandi: calc(37 * var(--px)); }
 
 /* schermi bassi (telefono in orizzontale): via la fascia e le etichette */
 @media (max-height: 560px) and (min-width: 701px) {
@@ -292,6 +294,10 @@ img { max-width: 100%; }
 :root.testata-compatta .sezioni { gap: calc(6 * var(--px)); }
 :root.testata-compatta .barra-comandi .gruppo { gap: calc(2 * var(--px)); }
 :root.testata-compatta .sezioni, :root.testata-compatta .comando-preferenze { align-self: center; }
+/* con le etichette (onda 1, D10) gli stacchi della testata piena: le parole non si toccano */
+:root.testata-compatta.con-etichette .sezioni { gap: calc(12 * var(--px)); }
+:root.testata-compatta.con-etichette .barra-comandi .gruppo { gap: calc(6 * var(--px)); }
+:root.testata-compatta.con-etichette .barra-comandi { column-gap: calc(8 * var(--px)); }
 /* la riga di data e il cielo in alto con un margine arrotondato al pixel di gioco: centrati, con un avanzo dispari,
    cadrebbero a mezzo pixel (7,5 e 2,5) */
 :root.testata-compatta :is(.riga-data, .cielo) { align-self: start;
@@ -302,7 +308,7 @@ img { max-width: 100%; }
 /* quando non c'e' posto (U6.adattaTestata): prima il cielo, poi l'etichetta delle preferenze, poi quelle delle
    sezioni, poi gli stacchi (barra-stretta, qui sotto), poi la data */
 :root.senza-cielo .cielo, :root.senza-data .riga-data { display: none; }
-:root.testata-compatta .comando .etichetta, :root.senza-etichette .barra-comandi .comando .etichetta,
+:root.testata-compatta:not(.con-etichette) .comando .etichetta, :root.senza-etichette .barra-comandi .comando .etichetta,
 :root.senza-etichetta-preferenze .comando-preferenze .etichetta {
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 /* e se ancora non entra (con la scala 3x e le sette sezioni di oggi, fra 701 e 860 px circa), prima di togliere la
@@ -315,6 +321,20 @@ img { max-width: 100%; }
   :root.testata-piena .fascia { display: none; }
   :root.testata-piena .barra-comandi .comando .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px;
     overflow: hidden; clip-path: inset(50%); }
+}
+/* Lo zoom del browser al 200% e al 400% (1280x800 diventa 640x400 e 320x200), o uno schermo molto basso: testata e
+   cornice fisse lasciavano alla pagina 224 px su 400 e 24 su 200 (onda 1, D6; WCAG 1.4.10). Sotto i 500 px d'altezza
+   niente piu' fascia nera, la testata scorre via con la pagina e scorre il documento; della cornice restano i lati, che
+   non coprono il testo. La barra del telefono resta in basso: e' la navigazione */
+@media (max-height: 500px) {
+  :root.testata-piena { --alto-fascia: 0px; --basso-cornice: 0px; }
+  :root.testata-piena .fascia { display: none; }
+  :root.testata-piena .testata { position: relative; height: auto; }
+  :root.testata-piena .barra-comandi { margin-top: calc(4 * var(--px)); }
+  :root.testata-piena .schermo { border-width: 0 var(--cornice); border-image-width: 0 var(--cornice);
+    height: 100vh; height: 100dvh; }
+  :root.testata-piena .pagina { position: relative; inset: auto; margin: 0 var(--cornice); overflow: visible;
+    overscroll-behavior: auto; padding-bottom: var(--alto-barra); }
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -649,6 +669,12 @@ details.scheda > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativ
 .avvisi { position: fixed; z-index: 2000; right: calc(var(--cornice) + 4 * var(--px));
   bottom: calc(var(--basso-cornice) + var(--alto-barra) + 4 * var(--px)); display: flex; flex-direction: column;
   align-items: stretch; gap: calc(4 * var(--px)); width: min(calc(180 * var(--px)), calc(100vw - 24px)); pointer-events: none; }
+/* il cronista che non risponde a gioco acceso (cielo.js, onda 1): una riga ferma in basso a sinistra, che resta finche'
+   il cronista non torna o il gioco non si chiude */
+.avviso-cronista { position: fixed; z-index: 1900; left: calc(var(--cornice) + 4 * var(--px));
+  bottom: calc(var(--basso-cornice) + var(--alto-barra) + 4 * var(--px)); max-width: min(32rem, calc(100vw - 24px)); margin: 0;
+  padding: var(--px) calc(4 * var(--px)); background: var(--carta); color: var(--parola-chiave);
+  border: var(--px) solid var(--parola-chiave); font: .875rem/1.25rem var(--f-lettura); }
 /* ogni avviso e' un rotolo (la cornice e' quella del §10, e U6.cornici lo misura come gli altri) */
 .avviso { pointer-events: auto; font-family: var(--f-messaggi); font-size: var(--corpo);
   line-height: var(--interlinea-messaggi); color: var(--inchiostro); }

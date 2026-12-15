@@ -51,9 +51,9 @@
     0: 'è immobile', 12: 'pascola', 14: 'è immobile', 15: 'fa la guardia', 16: 'fa la guardia', 17: 'sta di vedetta',
     0x86: 'è in cammino', 0x87: 'sta in piedi', 0x88: 'sta in piedi', 0x89: 'sta in piedi', 0x8a: 'sta in piedi',
     0x8b: 'fa la ronda', 0x8c: 'fa la ronda', 0x8d: 'va avanti e indietro', 0x8e: 'va avanti e indietro',
-    0x8f: 'gironzola', 0x90: 'lavora', 0x91: 'dorme', 0x92: 'sta seduto', 0x93: 'mangia', 0x94: 'lavora nei campi',
+    0x8f: 'gironzola', 0x90: 'lavora', 0x91: 'dorme', 0x92: 'siede', 0x93: 'mangia', 0x94: 'lavora nei campi',
     0x95: 'suona', 0x96: 'chiacchiera', 0x98: 'suona la campana', 0x99: 'attacca briga', 0x9a: 'dà la caccia ai topi',
-    0x9b: 'attacca il gruppo'
+    0x9b: 'attacca la compagnia'
   };
   // karma 0-99, a fasce di 20 come la barra del gioco (karma_bar.cpp; nomi da scummvm_extra.po)
   var FASCE = ["Via dell'ombra", 'Cammino incerto', 'Viandante onesto', 'Sentiero della Virtù', 'Esemplare di Virtù'];
@@ -308,7 +308,25 @@
     disegnaVia();
     velo('livello', lv);
     cieloScelto();
+    caricaOggetti(lv);
   }
+  // gli oggetti di un livello (D17): una volta sola; arrivati, entrano nell'indice della ricerca e nel disegno
+  var oggettiInArrivo = {};
+  function caricaOggetti(lv) {
+    if (dati.oggetti[lv]) return Promise.resolve(dati.oggetti[lv]);
+    if (!oggettiInArrivo[lv]) {
+      oggettiInArrivo[lv] = U6.dati('oggetti_' + lv).then(function (o) {
+        dati.oggetti[lv] = Array.isArray(o) ? o : [];
+        delete blocchiOggetti[lv];
+        indiceOggetti(lv);
+        rifaiRicerca();
+        if (+lv === livello) { ridisegnaStrati(false, true, true); nascondiSotto(); }
+        return dati.oggetti[lv];
+      }, function () { delete oggettiInArrivo[lv]; return []; });
+    }
+    return oggettiInArrivo[lv];
+  }
+  function caricaTuttiGliOggetti() { for (var i = 0; i < 6; i++) caricaOggetti(i); }
 
   // --- contenuti -------------------------------------------------------------------------
   function testoLibro(t) {
@@ -570,7 +588,7 @@
     if (prime.length) {
       h += '<ul class="listino-popup">' + prime.map(function (x) {
         var cifra = x.modo === 'nome' ? '—' : U6.Botteghe.cifra(x.v), n = /^\d+$/.test(cifra) ? U6.Botteghe.monete(cifra) : cifra;
-        return '<li>' + esc(U6.Botteghe.cosa(x.v)) + ': ' + esc(x.v.tipo === 'compra' ? 'la compra a ' + n : n) + '</li>';
+        return '<li>' + esc(U6.Botteghe.cosa(x.v)) + ': ' + esc(x.v.tipo === 'compra' ? 'compra a ' + n : n) + '</li>';
       }).join('') + '</ul>';
     }
     if (altre > 0) h += '<div><small>' + (altre === 1 ? 'E un\'altra voce.' : 'E altre ' + altre + ' voci.') + '</small></div>';
@@ -949,15 +967,19 @@
     dati.personaggi.forEach(function (p) {
       indice.push({ t: p.nome || maiuscola(p.tipo), tipo: p.nome ? 'personaggio' : 'creatura', lv: p.z, x: p.x, y: p.y, pers: p });
     });
-    Object.keys(dati.oggetti).forEach(function (lv) {
-      dati.oggetti[lv].forEach(function (o) {
-        if (o.c === 'altro' || o.c === 'uova') return;
-        var testo = o.libro !== undefined ? dati.libri[o.libro] : null;
-        indice.push({ t: maiuscola(o.n), tipo: testo ? 'scritta' : 'oggetto', lv: +lv, x: o.x, y: o.y, ogg: o,
-          testo: testo ? testo.replace(/[<>&]/g, ' ').replace(/\s+/g, ' ').trim() : null });
-      });
-    });
     indice.forEach(function (v) { v.k = normalizza(v.t); v.kt = v.testo ? normalizza(v.testo) : ''; });
+    Object.keys(dati.oggetti).forEach(indiceOggetti);
+  }
+  // gli oggetti di un livello nell'indice, quando arrivano (caricaOggetti)
+  function indiceOggetti(lv) {
+    (dati.oggetti[lv] || []).forEach(function (o) {
+      if (o.c === 'altro' || o.c === 'uova') return;
+      var testo = o.libro !== undefined ? dati.libri[o.libro] : null;
+      var v = { t: maiuscola(o.n), tipo: testo ? 'scritta' : 'oggetto', lv: +lv, x: o.x, y: o.y, ogg: o,
+        testo: testo ? testo.replace(/[<>&]/g, ' ').replace(/\s+/g, ' ').trim() : null };
+      v.k = normalizza(v.t); v.kt = v.testo ? normalizza(v.testo) : '';
+      indice.push(v);
+    });
   }
   function tesseraRisultato(v) {
     if (v.tipo === 'luogo') return htmlTessera([614], 0.5);
@@ -1210,7 +1232,7 @@
     // nel cassetto la carta deve vedersi: si chiude, e sopra il prompt resta la riga «Nota- dove?»
     if (si && nelCassetto() && document.body.classList.contains('pannello-aperto')) apriCassetto(false);
     if (si) {
-      var qui = stato && stato.z != null ? '<a href="#" class="parola-chiave" data-nota-qui>dove sei</a> o ' : '';
+      var qui = stato && stato.z != null ? '<a href="#" class="parola-chiave" data-nota-qui>dove siete</a> o ' : '';
       var li = rigaComando('Nota- dove? Fate clic sulla carta, o: ', qui + '<a href="#" class="parola-chiave" data-nota-centro>al centro</a>.');
       var primo = li && li.querySelector('a');
       if (primo && (document.activeElement === el('nuova-nota') || nelCassetto())) { fermoRotolo(primo); primo.focus({ preventScroll: true }); }
@@ -1227,7 +1249,7 @@
     var s = sestante(stato.x, stato.y, stato.z);
     modoNotaAcceso(false);
     apriModulo(null, { x: stato.x, y: stato.y, livello: stato.z }, 'Qui, ' + U6.dataGioco(stato.data, stato.ora) + (s ? ' (' + s + ')' : ''),
-      'Nota- dove sei: ' + doveTesto(stato.x, stato.y, stato.z) + '.');
+      'Nota- dove siete: ' + doveTesto(stato.x, stato.y, stato.z) + '.');
   }
   function notaAlCentro() {
     var c = mappa.getCenter(), x = Math.floor(c.lng), y = Math.floor(c.lat);
@@ -1336,6 +1358,7 @@
     if (r.stato) { stato = r.stato; ultimoVivo = r; if (conScheda()) U6.Compagno.aggiorna(r); }
     if (r.provviste !== undefined) provviste = r.provviste;
     attivo = !!r.attivo; eta = r.eta;
+    document.body.classList.toggle('senza-stato', !stato);
     var t = testoStato();
     el('vivo-stato').textContent = t[0];
     el('vivo-stato').title = t[1];
@@ -1424,12 +1447,15 @@
       delete segniVivo[k];
     });
   }
+  // Onda 1, D8: il segno dell'Avatar c'e' sempre che ci sia uno stato, anche con «Dal vivo» spento (la pagina iniziale
+  // dice subito «siete qui»), grigio quando il gioco non e' acceso: e' l'ultima posizione nota. I compagni solo dal vivo
   function aggiornaVivo(daCapo) {
     if (daCapo) togliSegniVivo();
-    if (!el('vivo').checked || !stato) { togliSegniVivo(); return; }
-    var z = mappa.getZoom(), pt = pixelVivo(z), veicolo = +stato.veicolo || 0, qui = {};
+    if (!stato) { togliSegniVivo(); return; }
+    var z = mappa.getZoom(), pt = pixelVivo(z), veicolo = +stato.veicolo || 0, qui = {}, dalVivo = el('vivo').checked;
+    var classeAvatar = 'avatar-vivo' + (attivo ? '' : ' avatar-fermo');
     (stato.compagnia || []).forEach(function (c, i) {
-      if (i === 0 || c.z !== livello) return;
+      if (!dalVivo || i === 0 || c.z !== livello) return;
       if (veicolo && c.x === stato.x && c.y === stato.y) return;   // a bordo con l'Avatar
       var k = 'c' + (c.n != null ? c.n : i), fig = figuraMembro(c, i);
       qui[k] = true;
@@ -1441,8 +1467,9 @@
       var f = (veicolo && figuraOggetto(veicolo)) || figuraMembro((stato.compagnia || [])[0] || { n: 1 }, 0);
       var pa = z >= ZOOM_CORNICI ? pt : 2 * pt;
       qui.avatar = true;
-      var s = segnoVivo('avatar', stato.x, stato.y, function () { return iconaVivo(f, pa, 2, 'avatar-vivo'); }, f.chiave + '@' + pa,
-        { zIndexOffset: 1000 }, (stato.nome || 'Avatar') + (veicolo ? ', a bordo' : '') + ': ' + doveTesto(stato.x, stato.y, stato.z));
+      var s = segnoVivo('avatar', stato.x, stato.y, function () { return iconaVivo(f, pa, 2, classeAvatar); }, f.chiave + '@' + pa + (attivo ? '' : '@fermo'),
+        { zIndexOffset: 1000 }, (stato.nome || 'Avatar') + (veicolo ? ', a bordo' : '') + (attivo ? '' : ' (ultima posizione nota)') + ': ' +
+        doveTesto(stato.x, stato.y, stato.z));
       if (!s.m.getPopup()) {
         s.m.bindPopup(popupAvatar);
         s.m.on('popupopen', function () { s.popup = popupAvatar(); });
@@ -1455,20 +1482,39 @@
     }
     togliSegniVivo(qui);
   }
+  // Onda 1, D4: il giro si ferma a scheda nascosta (riparte quando torna visibile) e a gioco spento chiede ogni 15 s
+  // invece che ogni secondo e mezzo; quando il gioco si accende torna al ritmo vivo e lo dice nel rotolo (annuncio)
+  var VIVO_ACCESO = 1500, VIVO_SPENTO = 15000, eraAttivo = null;
+  function prossimoGiro() {
+    clearTimeout(timerVivo);
+    timerVivo = null;
+    if (!el('vivo').checked || document.hidden) return;
+    timerVivo = setTimeout(interroga, attivo ? VIVO_ACCESO : VIVO_SPENTO);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!el('vivo').checked) return;
+    if (document.hidden) { clearTimeout(timerVivo); timerVivo = null; } else interroga();
+  });
   function interroga() {
+    clearTimeout(timerVivo);
+    timerVivo = null;
     api('vivo').then(function (r) {
       // una risposta arrivata dopo lo spegnimento non riscrive lo stato
       if (!el('vivo').checked) return;
       mostraStato(r);
+      if (r && !r.riprova) {
+        if (eraAttivo === false && r.attivo) annuncia('Il gioco si è acceso: il viaggio riprende.');
+        eraAttivo = !!r.attivo;
+      }
       if (r.attivo && el('segui').checked && stato) {
         if (stato.z !== livello) impostaLivello(stato.z, { x: stato.x, y: stato.y, z: Math.max(mappa.getZoom(), 5) });
         else mappa.panTo(ll(stato.x, stato.y), { animate: true });
       }
       if (attesaPng && !(r && r.riprova)) apriPngChiesto();
     }).catch(function () {
-      if (el('vivo').checked) el('vivo-stato').textContent = 'errore di rete';
+      if (el('vivo').checked) el('vivo-stato').textContent = 'il sito non risponde';
       if (attesaPng) apriPngChiesto();
-    });
+    }).then(prossimoGiro);
   }
   // ?png=N (dai Personaggi e dal Diario): la carta sul personaggio (senza una posizione nell'indirizzo) e la sua
   // scheda. Con «Dal vivo» i personaggi stanno all'ora del gioco, che arriva col primo stato: centratura e scheda
@@ -1492,9 +1538,10 @@
   function accendiVivo() {
     scrivi('vivo', el('vivo').checked);
     scrivi('segui', el('segui').checked);
-    clearInterval(timerVivo);
-    if (el('vivo').checked) { interroga(); timerVivo = setInterval(interroga, 1500); }
-    else { togliSegniVivo(); api('vivo').then(mostraStato, function () {}); }
+    clearTimeout(timerVivo);
+    timerVivo = null;
+    if (el('vivo').checked) interroga();
+    else api('vivo').then(mostraStato, function () {});
     dopoOra();
     aggiornaDidascalia();
   }
@@ -1600,6 +1647,20 @@
     }
   }
   if (window.ResizeObserver) new ResizeObserver(function () { misuraRotolo(); if (incollato && el('risultati').hidden) scorriInFondo(); }).observe(el('rotolo'));
+  // Onda 1, D9: senza nessuna partita (nessuno stato, cronaca vuota) il cartiglio «Il primo viaggio» sopra la carta,
+  // finche' non lo si chiude (poi non torna, in questo browser); intanto karma e compagnia, vuoti, non si mostrano
+  document.body.classList.add('senza-stato');
+  function primoViaggio(mostra) {
+    var c = el('primo-viaggio');
+    if (!c || !mostra || leggi('primo-viaggio-chiuso', false) || typeof U6.primoViaggio !== 'function') return;
+    el('primo-viaggio-testo').innerHTML = U6.primoViaggio();
+    c.hidden = false;
+    el('chiudi-primo-viaggio').addEventListener('click', function () {
+      c.hidden = true;
+      scrivi('primo-viaggio-chiuso', true);
+      mappa.getContainer().focus({ preventScroll: true });
+    });
+  }
   function annuncia(testo) {
     var a = el('annuncio');
     a.textContent = '';
@@ -2595,6 +2656,9 @@
   // Invio, Esc; l'ankh segue il cursore
   var cercaCampo = el('cerca');
   cercaCampo.addEventListener('input', function () { cerca(this.value); cursoreAnkh(); });
+  // gli oggetti degli altri livelli servono alla ricerca: si chiedono appena si entra nel campo (D17)
+  cercaCampo.addEventListener('focus', caricaTuttiGliOggetti);
+  cercaCampo.addEventListener('input', caricaTuttiGliOggetti);   // anche senza il fuoco (valori scritti da script)
   cercaCampo.addEventListener('keydown', function (e) {
     var voci = el('risultati').querySelectorAll('li[data-i]');
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -2683,7 +2747,12 @@
   // F6.6: lo spoiler cambia che cosa si vede delle botteghe
   document.addEventListener('u6:spoiler', rifaiBotteghe);
   window.addEventListener('resize', function () { adattaColonna(); cursoreAnkh(); });
-  el('vivo').checked = leggi('vivo', false);
+  // la testata ha cambiato altezza (le etichette entrano o no: U6.adattaTestata, onda 1 D10): la carta e la colonna
+  // cominciano piu' in alto o piu' in basso, e Leaflet va avvisato
+  document.addEventListener('u6:testata', function () {
+    requestAnimationFrame(function () { adattaColonna(); mappa.invalidateSize(); marginiPopup(); misuraCassetto(); misuraRotolo(); });
+  });
+  el('vivo').checked = leggi('vivo', true);   // onda 1, D8: acceso di serie
   el('segui').checked = leggi('segui', false);
   // riaccendendo «Dal vivo» i personaggi tornano all'ora del gioco (decisione 10)
   el('vivo').addEventListener('change', function () { if (el('vivo').checked) { oraScelta = null; giornoScelto = null; } accendiVivo(); });
@@ -2694,13 +2763,15 @@
   function datiSprite() {
     return json('sprite').then(function (d) { return d || {}; }, function () { return {}; });
   }
+  // Onda 1, D17: gli oggetti (oggetti_0..5.json, 830 KB) non piu' tutti all'apertura: quelli del livello quando lo si
+  // apre (impostaLivello: caricaOggetti), gli altri quando si comincia a cercare. Lo stato dal vivo invece si chiede
+  // subito: senza un indirizzo che dica dove guardare, la carta si apre sull'ultima posizione nota (D8)
   Promise.all([json('luoghi'), json('personaggi'), json('libri'), json('categorie'),
-    json('oggetti_0'), json('oggetti_1'), json('oggetti_2'), json('oggetti_3'), json('oggetti_4'), json('oggetti_5'),
-    datiSprite(), fogliPronti])
+    datiSprite(), fogliPronti, api('vivo').then(function (r) { return r; }, function () { return null; })])
     .then(function (r) {
       dati.luoghi = r[0]; dati.personaggi = r[1]; dati.libri = r[2]; dati.categorie = r[3];
-      for (var i = 0; i < 6; i++) dati.oggetti[i] = r[4 + i];
-      var s = r[10];
+      var primo = r[6] && r[6].stato;   // il primo stato: solo per la vista iniziale (lo mostra accendiVivo)
+      var s = r[4];
       SPRITE.tessera = s.tessera || {};
       SPRITE.foglio = s.foglio || {};
       SPRITE.lato = +s.lato || 16;
@@ -2734,8 +2805,10 @@
       // si sa l'ora del gioco: apriPngChiesto)
       var pos = !h && !l && pp ? oraAttivita(pp, oraCorrente()) : null;
       pngDaCentrare = !!pos;
-      impostaLivello(h ? h.lv : l ? l.z : pos ? pos.z : 0, h ? { x: h.x, y: h.y, z: h.z } : l ? { x: l.x, y: l.y, z: 5 } :
-        pos ? { x: pos.x, y: pos.y, z: 6 } : { x: 307, y: 352, z: 4 });
+      // senza indirizzo: l'ultima posizione nota della compagnia (D8), se no il castello di Britain
+      var qui = !h && !l && !pos && primo && primo.x != null && +primo.z >= 0 && +primo.z <= 5 ? { x: +primo.x, y: +primo.y, z: +primo.z } : null;
+      impostaLivello(h ? h.lv : l ? l.z : pos ? pos.z : qui ? qui.z : 0, h ? { x: h.x, y: h.y, z: h.z } : l ? { x: l.x, y: l.y, z: 5 } :
+        pos ? { x: pos.x, y: pos.y, z: 6 } : qui ? { x: qui.x, y: qui.y, z: 5 } : { x: 307, y: 352, z: 4 });
       if (l && l.z === livello) setTimeout(function () { L.popup().setLatLng(ll(l.x, l.y)).setContent(popupLuogo(l)).openOn(mappa); }, 400);
       zoomPrima = mappa.getZoom();
       caricaVia();
@@ -2743,7 +2816,7 @@
       if (pp && el('vivo').checked && oraScelta === null) attesaPng = setTimeout(apriPngChiesto, 4000);
       accendiVivo();
       if (pp && !attesaPng) apriPngChiesto();
-      caricaRotolo();
+      caricaRotolo().then(function () { primoViaggio(!primo && rotolo.partita === 0); });
       setInterval(function () { if (!document.hidden) caricaRotolo(); }, 15000);
       cursoreAnkh();
       misuraCassetto();

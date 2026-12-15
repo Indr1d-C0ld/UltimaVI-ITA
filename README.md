@@ -60,17 +60,53 @@ Accanto al gioco c'è «Britannia, compagno di viaggio»: un sito in PHP da serv
 | Traguardi: 411 in 15 categorie | Personaggi: l'album degli abitanti di Britannia |
 | ![Il Compendio tradotto con la scansione](docs/immagini/sito-compendio.png) | ![Il Bestiario](docs/immagini/sito-bestiario.png) |
 | Manuale: il Compendio con la scansione dell'originale | Manuale: il bestiario |
-| ![Il ricettario degli incantesimi](docs/immagini/sito-incantesimi.png) | ![Il diario nel gioco](docs/immagini/diario.png) |
-| Incantesimi: il libro di magia, un Cerchio per pagina | Il diario anche dentro il gioco (tasto J) |
+| ![Il ricettario degli incantesimi](docs/immagini/sito-incantesimi.png) | ![Il menu di gioco in italiano](docs/immagini/menu.png) |
+| Incantesimi: il libro di magia, un Cerchio per pagina | Il menu di gioco (Esc), con le Comodità |
 
 ## Come si prepara
 
-Serve Linux (provato su Debian 13), con Python 3 e Pillow, PHP 8 e gli strumenti per compilare C++. Non servono
-permessi di amministratore: le librerie di sviluppo mancanti si scaricano ed estraggono nella cartella del
-progetto.
+Serve Linux su x86_64: Debian 13 (dove è provato) o una sua derivata, perché lo script che compila ScummVM usa
+`apt-get` e `dpkg`. Per i primi passi servono la rete e circa 1,5 GB di spazio (ScummVM compilata ne occupa
+900 MB). Il progetto non deve stare in una cartella con spazi nel nome.
 
-1. Copia i file del gioco originale (versione 4.5) in `ul6/`. Questa cartella non viene mai modificata.
-2. Prepara ScummVM: scarica i sorgenti di ScummVM 2.9.0 in `scummvm-it/`, applica la patch e compila.
+0. **I pacchetti**, una volta sola, con i permessi di amministratore:
+
+   ```bash
+   sudo apt install git build-essential python3 python3-pil php-cli php-mbstring php-sqlite3 php-gd rsync curl
+   ```
+
+   Facoltativi: `innoextract` (per tirare fuori il gioco dall'installatore di GOG, passo 1), `xdg-utils` (apre il
+   browser da solo), `python3-numpy` (le schermate dell'Archivio riportate a 320×200), `python3-fonttools` e
+   `fonts-urw-base35` (solo per rigenerare i font del sito).
+   Senza permessi di amministratore si va avanti lo stesso se ci sono già `git`, `g++`, `make`, Python 3 con
+   Pillow, `php-cli`, `rsync` e le librerie `libsdl2-2.0-0`, `libfreetype6`, `libpng16-16`, `zlib1g`, `libonig5` e
+   `libgd3`: le librerie di sviluppo che mancano le scarica `tools/compila_scummvm.sh` nella cartella del progetto,
+   e i moduli di PHP che mancano `mappa/servi.sh`.
+
+   Poi il progetto:
+
+   ```bash
+   git clone https://github.com/Indr1d-C0ld/UltimaVI-ITA.git ultima6
+   ```
+
+   ```bash
+   cd ultima6
+   ```
+
+1. **Il gioco originale** in `ul6/`: la versione 4.5 inglese per DOS, quella venduta da GOG. Dall'installatore di
+   GOG i file si tirano fuori con `innoextract` (o si prendono dalla cartella dove GOG ha installato il gioco):
+   in `ul6/` va il contenuto della cartella del gioco, quella con `GAME.EXE`, `CONVERSE.A` e `MAP`. I nomi devono
+   essere in MAIUSCOLO, come nell'originale. Questa cartella non viene mai modificata. Controllo:
+
+   ```bash
+   md5sum ul6/CONVERSE.A
+   ```
+
+   deve dare `cf65b2931d1bc89abcd06bce614aa495` (il file è di 162615 byte). Gli altri file li controlla
+   `tools/u6it.py` da sé, e se non sono quelli giusti dice quale.
+
+2. **ScummVM**: i sorgenti di ScummVM 2.9.0 in `scummvm-it/`, la patch, la compilazione (qualche minuto) e
+   l'archivio dei dati del motore con i nostri script Lua.
 
    ```bash
    git clone --branch v2.9.0 --depth 1 https://github.com/scummvm/scummvm.git scummvm-it
@@ -88,20 +124,28 @@ progetto.
    python3 tools/ultima_dat.py
    ```
 
-3. Costruisci il gioco tradotto in `build/ul6/`:
+3. **Il gioco tradotto**, in `build/ul6/`:
 
    ```bash
    python3 tools/u6it.py build
    ```
 
-4. Prepara il sito (una volta, e di nuovo solo se cambiano i file di `mappa/web/`):
+4. **Il sito**, nella cartella `sito/` (o in quella di `U6_SITO`). Le tessere della Mappa sono nel repository, in
+   `mappa/web/tessere/`. Va rifatto dopo ogni aggiornamento che tocca `mappa/web/`:
 
    ```bash
    mappa/pubblica.sh
    ```
 
-5. Gioca. Questo comando accende il sito su http://127.0.0.1:8090/, lo apre nel browser e avvia il gioco con il
-   cronista che lo aggiorna:
+   La prima volta conviene accendere il solo sito, che scarica i moduli di PHP se mancano (serve la rete), e
+   spegnerlo con Ctrl+C quando dice di essere in ascolto:
+
+   ```bash
+   mappa/servi.sh 8090
+   ```
+
+5. **Gioca**. Questo comando accende il sito su http://127.0.0.1:8090/, lo apre nel browser e avvia il gioco con
+   il cronista che lo aggiorna:
 
    ```bash
    ./avvia.sh
@@ -122,31 +166,86 @@ progetto.
 I dettagli sono in [`tools/README.md`](tools/README.md) (traduzione, build, ScummVM) e in
 [`mappa/LEGGIMI.md`](mappa/LEGGIMI.md) (sito e cronista).
 
+### Dopo un aggiornamento
+
+Dopo un `git pull`:
+
+```bash
+python3 tools/u6it.py build
+```
+
+```bash
+mappa/pubblica.sh
+```
+
+Se è cambiata la patch (`tools/scummvm-it.patch`), `scummvm-it/` va riportata alla 2.9.0 di serie, la patch
+riapplicata, e ScummVM ricompilata:
+
+```bash
+git -C scummvm-it checkout -- . && git -C scummvm-it clean -fd
+```
+
+```bash
+git -C scummvm-it apply ../tools/scummvm-it.patch && tools/compila_scummvm.sh && python3 tools/ultima_dat.py
+```
+
+### Problemi frequenti
+
+- **`u6it.py` dice che manca `ul6/`, o che un file «non è quello della versione 4.5»**: la traduzione è fatta su
+  quella copia (GOG, inglese, DOS) e con un'altra resterebbe in parte inglese. Rifai il passo 1. Se dice che i nomi
+  devono essere in maiuscolo: `for f in ul6/*; do mv -n "$f" "ul6/$(basename "$f" | tr a-z A-Z)"; done`.
+- **ScummVM non riconosce il gioco, o parte in inglese**: serve la ScummVM di `scummvm-it/`, lanciata da
+  `./gioca.sh` o `./avvia.sh`. Quella di sistema non conosce la versione italiana. Se manca qualcosa, `gioca.sh` dice
+  quale passo rifare (`build/ul6`, il binario, `ultima.dat`).
+- **`tools/compila_scummvm.sh` si ferma**: il messaggio dice il rimedio (un programma da installare, la patch non
+  applicata, una libreria di sistema mancante). Dopo un aggiornamento di Debian che cambia le librerie: cancella
+  `scummvm-dipendenze/` e rilancialo.
+- **La build dice «è in uso»**: il gioco è aperto. Chiudilo e rilancia `python3 tools/u6it.py build`.
+- **Il sito non parte**: lancia `mappa/servi.sh 8090` da solo e leggi che cosa dice (modulo di PHP mancante, porta
+  occupata). Con un'altra porta: `U6_PORTA=8091 ./avvia.sh`.
+- **La Mappa non ha la carta**: mancano le tessere in `mappa/web/tessere/` (`mappa/pubblica.sh` lo dice). Riprendile
+  dal repository con `git checkout -- mappa/web/tessere` e rilancia `mappa/pubblica.sh`.
+- **`mappa/pubblica.sh` non vuole pubblicare**: la cartella di destinazione non è vuota e non è un sito nostro.
+  Controlla `U6_SITO`: la pubblicazione cancella lì tutto ciò che non viene da `mappa/web/`.
+- **Niente musica**: in `ul6/` devono esserci i file `.M` (la musica del gioco); il volume si regola nelle Opzioni
+  audio del menu di gioco (Esc).
+- **Un collaudo dice «mancano i listati»**: su un clone nuovo prima `python3 tools/u6it.py extract`
+  (`tools/collauda.sh` lo fa da sé).
+
+### Segnalare un errore di traduzione
+
+Apri una segnalazione su GitHub (Issues) con: il personaggio (o il libro, l'oggetto, la scena), la frase com'è nel
+gioco, che cosa dovrebbe dire e, se puoi, una schermata. Alt+S in gioco salva una schermata, che finisce
+nell'Archivio del sito (`sito/privato/schermate/`).
+
+Se vuoi correggerla tu: la frase si trova con `grep -n "parte della frase" traduzione/*.po`. Nei dialoghi il
+contesto (`msgctxt`) è lo script del personaggio, per esempio `A007_Geoffrey`; `|parole` sono le sue parole chiave.
+Correggi la `msgstr`, poi `python3 tools/qa.py traduzione/dialoghi.po` e `python3 tools/u6it.py build`, e
+riprova in gioco. Le regole (segnaposto, lunghezze, parole chiave) sono in [`tools/README.md`](tools/README.md),
+«Regole per chi traduce», e in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Come è fatto
 
 | Cartella | Contenuto |
 |---|---|
 | `traduzione/` | i cataloghi `.po` (dialoghi, oggetti, libri, scene, motore), il glossario e le regole per chi traduce |
 | `mod/converse/` | i listati dei dialoghi modificati: correzioni e reazioni nuove |
-| `tools/` | gli strumenti in Python: estrazione, build, controllo qualità, interprete dei listati, collaudi; la patch di ScummVM |
-| `mappa/` | il sito (`web/`), il cronista, i generatori dei dati, il manuale tradotto e gli studi di progetto (`studio/`) |
+| `tools/` | gli strumenti in Python: estrazione, build, controllo qualità, interprete dei listati, collaudi (`collauda.sh`); la patch di ScummVM |
+| `mappa/` | il sito (`web/`, con le tessere della Mappa), il cronista, i generatori dei dati, il manuale tradotto e gli studi di progetto (`studio/`; gli appunti di lavoro delle fasi restano fuori dal repository) |
 | `docs/immagini/` | le schermate di questa pagina |
 
 ## Collaudi
 
-```bash
-cd tools && python3 test_build.py && python3 test_u6interp.py && python3 roundtrip.py
-```
+Tutti, con un riassunto e un codice d'uscita vero (su un clone nuovo lancia da sé `u6it.py extract`, che i
+collaudi vogliono):
 
 ```bash
-python3 tools/qa.py traduzione/dialoghi.po
+tools/collauda.sh
 ```
 
-```bash
-python3 mappa/strumenti/banco_cronista.py
-```
-
-Il banco del cronista fa girare il cronista vero su siti usa e getta: 90 prove.
+`--senza-banco` salta il banco del cronista (90 prove sul cronista vero, su siti usa e getta: il pezzo più lungo);
+`--statici` fa solo i controlli che non vogliono il gioco (sintassi, JSON, script di shell, cataloghi, QA dei
+dialoghi). Gli stessi collaudi uno per uno sono in [`tools/README.md`](tools/README.md), «Collaudi».
 
 ## Stato
 

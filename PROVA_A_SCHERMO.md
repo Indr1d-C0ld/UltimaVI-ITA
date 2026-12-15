@@ -52,7 +52,8 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 
 ## 6. Sito e cronista
 
-- [ ] Sulla Mappa del sito la posizione segue la compagnia.
+- [ ] Sulla Mappa del sito c'è la carta a ogni ingrandimento (le tessere vengono dal repository) e la posizione
+      segue la compagnia.
 - [ ] Il Diario racconta ciò che fai: un dialogo, un oggetto preso, un bivacco.
 - [ ] Scendendo in un sotterraneo di corsa (fogne del castello, Despise) il Diario dice quale, e il
       traguardo del sotterraneo scatta: è la correzione della F6.9.
@@ -61,4 +62,4 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 
 ## Poi
 
-    python3 mappa/strumenti/banco_cronista.py     # 90 prove: deve restare tutto verde
+    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (90 prove): deve dire «tutto ok»

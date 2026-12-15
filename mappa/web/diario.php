@@ -10,13 +10,15 @@
 require __DIR__ . '/inc/comune.php';
 testata('diario');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna">
     <div class="riga-titolo">
       <h1 id="titolo-diario" tabindex="-1">Diario di viaggio</h1>
       <label id="scelta-partita" class="scelta-partita" hidden><span class="etichetta-campo">Partita</span> <select id="partita"></select></label>
     </div>
     <p id="sottotitolo" class="nota-grigia sottotitolo"></p>
+    <!-- onda 1, D9: senza nessuna partita, al posto degli otto zeri il cartiglio «Il primo viaggio» (U6.primoViaggio) -->
+    <section id="primo-viaggio" class="primo-viaggio cartiglio" aria-labelledby="titolo-primo-viaggio" hidden></section>
     <dl id="statistiche" class="statistiche vellum"></dl>
 
     <details id="pannello-partite" class="scheda pannello-partite">
@@ -41,6 +43,8 @@ testata('diario');
           <label class="prompt prompt-cerca"><span class="segno-prompt" aria-hidden="true">&gt;</span><input id="cerca-eventi" type="search"
             placeholder="Cerca nella cronaca…" aria-label="Cerca nella cronaca" autocomplete="off" spellcheck="false"><span
             class="ankh-gira" aria-hidden="true"></span></label>
+          <!-- onda 1, D18: quanti eventi rispondono alla ricerca, detto quando la scrittura si ferma -->
+          <p id="conta-ricerca" class="nascosto" role="status" aria-live="polite"></p>
           <ol id="cronaca" class="cronaca">
             <li class="caricamento"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</li>
           </ol>

@@ -181,6 +181,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import sqlite3
@@ -255,6 +256,8 @@ MARGINE_GM = 24 * 60             # minuti di gioco di tolleranza per dire che un
 MAX_MS = 1 << 32                 # 'ms' del motore: millisecondi in 32 bit (circa 49 giorni); oltre, NULL
 MAX_PERSI = 1 << 32              # 'persi' di una testata
 FUTURO = 60                      # secondi: un segmento con la data piu' avanti di adesso vale adesso
+SALTO_OROLOGIO = 30              # secondi: una stima dell'avvio del motore piu' avanti di tanto e' un risveglio (avvio_di())
+MAX_NUMERO = 1 << 53             # un numero dei dati di un evento oltre questo (in valore assoluto) diventa null (numeri_sicuri())
 MOTORE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9 ._-]{0,19}\Z')
 ATTENDI = object()
 
@@ -406,6 +409,25 @@ def leggi_segmento(dati, nome_s):
     return testata, eventi, cattive, doppi
 
 
+def numeri_sicuri(v, profondita=0):
+    """v con i numeri che non stanno in un double senza perdite (interi oltre 2**53, infiniti e NaN, che JSON non
+    sa scrivere) messi a null, anche dentro liste e oggetti: un evento con un numero cosi' faceva fallire il passo degli
+    aggregati a ogni giro (rilievo 14 dell'audit del 15/12/2026)."""
+    if isinstance(v, bool) or v is None or isinstance(v, str):
+        return v
+    if isinstance(v, int):
+        return v if -MAX_NUMERO < v < MAX_NUMERO else None
+    if isinstance(v, float):
+        return v if math.isfinite(v) and abs(v) < MAX_NUMERO else None
+    if profondita > 20:
+        return None
+    if isinstance(v, list):
+        return [numeri_sicuri(x, profondita + 1) for x in v]
+    if isinstance(v, dict):
+        return {k: numeri_sicuri(x, profondita + 1) for k, x in v.items()}
+    return None
+
+
 def evento(e, testata):
     """Un evento controllato (ValueError se non va): s e n come la chiave, t un tipo [a-z_], numeri interi dove ci
     vogliono (un numero che manca o non e' intero vale NULL); i campi propri del tipo passano cosi' come sono."""
@@ -422,7 +444,7 @@ def evento(e, testata):
     num = {k: e[k] if intero(e.get(k)) is not None and abs(e[k]) < 1 << 53 else None for k in ('ms', 'gm', 'x', 'y', 'z')}
     if num['ms'] is not None and not 0 <= num['ms'] < MAX_MS:
         num['ms'] = None                 # fuori dai 32 bit del motore: l'istante sarebbe fuori dal calendario
-    dati = {k: v for k, v in e.items() if k not in BASE}
+    dati = {k: numeri_sicuri(v) for k, v in e.items() if k not in BASE}
     testo = json.dumps(dati, ensure_ascii=False, separators=(',', ':')) if dati else '{}'
     try:
         testo.encode('utf-8')
@@ -618,6 +640,7 @@ class Registro:
         self.aiuti = []          # (partita, istante) dei trucchi veri del giro: si segnano a giro riuscito
         self.detti = set()       # messaggi gia' stampati
         self.in_attesa = set()   # segmenti che aspettano uno stato (all'ultimo giro)
+        self.arretrato = False   # all'ultimo giro la coda aveva piu' di quanto un giro smaltisce (giro())
         # le partite nuove del motore che aspettano la partita dal cronista: (s, r, n del 'caricamento' "nuova":1) ->
         # {avatar, mt (del segmento), gm, partita (None finche' il cronista non la sceglie: lega()), visto}. Restano in
         # memoria (non sono copie del database: dimentica() non le tocca); un cronista riavviato le ritrova rileggendo i
@@ -775,8 +798,12 @@ class Registro:
             fatti, scartare, nuovi, eventi, toccate = [], [], 0, 0, set()
             limite = time.monotonic() + TEMPO_GIRO
             attesa = set()
+            # la coda arretrata (piu' file di quanti un giro ne smaltisce): finche' ne resta, gli aggregati non chiudono
+            # le battaglie per il tempo che passa (aggregati.passo(), rilievo 7 dell'audit del 15/12/2026)
+            self.arretrato = len(elenco) > MAX_FILE_GIRO
             for _, nome, s, prog, mt, futuro in elenco[:MAX_FILE_GIRO]:
                 if time.monotonic() > limite or eventi > MAX_EVENTI_GIRO:
+                    self.arretrato = True
                     break
                 try:
                     letto = self.leggi(dfd, nome, s)
@@ -882,7 +909,10 @@ class Registro:
 
     def avvio_di(self, s, mt, evs):
         """L'avvio stimato della sessione del motore: il minimo, sui segmenti visti, di mtime - ms/1000 (il segmento si
-        scrive al piu' un secondo dopo i suoi eventi, quindi ogni stima e' per eccesso)."""
+        scrive al piu' un secondo dopo i suoi eventi, quindi ogni stima e' per eccesso). Ma 'ms' e' monotono e sta fermo
+        mentre il PC e' sospeso, l'orologio no: una stima che supera l'avvio di piu' di SALTO_OROLOGIO secondi vuol dire
+        un risveglio, e da quel segmento in poi l'avvio (per i 'reale' degli eventi) e' la stima nuova (rilievo 6
+        dell'audit del 15/12/2026). Nella tabella registri resta il minimo: l'avvio vero."""
         if s not in self.t0:
             r = self.db.execute('SELECT t0 FROM registri WHERE s=?', (s,)).fetchone()
             if r and isinstance(r[0], (int, float)):
@@ -890,7 +920,9 @@ class Registro:
         ms = max((e['ms'] for e in evs if e['ms'] is not None), default=None)
         if ms is not None:
             stima = mt - ms / 1000.0
-            self.t0[s] = min(self.t0.get(s, stima), stima)
+            t0 = self.t0.get(s)
+            if t0 is None or stima < t0 or stima - t0 > SALTO_OROLOGIO:
+                self.t0[s] = stima
         return self.t0.get(s)
 
     def righe_di(self, s, r):

@@ -696,7 +696,7 @@
     var s = stato(inizio, r.scelta || !noto ? inizio.ora : st.ora, pietre);
     var avvisi = [];
     if (!r.scelta && st) {
-      if (+st.solitario === 1) avvisi.push('Siete in modalità solitaria: nei portali si entra solo in gruppo.');
+      if (+st.solitario === 1) avvisi.push('Siete in modalità solitaria: nei portali si entra solo con la compagnia riunita.');
       if (+st.veicolo) avvisi.push('Da un veicolo non si entra nei portali.');
       if (+st.combattimento === 1) avvisi.push(avvisoCombattimento(st));
       if (+st.z >= 1 && +st.z <= 4) avvisi.push('Sottoterra le lune non si vedono, ma i portali seguono lo stesso le fasi.');

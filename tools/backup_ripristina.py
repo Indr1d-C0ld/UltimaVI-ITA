@@ -41,7 +41,7 @@ Queste sono copie: niente e' stato rimesso al suo posto. Dove va ogni parte:
       I collegamenti simbolici sono rimasti collegamenti, con il bersaglio di allora.
   privato/             -> {privato} (sito: cronaca.sqlite, stato dal vivo, schermate, ...)
       appunti/ era di www-data: qui i file sono di chi ha ripristinato, 0600. Rimessa al suo posto deve tornare
-      scrivibile da Apache: cartella randolph:www-data 2770 (come la crea mappa/pubblica.sh) e file del gruppo
+      scrivibile da Apache: cartella CHI_GIOCA:www-data 2770 (come la crea mappa/pubblica.sh) e file del gruppo
       www-data con scrittura per il gruppo (chmod 660), oppure di www-data (sudo chown). Proprietari e permessi di
       allora: ISTANTANEA.json, voce "non_fidati".
       appunti.sqlite fuori da appunti/ e' un resto di una versione vecchia del sito, che il codice di oggi non
@@ -122,7 +122,7 @@ def ripristina(dest_backup, nome, arrivo, solo):
 
 
 def dump_sqlite(percorso):
-    """Il contenuto di un database fidato (di randolph), per confrontare due copie che possono differire nei byte."""
+    """Il contenuto di un database fidato (di chi gioca), per confrontare due copie che possono differire nei byte."""
     c = sqlite3.connect('file:%s?mode=ro' % urllib.parse.quote(percorso), uri=True)
     try:
         return '\n'.join(c.iterdump())

@@ -49,9 +49,12 @@ Uso: python3 genera_font.py
 import os
 import sys
 
-from fontTools.fontBuilder import FontBuilder
-from fontTools.misc.timeTools import timestampFromString
-from fontTools.pens.ttGlyphPen import TTGlyphPen
+try:
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.misc.timeTools import timestampFromString
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+except ImportError:
+    sys.exit('genera_font.py: manca fontTools (sudo apt install python3-fonttools python3-brotli)')
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.join(QUI, '..', '..')
@@ -271,6 +274,12 @@ def narrativa():
 
 
 def main():
+    if len(sys.argv) > 1:
+        sys.exit(__doc__)
+    for parti in (('ul6', 'U6.CH'), ('ul6', 'U6.SET'), ('build', 'ul6', 'U6.CH'), ('build', 'ul6', 'U6.SET')):
+        if not os.path.isfile(os.path.join(RADICE, *parti)):
+            sys.exit('genera_font.py: manca %s: servono il gioco originale (ul6/) e la build (python3 tools/u6it.py '
+                     'build)' % '/'.join(parti))
     os.makedirs(USCITA, exist_ok=True)
     (g1, c1), (g2, c2), s1 = pergamena_e_rune()
     (g3, c3), s3 = narrativa()

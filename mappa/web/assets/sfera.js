@@ -198,8 +198,8 @@
     }).join('');
 
     var avvisi = [];
-    if (!disponibile(r.vivo)) avvisi.push('Lord British non vi ha ancora spiegato la Sfera: finché non gliene chiedete, il gioco risponde «Non capite come usarlo».');
-    if (st && +st.solitario === 1) avvisi.push('Siete in modalità solitaria: il portale rosso si apre, ma ci si entra solo in gruppo.');
+    if (!disponibile(r.vivo)) avvisi.push('Lord British non vi ha ancora spiegato la Sfera: finché non gliene chiedete, il gioco risponde «Non riuscite a capire come si usa».');
+    if (st && +st.solitario === 1) avvisi.push('Siete in modalità solitaria: il portale rosso si apre, ma ci si entra solo con la compagnia riunita.');
     if (st && +st.veicolo) avvisi.push('Da un veicolo non si entra nei portali.');
 
     el.innerHTML = '<div class="astro sfera" data-spoiler="' + liv + '">' +
@@ -214,7 +214,7 @@
       '<h3 class="sfera-titoletto">Le mete</h3><ol class="sfera-mete">' + voci + '</ol>' +
       '<p class="nota-grigia">Usate la Sfera e, al «Dove:», scegliete una casella libera e percorribile: il portale rosso si apre lì e ' +
       'porta sempre alla stessa meta, da qualunque punto di Britannia. Le caselle col trattino aprono un portale che lascia dove si è. ' +
-      'Si entra in gruppo, con la Sfera nella compagnia.</p>' +
+      'Si entra con la compagnia riunita, e con la Sfera nello zaino di un compagno.</p>' +
       '<p class="nota-grigia sfera-spoiler">' + (liv === 0 ? 'Spoiler «Nessuno»: le mete non si nominano.' :
         liv === 1 ? 'Spoiler «Prudente»: non si nominano le mete della Terra dei Gargoyle.' : 'Spoiler «Tutto».') +
       ' <button type="button" class="come-link" data-apri-preferenze>Cambialo nelle Preferenze</button></p>' +

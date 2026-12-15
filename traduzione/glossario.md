@@ -189,3 +189,26 @@ testa alla frase, pronomi attaccati al verbo e il voi: *"Salutarvi, umano.
 Riconoscere in voi il Falso Profeta!"*. Chi parla un gargoyle stentato (Beh Lem
 prima di imparare, Valkadesh prima dell'incontro) usa un pidgin più rozzo:
 *"Io poco umano parlare"*.
+
+## Fissati dopo l'audit del 15/12/2026
+
+| Originale | Traduzione | Note |
+|---|---|---|
+| Iver's Rounding / Ivers Rounding | Punta di Ivers | chiavi `punt,iver,roun` |
+| Magincian pastry | torta maginciana | la ricetta di Sandy, anche per Shubin |
+| heal / cure / resurrect (guaritori) | **guarire** le ferite / togliere il **veleno** / **resuscitare** | chiavi: heal `guar,feri,cura,sana,heal`, cure `vele,anti,disi,avve,cure`: «cura» è delle ferite, mai del veleno |
+| And the dead live again! | E i morti tornano in vita! | la stessa frase per tutti i guaritori |
+| May thy persistence and precision lead to success | Che la vostra perseveranza e la vostra precisione vi conducano al successo! | commiato fisso dei gargoyle (Sin'Vraal, Valkadesh, Capitano John; Beh Lem nella compagnia dice «Che perseveranza e precisione...») |
+| Sin'Vraal | Sin'Vraal | senza spazio dopo l'apostrofo |
+| mantra of X | Mantra della X | maiuscolo, come Runa e Santuario |
+| spellbook | libro di magia | anche nei messaggi del motore; mai «libro degli incantesimi» |
+| party | compagnia | anche nei messaggi del motore: «modalità compagnia», «la compagnia è già al completo» |
+| egg (generatore di creature) | generatore | nel motore e nel sito; «uovo» è solo quello da mangiare o di drago |
+| wizard eye, sleep field (oggetti) | un occhio del mago, un campo del sonno | come gli incantesimi |
+| fighter | guerriero | come in oggetti.po |
+| my friend detto all'Avatar | niente «amico mio» fuori dai rami di genere | riformulare («credetemi», «parola mia»): `tools/qa.py` lo segnala |
+| Well, ... | Be', ... | mai «Beh» (resta il nome Beh Lem) |
+
+- Nell'inciso «"Battuta", dice X.» la virgola sta fuori dalle virgolette.
+- «E'» solo quando la frase non si gira: «Un posto fantastico», «Si tratta di...», «Lui è...».
+- Il karma nei messaggi del motore è al **voi** («Il vostro spirito si fa più leggero»), come tutto il gioco.

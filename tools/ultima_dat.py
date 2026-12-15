@@ -88,9 +88,17 @@ def conv_font_with_accents(bmp, widths):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'scummvm-it', 'dists', 'engine-data', 'ultima.dat')
+    if not os.path.isfile(src):
+        sys.exit('ultima_dat.py: manca %s: servono i sorgenti di scummvm-it/ (README, «Come si prepara», passo 2)' % src)
+    if os.path.exists(OUT) and os.path.samefile(src, OUT):
+        sys.exit('ultima_dat.py: la partenza dev\'essere l\'ultima.dat di serie, non %s (lo si rifa\' da li\')' % OUT)
+    if not os.path.isdir(FILES):
+        sys.exit('ultima_dat.py: manca %s: servono i sorgenti di scummvm-it/ con la patch (README, passo 2)' % FILES)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     replaced = []
-    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as zout:
+    # si scrive accanto e si rinomina alla fine: un errore a meta' non lascia un ultima.dat troncato
+    nuovo = OUT + '.nuovo'
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(nuovo, 'w', zipfile.ZIP_DEFLATED) as zout:
         bmp, dat = conv_font_with_accents(zin.read(CONV_FONT + '.bmp'), zin.read(CONV_FONT + '.dat'))
         for info in zin.infolist():
             data = zin.read(info.filename)
@@ -103,10 +111,20 @@ def main():
             zout.writestr(info, data)
         zout.writestr(CONV_FONT + '_accents.bmp', bmp)
         zout.writestr(CONV_FONT + '_accents.dat', dat)
+    os.replace(nuovo, OUT)
     if os.path.exists(FONTS_DAT):
         shutil.copy(FONTS_DAT, os.path.join(os.path.dirname(OUT), 'fonts.dat'))
+    else:
+        print('ultima_dat.py: manca %s: le finestre di ScummVM (salvataggio, aiuto dei tasti) useranno i caratteri '
+              'di serie, senza tutte le lettere accentate' % FONTS_DAT, file=sys.stderr)
     print('%s: %d file sostituiti %s, font delle conversazioni con le accentate' % (OUT, len(replaced), replaced))
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (zipfile.BadZipFile, KeyError, AssertionError) as e:
+        if os.path.exists(OUT + '.nuovo'):
+            os.remove(OUT + '.nuovo')
+        sys.exit('ultima_dat.py: archivio di partenza inatteso (%s): %s' % (sys.argv[1] if len(sys.argv) > 1 else
+                                                                         'ultima.dat di serie', e))

@@ -238,7 +238,7 @@
     return t;
   }
   // la ricerca nelle botteghe: ogni parola della ricerca, senza l'ultima vocale se e' lunga (cosi' «frecce» trova la
-  // freccia anche dove il plurale del gioco e' scritto «freccie», e «spade» la spada), in uno dei testi
+  // freccia, anche in un testo rimasto col vecchio plurale «freccie», e «spade» la spada), in uno dei testi
   function cercaBottega(q, testi) {
     var parole = U6.normalizza(q).split(/[^a-z0-9']+/).filter(Boolean).map(function (w) { return w.length >= 5 ? w.replace(/[aeio]$/, '') : w; });
     var t = U6.normalizza(testi.filter(Boolean).join(' \u0001 '));

@@ -123,18 +123,18 @@ msgstr "Profeta, in "
 #. actors/actor.cpp: resurrezione con gruppo pieno (correzione F3)
 msgctxt "motore"
 msgid "%s cannot rejoin the party: it is already full.\n"
-msgstr "%s non può riunirsi a voi: il gruppo è già al completo.\n"
+msgstr "%s non può riunirsi a voi: la compagnia è già al completo.\n"
 
 
 #. F4, barra del Karma (gui/widgets/karma_bar.cpp): passaggio a una fascia superiore
 msgctxt "motore"
 msgid "Thy spirit grows lighter. Thy karma: %s.\n"
-msgstr "Il tuo spirito si fa più leggero. Il tuo karma: %s.\n"
+msgstr "Il vostro spirito si fa più leggero. Il vostro karma: %s.\n"
 
 #. F4, barra del Karma: passaggio a una fascia inferiore
 msgctxt "motore"
 msgid "A shadow falls upon thy spirit. Thy karma: %s.\n"
-msgstr "Un'ombra cala sul tuo spirito. Il tuo karma: %s.\n"
+msgstr "Un'ombra cala sul vostro spirito. Il vostro karma: %s.\n"
 
 #. F4, nomi delle fasce del Karma (0-19, 20-39, 40-59, 60-79, 80-99); gli stessi della mappa web
 msgctxt "motore"
@@ -160,24 +160,24 @@ msgstr "Esemplare di Virtù"
 #. u6/actor.lua: stato dopo un colpo (actor_hit_msg); forma "Nome: stato", neutra per genere
 msgctxt "motore"
 msgid "\n`%s critical!\n"
-msgstr "\n`%s: in fin di vita!\n"
+msgstr "\n`%s è in fin di vita!\n"
 
 msgctxt "motore"
 msgid "\n`%s heavily wounded.\n"
-msgstr "\n`%s: ferite gravi.\n"
+msgstr "\n`%s ha ferite gravi.\n"
 
 msgctxt "motore"
 msgid "\n`%s lightly wounded.\n"
-msgstr "\n`%s: ferite leggere.\n"
+msgstr "\n`%s ha ferite leggere.\n"
 
 msgctxt "motore"
 msgid "\n`%s barely wounded.\n"
-msgstr "\n`%s: ferite superficiali.\n"
+msgstr "\n`%s ha qualche graffio.\n"
 
 #. u6/actor.lua: combattimento e trappole; il nome e' di persona o di creatura, frasi neutre per genere
 msgctxt "motore"
 msgid "`%s grazed.\n"
-msgstr "`%s: colpo di striscio.\n"
+msgstr "`%s se la cava con un graffio.\n"
 
 msgctxt "motore"
 msgid "`%s killed!\n"
@@ -237,11 +237,11 @@ msgstr "\n`%s va in pezzi!\n"
 
 msgctxt "motore"
 msgid "A ring has vanished!\n"
-msgstr "L'anello è svanito!\n"
+msgstr "Un anello è svanito!\n"
 
 msgctxt "motore"
 msgid "A cloak has vanished!\n"
-msgstr "Il mantello è svanito!\n"
+msgstr "Un mantello è svanito!\n"
 
 #. u6/init.lua: descrizione di un oggetto (look_obj), dopo "Vedete ..." e ". Pesa"
 msgctxt "motore"
@@ -832,7 +832,7 @@ msgstr "Diss. campo"
 
 msgctxt "motore/spellbook"
 msgid "Fireball"
-msgstr "P. di fuoco"
+msgstr "Palla fuoco"
 
 msgctxt "motore/spellbook"
 msgid "Lock"
@@ -840,11 +840,11 @@ msgstr "Blocco mag."
 
 msgctxt "motore/spellbook"
 msgid "Mass Awaken"
-msgstr "Risv. di m."
+msgstr "Risv. massa"
 
 msgctxt "motore/spellbook"
 msgid "Mass Sleep"
-msgstr "Sonno di m."
+msgstr "Sonno massa"
 
 msgctxt "motore/spellbook"
 msgid "Peer"
@@ -852,11 +852,11 @@ msgstr "Sg. lontano"
 
 msgctxt "motore/spellbook"
 msgid "Repel Undead"
-msgstr "Scaccia n.m."
+msgstr "Scacc. morti"
 
 msgctxt "motore/spellbook"
 msgid "Fire Field"
-msgstr "C. di fuoco"
+msgstr "Campo fuoco"
 
 msgctxt "motore/spellbook"
 msgid "Locate"
@@ -864,19 +864,19 @@ msgstr "Localizzaz."
 
 msgctxt "motore/spellbook"
 msgid "Mass Dispel"
-msgstr "Diss. di m."
+msgstr "Diss. massa"
 
 msgctxt "motore/spellbook"
 msgid "Poison Field"
-msgstr "C. velenoso"
+msgstr "Campo velen."
 
 msgctxt "motore/spellbook"
 msgid "Sleep Field"
-msgstr "C. del sonno"
+msgstr "Campo sonno"
 
 msgctxt "motore/spellbook"
 msgid "Energy Field"
-msgstr "C. d'energia"
+msgstr "Campo energ."
 
 msgctxt "motore/spellbook"
 msgid "Insect Swarm"
@@ -892,15 +892,15 @@ msgstr "V. a raggi X"
 
 msgctxt "motore/spellbook"
 msgid "Flame Wind"
-msgstr "V. di fiamme"
+msgstr "Vento fiamme"
 
 msgctxt "motore/spellbook"
 msgid "Mass Protect"
-msgstr "Prot. di m."
+msgstr "Prot. massa"
 
 msgctxt "motore/spellbook"
 msgid "Poison Wind"
-msgstr "V. velenoso"
+msgstr "Vento velen."
 
 msgctxt "motore/spellbook"
 msgid "Chain Bolt"
@@ -908,7 +908,7 @@ msgstr "Cat. fulmini"
 
 msgctxt "motore/spellbook"
 msgid "Energy Wind"
-msgstr "V. d'energia"
+msgstr "Vento energ."
 
 msgctxt "motore/spellbook"
 msgid "Gate Travel"
@@ -916,11 +916,11 @@ msgstr "Viagg. port."
 
 msgctxt "motore/spellbook"
 msgid "Mass Curse"
-msgstr "Maled. di m."
+msgstr "Maled. massa"
 
 msgctxt "motore/spellbook"
 msgid "Mass Invis"
-msgstr "Invis. di m."
+msgstr "Invis. massa"
 
 msgctxt "motore/spellbook"
 msgid "Wizard Eye"
@@ -928,15 +928,15 @@ msgstr "Occhio mago"
 
 msgctxt "motore/spellbook"
 msgid "Death Wind"
-msgstr "V. di morte"
+msgstr "Vento morte"
 
 msgctxt "motore/spellbook"
 msgid "Mass Charm"
-msgstr "Ammal. di m."
+msgstr "Ammal. massa"
 
 msgctxt "motore/spellbook"
 msgid "Mass Kill"
-msgstr "Morte di m."
+msgstr "Morte massa"
 
 msgctxt "motore/spellbook"
 msgid "Summon"
@@ -2476,3 +2476,24 @@ msgstr "Spazio"
 msgctxt "gui/tasto"
 msgid "Left Alt"
 msgstr "Alt sinistro"
+
+#. nuvie.cpp (canSaveGameStateCurrently): salvataggio negato dopo Armageddon (onda 1, motore)
+msgctxt "motore"
+msgid "Can't save. You killed everyone!\n\n"
+msgstr "Non si può salvare. Avete ucciso tutti!\n\n"
+
+#. nuvie.cpp (canSaveGameStateCurrently): salvataggio negato col trucco del controllo
+msgctxt "motore"
+msgid " Can't save while using control cheat\n\n"
+msgstr " Non si può salvare mentre usate il trucco del controllo\n\n"
+
+#. nuvie.cpp (quickSave): dopo "caricamento del salvataggio rapido N" quando non riesce
+msgctxt "motore"
+msgid "\nfailed!\n\n"
+msgstr "\nnon riuscito!\n\n"
+
+#. onda 1, comodità «barra_karma» (gui/widgets/karma_bar.cpp; COMODITA.md): la barra del karma nel margine e
+#. i suoi annunci; spenta nella modalità purista. Al più 28 caratteri (menus/comforts_dialog.cpp)
+msgctxt "gui"
+msgid "Karma bar:"
+msgstr "Barra del karma:"

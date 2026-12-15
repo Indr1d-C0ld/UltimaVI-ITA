@@ -526,17 +526,20 @@
     var soglie = [max / 8, max / 3, max * 2 / 3].map(function (s) { return Math.max(1, Math.round(s)); });
     var sin = CAR + 3, su = ALTO_CAR + 3, corpo = '';
     var passo = (opz.larghezza || 320) >= sin + 24 * 8 ? 8 : 6, lato = passo - 1;
+    // onda 1, D15: con una lettera per riga le righe sono di 9 pixel (caselle 7x8), se no le maiuscole alte 7 pixel si
+    // toccavano (L M M G V S D come un blocco solo)
+    var passoV = passo === 8 ? 9 : passo, altoCasella = passoV - 1;
     [0, 6, 12, 18].forEach(function (h) { corpo += scritta(sin + h * passo, 7, String(h), 'scritta'); });
     matrice.forEach(function (r, g) {
-      if (passo === 8 || g % 2 === 0) corpo += scritta(0, su + g * passo + lato, GIORNI_BREVI[g], 'scritta');
+      if (passo === 8 || g % 2 === 0) corpo += scritta(0, su + g * passoV + altoCasella, GIORNI_BREVI[g], 'scritta');
       r.forEach(function (v, h) {
-        corpo += rett(sin + h * passo, su + g * passo, lato, lato, 'livello-' + livello(v, soglie),
+        corpo += rett(sin + h * passo, su + g * passoV, lato, altoCasella, 'livello-' + livello(v, soglie),
           GIORNI[g] + ', dalle ' + h + ' alle ' + (h + 1) + ': ' + (v ? testo(v) : 'niente'));
       });
     });
     return figura({
       titolo: opz.titolo, descrizione: opz.descrizione, classe: 'grafico-orologio',
-      disegno: svg(sin + 24 * passo - 1, su + 7 * passo - 1, corpo, { titolo: opz.titolo, descrizione: opz.descrizione }) +
+      disegno: svg(sin + 24 * passo - 1, su + 7 * passoV - 1, corpo, { titolo: opz.titolo, descrizione: opz.descrizione }) +
         legenda(soglie, testo),
       tabella: opz.tabella
     });

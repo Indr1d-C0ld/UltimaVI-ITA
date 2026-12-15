@@ -19,7 +19,7 @@ $conRitratti = is_file(__DIR__ . '/assets/ritratti.js');
 
 testata('personaggi');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna" id="pagina-personaggi"<?= $conArchivio ? ' data-archivio="1"' : '' ?>>
     <figure class="bosco">
       <div class="bosco-scena"><img src="assets/u6/scene/woods-00.png" width="320" height="200" alt=""><img

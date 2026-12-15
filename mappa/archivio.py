@@ -48,6 +48,7 @@ uso (diagnosi, senza cronaca): archivio.py normalizza FILE [USCITA.png] [--sito 
 """
 import argparse
 import datetime
+import hashlib
 import io
 import json
 import os
@@ -71,7 +72,7 @@ CREATE TABLE IF NOT EXISTS schermate (id INTEGER PRIMARY KEY AUTOINCREMENT, part
     file TEXT NOT NULL UNIQUE, miniatura TEXT NOT NULL, larghezza INTEGER, altezza INTEGER,
     normalizzata INTEGER NOT NULL DEFAULT 0, motore TEXT, reale TEXT NOT NULL, gioco TEXT, x INTEGER, y INTEGER,
     z INTEGER, luogo TEXT, compagnia TEXT NOT NULL DEFAULT '[]', ritratto_personale INTEGER NOT NULL DEFAULT 0,
-    origine TEXT);
+    origine TEXT, origine_sha256 TEXT);
 CREATE INDEX IF NOT EXISTS schermate_partita ON schermate (partita, reale);
 CREATE TABLE IF NOT EXISTS archivio_meta (chiave TEXT PRIMARY KEY, valore TEXT NOT NULL);
 """
@@ -96,6 +97,7 @@ MAX_RITRATTO = 1 << 20            # un ritratto 56x64 a tavolozza fa un paio di 
 MARGINE_RITRATTI = 5              # secondi di tolleranza fra lo scatto e gli istanti dello storico
 FINE_SCATTI = 30                  # secondi al piu' per l'ultimo giro (a gioco chiuso), e schermate al piu'
 ULTIMO_GIRO = 100
+RIPROVA = (10, 30, 60, 120, 300)  # secondi d'attesa prima di riprovare un file che non si e' potuto scrivere, crescenti
 NOME_ARRIVO = re.compile(r'^[\w.+-]{1,120}\.png$', re.IGNORECASE)
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre',
         'ottobre', 'novembre', 'dicembre']
@@ -104,8 +106,11 @@ LIVELLI = ['in superficie', 'nei sotterranei (livello 1)', 'nei sotterranei (liv
 
 
 def migra(db):
-    """La tabella delle schermate (una cronaca di prima non ce l'ha)."""
+    """La tabella delle schermate (una cronaca di prima non ce l'ha), con la colonna origine_sha256 (l'impronta del file
+    arrivato, per riconoscere un doppione dal contenuto: Archivio.archivia())."""
     db.executescript(SCHEMA)
+    if 'origine_sha256' not in {r[1] for r in db.execute('PRAGMA table_info(schermate)')}:
+        db.execute('ALTER TABLE schermate ADD COLUMN origine_sha256 TEXT')
     db.commit()
 
 
@@ -259,7 +264,13 @@ def normalizza(a):
         return None, None
     righe, colonne = np.nonzero(acceso.any(axis=1))[0], np.nonzero(acceso.any(axis=0))[0]
     riquadro = (int(colonne[0]), int(righe[0]), int(colonne[-1]) + 1, int(righe[-1]) + 1)
-    for x0, y0, w, h in rettangoli(largo, alto, riquadro):
+    # dal riquadro piu' grande: il primo che torna e' il piu' grande che torna. Il riquadro 320x200 a scala 1 in una
+    # finestra almeno doppia torna sempre (la mappa identita'), anche per una schermata 2x senza la cornice accesa (il
+    # finale, l'introduzione, la carta W): non prova niente e non si prende, si tiene l'originale (rilievo 9 dell'audit
+    # del 15/12/2026)
+    for x0, y0, w, h in sorted(rettangoli(largo, alto, riquadro), key=lambda r: -r[2] * r[3]):
+        if (w, h) == (LARGO, ALTO) and (largo, alto) != (LARGO, ALTO) and (largo >= 2 * LARGO or alto >= 2 * ALTO):
+            continue
         dentro = a[y0:y0 + h, x0:x0 + w]
         for mr, amb_r in mappe(ALTO, h):
             cr = centri(mr, ALTO, amb_r)
@@ -346,6 +357,16 @@ def cerca_ritratti(schermo, ritratti):
             if np.count_nonzero(s[y0:y0 + rh, x0:x0 + rw] == r) >= rh * rw * QUOTA_RITRATTO:
                 return True
     return False
+
+
+def attivo_fra(da, a, t, inizio=None):
+    """La regola unica (Archivio.ritratti_al() e ritratti.attivi_allora(), quindi anche «ritratti.py storico --istante»)
+    per dire se un ritratto personale applicato da 'da' ad 'a' (secondi; a None: c'e' ancora) poteva essere nel gioco
+    allo scatto t: attivo in un momento qualunque fra l'inizio della sessione di gioco dello scatto ('inizio', se si
+    sa: il gioco legge i ritratti quando parte) e lo scatto, con MARGINE_RITRATTI secondi di tolleranza (rilievo 21
+    dell'audit del 15/12/2026)."""
+    da_quando = min(t, inizio) if isinstance(inizio, (int, float)) else t
+    return not (da > t + MARGINE_RITRATTI or (a is not None and a < da_quando - MARGINE_RITRATTI))
 
 
 class StoricoIlleggibile(Exception):
@@ -466,6 +487,10 @@ class Archivio:
         self.tavolozza = leggi_tavolozza(cr.sito)
         self.visti = {}          # nome nell'arrivo -> (misura, data) vista al giro prima
         self.scartati = {}       # nome -> (misura, data) di un file che non si e' potuto archiviare (detto una volta)
+        # nome -> (firma, quando riprovare, tentativi) di un file che non si e' potuto scrivere (disco pieno, cartella
+        # non scrivibile): si riprova con un'attesa crescente (RIPROVA), e la traccia si stampa una volta per motivo
+        self.rinvii = {}
+        self.motivi_detti = set()
         self.storico, self.firma_storico = None, None    # storico.json letto (voci o l'errore) e la sua firma
         self.copie = {}          # sha256 -> chiavi 565 della copia in privato/ritratti/storico/, lette una volta
         self.avviso_storico = None   # l'ultimo motivo per cui lo storico non si usava (detto una volta)
@@ -512,18 +537,36 @@ class Archivio:
             visti[e.name] = firma
             if self.scartati.get(e.name) == firma:
                 continue
+            rinvio = self.rinvii.get(e.name)
+            if rinvio and rinvio[0] == firma and time.monotonic() < rinvio[1] and not ultimo:
+                continue
             fermo = ultimo or (ora - st.st_mtime >= FERMO and (self.visti.get(e.name) == firma or ora - st.st_mtime >= VECCHIO))
             if not fermo or fatte >= limite or (ultimo and time.monotonic() > scadenza):
                 continue
             try:
                 if self.archivia(e.name, st):
                     fatte += 1
+                self.rinvii.pop(e.name, None)
             except Exception as err:
-                traceback.print_exc()
                 self.cr.db.rollback()
-                if not isinstance(err, OSError) and 'locked' not in str(err) and 'busy' not in str(err):
+                occupata = 'locked' in str(err) or 'busy' in str(err)
+                motivo = '%s: %s' % (type(err).__name__, err)
+                if not occupata and motivo not in self.motivi_detti:
+                    traceback.print_exc()
+                    self.motivi_detti.add(motivo)
+                if not isinstance(err, OSError) and not occupata:
                     self.scartati[e.name] = firma
+                elif isinstance(err, OSError):
+                    # un errore che si ripete (rilievo 16 dell'audit del 15/12/2026): non a ogni giro, ma con un'attesa
+                    # crescente, e detto una volta per file
+                    n = self.rinvii[e.name][2] + 1 if e.name in self.rinvii and self.rinvii[e.name][0] == firma else 0
+                    attesa = RIPROVA[min(n, len(RIPROVA) - 1)]
+                    self.rinvii[e.name] = (firma, time.monotonic() + attesa, n)
+                    if n == 0:
+                        print('archivio: %s resta in arrivo (%s): riprovo fra %d secondi, poi a intervalli piu\' lunghi'
+                              % (e.name, motivo, attesa), file=sys.stderr)
         self.visti = visti
+        self.rinvii = {k: v for k, v in self.rinvii.items() if k in visti}
         return fatte
 
     def archivia(self, nome, st):
@@ -531,12 +574,17 @@ class Archivio:
         percorso = os.path.join(self.arrivo, nome)
         reale = istante(st.st_mtime)
         db = self.cr.db
-        if db.execute('SELECT 1 FROM schermate WHERE origine=? AND reale=?', (nome, reale)).fetchone():
-            os.unlink(percorso)              # gia' registrata da un giro morto prima di togliere il file
-            return False
         dati = leggi_file(percorso)
         if dati is None or len(dati) > MAX_FILE:
             return self.scarta(nome, st, 'non e\' un file regolare o supera %d MB' % (MAX_FILE >> 20))
+        impronta = hashlib.sha256(dati).hexdigest()
+        # gia' registrata da un giro morto prima di togliere il file: lo stesso nome, lo stesso secondo e lo stesso
+        # contenuto (ScummVM riusa il nome appena l'arrivo si svuota: due schermate diverse nello stesso secondo non sono
+        # un doppione; rilievo 19 dell'audit del 15/12/2026). Una riga di prima, senza impronta, vale come oggi
+        for (gia,) in db.execute('SELECT origine_sha256 FROM schermate WHERE origine=? AND reale=?', (nome, reale)):
+            if gia is None or gia == impronta:
+                os.unlink(percorso)
+                return False
         try:
             im = Image.open(io.BytesIO(dati))
             if im.format != 'PNG' or im.width * im.height > MAX_PIXEL:
@@ -585,12 +633,12 @@ class Archivio:
             gioco = ('%s %s' % (stato.get('data', ''), stato.get('ora', ''))).strip() if stato and stato.get('data') else None
             pos = stato if stato and all(isinstance(stato.get(k), int) for k in ('x', 'y', 'z')) else None
             sid = db.execute('INSERT INTO schermate (partita, sessione, file, miniatura, larghezza, altezza, normalizzata, '
-                             'motore, reale, gioco, x, y, z, luogo, compagnia, ritratto_personale, origine) '
-                             'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                             'motore, reale, gioco, x, y, z, luogo, compagnia, ritratto_personale, origine, origine_sha256) '
+                             'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                              (partita, sessione, '%s/%s' % (anno, file_nome), 'miniature/%s/%s' % (anno, file_nome),
                               finale.width, finale.height, int(normalizzata), motore, reale, gioco,
                               pos['x'] if pos else None, pos['y'] if pos else None, pos['z'] if pos else None,
-                              luogo['en'] if luogo else None, json.dumps(compagnia), int(ritratto), nome)).lastrowid
+                              luogo['en'] if luogo else None, json.dumps(compagnia), int(ritratto), nome, impronta)).lastrowid
             if partita is not None:
                 self.cr.evento(pos or stato, 'schermata', testo_diario(luogo['nome'] if luogo else None,
                                                                       pos['z'] if pos else None, gioco),
@@ -717,10 +765,9 @@ class Archivio:
                 return [], False
         except OSError:
             return [], False
-        da_quando = min(t, inizio) if isinstance(inizio, (int, float)) else t
         ritratti = []
         for chiave, sha, da, a in voci:
-            if da > t + MARGINE_RITRATTI or (a is not None and a < da_quando - MARGINE_RITRATTI):
+            if not attivo_fra(da, a, t, inizio):
                 continue
             copia = self.copie.get(sha)
             if copia is None and np is not None:

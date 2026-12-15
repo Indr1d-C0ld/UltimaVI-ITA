@@ -38,12 +38,13 @@ testata('diario');                 // <head>, fascia nera, barra dei comandi, ci
   pagina da mettere nella barra dei comandi prima e dopo i pulsanti delle sezioni (oggi li usa solo la Mappa).
 - `comune.js` sta nella **testa**: applica le preferenze prima del disegno. Non serve più metterlo in `piede()`
   (se c'è, `piede()` lo salta); `cielo.js` lo aggiunge `piede()` da solo.
-- La Mappa ha la **testata compatta** (`COMPATTE` in comune.php): niente fascia nera, niente etichette (restano nel
-  suggerimento e per i lettori di schermo), niente cornice intorno, un orlo di fiamma sotto la barra. Dalla F5.4 la
+- La Mappa ha la **testata compatta** (`COMPATTE` in comune.php): niente fascia nera, le etichette solo quando
+  entrano (classe `con-etichette`, che alza la barra a 37 pixel di gioco: onda 1, D10; se no restano nel suggerimento
+  e per i lettori di schermo), niente cornice intorno, un orlo di fiamma sotto la barra. Dalla F5.4 la
   riga di data e il cielo non stanno nella sua testata ma nella colonna delle viste (`CIELO_NELLA_PAGINA` in
   comune.php: `testata()` non li scrive, `cielo.js` li trova per id dove la pagina li mette).
 - Una sezione nuova si mette in `SEZIONI` con `'pronta' => false`: compare da sola quando il suo file esiste. Oggi ci
-  sono tutte e nove: Statistiche dalla F5.2, Personaggi e Archivio dalla F5.3. Dove il segno è rimasto non fa danno:
+  sono tutte e nove: gli Annali (`statistiche`, nome «Annali» dall'onda 1) dalla F5.2, Personaggi e Archivio dalla F5.3. Dove il segno è rimasto non fa danno:
   la sezione si mostra perché il file c'è, e sparisce da sola da una pubblicazione che non lo porta.
 - Nella testa `testata()` scrive anche tre cose che comune.js legge subito: uno `<style>` con le immagini
   dell'interfaccia come variabili CSS (`--img-icone`…, §«Immagini dell'interfaccia»), lo script di dati
@@ -215,9 +216,12 @@ Il telefono è `@media (max-width: 700px)`, come in `app.js`.
 ## 4. La struttura della pagina
 
 - `<html>` porta `testata-piena` o `testata-compatta`, `data-tema`, `data-scala`, `data-leggibile` e, se la barra
-  non entra, nell'ordine `senza-cielo`, `senza-etichetta-preferenze`, `senza-etichette`, `barra-stretta` (gli
-  stacchi fra colonne, gruppi e pulsanti si stringono come nella testata compatta), `senza-data`; se il motto non
-  entra nella fascia, `senza-motto` (li mette `U6.adattaTestata`).
+  non entra, nell'ordine `senza-cielo`, `barra-stretta` (gli stacchi fra colonne, gruppi e pulsanti si stringono come
+  nella testata compatta), `senza-etichetta-preferenze`, `senza-etichette`, `senza-data`: le etichette sono l'ultima
+  cosa che si toglie prima della data, e tolte quelle il cielo e gli stacchi tornano se adesso entrano (onda 1, D3 e
+  D10). Nella testata compatta `con-etichette` quando le etichette entrano. Se il motto non entra nella fascia,
+  `senza-motto`. Le mette `U6.adattaTestata`, che quando cambiano lancia `u6:testata` (l'altezza della testata può
+  essere cambiata: la Mappa ridimensiona la carta).
 - `<body>` porta `sezione-<chiave>` (`sezione-diario`, `sezione-manuale`…): un foglio di pagina può partire da lì
   (`.sezione-diario .pagina-interna`). Quindi **nessuna pagina chiama `sezione-<chiave>` un suo componente**: la
   regola varrebbe per tutto il documento, testata e Preferenze comprese (è successo nel Manuale, §8).
@@ -226,7 +230,14 @@ Il telefono è `@media (max-width: 700px)`, come in `app.js`.
 - `.schermo` è la cornice di fiamme, un elemento solo decorativo fisso dietro la pagina; il suo fondo è `--carta`.
 - `.pagina` è fissa dentro la cornice e **scorre lei**, non il documento. `.pagina-interna` centra il contenuto
   (`--largo-pagina`, 1100 px al più) con un margine sinistro arrotondato al pixel di gioco, non con `auto`. Il primo
-  `main`/`.pagina` riceve `id="contenuto"` per il collegamento «Vai al contenuto».
+  `main`/`.pagina` riceve `id="contenuto"` per il collegamento «Vai al contenuto». Ogni pagina ha un solo punto di
+  riferimento principale: `<main>` dentro la pagina (Mappa, Manuale, Quaderno) o `<div class="pagina" role="main">`
+  (le altre: onda 1, D7). Col fuoco sul body PagGiù, PagSu, le frecce, lo spazio, Inizio e Fine scorrono `.pagina`
+  (comune.js, `avviaTastiera`: onda 1, D5); il fuoco resta dov'è, così il primo Tab porta ancora a «Vai al contenuto».
+- **Schermi bassi e zoom forte** (onda 1, D6): sotto i 500 px d'altezza CSS (lo zoom del browser al 200% su
+  1280×800 dà 640×400, al 400% 320×200) niente fascia, la testata non è più fissa, `.pagina` non scorre più da sola e
+  scorre il documento; della cornice restano i due lati. La barra del telefono resta fissa in basso. Una pagina che
+  misura l'altezza su `.pagina` deve reggere anche questo caso. La Mappa resta com'è (la carta è il suo contenuto).
 - Z: pagina 1, testata e barra del telefono 1000 (`--z-testata`), rotolo «altro» 1001, avvisi 2000, dialoghi nello
   strato superiore.
 
@@ -857,6 +868,8 @@ Le funzioni di prima non cambiano (`el`, `esc`, `normalizza`, `maiuscola`, `legg
 | `U6.pixel()` | il pixel di gioco in px CSS (per chi disegna su canvas o misura); in pixel dello schermo è `U6.pixel() * devicePixelRatio`, intero con la scala automatica |
 | `U6.cornici(radice)` | misura i riquadri con cornice, avvisi e dialoghi compresi (di solito non serve: lo fa da solo) |
 | `U6.adattaTestata()` | ricalcola che cosa entra nella barra dei comandi e nella fascia (da chiamare se una pagina ci aggiunge o toglie qualcosa) |
+| `U6.giro(fn, ms)` | un giro periodico che rispetta la scheda nascosta (si ferma, e riparte subito quando torna visibile) e il gioco spento (allora almeno 15 s fra un giro e l'altro); `fn` può rendere una promessa, il giro dopo parte quando è finita. Il primo giro lo fa chi chiama. Da usare al posto di `setInterval` per tutto ciò che interroga `api.php` (onda 1, D4) |
+| `U6.primoViaggio()` | l'HTML del cartiglio «Il primo viaggio» (titolo con `id="titolo-primo-viaggio"` e tre paragrafi): che cosa fa il sito, come si parte (`./avvia.sh`, il collegamento del desktop), le pagine che servono già. Lo mostrano la Mappa e il Diario quando non c'è nessuna partita (onda 1, D9) |
 | `U6.spoiler()` | il livello di spoiler corrente, `0`, `1` o `2` (§«Livello di spoiler») |
 | `U6.spoilerPronto()` | promessa del livello conosciuto: subito se la pagina lo porta con sé, se no dopo la prima risposta di `api.php` (o, senza, 1); non fallisce |
 | `U6.impostaSpoiler(n)` | cambia il livello (evento `u6:spoiler`) e lo salva sul server; la promessa dice se il server l'ha salvato (di solito lo usa solo il pannello Preferenze) |
@@ -875,7 +888,8 @@ Le funzioni di prima non cambiano (`el`, `esc`, `normalizza`, `maiuscola`, `legg
 Eventi su `document`: `u6:preferenze` (dettaglio: le preferenze; arriva anche quando cambia la densità dello
 schermo, con lo zoom del browser o spostando la finestra), `u6:spoiler` (dettaglio: `{ spoiler: n }`; solo quando il
 livello cambia davvero), `u6:vivo` (dettaglio: la risposta di `api.php?azione=vivo`, ogni 20 secondi a pagina
-visibile), `u6:mostra-luogo` (dettaglio: `{ x, y, z, nome }`; lo lanciano i rotoli di Lune e Sfera, la Mappa porta la
+visibile, solo quando porta uno stato), `u6:gioco` (dettaglio: `{ attivo }`, a ogni risposta di `vivo`, anche senza
+stato: lo ascolta `U6.giro`), `u6:testata` (le classi della testata sono cambiate, §4), `u6:mostra-luogo` (dettaglio: `{ x, y, z, nome }`; lo lanciano i rotoli di Lune e Sfera, la Mappa porta la
 carta su quel punto) e, dove c'è `assets/ritratti.js`, `u6:ritratto` (dettaglio: `{ chiave, azione: 'caricato' | 'acceso' |
 'spento' | 'eliminato', risposta }`, a operazione riuscita: la pagina ridisegna i ritratti).
 

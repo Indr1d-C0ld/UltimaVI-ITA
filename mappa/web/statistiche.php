@@ -34,7 +34,7 @@ const LETTURE_PAGINA = ['serie' => 'Di serie', 'storia' => 'La storia', 'vissuto
 
 testata('statistiche');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna">
     <h1>Annali del viandante</h1>
     <div class="comandi-annali">

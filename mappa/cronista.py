@@ -204,10 +204,15 @@ memoria, in sola lettura, con lo schema controllato (niente viste ne' trigger, t
 tempo massimo e limiti di misura. Uno schema strano o un file rovinato si segnalano una volta e si ignorano finche' il
 file non cambia.
 
-Una sola istanza alla volta (lucchetto su privato/cronista.lock): il lanciatore del
-gioco lo avvia e, se c'e' gia', il secondo esce subito.
+Una sola istanza alla volta (lucchetto su privato/cronista.lock, con dentro il pid di chi lo tiene): il secondo lo
+dice ed esce (con 3 quando girerebbe col gioco). Lanciato da gioca.sh (--da-gioca, --gioco CARTELLA: audit del
+15/12/2026, rilievi 1, 2, 4, 11, 12) aspetta che il cronista della partita di prima lasci il lucchetto (al piu'
+ATTESA_LUCCHETTO secondi), non si ferma per SIGINT ne' per SIGHUP (lo ferma gioca.sh con SIGTERM, a gioco chiuso), se
+gioca.sh sparisce si ferma da se' quando il gioco lascia il lucchetto della sua cartella, e prima di chiudere elabora
+l'ultimo stato scritto. Mentre gira tiene il battito in privato/cronista.stato (Battito) e scrive cio' che dice anche
+in privato/cronista.log (RegistroCronista): il formato e' in LEGGIMI.md.
 
-uso: cronista.py [--sito CARTELLA_WEB] [--una-volta | --richieste | --ricalcola-statistiche]
+uso: cronista.py [--sito CARTELLA_WEB] [--una-volta | --richieste | --ricalcola-statistiche] [--gioco DIR] [--da-gioca]
 """
 import argparse
 import fcntl
@@ -308,7 +313,16 @@ PORTALI_ROSSI = [(0x383, 0x1f3, 0), (0x3a7, 0x106, 0), (0x1b3, 0x18b, 0), (0x1f7
 # sta a 71 caselle dal centro), e due citta' distano almeno 126 caselle
 ZONA_CITTA, ZONA_LUOGO = 80, 20
 FINE_SESSIONE = 120       # secondi senza stato nuovo: la sessione e' finita
+# ... ma se il gioco e' ancora aperto (tiene il lucchetto della sua cartella: Cronista.gioco_aperto()) il motore puo' tacere
+# a lungo senza che si smetta di giocare: il menu di ScummVM (Ctrl+F5), i dialoghi avviati dagli script, certi effetti
+# fermano il ciclo che scrive vivo.json. Allora la sessione si chiude solo dopo tanti secondi senza stato
+FINE_SESSIONE_GIOCO_APERTO = 1800
 ATTESA_PASSO = 1.0
+ATTESA_LUCCHETTO = 150    # secondi che un cronista lanciato da gioca.sh aspetta che quello di prima lasci il lucchetto
+BATTITO = 5               # secondi fra due scritture del battito (privato/cronista.stato) quando nulla cambia
+MAX_REGISTRO = 512 << 10  # byte di privato/cronista.log oltre i quali lo si ruota in cronista.log.1
+MAX_MORTI_CAMPIONE = 20   # morti dell'Avatar al piu' fra due stati (un contatore rovinato non scrive un milione di righe)
+SALTO_PORTALE = 3.0       # secondi reali al piu' fra due stati per riconoscere un portale lunare dal salto (portale())
 TOLLERANZA = 2            # abitanti conosciuti di scarto fra uno stato e la sua partita
 RITRATTI = 12             # ritratti dell'Avatar: 'ritratto' e' l'indice 0-11 (assets/u6/ritratti/avatar-N.png)
 AZIONI = ('nuova', 'unisci', 'dividi')
@@ -448,7 +462,7 @@ CREATE TABLE IF NOT EXISTS eventi (id INTEGER PRIMARY KEY AUTOINCREMENT, partita
 CREATE TABLE IF NOT EXISTS traguardi (partita INTEGER NOT NULL, traguardo TEXT NOT NULL, reale TEXT NOT NULL,
     gioco TEXT, PRIMARY KEY (partita, traguardo));
 CREATE TABLE IF NOT EXISTS passi (partita INTEGER NOT NULL, quest TEXT NOT NULL, passo TEXT NOT NULL,
-    reale TEXT NOT NULL, gioco TEXT, PRIMARY KEY (partita, quest, passo));
+    reale TEXT NOT NULL, gioco TEXT, escluso INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (partita, quest, passo));
 CREATE TABLE IF NOT EXISTS memoria (partita INTEGER NOT NULL, chiave TEXT NOT NULL, valore TEXT NOT NULL,
     PRIMARY KEY (partita, chiave));
 CREATE TABLE IF NOT EXISTS richieste_eseguite (id INTEGER PRIMARY KEY, eseguita TEXT NOT NULL, esito TEXT NOT NULL,
@@ -733,7 +747,7 @@ def ritratto_di(s):
 
 def numero(v):
     """Un numero di partita o di evento letto dagli appunti: intero, o testo di sole cifre."""
-    if isinstance(v, str) and v.strip().isdigit():
+    if isinstance(v, str) and v.strip().isascii() and v.strip().isdigit():
         return int(v)
     return intero(v)
 
@@ -943,7 +957,9 @@ class Cronista:
         self.abitanti = {n for n, p in self.png.items() if p.get('nome')}
         self.nomi_ogg = json.load(open(os.path.join(dati, 'nomi_oggetti.json'), encoding='utf-8'))
         catalogo = os.path.join(dati, 'catalogo.json')
-        self.catalogo = json.load(open(catalogo, encoding='utf-8')) if os.path.exists(catalogo) else {'quest': [], 'traguardi': []}
+        # la forma del catalogo si controlla qui, una volta: una voce senza id o condizione si dice e si salta
+        self.catalogo = pulisci_catalogo(json.load(open(catalogo, encoding='utf-8'))) if os.path.exists(catalogo) \
+            else {'quest': [], 'traguardi': []}
         ids = {t['id'] for t in self.catalogo.get('traguardi', [])}
         self.traguardi = self.catalogo.get('traguardi', []) + [t for t in TRAGUARDI_GENERALI if t['id'] not in ids]
         # i passi di ogni missione, per la condizione 'missione'
@@ -965,12 +981,15 @@ class Cronista:
         # F6.2: le reazioni (il mondo si accorge di te): il file puo' mancare
         self.reazioni = leggi_reazioni(os.path.join(dati, 'reazioni.json'))
         self.raccogli_condizioni()
+        # traguardi (per id) e passi ('passo:missione/passo') con una condizione che non si lascia valutare: segnalati
+        # una volta (all'avvio, condizioni_guaste(), o al primo errore, valuta() e valuta_passo()) e poi saltati
+        self.guasti = self.condizioni_guaste()
         self.sbloccati, self.fatti = set(), set()   # traguardi e passi della partita corrente (in memoria)
+        self.esclusi = set()      # i passi della partita corrente registrati «esclusi» (escluso_se), anche in self.fatti
         self.mai_valutati, self.valutati_ok = (set(), set()), True     # della partita corrente (carica_memoria())
         self.carriera_cache, self.carriera_letta = None, 0
         self.sito_cache, self.sito_letto = None, 0
         self.ind_di, self.ind = None, (set(), set())
-        self.guasti = set()       # traguardi con una condizione che non si lascia valutare (segnalati una volta)
         self.partita = None
         self.finita = False       # la partita corrente ha la riga del finale nel diario (ha_finale())
         self.avatar = None        # nome e impronta della partita corrente
@@ -995,6 +1014,9 @@ class Cronista:
         self.mossa = None         # del campione: ('mare' o 'cielo', caselle) percorse in un mezzo
         self.caricamenti = None   # il contatore dei caricamenti nell'ultimo stato visto, di qualunque partita
         self.contatori_visti = {}  # (motore, contatore di CONTATORI_MOTORE) -> nell'ultimo stato visto, di qualunque partita
+        self.motore_seminato = False  # contatori_visti e caricamenti presi dai cronisti di prima (semina_motore())
+        self.secondi_dal_prec = None  # del campione: secondi reali dallo stato precedente elaborato (portale())
+        self.gioco = None         # la cartella del gioco, per sapere se e' aperto (gioco_aperto(); --gioco di main())
         self.aiuti_visto = None   # 'aiuti' nell'ultimo stato visto (None: lo stato non l'aveva)
         self.stato_mt = None      # la data dell'ultimo stato elaborato: il registro la usa per dare la partita ai rami nuovi
         self.da_legare = []       # (chiave, partita) delle partite nuove del motore scelte nel giro: al registro a commit fatto
@@ -1025,6 +1047,9 @@ class Cronista:
             self.db.execute('ALTER TABLE partite ADD COLUMN impronta TEXT')
         if 'unita_in' not in colonne:
             self.db.execute('ALTER TABLE partite ADD COLUMN unita_in INTEGER')
+        # i passi «esclusi» (escluso_se del catalogo: valuta_catalogo())
+        if 'escluso' not in {r[1] for r in self.db.execute('PRAGMA table_info(passi)')}:
+            self.db.execute('ALTER TABLE passi ADD COLUMN escluso INTEGER NOT NULL DEFAULT 0')
         for pid, avatar, motore, inizio in self.db.execute(
                 'SELECT id, avatar, motore, inizio FROM partite WHERE impronta IS NULL').fetchall():
             motori = [motore] if motore else []
@@ -1173,6 +1198,7 @@ class Cronista:
         self.mem['stat'].pop('inizio_minuti', None)     # vecchia origine dei giorni, non serve piu'
         self.sbloccati = {r[0] for r in self.db.execute('SELECT traguardo FROM traguardi WHERE partita=?', (self.partita,))}
         self.fatti = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=?', (self.partita,)))
+        self.esclusi = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=? AND escluso=1', (self.partita,)))
         self.finita = self.ha_finale(self.partita)
         self.carriera_cache = None
         self.prec = self.mem['prec']
@@ -1483,8 +1509,8 @@ class Cronista:
         self.agg.dimentica()
         self.diario.dimentica()
         self.canto.dimentica()
-        self.contatori_visti, self.aiuti_visto = {}, None
-        self.sbloccati, self.fatti, self.carriera_cache = set(), set(), None
+        self.contatori_visti, self.aiuti_visto, self.motore_seminato = {}, None, False
+        self.sbloccati, self.fatti, self.carriera_cache, self.esclusi = set(), set(), None, set()
         self.mai_valutati, self.valutati_ok = (set(), set()), True
         self.carica_carriera()
 
@@ -1768,6 +1794,9 @@ class Cronista:
                 if tabella == 'traguardi':       # F5.6: il segno degli aiuti e' quello del traguardo piu' vecchio
                     self.db.execute('UPDATE traguardi SET aiuti=(SELECT aiuti FROM traguardi WHERE partita=? AND %s) '
                                     'WHERE partita=? AND %s' % (cond, cond), (da,) + k + (a,) + k)
+            if tabella == 'passi':               # compiuto in una delle due: compiuto (non «escluso») nell'unione
+                self.db.execute('UPDATE passi SET escluso=0 WHERE partita=? AND %s AND (SELECT escluso FROM passi '
+                                'WHERE partita=? AND %s)=0' % (cond, cond), (a,) + k + (da,) + k)
             self.db.execute('DELETE FROM %s WHERE partita=? AND %s' % (tabella, cond), (da,) + k)
         return len(righe)
 
@@ -2205,6 +2234,59 @@ class Cronista:
             imp.pop('aiuti_reale', None)
         self.db.execute('UPDATE partite SET impronta=? WHERE id=?', (scrivi_json(imp), A))
 
+    def semina_motore(self, s):
+        """Al primo stato che questo cronista elabora (appena partito, o dopo un giro scartato: ricomincia()): se un
+        cronista di prima ha gia' visto questa sessione del motore (il campo 'sessione' di vivo.json, che cambia a ogni
+        avvio del motore), i contatori del motore (caricamenti e CONTATORI_MOTORE, che contano dall'avvio del motore)
+        ripartono dall'ultimo stato visto di quella sessione, di qualunque partita, e non da zero: un cronista
+        riavviato a gioco acceso non li risomma (rilievo 5 dell'audit del 15/12/2026)."""
+        self.motore_seminato = True
+        ses, motore = s.get('sessione'), s.get('motore')
+        if not isinstance(ses, str) or not ses:
+            return
+        visto = None
+        for _, valore in self.db.execute("SELECT m.partita, m.valore FROM memoria m JOIN partite p ON p.id = m.partita "
+                                         "WHERE m.chiave = 'prec' AND instr(m.valore, ?) > 0 ORDER BY p.ultimo DESC, p.id DESC",
+                                         (json.dumps(ses),)):
+            p = leggi_json(valore)
+            if isinstance(p, dict) and p.get('sessione') == ses and p.get('motore') == motore:
+                visto = p
+                break
+        if visto is None:
+            return
+        for k, v in contatori_dello_stato(visto).items():
+            self.contatori_visti.setdefault((motore, k), v)
+        if self.caricamenti is None:
+            self.caricamenti = intero(visto.get('caricamenti'))
+
+    def gioco_aperto(self):
+        """True se il gioco e' aperto: la cartella del gioco (--gioco, quella di gioca.sh) ha il lucchetto che gioca.sh
+        prende e ScummVM eredita; False se il lucchetto e' libero; None se non lo si sa (nessuna cartella data, o non
+        si apre)."""
+        if not self.gioco:
+            return None
+        try:
+            fd = os.open(self.gioco, os.O_RDONLY | os.O_DIRECTORY)
+        except OSError:
+            return None
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        except OSError:
+            return None
+        else:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            return False
+        finally:
+            os.close(fd)
+
+    def gioco_trattiene(self, fermo):
+        """Dopo 'fermo' secondi senza stati nuovi la sessione resta aperta perche' il gioco e' ancora aperto (il menu
+        di ScummVM, un dialogo avviato da uno script: rilievo 12 dell'audit del 15/12/2026)? Al piu' per
+        FINE_SESSIONE_GIOCO_APERTO secondi."""
+        return fermo <= FINE_SESSIONE_GIOCO_APERTO and self.gioco_aperto() is True
+
     def contatori_del_motore(self, s, p, nuova_sessione):
         """I contatori cumulativi dello stato (CONTATORI_MOTORE, dall'avvio del motore): come 'caricamenti',
         la differenza con l'ultimo stato visto dello stesso motore, di qualunque partita (o, se il cronista e' appena
@@ -2403,11 +2485,13 @@ class Cronista:
             if dipende and not t.get('carriera'):
                 self.dipendenti.append(t)
         # i passi delle missioni valuta_catalogo() li valuta con vero(), come i traguardi: anche i loro 'posseduti'
+        # (della condizione e della 'escluso_se')
         for q in self.catalogo.get('quest', []):
             for pa in (q.get('passi') or []) if isinstance(q, dict) else []:
-                for c in nodi(pa.get('condizione') if isinstance(pa, dict) else None):
-                    if c.get('tipo') == 'posseduti':
-                        ricorda(c)
+                for chiave in ('condizione', 'escluso_se'):
+                    for c in nodi(pa.get(chiave) if isinstance(pa, dict) else None):
+                        if c.get('tipo') == 'posseduti':
+                            ricorda(c)
 
     # ----- carriera: tutte le partite vive ---------------------------------------------------------
     def carriera(self):
@@ -2610,6 +2694,8 @@ class Cronista:
         punto qualsiasi a una pietra) come rosso."""
         if not 0 <= minuti_di_gioco(s) - minuti_di_gioco(p) <= 60:
             return                   # troppo tempo per un portale: e' un caricamento
+        if self.secondi_dal_prec is not None and self.secondi_dal_prec > SALTO_PORTALE:
+            return                   # fra i due stati il cronista ne ha persi altri: il salto puo' essere una cavalcata
 
         def vicine(q, lista, r=2):
             return {t for t in lista if t[2] == q['z'] and abs(t[0] - q['x']) <= r and abs(t[1] - q['y']) <= r}
@@ -2684,7 +2770,7 @@ class Cronista:
         morti = 0
         ms, ms_p = s.get('morti_sessione'), p.get('morti_sessione')
         if not nuova_sessione and isinstance(ms, int) and isinstance(ms_p, int) and ms > ms_p:
-            morti = ms - ms_p
+            morti = min(ms - ms_p, MAX_MORTI_CAMPIONE)
         # distanza percorsa (a piedi, sullo stesso livello, senza teletrasporti) e portali (un portale che porta
         # su un altro livello viene prima della riga del livello: ne e' la causa)
         if not caricato:
@@ -2800,6 +2886,14 @@ class Cronista:
             if not caricato:
                 self.evento(s, 'luogo', frase(('Arrivi per la prima volta %s' if nuovo else 'Arrivi %s') % arrivo(l)),
                             l['en'])
+        elif not l and caricato:
+            # al primo stato della partita, o dopo un caricamento, si e' gia' nel luogo della cui zona si e' (il gioco
+            # comincia nel castello di Lord British, nella zona di Britain ma fuori dal suo disco): conta fra i luoghi
+            # visitati, senza riga, e senza entrare in '_dentro': arrivando nel disco il diario dira' «Arrivi a
+            # Britain» (rilievo D2 dell'audit del 15/12/2026)
+            z = self.zona(s)
+            if z and z['en'] not in self.mem['luoghi']:
+                self.mem['luoghi'].append(z['en'])
         s['_dentro'] = [en for en in dentro if (not l or en != l['en']) and self.zona(s, en)] + ([l['en']] if l else [])
         # caricamenti: il contatore e' del motore, uno solo per tutte le partite, quindi
         # lo si confronta con l'ultimo stato visto da questo cronista, di qualunque partita. Un calo e'
@@ -3096,15 +3190,35 @@ class Cronista:
         gia = GIA if caricato or not self.prec or self.prec.get('_ereditato') else ''
         mai_p = self.mai_valutati[1]
         # passi e traguardi gia' registrati sono in memoria (self.fatti, self.sbloccati): nessuna query per giro
+        # Un passo che non puo' piu' accadere (una scelta, una scorciatoia: la sua 'escluso_se' e' vera) si registra
+        # «escluso» (passi.escluso = 1): conta come fatto per la missione, e la sua riga e' 'escluso_testo', se c'e'. Se
+        # poi la sua condizione diventa vera, il passo passa a compiuto con la riga di sempre (sessione MISSIONI,
+        # onda 1 dell'audit del 15/12/2026)
         for q in self.catalogo.get('quest', []):
             for pa in q.get('passi', []):
-                if (q['id'], pa['id']) in self.fatti or not self.vero(pa['condizione'], s):
+                chiave = (q['id'], pa['id'])
+                escluso = chiave in self.esclusi
+                if chiave in self.fatti and not escluso:
                     continue
-                self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco) VALUES (?,?,?,?,?)',
-                                (self.partita, q['id'], pa['id'], adesso(), gioco))
-                self.fatti.add((q['id'], pa['id']))
-                segno = GIA if mai_p and '%s/%s' % (q['id'], pa['id']) in mai_p else gia
-                self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['testo'], segno), q['id'] + '/' + pa['id'])
+                segno = GIA if mai_p and '%s/%s' % chiave in mai_p else gia
+                if self.valuta_passo(q, pa, s):
+                    if escluso:
+                        self.db.execute('UPDATE passi SET escluso=0, reale=?, gioco=? WHERE partita=? AND quest=? AND passo=?',
+                                        (adesso(), gioco, self.partita) + chiave)
+                        self.esclusi.discard(chiave)
+                    else:
+                        self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco) VALUES (?,?,?,?,?)',
+                                        (self.partita, q['id'], pa['id'], adesso(), gioco))
+                        self.fatti.add(chiave)
+                    self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['testo'], segno), q['id'] + '/' + pa['id'])
+                elif not escluso and 'escluso_se' in pa and self.valuta_escluso(q, pa, s):
+                    self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco, escluso) VALUES (?,?,?,?,?,1)',
+                                    (self.partita, q['id'], pa['id'], adesso(), gioco))
+                    self.fatti.add(chiave)
+                    self.esclusi.add(chiave)
+                    if pa.get('escluso_testo'):
+                        self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['escluso_testo'], segno),
+                                    q['id'] + '/' + pa['id'])
         # chi dipende da altri traguardi ('traguardo', 'traguardi') si rivaluta finche' ne sbloccano di nuovi,
         # cosi' scatta nello stesso campione di cio' che lo rende vero (e con lo stesso segno)
         nuovi = self.valuta_traguardi(self.traguardi, s, gia, gioco)
@@ -3128,6 +3242,51 @@ class Cronista:
             self.scrivi_memoria(0, {'valutati': self.valutabili_carriera})
             self.mai_carriera, self.carriera_ok = set(), True
         self.aggiorna_avanzamento(s)
+
+    def condizioni_guaste(self):
+        """Le chiavi (come in self.guasti) dei traguardi e dei passi la cui condizione ha una forma che vero() non sa
+        leggere (difetto_condizione()): si dicono qui, una volta, e non si valutano."""
+        guasti = set()
+        voci = [(t['id'], 'il traguardo %s' % t['id'], t['condizione']) for t in self.traguardi + self.traguardi_carriera]
+        voci += [('passo:%s/%s' % (q['id'], pa['id']), 'il passo %s/%s' % (q['id'], pa['id']), pa['condizione'])
+                 for q in self.catalogo.get('quest', []) for pa in q.get('passi', [])]
+        voci += [('escluso:%s/%s' % (q['id'], pa['id']), "l'esclusione (escluso_se) del passo %s/%s" % (q['id'], pa['id']),
+                  pa['escluso_se']) for q in self.catalogo.get('quest', []) for pa in q.get('passi', []) if 'escluso_se' in pa]
+        for chiave, nome, c in voci:
+            d = difetto_condizione(c)
+            if d:
+                guasti.add(chiave)
+                print('cronista: catalogo: %s ha una condizione che non si lascia valutare (%s): lo salto' % (nome, d),
+                      file=sys.stderr)
+        return guasti
+
+    def valuta_passo(self, q, pa, s):
+        """vero() della condizione di un passo del catalogo, con la stessa protezione di valuta() per i traguardi: una
+        condizione che solleva un errore si segnala una volta e il passo non si valuta piu', invece di far scartare ogni
+        giro (rilievo 3 dell'audit del 15/12/2026)."""
+        chiave = 'passo:%s/%s' % (q['id'], pa['id'])
+        if chiave in self.guasti:
+            return False
+        try:
+            return self.vero(pa['condizione'], s)
+        except Exception as e:
+            self.guasti.add(chiave)
+            print('cronista: la condizione del passo %s/%s non si valuta (%s: %s): lo salto'
+                  % (q['id'], pa['id'], type(e).__name__, e), file=sys.stderr)
+            return False
+
+    def valuta_escluso(self, q, pa, s):
+        """vero() della 'escluso_se' di un passo del catalogo, protetta come valuta_passo()."""
+        chiave = 'escluso:%s/%s' % (q['id'], pa['id'])
+        if chiave in self.guasti:
+            return False
+        try:
+            return self.vero(pa['escluso_se'], s)
+        except Exception as e:
+            self.guasti.add(chiave)
+            print('cronista: la condizione di esclusione del passo %s/%s non si valuta (%s: %s): la salto'
+                  % (q['id'], pa['id'], type(e).__name__, e), file=sys.stderr)
+            return False
 
     def valuta(self, t, s, carriera=False, soglia=False):
         """vero() (o progresso(), con soglia) della condizione di un traguardo. Una condizione malformata (un
@@ -3175,7 +3334,8 @@ class Cronista:
         except OSError:
             mt = 0
         ora = time.time()
-        if self.in_sessione and ora - max(mt, self.ultimo_segnale) > FINE_SESSIONE:
+        if self.in_sessione and ora - max(mt, self.ultimo_segnale) > FINE_SESSIONE \
+                and not self.gioco_trattiene(ora - max(mt, self.ultimo_segnale)):
             # F5.6b: prima il passo degli aggregati (nella sua transazione), che chiude le battaglie ferme: il resoconto
             # della sessione ne dice l'esito
             self.agg.giro()
@@ -3199,9 +3359,9 @@ class Cronista:
             s = json.load(open(self.vivo, encoding='utf-8'))
         except (OSError, ValueError):
             return                   # scrittura a meta': al prossimo giro
-        if not isinstance(s, dict) or not all(isinstance(s.get(k), int) for k in ('x', 'y', 'z')) \
-                or not 0 <= s['z'] < len(LIVELLI) or not isinstance(s.get('compagnia'), list) or not s['compagnia'] \
-                or not all(isinstance(m, dict) for m in s['compagnia']):
+        # i campi del tipo atteso (normalizza_stato()): un campo strano si toglie, non fa cadere il giro
+        s = normalizza_stato(s)
+        if s is None:
             return                   # stato incompleto o non ancora valido
         s['_flag'] = list(bytes.fromhex(s['flag'])) if isinstance(s.get('flag'), str) else []
         # una tabella delle pietre lunari tutta a zero senza pietre nello zaino e' una lettura
@@ -3211,6 +3371,12 @@ class Cronista:
             s['pietre'] = None
         self.da_legare, self.mondi_da_legare = [], []
         self.scegli_partita(s, mt)
+        # i contatori del motore dall'ultimo stato che i cronisti di prima hanno visto di questa sessione del motore
+        if not self.motore_seminato:
+            self.semina_motore(s)
+        # i secondi reali fra questo stato e il precedente elaborato (None se non lo si sa): un salto di posizione dopo
+        # un ritardo del cronista non e' un portale (portale())
+        self.secondi_dal_prec = mt - self.stato_mt if self.stato_mt else None
         dt = ora - self.ultimo_segnale if self.in_sessione else 0
         self.ultimo_segnale = ora
         nuova_sessione = not self.in_sessione
@@ -4125,6 +4291,10 @@ class CantoBivacco:
             q = next((q for q in cr.catalogo.get('quest', []) if q.get('id') == rif.split('/')[0]), None)
             pa = next((pa for pa in (q or {}).get('passi') or [] if isinstance(pa, dict)
                        and '%s/%s' % (q.get('id'), pa.get('id')) == rif), None)
+            # un passo «escluso» (la strada diversa: valuta_catalogo()) non e' una gesta
+            if pa and isinstance(pa.get('escluso_testo'), str) and q and isinstance(q.get('titolo'), str) \
+                    and testo.startswith('%s: %s' % (q['titolo'], pa['escluso_testo'])):
+                return None
             if q and isinstance(q.get('titolo'), str):
                 return fatta('missione', 'quest:' + rif, {'titolo': q['titolo']},
                              10 if q.get('tipo') == 'principale' else 0,
@@ -4445,6 +4615,324 @@ def contatori_dello_stato(s):
     return out
 
 
+# ----- lo stato letto da vivo.json, ripulito (rilievo 23 dell'audit del 15/12/2026) ------------------------------------
+# I campi interi dello stato e dei membri della compagnia: un valore di un altro tipo, o fuori dagli interi a 32 bit,
+# si toglie (il cronista legge ogni campo con un valore di serie: s.get('karma', 0) e simili), invece di far cadere
+# il giro con un TypeError a ogni stato (una ScummVM diversa, un file scritto a mano)
+INTERI_STATO = ('karma', 'caricamenti', 'morti_sessione', 'ritratto', 'riposo', 'quest', 'alcol', 'veicolo', 'ramo',
+                'nuova', 'aiuti', 'canto', 'cantore', 'hic', 'secondi_combattimento', 'combattimento', 'solitario',
+                'vento', 'dialogo', 'finale', 'gargoyle')
+INTERI_MEMBRO = ('n', 'pf', 'pfmax', 'liv', 'esp', 'x', 'y', 'z', 'obj', 'stato')
+TESTI_STATO = ('motore', 'data', 'ora', 'sessione', 'flag', 'nome')
+LIMITE_INTERO = 1 << 31
+
+
+def intero_buono(v):
+    return intero(v) is not None and -LIMITE_INTERO < v < LIMITE_INTERO
+
+
+def lista_di_interi(v, lunghezza=None):
+    return isinstance(v, list) and (lunghezza is None or len(v) == lunghezza) and all(intero_buono(x) for x in v)
+
+
+def normalizza_stato(s):
+    """Lo stato di vivo.json con i campi del tipo atteso (quelli di un altro tipo si tolgono, o si scartano gli
+    elementi che non tornano); None se mancano i campi senza i quali non c'e' uno stato (x, y, z, la compagnia).
+    Lavora sul dizionario stesso e lo restituisce. Il booleano vero vale 1 nei campi che sono bandierine."""
+    if not isinstance(s, dict):
+        return None
+    if not all(intero_buono(s.get(k)) for k in ('x', 'y', 'z')) or not 0 <= s['z'] < len(LIVELLI):
+        return None
+    compagnia = s.get('compagnia')
+    if not isinstance(compagnia, list):
+        return None
+    buoni = []
+    for m in compagnia:
+        if not isinstance(m, dict) or not intero_buono(m.get('n')):
+            continue
+        for k in INTERI_MEMBRO:
+            if k in m and not intero_buono(m[k]):
+                del m[k]
+        if 'nome' in m and not isinstance(m['nome'], str):
+            del m['nome']
+        buoni.append(m)
+    if not buoni:
+        return None
+    s['compagnia'] = buoni
+    for k in ('gargoyle', 'finale', 'aiuti', 'nuova', 'combattimento', 'solitario'):
+        if isinstance(s.get(k), bool):
+            s[k] = int(s[k])
+    for k in INTERI_STATO:
+        if k in s and not intero_buono(s[k]):
+            del s[k]
+    for k in TESTI_STATO:
+        if k in s and not (isinstance(s[k], str) and len(s[k]) <= (1024 if k == 'flag' else 64)):
+            del s[k]
+    if 'flag' in s:
+        try:
+            bytes.fromhex(s['flag'])
+        except ValueError:
+            del s['flag']
+    inv = s.get('inventario')
+    if inv is not None:
+        s['inventario'] = [o for o in inv if lista_di_interi(o) and len(o) >= 3] if isinstance(inv, list) else None
+    if 'pietre' in s and s['pietre'] is not None and not (isinstance(s['pietre'], list) and len(s['pietre']) == 8
+                                                         and all(lista_di_interi(q, 3) for q in s['pietre'])):
+        del s['pietre']
+    for k in ('timer', 'caduti', 'libro'):
+        if k in s and s[k] is not None and not lista_di_interi(s[k]):
+            del s[k]
+    pm = s.get('passi_mezzo')
+    if pm is not None and not (isinstance(pm, dict) and all(intero_buono(v) for v in pm.values())):
+        del s['passi_mezzo']
+    if 'comodita' in s and not isinstance(s['comodita'], dict):
+        del s['comodita']
+    return s
+
+
+# ----- le condizioni del catalogo e dei traguardi, controllate all'avvio (rilievo 3 dell'audit del 15/12/2026) ---------
+def _int(v):
+    return intero(v) is not None
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _testo(v):
+    return isinstance(v, str) and v != ''
+
+
+# per tipo: le chiavi che vero() legge senza un valore di serie, con il controllo del tipo; e quelle facoltative che, se
+# ci sono, devono avere quel tipo. Un tipo che non e' qui il cronista non lo sa valutare
+REQUISITI = {
+    'flag': ({'npc': _int, 'bit': lambda v: _int(v) and 0 <= v < 8}, {}),
+    'oggetto': ({'obj': _int}, {'qual': lambda v: v is None or _int(v)}),
+    'oggetti': ({'obj': lambda v: isinstance(v, list) and all(_int(x) for x in v)}, {'min': _num}),
+    'luogo': ({'x': _num, 'y': _num, 'z': _int}, {'r': _num}),
+    'karma_min': ({'valore': _num}, {}),
+    'karma_max': ({'valore': _num}, {}),
+    'compagnia': ({'npc': _int}, {}),
+    'livello': ({'z': _int}, {}),
+    'veicolo': ({'obj': _int}, {}),
+    'gargoyle': ({}, {}),
+    'missione': ({'id': _testo}, {}),
+    'quest': ({}, {'valore': _num}),
+    'livello_personaggio': ({'min': _num}, {'npc': _int}),
+    'pietra_raccolta': ({'i': lambda v: _int(v) and 0 <= v < 8}, {}),
+    'pietra_posata': ({'i': lambda v: _int(v) and 0 <= v < 8}, {}),
+    'timer': ({'i': lambda v: _int(v) and v >= 0}, {'min': _num}),
+    'alcol': ({}, {'min': _num}),
+    'stat': ({'nome': _testo, 'min': _num}, {}),
+    'non': ({'di': lambda v: isinstance(v, dict)}, {}),
+    'tutte': ({'di': lambda v: isinstance(v, list)}, {}),
+    'una': ({'di': lambda v: isinstance(v, list)}, {}),
+    'profondita': ({}, {'min': _num}),
+    'traversata': ({}, {}),
+    'punti': ({}, {'min': _num}),
+    'quantita': ({}, {'min': _num}),
+    'collezione': ({}, {'min': _num, 'qual': lambda v: v is None or isinstance(v, list)}),
+    'posseduti': ({}, {'min': _num}),
+    'traguardo': ({'id': _testo}, {}),
+    'traguardi': ({}, {'min': _num}),
+    'sito': ({}, {'min': _num}),
+    'carriera': ({}, {'min': _num}),
+    'conteggio': ({}, {'min': _num}),
+    'cavalca': ({}, {'min': _num}),
+    'altro': ({}, {}),
+}
+
+
+def difetto_condizione(c, profondita=0):
+    """Che cosa non va nella condizione c (anche nelle sue sotto-condizioni), o None se si lascia valutare."""
+    if profondita > 30:
+        return 'condizioni annidate troppo a fondo'
+    if not isinstance(c, dict):
+        return 'non e\' un oggetto JSON'
+    t = c.get('tipo')
+    if t not in REQUISITI:
+        return 'tipo sconosciuto %r' % (t,)
+    obbligo, facoltativi = REQUISITI[t]
+    for k, va in obbligo.items():
+        if k not in c:
+            return '%s senza %r' % (t, k)
+        if not va(c[k]):
+            return '%s con %r non valido: %r' % (t, k, c[k])
+    for k, va in facoltativi.items():
+        if k in c and not va(c[k]):
+            return '%s con %r non valido: %r' % (t, k, c[k])
+    if t in ('tutte', 'una', 'non'):
+        for x in c['di'] if isinstance(c['di'], list) else [c['di']]:
+            d = difetto_condizione(x, profondita + 1)
+            if d:
+                return d
+    return None
+
+
+def pulisci_catalogo(catalogo, dove='catalogo.json'):
+    """Il catalogo con le sole missioni, i soli passi e i soli traguardi che hanno la forma che il cronista legge (un
+    id, un testo o un titolo, una condizione che e' un oggetto); gli altri si dicono e si tolgono. I difetti dentro le
+    condizioni li cerca condizioni_guaste()."""
+    fuori = {'quest': [], 'traguardi': []}
+    if not isinstance(catalogo, dict):
+        print('cronista: %s non e\' un oggetto JSON: niente missioni ne\' traguardi dal catalogo' % dove, file=sys.stderr)
+        return fuori
+    ids = set()
+    for q in catalogo.get('quest') if isinstance(catalogo.get('quest'), list) else []:
+        if not isinstance(q, dict) or not _testo(q.get('id')) or q['id'] in ids:
+            print('cronista: %s: una missione senza id (o con un id ripetuto) si salta: %.80r' % (dove, q), file=sys.stderr)
+            continue
+        ids.add(q['id'])
+        passi, pids = [], set()
+        for pa in q.get('passi') if isinstance(q.get('passi'), list) else []:
+            if not isinstance(pa, dict) or not _testo(pa.get('id')) or pa['id'] in pids \
+                    or not isinstance(pa.get('condizione'), dict) or not isinstance(pa.get('testo'), str):
+                print('cronista: %s: un passo della missione %s senza id, testo o condizione si salta: %.80r'
+                      % (dove, q['id'], pa), file=sys.stderr)
+                continue
+            pids.add(pa['id'])
+            if 'escluso_se' in pa and not isinstance(pa['escluso_se'], dict) \
+                    or 'escluso_testo' in pa and not isinstance(pa['escluso_testo'], str):
+                print('cronista: %s: il passo %s/%s ha escluso_se o escluso_testo di un tipo sbagliato: senza esclusione'
+                      % (dove, q['id'], pa['id']), file=sys.stderr)
+                pa = {k: v for k, v in pa.items() if k not in ('escluso_se', 'escluso_testo')}
+            passi.append(pa)
+        q = dict(q, passi=passi)
+        if not isinstance(q.get('titolo'), str):
+            q['titolo'] = q['id']
+        fuori['quest'].append(q)
+    tids = set()
+    for t in catalogo.get('traguardi') if isinstance(catalogo.get('traguardi'), list) else []:
+        if not isinstance(t, dict) or not _testo(t.get('id')) or t['id'] in tids \
+                or not isinstance(t.get('condizione'), dict):
+            print('cronista: %s: un traguardo senza id o condizione (o con un id ripetuto) si salta: %.80r' % (dove, t),
+                  file=sys.stderr)
+            continue
+        tids.add(t['id'])
+        if not isinstance(t.get('titolo'), str):
+            t = dict(t, titolo=t['id'])
+        fuori['traguardi'].append(t)
+    for k, v in catalogo.items():
+        if k not in fuori:
+            fuori[k] = v
+    return fuori
+
+
+# ----- il battito e il registro del cronista (rilievo 4 dell'audit del 15/12/2026) -------------------------------------
+class RegistroCronista:
+    """privato/cronista.log: cio' che il cronista dice su stderr e stdout, con la data in testa a ogni riga, anche
+    quando nessun terminale lo legge (lanciato da un'icona, terminale chiuso). Oltre MAX_REGISTRO byte il file diventa
+    cronista.log.1 (quello di prima si perde) e se ne apre uno nuovo. Si scrive anche sull'uscita di prima ('eco'),
+    se c'e' ancora: un errore di scrittura li' (terminale chiuso) non si propaga."""
+
+    def __init__(self, percorso, eco):
+        self.percorso, self.eco, self.fd, self.a_capo = percorso, eco, None, True
+        self.apri()
+
+    def apri(self):
+        try:
+            self.fd = os.open(self.percorso, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o640)
+        except OSError:
+            self.fd = None
+
+    def write(self, t):
+        if not t:
+            return 0
+        n = len(t)
+        # niente byte di controllo sul terminale ne' nel file: i messaggi possono portare testo scritto da altri (gli
+        # appunti del sito, un nome di file)
+        t = ''.join(c if c in '\n\t' or not (ord(c) < 0x20 or 0x7f <= ord(c) < 0xa0) else '\\x%02x' % ord(c) for c in t)
+        if self.eco is not None:
+            try:
+                self.eco.write(t)
+                self.eco.flush()
+            except (OSError, ValueError):
+                self.eco = None      # il terminale non c'e' piu': si continua sul solo file
+        if self.fd is not None:
+            data = time.strftime('%Y-%m-%d %H:%M:%S ')
+            righe = t.split('\n')
+            fuori = []
+            for i, r in enumerate(righe):
+                if i:
+                    fuori.append('\n')
+                    self.a_capo = True
+                if r:
+                    if self.a_capo:
+                        fuori.append(data)
+                    fuori.append(r)
+                    self.a_capo = False
+            try:
+                if os.fstat(self.fd).st_size > MAX_REGISTRO:
+                    os.close(self.fd)
+                    self.fd = None
+                    os.replace(self.percorso, self.percorso + '.1')
+                    self.apri()
+                if self.fd is not None:
+                    os.write(self.fd, ''.join(fuori).encode('utf-8', 'backslashreplace'))
+            except OSError:
+                pass
+        return n
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
+class Battito:
+    """privato/cronista.stato: un JSON che dice se il cronista e' vivo e come va, per il sito e per chi guarda
+    (formato in LEGGIMI.md, «Il cronista e' vivo?»). Si riscrive (in modo atomico, 640) quando cambia lo stato o un
+    errore, e comunque ogni BATTITO secondi: un 'battito' vecchio di minuti con 'stato' «al lavoro» vuol dire un
+    cronista morto senza poterlo dire (SIGKILL, corrente)."""
+
+    def __init__(self, privato):
+        self.percorso = os.path.join(privato, 'cronista.stato')
+        self.dati = {'versione': 1, 'pid': os.getpid(), 'avvio': int(time.time()), 'battito': None,
+                     'battito_ogni': BATTITO, 'stato': 'avvio', 'giri': 0, 'ultimo_ok': None, 'errore': None,
+                     'errori_di_fila': 0, 'gioco': None, 'sessione': False, 'partita': None, 'stato_letto': None,
+                     'fine': None, 'motivo': None}
+        self.scritto = 0
+        self.guasto = False
+
+    def scrivi(self, forza=False, **campi):
+        cambia = any(self.dati.get(k) != v for k, v in campi.items())
+        self.dati.update(campi)
+        ora = time.time()
+        if not (forza or cambia or ora - self.scritto >= BATTITO):
+            return
+        self.dati['battito'] = int(ora)
+        tmp = '%s.%d.tmp' % (self.percorso, os.getpid())
+        try:
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o640)
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                json.dump(self.dati, f, ensure_ascii=False)
+                f.write('\n')
+            os.replace(tmp, self.percorso)
+            self.scritto = ora
+        except OSError as e:
+            if not self.guasto:
+                print('cronista: non posso scrivere %s (%s): il sito non sapra\' come sto' % (self.percorso, e),
+                      file=sys.stderr)
+                self.guasto = True
+
+    def errore(self, testo, di_fila):
+        self.scrivi(errore={'quando': int(time.time()), 'testo': testo[:500]}, errori_di_fila=di_fila)
+
+
+def chi_tiene(percorso):
+    """Il pid scritto nel lucchetto da chi lo tiene ('?' se non si legge)."""
+    try:
+        fd = os.open(percorso, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            t = os.read(fd, 32).decode('ascii', 'replace').strip()
+        finally:
+            os.close(fd)
+        return t if t.isdigit() else '?'
+    except OSError:
+        return '?'
+
+
 def cavalieri(s):
     """Quanti membri della compagnia sono a cavallo nello stato (obj 431 in vivo.json, F5.5)."""
     return sum(1 for m in (s or {}).get('compagnia') or [] if isinstance(m, dict) and m.get('obj') == CAVALLO)
@@ -4649,7 +5137,9 @@ TRAGUARDI_GENERALI = [
     T('g_rune_8', 'Le otto rune', 'Ottieni tutte le otto rune delle virtù (non serve averle con te tutte insieme).',
       {'tipo': 'posseduti', 'obj': RUNE, 'min': 8}, categoria='virtù'),
     T('g_libro_magia', 'Apprendista', 'Possiedi un libro di magia.', {'tipo': 'oggetto', 'obj': 57}, categoria='crescita'),
-    T('g_codex', 'Il Codex della Saggezza Suprema', 'Tieni fra le mani il Codex.', {'tipo': 'oggetto', 'obj': 59}, segreto=True, categoria='virtù'),
+    # il Codex pesa 0 e non si raccoglie: il traguardo e' leggerlo (look_sign, qualita' 128: evento «lettura» obj 59, testo
+    # 127 di libri.json), non tenerlo (audit del 15/12/2026, sessione MISSIONI)
+    T('g_codex', 'Il Codex della Saggezza Suprema', 'Leggi il Codex.', {'tipo': 'conteggio', 'metrica': 'letture', 'k1': [59], 'min': 1}, segreto=True, categoria='virtù'),
 ]
 
 
@@ -4662,23 +5152,93 @@ def main():
     ap.add_argument('--scrivi-generali', metavar='FILE', help='scrive i traguardi generali in JSON (per il sito) ed esce')
     ap.add_argument('--ricalcola-statistiche', action='store_true',
                     help='rifa\' da capo cubo, battaglie e record del motore dagli eventi grezzi (F5.6) ed esce')
+    ap.add_argument('--gioco', metavar='CARTELLA',
+                    help='la cartella del gioco di cui gioca.sh tiene il lucchetto: dice se il gioco e\' ancora aperto')
+    ap.add_argument('--da-gioca', action='store_true',
+                    help='lanciato da gioca.sh: non si ferma per SIGINT e SIGHUP (lo ferma il lanciatore con SIGTERM), '
+                         'aspetta che il cronista di prima lasci il lucchetto, e se il lanciatore sparisce si ferma da '
+                         'se\' a gioco chiuso')
     a = ap.parse_args()
     if a.scrivi_generali:
         with open(a.scrivi_generali, 'w', encoding='utf-8') as f:
             json.dump(TRAGUARDI_GENERALI, f, ensure_ascii=False, indent=1)
         return 0
     os.umask(0o027)                  # il sito (il gruppo di privato/) legge la cronaca, non la scrive
-    # O_NOFOLLOW: il lucchetto non segue link simbolici messi da altri
-    blocco = os.fdopen(os.open(os.path.join(a.sito, 'privato', 'cronista.lock'),
-                               os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o640), 'w')
-    try:
-        fcntl.flock(blocco, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
+    privato = os.path.join(a.sito, 'privato')
+    ciclo = not (a.ricalcola_statistiche or a.richieste or a.una_volta)
+    # il cronista che gira col gioco dice tutto anche in privato/cronista.log (lanciato da un'icona nessuno legge il
+    # terminale) e il suo stato in privato/cronista.stato (Battito): il sito li mostra
+    if ciclo:
+        sys.stderr = RegistroCronista(os.path.join(privato, 'cronista.log'), sys.__stderr__)
+        sys.stdout = RegistroCronista(os.path.join(privato, 'cronista.log'), sys.__stdout__)
+    # il segnale arriva fra due istruzioni qualsiasi, anche a meta' giro: il gestore lo annota soltanto (niente
+    # lucchetti, come quello di threading.Event, che il gestore potrebbe trovare gia' preso dal ciclo stesso), e la
+    # sessione si chiude qui sotto, a giro finito. Lanciato da gioca.sh (--da-gioca) lo ferma solo il lanciatore: Ctrl+C
+    # nel terminale (SIGINT a tutto il gruppo) e il terminale chiuso (SIGHUP) non lo toccano, perche' il gioco puo'
+    # restare aperto (una scena che non da' retta alla richiesta di uscita); lo stesso se SIGINT arriva gia' ignorato
+    # (bash lo ignora nei processi in background)
+    fermati = []
+    signal.signal(signal.SIGTERM, lambda *_: fermati.append('segnale'))
+    if a.da_gioca:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    else:
+        signal.signal(signal.SIGHUP, lambda *_: fermati.append('segnale'))
+        if signal.getsignal(signal.SIGINT) is not signal.SIG_IGN:
+            signal.signal(signal.SIGINT, lambda *_: fermati.append('segnale'))
+    lanciatore = os.getppid()
+    # O_NOFOLLOW: il lucchetto non segue link simbolici messi da altri. Dentro, il pid di chi lo tiene
+    percorso_blocco = os.path.join(privato, 'cronista.lock')
+    blocco = os.fdopen(os.open(percorso_blocco, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o640), 'w')
+    t0, detto = time.monotonic(), False
+    while True:
+        try:
+            fcntl.flock(blocco, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            pass
         if a.ricalcola_statistiche:
             print('cronista: un altro cronista e\' al lavoro su questo sito: fermalo prima di ricalcolare', file=sys.stderr)
             return 1
-        return 0                     # c'e' gia' un cronista al lavoro (e applichera' lui le richieste)
-    c = Cronista(a.sito)
+        if not ciclo:
+            print('cronista: un altro cronista (processo %s) e\' al lavoro su questo sito: fa lui' % chi_tiene(percorso_blocco),
+                  file=sys.stderr)
+            return 0                 # c'e' gia' un cronista al lavoro (e applichera' lui le richieste)
+        # col gioco: il cronista della partita di prima puo' stare ancora chiudendo (l'ultimo giro di una partita lunga
+        # dura); lo si aspetta, dicendolo, al piu' ATTESA_LUCCHETTO secondi (rilievo 11 dell'audit del 15/12/2026)
+        if not a.da_gioca or time.monotonic() - t0 > ATTESA_LUCCHETTO or fermati:
+            print('cronista: un altro cronista (processo %s) tiene il lucchetto %s%s: questo esce senza scrivere '
+                  'nulla. Se quel processo non c\'e\' piu\', il lucchetto e\' di chi ne ha ereditato il descrittore'
+                  % (chi_tiene(percorso_blocco), percorso_blocco,
+                     ' da piu\' di %d secondi' % ATTESA_LUCCHETTO if a.da_gioca and not fermati else ''), file=sys.stderr)
+            return 3
+        if not detto:
+            print('cronista: il cronista di prima (processo %s) sta ancora chiudendo: lo aspetto (al piu\' %d secondi)'
+                  % (chi_tiene(percorso_blocco), ATTESA_LUCCHETTO), file=sys.stderr)
+            detto = True
+        time.sleep(0.5)
+    if detto:
+        print('cronista: il cronista di prima ha finito, comincio', file=sys.stderr)
+    try:
+        blocco.truncate(0)
+        blocco.write('%d\n' % os.getpid())
+        blocco.flush()
+    except OSError:
+        pass
+    battito = Battito(privato) if ciclo else None
+    if battito:
+        battito.scrivi(forza=True)
+    try:
+        c = Cronista(a.sito)
+    except Exception as e:
+        # un errore all'avvio (cronaca rovinata, un file dei dati che manca): lo si dice, anche al sito
+        traceback.print_exc()
+        print('cronista: non riesco a partire (%s: %s): il diario non si scrive' % (type(e).__name__, e), file=sys.stderr)
+        if battito:
+            battito.scrivi(stato='fermo', errore={'quando': int(time.time()), 'testo': ('%s: %s' % (type(e).__name__, e))[:500]},
+                           errori_di_fila=1, fine=int(time.time()), motivo='errore all\'avvio')
+        return 2
+    c.gioco = os.path.abspath(a.gioco) if a.gioco else None
     if a.ricalcola_statistiche:
         c.giro_registro()            # prima la coda che aspetta (gli eventi arrivano nella tabella), poi tutto da capo
         t0 = time.monotonic()
@@ -4700,37 +5260,75 @@ def main():
         c.db.commit()
         return 0
 
-    # il segnale arriva fra due istruzioni qualsiasi, anche a meta' giro: il gestore lo annota
-    # soltanto (niente lucchetti, come quello di threading.Event, che il gestore potrebbe trovare
-    # gia' preso dal ciclo stesso), e la sessione si chiude qui sotto, a giro finito
-    # (SIGHUP: si chiude il terminale da cui e' partito il lanciatore)
-    fermati = []
-    for segnale in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(segnale, lambda *_: fermati.append(True))
+    battito.scrivi(stato='al lavoro', gioco=c.gioco_aperto())
+    ultimo_errore, di_fila, giri, orfano = None, 0, 0, False
     while not fermati:
+        giri += 1
         try:
             c.giro()
-        except Exception:            # uno stato imprevisto non ferma il diario: si scarta il giro
-            traceback.print_exc()
-            c.ricomincia()
+        except Exception as e:       # uno stato imprevisto non ferma il diario: si scarta il giro
+            testo = '%s: %s' % (type(e).__name__, e)
+            di_fila += 1
+            # la traccia intera la prima volta; lo stesso errore che torna a ogni giro si conta, non si ristampa
+            if testo != ultimo_errore:
+                traceback.print_exc()
+                ultimo_errore = testo
+            elif di_fila in (10, 100) or di_fila % 1000 == 0:
+                print('cronista: lo stesso errore, %d giri di fila: %s' % (di_fila, testo), file=sys.stderr)
+            battito.errore(testo, di_fila)
+            try:
+                c.ricomincia()
+            except Exception:
+                traceback.print_exc()
+        else:
+            if di_fila:
+                print('cronista: dopo %d giri scartati il giro torna a buon fine' % di_fila, file=sys.stderr)
+            di_fila, ultimo_errore = 0, None
+            battito.dati['ultimo_ok'] = int(time.time())
+        # il lanciatore non c'e' piu' (ucciso con SIGKILL) e nessuno fermera' il cronista: si ferma da se' quando il
+        # gioco non tiene piu' il lucchetto della sua cartella (o subito, se non lo si sa)
+        if a.da_gioca and os.getppid() != lanciatore:
+            aperto = c.gioco_aperto()
+            if aperto is not True:
+                fermati.append('lanciatore scomparso')
+            elif not orfano:
+                print('cronista: il lanciatore non c\'e\' piu\': continuo finche\' il gioco e\' aperto', file=sys.stderr)
+                orfano = True
+        battito.scrivi(giri=giri, errori_di_fila=di_fila, gioco=c.gioco_aperto() if c.gioco else None,
+                       sessione=c.in_sessione, partita=c.partita, stato_letto=int(c.stato_mt) if c.stato_mt else None)
         for _ in range(10):
             if fermati:
                 break
             time.sleep(ATTESA_PASSO / 10)
-    # il lanciatore ferma il cronista a gioco chiuso: le schermate dell'ultimo momento si archiviano adesso, senza
-    # aspettare di vederle ferme (chi le scriveva ha finito), con lo stato e la compagnia di quel momento
+    battito.scrivi(stato='in chiusura', motivo=fermati[0])
+    # il lanciatore ferma il cronista a gioco chiuso: prima l'ultimo stato che il gioco ha scritto (un'impresa
+    # dell'ultimo secondo e' di questa sessione, non della prossima: rilievo 10 dell'audit del 15/12/2026), poi le
+    # schermate dell'ultimo momento, senza aspettare di vederle ferme (chi le scriveva ha finito), con lo stato e la
+    # compagnia di quel momento
     try:
-        c.archivio.giro(ultimo=True)
+        c.giro_dello_stato()
     except Exception:
         traceback.print_exc()
-    # e gli ultimi segmenti del registro: nessuno stato verra' piu' a dire la partita di un ramo nuovo
-    c.giro_registro(ultimo=True)
-    c.chiudi_sessione()
-    c.db.commit()
-    c.archivia_finite()
-    c.canto.giro()                   # il canto al bivacco e il diario in gioco con la cronaca di quest'ultimo giro
-    c.diario.giro()
-    return 0
+        c.ricomincia()
+    esito = 0
+    try:
+        try:
+            c.archivio.giro(ultimo=True)
+        except Exception:
+            traceback.print_exc()
+        # e gli ultimi segmenti del registro: nessuno stato verra' piu' a dire la partita di un ramo nuovo
+        c.giro_registro(ultimo=True)
+        c.chiudi_sessione()
+        c.db.commit()
+        c.archivia_finite()
+        c.canto.giro()               # il canto al bivacco e il diario in gioco con la cronaca di quest'ultimo giro
+        c.diario.giro()
+    except Exception as e:
+        traceback.print_exc()
+        battito.errore('%s: %s' % (type(e).__name__, e), di_fila + 1)
+        esito = 1
+    battito.scrivi(stato='chiuso', fine=int(time.time()), sessione=c.in_sessione)
+    return esito
 
 
 if __name__ == '__main__':

@@ -1,9 +1,9 @@
 # Britannia · compagno di viaggio
 
-Sito privato che accompagna Ultima VI in italiano: mappa navigabile e disegnabile,
+Sito che accompagna Ultima VI in italiano: mappa navigabile e disegnabile,
 posizione dell'Avatar in tempo reale, diario automatico con missioni e traguardi,
 quaderno di appunti con tag, manuale e Compendio tradotti, ricettario degli incantesimi.
-Sta nella cartella del sito: `U6_SITO`, di serie `sito/` nel progetto (vedi «In locale»); servito da Apache è dietro HTTP Basic.
+Sta nella cartella del sito: `U6_SITO`, di serie `sito/` nel progetto (vedi «In locale»); servito da Apache si può mettere dietro HTTP Basic, con regole locali non tracciate in `web/.htaccess.locale`, che `pubblica.sh` usa al posto del `.htaccess` neutro se c'è.
 
 Contiene testi e immagini di Origin (mappe, dialoghi, Compendio). Dal 1/12/2026, per scelta, il progetto intero
 sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); restano fuori i dati vivi di `privato/`.
@@ -14,7 +14,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 |---|---|
 | `web/` | il sito: pagine PHP, `api.php`, `assets/` (JS e CSS), `dati/` (JSON generati), `tessere/`, `manuale/` |
 | `web/privato/` | dati vivi, mai sovrascritti dalla pubblicazione: `vivo.json` e `cronaca.sqlite` (scritti da chi gioca), `appunti/appunti.sqlite` (scritto da Apache: note, disegni, spunte, richieste sulle partite) |
-| `strumenti/genera_tessere.py` | tessere della mappa dalle mappe ad alta risoluzione (tutti i livelli) |
+| `strumenti/genera_tessere.py` | tessere della mappa dalle mappe ad alta risoluzione (tutti i livelli). Quelle immagini non ci sono più: le tessere sono tracciate nel repository (`web/tessere/`, 7166 PNG, 73 MB) e sono loro la fonte |
 | `strumenti/genera_dati.py` | oggetti, libri, personaggi con le agende, luoghi e nomi degli oggetti, dai file del gioco tradotto; poi il foglio degli sprite della Mappa (`dati/sprite.json`, `assets/u6/sprite.png`; `genera_dati.py sprite` rifà solo quello) |
 | `strumenti/genera_rune.py` | glifi runici e gargoyle dal font U6.CH, per i cartelli |
 | `strumenti/genera_manuale.py` | manuale d'uso, Compendio, bestiario e ricettario, dalle traduzioni in `manuale/` |
@@ -22,7 +22,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 | `strumenti/genera_botteghe.py` | il listino delle botteghe (`dati/botteghe.json`, F6.6): esegue con `../tools/u6interp.py` i listati che muovono oro e applica le correzioni a mano di `manuale/botteghe_correzioni.json`, ognuna con la sua fonte; `--controlla` dopo ogni build che tocca un dialogo. Uso e formato del file nel suo docstring |
 | `strumenti/estrai_grafica.py` | grafica del gioco per il sito (`assets/u6/`): cornice, rotolo, cartigli, icone, cursori, ritratti, scene con la loro tavolozza |
 | `strumenti/genera_font.py`, `genera_lettura.py` | i font di gioco (Pergamena, Narrativa, Rune) e il carattere di lettura (URW Bookman ridotto) |
-| `studio/` | progetti della fase 5 (`PROGETTO_F5.md`) e della fase 6 (`PROGETTO_F6.md`, decisioni prese l'8/10/2026), studi, critiche, prototipo; in `studio/_lavoro/f6/` le ricerche della F6, e in `prove/` gli script, i salvataggi e le schermate delle prove (privati: contengono dati di Origin) |
+| `studio/` | progetti della fase 5 (`PROGETTO_F5.md`) e della fase 6 (`PROGETTO_F6.md`, decisioni prese l'8/10/2026), studi, critiche, prototipo; in `studio/_lavoro/f6/` le ricerche della F6, e in `prove/` gli script, i salvataggi e le schermate delle prove (appunti di lavoro locali: `studio/_lavoro/` non è nel repository) |
 | `../tools/u6interp.py` | l'**interprete dei listati** (F6.0): esegue un dialogo `.u6s` in un mondo finto e dice che cosa fa, cioè oro e oggetti presi e dati, bit, karma, righe mai raggiunte. Serve ai collaudi dei dialoghi e, dalla F6.6, al listino delle botteghe; uso in `../tools/README.md` |
 | `ricerca/` | cataloghi di quest, incontri e traguardi ricavati dai dialoghi e dal motore; `revisione.md` |
 | `manuale/` | scansioni del Compendio, OCR, traduzioni (JSON) e tabella del quiz anti-copia |
@@ -34,8 +34,8 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 | `archivio.py` | schermate: dall'arrivo (`privato/schermate/arrivo/`) all'archivio, riportate a 320×200, miniature, tabella `schermate`, riga di diario |
 | `ritratti.py` | ritratti sostitutivi: `applica` (valida i caricati e riscrive PORTRAIT.A/B/Z di `build/ul6` dagli originali di `ul6/`), `ripristina`, `valida`; tiene lo storico |
 | `salvataggi.py` | indice dei salvataggi di ScummVM (`salvataggi.py indicizza`, sola lettura), `privato/salvataggi/indice.json`; sotto terra il luogo è il sotterraneo (F6.3, classe `Sotterranei`): l'ingresso di `dati/ingressi.json` da cui si arriva a piedi con meno passi, per esempio «Fogne di Britain» |
-| `strumenti/controlla_traguardi.py` | controlla `web/dati/traguardi_nuovi.json` (257 traguardi: i 248 della F5.2 e i 9 delle botteghe della F6.6, `studio/traguardi_verificati.md` §7.1) e `ingressi.json` |
-| `strumenti/banco_cronista.py` | banco di prova del cronista: il cronista vero su siti usa e getta (cartelle temporanee) con stati, segmenti del registro e richieste finti, e i dati del sito (catalogo, indizi, reazioni, traguardi, ingressi, album) riscontrati coi listati; gruppi `storiche`, da `F6.1` a `F6.7` (con `F6.3b`) e `F6.9` |
+| `strumenti/controlla_traguardi.py` | controlla `web/dati/traguardi_nuovi.json` (255 traguardi: i 246 della F5.2 e i 9 delle botteghe della F6.6, `studio/traguardi_verificati.md` §7.1) e `ingressi.json` |
+| `strumenti/banco_cronista.py` | banco di prova del cronista: il cronista vero su siti usa e getta (cartelle temporanee) con stati, segmenti del registro e richieste finti, e i dati del sito (catalogo, indizi, reazioni, traguardi, ingressi, album) riscontrati coi listati; gruppi `storiche`, da `F6.1` a `F6.7` (con `F6.3b`), `F6.9`, `F6.10`, `F6.11`, `audit` e `onda1` (le correzioni dell'audit del 15/12/2026: lanciatori, battito, contatori, sospensione, passi esclusi...) |
 | `pubblica.sh` | copia `web/` nella cartella del sito (`U6_SITO`, di serie `sito/` nel progetto) senza toccare `privato/` |
 
 ## Come gira
@@ -48,7 +48,24 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   on web map*. Scrive anche il segnale di finale prima della sequenza conclusiva.
 - **Cronista**: una sola istanza (lucchetto in `privato/`), avviata e fermata da `gioca.sh`.
   Registra con data reale e data di gioco; tutto è monotono (un passo o un traguardo resta).
-  Le condizioni del catalogo (`web/dati/catalogo.json`) hanno i tipi elencati in `vero()`.
+  Le condizioni del catalogo (`web/dati/catalogo.json`) hanno i tipi elencati in `vero()`; la loro forma si
+  controlla all'avvio (`difetto_condizione()`, `REQUISITI`): un passo o un traguardo con una condizione malformata
+  si dice una volta e si salta, senza fermare il diario. Un passo può avere `escluso_se` (e `escluso_testo`): quando
+  non può più accadere si registra «escluso» (`passi.escluso` = 1) e conta per la missione.
+- **Il cronista col gioco** (onda 1, 15/12/2026): `gioca.sh` lancia ScummVM e il cronista in background e li aspetta.
+  Ctrl+C, un `kill` del lanciatore o il terminale chiuso diventano un SIGTERM a ScummVM (per SDL una richiesta di
+  uscita, che una scena può ignorare: allora si continua a giocare, col cronista); il cronista (`--da-gioca`) non si
+  ferma per SIGINT né SIGHUP, lo ferma `gioca.sh` quando ScummVM è uscita, e prima di chiudere elabora l'ultimo
+  stato scritto. Se `gioca.sh` muore (SIGKILL) il cronista se ne accorge e si ferma da sé quando il gioco lascia il
+  lucchetto di `build/ul6` (`--gioco`); finché il gioco tiene il lucchetto, la sessione non si chiude per due
+  minuti senza `vivo.json` (il menu di ScummVM, un dialogo avviato da uno script) ma solo dopo
+  `FINE_SESSIONE_GIOCO_APERTO` (30 min). Un cronista della partita di prima che sta ancora chiudendo si aspetta (al
+  più `ATTESA_LUCCHETTO`, dicendolo). Il cronista scrive il suo **battito** in `privato/cronista.stato` (JSON, 640:
+  `versione`, `pid`, `avvio`, `battito` e `battito_ogni` in secondi dal 1970, `stato` fra `avvio`, `al lavoro`,
+  `in chiusura`, `chiuso`, `fermo`, `giri`, `ultimo_ok`, `errore` {`quando`, `testo`}, `errori_di_fila`, `gioco`,
+  `sessione`, `partita`, `stato_letto`, `fine`, `motivo` fra `segnale`, `lanciatore scomparso`, `errore all'avvio`)
+  e tutto ciò che dice in **`privato/cronista.log`** (con la data, ruotato in `cronista.log.1` oltre 512 KB); se non
+  parte, `gioca.sh` lo dice con le sue ultime righe.
 - **Quale partita** (F5.0): il cronista riconosce la partita dal nome dell'Avatar, dal ritratto
   (indice 0-11, come `get_avatar_portrait_num()`) e dalle persone già conosciute (bit 0 dei flag):
   un salvataggio della stessa campagna, prima o dopo, resta nella sua partita; una campagna con
@@ -61,7 +78,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   mappa di calore per chunk 8×8, tracce ogni 10 s e record; valuta i traguardi di `web/dati/traguardi_nuovi.json`
   dei gruppi 1-3 (i gruppi 4-5 aspettano il registro del motore, F5.5-F5.6). I traguardi «senza mai…» o «in meno
   di…» valgono solo per le partite che il diario ha visto per intero (chiave `tempo_non_visto`). La pagina
-  Statistiche («Annali del viandante») e gli strati «Calore» e «La via percorsa» della Mappa leggono queste tabelle.
+  degli Annali (`statistiche.php`, «Annali del viandante») e gli strati «Calore» e «La via percorsa» della Mappa leggono queste tabelle.
   Il livello di spoiler (Nessuno, Prudente, Tutto) sta sul server, in `appunti.sqlite`, e si sceglie in Preferenze.
 - **Personaggi, Archivio, ritratti, salvataggi** (F5.3): `gioca.sh` crea la cartella d'arrivo delle
   schermate (ScummVM Alt+S con `--screenshotpath`), applica i
@@ -242,7 +259,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 
 ## Rigenerare
 
-    python3 strumenti/genera_tessere.py     # solo se cambiano le mappe (lungo)
+    python3 strumenti/genera_tessere.py MAPPE web/tessere   # solo chi ha le mappe intere u6-map-level-N.png (lungo)
     python3 strumenti/genera_dati.py        # dopo ogni build del gioco tradotto
     python3 strumenti/genera_dati.py sprite # solo il foglio degli sprite (anche dopo un estrai_grafica.py che cambi le righe fisse di icone.png)
     python3 strumenti/genera_rune.py
@@ -260,7 +277,9 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 completa dei listati: nasce dai file di `ricerca/` fusi e verificati (vedi `ricerca/revisione.md`);
 va ritoccato a mano, non rigenerato. Fanno eccezione le voci della F6.1 (Matt e le rune), delle reazioni (F6.2 e
 F6.3) e dei fili (F6.4), e le fonti delle consegne corrette nella F6.5, che si scrivono dai listati veri di
-`mod/converse` e da `traduzione/dialoghi.po`, con le righe citate:
+`mod/converse` e da `traduzione/dialoghi.po`, con le righe citate. Questi quattro generatori stanno negli appunti di
+lavoro locali (`studio/_lavoro/`), che non sono nel repository (e `dati_f64.py` oggi non si compila: un apostrofo in
+una stringa); senza, `catalogo.json`, `indizi.json` e `reazioni.json` si ritoccano a mano:
 
     python3 studio/_lavoro/f6/prove/f61/cronista/dati_f61.py --scrivi   # F6.1: catalogo.json e indizi.json
     python3 studio/_lavoro/f6/prove/f62/sito/dati_f62.py --scrivi       # F6.2 e F6.3: reazioni.json, i traguardi
@@ -332,6 +351,11 @@ Dalla radice del progetto, col server integrato di PHP:
     ./avvia.sh                         # sito su http://127.0.0.1:8090/, browser e gioco insieme; il sito resta
                                        # acceso dopo il gioco, Ctrl+C lo spegne (U6_PORTA, U6_BROWSER=no)
 
+Al primo avvio conviene lanciare una volta il solo sito, `mappa/servi.sh 8090`, e chiuderlo con Ctrl+C: se a PHP
+mancano dei moduli li scarica (serve la rete). `avvia.sh` lo aspetta finché `servi.sh` è vivo, al più due minuti
+(e lo dice dopo cinque secondi); il registro del sito va in `privato/servi.log`. Senza `curl` controlla il sito con
+`python3`; se sulla porta risponde un'altra copia del sito (un'altra `U6_SITO`) lo dice.
+
 oppure le parti una per una:
 
     mappa/servi.sh 8090                # il solo sito (server integrato di PHP, di serie sulla 8080; i moduli
@@ -339,6 +363,12 @@ oppure le parti una per una:
     ./gioca.sh                         # il solo gioco col cronista
 
 Senza Apache non c'è la password di `.htaccess`.
+
+Nel browser (onda 1 del 15/12/2026): senza nessuna partita Mappa e Diario mostrano il cartiglio «Il primo viaggio»
+(come si parte, che cosa serve già); la Mappa si apre sull'ultima posizione nota della compagnia, con «Dal vivo» acceso
+di serie e il segno dell'Avatar grigio a gioco spento. A scheda nascosta le pagine non interrogano il server, a gioco
+spento lo fanno ogni 15 s. A gioco acceso, se il cronista non dà segni di vita (`privato/cronista.stato`, letto con
+`api.php?azione=salute`, al più una volta al minuto), un avviso in basso a sinistra lo dice.
 
 ## Sicurezza
 

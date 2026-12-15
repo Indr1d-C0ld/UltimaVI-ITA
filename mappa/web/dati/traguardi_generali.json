@@ -397,10 +397,14 @@
  {
   "id": "g_codex",
   "titolo": "Il Codex della Saggezza Suprema",
-  "descrizione": "Tieni fra le mani il Codex.",
+  "descrizione": "Leggi il Codex.",
   "condizione": {
-   "tipo": "oggetto",
-   "obj": 59
+   "tipo": "conteggio",
+   "metrica": "letture",
+   "k1": [
+    59
+   ],
+   "min": 1
   },
   "segreto": true,
   "categoria": "virtù",

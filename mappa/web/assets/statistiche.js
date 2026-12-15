@@ -717,6 +717,10 @@
       !registroScelto() ? 'Il periodo vale per i conteggi del registro del motore: questa partita è stata giocata prima del registro' : '';
   }
   function disegnaLettura() {
+    // senza partite la lettura non cambia nulla e le sue note parlerebbero di partite che non ci sono (onda 1, D11)
+    var senzaPartite = !!riassunto && !(riassunto.partite || []).length, scelta = document.querySelector('.scelta-lettura');
+    if (scelta) scelta.hidden = senzaPartite;
+    el('spiega-lettura').hidden = senzaPartite;
     el('lettura').querySelectorAll('[data-lettura]').forEach(function (b) {
       var si = b.getAttribute('data-lettura') === lettura;
       b.classList.toggle('attivo', si);
@@ -921,7 +925,7 @@
               '<div><dt>Danni</dt><dd class="numero">' + valoreDi('danni_fatti', sommaN(dan, 'somma'), dan) + (maxDi(dan) ? esc(' · il più forte ' + numero(maxDi(dan))) : '') + '</dd></div>' +
               '<div><dt>Magia</dt><dd class="numero">' + valoreDi('incantesimi', sommaN(inc), inc, function (n) { return conta(n, 'incantesimo', 'incantesimi'); }) +
                 (sommaN(inc, 'somma') ? esc(' · ' + conta(sommaN(inc, 'somma'), 'punto magia', 'punti magia')) : '') + '</dd></div>' +
-              '<div><dt>' + (m.id === 1 ? 'Cadute' : 'Caduto') + '</dt><dd class="numero">' + valoreDi(m.id === 1 ? 'morti' : 'cadute', sommaN(cadute), cadute,
+              '<div><dt>Cadute</dt><dd class="numero">' + valoreDi(m.id === 1 ? 'morti' : 'cadute', sommaN(cadute), cadute,
                 function (n) { return conta(n, 'volta', 'volte'); }) + '</dd></div>' +
               '</dl>');
           }
@@ -1054,7 +1058,7 @@
       if (mg > 0 && notte !== null) {
         var resto = Math.max(0, mg - notte - (sotto || 0));
         html += G.barre([
-          { nome: 'Di notte, all\'aperto', valore: notte, testo: tempoDiGioco(notte), tessera: 584 },
+          { nome: 'Notte all\'aperto', valore: notte, testo: tempoDiGioco(notte), tessera: 584 },
           sotto !== null ? { nome: 'Sotto terra', valore: sotto, testo: tempoDiGioco(sotto), tessera: 1134 } : null,
           { nome: 'Il resto', valore: resto, testo: tempoDiGioco(resto), tessera: 361, titolo: 'di giorno, i riposi e la Terra dei Gargoyle' }
         ].filter(Boolean), { titolo: 'Giorno e notte in Britannia', descrizione: 'Il tempo di gioco di notte in superficie (dalle 20 alle 6), sotto terra e il resto: di giorno, i riposi, la Terra dei Gargoyle.',
@@ -2640,7 +2644,7 @@
   function statoPagina(t) { el('stato-annali').textContent = t || ''; }
   // la regola del registro, detta in cima alla pagina: da quando i conteggi del registro valgono, e che cosa vale prima
   function notaRegistro() {
-    if (!cronacaConCubo()) return '';
+    if (!cronacaConCubo() || !(riassunto.partite || []).length) return '';   // senza partite, niente da dire (onda 1, D11)
     var r = riassunto.registro || {}, sr = riassunto.senza_registro || {};
     if (carriera()) {
       var senza = (sr.partite || []).slice().sort(function (a, b) { return a - b; });

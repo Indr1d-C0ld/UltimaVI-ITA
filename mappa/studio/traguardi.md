@@ -142,7 +142,7 @@ sono presenti. Serve per i libri, che sono tutti oggetto 151 e si distinguono pe
 
 ### 2.6 `conteggio` (NUOVO), eventi emessi dal motore
 
-Il tipo è quello proposto nello studio di telemetria (`telemetria.md` §3.7.3):
+Il tipo è quello proposto nello studio di telemetria (`telemetria_studio.md` §3.7.3):
 `{"tipo":"conteggio","metrica":"uccisioni","k1":"411","min":1}`. Gli eventi sono quelli del suo §3.2
 (registro JSON Lines in `privato/telemetria/`, funzione `telemetria()` esposta al Lua sul modello di
 `translate`, `nuvie/script/script.cpp:556-557`). Qui uso queste metriche, ciascuna con il punto del codice
@@ -469,7 +469,7 @@ Il karma iniziale è 81 (§0), quindi un `karma ≤ 59` non può essere vero all
 | parola_non_data | Parola non data | Prendi da Homer l'ultimo pezzo di mappa e rifiutati di promettergli il mantello. | sì | flag 116/1 | `B017_Homer.u6s:236-243` |
 | niente_accordo | Nessun accordo col pirata | Rifiuta subito l'affare che ti propone Homer. | sì | flag 116/2 | `B017_Homer.u6s:215-220` |
 | otto_parole | Le otto parole | Pronuncia il mantra giusto davanti a ognuno degli otto campi di forza dei santuari. | no | conteggio curiosita/campo_runa ≥ 8 (**NUOVO**) | `use_rune`, `u6_usecode.cpp:711-760` (mantra 713, «Done!» 751). Oggi lo scioglimento del campo non si osserva (`revisione.md`, quest `santuari`) |
-| mai_piu | Mai più | Perdi un compagno in battaglia. | sì | conteggio cadute ≥ 1 (**NUOVO**) | `U6Actor::die`; −5 karma in `actor.lua:1070`. Oggi il diario lo scrive come «lascia la compagnia» (`telemetria.md` §1.3, D2) |
+| mai_piu | Mai più | Perdi un compagno in battaglia. | sì | conteggio cadute ≥ 1 (**NUOVO**) | `U6Actor::die`; −5 karma in `actor.lua:1070`. Oggi il diario lo scrive come «lascia la compagnia» (`telemetria_studio.md` §1.3, D2) |
 
 ---
 
@@ -559,7 +559,7 @@ inventario (`live_state_ending`, `live_state.cpp:172-176`).
 
 | id | titolo | descrizione | cat. | segr. | condizione | fonte / note |
 |---|---|---|---|---|---|---|
-| nessun_sonno_eterno | Nessun sonno eterno | Porta a termine l'impresa senza mai cadere. | sfide | no | tutte[finale, non(stat morti ≥ 1)] | `cronista.py:293-295`. **Attenzione**: in ScummVM la morte dell'Avatar potrebbe sfuggire al campione al secondo (`telemetria.md` §1.3, D1). Senza quel rimedio il traguardo si sblocca a torto |
+| nessun_sonno_eterno | Nessun sonno eterno | Porta a termine l'impresa senza mai cadere. | sfide | no | tutte[finale, non(stat morti ≥ 1)] | `cronista.py:293-295`. **Attenzione**: in ScummVM la morte dell'Avatar potrebbe sfuggire al campione al secondo (`telemetria_studio.md` §1.3, D1). Senza quel rimedio il traguardo si sblocca a torto |
 | una_stagione | La profezia in una stagione | Compi l'impresa entro 84 giorni di gioco (tre mesi di Britannia). | sfide | no | tutte[finale, non(stat giorni ≥ 84)] | mesi di 28 giorni (`cronista.py:69-76`); `profezia_lampo` chiede un anno |
 | fulmineo | Fulmineo | Compi l'impresa entro 56 giorni di gioco. | sfide | sì | tutte[finale, non(stat giorni ≥ 56)] | come sopra |
 | esempio_per_tutti | Esempio per tutti | Compi l'impresa con il karma al massimo. | sfide | no | tutte[finale, karma ≥ 99] | |
@@ -628,7 +628,7 @@ Tipi di condizione:
   `traguardo`, `traguardi`, `sito` e le statistiche del §2.7), su dati che già arrivano;
 - **2** (`cavalca`) chiedono un campo in più in `live_state.cpp`;
 - **71** dipendono dagli eventi del motore (`conteggio`, §2.6), cioè dal lavoro di telemetria
-  (`telemetria.md`).
+  (`telemetria_studio.md`).
 
 ---
 

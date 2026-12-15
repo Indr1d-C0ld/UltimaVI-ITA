@@ -336,17 +336,17 @@ msgstr "\nNon c'è posto dove metterlo!\n"
 #. in: core/magic.cpp
 msgctxt "motore"
 msgid "\nNo spellbook is readied.\n"
-msgstr "\nNon avete in mano un libro degli incantesimi.\n"
+msgstr "\nNon avete in mano un libro di magia.\n"
 
 #. in: core/magic.cpp
 msgctxt "motore"
 msgid "\nNo spellbook is readied.\n\n"
-msgstr "\nNon avete in mano un libro degli incantesimi.\n\n"
+msgstr "\nNon avete in mano un libro di magia.\n\n"
 
 #. in: core/magic.cpp
 msgctxt "motore"
 msgid "\nNo spells in the spellbook.\n"
-msgstr "\nIl libro degli incantesimi è vuoto.\n"
+msgstr "\nIl libro di magia è vuoto.\n"
 
 #. in: core/magic.cpp
 msgctxt "motore"
@@ -421,7 +421,7 @@ msgstr "\nSolo vicino alla terraferma.\n"
 #. in: core/events.cpp
 msgctxt "motore"
 msgid "\nOnly spells can go into the spellbook.\n\n"
-msgstr "\nNel libro degli incantesimi si possono mettere solo incantesimi.\n\n"
+msgstr "\nNel libro di magia si possono mettere solo incantesimi.\n\n"
 
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
@@ -511,7 +511,7 @@ msgstr "\nL'uovo di drago è prezioso. Lo mangiate lo stesso? (S/N) "
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
 msgid "\nThe flame of "
-msgstr "\nLa fiamma di "
+msgstr "\nLa fiamma "
 
 #. in: core/events.cpp
 msgctxt "motore"
@@ -1651,7 +1651,7 @@ msgstr "Sotterranei\n"
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
 msgid "Enter degrees followed by N, S, E or W.\n\nAt latitude="
-msgstr "Inserite i gradi seguiti da N, S, E o W.\n\nLatitudine:"
+msgstr "Inserite i gradi seguiti da N, S, E o W (ovest).\n\nLatitudine:"
 
 #. in: common/common.lua
 msgctxt "motore"
@@ -2196,7 +2196,7 @@ msgstr "continuare? (Y/N) "
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
 msgid "courage"
-msgstr "Coraggio"
+msgstr "del Coraggio"
 
 #. in: actors/actor.cpp
 msgctxt "motore"
@@ -2246,7 +2246,7 @@ msgstr "ha ferite leggere"
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
 msgid "love"
-msgstr "Amore"
+msgstr "dell'Amore"
 
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
@@ -2306,7 +2306,7 @@ msgstr "salvataggio.\n"
 #. in: usecode/u6_usecode.cpp
 msgctxt "motore"
 msgid "truth"
-msgstr "Verità"
+msgstr "della Verità"
 
 #. in: core/events.cpp
 msgctxt "motore"

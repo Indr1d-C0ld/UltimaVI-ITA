@@ -71,6 +71,8 @@ PAUSA = 30                   # secondi reali fra due eventi di combattimento olt
 RAGGIO = 48                  # caselle dal punto d'inizio entro cui un combattimento e' la stessa battaglia
 VICINO = 3                   # progressivi al piu' fra il pagamento e la merce (acquisti, vendite)
 MAX_EVENTI = 50000           # eventi sommati in un giro (una coda arretrata si smaltisce in piu' giri)
+ERRORI_PRIMA_DI_ISOLARE = 3  # giri di fila con lo stesso errore dopo i quali si cerca l'evento che lo causa
+MAX_SCARTATI_AGG = 1000      # eventi messi da parte ricordati (aggregati 'scartati')
 MAX_SESSIONI_REGISTRO = 500  # sessioni del motore ricordate nella memoria 'registro' di una partita
 LETTURA_CARRIERA = 60        # secondi di validita' dei conteggi di carriera letti dal cubo
 ORO = 88
@@ -119,9 +121,15 @@ def k(v):
     return ''
 
 
+def cifre(t):
+    """t e' un testo di sole cifre ASCII: str.isdigit() da sola accetta anche '²', su cui int() fallisce (un evento cosi'
+    fermava il passo degli aggregati: rilievo 14 dell'audit del 15/12/2026)."""
+    return isinstance(t, str) and t.isascii() and t.isdigit()
+
+
 def della_compagnia(chiave):
     """La chiave e' un membro della compagnia (o la sua nave, '0'): solo cifre (METRICHE.md §2)."""
-    return chiave.isdigit() and chiave.isascii()
+    return cifre(chiave)
 
 
 def chi(d):
@@ -733,6 +741,7 @@ class Aggregati:
         self.esperienza, self.esperienza_letta = {}, (None, 0)
         self.luoghi = {}
         self.ultimo_errore = None
+        self.errori_di_fila = 0      # giri di fila falliti con lo stesso errore (giro(), isola_avvelenato())
         self.illeggibili = {}        # partita -> (firma dei file dell'archivio, quando) : rifacimento non riuscito
         self.detti = set()           # gli archivi illeggibili gia' detti (una volta per file e per errore)
         self.riuso = None            # (stima, s, r, n_primo) -> id delle battaglie di un rifacimento 'tutto'
@@ -750,7 +759,7 @@ class Aggregati:
         self.aiuti_cache = {}
         self.parziale_cache = (None, 0, None)
         self.attivi = {}             # sessione del motore -> il registro l'ha mandata (registro_attivo())
-        self.spento_letto = (-1e9, False)
+        self.spento_letto = (-1, False)      # (firma del file 'interruttore', spento?): interruttore_spento()
         self.battaglie_lette = False
         self.compagnie = {}          # sessione del motore -> [[istante, [membri]], ...] (aggregati 'compagnia:S')
 
@@ -781,7 +790,7 @@ class Aggregati:
             db.execute('BEGIN')
             n = self.passo(ultimo)
             db.commit()
-            self.ultimo_errore = None
+            self.ultimo_errore, self.errori_di_fila = None, 0
             return n
         except Exception as e:
             db.rollback()
@@ -789,11 +798,86 @@ class Aggregati:
             motivo = '%s: %s' % (type(e).__name__, e)
             if 'locked' in str(e) or 'busy' in str(e):
                 self.di('cronaca occupata, si riprova al prossimo giro')
-            elif motivo != self.ultimo_errore:     # lo stesso errore a ogni giro si dice una volta
+                return 0
+            if motivo != self.ultimo_errore:     # lo stesso errore a ogni giro si dice una volta
                 traceback.print_exc()
                 self.di('errore (%s): si riprova al prossimo giro' % motivo)
+                self.errori_di_fila = 0
             self.ultimo_errore = motivo
+            self.errori_di_fila += 1
+            # lo stesso passo fallisce giro dopo giro: un evento che non si lascia sommare (un file rovinato) fermerebbe per
+            # sempre cubo, battaglie e conteggi. Lo si cerca e lo si mette da parte (rilievo 14 dell'audit del 15/12/2026)
+            if self.errori_di_fila == ERRORI_PRIMA_DI_ISOLARE:
+                self.isola_avvelenato()
             return 0
+
+    def scartati(self):
+        """Gli id di 'telemetria' degli eventi messi da parte (isola_avvelenato()): il passo e i ricalcoli li saltano."""
+        return {x for x in self.leggi('scartati', []) if intero(x) is not None}
+
+    def isola_avvelenato(self):
+        """Il passo fallisce sempre allo stesso modo: si cerca, per bisezione sugli eventi del passo (ogni prova in un
+        SAVEPOINT disfatto subito), il primo evento senza il quale il passo va, e lo si mette fra gli 'scartati' della
+        tabella interna (con il motivo nel registro del cronista). Se il passo con i soli eventi non fallisce (l'errore e'
+        altrove) non si scarta niente. Restituisce l'id scartato, o None."""
+        db = self.db
+        if db.in_transaction:
+            db.commit()
+        scartato = None
+        try:
+            db.execute('BEGIN')
+            hw = intero(self.leggi('hw', 0)) or 0
+            via = self.scartati()
+            righe = [r for r in db.execute('SELECT %s FROM telemetria WHERE id>? ORDER BY id LIMIT ?'
+                                           % ', '.join(COLONNE), (hw, MAX_EVENTI)).fetchall() if r[0] not in via]
+
+            def prova(k):
+                db.execute('SAVEPOINT avvelenato')
+                try:
+                    if not self.battaglie_lette:
+                        self.riprendi_aperte()
+                    passo = Passo(self.contesti, self.aperte, self.serie, silenzioso=True)
+                    eventi = []
+                    for r in righe[:k]:
+                        e = dict(zip(COLONNE, r))
+                        if e['partita'] is None:
+                            continue
+                        e['d'] = registro.carica(e['dati'], {})
+                        eventi.append(e)
+                    self.elabora(passo, eventi, lambda _e: LETTURE)
+                    self.concludi(passo)
+                    return True
+                except Exception as e:
+                    if 'locked' in str(e) or 'busy' in str(e):
+                        raise
+                    return False
+                finally:
+                    db.execute('ROLLBACK TO avvelenato')
+                    db.execute('RELEASE avvelenato')
+                    self.dimentica()
+            if righe and not prova(len(righe)):
+                lo, hi = 1, len(righe)       # il prefisso piu' corto che fallisce: fallisce con hi, va con lo - 1
+                while lo < hi:
+                    m = (lo + hi) // 2
+                    if prova(m):
+                        lo = m + 1
+                    else:
+                        hi = m
+                scartato = righe[hi - 1][0]
+                self.scrivi('scartati', sorted(via | {scartato})[-MAX_SCARTATI_AGG:])
+            db.commit()
+        except Exception:
+            db.rollback()
+            self.dimentica()
+            traceback.print_exc()
+            return None
+        if scartato is not None:
+            self.di('l\'evento %d del registro non si lascia sommare (%s): messo da parte, il passo continua senza'
+                    % (scartato, self.ultimo_errore))
+            self.ultimo_errore, self.errori_di_fila = None, 0
+        else:
+            self.di('l\'errore non viene da un evento solo: nessun evento messo da parte')
+        return scartato
 
     def passo(self, ultimo):
         db = self.db
@@ -810,16 +894,23 @@ class Aggregati:
         rifatte, restano = self.rifai_sporche(sporche, M)
         passo = Passo(self.contesti, self.aperte, self.serie)
         eventi = []
+        via = self.scartati() if righe else set()
         for r in righe:
             e = dict(zip(COLONNE, r))
-            if e['partita'] is None or rifatte.get(e['partita']) == 'tutto':
+            if e['partita'] is None or rifatte.get(e['partita']) == 'tutto' or e['id'] in via:
                 continue
             e['d'] = registro.carica(e['dati'], {})
             eventi.append(e)
         # gli eventi di una partita rifatta fino a M sono gia' nella sua storia (rifatta 'storia') o in tutto (saltati
         # qui sopra); quelli di una partita che non si e' potuta rifare (archivio illeggibile) entrano come sempre
         self.elabora(passo, eventi, lambda e: ('vissuto',) if e['partita'] in rifatte else LETTURE)
-        self.chiudi_scadute(passo, time.time(), tutte=ultimo)
+        # una battaglia si chiude per il tempo che passa solo se non ci sono altri eventi da leggere: con la coda del
+        # registro arretrata, o la tabella oltre MAX_EVENTI, i suoi eventi seguenti possono essere ancora da sommare, e
+        # la battaglia a cavallo di due giri si spezzerebbe (rilievo 7 dell'audit del 15/12/2026). Gli eventi di una
+        # battaglia nuova la separano comunque da quella prima (Battaglia.continua())
+        arretrato = len(righe) >= MAX_EVENTI or getattr(getattr(self.cr, 'registro', None), 'arretrato', False)
+        if ultimo or not arretrato:
+            self.chiudi_scadute(passo, time.time(), tutte=ultimo)
         self.concludi(passo)
         if M != hw:
             self.scrivi('hw', M)
@@ -836,7 +927,7 @@ class Aggregati:
         db = self.db
         rifatte, restano, da_fare = {}, {}, []
         for p, tipo in sorted(sporche.items(), key=lambda x: str(x[0])):
-            pid = intero(int(p)) if str(p).lstrip('-').isdigit() else None
+            pid = intero(int(p)) if cifre(str(p).lstrip('-')) else None
             if pid is None:
                 continue
             if self.rinvia(pid):
@@ -1233,7 +1324,7 @@ class Aggregati:
             if inc in OTTAVO_CERCHIO and della_compagnia(c) and intero(e.get('gm')) is not None and e['gm'] >= AVVIO:
                 self.segna(passo, 'cerchio_alto', e['gm'] - AVVIO, e, {'inc': inc, 'chi': c})
         elif t == 'scambio' and notevole:
-            png = int(notevole[1]) if notevole[1].isdigit() else None
+            png = int(notevole[1]) if cifre(notevole[1]) else None
             if notevole[0] == 'pagamento':
                 self.segna(passo, 'grande_acquisto', notevole[2], e, {'png': png})
             elif notevole[0] == 'acquisto':
@@ -1274,7 +1365,7 @@ class Aggregati:
                 b['n'] = b.get('n', 0) + 1
             else:
                 b['giorno'], b['n'] = g, 1
-            self.segna(passo, 'banchetto', b['n'], e, {'giorno': gioco_da_minuti(g * 1440)[:9]})
+            self.segna(passo, 'banchetto', b['n'], e, {'giorno': gioco_da_minuti(g * 1440).split(' ')[0]})
 
     def primati_battaglia(self, passo, b):
         e = {'partita': b.partita, 'sessione': b.sessione, 'x': b.x, 'y': b.y, 'z': b.z, 'gm': b.gm0,
@@ -1380,7 +1471,7 @@ class Aggregati:
         for png, e in per_png.items():
             v = tot.get(png)
             if v:
-                self.segna(passo, 'cliente_affezionato', int(v), e, {'png': int(png) if str(png).isdigit() else None})
+                self.segna(passo, 'cliente_affezionato', int(v), e, {'png': int(png) if cifre(str(png)) else None})
 
     # ----- le stime (METRICHE.md §5) --------------------------------------------------------------------------------------
     def registro_attivo(self, s):
@@ -1391,6 +1482,10 @@ class Aggregati:
         w = registro.mondo(s)
         if w is None:
             return False
+        # spento dalle Opzioni a meta' sessione: i segmenti gia' arrivati non dicono che il registro scrive ancora
+        # (rilievo 8 dell'audit del 15/12/2026)
+        if self.interruttore_spento():
+            return False
         if self.attivi.get(w[0]):
             return True
         if self.db.execute('SELECT 1 FROM registri WHERE s=?', (w[0],)).fetchone() is not None:
@@ -1400,16 +1495,23 @@ class Aggregati:
 
     def interruttore_spento(self):
         """Il file 'interruttore' della coda (TELEMETRIA.md §1) dice 'spento': il giocatore ha spento il registro."""
-        ora = time.monotonic()
-        if ora - self.spento_letto[0] < 5:
+        # si rilegge quando il file cambia (una stat per volta: il registro spento a meta' sessione si vede subito,
+        # rilievo 8 dell'audit del 15/12/2026)
+        percorso = os.path.join(self.cr.privato, registro.CODA, 'interruttore')
+        try:
+            st = os.stat(percorso)
+            firma = (st.st_ino, st.st_size, st.st_mtime_ns)
+        except OSError:
+            firma = None
+        if self.spento_letto[0] == firma:
             return self.spento_letto[1]
         v = False
         try:
-            with open(os.path.join(self.cr.privato, registro.CODA, 'interruttore'), 'rb') as f:
+            with open(percorso, 'rb') as f:
                 v = f.read(16).strip().startswith(b'spento')
         except OSError:
             pass
-        self.spento_letto = (ora, v)
+        self.spento_letto = (firma, v)
         return v
 
     def stima(self, s, attore, specie, esp):
@@ -1458,6 +1560,9 @@ class Aggregati:
             if w[0] not in reg.setdefault('sessioni', []) and len(reg['sessioni']) < MAX_SESSIONI_REGISTRO:
                 reg['sessioni'].append(w[0])
             self.compagnia_vista(w[0], s)
+            # il registro spento mentre si gioca questa partita: da li' non l'ha seguita (registro_parziale())
+            if not reg.get('spento') and self.interruttore_spento():
+                reg['spento'] = 1
         # l'«Hic!» in una sbornia: il contatore della partita (stat 'hic') finche' l'alcol non torna a 0
         if 'hic' not in s:
             return
@@ -1502,7 +1607,7 @@ class Aggregati:
         reg = self.cr.mem.get('registro')
         if not isinstance(reg, dict):
             return bool(self.cr.prec)
-        if reg.get('senza'):
+        if reg.get('senza') or reg.get('spento'):
             return True
         sess = [x for x in reg.get('sessioni') or [] if isinstance(x, str)]
         if not sess:
@@ -1594,10 +1699,11 @@ class Aggregati:
             par.append(fino)
         eventi = []
         visti = set()
+        via = self.scartati()
         for r in self.db.execute(q, par):
             e = dict(zip(COLONNE, r))
             visti.add((e['s'], e['n']))
-            if solo_storia and e['abbandonato']:
+            if solo_storia and e['abbandonato'] or e['id'] in via:
                 continue
             e['d'] = registro.carica(e['dati'], {})
             eventi.append(e)
@@ -1968,7 +2074,7 @@ class Resoconto:
             for v in telemetria_lista(dati) if dati else []:
                 if isinstance(v, dict) and intero(v.get('obj')) is not None and isinstance(v.get('nome'), str):
                     self.nomi_bestiario[v['obj']] = (v['nome'], v.get('nome_plurale') or v['nome'])
-        o = intero(obj) if not isinstance(obj, str) else (int(obj) if obj.isdigit() else None)
+        o = intero(obj) if not isinstance(obj, str) else (int(obj) if cifre(obj) else None)
         nomi = self.nomi_bestiario.get(o)
         if nomi is None:
             x = (getattr(self.cr, 'nomi_ogg', None) or {}).get(str(o))
@@ -1980,7 +2086,7 @@ class Resoconto:
         """Il nome di un membro della compagnia (n come numero o come chiave del cubo): l'Avatar con il suo nome, '0' la
         nave. Le figure che personaggi.json non ha e album.json si' (statue, altari, la Singolarita', il fuoco fatuo
         201 e la guardia 202) hanno il nome di interlocutore_it(); un attore temporaneo (oltre 202) resta 'PNG n'."""
-        n = int(n) if isinstance(n, str) and n.isdigit() else n
+        n = int(n) if cifre(n) else n
         if n == 0:
             return 'la nave'
         if n == 1:
@@ -2112,13 +2218,13 @@ class Resoconto:
             testo = testo or ''
             if tipo == 'luogo' and testo.startswith(PRIMA_VOLTA) and rif and rif not in [v['en'] for v in luoghi]:
                 luoghi.append({'en': rif, 'nome': (per_en.get(rif) or {}).get('nome') or rif})
-            elif tipo == 'incontro' and str(rif).isdigit() and int(rif) not in [v['png'] for v in incontri]:
+            elif tipo == 'incontro' and cifre(str(rif)) and int(rif) not in [v['png'] for v in incontri]:
                 incontri.append({'png': int(rif), 'nome': self.membro_it(int(rif), {}, avatar)})
             elif tipo == 'morte' and testo == T_CADE:
                 cadute[1] = cadute.get(1, 0) + 1
-            elif tipo == 'morte' and testo.endswith(T_CADUTO) and str(rif).isdigit():
+            elif tipo == 'morte' and testo.endswith(T_CADUTO) and cifre(str(rif)):
                 cadute[int(rif)] = cadute.get(int(rif), 0) + 1
-            elif tipo == 'livello_personaggio' and str(rif).isdigit() and testo.rstrip('.').split()[-1].isdigit():
+            elif tipo == 'livello_personaggio' and cifre(str(rif)) and cifre(testo.rstrip('.').split()[-1]):
                 livelli[int(rif)] = max(livelli.get(int(rif), 0), int(testo.rstrip('.').split()[-1]))
             elif tipo == 'traguardo' and GIA not in testo and rif and rif not in [v['id'] for v in traguardi]:
                 t = self.titolo(rif) or testo.split(': ', 1)[-1].rstrip('.')
@@ -2136,7 +2242,7 @@ class Resoconto:
         for _k1, _k2, n, _s, _st in self.cubo(pid, sid, 'morti', 'vissuto'):
             dal_cubo[1] = dal_cubo.get(1, 0) + n
         for k1, _k2, n, _s, _st in self.cubo(pid, sid, 'cadute', 'vissuto'):
-            if k1.isdigit():
+            if cifre(k1):
                 dal_cubo[int(k1)] = dal_cubo.get(int(k1), 0) + n
         for a, n in dal_cubo.items():
             cadute[a] = max(cadute.get(a, 0), n)
@@ -2156,9 +2262,9 @@ class Resoconto:
         tot = sum(per_membro.values())
         dati['uccisioni'] = {
             'totale': tot, 'stima': stima, 'abbandonate': max(0, vissuto - tot),
-            'per_membro': [{'attore': int(m) if m.isdigit() else m, 'nome': self.membro_it(m, nomi, avatar), 'n': n}
+            'per_membro': [{'attore': int(m) if cifre(m) else m, 'nome': self.membro_it(m, nomi, avatar), 'n': n}
                            for m, n in sorted(per_membro.items(), key=lambda x: (-x[1], x[0]))],
-            'per_specie': [{'specie': int(k) if k.isdigit() else k, 'nome': self.nomi_specie(k)[0 if n == 1 else 1], 'n': n}
+            'per_specie': [{'specie': int(k) if cifre(k) else k, 'nome': self.nomi_specie(k)[0 if n == 1 else 1], 'n': n}
                            for k, n in sorted(per_specie.items(), key=lambda x: (-x[1], x[0]))]}
         # ----- oro e karma all'inizio (lo stato di sessione) e alla fine (l'ultimo stato), o dalle serie
         oro0 = sess.get('oro') if intero(sess.get('oro')) is not None else self.serie_a(pid, 'oro', inizio)

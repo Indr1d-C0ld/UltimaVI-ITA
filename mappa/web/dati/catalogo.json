@@ -240,19 +240,33 @@
       "npc": 40,
       "bit": 7
      },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 242
+     },
+     "escluso_testo": "Sei arrivato alla tomba di Beyvin senza la chiave di Manrel.",
      "fonte": "src/converse/A040_Manrel.u6s:113"
     },
     {
      "id": "cripta",
      "testo": "Hai raggiunto la cripta di Beyvin, nelle catacombe sotto Moonglow.",
      "condizione": {
-      "tipo": "luogo",
-      "x": 220,
-      "y": 148,
-      "z": 2,
-      "r": 3
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "luogo",
+        "x": 220,
+        "y": 148,
+        "z": 2,
+        "r": 3
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 242
+       }
+      ]
      },
-     "fonte": "mappa/web/dati/oggetti_2.json (cartello 'La cripta di Beyvin' a 220,150,2); src/converse/A041_Penumbra.u6s:43"
+     "fonte": "mappa/web/dati/oggetti_2.json (cartello 'La cripta di Beyvin' a 220,150,2; la runa fra le ossa a 219,147,2: chi ha la runa nella cripta c'è stato); src/converse/A041_Penumbra.u6s:43"
     },
     {
      "id": "runa",
@@ -304,7 +318,23 @@
        }
       ]
      },
-     "fonte": "src/converse/A015_Anya.u6s:150 (spegne il bit 5 di Ariana); src/converse/A013_Ariana.u6s:102-103"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 13,
+        "bit": 6
+       },
+       {
+        "tipo": "flag",
+        "npc": 13,
+        "bit": 5
+       }
+      ]
+     },
+     "escluso_testo": "Hai detto ad Ariana di avere il permesso dei genitori senza averlo chiesto.",
+     "fonte": "src/converse/A015_Anya.u6s:150 (spegne il bit 5 di Ariana); mod/converse/A013_Ariana.u6s:146-147, 160-164 (la runa data col bit 5 ancora acceso: SUBKARMA 10, il permesso non c'è mai stato)"
     },
     {
      "id": "runa",
@@ -384,6 +414,10 @@
       "npc": 59,
       "bit": 0
      },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 245
+     },
      "fonte": "src/converse/A059_Lenora.u6s:19"
     },
     {
@@ -393,6 +427,20 @@
       "tipo": "oggetto",
       "obj": 152,
       "qual": 121
+     },
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 245
+       },
+       {
+        "tipo": "flag",
+        "npc": 60,
+        "bit": 0
+       }
+      ]
      },
      "fonte": "src/converse/A059_Lenora.u6s:128"
     },
@@ -404,6 +452,21 @@
       "npc": 61,
       "bit": 2
      },
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 245
+       },
+       {
+        "tipo": "flag",
+        "npc": 60,
+        "bit": 0
+       }
+      ]
+     },
+     "escluso_testo": "Hai trovato un'altra strada, senza la chiave del carceriere Pridgarm.",
      "fonte": "src/converse/A061_Pridgarm.u6s:117"
     },
     {
@@ -413,6 +476,10 @@
       "tipo": "flag",
       "npc": 60,
       "bit": 0
+     },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 245
      },
      "fonte": "src/converse/A060_Boskin.u6s:37"
     },
@@ -438,6 +505,23 @@
        64
       ],
       "min": 1
+     },
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 245
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 61,
+         "bit": 2
+        }
+       }
+      ]
      },
      "manuale": true,
      "fonte": "mod/converse/A061_Pridgarm.u6s:38-40; evento «scambio» del registro: la chiave (64) resa a Pridgarm (61)"
@@ -623,6 +707,30 @@
    "sintesi": "I gargoyle hanno sigillato i santuari delle virtù con campi di forza. Usando la runa accanto al campo e pronunciando il mantra, il campo si dissolve; all'altare si può poi meditare ripetendo il mantra: la prima volta il karma sale, e chi ha abbastanza esperienza sale di livello.",
    "passi": [
     {
+     "id": "liberazione_0",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario dell'Onestà.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         0
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 192,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 0); vale anche la meditazione (bit 0 dell'altare 192), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
+    },
+    {
      "id": "santuario_0",
      "testo": "Hai meditato al Santuario dell'Onestà.",
      "condizione": {
@@ -631,6 +739,30 @@
       "bit": 0
      },
      "fonte": "src/converse/B093_Honesty.u6s:87"
+    },
+    {
+     "id": "liberazione_1",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario della Compassione.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         1
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 193,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 1); vale anche la meditazione (bit 0 dell'altare 193), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
     },
     {
      "id": "santuario_1",
@@ -643,6 +775,30 @@
      "fonte": "src/converse/B094_Compassion.u6s:85"
     },
     {
+     "id": "liberazione_2",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario del Valore.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         2
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 194,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 2); vale anche la meditazione (bit 0 dell'altare 194), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
+    },
+    {
      "id": "santuario_2",
      "testo": "Hai meditato al Santuario del Valore.",
      "condizione": {
@@ -651,6 +807,30 @@
       "bit": 0
      },
      "fonte": "src/converse/B095_Valor.u6s:85"
+    },
+    {
+     "id": "liberazione_3",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario della Giustizia.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         3
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 195,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 3); vale anche la meditazione (bit 0 dell'altare 195), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
     },
     {
      "id": "santuario_3",
@@ -663,6 +843,30 @@
      "fonte": "src/converse/B096_Justice.u6s:85"
     },
     {
+     "id": "liberazione_4",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario del Sacrificio.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         4
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 196,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 4); vale anche la meditazione (bit 0 dell'altare 196), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
+    },
+    {
      "id": "santuario_4",
      "testo": "Hai meditato al Santuario del Sacrificio.",
      "condizione": {
@@ -671,6 +875,30 @@
       "bit": 0
      },
      "fonte": "src/converse/B097_Sacrifice.u6s:87"
+    },
+    {
+     "id": "liberazione_5",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario dell'Onore.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         5
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 197,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 5); vale anche la meditazione (bit 0 dell'altare 197), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
     },
     {
      "id": "santuario_5",
@@ -683,6 +911,30 @@
      "fonte": "src/converse/B098_Honor.u6s:85"
     },
     {
+     "id": "liberazione_6",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario della Spiritualità.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         6
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 198,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 6); vale anche la meditazione (bit 0 dell'altare 198), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
+    },
+    {
      "id": "santuario_6",
      "testo": "Hai meditato al Santuario della Spiritualità.",
      "condizione": {
@@ -691,6 +943,30 @@
       "bit": 0
      },
      "fonte": "src/converse/B099_Spirituality.u6s:85"
+    },
+    {
+     "id": "liberazione_7",
+     "testo": "Hai dissolto il campo di forza dei gargoyle al Santuario dell'Umiltà.",
+     "condizione": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "usi",
+        "k1": "campo_runa",
+        "k2": [
+         7
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "flag",
+        "npc": 199,
+        "bit": 0
+       }
+      ]
+     },
+     "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune: col mantra giusto accanto al campo il campo sparisce, «Fatto!», ed esce l'evento «uso» campo_runa con la runa 7); vale anche la meditazione (bit 0 dell'altare 199), che senza campo dissolto non si fa: cosi' torna anche nelle partite giocate col registro spento"
     },
     {
      "id": "santuario_7",
@@ -808,11 +1084,21 @@
      "id": "prima_lettura",
      "testo": "Mariah ha riconosciuto la scrittura: è il Libro delle Profezie.",
      "condizione": {
-      "tipo": "flag",
-      "npc": 33,
-      "bit": 7
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 7
+       },
+       {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 6
+       }
+      ]
      },
-     "fonte": "src/converse/A033_Mariah.u6s:85"
+     "fonte": "src/converse/A033_Mariah.u6s:85; mod/converse/A033_Mariah.u6s:92, 99-100 (L004, la lettura con le due metà della tavola: dall'audit del 15/12/2026 accende anche il bit 7, e il bit 6 «profezia letta»)"
     },
     {
      "id": "frammento",
@@ -825,32 +1111,13 @@
     },
     {
      "id": "traduzione",
-     "testo": "Hai riportato al Lycaeum il libro con le due metà della tavola: Mariah può tradurre la profezia.",
+     "testo": "Hai portato a Mariah il libro con le due metà della tavola d'argento, e lei ti ha letto la profezia.",
      "condizione": {
-      "tipo": "tutte",
-      "di": [
-       {
-        "tipo": "oggetto",
-        "obj": 60
-       },
-       {
-        "tipo": "oggetto",
-        "obj": 389
-       },
-       {
-        "tipo": "oggetto",
-        "obj": 390
-       },
-       {
-        "tipo": "luogo",
-        "x": 891,
-        "y": 436,
-        "z": 0,
-        "r": 12
-       }
-      ]
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 6
      },
-     "fonte": "src/converse/A033_Mariah.u6s:42-43, 89; mappa/web/dati/luoghi.json (Biblioteca)"
+     "fonte": "mod/converse/A033_Mariah.u6s:44-62, 72-87, 98-101 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah)"
     },
     {
      "id": "sin_vraal",
@@ -880,6 +1147,10 @@
       "npc": 143,
       "bit": 0
      },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 62
+     },
      "fonte": "src/converse/B044_Papa.u6s:36"
     },
     {
@@ -899,6 +1170,10 @@
        }
       ]
      },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 62
+     },
      "fonte": "src/converse/B044_Papa.u6s:36, 115"
     },
     {
@@ -909,6 +1184,11 @@
       "npc": 143,
       "bit": 2
      },
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 62
+     },
+     "escluso_testo": "Sei entrato nella cantina dei ciclopi senza la chiave di Papà.",
      "fonte": "mod/converse/B044_Papa.u6s:129-140 (F5.7: la chiave solo se Papà ce l'ha ancora; il bit 2 = pesce consegnato)"
     },
     {
@@ -1329,71 +1609,183 @@
      "id": "pergamena_primo",
      "testo": "Hai trovato la pergamena nel forziere della stanza di Nystul.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 48
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 48
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         47
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "src/converse/A010_Chuckles.u6s:111; traduzione/libri.po:242 (testo 47); mappa/web/dati/oggetti_0.json (forziere a 296,369,0)"
+     "fonte": "src/converse/A010_Chuckles.u6s:111; traduzione/libri.po:242 (testo 47); mappa/web/dati/oggetti_0.json (forziere a 296,369,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 47 di libri.json)"
     },
     {
      "id": "pergamena_serpent",
      "testo": "Hai trovato la pergamena sotto una pianta a Serpent's Hold.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 49
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 49
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         48
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:247 (testo 48); mappa/web/dati/oggetti_0.json (557,933,0)"
+     "fonte": "traduzione/libri.po:247 (testo 48); mappa/web/dati/oggetti_0.json (557,933,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 48 di libri.json)"
     },
     {
      "id": "pergamena_minoc",
      "testo": "Hai trovato la pergamena sotto un alveare di Minoc.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 50
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 50
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         49
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:252 (testo 49); mappa/web/dati/oggetti_0.json (582,93,0)"
+     "fonte": "traduzione/libri.po:252 (testo 49); mappa/web/dati/oggetti_0.json (582,93,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 49 di libri.json)"
     },
     {
      "id": "pergamena_moonglow",
      "testo": "Hai trovato la pergamena nel clavicembalo della Taverna della Bottiglia Blu.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 51
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 51
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         50
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:257 (testo 50); mappa/web/dati/oggetti_0.json (clavicembalo a 934,532,0)"
+     "fonte": "traduzione/libri.po:257 (testo 50); mappa/web/dati/oggetti_0.json (clavicembalo a 934,532,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 50 di libri.json)"
     },
     {
      "id": "pergamena_yew",
      "testo": "Hai trovato la pergamena in un letto della prigione di Yew.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 52
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 52
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         51
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:262 (testo 51); mappa/web/dati/oggetti_0.json (letto a 243,177,0)"
+     "fonte": "traduzione/libri.po:262 (testo 51); mappa/web/dati/oggetti_0.json (letto a 243,177,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 51 di libri.json)"
     },
     {
      "id": "pergamena_magincia",
      "testo": "Hai trovato la pergamena sotto un calderone di New Magincia.",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 53
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 53
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         52
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:267 (testo 52); mappa/web/dati/oggetti_0.json (750,668,0)"
+     "fonte": "traduzione/libri.po:267 (testo 52); mappa/web/dati/oggetti_0.json (750,668,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 52 di libri.json)"
     },
     {
      "id": "pergamena_leone",
      "testo": "Hai trovato l'ultima pergamena in un leone di pietra del castello di Lord British: «Avete vinto!»",
      "condizione": {
-      "tipo": "oggetto",
-      "obj": 152,
-      "qual": 54
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 54
+       },
+       {
+        "tipo": "conteggio",
+        "metrica": "letture",
+        "k1": [
+         152
+        ],
+        "k2": [
+         53
+        ],
+        "min": 1
+       }
+      ]
      },
-     "fonte": "traduzione/libri.po:272 (testo 53); mappa/web/dati/oggetti_0.json (leone di pietra a 305,366,0)"
+     "fonte": "traduzione/libri.po:272 (testo 53); mappa/web/dati/oggetti_0.json (leone di pietra a 305,366,0) (letta anche a terra senza raccoglierla: evento «lettura» del registro, testo 53 di libri.json)"
     },
     {
      "id": "smith",
@@ -1450,7 +1842,7 @@
    "tipo": "secondaria",
    "ordine": 104,
    "luogo": "Skara Brae",
-   "sintesi": "A Skara Brae si dice che Quenton, trovato morto accanto al pozzo e attribuito ai gargoyle, infesti il paese. Il suo spettro muove le labbra ma non ha voce: Dezana dice che gli spiriti rispondono solo muovendo le cose intorno.",
+   "sintesi": "A Skara Brae si dice che Quenton, trovato morto accanto al pozzo (una morte attribuita ai gargoyle), infesti il paese. Il suo spettro muove le labbra ma non ha voce: Dezana dice che gli spiriti rispondono solo muovendo le cose intorno.",
    "passi": [
     {
      "id": "fantasma",
@@ -1550,7 +1942,7 @@
    "tipo": "secondaria",
    "ordine": 106,
    "luogo": "Buccaneer's Den e fogne di Britain",
-   "sintesi": "Dietro la faccia svampita di Budo si nasconde un uomo della gilda dei ladri. Per entrarvi bisogna procurarsi la cintura di un membro da «ritirare»: una donna nascosta nelle fogne sotto Britain. Meglio non lasciare cadaveri in giro.",
+   "sintesi": "Dietro la faccia svampita di Budo si nasconde un uomo della gilda dei ladri. Per entrarvi bisogna procurarsi la cintura di un membro da «mandare in pensione»: una donna nascosta nelle fogne sotto Britain. Meglio non lasciare cadaveri in giro.",
    "passi": [
     {
      "id": "cintura",
@@ -1760,7 +2152,7 @@
   },
   {
    "id": "becchini",
-   "titolo": "Il becchino e lo scavatore",
+   "titolo": "L'imbalsamatore e il becchino",
    "tipo": "secondaria",
    "ordine": 108,
    "luogo": "Empath Abbey",
@@ -1788,7 +2180,7 @@
     },
     {
      "id": "glen_1",
-     "testo": "Glen: «Usi la pala che gli diedi quando lo assunsi!»",
+     "testo": "Hai riferito a Glen che a Mole serve una pala: «Ditegli di usare quella che gli ho dato quando l'ho assunto!»",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1807,11 +2199,17 @@
        }
       ]
      },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
+     },
+     "escluso_testo": "La pala che hai regalato a Mole ha chiuso la lite prima che finisse il giro dei messaggi.",
      "fonte": "src/converse/B047_Glen.u6s:29"
     },
     {
      "id": "mole_1",
-     "testo": "Mole: «Quella pala si è rotta al terzo giorno.»",
+     "testo": "Mole ti ha mandato a dire a Glen che quella pala si è rotta il terzo giorno che la usava.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1829,12 +2227,17 @@
         }
        }
       ]
+     },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
      },
      "fonte": "src/converse/B079_Mole.u6s:32"
     },
     {
      "id": "glen_2",
-     "testo": "Glen: «Poteva comprarsene un'altra.»",
+     "testo": "Glen ti ha risposto che Mole avrebbe dovuto comprarne un'altra e continuare a lavorare.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1852,12 +2255,17 @@
         }
        }
       ]
+     },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
      },
      "fonte": "src/converse/B047_Glen.u6s:24"
     },
     {
      "id": "mole_2",
-     "testo": "Mole: «E con quali soldi?»",
+     "testo": "Mole ti ha chiesto con che soldi avrebbe dovuto pagarla, una pala nuova.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1876,11 +2284,16 @@
        }
       ]
      },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
+     },
      "fonte": "src/converse/B079_Mole.u6s:27"
     },
     {
      "id": "glen_3",
-     "testo": "Glen accusa Mole di aver sperperato in taverna l'indennità per l'attrezzatura.",
+     "testo": "Glen ti ha detto che Mole ha sperperato in qualche taverna l'indennità per l'attrezzatura.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1898,12 +2311,17 @@
         }
        }
       ]
+     },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
      },
      "fonte": "src/converse/B047_Glen.u6s:19"
     },
     {
      "id": "mole_3",
-     "testo": "Mole: «Il vecchio taccagno non mi ha mai pagato!»",
+     "testo": "Mole ti ha detto che il vecchio taccagno non si è mai ricordato di pagarlo.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1922,11 +2340,16 @@
        }
       ]
      },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
+     },
      "fonte": "src/converse/B079_Mole.u6s:22"
     },
     {
      "id": "glen_4",
-     "testo": "Glen si è ricordato di non aver mai pagato Mole.",
+     "testo": "Glen si è ricordato di non aver mai pagato Mole e ha promesso di provvedere subito.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1945,11 +2368,16 @@
        }
       ]
      },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
+     },
      "fonte": "mod/converse/B047_Glen.u6s:17-22 (bit 6 di Glen)"
     },
     {
      "id": "mole_4",
-     "testo": "Mole ci crederà quando avrà le monete in mano.",
+     "testo": "Mole crederà alla paga quando avrà le monete in mano.",
      "condizione": {
       "tipo": "tutte",
       "di": [
@@ -1967,6 +2395,11 @@
         }
        }
       ]
+     },
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 178,
+      "bit": 7
      },
      "fonte": "src/converse/B079_Mole.u6s:17"
     },
@@ -1978,12 +2411,7 @@
       "npc": 178,
       "bit": 7
      },
-     "fonte": "mod/converse/B079_Mole.u6s:119-139 (il regalo accende in un colpo i bit 2-7 di Mole e 2-5 di Glen: i passi precedenti non vengono più registrati; dalla F5.7 non accende più il bit 6 di Glen, che ricompensa ancora: passo 'ricompensa')"
-    },
-    {
-     "id": "ricompensa",
-     "testo": "Glen ti ha ringraziato per aver sistemato la faccenda con Mole e ti ha lasciato gli averi del mago morto disteso sul suo tavolo.",
-     "condizione": {
+     "escluso_se": {
       "tipo": "tutte",
       "di": [
        {
@@ -1994,11 +2422,30 @@
        {
         "tipo": "flag",
         "npc": 178,
-        "bit": 7
+        "bit": 6
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 178,
+         "bit": 7
+        }
        }
       ]
      },
-     "fonte": "mod/converse/B047_Glen.u6s:14-22 (F5.7: dopo la pala Glen ringrazia, poi la ricompensa a parole; glen_4 resta il passo di chi porta i messaggi senza pala); mod/converse/B079_Mole.u6s:134-138"
+     "escluso_testo": "Hai chiuso la lite di Glen e Mole portando i messaggi: la pala non è servita.",
+     "fonte": "mod/converse/B079_Mole.u6s:119-139 (il regalo accende in un colpo i bit 2-7 di Mole e 2-5 di Glen: i passi dei messaggi non ancora fatti diventano «strada diversa», escluso_se 178/7; dalla F5.7 non accende più il bit 6 di Glen, che ricompensa ancora: passo 'ricompensa'). Esclusa se la lite si è chiusa coi messaggi (146/6 e 178/6 senza 178/7)"
+    },
+    {
+     "id": "ricompensa",
+     "testo": "Glen ti ha ringraziato per aver sistemato la faccenda con Mole e ti ha lasciato gli averi del mago morto disteso sul suo tavolo.",
+     "condizione": {
+      "tipo": "flag",
+      "npc": 146,
+      "bit": 6
+     },
+     "fonte": "mod/converse/B047_Glen.u6s:14-22 (F5.7: dopo la pala Glen ringrazia, poi la ricompensa a parole, SETF 6; la stessa ricompensa arriva in fondo al giro dei messaggi, col bit 5 di Mole: per questo la condizione è il solo bit 6 di Glen, audit del 15/12/2026); mod/converse/B079_Mole.u6s:134-138"
     }
    ]
   },
@@ -2028,7 +2475,26 @@
       "npc": 112,
       "bit": 6
      },
-     "fonte": "src/converse/B013_Elad.u6s:158"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 112,
+        "bit": 7
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 112,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "escluso_testo": "Hai dato a Elad un mantra sbagliato: non te lo chiederà più.",
+     "fonte": "src/converse/B013_Elad.u6s:158 (ahm: SETF 6); 162-167 (SETF 7 per ogni risposta, SUBKARMA 5 senza il bit 6: occasione perduta)"
     }
    ]
   },
@@ -2273,7 +2739,7 @@
     },
     {
      "id": "musica",
-     "testo": "Alla Taverna del Cinghiale Blu Ariana ha suonato 'Pietre' per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.",
+     "testo": "Alla Taverna del Cinghiale Blu Ariana ha suonato «Pietre» per Matt, con le mani del padre posate sul clavicembalo. E lui l'ha sentita.",
      "condizione": {
       "tipo": "flag",
       "npc": 14,
@@ -2745,7 +3211,7 @@
   },
   {
    "id": "profezia_lampo",
-   "titolo": "Profezia lampo",
+   "titolo": "Entro l'anno",
    "descrizione": "Porta a termine l'impresa entro un anno di gioco.",
    "categoria": "missioni",
    "segreto": true,
@@ -3695,7 +4161,7 @@
   {
    "id": "equipaggio_cerva",
    "titolo": "L'equipaggio della Cerva d'Oro",
-   "descrizione": "Viaggia con Leodon e Leonna, capitana e prima ufficiale della Cerva d'Oro.",
+   "descrizione": "Viaggia con Leodon e Leonna, capitano e primo ufficiale della Cerva d'Oro.",
    "categoria": "incontri",
    "segreto": false,
    "condizione": {

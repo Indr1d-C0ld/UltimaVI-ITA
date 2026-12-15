@@ -113,6 +113,13 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
      cosi' si sente anche con le viste chiuse (la colonna e' display: none) -->
 <p id="annuncio" class="nascosto" aria-live="polite"></p>
 
+<!-- onda 1, D9: il cartiglio della prima visita, quando non c'e' ancora nessuna partita (app.js lo mostra, U6.primoViaggio
+     lo riempie); chiuso, non torna in questo browser -->
+<section id="primo-viaggio" class="primo-viaggio cartiglio" aria-labelledby="titolo-primo-viaggio" hidden>
+  <div id="primo-viaggio-testo"></div>
+  <p class="pulsanti"><button type="button" id="chiudi-primo-viaggio">Ho capito</button></p>
+</section>
+
 <!-- la colonna delle viste (id "pannello": il pulsante della testata e app.js la chiamano cosi') -->
 <aside id="pannello" class="colonna" aria-label="Le viste del gioco">
   <!-- la barra del karma del gioco (karma_bar.cpp): verticale, cinque segmenti accesi dal basso fino alla fascia, nella

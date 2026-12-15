@@ -9,6 +9,9 @@ La cartella originale non viene mai modificata. Un catalogo .po con tutte le
 msgstr vuote produce file identici all'originale (collaudo di F0).
 """
 import argparse
+import errno
+import fcntl
+import hashlib
 import os
 import re
 import shutil
@@ -36,6 +39,52 @@ def rd(name, base=ORIG):
         return f.read()
 
 
+# --- la versione del gioco -------------------------------------------------------------
+#
+# La traduzione e' fatta sulla versione 4.5 inglese per DOS (quella di GOG): gli offset dei testi
+# delle scene in U.EXE/END.EXE e i contesti dei cataloghi valgono solo per questi file. Con una copia
+# diversa la build uscirebbe "ok" ma mezza inglese, quindi si controlla l'impronta di ogni file letto.
+IMPRONTE = {
+    'CONVERSE.A': 'cf65b2931d1bc89abcd06bce614aa495',
+    'CONVERSE.B': 'c2c3b41c521167e62d41e0a00029d4bb',
+    'LOOK.LZD': '45665221e6455a199526b8e9a8328a38',
+    'TILEFLAG': '766381c9a32f7ca671c1aa50181b6e27',
+    'BOOK.DAT': '17a3a639621040c68f8650103fa464ac',
+    'U6.SET': 'f630855b0429b4be03641ac1a91c8d15',
+    'U6.CH': 'f3db746f448cd7ca916f41050c0d1287',
+    'U.EXE': 'a23dcb1c96d625234a7c507c10fc94cc',
+    'END.EXE': '1d7eff80f629c89567ecd23845819d89',
+    'MAINMENU.SHP': '1ac1bfd777d0f477a22596520666c1df',
+    'VELLUM1.SHP': '440e6e21695d6691066fffce78a9509e',
+}
+
+
+def controlla_originale(orig=None):
+    """BuildError con il rimedio se ul6/ manca o non e' la versione 4.5 inglese per DOS."""
+    orig = orig or ORIG
+    come = 'README, «Come si prepara», passo 1'
+    if not os.path.isdir(orig):
+        raise BuildError('manca %s: copiaci i file di Ultima VI 4.5 per DOS, quelli di GOG (%s)' % (orig, come))
+    presenti = {n.upper(): n for n in os.listdir(orig)}
+    diversi = []
+    for nome, md5 in sorted(IMPRONTE.items()):
+        p = os.path.join(orig, nome)
+        if not os.path.isfile(p):
+            if nome in presenti:
+                raise BuildError('in %s c\'e\' %s: i nomi dei file devono essere in MAIUSCOLO (%s)'
+                                 % (orig, presenti[nome], come))
+            raise BuildError('in %s manca %s: serve tutta la cartella del gioco (%s)' % (orig, nome, come))
+        with open(p, 'rb') as f:
+            if hashlib.md5(f.read()).hexdigest() != md5:
+                diversi.append(nome)
+    if diversi:
+        raise BuildError('%s: %s non %s quell%s della versione 4.5 inglese per DOS (GOG), su cui e\' fatta la '
+                         'traduzione; con un\'altra versione la build resterebbe in parte inglese. Controllo: '
+                         '«md5sum ul6/CONVERSE.A» deve dare %s (%s)'
+                         % (orig, ', '.join(diversi), 'e\'' if len(diversi) == 1 else 'sono',
+                            'o' if len(diversi) == 1 else 'i', IMPRONTE['CONVERSE.A'], come))
+
+
 # --- set di caratteri ------------------------------------------------------------
 #
 # traduzione/charset.tsv: una riga per carattere non ASCII, "à<TAB>0x5b".
@@ -45,11 +94,15 @@ def load_charset():
     table = {}
     path = os.path.join(TRAD, 'charset.tsv')
     if os.path.exists(path):
-        for line in open(path, encoding='utf-8'):
-            line = line.split('#', 1)[0].rstrip('\n')
+        for ln, line in enumerate(open(path, encoding='utf-8'), 1):
+            line = line.split('#', 1)[0].rstrip('\r\n')
             if line.strip():
-                ch, code = line.split('\t')
-                table[ch] = int(code, 0)
+                try:
+                    ch, code = line.split('\t')
+                    table[ch] = int(code, 0)
+                except ValueError:
+                    raise BuildError('%s:%d: la riga dev\'essere «lettera<TAB>codice», per esempio «à\t0x5b»: %r'
+                                     % (path, ln, line))
     return table
 
 
@@ -314,14 +367,38 @@ MANUAL_NOTES = ('F3', 'u6-fix', 'nota')
 
 
 def po_merge(path, entries, header):
-    """Scrive il catalogo conservando le traduzioni gia' presenti."""
+    """Scrive il catalogo conservando le traduzioni gia' presenti.
+
+    Una traduzione la cui voce non c'e' piu' (il testo inglese e' cambiato, per esempio in un listato di
+    mod/converse/) non si perde: va in PATH.perse, con quelle salvate le volte prima, e lo si dice. Se la
+    voce torna (il testo torna com'era), la traduzione rientra da li'."""
     old = u6po.read(path) if os.path.exists(path) else {}
+    salvate = path + '.perse'
+    serbo = u6po.read(salvate) if os.path.exists(salvate) else {}
+    riprese = 0
     for e in entries:
-        o = old.get((e.ctxt, e.msgid))
+        k = (e.ctxt, e.msgid)
+        o = old.get(k)
+        if not (o and o.msgstr) and k in serbo:
+            o = serbo.pop(k)
+            riprese += 1
         if o:
             e.msgstr, e.flags = o.msgstr, o.flags
             # i commenti aggiunti a mano (note di traduzione, correzioni) restano
             e.comments += [c for c in o.comments if c not in e.comments and c.startswith(MANUAL_NOTES)]
+    nuove = {(e.ctxt, e.msgid) for e in entries}
+    perse = [o for k, o in old.items() if o.msgstr and k not in nuove]
+    serbo.update(((o.ctxt, o.msgid), o) for o in perse)
+    if perse or riprese:
+        if serbo:
+            u6po.write(salvate, list(serbo.values()), 'traduzioni senza piu\' la loro voce in ' + os.path.basename(path))
+        elif os.path.exists(salvate):
+            os.remove(salvate)
+    if riprese:
+        print('%s: %d traduzioni riprese da %s (la loro voce e\' tornata)' % (os.path.basename(path), riprese, salvate))
+    if perse:
+        print('ATTENZIONE: %s: %d traduzioni senza piu\' la loro voce (il testo inglese e\' cambiato), salvate in %s; '
+              'es. %r' % (os.path.basename(path), len(perse), salvate, (perse[0].ctxt, perse[0].msgid[:60])))
     u6po.write(path, entries, header)
 
 
@@ -335,6 +412,7 @@ def dedup(entries):
 
 
 def cmd_extract(args):
+    controlla_originale()
     os.makedirs(os.path.join(SRC, 'converse'), exist_ok=True)
     os.makedirs(TRAD, exist_ok=True)
 
@@ -389,6 +467,14 @@ def load_po(name):
     return u6po.read(path) if os.path.exists(path) else {}
 
 
+def stale_warning(nome, tr, used):
+    """Avviso per le traduzioni che la build non usa (la voce inglese non c'e' piu' o il contesto e' sbagliato)."""
+    stale = [k for k, e in tr.items() if e.msgstr and k not in used]
+    if not stale:
+        return []
+    return ['%s: %d traduzioni senza corrispondenza, non entrano nel gioco (es. %s)' % (nome, len(stale), stale[0])]
+
+
 def build_all(charset):
     """Restituisce {nome file: byte} per i file ricostruiti e l'elenco degli avvisi."""
     out, warn = {}, []
@@ -396,6 +482,7 @@ def build_all(charset):
     # dialoghi: listato modificato in mod/converse/ se presente, altrimenti l'originale
     tr = load_po('dialoghi.po')
     used = set()
+    sids = set()
     for letter in 'AB':
         items = u6lib.read(rd('CONVERSE.' + letter), 4)
         new = []
@@ -406,6 +493,7 @@ def build_all(charset):
             s, compressed = u6lib.unpack_converse(raw)
             sc = u6conv.parse(s)
             sid = script_id(letter, k, sc)
+            sids.add(sid)
             modpath = os.path.join(MOD, 'converse', sid + '.u6s')
             if os.path.exists(modpath):
                 sc = u6conv.from_listing(open(modpath, encoding='latin-1').read())
@@ -420,6 +508,13 @@ def build_all(charset):
     stale = [k for k, e in tr.items() if e.msgstr and k not in used]
     if stale:
         warn.append('dialoghi.po: %d traduzioni senza corrispondenza (es. %s)' % (len(stale), stale[0]))
+    # un listato di mod/converse/ con un nome che non e' quello di nessuno script (un refuso) non entrerebbe
+    cartella_mod = os.path.join(MOD, 'converse')
+    orfani = sorted(f for f in (os.listdir(cartella_mod) if os.path.isdir(cartella_mod) else ())
+                    if f.endswith('.u6s') and f[:-4] not in sids)
+    if orfani:
+        warn.append('mod/converse: %d listati con un nome che non corrisponde a nessuno script, ignorati: %s '
+                    '(il nome giusto e\' quello del listato in src/converse/)' % (len(orfani), ', '.join(orfani)))
 
     # oggetti: il nome tradotto comincia con l'articolo naturale; "un " e "una "
     # diventano il campo articolo del tile (TILEFLAG), ogni altro articolo resta nel nome
@@ -428,9 +523,11 @@ def build_all(charset):
     tileflag = bytearray(rd('TILEFLAG'))
     new = []
     prev = -1
+    used = set()
     for t, s, z in ents:
         e = tr.get(('oggetto', dec(s)))
         if e and e.msgstr:
+            used.add(('oggetto', e.msgid))
             name, art = e.msgstr, 0
             for prefix, code in ARTICLES_IT:
                 if name.startswith(prefix):
@@ -444,17 +541,28 @@ def build_all(charset):
     look = build_look(new)
     out['LOOK.LZD'] = rd('LOOK.LZD') if look == u6lzw.decompress(rd('LOOK.LZD')) else u6lzw.compress(look)
     out['TILEFLAG'] = bytes(tileflag)
+    warn += stale_warning('oggetti.po', tr, used)
 
     # libri
     tr = load_po('libri.po')
     items = book_items()
     new = []
+    used = set()
     for k, it in enumerate(items):
         e = tr.get(('libro %03d' % k, dec(it.rstrip(b'\0')))) if it else None
         if e and e.msgstr:
+            used.add((e.ctxt, e.msgid))
             it = encode(e.msgstr, charset, 'libro %03d' % k, runes=True) + b'\0'
         new.append(it)
     out['BOOK.DAT'] = u6lib.write(new, 2)
+    warn += stale_warning('libri.po', tr, used)
+
+    # scene: le traduzioni entrano in u6it_cut.tab (scummvm_tables); qui solo l'avviso per quelle senza passaggio
+    tr = load_po('narrazione.po')
+    if tr:
+        used = {(group_ctxt(name, g), dec(b''.join(t for _, t in g))) for name in NARRATIVE
+                for g in narrative_groups(name)}
+        warn += stale_warning('narrazione.po', tr, used)
 
     # grafica: menu principale in italiano (lettere gotiche ricomposte, tools/glifi_menu.py)
     if charset:
@@ -504,8 +612,19 @@ SVM_FMT = re.compile(r'%[-\d.l]*[sdcxuf%]')
 
 def scummvm_entries():
     entries = dict(load_po('scummvm.po'))
-    entries.update(load_po('scummvm_extra.po'))
+    extra = load_po('scummvm_extra.po')
+    entries.update(extra)
+    _SVM_EXTRA.clear()
+    _SVM_EXTRA.update(extra)
     return entries
+
+
+_SVM_EXTRA = {}
+
+
+def svm_where(ctxt, msgid):
+    """Il catalogo da cui viene una voce del motore, per i messaggi d'errore."""
+    return '%s %r' % ('scummvm_extra.po' if (ctxt, msgid) in _SVM_EXTRA else 'scummvm.po', msgid[:40])
 
 
 def scummvm_key(ctxt, msgid):
@@ -530,8 +649,8 @@ def scummvm_gui_table():
         if ctxt.partition('/')[0] != 'gui' or not e.msgstr:
             continue
         if SVM_FMT.findall(e.msgstr) != SVM_FMT.findall(e.msgid):
-            raise BuildError('scummvm.po %r: segnaposto %% diversi' % msgid)
-        gui[scummvm_key(ctxt, msgid).encode('latin-1')] = encode_gui(e.msgstr, 'scummvm.po %r' % msgid[:40])
+            raise BuildError('%s: segnaposto %% diversi' % svm_where(ctxt, msgid))
+        gui[scummvm_key(ctxt, msgid).encode('latin-1')] = encode_gui(e.msgstr, svm_where(ctxt, msgid))
     return gui
 
 
@@ -547,8 +666,8 @@ def scummvm_tables(charset):
             continue
         if e.msgstr:
             if SVM_FMT.findall(e.msgstr) != SVM_FMT.findall(e.msgid):
-                raise BuildError('scummvm.po %r: segnaposto %% diversi' % msgid)
-            msg[scummvm_key(ctxt, msgid).encode('latin-1')] = encode(e.msgstr, charset, 'scummvm.po %r' % msgid[:40])
+                raise BuildError('%s: segnaposto %% diversi' % svm_where(ctxt, msgid))
+            msg[scummvm_key(ctxt, msgid).encode('latin-1')] = encode(e.msgstr, charset, svm_where(ctxt, msgid))
 
     # scene: dalle traduzioni di narrazione.po. In ScummVM la stessa frase arriva intera,
     # o a frammenti (image_print successive), con \x7f al posto di %c e senza i codici di
@@ -592,33 +711,73 @@ def dump_table(table):
 SOLO_ORIGINALE = ('*.EXE', '*.COM', '*.BAT', '*.PIF')
 
 
+def blocca_build(dest):
+    """Lucchetto sulla cartella della build, lo stesso di gioca.sh (flock sul descrittore della cartella):
+    a gioco aperto la build si rifiuta invece di togliere i file da sotto ScummVM. None se la cartella non c'e'."""
+    if not os.path.isdir(dest):
+        return None
+    fd = os.open(dest, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as e:
+        os.close(fd)
+        if e.errno in (errno.EWOULDBLOCK, errno.EAGAIN, errno.EACCES):
+            raise BuildError('%s e\' in uso: Ultima VI e\' in corso (gioca.sh o avvia.sh). Chiudi il gioco e rilancia '
+                             'la build' % dest)
+        raise
+    return fd
+
+
 def cmd_build(args):
+    controlla_originale()
+    # prima si calcola tutto: un errore nei cataloghi non deve lasciare una build a meta'
     charset = load_charset()
     files, warn = build_all(charset)
-    dest = args.out
-    if os.path.exists(dest):
-        shutil.rmtree(dest)
-    shutil.copytree(ORIG, dest, ignore=shutil.ignore_patterns(*SOLO_ORIGINALE))
-    changed = []
-    for name, data in files.items():
-        if data != rd(name):
-            changed.append(name)
-        with open(os.path.join(dest, name), 'wb') as f:
-            f.write(data)
-    # marcatore con cui la ScummVM di scummvm-it/ riconosce la variante italiana,
-    # e le tabelle dei testi del motore
-    shutil.copy(os.path.join(ROOT, 'tools', 'u6it.txt'), os.path.join(dest, 'U6IT.TXT'))
     msg, cut = scummvm_tables(charset)
     gui = scummvm_gui_table()
-    for name, table in (('u6it_msg.tab', msg), ('u6it_cut.tab', cut), ('u6it_gui.tab', gui)):
-        with open(os.path.join(dest, name), 'w', encoding='latin-1') as f:
-            f.write(dump_table(table))
+
+    dest = os.path.realpath(args.out)
+    if os.path.exists(dest):
+        if not os.path.isdir(dest):
+            raise BuildError('%s non e\' una cartella: non la tocco' % dest)
+        if os.listdir(dest) and not os.path.exists(os.path.join(dest, 'U6IT.TXT')):
+            raise BuildError('%s non e\' vuota e non e\' una build (manca U6IT.TXT): non la cancello. '
+                             'Scegli un\'altra cartella con --out' % dest)
+    lucchetto = blocca_build(dest)
+    try:
+        # la build nuova si fa accanto e prende il posto della vecchia solo alla fine
+        nuova, vecchia = dest + '.nuova', dest + '.vecchia'
+        for d in (nuova, vecchia):
+            if os.path.lexists(d):
+                shutil.rmtree(d)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copytree(ORIG, nuova, ignore=shutil.ignore_patterns(*SOLO_ORIGINALE))
+        changed = []
+        for name, data in files.items():
+            if data != rd(name):
+                changed.append(name)
+            with open(os.path.join(nuova, name), 'wb') as f:
+                f.write(data)
+        # marcatore con cui la ScummVM di scummvm-it/ riconosce la variante italiana,
+        # e le tabelle dei testi del motore
+        shutil.copy(os.path.join(ROOT, 'tools', 'u6it.txt'), os.path.join(nuova, 'U6IT.TXT'))
+        for name, table in (('u6it_msg.tab', msg), ('u6it_cut.tab', cut), ('u6it_gui.tab', gui)):
+            with open(os.path.join(nuova, name), 'w', encoding='latin-1') as f:
+                f.write(dump_table(table))
+        if os.path.exists(dest):
+            os.rename(dest, vecchia)
+        os.rename(nuova, dest)
+        shutil.rmtree(vecchia, ignore_errors=True)
+    finally:
+        if lucchetto is not None:
+            os.close(lucchetto)
     for w in warn:
         print('AVVISO:', w)
     print('build in %s; file diversi dall\'originale: %s' % (dest, ', '.join(changed) or 'nessuno'))
 
 
 def cmd_check(args):
+    controlla_originale()
     charset = load_charset()
     files, warn = build_all(charset)
     msg, cut = scummvm_tables(charset)
@@ -642,6 +801,8 @@ def main():
         {'extract': cmd_extract, 'build': cmd_build, 'check': cmd_check}[args.cmd](args)
     except (BuildError, u6conv.ParseError, ValueError) as e:
         sys.exit('ERRORE: %s' % e)
+    except OSError as e:
+        sys.exit('ERRORE: %s%s' % (e.strerror or e, (': %s' % e.filename) if e.filename else ''))
 
 
 if __name__ == '__main__':

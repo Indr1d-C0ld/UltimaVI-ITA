@@ -2,8 +2,8 @@
 
 Il sito privato che accompagna la nostra traduzione italiana di Ultima VI avra' una sezione
 **Manuale** (testo italiano accanto alla scansione originale) e una sezione **Incantesimi**
-(il ricettario: cerchio, formula, reagenti, effetto). Tutti i percorsi sono relativi a
-`/data/claude/ultima6/`.
+(il ricettario: cerchio, formula, reagenti, effetto). Tutti i percorsi sono relativi alla
+cartella del progetto.
 
 ## Le fonti
 
@@ -25,7 +25,8 @@ Il sito privato che accompagna la nostra traduzione italiana di Ultima VI avra' 
   virtu', luoghi, la parlata dei gargoyle. Usa sempre quei nomi.
 - `traduzione/oggetti.po`: nomi italiani di oggetti e **creature** come appaiono in gioco
   (il bestiario deve usare gli stessi: troll, senzatesta, idra, verme putrido...).
-- `traduzione/eseguibili.po`: comandi, menu e messaggi dell'interfaccia italiana
+- `traduzione/narrazione.po` e `traduzione/scummvm.po` (con `scummvm_extra.po`): scene, comandi, menu e messaggi
+  dell'interfaccia italiana (all'epoca di questo brief erano un solo catalogo, `eseguibili.po`)
   (serve soprattutto per il manuale d'uso: nomi delle icone, voci del menu principale).
 - `mappa/manuale/quiz_compendio.md`: **le domande della protezione anti-copia** (Lord British)
   e del test di Mariah, con i prefissi italiani che il gioco accetta come risposta. Nel punto

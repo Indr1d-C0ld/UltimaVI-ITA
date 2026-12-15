@@ -146,6 +146,8 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', 'tools'))
 import u6lib    # noqa: E402
 import u6lzw    # noqa: E402
+sys.path.insert(0, QUI)
+from archivio import attivo_fra    # noqa: E402  (la stessa regola dell'Archivio per i ritratti di uno scatto)
 
 GIOCO = os.path.join(QUI, '..', 'build', 'ul6')
 ORIGINALI = os.path.join(QUI, '..', 'ul6')
@@ -612,9 +614,10 @@ def leggi_storico(privato):
                 os.close(fd)
 
 
-def attivi_allora(privato, istante):
-    """I ritratti personali che erano nei file del gioco all'istante dato (secondi dal 1970: l'mtime del file d'arrivo
-    di una schermata, o l'istante registrato), secondo lo storico, estremi dei periodi compresi:
+def attivi_allora(privato, istante, inizio=None):
+    """I ritratti personali che potevano essere nei file del gioco all'istante dato (secondi dal 1970: l'mtime del file
+    d'arrivo di una schermata, o l'istante registrato), secondo lo storico, con la regola dell'Archivio
+    (archivio.attivo_fra(): dall'inizio della sessione di gioco, se si sa, allo scatto, con qualche secondo di margine):
     {sha256: {'chiave', 'file' (percorso assoluto della copia), 'indici' (3584 byte, o None se la copia manca o non
     torna con la sua impronta: chi confronta non la puo' escludere, e per prudenza la conta come presente)}}.
     None se lo storico manca o non si legge (vedi leggi_storico)."""
@@ -625,7 +628,8 @@ def attivi_allora(privato, istante):
     try:
         r = {}
         for v in voci:
-            if v['sha256'] in r or secondi(v['da']) > istante or (v['a'] is not None and istante > secondi(v['a'])):
+            if v['sha256'] in r or not attivo_fra(secondi(v['da']), None if v['a'] is None else secondi(v['a']),
+                                                  istante, inizio):
                 continue
             indici = None
             if fds[2] is not None:
@@ -738,6 +742,53 @@ def scrivi_librerie(gioco, nuove):
         return scritti
     finally:
         os.close(gfd)
+
+
+TMP_LASCIATO = re.compile(r'^\.(.+)\.(\d{1,10})\.tmp\Z')
+
+
+def pulisci_avanzi(cartella_fd):
+    """Toglie dalla cartella le scritture a meta' (scrivi_atomico(): '.NOME.PID.tmp') lasciate da un ritratti.py
+    interrotto (il timeout di gioca.sh, un SIGKILL): quelle il cui processo non c'e' piu' (rilievo 18 dell'audit del
+    15/12/2026). Restituisce quante ne ha tolte."""
+    tolti = 0
+    for nome in os.listdir(cartella_fd):
+        m = TMP_LASCIATO.match(nome)
+        if not m or int(m.group(2)) == os.getpid():
+            continue
+        try:
+            os.kill(int(m.group(2)), 0)
+            continue                              # il processo c'e' ancora: la scrittura e' sua
+        except ProcessLookupError:
+            pass
+        except (PermissionError, OverflowError):
+            continue
+        try:
+            if stat.S_ISREG(os.lstat(nome, dir_fd=cartella_fd).st_mode):
+                os.unlink(nome, dir_fd=cartella_fd)
+                tolti += 1
+        except OSError:
+            pass
+    return tolti
+
+
+class Pulito:
+    """L'uscita (stdout, stderr) senza i byte di controllo: i messaggi possono portare testo degli appunti, scritti dal
+    sito (un nome di tabella con ESC che cambia il titolo del terminale e lo pulisce: rilievo 17 dell'audit del
+    15/12/2026). Restano a capo e tabulazione; il resto diventa \\xNN."""
+
+    def __init__(self, f):
+        self.f = f
+
+    def write(self, t):
+        return self.f.write(''.join(c if c in '\n\t' or not (ord(c) < 0x20 or 0x7f <= ord(c) < 0xa0)
+                                    else '\\x%02x' % ord(c) for c in t))
+
+    def flush(self):
+        self.f.flush()
+
+    def __getattr__(self, nome):
+        return getattr(self.f, nome)
 
 
 # ------------------------------------------------------------------ i comandi
@@ -1030,6 +1081,16 @@ def applica(a):
         lav.orig = voci_originali(a.originali)
         scelti, chiavi, appunti = {}, {}, 'non letti'
         file = {n: 'originale' for n in LIBRERIE}
+        scritte = False
+        for cartella in (a.gioco, None):
+            fd = os.open(a.gioco, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC) if cartella else lav.rfd
+            try:
+                pulisci_avanzi(fd)
+            except OSError:
+                pass
+            finally:
+                if cartella:
+                    os.close(fd)
         try:
             # prima lo storico: se non si aggiorna, i file del gioco restano come sono (e lo storico li descrive)
             lav.apri_storico(time.time())
@@ -1037,6 +1098,7 @@ def applica(a):
             lav.storico_prima(scelti, time.time())
             nuove = ricostruisci(lav.orig, scelti)
             scritti = scrivi_librerie(a.gioco, nuove)
+            scritte = True
             for n in LIBRERIE:
                 file[n] = 'originale' if nuove[n] == lav.orig[n][0] else 'sostituito'
             lav.allinea_privati(scelti)
@@ -1046,7 +1108,21 @@ def applica(a):
             if not vecchi:
                 lav.storico_dopo(scelti, time.time())
         except Exception as e:
-            lav.scrivi_stato('applica', 'errore', str(e), appunti, file, [], chiavi)
+            # stato.json dice com'e' davvero il gioco: dopo la scrittura delle librerie i ritratti scelti; prima, quelli
+            # di adesso (i file del gioco confrontati con gli originali, e privato/ritratti/), non «nessuno applicato»
+            applicati = list(scelti) if scritte else []
+            if not scritte:
+                for n in LIBRERIE:
+                    try:
+                        with open(os.path.join(a.gioco, n), 'rb') as f:
+                            file[n] = 'originale' if f.read() == lav.orig[n][0] else 'sostituito'
+                    except OSError:
+                        file[n] = 'illeggibile'
+                try:
+                    applicati = [x[:-4] for x in os.listdir(lav.rfd) if x.endswith('.png') and CHIAVE.match(x[:-4])]
+                except OSError:
+                    pass
+            lav.scrivi_stato('applica', 'errore', str(e), appunti, file, applicati, chiavi)
             raise
         lav.scrivi_stato('applica', 'ok', None, appunti, file, list(scelti), chiavi)
         rifiutati = sorted(k for k, v in chiavi.items() if v['esito'] == 'rifiutato')
@@ -1109,7 +1185,12 @@ def mostra_storico(a):
     except ValueError:
         print('istante non valido: %r (AAAA-MM-GGTHH:MM:SSZ o secondi dal 1970)' % a.istante, file=sys.stderr)
         return 2
-    attivi = attivi_allora(privato, t)
+    try:
+        t0 = None if a.inizio is None else float(a.inizio) if re.match(r'^\d+(\.\d+)?\Z', a.inizio) else secondi(a.inizio)
+    except ValueError:
+        print('inizio non valido: %r (AAAA-MM-GGTHH:MM:SSZ o secondi dal 1970)' % a.inizio, file=sys.stderr)
+        return 2
+    attivi = attivi_allora(privato, t, t0)
     if attivi is None:
         print('storico assente o illeggibile')
         return 1
@@ -1174,12 +1255,15 @@ def main():
     ap.add_argument('--gioco', default=GIOCO)
     ap.add_argument('--originali', default=ORIGINALI)
     ap.add_argument('--istante', help='solo per storico: i ritratti attivi a quell\'istante (ISO UTC o secondi)')
+    ap.add_argument('--inizio', help='solo per storico --istante: l\'inizio della sessione di gioco dello scatto, come '
+                                     'lo usa l\'Archivio (ISO UTC o secondi)')
     a = ap.parse_args()
     if a.file and a.comando != 'valida':
         ap.error('i file si danno solo a valida')
     if a.istante is not None and a.comando != 'storico':
         ap.error('--istante si da\' solo a storico')
     os.umask(0o027)
+    sys.stdout, sys.stderr = Pulito(sys.stdout), Pulito(sys.stderr)
     try:
         return {'applica': applica, 'ripristina': ripristina, 'valida': valida,
                 'storico': mostra_storico}[a.comando](a)

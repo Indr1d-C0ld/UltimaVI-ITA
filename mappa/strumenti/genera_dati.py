@@ -520,7 +520,16 @@ def sprite_da_file(web=WEB):
     foglio_sprite(personaggi, tipi_oggetti, web)
 
 
+def requisiti():
+    """Si ferma con il rimedio se manca qualcosa di cio' che legge."""
+    if not os.path.isfile(os.path.join(ORIG, 'LOOK.LZD')):
+        sys.exit('genera_dati.py: manca il gioco originale in %s (README, «Come si prepara», passo 1)' % ORIG)
+    if not os.path.isfile(EVENTS):
+        sys.exit('genera_dati.py: manca %s: servono i sorgenti di scummvm-it/ con la patch (README, passo 2)' % EVENTS)
+
+
 def main():
+    requisiti()
     os.makedirs(OUT, exist_ok=True)
     nomi = nomi_tile()
     base = basetile()

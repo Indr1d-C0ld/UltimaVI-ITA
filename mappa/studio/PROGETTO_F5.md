@@ -1294,7 +1294,7 @@ In più: Iolo che canta le gesta al bivacco (cambia una riga di gioco) sì o no?
 
 ## Fonti
 
-- **Studi e critiche**, in `studio/`: `telemetria.md`, `traguardi.md`, `estetica.md`, `meccaniche.md`, `critica_telemetria.md`, `critica_traguardi.md`, `critica_estetica.md`, `critica_meccaniche.md`, `aggiunte_utente.md`; il prototipo in `studio/prototipo/`.
+- **Studi e critiche**, in `studio/`: `telemetria_studio.md`, `traguardi.md`, `estetica.md`, `meccaniche.md`, `critica_telemetria.md`, `critica_traguardi.md`, `critica_estetica.md`, `critica_meccaniche.md`, `aggiunte_utente.md`; il prototipo in `studio/prototipo/`.
 - **Rilette per questo documento**, alle versioni delle 15:35:
   - `mappa/LEGGIMI.md`, `tools/README.md`;
   - `mappa/cronista.py`, per intero;

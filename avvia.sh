@@ -10,35 +10,77 @@
 #
 # Se sulla porta risponde gia' il nostro sito (un servi.sh lanciato prima) lo si usa e lo si lascia com'e'.
 # Altrimenti il sito parte qui e resta acceso anche dopo che il gioco si chiude, per rileggere il diario: si spegne
-# con Ctrl+C in questo terminale, o chiudendolo.
+# con Ctrl+C in questo terminale, o chiudendolo. Il registro del sito e' in privato/servi.log del sito.
+# Ctrl+C mentre si gioca chiede a ScummVM di uscire (come la chiusura della finestra), come in gioca.sh.
 set -u
 QUI="$(cd "$(dirname "$0")" && pwd)"
+SITO="${U6_SITO:-$QUI/sito}"
 PORTA="${U6_PORTA:-8090}"
 URL="http://127.0.0.1:$PORTA/"
 [ "${1:-}" = "--" ] && shift
 
-# risponde il nostro sito? (il titolo di ogni pagina finisce con «· Britannia»)
-nostro() { curl -s --max-time 2 "$URL" 2>/dev/null | grep -q "<title>[^<]*Britannia"; }
+# risponde il nostro sito? (il titolo di ogni pagina finisce con «· Britannia»). Con curl, o senza (curl non e' sempre
+# installato) con python3, che il cronista vuole comunque
+nostro() {
+    if command -v curl >/dev/null; then
+        curl -s --max-time 2 "$URL" 2>/dev/null | grep -q "<title>[^<]*Britannia"
+    else
+        python3 - "$URL" <<'FINE' 2>/dev/null
+import re, sys, urllib.request
+try:
+    t = urllib.request.urlopen(sys.argv[1], timeout=2).read(1 << 20).decode('utf-8', 'replace')
+except Exception:
+    sys.exit(1)
+sys.exit(0 if re.search(r'<title>[^<]*Britannia', t) else 1)
+FINE
+    fi
+}
 occupata() { (exec 3<>"/dev/tcp/127.0.0.1/$PORTA") 2>/dev/null; }
 
-SERVER=
+# il sito che risponde serve la stessa cartella in cui il gioco scrivera'? (un'altra copia del sito, con un'altra
+# U6_SITO, leggerebbe un altro privato/: il diario resterebbe vuoto). Si guarda la riga di comando del processo che
+# ascolta sulla porta, se e' nostro (ss e /proc); se non lo si sa, niente avviso
+altra_cartella() {
+    command -v ss >/dev/null || return 1
+    local pid riga vero
+    pid="$(ss -Hltnp "sport = :$PORTA" 2>/dev/null | grep -o 'pid=[0-9]*' | head -n 1 | cut -d= -f2)"
+    [ -n "$pid" ] && [ -r "/proc/$pid/cmdline" ] || return 1
+    riga="$(tr '\0' '\n' <"/proc/$pid/cmdline")"
+    vero="$(cd "$SITO" 2>/dev/null && pwd -P)" || return 1
+    grep -qxF -e "$SITO" -e "$vero" <<<"$riga" && return 1
+    grep -qx -- '-t' <<<"$riga" || return 1
+    echo "$riga" | grep -A1 -x -- '-t' | tail -n 1
+}
+
+SERVER=''
 if nostro; then
     echo "avvia.sh: il sito risponde gia' su $URL"
+    if ALTRA="$(altra_cartella)"; then
+        echo "avvia.sh: attenzione: quel sito serve $ALTRA, ma il gioco scrivera' in $SITO (U6_SITO): il diario" \
+             "non comparira' li'. Spegni quel sito, o lancia con U6_SITO=$ALTRA" >&2
+    fi
 elif occupata; then
     echo "avvia.sh: sulla porta $PORTA risponde un altro programma; scegline un'altra, per esempio: U6_PORTA=$((PORTA + 1)) ./avvia.sh" >&2
     exit 1
 else
-    "$QUI/mappa/servi.sh" "$PORTA" >"${TMPDIR:-/tmp}/u6-sito-$PORTA.log" 2>&1 &
+    # il registro del sito accanto al resto del sito (privato/ non si serve), o in un file nuovo di mktemp
+    REGISTRO="$SITO/privato/servi.log"
+    if ! (umask 027 && mkdir -p "$SITO/privato" && : >>"$REGISTRO") 2>/dev/null; then
+        REGISTRO="$(mktemp "${TMPDIR:-/tmp}/u6-sito-XXXXXX.log")" || REGISTRO=/dev/null
+    fi
+    "$QUI/mappa/servi.sh" "$PORTA" >>"$REGISTRO" 2>&1 &
     SERVER=$!
-    for _ in $(seq 100); do
+    # al primo avvio servi.sh puo' dover scaricare i moduli di PHP: lo si aspetta finche' e' vivo (al piu' due minuti)
+    for i in $(seq 1200); do
         nostro && break
         kill -0 "$SERVER" 2>/dev/null || break
+        [ "$i" = 50 ] && echo "avvia.sh: il sito si sta preparando (al primo avvio servi.sh puo' scaricare i moduli di PHP)..."
         sleep 0.1
     done
     if ! nostro; then
-        echo "avvia.sh: il sito non parte (registro: ${TMPDIR:-/tmp}/u6-sito-$PORTA.log); si gioca lo stesso" >&2
+        echo "avvia.sh: il sito non parte (registro: $REGISTRO); si gioca lo stesso" >&2
         kill "$SERVER" 2>/dev/null
-        SERVER=
+        SERVER=''
     else
         echo "avvia.sh: sito acceso su $URL"
         trap '[ -n "$SERVER" ] && kill "$SERVER" 2>/dev/null' EXIT
@@ -49,12 +91,25 @@ if [ "${U6_BROWSER:-si}" != no ] && command -v xdg-open >/dev/null && nostro; th
     xdg-open "$URL" >/dev/null 2>&1 &
 fi
 
-"$QUI/gioca.sh" "$@"
+# gioca.sh in background, e i segnali glieli passa questo lanciatore: Ctrl+C (che bash non darebbe a un processo in
+# background), un kill di avvia.sh o il terminale chiuso diventano un SIGTERM a gioca.sh, che chiede a ScummVM di
+# uscire e aspetta, col cronista, che esca davvero. Dopo un kill o il terminale chiuso anche il sito si spegne
+GIOCA='' FERMA=''
+trap '[ -n "$GIOCA" ] && kill -TERM "$GIOCA" 2>/dev/null' INT
+trap 'FERMA=1; [ -n "$GIOCA" ] && kill -TERM "$GIOCA" 2>/dev/null' TERM HUP
+"$QUI/gioca.sh" "$@" &
+GIOCA=$!
+while kill -0 "$GIOCA" 2>/dev/null; do
+    wait "$GIOCA"
+done
+wait "$GIOCA"
 ESITO=$?
+GIOCA=''
+trap - INT TERM HUP
 
-if [ -n "$SERVER" ]; then
+if [ -n "$SERVER" ] && [ -z "$FERMA" ]; then
     echo "avvia.sh: il gioco e' chiuso; il sito resta acceso su $URL. Ctrl+C per spegnerlo."
-    trap 'echo; exit "$ESITO"' INT TERM
+    trap 'echo; exit "$ESITO"' INT TERM HUP
     wait "$SERVER"
 fi
 exit "$ESITO"

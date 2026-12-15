@@ -15,7 +15,7 @@ const RUNE_VIRTU = [
 
 testata('traguardi');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna">
     <h1>Traguardi</h1>
     <div class="sala">

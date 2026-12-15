@@ -1,11 +1,15 @@
-"""Collaudo F0: ogni script deve tornare identico al byte, anche passando dal listato."""
+"""Collaudo F0: ogni script deve tornare identico al byte, anche passando dal listato.
+
+  python3 tools/roundtrip.py [CARTELLA_DEL_GIOCO]   (di serie ul6/; esce con 1 se uno script non torna)
+"""
 import collections
+import os
 import sys
 
 import u6conv
 import u6lib
 
-ORIG = sys.argv[1] if len(sys.argv) > 1 else '../ul6'
+ORIG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ul6')
 
 
 def scripts():
@@ -34,3 +38,6 @@ if __name__ == '__main__':
     for f in fails[:20]:
         print('  ', f)
     print(dict(kinds))
+    if n == 0:
+        print('nessuno script letto da', ORIG)
+    sys.exit(1 if fails or n == 0 else 0)

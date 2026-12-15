@@ -9,7 +9,7 @@
 require __DIR__ . '/inc/comune.php';
 testata('incantesimi');
 ?>
-<div class="pagina">
+<div class="pagina" role="main">
   <div class="pagina-interna">
     <h1>Il ricettario degli incantesimi</h1>
     <p class="nota-grigia">Dal Compendio, con i nomi della versione italiana. Per lanciare un incantesimo servono il libro di magia,

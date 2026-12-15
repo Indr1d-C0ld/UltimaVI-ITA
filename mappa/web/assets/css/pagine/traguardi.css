@@ -265,3 +265,9 @@
   .filtri-traguardi, .celati { display: none; }
   .traguardo.ultimo .medaglia .pulsante { outline: 0; }
 }
+
+/* Onda 1, D13: la carta aperta da un indirizzo (#t=<id>, dal Diario), segnata come la voce scelta; D14: la data
+   di Britannia per esteso, nel carattere di lettura */
+.traguardo.evidenziato { outline: calc(2 * var(--px)) solid var(--fuoco); outline-offset: calc(2 * var(--px)); }
+.traguardo:focus { outline: calc(2 * var(--px)) solid var(--fuoco); outline-offset: calc(2 * var(--px)); }
+.quando { font: .875rem/1.25rem var(--f-lettura); }

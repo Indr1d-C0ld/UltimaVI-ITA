@@ -27,7 +27,7 @@ Senza variabile il motore non scrive nessun file e le opzioni non mostrano la vo
 **I segmenti.** Il motore tiene gli eventi in memoria e li scrive:
 
 - al più **un file al secondo**, e solo nei secondi in cui c'è almeno un evento;
-- con **scrittura atomica**: ScummVM scrive `NOME.tmp` e lo rinomina in `NOME` (`FSNode::createWriteStream(true)`, come `vivo.json`). **Il cronista legge solo i file `*.jsonl`** e ignora i `*.jsonl.tmp`;
+- con **scrittura atomica**: ScummVM scrive `NOME.tmp` e lo rinomina in `NOME`, come `vivo.json`. **Il cronista legge solo i file `*.jsonl`** e ignora i `*.jsonl.tmp`. Dall'onda 1 dell'audit (15/12/2026) la rinomina avviene **solo se la scrittura è riuscita per intero** (`write_whole_file()`, `N:misc/telemetry.cpp`): prima si usava `FSNode::createWriteStream(true)`, che rinomina nel distruttore anche dopo un errore, e con il disco pieno usciva un segmento con l'ultima riga a metà. Ora un segmento non scritto non esce, il suo `.tmp` si cancella e i suoi eventi contano in `persi` del segmento dopo (il progressivo del nome resta consumato: un buco nei progressivi dei file non è una perdita, la perdita la dice `persi`). Se il file non si può nemmeno creare (la cartella tolta o rinominata a partita in corso) il motore la ricrea, con la stessa cadenza di 30 secondi del primo tentativo;
 - con nome `SEG-<sessione>-<progressivo a 6 cifre>.jsonl`, per esempio `SEG-S20260930-161052-f991-000007.jsonl`. Il progressivo del segmento riparte da 1 a ogni sessione.
 
 Tre eccezioni al «uno al secondo»:
@@ -223,11 +223,17 @@ Il `danno` e l'`uccisione` prendono l'autore dall'argomento `attacker` di `actor
 
 I campi di prima non cambiano. Quelli nuovi (`N:misc/live_state.cpp`):
 
+*Onda 1 (15/12/2026): il motore guarda lo stato ogni secondo come prima, ma **non riscrive il file se è
+uguale all'ultimo scritto**, salvo un battito ogni 5 secondi (`LIVE_STATE_BEAT`), perché l'età del file
+dice ancora che il gioco è in corso (il sito: `attivo` sotto i 20 s; il cronista: la sessione finisce dopo
+120 s senza stato nuovo). Il file si scrive intero o non si scrive: con il disco pieno resta quello di
+prima (`write_whole_file()`).*
+
 | Campo | Che cosa |
 |---|---|
 | `combattimento` | 1 se la compagnia è in modo combattimento |
 | `solitario` | 1 in modalità solitaria |
-| `vento` | la direzione del vento con la codifica di OBJLIST 0x1bfa: 0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SO, 6 O, 7 NO, 255 calma. (`Weather::save_wind` dell'originale di ScummVM scambia E e S; il campo usa la codifica giusta) |
+| `vento` | la direzione del vento con la codifica di OBJLIST 0x1bfa: 0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SO, 6 O, 7 NO, 255 calma. (`Weather::save_wind` di Nuvie scambiava E e S; dall'onda 1 del 15/12/2026 è corretto, e il campo e il salvataggio usano la stessa codifica) |
 | `dialogo` | il PNG con cui si parla (`Converse::npc_num`), 0 se nessuno |
 | `passi_mezzo` | `{"piedi","cavallo","nave","scialuppa","zattera","mongolfiera"}`: passi del personaggio comandato dall'avvio del motore, per mezzo (dall'`obj_n` di chi si muove: 431 cavallo, 412, 414, 415, 423) |
 | `hic` | inciampi da ubriaco («Hic!») dall'avvio del motore |
@@ -280,6 +286,9 @@ Provato nel gioco (1° ottobre 2026, Xvfb `:70`, tutto in scratch `f55d/motore`;
 - `persi` nella testata conta gli eventi persi **dal segmento precedente della stessa sessione** (§2), poi il contatore riparte da 0: le perdite di una sessione sono la **somma** dei `persi` delle sue testate, non il massimo. Un segmento letto due volte (stessa `(s, n)` del primo evento) non va contato due volte.
 - **Gli eventi di un colpo d'arma che uccide sono consecutivi** (`n` di seguito), sempre in quest'ordine: [`karma` −5 `caduto`, se la vittima è della compagnia] → `danno` → `uccisione` (o `nave_perduta`) → `morte` → `attacco` (`colpito`); un colpo che non uccide dà `danno` → `attacco`, e il veleno che il colpo porta viene dopo l'`attacco`. Senza arma (incantesimi, trappole, caselle, veleno) manca solo l'`attacco`. Vale per tutti, l'Avatar compreso (fino alla revisione del 30/09 sera la sua `morte` veniva prima del `danno`). Per appaiarli con sicurezza: stessa `s`, `n` consecutivi, stesso `a`; la `morte` del motore ha anche gli stessi `da`, `das`, `arma`, `inc`, `causa` del contesto. La `resurrezione` dell'Avatar (`lord_british`) arriva dopo, al primo fotogramma in cui ha di nuovo PF.
 - Un evento senza un campo facoltativo vuol dire «non si sa», non zero.
+- **L'istante reale degli eventi** (onda 1 dell'audit del 15/12/2026, rilievo 6) è l'avvio stimato della sessione del motore più `ms`/1000; l'avvio è il minimo, sui segmenti, di mtime − `ms`/1000. Ma `ms` è monotono e **sta fermo mentre il PC è sospeso**, l'orologio no: una stima che supera l'avvio di più di `SALTO_OROLOGIO` (30 s) è un risveglio, e da quel segmento in poi vale la stima nuova (`registro.avvio_di()`; nella tabella `registri` resta il minimo). Così le battaglie a cavallo di una sospensione non si spezzano e gli eventi non finiscono nella sessione sbagliata.
+- **I numeri nei campi propri** oltre 2^53 in valore assoluto (e infiniti) diventano `null` quando l'evento si registra (`registro.numeri_sicuri()`): non stanno in un double, e PHP e JavaScript non li leggerebbero.
+- **I contatori dello stato** (`caricamenti`, `passi_mezzo`, `hic`, `secondi_combattimento`), che contano dall'avvio del motore: un cronista che riparte a gioco acceso (o dopo un giro scartato) riprende la base dall'ultimo stato che la cronaca ha della stessa `sessione` del motore (`Cronista.semina_motore()`), e non li risomma (rilievo 5). I campi di `vivo.json` di un tipo diverso da quello atteso si tolgono prima di leggere lo stato (`normalizza_stato()`, rilievo 23).
 
 ---
 

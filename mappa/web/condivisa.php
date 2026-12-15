@@ -21,10 +21,12 @@ const DB_APPUNTI = DIR_PRIVATA . '/appunti/appunti.sqlite';
 const DB_CRONACA = DIR_PRIVATA . '/cronaca.sqlite';
 const DIR_SCHERMATE = DIR_PRIVATA . '/schermate';
 
-header_remove('X-Powered-By');
+// l'Host ammesso e le intestazioni di sicurezza (inc/sicurezza.php); qui la CSP piu' stretta: la pagina ha solo
+// l'immagine (dal sito) e il suo stile in linea, nessuno script
+require_once __DIR__ . '/inc/sicurezza.php';
+u6_controlla_host();
+u6_intestazioni("default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'", 'no-referrer');
 header('X-Robots-Tag: noindex, nofollow, noarchive, noimageindex');
-header('Referrer-Policy: no-referrer');
-header('X-Content-Type-Options: nosniff');
 
 /** La risposta di ogni collegamento che non porta a niente: sempre la stessa. */
 function niente(): never
@@ -48,7 +50,7 @@ function sola_lettura(string $file): ?PDO
             PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY]);
         $pdo->exec('PRAGMA busy_timeout = 2000');
         return $pdo;
-    } catch (PDOException $e) {
+    } catch (Throwable $e) {     // anche Error: senza pdo_sqlite le costanti PDO::SQLITE_* non esistono
         return null;
     }
 }
@@ -91,7 +93,7 @@ try {
     $st = $cr?->prepare('SELECT file, larghezza, altezza, normalizzata, ritratto_personale FROM schermate WHERE id = ?');
     $st?->execute([(int)$c['schermata']]);
     $s = $st ? $st->fetch(PDO::FETCH_ASSOC) : false;
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     niente();
 }
 // la conferma che la schermata chiede (come serve_conferma() di api.php), se la condivisione non l'ha avuta: sospesa

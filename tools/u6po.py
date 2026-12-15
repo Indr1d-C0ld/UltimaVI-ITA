@@ -17,11 +17,18 @@ def _q(s):
 _UNQ = {'n': '\n', 't': '\t', '"': '"', '\\': '\\'}
 
 
+def _esc(m):
+    c = m.group(1)
+    if c not in _UNQ:
+        raise ValueError('sequenza \\%s non ammessa (solo \\n, \\t, \\" e \\\\)' % c)
+    return _UNQ[c]
+
+
 def _uq(s):
     s = s.strip()
-    if not (s.startswith('"') and s.endswith('"')):
+    if not (s.startswith('"') and s.endswith('"')) or len(s) < 2:
         raise ValueError('stringa .po non valida: %r' % s)
-    return re.sub(r'\\(.)', lambda m: _UNQ[m.group(1)], s[1:-1])
+    return re.sub(r'\\(.)', _esc, s[1:-1])
 
 
 def write(path, entries, header=''):
@@ -39,40 +46,62 @@ def write(path, entries, header=''):
 
 
 def read(path):
-    """Restituisce {(ctxt, msgid): Entry}, esclusa l'intestazione."""
+    """Restituisce {(ctxt, msgid): Entry}, esclusa l'intestazione.
+
+    Regge anche i .po scritti da altri programmi (Poedit, un editor di testo): voci senza riga vuota in mezzo,
+    fine riga CRLF, BOM. Una voce doppia (stesso contesto e stesso msgid) e' un errore."""
     out = {}
     cur = {}
     field = None
     comments, flags = [], []
+    where = {}
+    riga_msgid = 0
+    ln = 0
 
     def flush():
         nonlocal cur, comments, flags
         if 'msgid' in cur and cur['msgid']:
             e = Entry(cur.get('msgctxt', ''), cur['msgid'], cur.get('msgstr', ''), comments, flags)
-            out[(e.ctxt, e.msgid)] = e
+            key = (e.ctxt, e.msgid)
+            if key in out:
+                raise ValueError('voce doppia (gia\' alla riga %d): msgctxt %r, msgid %r'
+                                 % (where[key], e.ctxt, e.msgid[:60]))
+            out[key] = e
+            where[key] = riga_msgid
         cur, comments, flags = {}, [], []
 
-    with open(path, encoding='utf-8') as f:
+    with open(path, encoding='utf-8-sig') as f:
         for ln, line in enumerate(f, 1):
-            line = line.rstrip('\n')
+            line = line.rstrip('\r\n')
             try:
                 if not line.strip():
                     flush()
                     field = None
-                elif line.startswith('#.'):
-                    comments.append(line[2:].strip())
-                elif line.startswith('#,'):
-                    flags += [x.strip() for x in line[2:].split(',')]
                 elif line.startswith('#'):
-                    pass
+                    # un commento dopo una voce completa apre la voce dopo
+                    if 'msgstr' in cur:
+                        flush()
+                        field = None
+                    if line.startswith('#.'):
+                        comments.append(line[2:].strip())
+                    elif line.startswith('#,'):
+                        flags += [x.strip() for x in line[2:].split(',')]
                 elif line.startswith('"'):
+                    if field is None:
+                        raise ValueError('riga di continuazione senza msgid o msgstr prima')
                     cur[field] += _uq(line)
                 else:
                     field, _, rest = line.partition(' ')
-                    if field == 'msgid' and 'msgid' in cur:
+                    # msgctxt o msgid dopo una voce completa: e' la voce dopo, anche senza riga vuota in mezzo
+                    if field in ('msgctxt', 'msgid') and ('msgid' in cur or field in cur):
                         flush()
+                    if field == 'msgid':
+                        riga_msgid = ln
                     cur[field] = _uq(rest)
             except (ValueError, KeyError) as e:
                 raise ValueError('%s:%d: %s' % (path, ln, e))
-    flush()
+    try:
+        flush()
+    except ValueError as e:
+        raise ValueError('%s:%d: %s' % (path, ln, e))
     return out
