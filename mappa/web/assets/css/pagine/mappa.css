@@ -689,3 +689,38 @@ body.senza-stato .striscia-karma, body.senza-stato .sotto-compagnia { visibility
 @media (max-width: 1024px), (orientation: portrait) and (max-width: 1200px) {
   .primo-viaggio { left: calc(4 * var(--px)); width: calc(100vw - 8 * var(--px)); }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Onda 2, «Mappa viva» (app.js): il velo della notte, i traguardi appuntati, «Chi è vicino»
+   --------------------------------------------------------------------------------------------------------------- */
+/* il velo della notte: un retino nero 00 nel piano 'notte' (sopra le tessere, sotto segni e personaggi), fermo sullo
+   schermo, un pixel di gioco su quattro all'alba e al tramonto (data-buio 1) e a scacchi col buio (2), come la
+   velatura del calore; appare e svanisce in un secondo e mezzo (senza movimento, di colpo: base.css) */
+.velo-notte { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--c00); opacity: 0;
+  transition: opacity 1.5s linear; }
+.velo-notte.acceso { opacity: 1; }
+.velo-notte[data-buio="1"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat; }
+.velo-notte[data-buio="2"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat; }
+@media print { .velo-notte { display: none; } }
+
+/* i traguardi appuntati: l'ankh su un cartellino d'oro 36 (gli eventi della via sono su pergamena 31) */
+.segno-traguardo { background: var(--c36); }
+.leaflet-popup-content h3 .sigillo-ankh { vertical-align: middle; }
+
+/* «Chi è vicino»: una riga per persona, la figura, il nome e sotto che cosa fa e dove; «scheda» accanto */
+.lista-vicini { margin: calc(3 * var(--px)) 0; padding: 0; list-style: none; }
+.lista-vicini li { display: flex; align-items: center; gap: calc(3 * var(--px)); margin: calc(2 * var(--px)) 0; }
+.lista-vicini .vicino { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: calc(4 * var(--px));
+  align-items: center; padding: var(--px) calc(2 * var(--px)); text-align: left; background: none; border: 0; box-shadow: none;
+  border-image: none; text-shadow: none; color: inherit; font: inherit; cursor: inherit; }
+.lista-vicini .vicino > .tessera, .lista-vicini .vicino > .figura-ridotta { grid-row: span 2; }
+.lista-vicini .vicino:hover .nome-vicino, .lista-vicini .vicino:focus-visible .nome-vicino { color: var(--parola-chiave); }
+/* e' un come-link (base.css): sottolineato e del colore delle parole chiave solo il nome */
+.lista-vicini .vicino { text-decoration: none; color: inherit; }
+.nome-vicino { overflow-wrap: anywhere; color: var(--parola-chiave); text-decoration: underline; }
+.dove-vicino { color: var(--spento); font-size: .9375rem; text-decoration: none; }
+.scheda-vicino { flex: none; }

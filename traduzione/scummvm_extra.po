@@ -2497,3 +2497,67 @@ msgstr "\nnon riuscito!\n\n"
 msgctxt "gui"
 msgid "Karma bar:"
 msgstr "Barra del karma:"
+
+#. onda 2, Carta di Britannia (gui/widgets/world_map.cpp): sotto la carta, al posto dei gradi, quando il
+#. mirino sta su una pietra lunare segnata; %s è la virtù con la preposizione (msgctxt "motore/moonstone",
+#. «Pietra dell'Onestà»). Dove non sta nella larghezza della carta si scrive la virtù sola (sotto)
+msgctxt "motore"
+msgid "Moonstone %s"
+msgstr "Pietra %s"
+
+#. onda 2, Carta di Britannia: la virtù della pietra lunare sola, quando «Pietra della Spiritualità» non
+#. sta sotto la carta (lo stile originale: 20 caratteri)
+msgctxt "motore/virtue"
+msgid "Honesty"
+msgstr "Onestà"
+
+msgctxt "motore/virtue"
+msgid "Compassion"
+msgstr "Compassione"
+
+msgctxt "motore/virtue"
+msgid "Valor"
+msgstr "Valore"
+
+msgctxt "motore/virtue"
+msgid "Justice"
+msgstr "Giustizia"
+
+msgctxt "motore/virtue"
+msgid "Sacrifice"
+msgstr "Sacrificio"
+
+msgctxt "motore/virtue"
+msgid "Honor"
+msgstr "Onore"
+
+msgctxt "motore/virtue"
+msgid "Spirituality"
+msgstr "Spiritualità"
+
+msgctxt "motore/virtue"
+msgid "Humility"
+msgstr "Umiltà"
+
+#. onda 2, diario del tasto J (misc/journal.cpp): in fondo, l'ultimo canto del bardo al bivacco; un titolo
+#. come quelli del cronista («CRONACA», «MISSIONI APERTE»), al più 17 caratteri
+msgctxt "motore"
+msgid "LAST SONG"
+msgstr "ULTIMO CANTO"
+
+#. onda 2, diario del tasto J: chi ha cantato l'ultimo canto, sopra i versi (il nome ha al più 6 lettere)
+msgctxt "motore"
+msgid "%s sang:"
+msgstr "%s cantò:"
+
+#. onda 2, dispensa sicura (core/timed_event.cpp, TimedRest::eat): al bivacco, il cibo preso dallo zaino di
+#. un altro della compagnia («Dupre mangia una porzione di carne dallo zaino di Iolo.»)
+msgctxt "motore"
+msgid "%s eats %s from the pack of %s.\n"
+msgstr "%s mangia %s dallo zaino di %s.\n"
+
+#. onda 2, barra del karma (gui/widgets/karma_bar.cpp, KarmaBar::tell_tier): un clic sulla barra, o sul
+#. ritratto dell'Avatar nella sua vista, dice la fascia (%s: «Viandante onesto»), come gli annunci di sopra
+msgctxt "motore"
+msgid "Thy karma: %s.\n"
+msgstr "Il vostro karma: %s.\n"

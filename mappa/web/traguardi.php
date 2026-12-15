@@ -36,6 +36,12 @@ testata('traguardi');
       </div>
     </div>
 
+    <!-- onda 2: «Quasi fatti», i traguardi da sbloccare piu' vicini alla soglia (traguardi.js, quasiFatti) -->
+    <section id="quasi-fatti" class="quasi-fatti" aria-labelledby="titolo-quasi" hidden>
+      <h2 id="titolo-quasi">Quasi fatti</h2>
+      <ol id="lista-quasi" class="lista-quasi"></ol>
+    </section>
+
     <!-- filtri e medaglie: le loro colonne si contano sulla larghezza di questo contenitore (traguardi.css) -->
     <div class="elenco-traguardi">
       <h2 class="nascosto">Elenco dei traguardi</h2>
@@ -48,6 +54,11 @@ testata('traguardi');
             <button type="button" data-stato="si" aria-pressed="false">Sbloccati</button>
             <button type="button" data-stato="no" aria-pressed="false">Da sbloccare</button>
           </div>
+          <!-- onda 2: la ricerca nel titolo e nella descrizione che si vedono (non in quelle coperte dallo spoiler) -->
+          <p class="cerca-traguardi"><label for="cerca-traguardi">Cerca</label>
+            <input id="cerca-traguardi" type="search" autocomplete="off" spellcheck="false" placeholder="titolo o descrizione"
+              aria-describedby="conta-ricerca"></p>
+          <p id="conta-ricerca" class="nota-grigia conta-ricerca" role="status"></p>
         </div>
         <!-- il livello di spoiler globale (D19, scelto nelle Preferenze) al posto dell'interruttore «Rivela i segreti»:
              traguardi.js scrive che cosa nasconde; il pulsante resta lo stesso (chiuse le Preferenze, il fuoco torna li') -->

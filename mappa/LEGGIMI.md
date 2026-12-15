@@ -20,6 +20,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 | `strumenti/genera_manuale.py` | manuale d'uso, Compendio, bestiario e ricettario, dalle traduzioni in `manuale/` |
 | `strumenti/genera_album.py` | album dei personaggi (`dati/album.json`) dai dialoghi tradotti |
 | `strumenti/genera_botteghe.py` | il listino delle botteghe (`dati/botteghe.json`, F6.6): esegue con `../tools/u6interp.py` i listati che muovono oro e applica le correzioni a mano di `manuale/botteghe_correzioni.json`, ognuna con la sua fonte; `--controlla` dopo ogni build che tocca un dialogo. Uso e formato del file nel suo docstring |
+| `strumenti/genera_biblioteca.py` | i dati fissi della Biblioteca dell'Avatar (`dati/biblioteca.json`, onda 2): i 128 testi con tipo, titolo e luogo, i mantra, le sillabe dei principi, le parole gargoyle e le canzoni con la frase che le riconosce nelle conversazioni; controlla che ogni frase stia nel copione italiano del suo personaggio (`--controlla` dopo ogni ritocco di `traduzione/dialoghi.po`). Le prove (dati e `api.php?azione=biblioteca` su un sito usa e getta, porte 8582-8589) sono in `strumenti/prova_biblioteca.py` |
 | `strumenti/estrai_grafica.py` | grafica del gioco per il sito (`assets/u6/`): cornice, rotolo, cartigli, icone, cursori, ritratti, scene con la loro tavolozza |
 | `strumenti/genera_font.py`, `genera_lettura.py` | i font di gioco (Pergamena, Narrativa, Rune) e il carattere di lettura (URW Bookman ridotto) |
 | `studio/` | progetti della fase 5 (`PROGETTO_F5.md`) e della fase 6 (`PROGETTO_F6.md`, decisioni prese l'8/10/2026), studi, critiche, prototipo; in `studio/_lavoro/f6/` le ricerche della F6, e in `prove/` gli script, i salvataggi e le schermate delle prove (appunti di lavoro locali: `studio/_lavoro/` non è nel repository) |
@@ -35,6 +36,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 | `ritratti.py` | ritratti sostitutivi: `applica` (valida i caricati e riscrive PORTRAIT.A/B/Z di `build/ul6` dagli originali di `ul6/`), `ripristina`, `valida`; tiene lo storico |
 | `salvataggi.py` | indice dei salvataggi di ScummVM (`salvataggi.py indicizza`, sola lettura), `privato/salvataggi/indice.json`; sotto terra il luogo è il sotterraneo (F6.3, classe `Sotterranei`): l'ingresso di `dati/ingressi.json` da cui si arriva a piedi con meno passi, per esempio «Fogne di Britain» |
 | `strumenti/controlla_traguardi.py` | controlla `web/dati/traguardi_nuovi.json` (255 traguardi: i 246 della F5.2 e i 9 delle botteghe della F6.6, `studio/traguardi_verificati.md` §7.1) e `ingressi.json` |
+| `strumenti/controlla_virtu.py` | onda 2: controlla `web/dati/virtu.json` e `web/dati/epiloghi.json` (missioni, passi, traguardi e reazioni che esistono, condizioni, segnaposto, le battute citate parola per parola da `dialoghi.po` alla riga della fonte, il «voi») e prova l'azione `epilogo` di `api.php` con `servi.sh` su un sito usa e getta (`--senza-server` per saltarla) |
 | `strumenti/banco_cronista.py` | banco di prova del cronista: il cronista vero su siti usa e getta (cartelle temporanee) con stati, segmenti del registro e richieste finti, e i dati del sito (catalogo, indizi, reazioni, traguardi, ingressi, album) riscontrati coi listati; gruppi `storiche`, da `F6.1` a `F6.7` (con `F6.3b`), `F6.9`, `F6.10`, `F6.11`, `audit` e `onda1` (le correzioni dell'audit del 15/12/2026: lanciatori, battito, contatori, sospensione, passi esclusi...) |
 | `pubblica.sh` | copia `web/` nella cartella del sito (`U6_SITO`, di serie `sito/` nel progetto) senza toccare `privato/` |
 
@@ -138,6 +140,16 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   missioni aperte con l'indizio di livello 1 secondo lo spoiler scelto nel sito; righe di 17 caratteri, ISO-8859-1,
   640; formato in §9 di `studio/TELEMETRIA.md`), e ScummVM lo mostra col tasto J nella pergamena dei messaggi, come i
   libri (comodità `diario_gioco`, spenta nella purista).
+- **Il diario che ricorda** (onda 2 dell'audit del 15/12/2026; `diario_extra.py`, `web/assets/diario_extra.js`,
+  `web/inc/api_diario.php`): ogni giorno di gioco il cronista compone una **voce di taverna** (memoria `voci`, una per
+  livello di spoiler) da una parola evidenziata e mai chiesta, da un filo aperto, con «Prudente» anche dall'indizio
+  vago e con «Tutto» da una missione non cominciata; il diario in gioco la mostra in cima, con i **quasi fatti** (i
+  traguardi a soglia più vicini) e, nelle missioni aperte, i giorni di gioco da cui sono **ferme** e le parole mai
+  chieste alla persona del passo dopo, quando lo spoiler la lascia nominare. Il Diario del sito ha le stesse tre cose
+  in cima, la cronaca **in capitoli** (per sessione o per giorno di Britannia: titolo dalla riga più importante,
+  resoconto e strofa del bardo) e i passi chiusi da **un'altra strada** barrati col loro ricordo (`escluso_se` ed
+  `escluso_testo` del catalogo: 41 passi, fra scorciatoie e occasioni perdute come Michael ucciso prima del
+  confronto).
 - **Il canto al bivacco** (F6.7, 14/10/2026; D29, D30): il cronista compone una strofa sulle ultime imprese della
   partita (al più due, scelte per importanza, mai ripetute, mai le sconfitte né ciò che la Cronaca non racconta) e la
   scrive in `privato/canto_bivacco.txt` (righe di 17 caratteri, ISO-8859-1, 640; formato in §10 di
@@ -187,6 +199,14 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   rispegne a 30). Ora `web/dati/reazioni.json` ha 33 reazioni in 32 voci, gli Annali dicono «Voci su di te» su 32,
   e nel catalogo c'è il quarto traguardo, «Skara Brae ricorda Quenton» (124 traguardi). Il cronista non cambia per
   le reazioni: legge `reazioni.json`.
+- **Le reazioni della seconda metà** (lotto R4, onda 2 dell'audit del 15/12/2026): quindici battute, una volta sola,
+  con lo stesso meccanismo. Della profezia letta da Mariah (il suo bit 6) parlano Lord British, Nystul, Geoffrey,
+  Iolo, Shamino e Dupre; Lord British benedice la sacra missione (variabile 26); Iolo, Dupre e Shamino commentano la
+  meditazione al santuario della loro virtù (Compassione, Onore, Spiritualità: il bit 0 dell'altare, che si azzera
+  all'ottavo santuario) e Iolo le tre statue delle catacombe; Mariah sa che avete trovato Sin'Vraal; Valkadesh vede
+  suo figlio Beh Lem nella compagnia; il Fabbricante di lenti giudica la Lente di Britannia; Gertan riconosce una
+  pietra lunare. Due listati nuovi in `mod/converse` (`B070_Valkadesh`, `B071_Lensmaker`). Ora `reazioni.json` ha
+  48 reazioni in 47 voci; le R4 non hanno traguardi. Le scrive `studio/_lavoro/onda2/dati_r4.py` (`--scrivi`).
 - **La partita appena creata** (F6.3): la prima sessione di una partita nuova si apre con «Comincia il viaggio
   (motore).», le altre con «Riprendi il viaggio (motore).». La partita è nuova quando lo stato ha
   `"nuova":1`. Il cronista
@@ -256,6 +276,29 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   «Il mercato di Britain» e «La flotta di Britannia».
 - **Barra del Karma** in ScummVM: `gui/widgets/karma_bar.cpp`, cinque fasce, annuncio in
   pergamena al cambio di fascia (mai durante un dialogo).
+- **Il cammino delle virtù e l'epilogo** (onda 2 dell'audit del 15/12/2026): la sezione «Virtù» (`web/virtu.php`,
+  `assets/virtu.js`, `assets/css/pagine/virtu.css`) disegna due cerchi come il Libro dei Cerchi dei gargoyle: Verità,
+  Amore e Coraggio con le otto virtù di Britannia, e Controllo, Passione e Diligenza con le otto dei gargoyle; ogni parte
+  si accende quanto la sua virtù è compiuta, con le missioni, i passi, le rune, i santuari, i mantra, i traguardi, le
+  «ombre» e il karma che `web/dati/virtu.json` le assegna (il karma dal cubo, metrica `karma`, per causa e per
+  personaggio). Sotto, l'epilogo «Che ne è stato di Britannia»: una scheda per ogni filo della storia (Matt e Ariana, le
+  rune restituite, Lazeena e Artegal, Quenton, Sin'Vraal e de Hugh, Homer, Elad, Karina, Beh Lem, l'artigiano, i
+  gargoyle caduti, il karma, i compagni caduti…), con le varianti di `web/dati/epiloghi.json` (condizione → testo, e una
+  battuta del gioco citata da `dialoghi.po`). Le valuta `web/inc/api_epilogo.php` (azione `epilogo` di `api.php`) su ciò
+  che il cronista già scrive: flag dei dialoghi dell'ultimo stato, passi (anche «esclusi»), traguardi, oggetti, compagni,
+  caduti (le righe «… cade in battaglia.» e la memoria `caduti`), il karma della serie alla riga del finale, i gargoyle
+  abbattuti dalla compagnia (cubo `uccisioni` 362-363, `png_uccisi`). I testi partono dal server solo a finale visto, o
+  in anteprima chiesta con lo spoiler «Tutto»; l'epilogo entra anche nella «Cronaca dell'Avatar» stampabile
+  (`assets/epilogo.js`, `assets/css/epilogo.css`). Il cronista non cambia. Controllo: `strumenti/controlla_virtu.py`.
+- **Mappa viva** (onda 2 dell'audit del 15/12/2026): sulla Mappa il comando «Vicini» (tessera «Parla») apre «Chi è
+  vicino»: le persone che, secondo le agende di `dati/personaggi.json` all'ora del gioco, stanno a meno di 32 passi
+  dalla compagnia, con lo spoiler solo quelle già incontrate (le altre contate). In «Mostra» il velo della notte (un
+  retino nero secondo la luce di `map_window.cpp`: giorno 6-18, alba e tramonto alle 5 e alle 19, notte ed eclissi;
+  niente sottoterra), la via dell'ultima sessione e i traguardi sbloccati appuntati dove li si è presi, accesi di
+  serie. Nella pagina Traguardi «Quasi fatti» in cima e il campo «Cerca» (`#q=`); negli Annali la nemesi e i danni
+  subiti di ogni membro, e sulla curva dell'oro i segni dell'oro passato di mano nei dialoghi (azione `oro_eventi`,
+  `web/inc/api_mappa.php`). Il resoconto di sessione nomina il compagno della sessione (`aggregati.Resoconto`, campo
+  `compagno`; prova `compagno_della_sessione` del banco).
 
 ## Rigenerare
 
@@ -270,6 +313,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
     python3 cronista.py --scrivi-generali web/dati/traguardi_generali.json   # se cambiano i traguardi generali
     python3 strumenti/controlla_traguardi.py    # dopo ogni ritocco di web/dati/traguardi_nuovi.json
     python3 strumenti/genera_botteghe.py --controlla   # dopo ogni build che tocca un dialogo: esce con 0 se il listino torna
+    python3 strumenti/genera_biblioteca.py             # dopo genera_dati.py o un ritocco dei dialoghi; --controlla per la sola verifica
     python3 strumenti/genera_botteghe.py               # riscrive web/dati/botteghe.json
     ./pubblica.sh
 

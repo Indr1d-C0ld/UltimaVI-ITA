@@ -125,6 +125,19 @@ L901:
     SETF d3:235 EVAL d3:2 EVAL
     JUMP L900
     ENDIF
+; Onda 2 dell'audit del 15/12/2026 (lotto R4, la seconda meta' del gioco): bit 4 R34, la profezia letta da Mariah
+;   (bit 6 di Mariah, mod/converse/A033_Mariah.u6s, L004); bit 6 R40, la sacra missione cominciata (variabile 26,
+;   src/converse/B101_Singularity.u6s:13, 123-124). Una volta sola, prima delle reazioni al karma.
+    IF d3:33 d3:6 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"Mariah hath written to me of the book thou didst bring her. So the gargoyles name thee their False Prophet, and would have thy life to save their world.\"*\n\n\"I know thee, and I know there is no evil in thee. Yet I wonder what wrong they believe was done them.\"*\n\n"
+    SETF d3:235 EVAL d3:4 EVAL
+    JUMP L900
+    ENDIF
+    IF 26 VAR d3:0 NE d3:235 d3:6 FLAG d3:0 EQ LAND EVAL
+    TEXT "He studies your face for a long moment.*\n\n\"I have seen that look but once before: on the day thou didst set out for the Abyss, to seek the Codex. Go with my blessing, wherever thy quest may lead.\"*\n\n"
+    SETF d3:235 EVAL d3:6 EVAL
+    JUMP L900
+    ENDIF
     IF 20 VAR d3:40 LT d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
     TEXT "\"Troubling tales of thy deeds have reached this court. The people look to the Avatar: give them no cause to doubt.\"*\n\n"
     SETF d3:235 EVAL d3:3 EVAL

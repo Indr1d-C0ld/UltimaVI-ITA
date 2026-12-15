@@ -36,7 +36,9 @@
   };
   var ACCESI_DI_SERIE = { luoghi: true, personaggi: true, botteghe: false, trama: true, leggibili: true, tesori: false,
     armi: false, magia: false, luoghi_ogg: true, cibo: false, uova: false, altro: false, note: true, disegni: true,
-    calore: false, via: false, esplorata: false };   // gli ultimi tre sono gli strati dalla cronaca (F5.2, F5.4)
+    calore: false, via: true, esplorata: false, traguardi: true, notte: true };
+  // calore, via, esplorata e traguardi sono gli strati dalla cronaca (F5.2, F5.4, onda 2); notte il velo della notte.
+  // Onda 2: la via dell'ultima sessione e i traguardi appuntati sono accesi di serie, e cosi' il velo della notte
   var ZOOM_INSEGNE = 4;   // le botteghe (F6.6): fino allo zoom 3 un pallino, da qui l'insegna
   var CONTORNO = '#000000';   // 00, il contorno della via e degli sprite
   var ORO = '#ffcb14';        // 36, l'anello dell'Avatar dal vivo
@@ -261,9 +263,11 @@
       menoMovimento.addEventListener('change', function () { mappa.options.inertia = !menoMovimento.matches; });
     }
   }());
-  // i piani: calore 350, oggetti 370, personaggi 380, mappa esplorata 385 (il velo, assets/esplorata.js), via 390,
+  // i piani: notte 300, calore 350, oggetti 370, personaggi 380, mappa esplorata 385 (il velo, assets/esplorata.js), via 390,
   // disegni 400 (overlayPane), segnaposto 600 (luoghi col loro nome, note, segni della via; l'Avatar e i compagni dal
   // vivo hanno uno scarto che li mette sopra le scritte dei luoghi), suggerimenti 650
+  mappa.createPane('notte').style.zIndex = 300;   // il velo della notte (onda 2): sopra le tessere, sotto tutto il resto
+  mappa.getPane('notte').style.pointerEvents = 'none';
   mappa.createPane('calore').style.zIndex = 350;
   mappa.createPane('oggetti').style.zIndex = 370;
   mappa.createPane('png').style.zIndex = 380;
@@ -275,6 +279,12 @@
   var perNumero = {}, luoghiEn = {};   // personaggi per numero d'attore (il campo n della compagnia, rif del diario), luoghi per nome inglese
   var stratoLuoghi = L.layerGroup();
   var accesi = L.extend({}, ACCESI_DI_SERIE, leggi('accesi', {}));
+  // onda 2: prima la via era spenta di serie, e 'accesi' si salva intero a ogni interruttore (anche con via: false mai
+  // scelto a mano). Chi aveva gia' degli strati salvati la trova accesa una volta: poi vale di nuovo la sua scelta
+  if (!leggi('via.diserie', false)) {
+    if (!accesi.via) { accesi.via = true; scrivi('accesi', accesi); }
+    scrivi('via.diserie', true);
+  }
   var note = [], stratoNote = L.layerGroup().addTo(mappa);
 
   function lato(lv) { return lv === 0 ? 1024 : 256; }
@@ -307,6 +317,8 @@
     caricaCalore();   // il calore si chiede livello per livello; la via e' gia' tutta qui, si ridisegna
     disegnaVia();
     velo('livello', lv);
+    disegnaNotte();
+    disegnaTraguardi();
     cieloScelto();
     caricaOggetti(lv);
   }
@@ -466,6 +478,61 @@
     testoOra();
     var f = firmaOra();
     if (f !== oraDisegnata) { oraDisegnata = f; rifaiPng(); rifaiBotteghe(); cieloScelto(); rifaiRicerca(); }
+    disegnaNotte();   // onda 2: anche i minuti dell'alba e del tramonto
+  }
+
+  // --- il velo della notte (onda 2) ---------------------------------------------------------------------------------
+  // La luce della carta del gioco (map_window.cpp, MapWindow::updateLighting): piena di giorno (dalle 6 alle 18), il
+  // buio di notte (dalle 20 alle 4) e durante l'eclissi, e un passaggio di un'ora all'alba (le 5) e al tramonto (le
+  // 19). Sottoterra (i livelli 1-4) non c'e' giorno ne' notte, e il velo non c'e'; la Terra dei Gargoyle ha il cielo
+  // della superficie. Sulla carta e' un retino nero 00 sopra le tessere e sotto tutto il resto (luoghi, personaggi,
+  // segni e note restano chiari): un pixel di gioco su quattro nella parte piu' chiara del passaggio, uno su due (a
+  // scacchi) col buio. Un retino e non una trasparenza, come la velatura del calore: i colori restano quelli della
+  // tavolozza. L'ora e' quella della carta (oraCorrente: con «Dal vivo» l'ora del gioco, coi minuti e l'eclissi dello
+  // stato; se no quella del cursore «Ora»). Si spegne in «Mostra»; il velo appare e svanisce dissolvendosi, salvo con
+  // meno movimento (prefers-reduced-motion, mappa.css), quando cambia di colpo. Il retino sta fermo sullo schermo:
+  // l'elemento copre la vista e segue la carta (posaNotte)
+  var notte = { el: null, buio: -1, testo: null };
+  function luceDellOra() {
+    var h = oraCorrente(), m = 0, eclissi = false;
+    if (seguoGioco()) {
+      var o = /^(\d+):(\d+)/.exec(stato && stato.ora || '');
+      if (o) m = Math.min(59, +o[2]);
+      eclissi = !!(stato && stato.timer && +stato.timer[15] > 0);
+    }
+    var a = eclissi ? 0 : h === 19 ? 255 - 255 * m / 59 : h === 5 ? 255 * m / 59 : h > 5 && h < 19 ? 255 : 0;
+    return { h: h, m: m, a: a, eclissi: eclissi, gioco: seguoGioco() };
+  }
+  function testoLuce(l) {
+    var hh = String(l.h).padStart(2, '0') + ':' + String(l.m).padStart(2, '0');
+    var che = l.eclissi ? 'eclissi, il sole è oscurato' : l.h === 5 ? 'l\'alba' : l.h === 19 ? 'il tramonto' : l.a >= 255 ? 'giorno' : 'notte';
+    return (l.gioco ? 'Nel gioco sono le ' : 'All\'ora della carta, le ') + hh + ': ' + che + '.';
+  }
+  function posaNotte() {
+    if (!notte.el) return;
+    var d = mappa.getSize();
+    L.DomUtil.setPosition(notte.el, mappa.containerPointToLayerPoint([0, 0]));
+    notte.el.style.width = d.x + 'px';
+    notte.el.style.height = d.y + 'px';
+  }
+  function disegnaNotte() {
+    var sotto = livello >= 1 && livello <= 4, l = luceDellOra();
+    var buio = !accesi.notte || sotto ? 0 : l.a >= 192 ? 0 : l.a >= 64 ? 1 : 2;
+    if (!notte.el) {
+      notte.el = L.DomUtil.create('div', 'velo-notte', mappa.getPane('notte'));
+      notte.el.setAttribute('aria-hidden', 'true');
+      mappa.on('move zoomend viewreset resize', posaNotte);
+      posaNotte();
+    }
+    if (buio !== notte.buio) {
+      notte.buio = buio;
+      // spento, il retino di prima resta mentre svanisce
+      if (buio) notte.el.setAttribute('data-buio', String(buio));
+      notte.el.classList.toggle('acceso', buio > 0);
+    }
+    var t = sotto ? 'Sottoterra non c\'è né giorno né notte: il velo non c\'è.' : testoLuce(l) +
+      (accesi.notte ? '' : ' Il velo è spento.');
+    if (t !== notte.testo && el('nota-notte')) { notte.testo = t; el('nota-notte').textContent = t; }
   }
 
   // la casella e' sotto il velo della mappa esplorata (proposta 4): li' non si disegnano luoghi, personaggi e oggetti
@@ -513,16 +580,21 @@
       bott.promessa = json('botteghe').then(function (d) { bott.dati = d && Array.isArray(d.botteghe) ? d : { botteghe: [] }; },
         function () { bott.dati = { botteghe: [] }; });
     }
+    return Promise.all([bott.promessa, leggiConosciuti(), U6.spoilerPronto()]);
+  }
+  // chi si e' incontrato e i passi della partita (api.php?azione=personaggi), al piu' una volta al minuto: per le
+  // botteghe e per «Chi e' vicino» (onda 2)
+  function leggiConosciuti() {
     if (Date.now() - bott.letta > 60000) {
       bott.letta = Date.now();
       bott.partita = api('personaggi').then(function (r) {
         var prima = bott.ctx;
         bott.ctx = U6.Botteghe.contesto(r && !r.errore && Array.isArray(r.partite) ? r : null);
-        if (prima.partita !== bott.ctx.partita || JSON.stringify(r && r.conosciuti) !== bott.conosciuti) bott.firma = '';
+        if (prima.partita !== bott.ctx.partita || JSON.stringify(r && r.conosciuti) !== bott.conosciuti) { bott.firma = ''; vicini.firma = ''; }
         bott.conosciuti = JSON.stringify(r && r.conosciuti);
       }, function () { /* resta la partita di prima */ });
     }
-    return Promise.all([bott.promessa, bott.partita, U6.spoilerPronto()]);
+    return bott.partita;
   }
   function livelloSpoiler() { var v = +U6.spoiler(); return v === 0 || v === 2 ? v : 1; }
   function trovaPersonaggio(n) { return perNumero[n]; }
@@ -624,6 +696,101 @@
         .addTo(stratoBotteghe);
     });
   }
+
+  // --- «Chi è vicino» (onda 2) ---------------------------------------------------------------------------------------
+  // Le persone che, secondo le loro agende (dati/personaggi.json, U6.Agenda) all'ora del gioco, stanno vicino alla
+  // compagnia: sullo stesso livello e a non piu' di VICINO passi (in diagonale come in dritto, circa tre schermate del
+  // gioco, come «Adesso» del Diario) dall'ultima posizione nota dell'Avatar. Solo chi ha un nome e non e' nella
+  // compagnia; con lo spoiler «Nessuno» e «Prudente» solo chi si e' gia' incontrato (come la pagina Personaggi: chi non
+  // si conosce e' «???»), e degli altri si dice soltanto quanti sono. Dalla persona piu' vicina; la riga porta alla
+  // persona sulla carta, «scheda» al suo album. Il rotolo si rifa' solo quando cambia qualcosa (la posizione, l'ora,
+  // lo spoiler, chi si conosce), cosi' il fuoco resta; il titolo del comando dice quanti sono anche a rotolo chiuso.
+  // Le agende dicono dove una persona dovrebbe stare: il rotolo lo dice ("secondo le agende")
+  var VICINO = 32, PIU_VICINI = 12;
+  var DIREZIONI = ['est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest', 'nord', 'nord-est'];
+  var vicini = { firma: '', titolo: '', lista: [] };
+  // la direzione sulla carta (y cresce verso sud), a otto punte
+  function direzione(dx, dy) {
+    if (!dx && !dy) return '';
+    return DIREZIONI[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
+  }
+  function calcolaVicini() {
+    if (!stato || stato.x == null || stato.z == null) return null;
+    var q = U6.Agenda.quando(stato, {}), l = livelloSpoiler(), av = { x: +stato.x, y: +stato.y, z: +stato.z }, inCompagnia = { 1: true };
+    (stato.compagnia || []).forEach(function (c) { if (c && c.n != null) inCompagnia[c.n] = true; });
+    var noti = [], ignoti = 0;
+    dati.personaggi.forEach(function (p) {
+      if (!p || !p.nome || inCompagnia[p.id]) return;
+      var pos = U6.Agenda.dove(p, q);
+      if (pos.x == null || pos.z !== av.z) return;
+      var dx = pos.x - av.x, dy = pos.y - av.y, passi = Math.max(Math.abs(dx), Math.abs(dy));
+      if (passi > VICINO) return;
+      if (l < 2 && !bott.ctx.noto(p.id)) { ignoti++; return; }
+      noti.push({ p: p, pos: pos, passi: passi, dir: direzione(dx, dy), lavoro: pos.voce ? LAVORI[pos.voce[2]] || null : null });
+    });
+    noti.sort(function (a, b) { return a.passi - b.passi || (a.p.nome < b.p.nome ? -1 : 1); });
+    return { q: q, av: av, noti: noti, ignoti: ignoti, l: l };
+  }
+  function distanzaVicino(v) {
+    if (!v.passi) return 'proprio qui';
+    return (v.passi === 1 ? 'un passo' : v.passi + ' passi') + ' a ' + v.dir;
+  }
+  function disegnaVicini(forza) {
+    var r = calcolaVicini(), b = el('apri-vicini'), n = r ? r.noti.length : 0;
+    var titolo = 'Vicini: ' + (!r ? 'nessuna posizione nota della compagnia' : n ? (n === 1 ? 'una persona' : n + ' persone') +
+      (r.l < 2 ? ' di vostra conoscenza' : '') + ' qui vicino, secondo le agende' : 'nessuno qui vicino, secondo le agende');
+    if (titolo !== vicini.titolo) { vicini.titolo = titolo; b.title = titolo; }
+    if (el('pannello-vicini').hidden) { vicini.firma = ''; return; }
+    var firma = !r ? 'nessuno' : JSON.stringify([r.av, r.q.ora, r.q.settimana, r.l, r.ignoti, attivo, stato.ora,
+      r.noti.map(function (v) { return [v.p.id, v.passi, v.dir, v.lavoro]; })]);
+    if (firma === vicini.firma && !forza) return;
+    vicini.firma = firma;
+    vicini.lista = r ? r.noti : [];
+    var c = el('vicini-contenuto'), fuoco = c.contains(document.activeElement) ? document.activeElement.getAttribute('data-vicino') : null, h;
+    if (!r) {
+      h = '<p class="nota-grigia">Non si sa ancora dov\'è la compagnia: avviate il gioco con gioca.sh, e qui compariranno le persone che le stanno vicino.</p>';
+    } else {
+      var o = /^(\d+):(\d+)/.exec(stato.ora || ''), hh = o ? o[1].padStart(2, '0') + ':' + o[2] : null;
+      h = '<p class="nota-grigia">' + (hh ? (attivo ? 'Alle ' + hh + ' in Britannia' : 'All\'ultima ora nota del gioco, le ' + hh) : 'A un\'ora che non si sa') +
+        ', a meno di ' + VICINO + ' passi dalla compagnia, secondo le loro agende:</p>';
+      if (n) {
+        h += '<ul class="lista-vicini">' + r.noti.slice(0, PIU_VICINI).map(function (v, i) {
+          var cosa = [v.lavoro, distanzaVicino(v)].filter(Boolean).join(' · ');
+          return '<li><button type="button" class="vicino come-link" data-vicino="' + i + '" title="' + esc(v.p.nome + ' sulla carta') + '">' +
+            htmlFigura(figuraPng(v.p), TESSERA_AVATAR, 1) + '<span class="nome-vicino">' + esc(v.p.nome) + '</span>' +
+            '<span class="dove-vicino">' + esc(cosa) + '</span></button>' +
+            '<a class="scheda-vicino" href="personaggi.php#png=' + (+v.p.id) + '" data-vicino-scheda="' + i + '" aria-label="' + esc('La scheda di ' + v.p.nome) + '">scheda</a></li>';
+        }).join('') + '</ul>';
+        if (n > PIU_VICINI) h += '<p class="nota-grigia">E ' + (n - PIU_VICINI === 1 ? 'un\'altra persona' : 'altre ' + (n - PIU_VICINI) + ' persone') + ' più lontano.</p>';
+      } else {
+        h += '<p>' + (r.l < 2 ? 'Nessuno di vostra conoscenza, qui intorno.' : 'Nessuno, qui intorno.') + '</p>';
+      }
+      if (r.ignoti) {
+        h += '<p class="nota-grigia">' + (n ? 'E ' : 'Ma ') + (r.ignoti === 1 ? 'una persona che non avete ancora incontrato' : r.ignoti + ' persone che non avete ancora incontrato') +
+          (r.l === 1 ? ': lo spoiler «Tutto» ' + (r.ignoti === 1 ? 'la' : 'le') + ' mostra.' : '.') + '</p>';
+      }
+    }
+    c.innerHTML = h;
+    if (fuoco !== null) { var f = c.querySelector('[data-vicino="' + fuoco + '"]') || c.querySelector('.vicino') || el('pannello-vicini').querySelector('.chiudi-strumento'); if (f) f.focus(); }
+  }
+  // un clic su una persona: la carta su di lei, all'ora del gioco, e la sua scheda sulla carta
+  el('vicini-contenuto').addEventListener('click', function (e) {
+    var b = e.target.closest('button.vicino'), v = b && vicini.lista[+b.getAttribute('data-vicino')];
+    if (!v) return;
+    // la carta torna all'ora del gioco, quella del rotolo (senza «Dal vivo» la si mette sul cursore)
+    if (!seguoGioco() && oraDelGioco() !== null) {
+      giornoScelto = null;
+      if (el('vivo').checked) oraScelta = null;
+      else { oraScelta = oraDelGioco(); el('ora').value = String(oraScelta); }
+      dopoOra();
+    }
+    var pos = oraAttivita(v.p, oraCorrente());
+    if (pos.z !== livello) impostaLivello(pos.z, { x: pos.x, y: pos.y, z: Math.max(mappa.getZoom(), 6) });
+    else mappa.setView(ll(pos.x, pos.y), Math.max(mappa.getZoom(), 6));
+    if (nelCassetto()) apriCassetto(false);
+    setTimeout(function () { apriScheda({ tipo: 'png', v: { p: v.p } }); }, 300);
+  });
+  document.addEventListener('u6:spoiler', function () { vicini.firma = ''; disegnaVicini(); });
 
   // --- i personaggi all'ora corrente: un GridLayer di canvas nel piano 'png' ------------------------------------------
   // Fino allo zoom 4 un pallino (0f col nome, a9 senza), dal 5 lo sprite rivolto in basso col contorno 00 di un pixel
@@ -928,19 +1095,22 @@
     if (k === 'disegni') return '<span class="segno-legenda senza-cornice">' + htmlTessera([689], 1) + '</span>';
     if (k === 'luoghi') return '<span class="segno-legenda senza-cornice solo-pallino"><span class="pallino" data-colore="luoghi"></span></span>';
     if (k === 'botteghe') return '<span class="segno-legenda senza-cornice">' + htmlTessera([608], 1) + '</span>';
+    if (k === 'notte') return '<span class="segno-legenda senza-cornice segno-notte">' + htmlTessera([584], 1) + '</span>';
     var cornice = k !== 'personaggi';
     return '<span class="segno-legenda' + (cornice ? '' : ' senza-cornice') + '"' + (cornice ? ' style="--colore:' + (COLORI_CAT[k] || COLORI_CAT.altro) + '"' : '') +
       '>' + htmlTessera(TESSERE_CAT[k] || [623], 1) + '</span>';
   }
   function pannelloStrati() {
     var voci = [['luoghi', 'Luoghi'], ['personaggi', 'Personaggi'], ['botteghe', 'Botteghe']].concat(dati.categorie)
-      .concat([['note', 'Le mie note'], ['disegni', 'I miei disegni']]);
+      .concat([['note', 'Le mie note'], ['disegni', 'I miei disegni'], ['notte', 'Il velo della notte']]);
     el('strati').innerHTML = voci.map(function (v) {
       return '<label class="interruttore"><input type="checkbox" data-strato="' + v[0] + '"' + (accesi[v[0]] ? ' checked' : '') +
         (v[0] === 'botteghe' ? ' aria-describedby="nota-botteghe"' : '') + '>' + segnoLegenda(v[0]) + '<span class="nome-voce">' + esc(v[1]) + '</span></label>' +
         // F6.6: le botteghe, che cosa dice il segno (sotto la voce, a strato acceso)
         (v[0] === 'botteghe' ? '<p id="nota-botteghe" class="nota-grigia opzioni-strato"' + (accesi.botteghe ? '' : ' hidden') + '>All\'ora della carta, ' +
-          'aperte con l\'insegna piena e chiuse sotto il retino (da lontano un pallino verde o grigio). Un clic: quando aprono, e il listino.</p>' : '');
+          'aperte con l\'insegna piena e chiuse sotto il retino (da lontano un pallino verde o grigio). Un clic: quando aprono, e il listino.</p>' : '') +
+        // onda 2: il velo della notte, a che ora e' e che luce fa (anche a velo spento)
+        (v[0] === 'notte' ? '<p id="nota-notte" class="nota-grigia opzioni-strato"></p>' : '');
     }).join('');
     el('strati').addEventListener('change', function (e) {
       var k = e.target.dataset.strato;
@@ -948,6 +1118,7 @@
       accesi[k] = e.target.checked;
       scrivi('accesi', accesi);
       if (k === 'botteghe') el('nota-botteghe').hidden = !e.target.checked;
+      if (k === 'notte') { notte.testo = null; disegnaNotte(); }
       nascondiSotto();
       mostraStrati();
       ridisegnaStrati(false, true);
@@ -1370,6 +1541,7 @@
     dopoOra();
     aggiornaVivo();
     aggiornaModuli();
+    disegnaVicini();
     // le botteghe: chi si e' incontrato e i passi della partita si rileggono al piu' una volta al minuto
     if (accesi.botteghe && bott.dati && Date.now() - bott.letta > 60000) caricaBotteghe().then(rifaiBotteghe);
   }
@@ -1814,7 +1986,7 @@
 
   // --- i comandi della colonna: i rotoli accanto («Mostra», «Ora», e quelli dei moduli), «Disegna», la didascalia ---
   var STRUMENTI = { 'pannello-mostra': 'apri-mostra', 'pannello-ora': 'apri-ora', 'pannello-lune': 'apri-lune',
-    'pannello-sfera': 'apri-sfera', 'pannello-provviste': 'apri-provviste' };
+    'pannello-sfera': 'apri-sfera', 'pannello-provviste': 'apri-provviste', 'pannello-vicini': 'apri-vicini' };
   function strumento(id, apri) {
     var p = el(id), b = el(STRUMENTI[id]);
     if (apri === undefined) apri = p.hidden;
@@ -1825,7 +1997,8 @@
     b.setAttribute('aria-expanded', String(apri));
     if (apri) {
       if (id === 'pannello-ora') { testoOra(); cieloScelto(); }
-      if (id !== 'pannello-mostra' && id !== 'pannello-ora') { firmeModuli[id] = null; aggiornaModuli(); }
+      if (id === 'pannello-vicini') { disegnaVicini(true); leggiConosciuti().then(function () { disegnaVicini(); }); }
+      else if (id !== 'pannello-mostra' && id !== 'pannello-ora') { firmeModuli[id] = null; aggiornaModuli(); }
       var primo = p.querySelector('input:not([disabled]), select, button:not(.chiudi-strumento), a[href]');
       (primo || p.querySelector('.chiudi-strumento')).focus();
       if (nelCassetto()) apriCassetto(false);
@@ -2166,8 +2339,11 @@
     return U6.dataReale(reale) + (d.length === 2 ? ' · in Britannia: ' + U6.dataGioco(d[0], d[1]) : '');
   }
   // gli eventi della partita con un luogo (il cronista li scrive con x, y, z), presi a pezzi e poi solo i nuovi
+  // (onda 2: li leggono la via e i traguardi appuntati; una lettura in corso vale per tutti e due)
+  var eventiInCorso = null;
   function caricaEventi(partita) {
-    if (via.eventiDi !== partita) { via.eventi = {}; via.ultimoEvento = 0; via.eventiDi = partita; }
+    if (via.eventiDi !== partita) { via.eventi = {}; via.ultimoEvento = 0; via.eventiDi = partita; eventiInCorso = null; }
+    if (eventiInCorso) return eventiInCorso;
     function prendi() {
       return api('cronaca', null, { partita: partita, dopo: via.ultimoEvento, limite: 5000 }).then(function (r) {
         if (r.errore || via.eventiDi !== partita) return null;
@@ -2178,7 +2354,9 @@
         return r.altri ? prendi() : null;
       });
     }
-    return prendi();
+    var p = eventiInCorso = prendi();
+    p.then(function () { if (eventiInCorso === p) eventiInCorso = null; }, function () { if (eventiInCorso === p) eventiInCorso = null; });
+    return p;
   }
   function caricaVia() {
     var n = ++via.richiesta;
@@ -2310,7 +2488,8 @@
       .sort(function (a, b) { return a.id - b.id; })
       .forEach(function (e) {
         var t = secondi(e.reale);
-        if (e.tipo === 'sessione' || +e.z !== livello || f[0] === null || t === null || t < f[0] || (f[1] !== null && t >= f[1])) return;
+        // i traguardi, col loro strato acceso, li appunta quello (onda 2): qui sarebbero due volte
+        if (e.tipo === 'sessione' || (e.tipo === 'traguardo' && accesi.traguardi) || +e.z !== livello || f[0] === null || t === null || t < f[0] || (f[1] !== null && t >= f[1])) return;
         (caselle[e.x + ',' + e.y] = caselle[e.x + ',' + e.y] || []).push(e);
         nEventi++;
       });
@@ -2363,6 +2542,73 @@
     var vista = { x: Math.floor((x0 + x1) / 2), y: Math.floor((y0 + y1) / 2), z: z };
     if (lv !== livello) impostaLivello(lv, vista);
     else mappa.setView(ll(vista.x, vista.y), z);
+  }
+
+  // --- «Traguardi sbloccati» (onda 2) ------------------------------------------------------------------------------
+  // I traguardi della partita degli strati appuntati dove li si e' sbloccati: gli eventi 'traguardo' del diario (il
+  // cronista li scrive con x, y, z; rif e' l'id del traguardo), gli stessi che legge la via (caricaEventi). Il segno e'
+  // l'ankh del gioco su un cartellino d'oro, come gli eventi della via; piu' traguardi nella stessa casella, un segno
+  // solo e tutti nel popup. Il popup porta alla carta nella sala dei Traguardi (traguardi.php#t=) e alla riga del
+  // Diario (diario.php#evento=). Sono traguardi gia' sbloccati: lo spoiler non ha niente da nascondere
+  var stratoTraguardi = L.layerGroup(), trag = { richiesta: 0, partita: 0, nome: '' };
+  function caricaTraguardi() {
+    var n = ++trag.richiesta;
+    if (!accesi.traguardi) { disegnaTraguardi(); return; }
+    partitaStrati().then(function (s) {
+      if (n !== trag.richiesta) return null;
+      var p = s && s.via;
+      if (!p) {
+        trag.partita = 0;
+        disegnaTraguardi();
+        scriviStato('traguardi-stato', 'Nella cronaca non c\'è ancora nessuna partita.');
+        return null;
+      }
+      return caricaEventi(p.id).then(function () {
+        if (n !== trag.richiesta) return;
+        trag.partita = p.id;
+        trag.nome = p.nome;
+        disegnaTraguardi();
+      });
+    }).catch(function () {
+      if (n === trag.richiesta) scriviStato('traguardi-stato', 'La cronaca non si legge in questo momento: riprovo fra un minuto.');
+    });
+  }
+  function popupTraguardi(lista) {
+    return lista.map(function (e) {
+      var titolo = String(e.testo || '').replace(/^Traguardo sbloccato: /, '').replace(/\.$/, ''), id = e.rif != null && /^[A-Za-z0-9_.:-]+$/.test(String(e.rif)) ? String(e.rif) : null;
+      return '<h3><span class="sigillo-ankh" aria-hidden="true"></span> ' + esc(titolo) + '</h3><p><small>' + esc(dateEvento(e.reale, e.gioco)) + '</small><br>' +
+        (id ? '<a href="traguardi.php#t=' + encodeURIComponent(id) + '">Nella sala dei traguardi</a> · ' : '') +
+        '<a href="diario.php#evento=' + (+e.id) + '">Nel diario</a></p>';
+    }).join('') + rigaPosizione(+lista[0].x, +lista[0].y, +lista[0].z);
+  }
+  function disegnaTraguardi() {
+    stratoTraguardi.clearLayers();
+    if (!accesi.traguardi) {
+      if (mappa.hasLayer(stratoTraguardi)) mappa.removeLayer(stratoTraguardi);
+      return;
+    }
+    if (!mappa.hasLayer(stratoTraguardi)) stratoTraguardi.addTo(mappa);
+    if (!trag.partita || via.eventiDi !== trag.partita) return;
+    var tutti = Object.keys(via.eventi).map(function (k) { return via.eventi[k]; })
+      .filter(function (e) { return e.tipo === 'traguardo'; }).sort(function (a, b) { return a.id - b.id; });
+    var caselle = {}, qui = 0, altrove = {}, segno = null;
+    tutti.forEach(function (e) {
+      if (+e.z !== livello) { altrove[+e.z] = (altrove[+e.z] || 0) + 1; return; }
+      (caselle[e.x + ',' + e.y] = caselle[e.x + ',' + e.y] || []).push(e);
+      qui++;
+    });
+    Object.keys(caselle).forEach(function (k) {
+      var lista = caselle[k], e = lista[0], titolo = String(e.testo || '').replace(/^Traguardo sbloccato: /, '').replace(/\.$/, '');
+      segno = segno || ancora(latoSegnoEvento());
+      L.marker(ll(+e.x, +e.y), { title: (lista.length > 1 ? lista.length + ' traguardi: ' : 'Traguardo: ') + titolo, riseOnHover: true, zIndexOffset: 400,
+        icon: L.divIcon(L.extend({ className: 'segno-via segno-evento-via segno-traguardo', html: U6.tesseraHtml(592, 0.5) }, segno)) })
+        .bindPopup(function () { return popupTraguardi(lista); })
+        .addTo(stratoTraguardi);
+    });
+    var su = Object.keys(altrove).map(function (z) { return (LIVELLI[z] || 'livello ' + z) + ' ' + altrove[z]; });
+    scriviStato('traguardi-stato', !tutti.length ? 'Partita di ' + trag.nome + ': nessun traguardo sbloccato in un punto della carta, per ora.' :
+      'Partita di ' + trag.nome + ': ' + (qui ? qui + (qui === 1 ? ' traguardo' : ' traguardi') + ' su questo livello' : 'nessun traguardo su questo livello') +
+      (su.length ? ' (altrove: ' + su.join('; ') + ')' : '') + '.');
   }
 
   // --- «Mappa esplorata» (proposta 4, U6.Esplorata, assets/esplorata.js): le zone mai attraversate velate di
@@ -2488,14 +2734,14 @@
     el('calore-velatura').value = String(velo >= 1 && velo <= 4 ? velo : 2);
     rampaCalore();
     velaturaCalore();
-    [['calore', caricaCalore], ['via', caricaVia]].forEach(function (s) {
-      var casella = el('strato-' + s[0]);
+    [['calore', caricaCalore], ['via', caricaVia], ['traguardi', caricaTraguardi]].forEach(function (s) {
+      var casella = el('strato-' + s[0]), opzioni = el('opzioni-' + s[0]) || el(s[0] + '-stato');
       casella.checked = !!accesi[s[0]];
-      el('opzioni-' + s[0]).hidden = !casella.checked;
+      opzioni.hidden = !casella.checked;
       casella.addEventListener('change', function () {
         accesi[s[0]] = casella.checked;
         scrivi('accesi', accesi);
-        el('opzioni-' + s[0]).hidden = !casella.checked;
+        opzioni.hidden = !casella.checked;
         if (casella.checked) partitaStrati(true);
         s[1]();
       });
@@ -2508,6 +2754,7 @@
       partitaStrati(true);
       caricaCalore();
       caricaVia();
+      caricaTraguardi();
     });
     el('calore-metrica').addEventListener('change', function () {
       scrivi('calore.metrica', this.value);
@@ -2528,10 +2775,11 @@
     // ogni minuto, a pagina visibile, di nuovo dalla cronaca: la partita puo' essere cambiata, la via dell'ultima
     // sessione allungata
     setInterval(function () {
-      if (document.hidden || (!accesi.calore && !accesi.via)) return;
+      if (document.hidden || (!accesi.calore && !accesi.via && !accesi.traguardi)) return;
       partitaStrati(true);
       if (accesi.calore) caricaCalore();
       if (accesi.via) caricaVia();
+      if (accesi.traguardi) caricaTraguardi();
     }, 60000);
   }
 
@@ -2812,6 +3060,8 @@
       if (l && l.z === livello) setTimeout(function () { L.popup().setLatLng(ll(l.x, l.y)).setContent(popupLuogo(l)).openOn(mappa); }, 400);
       zoomPrima = mappa.getZoom();
       caricaVia();
+      caricaTraguardi();
+      leggiConosciuti().then(function () { disegnaVicini(); });
       caricaNote();
       if (pp && el('vivo').checked && oraScelta === null) attesaPng = setTimeout(apriPngChiesto, 4000);
       accendiVivo();

@@ -1,0 +1,1253 @@
+{
+  "versione": 1,
+  "nota": "L'epilogo «Che ne è stato di Britannia» (onda 2 dell'audit del 15/12/2026). Una scheda per ogni filo della storia; 'mostra' è la condizione per cui il filo è stato preso in mano (senza, la scheda non compare, e con lo spoiler «Tutto» compare fra le strade non prese col testo 'mai'); fra le 'varianti' vale la prima la cui condizione 'se' è vera (senza 'se': sempre). 'esito': chiuso (il filo è annodato), lasciato (è rimasto a metà), amaro (si è chiuso male). 'voce' è una battuta del gioco, citata da traduzione/dialoghi.po alla riga di 'fonte', detta da 'chi'. Le condizioni le valuta inc/api_epilogo.php (tipi nel suo commento); i segnaposto {avatar}, {karma}, {fascia}, {gargoyle}, {gargoyle_nomi}, {caduti}, {caduti_n}, {morti_ora}, {morti} li riempie lo stesso file. Fedeltà: si racconta solo ciò che i dialoghi dicono o fanno vedere; dove il gioco tace (i «grandi progetti» di Homer, la sorte di Michael, la guarigione di Artegal) l'epilogo lo dice. Lo controlla strumenti/controlla_virtu.py.",
+  "apertura": "Il Codex è tornato nel Vortice, e i due re l'hanno letto insieme, ciascuno nella lingua del suo regno. Da quel giorno la Saggezza Suprema non appartiene più a Britannia sola. Ma un viaggio non è fatto soltanto della sua meta: questa è la cronaca di ciò che vi siete lasciati alle spalle, filo per filo.",
+  "chiusura": "«La via della vittoria è segnata dalle leggi della Virtù.» Così diceva Lord British; e questa, filo dopo filo, è stata la vostra.",
+  "schede": [
+    {
+      "id": "codex",
+      "titolo": "Il Codex e i due re",
+      "luogo": "Il Vortice",
+      "scena": "end-09",
+      "fonte": "traduzione/narrazione.po, END.EXE 0x09089 (ending.lua)",
+      "varianti": [
+        {
+          "esito": "chiuso",
+          "testo": "Lord British vi aveva accusato di avergli rubato il Codex; Re Draxinusom vi aveva chiamato Ladro. Poi ognuno dei due ha alzato una delle lenti che gli avevate messo in mano, e il libro si è aperto per entrambi. Il Falso Profeta che il libro dei gargoyle annunciava non ha distrutto nessun popolo: ne ha lasciati due, che si guardano senza più odio.",
+          "voce": "...e colta la sua saggezza, quando Lord British e Re Draxinusom si volgono l'uno all'altro da amici, senza più odio né paura, sai che la tua missione in Britannia è infine compiuta.",
+          "chi": "la fine del viaggio"
+        }
+      ]
+    },
+    {
+      "id": "matt",
+      "titolo": "Il silenzio di Matt",
+      "luogo": "Britain, Taverna del Cinghiale Blu",
+      "ritratto": 14,
+      "fonte": "mod/converse/A013_Ariana.u6s:210-218; mod/converse/A015_Anya.u6s:201, 494-507; dialoghi.po:3662, 3677",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 15,
+            "bit": 1
+          },
+          {
+            "tipo": "passo",
+            "id": "silenzio_matt/promessa"
+          },
+          {
+            "tipo": "passo",
+            "id": "silenzio_matt/kenneth"
+          },
+          {
+            "tipo": "passo",
+            "id": "silenzio_matt/tiberius"
+          }
+        ]
+      },
+      "mai": "Alla Taverna del Cinghiale Blu Anya serve ai tavoli e spera ancora in un incantesimo che nessun mago conosce. Matt, sordo da bambino, non ha mai sentito suonare sua figlia Ariana.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "passo",
+                    "id": "silenzio_matt/musica"
+                  },
+                  {
+                    "tipo": "flag",
+                    "npc": 14,
+                    "bit": 1
+                  }
+                ]
+              },
+              {
+                "tipo": "traguardo",
+                "id": "promessa_mantenuta"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Nessun incantesimo ha ridato l'udito a Matt, e nessuno glielo ridarà. Ma una sera, alla taverna, Ariana gli ha posato le mani sulla cassa del clavicembalo e ha suonato «Pietre», e Matt l'ha sentita nel legno. Voi c'eravate, come le avevate promesso. Da allora Matt batte le canzoni della figlia sui tavoli mentre Anya serve.",
+          "voce": "Io dico che è l'uomo più felice di Britain.",
+          "chi": "Anya"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "silenzio_matt/musica"
+              },
+              {
+                "tipo": "flag",
+                "npc": 14,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Nessun incantesimo ha ridato l'udito a Matt, e nessuno glielo ridarà. Ma una sera, alla taverna, Ariana gli ha posato le mani sulla cassa del clavicembalo e ha suonato «Pietre», e Matt l'ha sentita nel legno: ha tremato, ha battuto il piede, e alla fine si è inginocchiato ad abbracciarla. Da allora batte le canzoni della figlia sui tavoli mentre Anya serve.",
+          "voce": "Non avete trovato un incantesimo. Avete trovato qualcosa di meglio.",
+          "chi": "Anya"
+        },
+        {
+          "se": {
+            "tipo": "passo",
+            "id": "silenzio_matt/coraggio"
+          },
+          "esito": "lasciato",
+          "testo": "Ariana ha trovato il coraggio di suonare per suo padre, ma la sera alla taverna, fra le sette e le nove, voi non c'eravate. Il clavicembalo del Cinghiale Blu aspetta ancora la sua canzone."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Avevate promesso ad Anya di cercare un modo per far sentire a Matt la musica di sua figlia. Il modo c'era, e non stava in nessun libro di magia; ma Matt non ha ancora sentito suonare Ariana."
+        }
+      ]
+    },
+    {
+      "id": "runa_ariana",
+      "titolo": "La runa di Ariana",
+      "luogo": "Britain",
+      "ritratto": 13,
+      "fonte": "src/converse/A013_Ariana.u6s:146-164; mod/converse/A015_Anya.u6s:43-46, 194; dialoghi.po:3260, 3527",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "runa_compassione/chiede_runa"
+          },
+          {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 6
+          },
+          {
+            "tipo": "passo",
+            "id": "runa_compassione/runa"
+          }
+        ]
+      },
+      "mai": "La Runa della Compassione è nelle mani di una bambina, Ariana, che la presta solo con il permesso dei genitori.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "traguardo",
+                "id": "bugia_ariana"
+              },
+              {
+                "tipo": "reazione",
+                "id": "R10"
+              },
+              {
+                "tipo": "escluso",
+                "id": "runa_compassione/permesso"
+              }
+            ]
+          },
+          "esito": "amaro",
+          "testo": "Ariana vi ha dato la sua runa perché le avete giurato di avere il permesso dei genitori. Non l'avevate. Anya l'ha saputo, e non l'ha dimenticato.",
+          "voce": "Credevo che l'onestà vi stesse più a cuore.",
+          "chi": "Anya"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "runa_compassione/permesso"
+              },
+              {
+                "tipo": "traguardo",
+                "id": "permesso_onesto"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete chiesto davvero il permesso ad Anya, e lei ve l'ha dato guardandovi in faccia. Ariana vi ha consegnato la Runa della Compassione con la fiducia dei bambini, e voi l'avete meritata.",
+          "voce": "E sia: avete un volto onesto. Vi do il mio permesso.",
+          "chi": "Anya"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 13,
+                "bit": 6
+              },
+              {
+                "tipo": "passo",
+                "id": "runa_compassione/runa"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Ariana vi ha consegnato la Runa della Compassione, e il santuario ha avuto la sua runa."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Ariana vi aveva mandato a chiedere il permesso ai suoi genitori. La Runa della Compassione è rimasta nelle sue mani."
+        }
+      ]
+    },
+    {
+      "id": "rune_restituite",
+      "titolo": "Le rune restituite",
+      "luogo": "Trinsic e Britain",
+      "ritratto": 76,
+      "fonte": "mod/converse/A076_Whitsaber.u6s:186-196; mod/converse/A013_Ariana.u6s:248-256; dialoghi.po:3193, 20743, 20803",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "posseduto",
+            "obj": 247
+          },
+          {
+            "tipo": "posseduto",
+            "obj": 243
+          },
+          {
+            "tipo": "passo",
+            "id": "runa_onore/runa"
+          },
+          {
+            "tipo": "passo",
+            "id": "runa_compassione/runa"
+          }
+        ]
+      },
+      "mai": "Due rune si hanno in prestito: quella dell'Onore, a Trinsic, e quella della Compassione, a Britain. Chi le custodisce confida di vederle tornare.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "flag",
+                    "npc": 76,
+                    "bit": 4
+                  },
+                  {
+                    "tipo": "passo",
+                    "id": "rune_restituite/onore"
+                  }
+                ]
+              },
+              {
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "flag",
+                    "npc": 13,
+                    "bit": 2
+                  },
+                  {
+                    "tipo": "passo",
+                    "id": "rune_restituite/compassione"
+                  }
+                ]
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Le due rune avute in prestito sono tornate a casa: quella dell'Onore in casa di Lord Whitsaber, a Trinsic, quella della Compassione nella tasca di Ariana. Le cose prese in prestito devono sempre tornare a casa, dice la mamma di Ariana; e voi lo sapevate.",
+          "voce": "Avete fatto la cosa onorevole, come sapevo che avreste fatto!",
+          "chi": "Lord Whitsaber"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 76,
+                "bit": 4
+              },
+              {
+                "tipo": "passo",
+                "id": "rune_restituite/onore"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete riportato la Runa dell'Onore a Lord Whitsaber, che ora la custodisce in casa sua: il piedistallo al centro di Trinsic è vuoto, ma la città sa dov'è la sua runa.",
+          "voce": "Avete fatto la cosa onorevole, come sapevo che avreste fatto!",
+          "chi": "Lord Whitsaber"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 13,
+                "bit": 2
+              },
+              {
+                "tipo": "passo",
+                "id": "rune_restituite/compassione"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete restituito ad Ariana la Runa della Compassione, e lei la custodisce di nuovo. Quella dell'Onore, presa dal piedistallo di Trinsic, non è mai tornata.",
+          "voce": "Grazie di averla riportata. La mamma dice che le cose prese in prestito devono sempre tornare a casa.",
+          "chi": "Ariana"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "posseduto",
+                "obj": 247
+              },
+              {
+                "tipo": "passo",
+                "id": "runa_onore/runa"
+              }
+            ]
+          },
+          "esito": "lasciato",
+          "testo": "La Runa dell'Onore, presa dal piedistallo al centro di Trinsic, non è mai tornata al suo posto. Lord Whitsaber ne era sicuro: chi la prende farà la cosa onorevole e la restituirà.",
+          "voce": "E di certo, se qualcuno prendesse la runa, farebbe la cosa onorevole e la restituirebbe dopo!",
+          "chi": "Lord Whitsaber"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "La Runa della Compassione, avuta in prestito da Ariana, non è tornata nelle sue mani."
+        }
+      ]
+    },
+    {
+      "id": "lazeena",
+      "titolo": "La Colomba di Cove",
+      "luogo": "Britain e Cove",
+      "ritratto": 19,
+      "fonte": "mod/converse/A019_Lazeena.u6s:120-121; mod/converse/B024_Artegal.u6s:45-46; dialoghi.po:4844, 35161",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "colomba_di_cove/lazeena"
+          },
+          {
+            "tipo": "flag",
+            "npc": 123,
+            "bit": 1
+          }
+        ]
+      },
+      "mai": "Lazeena, la cantastorie del Cinghiale Blu, canta di un Artegal partito per il Santuario della Compassione e mai tornato.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "colomba_di_cove/sollievo"
+              },
+              {
+                "tipo": "flag",
+                "npc": 19,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Il ferito senza nome di Cove ha un nome: è Artegal, ed è vivo. Non è guarito, e la guaritrice dice che ci vorrà tempo; ma Lazeena lo sa, e al Cinghiale Blu la Colomba ha cambiato la sua canzone.",
+          "voce": "Mi avete ridato la mia canzone.",
+          "chi": "Lazeena"
+        },
+        {
+          "se": {
+            "tipo": "flag",
+            "npc": 123,
+            "bit": 1
+          },
+          "esito": "lasciato",
+          "testo": "A Cove, sentito il nome di Lazeena, il ferito senza nome ha ricordato per un attimo chi era, e vi ha affidato un messaggio. A Britain la Colomba canta ancora di un Artegal mai tornato: il messaggio non le è mai arrivato.",
+          "voce": "Ditele che Artegal è vivo. Ditele che tornerò a casa...",
+          "chi": "Artegal"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Lazeena canta ancora del suo Artegal, partito per il Santuario della Compassione e mai tornato. Nessuno le ha detto che a Cove, fra i feriti della spedizione, ce n'è uno che non ricorda il suo nome."
+        }
+      ]
+    },
+    {
+      "id": "quenton",
+      "titolo": "Uno spettro senza voce",
+      "luogo": "Skara Brae",
+      "ritratto": 91,
+      "fonte": "mod/converse/A091_Quenton.u6s:90-126; mod/converse/A090_Michael.u6s:133; reazioni.json R18-R23; dialoghi.po:26968, 26978",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 91,
+            "bit": 0
+          },
+          {
+            "tipo": "passo",
+            "id": "fantasma_quenton/fantasma"
+          }
+        ]
+      },
+      "mai": "A Skara Brae lo spettro di Quenton muove le labbra senza voce, e il paese dà la colpa della sua morte ai gargoyle.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "fantasma_quenton/pace"
+              },
+              {
+                "tipo": "flag",
+                "npc": 91,
+                "bit": 5
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Quenton non l'hanno ucciso i gargoyle: l'ha sgozzato Michael, presso il pozzo, per un debito contratto per le medicine di Marney. La verità è stata detta e lo spettro ha trovato pace. Skara Brae ne parla ancora: Gideon alza il boccale al vecchio amico, Marta non trova più le lanterne spente, e Marney ha sognato suo padre che rammendava le reti. Del destino di Michael i dialoghi non dicono nulla.",
+          "voce": "Andate in pace, Avatar. Io l'ho trovata.",
+          "chi": "Quenton"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "fantasma_quenton/verita"
+              },
+              {
+                "tipo": "flag",
+                "npc": 91,
+                "bit": 6
+              }
+            ]
+          },
+          "esito": "lasciato",
+          "testo": "Con la Seduta spiritica lo spettro di Quenton vi ha detto chi lo ha ucciso. Ma l'assassino non è stato messo davanti alla verità, e Quenton veglia ancora presso il pozzo.",
+          "voce": "Fermatelo, Avatar. Proteggete Marney, e lasciatemi riposare.",
+          "chi": "Quenton"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Lo spettro di Quenton muove ancora le labbra senza voce, a Skara Brae. Nessuno ha saputo che cosa volesse dire."
+        }
+      ]
+    },
+    {
+      "id": "sin_vraal",
+      "titolo": "Il demone del deserto",
+      "luogo": "Serpent's Hold e il deserto",
+      "ritratto": 141,
+      "fonte": "mod/converse/B058_de_Hugh.u6s:125-126; src/converse/B042_Sin_Vraal.u6s; dialoghi.po:39603, 39618, 44123",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 157,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 141,
+            "bit": 0
+          },
+          {
+            "tipo": "passo",
+            "id": "demone_del_deserto/de_hugh"
+          },
+          {
+            "tipo": "passo",
+            "id": "demone_del_deserto/sin_vraal"
+          }
+        ]
+      },
+      "mai": "A Serpent's Hold il barone de Hugh vuole farsi un nome uccidendo un demone del deserto. Nel deserto, fra i formicai, vive Sin'Vraal.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "demone_del_deserto/rinuncia"
+              },
+              {
+                "tipo": "flag",
+                "npc": 157,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Il «demone» del deserto è un gargoyle con le ali che non sa volare, e che fra i suoi era uno schiavo. Il barone de Hugh, saputo chi è, ha rinunciato alla caccia: nessun esercito marcerà contro di lui. Sin'Vraal non saprà mai di essere stato risparmiato, e resta libero fra i formicai.",
+          "voce": "Trattenere la mano può richiedere più coraggio che colpire.",
+          "chi": "Koranada"
+        },
+        {
+          "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 141,
+                "bit": 0
+              },
+              {
+                "tipo": "flag",
+                "npc": 157,
+                "bit": 0
+              }
+            ]
+          },
+          "esito": "lasciato",
+          "testo": "Avete conosciuto Sin'Vraal, il gargoyle esule nel deserto, e il barone de Hugh che vuole ucciderlo per farsi un nome. Al barone non avete detto chi sia davvero il suo demone, e a Serpent's Hold si cercano ancora guerrieri.",
+          "voce": "Non sono un demone, anche se gli umani lo credono.",
+          "chi": "Sin'Vraal"
+        },
+        {
+          "se": {
+            "tipo": "flag",
+            "npc": 141,
+            "bit": 0
+          },
+          "esito": "chiuso",
+          "testo": "Nel deserto vive Sin'Vraal, un gargoyle con le ali che non sa volare, fuggito da un popolo in cui chi vola comanda. Gli umani lo credono un demone; voi sapete che non lo è.",
+          "voce": "Io ho le ali, ma non so volare. Perciò ero uno schiavo.",
+          "chi": "Sin'Vraal"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "A Serpent's Hold il barone de Hugh cerca ancora guerrieri per uccidere il demone del deserto. Che cosa sia davvero quel demone, nessuno è andato a vedere."
+        }
+      ]
+    },
+    {
+      "id": "homer",
+      "titolo": "Homer e il mantello di tempesta",
+      "luogo": "Buccaneer's Den",
+      "ritratto": 116,
+      "fonte": "mod/converse/B017_Homer.u6s:164-266; dialoghi.po:33786, 33796, 33826",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 116,
+            "bit": 6
+          },
+          {
+            "tipo": "passo",
+            "id": "mappa_strappata/homer"
+          }
+        ]
+      },
+      "mai": "A Buccaneer's Den il vecchio Homer sa della mappa strappata del Capitano Hawkins più di quanto dica.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 116,
+                "bit": 4
+              },
+              {
+                "tipo": "passo",
+                "id": "mappa_strappata/mantello"
+              },
+              {
+                "tipo": "traguardo",
+                "id": "parola_di_pirata"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Il tesoro di Hawkins è stato vostro; Homer voleva solo il mantello di tempesta, e voi gliel'avete portato. Ora ha «grandi progetti» e non ha tempo per le chiacchiere: quali siano, il vecchio pirata non l'ha detto a nessuno.",
+          "voce": "Grazie per aver mantenuto la parola. Non sono in molti a farlo, di questi tempi...",
+          "chi": "Homer"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "traguardo",
+                "id": "parola_non_data"
+              },
+              {
+                "tipo": "flag",
+                "npc": 116,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "amaro",
+          "testo": "Homer vi ha dato l'ultimo pezzo della mappa, ma voi non avete voluto promettergli il mantello. Il vecchio pirata non ha più detto dove scavare, e a Buccaneer's Den non si fida più di nessuno.",
+          "voce": "Non ci si può più fidare di nessuno...",
+          "chi": "Homer"
+        },
+        {
+          "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "flag",
+                    "npc": 116,
+                    "bit": 5
+                  },
+                  {
+                    "tipo": "passo",
+                    "id": "mappa_strappata/promessa"
+                  }
+                ]
+              },
+              {
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "posseduto",
+                    "obj": 389
+                  },
+                  {
+                    "tipo": "passo",
+                    "id": "mappa_strappata/tesoro"
+                  }
+                ]
+              }
+            ]
+          },
+          "esito": "amaro",
+          "testo": "Avevate promesso a Homer il mantello di tempesta sepolto col tesoro di Hawkins. Il tesoro l'avete trovato; il mantello, a Buccaneer's Den, non è mai arrivato.",
+          "voce": "Io voglio soltanto il mantello magico che è sepolto insieme al resto del tesoro.",
+          "chi": "Homer"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 116,
+                "bit": 5
+              },
+              {
+                "tipo": "passo",
+                "id": "mappa_strappata/promessa"
+              }
+            ]
+          },
+          "esito": "lasciato",
+          "testo": "Avevate promesso a Homer il mantello di tempesta, sepolto col tesoro di Hawkins. Il tesoro aspetta ancora sotto terra, e Homer aspetta il suo mantello."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Homer vi aveva raccontato della mappa del Capitano Hawkins, strappata in nove pezzi. Il tesoro, e il mantello che il vecchio pirata desidera, sono rimasti sepolti."
+        }
+      ]
+    },
+    {
+      "id": "sylaina",
+      "titolo": "La carta di Nathaniel",
+      "luogo": "La spiaggia di Sylaina",
+      "ritratto": 147,
+      "fonte": "mod/converse/B048_Sylaina.u6s:139-140; dialoghi.po:41178",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 147,
+            "bit": 0
+          },
+          {
+            "tipo": "passo",
+            "id": "carta_di_nathaniel/sylaina"
+          }
+        ]
+      },
+      "mai": "Sylaina, vedova del pirata Nathaniel, ricorda un medaglione con dentro un pezzo di carta nautica che le avrebbe fatto fortuna.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "carta_di_nathaniel/verita"
+              },
+              {
+                "tipo": "flag",
+                "npc": 147,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete detto a Sylaina dove portava la carta del marito: al tesoro del Capitano Hawkins. Ha riso, e poi le si sono velati gli occhi. Forse smetterà di vivere di ricordi.",
+          "voce": "Allora quel vecchio furfante, una volta tanto, mi aveva detto la verità.",
+          "chi": "Sylaina"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Sylaina vive ancora nella sua casetta sulla spiaggia, col ricordo di un medaglione rubato e di un marito che prometteva ricchezze. Nessuno le ha detto se mentiva."
+        }
+      ]
+    },
+    {
+      "id": "elad",
+      "titolo": "Un pirata in cerca di virtù",
+      "luogo": "Buccaneer's Den",
+      "ritratto": 112,
+      "fonte": "src/converse/B013_Elad.u6s:158-167; dialoghi.po:32438",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 112,
+            "bit": 7
+          },
+          {
+            "tipo": "passo",
+            "id": "mantra_elad/risposta"
+          }
+        ]
+      },
+      "mai": "Il capitano Elad ha perso la nave e giura di aver smesso di bere: vorrebbe conoscere il Mantra dell'Onestà.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "mantra_elad/mantra_vero"
+              },
+              {
+                "tipo": "flag",
+                "npc": 112,
+                "bit": 6
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete insegnato a Elad il vero Mantra dell'Onestà. Il vecchio capitano sorride quando vi vede, poi torna al suo boccale di tè: le sue meditazioni, dice, finalmente andranno a buon fine.",
+          "voce": "Grazie! Ora finalmente le mie meditazioni andranno a buon fine!",
+          "chi": "Elad"
+        },
+        {
+          "esito": "amaro",
+          "testo": "Elad vi ha chiesto il Mantra dell'Onestà per diventare un uomo migliore, e voi gliene avete dato uno falso per cinque monete. Non ve lo chiederà più. L'ultima volta vi è sembrato di vederlo rubare un sorso dal boccale di qualcun altro; ma non potreste giurarci."
+        }
+      ]
+    },
+    {
+      "id": "karina",
+      "titolo": "Le due sorelle",
+      "luogo": "La carovana degli zingari e Moonglow",
+      "ritratto": 134,
+      "fonte": "mod/converse/B035_Karina.u6s:113-114; mod/converse/A041_Penumbra.u6s:82; dialoghi.po:10614, 37730",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "due_sorelle/karina"
+          },
+          {
+            "tipo": "flag",
+            "npc": 134,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 41,
+            "bit": 4
+          }
+        ]
+      },
+      "mai": "Karina, la figlia del sovrano degli zingari, ama la strada ma sente la mancanza di una sorella lontana.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "due_sorelle/saluto"
+              },
+              {
+                "tipo": "flag",
+                "npc": 134,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Avete portato a Karina il saluto di Penumbra, che la vede danzare nelle sue visioni. Le due sorelle non si sono incontrate, e la carovana è ripartita; ma Karina sa di non essere stata dimenticata.",
+          "voce": "Grazie! Adesso so che non mi ha dimenticata.",
+          "chi": "Karina"
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "due_sorelle/penumbra"
+              },
+              {
+                "tipo": "flag",
+                "npc": 41,
+                "bit": 4
+              }
+            ]
+          },
+          "esito": "lasciato",
+          "testo": "Penumbra vi aveva affidato un saluto per sua sorella Karina. La carovana degli zingari va e viene sulle strade di Britannia, e il saluto non è mai arrivato.",
+          "voce": "Ditele che sto bene, e che penso a lei.",
+          "chi": "Penumbra"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Karina chiede ancora a chi incontra notizie di sua sorella. Nessuno gliene ha portate."
+        }
+      ]
+    },
+    {
+      "id": "beh_lem",
+      "titolo": "Beh Lem, «soltanto uno»",
+      "luogo": "La Terra dei Gargoyle",
+      "ritratto": 164,
+      "fonte": "src/converse/B065_Beh_Lem.u6s:293, 339; dialoghi.po:45429",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "compagno",
+            "npc": 164
+          },
+          {
+            "tipo": "conosciuto",
+            "npc": 164
+          },
+          {
+            "tipo": "passo",
+            "id": "terra_gargoyle/beh_lem"
+          }
+        ]
+      },
+      "mai": "Nella Terra dei Gargoyle un piccolo gargoyle dalla pelle chiara, figlio dello studioso Valkadesh, aspetta qualcuno a cui fare da guida.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "morto",
+            "npc": 164
+          },
+          "esito": "amaro",
+          "testo": "Beh Lem, il figlio di Valkadesh, si era unito alla compagnia per restare con voi finché non ci fosse stata pace fra le vostre razze. È caduto prima di vederla, e nessuno l'ha riportato in vita.",
+          "voce": "Non andarmene finché non ci sarà pace fra le nostre razze!",
+          "chi": "Beh Lem"
+        },
+        {
+          "se": {
+            "tipo": "compagnia",
+            "npc": 164
+          },
+          "esito": "chiuso",
+          "testo": "Beh Lem, che non ha ancora un vero nome e si chiama «soltanto uno», ha mantenuto la promessa: è rimasto con voi fino alla pace fra le due razze. Vuole diventare studioso come suo padre Valkadesh; ora avrà qualcosa da raccontargli.",
+          "voce": "Non andarmene finché non ci sarà pace fra le nostre razze!",
+          "chi": "Beh Lem"
+        },
+        {
+          "se": {
+            "tipo": "compagno",
+            "npc": 164
+          },
+          "esito": "chiuso",
+          "testo": "Beh Lem, il piccolo figlio di Valkadesh, vi ha fatto da guida nella Terra dei Gargoyle. La pace che voleva vedere fra le due razze è arrivata; e lui vuole ancora diventare studioso come suo padre."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Avete conosciuto Beh Lem, che si chiama «soltanto uno» perché non ha ancora un vero nome. Non ha viaggiato con voi."
+        }
+      ]
+    },
+    {
+      "id": "artigiano",
+      "titolo": "Troppo tardi?",
+      "luogo": "La Terra dei Gargoyle",
+      "ritratto": 172,
+      "fonte": "mod/converse/B073_Goodscrafter.u6s:53, 166-167; dialoghi.po:47560, 47585",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 172,
+            "bit": 0
+          },
+          {
+            "tipo": "passo",
+            "id": "troppo_tardi/artigiano"
+          }
+        ]
+      },
+      "mai": "Nella Terra dei Gargoyle un artigiano senza nome ha perso tutta la famiglia nei cataclismi e ha smesso di lavorare.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "troppo_tardi/al_lavoro"
+              },
+              {
+                "tipo": "flag",
+                "npc": 172,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "L'artigiano senza nome ha perso la famiglia nei cataclismi e incolpava voi. Poi gli avete raccontato ciò che le statue dei tre principi vi avevano insegnato, e lui è tornato al suo banco. Gli altri gargoyle se ne sono accorti: il cuoco gli ha cucinato il primo pasto da un mese.",
+          "voce": "Avere creduto che per me fosse troppo tardi. Essermi sbagliato.",
+          "chi": "l'Artigiano"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "L'artigiano gargoyle che ha perso la famiglia nei cataclismi non lavora ancora. Per lui la salvezza è arrivata troppo tardi, e nessuno gli ha detto il contrario.",
+          "voce": "Ma sentire che la salvezza è giunta troppo tardi.",
+          "chi": "l'Artigiano"
+        }
+      ]
+    },
+    {
+      "id": "becchini",
+      "titolo": "L'imbalsamatore e il becchino",
+      "luogo": "Empath Abbey",
+      "ritratto": 178,
+      "fonte": "mod/converse/B079_Mole.u6s:119-139; mod/converse/B047_Glen.u6s:20",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "becchini/inizio"
+          },
+          {
+            "tipo": "flag",
+            "npc": 146,
+            "bit": 2
+          },
+          {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 2
+          }
+        ]
+      },
+      "mai": "A Empath Abbey Glen, l'imbalsamatore, e Mole, il suo becchino, non si rivolgono più la parola per una pala.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "becchini/ricompensa"
+              },
+              {
+                "tipo": "flag",
+                "npc": 146,
+                "bit": 6
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "La lite fra Glen e Mole è finita, e il vecchio Glen si è perfino ricordato di non aver mai pagato il suo becchino. Mole è tornato a scavare."
+        },
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "becchini/pala"
+              },
+              {
+                "tipo": "flag",
+                "npc": 178,
+                "bit": 7
+              },
+              {
+                "tipo": "traguardo",
+                "id": "pala_nuova"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Una pala nuova ha chiuso la lite prima che finisse il giro dei messaggi: Mole è tornato a scavare, e Glen se n'è accorto."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Glen e Mole non si parlano ancora, a Empath Abbey, e la pala rotta è sempre al centro della lite."
+        }
+      ]
+    },
+    {
+      "id": "beyvin",
+      "titolo": "I fiori per Beyvin",
+      "luogo": "Moonglow",
+      "ritratto": 40,
+      "fonte": "mod/converse/A040_Manrel.u6s:126, 153-154; reazioni.json R31; dialoghi.po:10455",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "fiori_per_beyvin/fiori"
+          },
+          {
+            "tipo": "flag",
+            "npc": 40,
+            "bit": 7
+          }
+        ]
+      },
+      "mai": "A Moonglow Manrel affida a chi va a trovare suo cugino Beyvin un mazzo di fiori per la tomba.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "passo",
+                "id": "fiori_per_beyvin/grazie"
+              },
+              {
+                "tipo": "flag",
+                "npc": 40,
+                "bit": 1
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "I fiori di Manrel sono arrivati sulla tomba di Beyvin, l'uomo più onesto di Moonglow, e Manrel ha capito dalla runa che li avete portati davvero.",
+          "voce": "Avrebbe preferito i narcisi, ma grazie.",
+          "chi": "Manrel"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Manrel vi aveva affidato dei fiori per la tomba di suo cugino Beyvin. Non ha mai saputo se ci sono arrivati."
+        }
+      ]
+    },
+    {
+      "id": "sherry",
+      "titolo": "L'amica di Lord British",
+      "luogo": "Castello di Lord British",
+      "ritratto": 9,
+      "fonte": "src/converse/A009_Sherry.u6s:126, 139; dialoghi.po:2105",
+      "mostra": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "compagno",
+            "npc": 9
+          },
+          {
+            "tipo": "passo",
+            "id": "sherry/formaggio"
+          }
+        ]
+      },
+      "mai": "Al castello vive Sherry, una topolina parlante a cui Lord British legge le storie della buonanotte.",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "morto",
+            "npc": 9
+          },
+          "esito": "amaro",
+          "testo": "Sherry, la topolina di Lord British, vi aveva seguito per infilarsi dove voi non passavate. È caduta durante il viaggio, e al castello nessuno le legge più le storie della buonanotte."
+        },
+        {
+          "se": {
+            "tipo": "compagno",
+            "npc": 9
+          },
+          "esito": "chiuso",
+          "testo": "Sherry, la topolina di Lord British, ha viaggiato con voi e si è infilata dove voi non passavate. Al castello la aspettano ancora le storie della buonanotte che il re le legge.",
+          "voce": "Posso infilarmi in aperture troppo strette per voi!",
+          "chi": "Sherry"
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Sherry ha avuto il suo formaggio, ma non ha mai lasciato il castello di Lord British."
+        }
+      ]
+    },
+    {
+      "id": "gargoyle",
+      "titolo": "I gargoyle caduti",
+      "luogo": "Britannia e la Terra dei Gargoyle",
+      "fonte": "il cubo dei conteggi del cronista (uccisioni, specie 362 e 363; png_uccisi); traguardi_nuovi.json gargoyle_20; dialoghi.po:47532",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "gargoyle_min",
+            "valore": 20
+          },
+          "esito": "amaro",
+          "testo": "La pace fra le due razze è arrivata, ma per {gargoyle} gargoyle è arrivata troppo tardi: tanti ne sono caduti per mano della compagnia. Nel mondo di sotto molte famiglie, come quella dell'artigiano, non torneranno.",
+          "voce": "Supporre che siate qui per uccidere anche me. E sia.",
+          "chi": "l'Artigiano, a chi non porta l'amuleto"
+        },
+        {
+          "se": {
+            "tipo": "gargoyle_min",
+            "valore": 1
+          },
+          "esito": "amaro",
+          "testo": "Prima della pace la compagnia ha abbattuto {gargoyle} gargoyle. Erano nemici, allora: il Libro delle Profezie diceva che venivate a distruggere il loro popolo, e loro presidiavano i santuari."
+        },
+        {
+          "esito": "chiuso",
+          "testo": "Per quanto il diario ha visto, la compagnia non ha abbattuto nessun gargoyle. Siete arrivati alla pace senza il sangue di quel popolo sulle mani."
+        }
+      ]
+    },
+    {
+      "id": "gargoyle_con_nome",
+      "titolo": "Gargoyle che avevano un nome",
+      "luogo": "La Terra dei Gargoyle",
+      "fonte": "il cubo dei conteggi del cronista (png_uccisi), dati/personaggi.json",
+      "mostra": {
+        "tipo": "gargoyle_con_nome"
+      },
+      "varianti": [
+        {
+          "esito": "amaro",
+          "testo": "Fra i gargoyle caduti per mano della compagnia, alcuni avevano un posto e un mestiere che tutti conoscevano nella Terra dei Gargoyle: {gargoyle_nomi}."
+        }
+      ]
+    },
+    {
+      "id": "karma",
+      "titolo": "Il karma dell'Avatar",
+      "luogo": "Il cammino delle virtù",
+      "fonte": "la serie 'karma' del cronista, al finale; le fasce della barra del karma (karma_bar.cpp)",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 99
+          },
+          "esito": "chiuso",
+          "testo": "Siete arrivati al Codex con il karma al massimo: {karma}, «{fascia}». Per i due popoli, il Falso Profeta era la virtù fatta persona."
+        },
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 80
+          },
+          "esito": "chiuso",
+          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Naxatilor, leggendovi l'aura, avrebbe detto di vedere una creatura d'onore."
+        },
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 60
+          },
+          "esito": "chiuso",
+          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Qualche macchia c'è; il cammino resta quello della virtù."
+        },
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 40
+          },
+          "esito": "lasciato",
+          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Britannia vi ha visto inciampare più di una volta sulla via della virtù."
+        },
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 0
+          },
+          "esito": "amaro",
+          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». A corte Lord British e Sir Geoffrey richiamano chi ha il karma così basso. La missione è compiuta; la virtù, un po' meno."
+        },
+        {
+          "esito": "lasciato",
+          "testo": "Il diario non ha visto il karma con cui siete arrivati al Codex."
+        }
+      ]
+    },
+    {
+      "id": "caduti",
+      "titolo": "I compagni caduti",
+      "luogo": "Sulla strada",
+      "fonte": "le righe «… cade in battaglia.» del diario e la memoria 'caduti' del cronista",
+      "varianti": [
+        {
+          "se": {
+            "tipo": "ancora_morti"
+          },
+          "esito": "amaro",
+          "testo": "Non tutti quelli che vi hanno seguito hanno visto la fine del viaggio. Caduti in battaglia e mai riportati in vita: {morti_ora}. Caduti lungo la strada, in tutto: {caduti}."
+        },
+        {
+          "se": {
+            "tipo": "caduti_min",
+            "valore": 1
+          },
+          "esito": "chiuso",
+          "testo": "Lungo la strada qualcuno è caduto in battaglia ({caduti}); ma nessuno è rimasto indietro: alla fine del viaggio erano tutti di nuovo in piedi."
+        },
+        {
+          "esito": "chiuso",
+          "testo": "Per quanto il diario ha visto, nessun compagno è caduto in battaglia: tutti quelli che vi hanno seguito sono arrivati alla fine del viaggio."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+; Lensmaker - CONVERSE.B elemento 71, NPC 170
+; Onda 2 dell'audit del 15/12/2026 (lotto R4, il mondo si accorge di te nella seconda meta' del gioco):
+;   bit 3 R47, la Lente di Britannia (394) nella compagnia, quella che Ephemerides ha fuso dalla spada di vetro
+;   (src/converse/A035_Ephemerides.u6s:159-171): una volta sola, al saluto di ritorno, poi le sue domande (L000).
+    SIDENT 170 "Lensmaker"
+    SLOOK "a very old gargoyle."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF 21 VAR d3:0 EQ EVAL
+    TEXT "The gargoyle gasps in terror and wheezes, \"An-bal-sil-fer!\""
+    WAIT
+    TEXT "\n\nThen he faints dead away!\n"
+    WORKTYPE d3:235 EVAL d3:145 EVAL
+    BYE
+    ENDIF
+    IF d3:76 d3:0 OBJINPARTY d3:1 NE EVAL
+    TEXT "The gargoyle gasps in terror and wheezes, \"The False Prophet!\""
+    WAIT
+    TEXT "\n\nThen he faints dead away!\n"
+    WORKTYPE d3:235 EVAL d3:145 EVAL
+    BYE
+    ENDIF
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    TEXT "The venerable gargoyle peers at you."
+    WAIT
+    TEXT "\n\n\"Greetings, False Prophet.\""
+    WAIT
+    TEXT "\n\n\"To have been told by @Naxatilor, long ago, that the you would one day come to me, wearing the Amulet of Submission.\""
+    WAIT
+    TEXT "\n\n\"To never have believed it would come to pass.\""
+    WAIT
+    TEXT "\n\n\"To ask what service I can perform?\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    ENDIF
+    IF d4:394 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "The eyes of the venerable gargoyle fall upon the Britannian Lens.*\n\n\"To see a lens made by human hands!\" He peers at it closely. \"To find the work crude... but true. To have not believed your people capable of it.\"*\n\n\"To ask how again I may help you?\""
+    SETF d3:235 EVAL d3:3 EVAL
+    JUMP L000
+    ENDIF
+    IF d3:235 d3:2 FLAG d3:0 EQ EVAL
+    TEXT "\"To ask how again I may help you?\""
+    JUMP L000
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d4:395 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"To wonder why you have not brought back the broken lens?!\""
+    WAIT
+    TEXT "\n\n\"To have already told you that I need it in order to craft a new one!\""
+    WAIT
+    TEXT "\n\n\"To ask what you think I can do without it?\""
+    JUMP L000
+    ELSE
+    JUMP L001
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "vort,lens"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d4:395 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"To remember little from so long ago,\" the gargoyle croaks."
+    WAIT
+    TEXT "\n\n\"To require the pieces of the lens in order to make a new copy.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L000
+    ELSE
+    JUMP L001
+    ENDIF
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To lack a name, of course.\""
+    WAIT
+    TEXT "\n\n\"But to be called Lor-wis-lem, the scholar of light, by many learned gargoyles.\""
+    WAIT
+    TEXT "\n\nAs he says this, the ancient gargoyle beams with pride."
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"To craft the finest lenses in the land,\" the gargoyle says proudly."
+    WAIT
+    TEXT "\n\n\"Also to teach my young @apprentices not to cut themselves on the glass!\""
+    JUMP L000
+    KEYWORDS "teac,youn,appr"
+    ANSWER
+    TEXT "\"To be nearing the end of my @time.\""
+    WAIT
+    TEXT "\n\n\"To have one last sacred duty:\""
+    WAIT
+    TEXT "\n\n\"To pass on my skill to the next generation.\""
+    JUMP L000
+    KEYWORDS "end,time"
+    ANSWER
+    TEXT "\"To be over a thousand years old.\""
+    WAIT
+    TEXT "\n\n\"To seem a mere youth compared to @Naxatilor, however.\""
+    JUMP L000
+    KEYWORDS "naxa"
+    ANSWER
+    TEXT "\"To have helped Naxatilor create the Vortex Lens, centuries ago.\""
+    WAIT
+    TEXT "\n\n\"To have found him venerable and ancient even then!\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"To be honored to have helped you, False Prophet.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"To be old. To suggest you ask that of others.\""
+    JUMP L000
+    ENDANSWER
+L001:
+    TEXT "\"To see the shattered Vortex Lens you carry.\""
+    WAIT
+    TEXT "\n\n\"To remember making it, so very long ago.\""
+    WAIT
+    TEXT "\n\n"
+    DELETE 0 VAR EVAL d4:395 EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "Taking the shards of glass, the lensmaker turns to his grinding table."
+    WAIT
+    TEXT "\n\nIn a short while, he has crafted a new Vortex Lens!"
+    WAIT
+    TEXT "\n\n\"To have far greater skill now than when first I made this lens,\" he says smugly."
+    WAIT
+    TEXT "\n\n\"To require little time to repair it.\""
+    WAIT
+    TEXT "\n\nHe hands you the restored Vortex Lens."
+    NEW 0 VAR EVAL d4:396 EVAL d3:0 EVAL d3:1 EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    JUMP L000

@@ -30,8 +30,15 @@ const SEZIONI = [
     'traguardi' => ['file' => 'traguardi.php', 'nome' => 'Traguardi', 'tessera' => 592, 'famiglia' => 'magenta', 'gruppo' => 'compagnia'],
     'statistiche' => ['file' => 'statistiche.php', 'nome' => 'Annali', 'tessera' => 861, 'famiglia' => 'magenta',
         'gruppo' => 'compagnia', 'pronta' => false],
+    // onda 2 (audit del 15/12/2026): il cammino delle virtu' e l'epilogo «Che ne e' stato di Britannia»; la tessera e' la
+    // Runa della Spiritualita', la virtu' che li somma tutti (virtu.php)
+    'virtu' => ['file' => 'virtu.php', 'nome' => 'Virtù', 'tessera' => 878, 'famiglia' => 'magenta', 'gruppo' => 'compagnia',
+        'pronta' => false],
     'manuale' => ['file' => 'manuale.php', 'nome' => 'Manuale', 'tessera' => 570, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
     'incantesimi' => ['file' => 'incantesimi.php', 'nome' => 'Incantesimi', 'tessera' => 568, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
+    // onda 2: la Biblioteca dell'Avatar, i testi letti, il taccuino dei mantra e il canzoniere (biblioteca.php)
+    'biblioteca' => ['file' => 'biblioteca.php', 'nome' => 'Biblioteca', 'tessera' => 690, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
+        'pronta' => false],
     'archivio' => ['file' => 'archivio.php', 'nome' => 'Archivio', 'tessera' => 678, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
 ];
 // sul telefono: quattro pulsanti fissi in basso piu' "altro"; il terzo e' Personaggi quando c'e', se no Traguardi (D11)

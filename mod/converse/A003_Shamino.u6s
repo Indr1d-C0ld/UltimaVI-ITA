@@ -24,6 +24,22 @@
     SETF d3:235 EVAL d3:1 EVAL
     JUMP L000
     ENDIF
+; Onda 2 dell'audit del 15/12/2026 (lotto R4, la seconda meta' del gioco), prima del karma:
+;   bit 3 R38, la profezia letta da Mariah (bit 6 di Mariah);
+;   bit 4 R43, ha meditato al Santuario della Spiritualita', la virtu' del ranger (bit 0 di 198, che si azzera
+;     all'ottavo santuario: chi arriva dopo puo' non sentirla).
+    IF d3:33 d3:6 FLAG d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"I keep thinking about that prophecy. To them, we're the ones who came and stole the holiest thing they had.\"*\n\n\"I'm not saying they're right. I'm saying I'd like to understand them before we have to fight them.\""
+    SETF d3:235 EVAL d3:3 EVAL
+    JUMP L000
+    ENDIF
+    IF d3:198 0 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"Since you spoke the mantra at the shrine of Spirituality, I've slept better than I have in years.\"*\n\n\"Strange. I've never cared much for shrines. I always found the spirit more easily under the trees.\""
+    SETF d3:235 EVAL d3:4 EVAL
+    JUMP L000
+    ENDIF
     IF 20 VAR d3:40 LT d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
     WAIT
     TEXT "\n\n\"The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to.\""

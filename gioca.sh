@@ -72,8 +72,8 @@ indicizza "$@"
 
 # Il cronista e ScummVM partono in background e il lanciatore li aspetta: cosi' i segnali li decide lui.
 # Ctrl+C nel terminale (SIGINT), un kill del lanciatore (SIGTERM) o il terminale chiuso (SIGHUP) diventano un SIGTERM
-# a ScummVM, che per SDL e' una richiesta di uscita come la chiusura della finestra (una scena puo' non darle retta:
-# allora si continua a giocare, col cronista); il lanciatore aspetta che ScummVM esca davvero e solo allora ferma il
+# a ScummVM, che per SDL e' una richiesta di uscita come la chiusura della finestra (dall'onda 2 la rispettano anche le
+# scene: introduzione, zingara); il lanciatore aspetta che ScummVM esca davvero e solo allora ferma il
 # cronista. Il cronista (--da-gioca) non si ferma per SIGINT e SIGHUP: lo ferma il lanciatore; se il lanciatore muore
 # senza fermarlo (SIGKILL), il cronista se ne accorge e si ferma da se' quando il gioco non tiene piu' il lucchetto.
 # Lo stato del cronista e' in privato/cronista.stato (JSON), il suo registro in privato/cronista.log.

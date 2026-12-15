@@ -22,6 +22,15 @@ L900:
     WAIT
     TEXT "\n\nHe raises himself painfully on one elbow.*\n\n\"Thou hast spoken the mantra at the very altar where my men fell? Then they did not fall for nothing.\""
     SETF d3:235 EVAL d3:1 EVAL
+    JUMP L001
+    ENDIF
+; Onda 2 dell'audit del 15/12/2026 (lotto R4): bit 2 R48, una pietra lunare (73, qualunque) nella compagnia, una
+;   volta sola; Gertan l'ha vista sul santuario, nel campo di forza (src/converse/B025_Gertan.u6s:46). R32 ora salta
+;   a L001, cosi' ne esce una per conversazione.
+    IF d3:73 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHe notices the moonstone among your things.*\n\n\"A moonstone! There was one upon the shrine, in that violet glow. I could not get within a sword's length of it.\"*\n\n\"And thou dost carry one about like a pebble. Thou art of sterner stuff than I, $G.\""
+    SETF d3:235 EVAL d3:2 EVAL
     ENDIF
 L001:
     TEXT "\n"

@@ -1,0 +1,672 @@
+{
+  "versione": 1,
+  "nota": "Il cammino delle virtù (onda 2 dell'audit del 15/12/2026): per ogni virtù di Britannia e dei gargoyle, le missioni, i passi, i traguardi e le voci di karma che la riguardano. Lo legge assets/virtu.js; lo controlla strumenti/controlla_virtu.py. Le missioni, i passi e i traguardi sono quelli di catalogo.json, traguardi_generali.json e traguardi_nuovi.json; 'ombre' sono i traguardi che la offendono (non contano per accenderla). Il karma: 'cause' del registro (furto, borseggio, guardie, caduto, specchio) e 'png' (le variazioni di karma dei dialoghi di quel personaggio). Le attribuzioni che non vengono dal gioco ma da una lettura (il karma dei compagni caduti alla Compassione, Glen e Mole all'Amore...) sono scelte nostre; 'perche' le spiega senza svelare niente (si legge a ogni livello di spoiler). 'statua' e 'sillaba' dei principi gargoyle si mostrano solo a passo compiuto (sacra_missione/<id>) o con «Tutto»; 'svela' è la condizione che scopre il cerchio dei gargoyle.",
+  "cerchi": [
+    {
+      "id": "britannia",
+      "nome": "Le virtù di Britannia",
+      "sottotitolo": "Verità, Amore e Coraggio, i tre principi del Codex",
+      "spiega": "Dai tre principi nascono le otto virtù: ciascun principio da solo, a due a due, tutti e tre insieme, e nessuno. Il cerchio si accende con ciò che avete fatto: le rune, i santuari, le missioni e i traguardi di ogni virtù.",
+      "principi": [
+        {
+          "id": "verita",
+          "nome": "Verità",
+          "colore": "#5555ff",
+          "fiamma": "la fiamma della Verità, al Lycaeum",
+          "missioni": [
+            "libro_profezie"
+          ],
+          "passi": [],
+          "traguardi": [
+            "tre_fiamme",
+            "studente_modello",
+            "tavola_ricomposta"
+          ],
+          "perche": "Il principio della Verità: la sua fiamma arde al Lycaeum di Moonglow."
+        },
+        {
+          "id": "amore",
+          "nome": "Amore",
+          "colore": "#ffcb14",
+          "fiamma": "la fiamma dell'Amore, a Empath Abbey",
+          "missioni": [
+            "becchini",
+            "due_sorelle"
+          ],
+          "passi": [],
+          "traguardi": [
+            "tre_fiamme",
+            "pala_nuova"
+          ],
+          "perche": "Il principio dell'Amore: la sua fiamma arde a Empath Abbey."
+        },
+        {
+          "id": "coraggio",
+          "nome": "Coraggio",
+          "colore": "#df0000",
+          "fiamma": "la fiamma del Coraggio, a Serpent's Hold",
+          "missioni": [
+            "scudo_serpente"
+          ],
+          "passi": [],
+          "traguardi": [
+            "tre_fiamme"
+          ],
+          "perche": "Il principio del Coraggio: la sua fiamma arde a Serpent's Hold."
+        }
+      ],
+      "virtu": [
+        {
+          "id": "onesta",
+          "nome": "Onestà",
+          "principi": [
+            "verita"
+          ],
+          "colore": "#5555ff",
+          "citta": "Moonglow",
+          "runa": 242,
+          "tessera": 872,
+          "santuario": 0,
+          "mantra": "ahm",
+          "sotterraneo": "Deceit",
+          "missioni": [
+            "runa_onesta",
+            "fiori_per_beyvin",
+            "mantra_elad",
+            "carta_di_nathaniel"
+          ],
+          "passi": [
+            "santuari/liberazione_0",
+            "santuari/santuario_0",
+            "pietre_lunari/pietra_0"
+          ],
+          "traguardi": [
+            "un_nome_onesto",
+            "permesso_onesto",
+            "onesto_fino_in_fondo",
+            "deceit_1",
+            "deceit_4"
+          ],
+          "ombre": [
+            "elad_bugia",
+            "bugia_ariana",
+            "mani_lunghe",
+            "al_ladro",
+            "mani_di_velluto"
+          ],
+          "karma": {
+            "cause": [
+              "furto",
+              "borseggio"
+            ],
+            "png": [
+              40,
+              41,
+              112,
+              147,
+              192
+            ]
+          },
+          "perche": "Onestà è la Verità da sola. Qui contano anche i furti, che costano karma, e chi vi chiede la verità."
+        },
+        {
+          "id": "compassione",
+          "nome": "Compassione",
+          "principi": [
+            "amore"
+          ],
+          "colore": "#ffcb14",
+          "citta": "Britain",
+          "runa": 243,
+          "tessera": 873,
+          "santuario": 1,
+          "mantra": "mu",
+          "sotterraneo": "Despise",
+          "missioni": [
+            "runa_compassione",
+            "silenzio_matt",
+            "colomba_di_cove"
+          ],
+          "passi": [
+            "rune_restituite/compassione",
+            "prime_piste/feriti",
+            "santuari/liberazione_1",
+            "santuari/santuario_1",
+            "pietre_lunari/pietra_1"
+          ],
+          "traguardi": [
+            "promessa_ariana",
+            "musica_nelle_mani",
+            "in_buone_mani",
+            "un_cuore_grande",
+            "despise_1",
+            "despise_3"
+          ],
+          "ombre": [
+            "mai_piu"
+          ],
+          "karma": {
+            "cause": [
+              "caduto"
+            ],
+            "png": [
+              13,
+              15,
+              19,
+              47,
+              123,
+              185,
+              193
+            ]
+          },
+          "perche": "Compassione è l'Amore da solo. Il karma perso quando un compagno cade in battaglia lo mettiamo qui: è la cura di chi vi segue."
+        },
+        {
+          "id": "valore",
+          "nome": "Valore",
+          "principi": [
+            "coraggio"
+          ],
+          "colore": "#df0000",
+          "citta": "Jhelom",
+          "runa": 244,
+          "tessera": 874,
+          "santuario": 2,
+          "mantra": "ra",
+          "sotterraneo": "Destard",
+          "missioni": [
+            "runa_valore",
+            "demone_del_deserto"
+          ],
+          "passi": [
+            "santuari/liberazione_2",
+            "santuari/santuario_2",
+            "pietre_lunari/pietra_2"
+          ],
+          "traguardi": [
+            "destard_1",
+            "destard_4",
+            "uovo_drago"
+          ],
+          "ombre": [],
+          "karma": {
+            "cause": [],
+            "png": [
+              194
+            ]
+          },
+          "perche": "Valore è il Coraggio da solo."
+        },
+        {
+          "id": "giustizia",
+          "nome": "Giustizia",
+          "principi": [
+            "verita",
+            "amore"
+          ],
+          "colore": "#049e00",
+          "citta": "Yew",
+          "runa": 245,
+          "tessera": 875,
+          "santuario": 3,
+          "mantra": "beh",
+          "sotterraneo": "Wrong",
+          "missioni": [
+            "runa_giustizia"
+          ],
+          "passi": [
+            "fantasma_quenton/confronto",
+            "santuari/liberazione_3",
+            "santuari/santuario_3",
+            "pietre_lunari/pietra_3"
+          ],
+          "traguardi": [
+            "niente_patti",
+            "wrong_1",
+            "wrong_4"
+          ],
+          "ombre": [
+            "dietro_le_sbarre"
+          ],
+          "karma": {
+            "cause": [
+              "guardie"
+            ],
+            "png": [
+              60,
+              61,
+              195
+            ]
+          },
+          "perche": "Giustizia è Verità e Amore insieme. Le guardie in allarme costano karma, e contano qui."
+        },
+        {
+          "id": "sacrificio",
+          "nome": "Sacrificio",
+          "principi": [
+            "amore",
+            "coraggio"
+          ],
+          "colore": "#eb9200",
+          "citta": "Minoc",
+          "runa": 246,
+          "tessera": 876,
+          "santuario": 4,
+          "mantra": "cah",
+          "sotterraneo": "Covetous",
+          "missioni": [
+            "runa_sacrificio"
+          ],
+          "passi": [
+            "santuari/liberazione_4",
+            "santuari/santuario_4",
+            "pietre_lunari/pietra_4"
+          ],
+          "traguardi": [
+            "covetous_1",
+            "covetous_4"
+          ],
+          "ombre": [],
+          "karma": {
+            "cause": [],
+            "png": [
+              153,
+              196
+            ]
+          },
+          "perche": "Sacrificio è Amore e Coraggio insieme."
+        },
+        {
+          "id": "onore",
+          "nome": "Onore",
+          "principi": [
+            "verita",
+            "coraggio"
+          ],
+          "colore": "#aa00aa",
+          "citta": "Trinsic",
+          "runa": 247,
+          "tessera": 877,
+          "santuario": 5,
+          "mantra": "summ",
+          "sotterraneo": "Shame",
+          "missioni": [
+            "runa_onore"
+          ],
+          "passi": [
+            "rune_restituite/onore",
+            "mappa_strappata/promessa",
+            "mappa_strappata/mantello",
+            "santuari/liberazione_5",
+            "santuari/santuario_5",
+            "pietre_lunari/pietra_5"
+          ],
+          "traguardi": [
+            "parola_d_onore",
+            "parola_di_pirata",
+            "promessa_mantenuta",
+            "niente_accordo",
+            "aura_onore",
+            "shame_1",
+            "shame_4"
+          ],
+          "ombre": [
+            "parola_non_data"
+          ],
+          "karma": {
+            "cause": [],
+            "png": [
+              76,
+              116,
+              197
+            ]
+          },
+          "perche": "Onore è Verità e Coraggio insieme: la parola data e mantenuta."
+        },
+        {
+          "id": "spiritualita",
+          "nome": "Spiritualità",
+          "principi": [
+            "verita",
+            "amore",
+            "coraggio"
+          ],
+          "colore": "#cbcbcb",
+          "citta": "Skara Brae",
+          "runa": 248,
+          "tessera": 878,
+          "santuario": 6,
+          "mantra": "om",
+          "sotterraneo": null,
+          "missioni": [
+            "runa_spiritualita",
+            "fantasma_quenton",
+            "fuochi_fatui"
+          ],
+          "passi": [
+            "santuari/liberazione_6",
+            "santuari/santuario_6",
+            "pietre_lunari/pietra_6"
+          ],
+          "traguardi": [
+            "santuario_spiritualita",
+            "pace_quenton",
+            "voce_aldila"
+          ],
+          "ombre": [
+            "sette_anni"
+          ],
+          "karma": {
+            "cause": [],
+            "png": [
+              89,
+              91,
+              198
+            ]
+          },
+          "perche": "Spiritualità è la somma dei tre principi."
+        },
+        {
+          "id": "umilta",
+          "nome": "Umiltà",
+          "principi": [],
+          "colore": "#454545",
+          "citta": "New Magincia",
+          "runa": 249,
+          "tessera": 879,
+          "santuario": 7,
+          "mantra": "lum",
+          "sotterraneo": "Hythloth",
+          "missioni": [
+            "runa_umilta"
+          ],
+          "passi": [
+            "santuari/liberazione_7",
+            "santuari/santuario_7",
+            "pietre_lunari/pietra_7"
+          ],
+          "traguardi": [
+            "katrina_compagna",
+            "resa_onorevole",
+            "hythloth_1",
+            "hythloth_4"
+          ],
+          "ombre": [],
+          "karma": {
+            "cause": [],
+            "png": [
+              92,
+              199
+            ]
+          },
+          "perche": "Umiltà è l'assenza dei principi: nessuno dei tre, e nessun vanto."
+        }
+      ],
+      "centro": {
+        "nome": "Il cammino dell'Avatar",
+        "missioni": [
+          "missione_avatar",
+          "santuari",
+          "pietre_lunari"
+        ],
+        "traguardi": [
+          "prima_meditazione",
+          "sentiero_luminoso",
+          "pellegrino",
+          "otto_parole",
+          "g_runa_1",
+          "g_rune_4",
+          "g_rune_8",
+          "karma_99",
+          "redenzione",
+          "esempio_per_tutti",
+          "nessuna_ombra"
+        ],
+        "ombre": [
+          "passo_falso",
+          "cammino_incerto",
+          "macchia_sull_anima",
+          "le_malelingue",
+          "g_karma_basso"
+        ]
+      }
+    },
+    {
+      "id": "gargoyle",
+      "nome": "Le virtù dei gargoyle",
+      "sottotitolo": "Controllo, Passione e Diligenza, dal Libro dei Cerchi",
+      "spiega": "«Tutto comincia con i tre principi: Controllo, Passione e Diligenza.» Il Libro dei Cerchi dei gargoyle disegna lo stesso cerchio di Britannia con altri nomi, e il loro Codex è lo stesso.",
+      "svela": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "passo",
+            "id": "terra_gargoyle/lingua"
+          },
+          {
+            "tipo": "passo",
+            "id": "terra_gargoyle/terra"
+          },
+          {
+            "tipo": "passo",
+            "id": "sacra_missione/tempio"
+          }
+        ]
+      },
+      "principi": [
+        {
+          "id": "controllo",
+          "nome": "Controllo",
+          "colore": "#5555ff",
+          "statua": "Mondain",
+          "sillaba": "un",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/controllo"
+          ],
+          "traguardi": [],
+          "perche": "Il primo dei tre principi dei gargoyle."
+        },
+        {
+          "id": "passione",
+          "nome": "Passione",
+          "colore": "#df0000",
+          "statua": "Minax",
+          "sillaba": "or",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/passione"
+          ],
+          "traguardi": [],
+          "perche": "Il secondo dei tre principi dei gargoyle."
+        },
+        {
+          "id": "diligenza",
+          "nome": "Diligenza",
+          "colore": "#ffcb14",
+          "statua": "Exodus",
+          "sillaba": "us",
+          "missioni": [
+            "troppo_tardi"
+          ],
+          "passi": [
+            "sacra_missione/diligenza"
+          ],
+          "traguardi": [],
+          "perche": "Il terzo dei tre principi dei gargoyle."
+        }
+      ],
+      "virtu": [
+        {
+          "id": "direzione",
+          "nome": "Direzione",
+          "principi": [
+            "controllo"
+          ],
+          "colore": "#5555ff",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/controllo"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«Dal Controllo nasce la Direzione.»"
+        },
+        {
+          "id": "sentimento",
+          "nome": "Sentimento",
+          "principi": [
+            "passione"
+          ],
+          "colore": "#df0000",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/passione"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«Dalla Passione nasce il Sentimento.»"
+        },
+        {
+          "id": "perseveranza",
+          "nome": "Perseveranza",
+          "principi": [
+            "diligenza"
+          ],
+          "colore": "#ffcb14",
+          "missioni": [
+            "troppo_tardi"
+          ],
+          "passi": [
+            "sacra_missione/diligenza"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«Dalla Diligenza nasce la Perseveranza.»"
+        },
+        {
+          "id": "equilibrio",
+          "nome": "Equilibrio",
+          "principi": [
+            "controllo",
+            "passione"
+          ],
+          "colore": "#aa00aa",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/controllo",
+            "sacra_missione/passione"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«Il Controllo si unisce alla Passione per dare l'Equilibrio.»"
+        },
+        {
+          "id": "realizzazione",
+          "nome": "Realizzazione",
+          "principi": [
+            "passione",
+            "diligenza"
+          ],
+          "colore": "#eb9200",
+          "missioni": [],
+          "passi": [
+            "sacra_missione/passione",
+            "sacra_missione/diligenza"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«La Passione si unisce alla Diligenza per generare la Realizzazione.»"
+        },
+        {
+          "id": "precisione",
+          "nome": "Precisione",
+          "principi": [
+            "diligenza",
+            "controllo"
+          ],
+          "colore": "#049e00",
+          "missioni": [
+            "lenti"
+          ],
+          "passi": [
+            "sacra_missione/diligenza",
+            "sacra_missione/controllo"
+          ],
+          "traguardi": [],
+          "ombre": [],
+          "perche": "«La Diligenza si congiunge al Controllo per produrre la Precisione.»"
+        },
+        {
+          "id": "singolarita",
+          "nome": "Singolarità",
+          "principi": [
+            "controllo",
+            "passione",
+            "diligenza"
+          ],
+          "colore": "#cbcbcb",
+          "mantra": "un or us",
+          "missioni": [
+            "sacra_missione"
+          ],
+          "passi": [],
+          "traguardi": [
+            "vecchi_nemici",
+            "principi_gargoyle",
+            "in_sacra_missione",
+            "sopra_le_montagne"
+          ],
+          "ombre": [
+            "respinto"
+          ],
+          "karma": {
+            "cause": [],
+            "png": [
+              200
+            ]
+          },
+          "perche": "«I tre principi si fondono a formare la Singolarità. Questa è l'ottava virtù, ma è anche la prima.»"
+        },
+        {
+          "id": "ordine",
+          "nome": "Ordine",
+          "principi": [],
+          "colore": "#454545",
+          "missioni": [
+            "terra_gargoyle"
+          ],
+          "passi": [],
+          "traguardi": [
+            "g_lingua",
+            "resa_onorevole",
+            "senza_nome",
+            "due_contadini"
+          ],
+          "ombre": [
+            "gargoyle_20"
+          ],
+          "karma": {
+            "cause": [],
+            "png": [
+              167
+            ]
+          },
+          "perche": "«L'assenza dei principi indica la settima virtù, l'Ordine.»"
+        }
+      ],
+      "centro": {
+        "nome": "Il Codex, per i due popoli",
+        "missioni": [
+          "sacra_missione",
+          "lenti"
+        ],
+        "traguardi": [
+          "codex_restituito",
+          "g_codex"
+        ],
+        "ombre": []
+      }
+    }
+  ]
+}

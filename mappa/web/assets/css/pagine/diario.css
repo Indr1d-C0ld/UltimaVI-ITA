@@ -364,3 +364,68 @@
 /* Onda 1, D9: il cartiglio della prima visita al posto della scheda con gli zeri */
 .sezione-diario .primo-viaggio { margin: 0 0 calc(6 * var(--px)); max-width: 52rem; }
 .sezione-diario .primo-viaggio h2 { margin-top: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Onda 2 (audit del 15/12/2026, assets/diario_extra.js): in cima la voce di taverna, i quasi fatti e le missioni
+   ferme; la cronaca in capitoli; i passi chiusi da un'altra strada. Gli stessi ruoli e token di sopra.
+   --------------------------------------------------------------------------------------------------------------- */
+.in-cima { display: grid; gap: calc(8 * var(--px)); margin: 0 0 calc(8 * var(--px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(150 * var(--px))), 1fr)); align-items: start; }
+.in-cima[hidden] { display: none; }
+.riquadro-cima { min-width: 0; }
+.riquadro-cima h2 { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: 0 0 calc(4 * var(--px));
+  color: var(--inchiostro-scena); }
+.riquadro-cima p { margin: 0 0 calc(2 * var(--px)); font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.riquadro-cima > div > :last-child { margin-bottom: 0; }
+.testo-voce { font-style: italic; color: var(--inchiostro); }
+.quando-voce, .voce-chiesta { font-style: normal; }
+.elenco-quasi, .elenco-ferme { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(3 * var(--px)); }
+.voce-quasi { min-width: 0; font-size: .9375rem; line-height: 1.5rem; }
+.voce-quasi .avanzamento { margin: var(--px) 0 0; }
+.titolo-quasi, .titolo-ferma { text-decoration-thickness: var(--px); text-underline-offset: var(--px); overflow-wrap: anywhere; }
+.voce-ferma { font-size: .9375rem; line-height: 1.5rem; overflow-wrap: anywhere; }
+.giorni-ferma { color: var(--spento); white-space: nowrap; }
+
+.scelta-capitoli { margin: 0 0 calc(6 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.scelta-capitoli:empty { display: none; }
+.etichetta-capitoli { color: var(--spento); }
+.modo-capitoli { text-align: left; text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
+.modo-capitoli[aria-pressed="true"] { color: var(--inchiostro); text-decoration: none; }
+.modo-capitoli[aria-pressed="true"]::before { content: "\2625\0020"; }
+
+.capitolo { list-style: none; margin: calc(10 * var(--px)) 0 calc(4 * var(--px)); }
+.cronaca > .capitolo:first-child { margin-top: 0; }
+.testa-capitolo { padding: 0 0 calc(3 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; }
+.numero-capitolo { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.titolo-capitolo { margin: 0 0 var(--px); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+.date-capitolo { margin: 0; }
+.epigrafe { margin: calc(4 * var(--px)) 0 0 calc(12 * var(--px)); font-style: italic; color: var(--inchiostro);
+  font-size: .9375rem; line-height: 1.5rem; }
+.epigrafe cite { display: block; font-style: normal; color: var(--spento); }
+.epigrafe cite::before { content: "\2014\0020"; }
+.voce-capitolo { margin: calc(4 * var(--px)) 0 0; }
+.voce-capitolo p { margin: 0; font-size: .9375rem; line-height: 1.5rem; }
+.etichetta-voce { display: block; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.capitolo + .giorno-reale { margin-top: calc(2 * var(--px)); }
+
+/* un passo chiuso da un'altra strada: barrato, col ricordo di cio' che e' successo; la freccia che gira al posto
+   dell'ankh */
+.passi > li.altra-strada { color: var(--inchiostro-scena); }
+.segno-strada { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.testo-passo-escluso { color: var(--spento); text-decoration-thickness: var(--px); }
+.ricordo-strada { font-style: italic; }
+.etichetta-strada { font-style: normal; color: var(--spento); }
+.date-evento .etichetta-strada { font-style: italic; }
+.nota-ferma, .nota-parole { color: var(--inchiostro-scena); }
+.parola-mai { quotes: "«" "»"; color: var(--inchiostro); }
+
+/* sul telefono il pannello in cima resta corto: tre traguardi quasi fatti, non cinque */
+@media (max-width: 700px) {
+  .elenco-quasi > .voce-quasi:nth-child(n+4) { display: none; }
+  .epigrafe { margin-left: calc(6 * var(--px)); }
+}
+@media print {
+  .scelta-capitoli { display: none !important; }
+  .capitolo { break-after: avoid; }
+}

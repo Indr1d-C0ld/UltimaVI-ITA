@@ -1,7 +1,7 @@
 {
  "versione": 1,
- "nota": "Il mondo si accorge di te (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Lo scrive mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py dai listati di mod/converse.",
- "voci": 32,
+ "nota": "Il mondo si accorge di te (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Lo scrive mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py dai listati di mod/converse. Il lotto R4 (la seconda metà del gioco: la profezia, la sacra missione, i santuari dei compagni, le catacombe, Sin'Vraal, Beh Lem dal padre, la Lente di Britannia, la pietra lunare) dall'onda 2 dell'audit del 15/12/2026, che lo scrive con mappa/studio/_lavoro/onda2/dati_r4.py.",
+ "voci": 47,
  "reazioni": [
   {
    "id": "R01",
@@ -48,7 +48,7 @@
    "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A005_Lord_British.u6s:128-131 (IF condizione e guardia «già detto»; SETF 3 a :130); :111-112 CLEARF 3 col karma a 50 o piu'"
+   "fonte": "mod/converse/A005_Lord_British.u6s:141-144 (IF condizione e guardia «già detto»; SETF 3 a :143); :111-112 CLEARF 3 col karma a 50 o piu'"
   },
   {
    "id": "R04",
@@ -95,7 +95,7 @@
    "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
    "soglia": 20,
    "si_rispegne": 30,
-   "fonte": "mod/converse/A007_Geoffrey.u6s:59-63 (IF condizione e guardia «già detto»; SETF 3 a :61; BYE); :46-47 CLEARF 3 col karma a 30 o piu'"
+   "fonte": "mod/converse/A007_Geoffrey.u6s:65-69 (IF condizione e guardia «già detto»; SETF 3 a :67; BYE); :46-47 CLEARF 3 col karma a 30 o piu'"
   },
   {
    "id": "R07",
@@ -111,7 +111,7 @@
    "diario": "Nystul sa che hai portato il libro a Mariah.",
    "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
    "sempre": true,
-   "fonte": "mod/converse/A006_Nystul.u6s:69-73 (IF condizione, detta sempre; SETF 1 a :71; BYE)"
+   "fonte": "mod/converse/A006_Nystul.u6s:76-80 (IF condizione, detta sempre; SETF 1 a :78; BYE)"
   },
   {
    "id": "R08",
@@ -126,7 +126,7 @@
    "riassunto": "Mariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.",
    "diario": "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
    "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
-   "fonte": "mod/converse/A033_Mariah.u6s:11-14 (IF condizione e guardia «già detto»; SETF 1 a :13)"
+   "fonte": "mod/converse/A033_Mariah.u6s:11-15 (IF condizione e guardia «già detto»; SETF 1 a :13)"
   },
   {
    "id": "R09",
@@ -308,7 +308,7 @@
    "riassunto": "Gertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.",
    "diario": "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
    "battuta": "Si solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
-   "fonte": "mod/converse/B025_Gertan.u6s:21-25 (IF condizione e guardia «già detto»; SETF 1 a :24)"
+   "fonte": "mod/converse/B025_Gertan.u6s:21-26 (IF condizione e guardia «già detto»; SETF 1 a :24)"
   },
   {
    "id": "R18",
@@ -430,7 +430,7 @@
    "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A002_Dupre.u6s:25-29 (IF condizione e guardia «già detto»; SETF 2 a :28); :16-17 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A002_Dupre.u6s:41-45 (IF condizione e guardia «già detto»; SETF 2 a :44); :16-17 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R26",
@@ -463,7 +463,7 @@
    "battuta": "\"Ora le bestie della foresta ci evitano. Loro capiscono, amico mio, anche quando noi facciamo finta di niente.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A003_Shamino.u6s:27-31 (IF condizione e guardia «già detto»; SETF 2 a :30); :18-19 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A003_Shamino.u6s:43-47 (IF condizione e guardia «già detto»; SETF 2 a :46); :18-19 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R25",
@@ -495,7 +495,7 @@
    "battuta": "\"Nell'ultima città ho sentito un menestrello cantare di noi, e non era una canzone lusinghiera. Non mi era mai capitato.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A004_Iolo.u6s:25-29 (IF condizione e guardia «già detto»; SETF 2 a :28); :16-17 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A004_Iolo.u6s:48-52 (IF condizione e guardia «già detto»; SETF 2 a :51); :16-17 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R33",
@@ -528,6 +528,232 @@
    "soglia": 20,
    "si_rispegne": 30,
    "fonte": "mod/converse/A010_Chuckles.u6s:24-28 (IF condizione e guardia «già detto»; SETF 1 a :27); :15-16 CLEARF 1 col karma a 30 o piu'"
+  },
+  {
+   "id": "R34",
+   "npc": 5,
+   "nome": "Lord British",
+   "bit": 4,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "della profezia del Falso Profeta",
+   "riassunto": "Lord British viene a sapere della profezia che ti chiama Falso Profeta, e non ti crede malvagio.",
+   "diario": "Lord British sa della profezia dei gargoyle, e non dubita di te.",
+   "battuta": "\"Mariah mi ha scritto del libro che le avete portato. Dunque i gargoyle vi chiamano il loro Falso Profeta, e vorrebbero la vostra vita per salvare il loro mondo.\" \"Io vi conosco, e so che in voi non c'è malvagità. Eppure mi chiedo quale torto credano di aver subito.\"",
+   "fonte": "mod/converse/A005_Lord_British.u6s:131-135 (IF condizione e guardia «già detto»; SETF 4 a :133; JUMP L900)"
+  },
+  {
+   "id": "R40",
+   "npc": 5,
+   "nome": "Lord British",
+   "bit": 6,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "sacra_missione/mantra",
+   "argomento": "della sacra missione",
+   "riassunto": "Lord British riconosce in te lo sguardo di chi ha cominciato la sacra missione.",
+   "diario": "Lord British ti benedice per la sacra missione.",
+   "battuta": "Vi scruta a lungo in volto. \"Ho visto quello sguardo una volta sola: il giorno in cui partiste per l'Abisso, in cerca del Codex. Andate con la mia benedizione, ovunque vi porti la vostra missione.\"",
+   "fonte": "mod/converse/A005_Lord_British.u6s:136-140 (IF condizione e guardia «già detto»; SETF 6 a :138; JUMP L900)"
+  },
+  {
+   "id": "R35",
+   "npc": 6,
+   "nome": "Nystul",
+   "bit": 2,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "della profezia letta da Mariah",
+   "riassunto": "Nystul viene a sapere che Mariah ha letto la profezia, e ti mette in guardia.",
+   "diario": "Nystul ti mette in guardia: un popolo spaventato è un popolo pericoloso.",
+   "battuta": "\"Dunque Mariah ha letto il libro, finalmente. Una profezia sulla fine del loro mondo, e la colpa gettata ai vostri piedi!\" \"Studio la magia da tutta la vita, e non ho mai sentito niente di simile. State in guardia, Avatar: un popolo spaventato è un popolo pericoloso.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
+   "fonte": "mod/converse/A006_Nystul.u6s:71-75 (IF condizione e guardia «già detto»; SETF 2 a :73; BYE)"
+  },
+  {
+   "id": "R36",
+   "npc": 7,
+   "nome": "Geoffrey",
+   "bit": 4,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "della profezia che vuole la tua morte",
+   "riassunto": "Geoffrey viene a sapere della profezia dei gargoyle e si schiera con te.",
+   "diario": "Geoffrey sa della profezia: chi vuole la tua vita dovrà vedersela con lui.",
+   "battuta": "\"Avatar, ho saputo che cosa dice di voi quel libro dei gargoyle: che solo la vostra morte può salvare la loro razza.\" \"Che vengano pure. Qualunque gargoyle voglia la vostra vita dovrà prima vedersela con me.\"",
+   "fonte": "mod/converse/A007_Geoffrey.u6s:60-64 (IF condizione e guardia «già detto»; SETF 4 a :62; BYE)"
+  },
+  {
+   "id": "R37",
+   "npc": 4,
+   "nome": "Iolo",
+   "bit": 3,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "della profezia del Falso Profeta",
+   "riassunto": "Iolo commenta la profezia che ti dà la parte del cattivo.",
+   "diario": "Iolo scriverà la versione vera della profezia.",
+   "battuta": "\"Una profezia che vi dà la parte del cattivo! Ho cantato cento ballate con dentro un falso profeta, e non avrei mai pensato di viaggiarci insieme.\" \"Non preoccupatevi: la versione vera la scriverò io. Qualcuno dovrà pur farlo.\"",
+   "fonte": "mod/converse/A004_Iolo.u6s:30-35 (IF condizione e guardia «già detto»; SETF 3 a :33; JUMP L000)"
+  },
+  {
+   "id": "R41",
+   "npc": 4,
+   "nome": "Iolo",
+   "bit": 4,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_1",
+   "argomento": "del Santuario della Compassione",
+   "riassunto": "Iolo, il bardo, parla della Compassione dopo la tua meditazione al suo santuario.",
+   "diario": "Iolo parla della Compassione, la virtù del bardo.",
+   "battuta": "\"Dunque avete meditato al Santuario della Compassione. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\" \"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\"",
+   "fonte": "mod/converse/A004_Iolo.u6s:36-41 (IF condizione e guardia «già detto»; SETF 4 a :39; JUMP L000)"
+  },
+  {
+   "id": "R44",
+   "npc": 4,
+   "nome": "Iolo",
+   "bit": 5,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "troppo_tardi/statue",
+   "argomento": "delle tre statue delle catacombe",
+   "riassunto": "Iolo ripensa ai vecchi nemici dell'Avatar dopo che hai ascoltato le tre statue delle catacombe.",
+   "diario": "Iolo dovrà riscrivere le sue canzoni su Mondain, Minax ed Exodus.",
+   "battuta": "\"Mondain, Minax ed Exodus. Ho passato la vita intera a cantare quanto fossero malvagi.\" \"E ora, giù in quelle catacombe, parlano come vecchi maestri. Mi toccherà riscrivere metà delle mie canzoni.\"",
+   "fonte": "mod/converse/A004_Iolo.u6s:42-47 (IF condizione e guardia «già detto»; SETF 5 a :45; JUMP L000)"
+  },
+  {
+   "id": "R38",
+   "npc": 3,
+   "nome": "Shamino",
+   "bit": 3,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "della profezia dei gargoyle",
+   "riassunto": "Shamino prova a guardare la profezia con gli occhi dei gargoyle.",
+   "diario": "Shamino vorrebbe capire i gargoyle prima di doverli combattere.",
+   "battuta": "\"Continuo a pensare a quella profezia. Per loro, chi è venuto a rubare la cosa più sacra che avevano siamo noi.\" \"Non dico che abbiano ragione. Dico che vorrei capirli, prima di doverli combattere.\"",
+   "fonte": "mod/converse/A003_Shamino.u6s:31-36 (IF condizione e guardia «già detto»; SETF 3 a :34; JUMP L000)"
+  },
+  {
+   "id": "R43",
+   "npc": 3,
+   "nome": "Shamino",
+   "bit": 4,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_6",
+   "argomento": "del Santuario della Spiritualità",
+   "riassunto": "Shamino, il ranger, parla della Spiritualità dopo la tua meditazione al suo santuario.",
+   "diario": "Shamino dorme meglio da quando hai meditato al Santuario della Spiritualità.",
+   "battuta": "\"Da quando avete pronunciato il mantra al Santuario della Spiritualità, dormo come non dormivo da anni.\" \"Strano. I santuari non mi hanno mai detto molto: lo spirito l'ho sempre trovato più facilmente sotto gli alberi.\"",
+   "fonte": "mod/converse/A003_Shamino.u6s:37-42 (IF condizione e guardia «già detto»; SETF 4 a :40; JUMP L000)"
+  },
+  {
+   "id": "R39",
+   "npc": 2,
+   "nome": "Dupre",
+   "bit": 3,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/traduzione",
+   "argomento": "del sacrificio del falso profeta",
+   "riassunto": "Dupre scherza sulla profezia, ma non lascerà che ti sacrifichino.",
+   "diario": "Dupre proporrebbe ai gargoyle un cinghiale arrosto al posto tuo.",
+   "battuta": "\"'Solo il sacrificio del falso profeta', eh? Ho un'idea migliore: sacrifichino un bel cinghiale arrosto, e ce lo dividiamo tutti.\" \"...No? Be', nessuno vi sacrificherà finché riesco ancora a sollevare una spada.\"",
+   "fonte": "mod/converse/A002_Dupre.u6s:29-34 (IF condizione e guardia «già detto»; SETF 3 a :32; JUMP L000)"
+  },
+  {
+   "id": "R42",
+   "npc": 2,
+   "nome": "Dupre",
+   "bit": 4,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_5",
+   "argomento": "del Santuario dell'Onore",
+   "riassunto": "Dupre, il paladino, parla dell'Onore dopo la tua meditazione al suo santuario.",
+   "diario": "Dupre parla dell'Onore, la prima lezione che gli hanno insegnato.",
+   "battuta": "\"Il Santuario dell'Onore... sono contento che lì abbiate pronunciato il mantra. L'onore è stata la prima cosa che mi hanno insegnato, prima ancora di darmi una spada.\" \"Certi giorni penso che fosse la lezione più difficile.\"",
+   "fonte": "mod/converse/A002_Dupre.u6s:35-40 (IF condizione e guardia «già detto»; SETF 4 a :38; JUMP L000)"
+  },
+  {
+   "id": "R45",
+   "npc": 33,
+   "nome": "Mariah",
+   "bit": 2,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "libro_profezie/sin_vraal",
+   "argomento": "di Sin'Vraal",
+   "riassunto": "Mariah viene a sapere che hai trovato Sin'Vraal, il gargoyle del deserto.",
+   "diario": "Mariah offrirebbe a Sin'Vraal una sedia accanto alla sua, al Lycaeum.",
+   "battuta": "Si sporge verso di voi, impaziente. \"Avete trovato Sin'Vraal, nel deserto! Da quando vi ho letto quella profezia non ho pensato quasi ad altro.\" \"Se mai volesse venire al Lycaeum, avrà una sedia accanto alla mia, gargoyle o no.\"",
+   "fonte": "mod/converse/A033_Mariah.u6s:18-21 (IF condizione e guardia «già detto»; SETF 2 a :20)"
+  },
+  {
+   "id": "R46",
+   "npc": 169,
+   "nome": "Valkadesh",
+   "bit": 1,
+   "lotto": "R4",
+   "tipo": "compagnia",
+   "stato_di": "giocatore",
+   "passo": "terra_gargoyle/beh_lem",
+   "argomento": "di suo figlio Beh Lem",
+   "riassunto": "Valkadesh vede suo figlio Beh Lem nella tua compagnia.",
+   "diario": "Valkadesh ti affida suo figlio Beh Lem.",
+   "battuta": "Valkadesh si volta verso Beh Lem, e il suo viso severo si addolcisce. \"Vedere mio figlio al vostro fianco!\" \"Confidare che abbia scelto bene i suoi compagni. Chiedervi di vegliare su di lui.\"",
+   "fonte": "mod/converse/B070_Valkadesh.u6s:58-62 (IF condizione e guardia «già detto»; SETF 1 a :61)"
+  },
+  {
+   "id": "R47",
+   "npc": 170,
+   "nome": "Fabbricante di lenti",
+   "bit": 3,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "lenti/lente_britannia",
+   "argomento": "della Lente di Britannia",
+   "riassunto": "Il Fabbricante di lenti giudica la lente fatta da mani umane.",
+   "diario": "Il Fabbricante di lenti trova la Lente di Britannia rozza, ma precisa.",
+   "battuta": "Gli occhi del venerando gargoyle cadono sulla Lente di Britannia. \"Vedere una lente fatta da mani umane!\" La osserva da vicino. \"Trovare il lavoro rozzo... ma preciso. Non aver creduto il vostro popolo capace di tanto.\" \"Chiedere in che altro modo io possa aiutarvi?\"",
+   "fonte": "mod/converse/B071_Lensmaker.u6s:37-41 (IF condizione e guardia «già detto»; SETF 3 a :39; JUMP L000)"
+  },
+  {
+   "id": "R48",
+   "npc": 124,
+   "nome": "Gertan",
+   "bit": 2,
+   "lotto": "R4",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": null,
+   "missione": "pietre_lunari",
+   "argomento": "della pietra lunare",
+   "riassunto": "Gertan riconosce la pietra lunare che non riuscì a raggiungere sul santuario.",
+   "diario": "Gertan vede la pietra lunare che non riuscì a raggiungere.",
+   "battuta": "Nota la pietra lunare fra le vostre cose. \"Una pietra lunare! Ce n'era una sul santuario, in quel bagliore viola. Non riuscii nemmeno ad avvicinarmi.\" \"E voi ve la portate dietro come un sassolino. Siete di una tempra più dura della mia.\"",
+   "fonte": "mod/converse/B025_Gertan.u6s:30-34 (IF condizione e guardia «già detto»; SETF 2 a :33)"
   }
  ]
 }

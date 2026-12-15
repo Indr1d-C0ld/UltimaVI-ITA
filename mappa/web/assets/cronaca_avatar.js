@@ -97,7 +97,9 @@
       U6.dati('catalogo').catch(function () { return {}; }), U6.dati('traguardi_generali').catch(function () { return []; }),
       U6.dati('traguardi_nuovi').catch(function () { return []; }), U6.dati('nomi_oggetti').catch(function () { return {}; }),
       U6.dati('personaggi').catch(function () { return []; }), U6.dati('bestiario').catch(function () { return []; }),
-      U6.dati('incantesimi').catch(function () { return {}; })]);
+      U6.dati('incantesimi').catch(function () { return {}; }),
+      // onda 2: l'epilogo «Che ne e' stato di Britannia» (inc/api_epilogo.php), solo a finale visto
+      carriera || !U6.Epilogo ? null : api('epilogo', p).catch(function () { return null; })]);
   }).then(function (t) {
     var r = t[0], c = t[1].metriche || {}, rec = t[2], bt = t[3].battaglie || [], sintesi = t[4], diario = t[5];
     var catalogo = t[6] || {}, nomiOgg = t[9] || {}, png = {}, specie = {}, inc = {};
@@ -225,6 +227,9 @@
         return [esc(tr[0]), esc(v) + (chi || cosa ? '<br><span class="nota-grigia">' + esc([chi, cosa].filter(Boolean).join(', ')) + '</span>' : ''), esc(giorno(x.reale)) + (x.gioco ? '<br>' + esc(gioco(x.gioco)) : '')];
       })));
     }
+    // onda 2: l'epilogo, a finale visto (assets/epilogo.js), prima del diario
+    var ep = t[13];
+    if (ep && ep.aperto && !ep.anteprima && ep.epilogo) html += sezione('Che ne è stato di Britannia', U6.Epilogo.html(ep.epilogo, { stampa: true }));
     // il diario, le righe salienti
     var righe = ((diario && diario.eventi) || []).filter(function (e) { return SALIENTI[e.tipo]; });
     if (righe.length) {

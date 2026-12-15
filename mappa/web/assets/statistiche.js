@@ -861,7 +861,7 @@
     return '<span class="ritratto-mancante' + (piccolo ? ' piccolo' : '') + '">' + U6.tesseraHtml(385, 1, nome) + '</span>';
   }
   function disegnaCompagnia(corpo, l) {
-    var metriche = ['uccisioni', 'colpi', 'danni_fatti', 'incantesimi', 'pm', 'cadute', 'morti'];
+    var metriche = ['uccisioni', 'colpi', 'danni_fatti', 'incantesimi', 'pm', 'cadute', 'morti', 'danni_subiti'];
     var corona = !carriera() && conCubo() && sessioneCorona();
     return Promise.all([carriera() ? null : chiedi('serie', { metrica: 'livello' }), carriera() ? null : chiedi('serie', { metrica: 'esperienza' }),
       nomi(), cubo(metriche), corona ? cubo(['uccisioni', 'danni_fatti'], { sessione: corona }) : null, pronteFigure()])
@@ -900,6 +900,29 @@
           return;
         }
         var diMembro = function (m, id) { return filtra(c[m], function (x) { return x.k2 === String(id); }); };
+        // Onda 2 (cronista.md, proposta 5): la nemesi di un membro, chi gli ha fatto piu' male. Dai danni subiti
+        // (METRICHE.md §3.1: k1 l'origine, k2 la vittima) e dalle sue cadute (k2 chi l'ha abbattuto; per l'Avatar le
+        // morti): prima chi lo ha fatto cadere piu' volte, poi chi gli ha tolto piu' punti ferita. Un nemico (una specie,
+        // un attore) o una causa (il veleno, il fuoco); mai un altro membro della compagnia (il fuoco amico non e' una
+        // nemesi). Sono creature e cose gia' incontrate: lo spoiler non c'entra
+        var nemesiDi = function (id) {
+          var punti = {}, voce = function (k) { return punti[k] = punti[k] || { danni: 0, cadute: 0 }; };
+          filtra(c.danni_subiti, function (x) { return x.k2 === String(id) && x.k1 && !diCompagnia(x.k1); })
+            .forEach(function (x) { voce(x.k1).danni += +x.somma || 0; });
+          (id === 1 ? c.morti : filtra(c.cadute, function (x) { return x.k1 === String(id); })).forEach(function (x) {
+            if (x.k2 && !diCompagnia(x.k2)) voce(x.k2).cadute += +x.n || 0;
+          });
+          var k = Object.keys(punti).filter(function (k) { return punti[k].danni > 0 || punti[k].cadute > 0; }).sort(function (a, b) {
+            return punti[b].cadute - punti[a].cadute || punti[b].danni - punti[a].danni || (a < b ? -1 : 1);
+          })[0];
+          return k ? { k: k, danni: punti[k].danni, cadute: punti[k].cadute } : null;
+        };
+        var htmlNemesi = function (x) {
+          var m = /^specie:(\d+)$/.exec(x.k), nome = m ? nomeSpecie(+m[1], true) : nomeOrigine(x.k);
+          var perche = [x.cadute ? conta(x.cadute, 'caduta', 'cadute') : '', x.danni ? conta(x.danni, 'danno', 'danni') : ''].filter(Boolean).join(', ');
+          return '<span class="nemesi">' + (m ? '<span class="specie-tre">' + iconaSpecie(+m[1]) + '</span> ' : '') + esc(U6.maiuscola(nome)) +
+            '</span>' + (perche ? ' <span class="spento">· ' + esc(perche) + '</span>' : '');
+        };
         corpo.innerHTML = testaRegistro(metriche) + diversi + '<ul class="membri">' + lista.map(function (m) {
           var nome = nomePng(m.id);
           var liv = m.livello.length ? m.livello[m.livello.length - 1] : null, esp = m.esperienza.length ? m.esperienza[m.esperienza.length - 1] : null;
@@ -914,6 +937,7 @@
             var colpi = perChiave(diMembro('colpi', m.id), 'k1'), dan = diMembro('danni_fatti', m.id), inc = diMembro('incantesimi', m.id);
             var aSegno = (colpi.colpito || {}).n || 0, sfiorati = (colpi.sfiorato || {}).n || 0, mancati = (colpi.mancato || {}).n || 0;
             var cadute = m.id === 1 ? filtra(c.morti, function () { return true; }) : filtra(c.cadute, function (x) { return x.k1 === String(m.id); });
+            var nemesi = periodoNonMisurato() ? null : nemesiDi(m.id);
             righe.push('<dl class="valori-membro">' +
               '<div><dt>Uccisioni</dt><dd><span class="numero">' + valoreDi('uccisioni', sommaN(uc), uc) + '</span>' +
               (tre.length ? ' <span class="specie-membro">' + tre.map(function (k) {
@@ -927,6 +951,10 @@
                 (sommaN(inc, 'somma') ? esc(' · ' + conta(sommaN(inc, 'somma'), 'punto magia', 'punti magia')) : '') + '</dd></div>' +
               '<div><dt>Cadute</dt><dd class="numero">' + valoreDi(m.id === 1 ? 'morti' : 'cadute', sommaN(cadute), cadute,
                 function (n) { return conta(n, 'volta', 'volte'); }) + '</dd></div>' +
+              // onda 2: i danni subiti e la nemesi
+              '<div><dt>Subiti</dt><dd class="numero">' + valoreDi('danni_subiti', sommaN(diMembro('danni_subiti', m.id), 'somma'),
+                diMembro('danni_subiti', m.id), function (n) { return conta(n, 'danno', 'danni'); }) + '</dd></div>' +
+              (nemesi ? '<div><dt>Nemesi</dt><dd>' + htmlNemesi(nemesi) + '</dd></div>' : '') +
               '</dl>');
           }
           var re = migliore === String(m.id);
@@ -937,6 +965,7 @@
           '<p class="nota-grigia">' + (carriera() ? 'Nella carriera i membri sono sommati su tutte le partite' +
             (partiteSenzaRegistro().length ? ': uccisioni, colpi, danni, magia e cadute su quelle col registro degli eventi.' : '.') :
             'Liv/Esp: l\'ultimo valore visto dal cronista; la linea è il livello nel tempo.') +
+          (conCubo() ? ' La nemesi è chi ha fatto più male al membro: chi l\'ha fatto cadere più volte e, a pari cadute, chi gli ha tolto più punti ferita.' : '') +
           (migliore ? ' Il sigillo d\'oro va al migliore ' + (periodo ? 'della sessione scelta' : 'dell\'ultima sessione') + ': chi ha abbattuto più nemici.' : '') + '</p>' + inArrivo('compagnia');
       });
   }
@@ -1584,7 +1613,9 @@
     var conSessioni = conCubo() && !periodo;
     return Promise.all([chiedi('record'), carriera() ? null : chiedi('serie', { metrica: 'oro' }), nomi(), cubo(metriche),
       conSessioni ? chiedi('conteggi', { metriche: 'oro_speso,oro_ricevuto', lettura: letturaDi('oro_speso'), ambito: 'sessioni' }) : null,
-      conSessioni ? chiedi('sessioni') : null, conCubo() ? dato('botteghe') : null]).then(function (r) {
+      conSessioni ? chiedi('sessioni') : null, conCubo() ? dato('botteghe') : null,
+      // onda 2: l'oro passato di mano nei dialoghi, per i segni sulla curva (inc/api_mappa.php); senza, la curva sola
+      !carriera() && registroScelto() ? chiedi('oro_eventi', { lettura: letturaDi('oro_speso') }).catch(function () { return null; }) : null]).then(function (r) {
       var lista = carriera() ? r[0].sempre : r[0].partita, c = r[3];
       var f = (lista || []).filter(function (x) { return x.record === 'forziere'; })[0];
       var serie = r[1] ? r[1].serie : [];
@@ -1684,13 +1715,52 @@
       else if (serie.length) {
         var p = punti(serie), max = Math.max.apply(null, serie.map(function (x) { return x.valore; }));
         var tetto = Math.max(10, Math.ceil(max / 10) * 10);
+        // Onda 2 (cronista.md, proposta 6): i segni delle cause sulla linea, come per il karma. L'oro dei dialoghi: chi
+        // ha pagato o incassato, e che cosa e' passato di mano nello stesso momento (gli acquisti, le vendite); il segno
+        // sta all'oro della serie subito dopo e porta alla riga del diario di quel momento. L'oro trovato o raccolto non
+        // passa da un dialogo: li' la linea sale senza segno
+        var oe = r[7] && r[7].tabella ? r[7].eventi || [] : [], x0 = p.length ? p[0].x : null, maxX = -Infinity;
+        var oroDopo = function (reale) {
+          for (var i = 0; i < serie.length; i++) if (String(serie[i].reale) >= String(reale)) return serie[i].valore;
+          return serie[serie.length - 1].valore;
+        };
+        var cose = function (lista) {
+          var n = {};
+          (lista || []).forEach(function (o) { n[o] = true; });
+          return Object.keys(n).map(function (o) { return nomeOgg(+o); });
+        };
+        var segniOro = oe.map(function (e) {
+          var x = asse === 'gioco' ? minutiGioco(e.gioco) : ms(e.reale);
+          if (x === null) return null;
+          var entrati = cose(e.entrati), usciti = cose(e.usciti);
+          var titolo = (e.d > 0 ? '+' : '−') + numero(Math.abs(e.d)) + ': ' + (e.d > 0 ? 'da ' : 'a ') + nomePng(e.png) +
+            (entrati.length ? ', comprato: ' + entrati.join(', ') : '') + (usciti.length ? ', venduto: ' + usciti.join(', ') : '') +
+            (e.abbandonato ? ' (poi annullato da un caricamento)' : '');
+          return { x: x, y: Math.min(tetto, oroDopo(e.reale)), classe: e.d > 0 ? 'guadagno' : 'perdita', titolo: titolo,
+            href: e.diario ? 'diario.php#evento=' + e.diario : null, e: e };
+        }).filter(Boolean);
+        segniOro.forEach(function (s) { maxX = Math.max(maxX, s.x); if (x0 !== null) x0 = Math.min(x0, s.x); });
+        var estremi = p.concat(segniOro.map(function (s) { return { x: s.x, y: s.y }; })).sort(function (a, b) { return a.x - b.x; });
         html += sceltaAsse() + G.gradini(p, {
-          titolo: 'L\'oro nel tempo', descrizione: serie.length > 1 ? 'Le monete d\'oro della compagnia, a gradini: cambiano a scatti, con gli acquisti e i ritrovamenti.' :
-            'Le monete d\'oro della compagnia: l\'oro non è ancora cambiato da quando il cronista l\'ha visto la prima volta.',
-          larghezza: l, altezza: 64, minY: 0, maxY: tetto, segniY: [0, Math.round(tetto / 2), tetto], segniX: segniX(p), fine: true,
+          titolo: 'L\'oro nel tempo', descrizione: (serie.length > 1 ? 'Le monete d\'oro della compagnia, a gradini: cambiano a scatti, con gli acquisti e i ritrovamenti' :
+            'Le monete d\'oro della compagnia: l\'oro non è ancora cambiato da quando il cronista l\'ha visto la prima volta') +
+            (segniOro.length ? '; i rombi sono l\'oro passato di mano in un dialogo (verde incassato, rosso pagato), con chi e per che cosa: ognuno porta alla riga del diario di quel momento.' : '.'),
+          larghezza: l, altezza: 64, minY: 0, maxY: tetto, segniY: [0, Math.round(tetto / 2), tetto], segniX: segniX(estremi), fine: true,
+          xMin: x0 !== null ? x0 : undefined, xMax: maxX > (p.length ? p[p.length - 1].x : -Infinity) ? maxX : undefined, segni: segniOro,
           tabella: { intestazioni: ['Quando', 'In Britannia', 'Oro'], numeriche: [false, false, true], righe: righeSerie(serie, numero),
             didascalia: serie.length > 200 ? 'Gli ultimi 200 cambiamenti di ' + numero(serie.length) : '' }
         });
+        if (segniOro.length) {
+          html += '<details class="segni-karma segni-oro"><summary>' + (segniOro.length === 1 ? 'L\'oro passato di mano in un dialogo' :
+            'L\'oro passato di mano nei dialoghi: ' + numero(segniOro.length) + ' volte') + (r[7].altri ? ' (le ultime)' : '') + '</summary>' +
+            '<div class="scorre"><table class="tabella-scheda"><thead><tr><th scope="col">Quando</th><th scope="col" class="numero">Oro</th><th scope="col">Con chi, per che cosa</th><th scope="col">Diario</th></tr></thead><tbody>' +
+            segniOro.slice().reverse().slice(0, 300).map(function (s) {
+              var e = s.e;
+              return '<tr' + (e.abbandonato ? ' class="abbandonata"' : '') + '><td>' + esc(dataOra(e.reale)) + (e.gioco ? '<br><span class="spento">' + esc(e.gioco) + '</span>' : '') + '</td>' +
+                '<td class="numero">' + (e.d > 0 ? '+' : '−') + esc(numero(Math.abs(e.d))) + '</td><td>' + esc(s.titolo.replace(/^[+−][\d.]+: /, '')) + '</td>' +
+                '<td>' + (s.href ? '<a href="' + esc(s.href) + '">la riga</a>' : '') + '</td></tr>';
+            }).join('') + '</tbody></table></div></details>';
+        }
       } else {
         html += vuoto({
           prima: 'L\'oro nel tempo arriva con la serie del cronista della F5.2.',

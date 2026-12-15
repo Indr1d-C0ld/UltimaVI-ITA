@@ -175,7 +175,10 @@ ultime 30 righe significative della cronaca (senza quelle di sessione, resoconti
 e le missioni aperte con il prossimo passo al livello di spoiler scelto nel sito (gli appunti, letti come le richieste,
 con le spunte dei passi) e l'indizio di livello 1 di dati/indizi.json. Ricompone il testo solo quando cambia cio' da cui
 dipende e lo riscrive (in modo atomico, 640) solo quando e' diverso; un suo errore si dice una volta e non ferma la
-cronaca. La ScummVM di scummvm-it lo mostra nella pergamena dei messaggi, pagina per pagina come i libri.
+cronaca. La ScummVM di scummvm-it lo mostra nella pergamena dei messaggi, pagina per pagina come i libri. Dall'onda 2
+dell'audit del 15/12/2026 (diario_extra.py) in cima ci sono anche la voce di taverna del giorno (memoria 'voci', una
+voce per giorno di gioco e livello di spoiler, composta al primo stato del giorno da Voci.giorno()) e i traguardi
+quasi fatti; nelle missioni aperte i giorni da cui sono ferme e le parole mai chieste alla persona del passo dopo.
 
 Reazioni (F6.2; PROGETTO_F6.md §3.3, D13 e D19 a). Il mondo si accorge di te: un personaggio che dice una reazione accende
 il suo bit «già detto», e confronta() la riconosce dai flag dello stato, con l'elenco di
@@ -236,6 +239,7 @@ import telemetria  # noqa: E402
 import archivio  # noqa: E402
 import registro  # noqa: E402
 import aggregati  # noqa: E402
+import diario_extra  # noqa: E402
 from telemetria import adesso, durata_it, frase, gioco_da_minuti, gioco_di, intero, istante, minuti_del_gioco, \
     minuti_di_gioco, secondi  # noqa: E402,F401
 FASCE = ["Via dell'ombra", 'Cammino incerto', 'Viandante onesto', 'Sentiero della Virtù', 'Esemplare di Virtù']
@@ -838,6 +842,8 @@ def fondi_memorie(ma, mb, prec_da_a, abitanti):
     pa, pb = ma.get('posseduti') or {}, mb.get('posseduti') or {}
     f['posseduti'] = {'obj': unione(pb.get('obj'), pa.get('obj')), 'coppie': unione(pb.get('coppie'), pa.get('coppie'))}
     f['avanzamento'] = {}            # si ricalcola (avanzamento_di())
+    if 'voci' in ma or 'voci' in mb:     # onda 2: le voci di taverna dei due, un giorno una volta (vale B)
+        f['voci'] = diario_extra.fondi_voci(ma.get('voci'), mb.get('voci'))
     f['notte_reale'] = max(ma.get('notte_reale') or '', mb.get('notte_reale') or '') or None
     f['finale_motore'] = mb.get('finale_motore') or ma.get('finale_motore')
     # F5.6: chi ha seguito la partita (aggregati.registro_parziale()): le sessioni del motore delle due, e il segno di un
@@ -1036,6 +1042,7 @@ class Cronista:
         self.resoconto = aggregati.Resoconto(self)  # il resoconto di ogni sessione e i bollettini (aggregati.py, F5.6b)
         self.diario = DiarioGioco(self)            # il diario in gioco, privato/diario_gioco.txt (F5.7)
         self.canto = CantoBivacco(self)            # il canto al bivacco, privato/canto_bivacco.txt (F6.7)
+        self.voci = diario_extra.Voci(self)        # onda 2: la voce di taverna di ogni giorno di gioco (memoria 'voci')
         self.archivia_finite()
 
     def migra(self):
@@ -3390,6 +3397,7 @@ class Cronista:
         self.telemetria_sicura(self.tel.campione, s, self.prec or {}, caricato, self.salto, dt, self.mossa,
                                self.incontri_nuovi, ora)
         self.valuta_catalogo(s, caricato)
+        self.voci.giorno(s)          # onda 2: la voce di taverna del giorno, se non c'e' ancora
         s.pop('inventario', None) if s.get('inventario') is None else None
         self.prec = {k: v for k, v in s.items() if k not in ('flag',)}
         if self.aggiorna_impronta(s):
@@ -3607,7 +3615,8 @@ class DiarioGioco:
         avatar, ultimo = self.cr.db.execute('SELECT avatar, (SELECT MAX(id) FROM eventi WHERE partita=?) FROM partite '
                                             'WHERE id=?', (pid, pid)).fetchone() or (None, None)
         passi = frozenset('%s/%s' % f for f in self.cr.fatti) if pid == self.cr.partita else None
-        chiave = (pid, avatar, ultimo, len(self.cr.eseguite), passi, self.firma_appunti, self.spoiler, self.firma_indizi)
+        chiave = (pid, avatar, ultimo, len(self.cr.eseguite), passi, self.firma_appunti, self.spoiler, self.firma_indizi,
+                  diario_extra.firma(self.cr, pid, self.spoiler))     # onda 2: voce di oggi, quasi fatti, parole
         firma = self.firma_file()
         if chiave == self.chiave and firma is not None and firma == self.firma:
             return
@@ -3699,6 +3708,11 @@ class DiarioGioco:
             righe.extend(a_capo(tronca_voce(per_pergamena(testo))))
 
         paragrafo('Diario di %s' % avatar if isinstance(avatar, str) and per_pergamena(avatar) else 'Diario di viaggio')
+        # onda 2 (diario_extra.py): la voce di taverna di oggi e i traguardi quasi fatti, prima della cronaca
+        for titolo, testi in diario_extra.in_cima(self.cr, pid, self.spoiler):
+            righe += ['', titolo]
+            for t in testi:
+                paragrafo(t)
         righe += ['', 'CRONACA']
         cronaca = self.cronaca(pid)
         if not cronaca:
@@ -3716,6 +3730,7 @@ class DiarioGioco:
         if livello == 0:
             paragrafo('Con lo spoiler «Nessuno» il diario non dice dove andare né chi cercare.')
         aperte, nuove = self.missioni(pid, passi)
+        note = diario_extra.NoteMissioni(self.cr, pid, livello, self.indizi)   # onda 2: missioni ferme, parole mai chieste
         if not aperte:
             paragrafo('Nessuna missione aperta: le avete compiute tutte.' if self.cr.catalogo.get('quest') else
                       'Il catalogo delle missioni è in preparazione.')
@@ -3725,12 +3740,16 @@ class DiarioGioco:
             paragrafo(q.get('titolo') if isinstance(q.get('titolo'), str) else str(q.get('id')))
             righe.append(('(%d %s su %d)' % (fatti, 'passo' if fatti == 1 else 'passi', tutti)) if fatti else
                          '(da cominciare)')
+            for t in note.ferma(q, fatti):
+                paragrafo(t)
             if livello == 2 and isinstance(passo.get('testo'), str):
                 paragrafo('Prossimo passo: %s' % passo['testo'])
             if livello >= 1:
                 indizio = (self.indizio('%s/%s' % (q.get('id'), passo.get('id'))) or
                            'Per questo passo il diario non ha ancora un indizio.')
                 paragrafo('Indizio: ' + indizio if livello == 2 else indizio)
+            for t in note.persone(q, passo):
+                paragrafo(t)
         if livello == 2 and nuove:
             righe.append('')
             paragrafo('Un\'altra missione non ancora cominciata.' if nuove == 1 else

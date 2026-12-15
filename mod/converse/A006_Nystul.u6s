@@ -66,6 +66,13 @@ L000:
     TEXT "\n"
     BYE
 L001:
+; Onda 2 dell'audit del 15/12/2026 (lotto R4): bit 2 R35, la profezia letta da Mariah (bit 6 di Mariah), una volta
+;   sola, prima di R07 e con la stessa chiusa; dalla visita dopo torna R07.
+    IF d3:33 d3:6 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"So Mariah hath read the book at last. A prophecy of the end of their world, and the blame laid at thy feet!\"\n*\n\"I have studied magic all my life and never heard the like. Have a care, $P: a frightened people is a dangerous one.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    BYE
+    ENDIF
     IF d3:33 d3:7 FLAG EVAL
     TEXT "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
     SETF d3:235 EVAL d3:1 EVAL

@@ -1,0 +1,167 @@
+/* Biblioteca dell'Avatar (biblioteca.php, assets/biblioteca.js; onda 2 dell'audit del 15/12/2026).
+   - Tre libri visti di dorso, come nel Manuale (manuale.css: la pelle, i nervi, l'etichetta di pergamena, il libro
+     scelto sfilato). Le regole dei dorsi sono copiate qui (non caricate da manuale.css): le due pagine restano libere
+     di cambiare ognuna per conto suo.
+   - I testi letti: una riga per testo (tessera del tipo a mezza misura, titolo, dove e quando), che si apre sul testo;
+     le scritte del gioco in U6 Rune (.testo-rune di base.css), la traduzione gargoyle sotto, in corsivo.
+   - Il taccuino: le otto virtu' in carte con la runa; le sillabe, il glossario gargoyle e le burle in elenchi.
+   - Il canzoniere: le canzoni coi versi come la partita li ha registrati, gli strumenti con la loro tessera, le strofe.
+   - Cio' che non si e' ancora letto o sentito (solo con lo spoiler «Tutto») e' spento: colore --spento e la scritta
+     «non ancora…» (mai il solo colore).
+   Colori: solo token della tavolozza (base.css). Colonne a pixel interi di gioco come nel Manuale. */
+
+.pagina-biblioteca { display: grid; grid-template-columns: min(calc(160 * var(--px)), round(down, 36%, var(--px))) minmax(0, 1fr); }
+
+/* ------------------------------------------------ l'indice ------------------------------------------------- */
+#indice-biblioteca { overflow: auto; overscroll-behavior: contain;
+  padding: calc(6 * var(--px)) calc(8 * var(--px)) calc(20 * var(--px)) calc(6 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 100% 0 / var(--px) 100% no-repeat; }   /* il filo di fiamma a destra */
+#indice-biblioteca > * { margin-bottom: calc(4 * var(--px)); }
+#cerca-biblioteca { width: 100%; }
+.ordine-testi { margin: 0; padding: 0; border: 0; }
+.ordine-testi legend { padding: 0; margin: 0 0 var(--px); }
+.ordine-testi .interruttore { margin: var(--px) 0; }
+.ordine-testi[hidden] { display: none; }
+
+/* i libri, uno sopra l'altro (manuale.css: .libri, .dorso) */
+.libri { display: flex; flex-direction: column; align-items: flex-start; gap: calc(3 * var(--px));
+  margin: 0 0 calc(8 * var(--px)); padding: 0 0 calc(2 * var(--px)) var(--px); }
+.dorso { --pelle: var(--c8c); --luce-pelle: var(--c8a); --buio-pelle: var(--c8e);   /* bruno 8c 8a 8e */
+  --corto: 0px; --oro: var(--c36); --nervo: var(--c38);                               /* 36 le lettere, 38 i nervi */
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  column-gap: calc(4 * var(--px)); width: round(down, 100% - 8 * var(--px) - var(--corto), var(--px)); min-height: calc(20 * var(--px));
+  margin: 0; padding: calc(2 * var(--px)) calc(9 * var(--px)) calc(2 * var(--px)) calc(8 * var(--px));
+  border: 0; border-radius: 0; appearance: none; text-align: left; text-shadow: none;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--oro);
+  background:
+    linear-gradient(var(--nervo), var(--nervo)) calc(3 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--nervo), var(--nervo)) calc(5 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--nervo), var(--nervo)) calc(100% - 4 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--nervo), var(--nervo)) calc(100% - 6 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--luce-pelle), var(--luce-pelle)) 0 0 / 100% var(--px) no-repeat,
+    linear-gradient(var(--luce-pelle), var(--luce-pelle)) 100% 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--buio-pelle), var(--buio-pelle)) 0 100% / 100% var(--px) no-repeat,
+    linear-gradient(var(--buio-pelle), var(--buio-pelle)) 0 0 / var(--px) 100% no-repeat,
+    var(--pelle);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c00); }                                                 /* 00 ombra a sud-ovest */
+.dorso::first-letter { color: inherit; }
+.dorso[data-pelle="rosso"] { --pelle: #7d0000; --luce-pelle: var(--c04); --buio-pelle: #410000; }            /* 2c 04 2f */
+.dorso[data-pelle="blu"] { --pelle: #003c71; --luce-pelle: #0059b6; --buio-pelle: #002441; }             /* 7d 7a 7f */
+.dorso:nth-child(2) { --corto: calc(7 * var(--px)); }
+.dorso:nth-child(3) { --corto: calc(3 * var(--px)); }
+.dorso .titolo-dorso { display: block; padding: var(--px) 0; text-wrap: balance; overflow-wrap: anywhere; }
+.etichetta-dorso { display: block; line-height: 0; padding: var(--px); background: var(--c31); box-shadow: 0 0 0 var(--px) var(--c00); }
+.dorso:hover { --oro: var(--c31); }
+.dorso:active { transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.dorso.attivo, .dorso[aria-selected="true"] { --oro: var(--c31); transform: translateX(calc(6 * var(--px))); }
+.dorso.attivo:active, .dorso[aria-selected="true"]:active { transform: translate(calc(5 * var(--px)), var(--px)); }
+.dorso.attivo::after, .dorso[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0;
+  bottom: calc(-3 * var(--px)); height: var(--px); background: var(--c09); }                              /* 09 la scelta */
+.dorso:focus-visible { outline-offset: calc(3 * var(--px)); }
+
+.titolo-indice { margin-top: calc(8 * var(--px)); }
+.apri-indice { display: none; }
+#voci-indice { list-style: none; margin: 0; padding: 0; }
+#voci-indice > li { margin: 0 0 calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+#voci-indice > li > a { color: var(--inchiostro-scena); text-decoration: none; }
+#voci-indice a:hover { color: var(--parola-chiave); text-decoration: underline; }
+#voci-indice .libretto { font: .875rem/1.375rem var(--f-lettura); color: var(--spento); }
+#voci-indice .vuoto { font: italic .9375rem/1.375rem var(--f-lettura); }
+
+/* ------------------------------------------------- il testo ------------------------------------------------ */
+#testo-biblioteca { overflow: auto; overscroll-behavior: contain; padding: calc(6 * var(--px)) calc(10 * var(--px)) calc(30 * var(--px)); }
+#testo-biblioteca > * { max-width: 52rem; }
+#testo-biblioteca h2 { scroll-margin-top: calc(4 * var(--px)); }
+.testata-documento { display: flex; align-items: flex-start; gap: calc(8 * var(--px)); margin: 0 0 calc(8 * var(--px)); }
+.testata-documento .sigillo-libro { flex: none; line-height: 0; margin-top: calc(4 * var(--px)); padding: calc(2 * var(--px));
+  background: var(--c31); box-shadow: 0 0 0 var(--px) var(--c00), calc(-1 * var(--px)) var(--px) 0 var(--px) var(--c00); }   /* 31, filo 00 */
+.testata-documento > div { min-width: 0; }
+.testata-documento h1 { margin: 0 0 calc(2 * var(--px)); }
+.testata-documento p { margin: 0 0 calc(2 * var(--px)); }
+.riassunto-testi:empty { display: none; }
+.spento, .non-letto, .non-noto { color: var(--spento); }
+.non-noto h3, .non-letto .titolo-testo { color: var(--spento); }
+
+/* le scritte del gioco (U6 Rune): nel testo seguono l'interlinea; la traduzione gargoyle sotto, corsiva e grigia */
+.testo-libro .testo-rune, .titolo-testo .testo-rune { font-size: var(--corpo); line-height: var(--interlinea); }
+.traduzione { display: block; font-style: italic; color: var(--spento); margin: calc(1 * var(--px)) 0 calc(3 * var(--px)); }
+.in-chiaro { font-family: var(--f-lettura); font-size: .9375rem; color: var(--spento); }
+
+/* lo scaffale: una riga per testo, che si apre */
+.gruppo-testi > h2 { margin-top: calc(10 * var(--px)); }
+.scaffale { list-style: none; margin: 0; padding: 0; }
+.scaffale > li { padding: calc(2 * var(--px)) 0; background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.scaffale summary { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(4 * var(--px)); align-items: start;
+  list-style: none; padding: var(--px) 0; }
+.scaffale summary::-webkit-details-marker { display: none; }
+.scaffale summary:hover .titolo-testo { color: var(--parola-chiave); }
+.icona-testo { grid-row: span 2; line-height: 0; margin-top: calc(2 * var(--px)); }
+.titolo-testo { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+.meta-testo { font: .875rem/1.375rem var(--f-lettura); color: var(--spento); }
+.testo-libro { white-space: pre-wrap; margin: calc(3 * var(--px)) 0 calc(4 * var(--px)) calc(12 * var(--px));
+  padding: calc(4 * var(--px)) calc(6 * var(--px)); background: var(--carta-2); font-family: var(--f-lettura); max-width: 46rem;
+  overflow-wrap: anywhere; }
+
+/* il taccuino: le carte dei mantra in griglia, la runa a sinistra */
+.sezione-taccuino > h2, .sezione-canzoni > h2 { margin-top: calc(12 * var(--px)); }
+.mantra-griglia { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(6 * var(--px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.carta-mantra { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(6 * var(--px)); align-items: start;
+  padding: calc(4 * var(--px)) calc(5 * var(--px)); background: var(--carta-2); }
+.carta-mantra h3 { margin: 0; color: var(--inchiostro-scena); }
+.carta-mantra.non-noto h3 { color: var(--spento); }
+.runa-mantra { line-height: 0; margin-top: calc(2 * var(--px)); }
+.mantra { margin: var(--px) 0 calc(2 * var(--px)); }
+.fonte { margin: calc(2 * var(--px)) 0 0; font-size: .9375rem; line-height: 1.375rem; }
+.fonte .quando, .fonte-breve { color: var(--spento); }
+.fonte-breve { display: block; font-size: .875rem; line-height: 1.375rem; }
+#testo-biblioteca blockquote { margin: calc(2 * var(--px)) 0 0; font-style: italic; }
+.voci-taccuino, .canzoni, .strofe { list-style: none; margin: 0; padding: 0; }
+.voci-taccuino > li, .canzoni > li, .strofe > li { margin: 0 0 calc(6 * var(--px)); }
+.voci-taccuino h3 { margin-top: 0; }
+.singolarita { margin: calc(4 * var(--px)) 0 0; padding: calc(3 * var(--px)) calc(5 * var(--px)); background: var(--carta-2); }
+.glossario { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: calc(3 * var(--px)); }
+.glossario > div { display: grid; grid-template-columns: round(down, 40%, var(--px)) minmax(0, 1fr); column-gap: calc(6 * var(--px));
+  padding: 0 0 calc(3 * var(--px)); background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.glossario dt { margin: 0; overflow-wrap: anywhere; }
+.glossario dt .in-chiaro { display: block; }
+.glossario dd { margin: 0; }
+
+/* il canzoniere */
+.canzone h3 { margin-top: 0; color: var(--inchiostro-scena); }
+.canzone.non-noto h3 { color: var(--spento); }
+.versi { font-family: var(--f-lettura); }
+blockquote.versi { white-space: normal; }
+.note-pietre { margin: calc(2 * var(--px)) 0 0; }
+.strumenti { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)) calc(10 * var(--px)); }
+.strumenti > li { display: flex; align-items: center; gap: calc(3 * var(--px)); }
+.strofe > li { padding: calc(3 * var(--px)) calc(5 * var(--px)); background: var(--carta-2); }
+.strofe .versi { margin: 0; font-style: italic; }
+
+/* --------------------------------- il telefono e le finestre strette: una colonna --------------------------------- */
+@media (max-width: 900px) {
+  .pagina-biblioteca { display: block; }
+  #indice-biblioteca { overflow: visible; padding: calc(4 * var(--px)) calc(4 * var(--px)) 0; background: none; }
+  #testo-biblioteca { overflow: visible; padding: calc(4 * var(--px)) 0 calc(20 * var(--px)); }
+  .titolo-indice { display: none; }
+  .apri-indice { display: inline-block; margin: calc(2 * var(--px)) 0 calc(6 * var(--px)) var(--px); }
+  .apri-indice::after { content: "\2193"; margin-left: calc(3 * var(--px)); }
+  .indice-aperto .apri-indice::after { content: "\2191"; }
+  #voci-indice { display: none; }
+  .indice-aperto #voci-indice { display: block; margin-bottom: calc(8 * var(--px)); }
+}
+@media (max-width: 700px) {
+  .libri { gap: calc(2 * var(--px)); }
+  .dorso { min-height: calc(14 * var(--px)); padding-top: var(--px); padding-bottom: var(--px); }
+  .etichetta-dorso .tessera { --s: var(--s-mezza, .5); }
+  .testata-documento .sigillo-libro { display: none; }
+  .testo-libro { margin-left: 0; }
+  .glossario > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .pagina-biblioteca { display: block; }
+  #indice-biblioteca { display: none; }
+  #testo-biblioteca { overflow: visible; padding: 0; }
+  .scaffale details > :not(summary) { display: block; }
+}

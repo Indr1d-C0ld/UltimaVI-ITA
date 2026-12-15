@@ -168,7 +168,23 @@
       "npc": 6,
       "bit": 7
      },
-     "fonte": "src/converse/A006_Nystul.u6s:10"
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 7
+       },
+       {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 6
+       }
+      ]
+     },
+     "escluso_testo": "Hai portato il libro a Mariah senza passare da Nystul.",
+     "fonte": "src/converse/A006_Nystul.u6s:10; esclusione: mod/converse/A033_Mariah.u6s:100, 107-108 (Mariah ha letto il libro: il libro lo porta Iolo dall'inizio, A006_Nystul.u6s:19)"
     },
     {
      "id": "pietra_nera",
@@ -188,7 +204,23 @@
       "npc": 7,
       "bit": 7
      },
-     "fonte": "src/converse/A007_Geoffrey.u6s:16"
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "flag",
+        "npc": 124,
+        "bit": 0
+       },
+       {
+        "tipo": "flag",
+        "npc": 126,
+        "bit": 0
+       }
+      ]
+     },
+     "escluso_testo": "Hai trovato la strada per Cove e i suoi feriti senza il consiglio di Sir Geoffrey.",
+     "fonte": "src/converse/A007_Geoffrey.u6s:16; esclusione: src/converse/B025_Gertan.u6s:12; src/converse/B027_Sasha.u6s:14 (i feriti visitati)"
     },
     {
      "id": "cove",
@@ -364,7 +396,11 @@
       "npc": 44,
       "bit": 0
      },
-     "fonte": "src/converse/A044_Nomaan.u6s:21"
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 244
+     },
+     "fonte": "src/converse/A044_Nomaan.u6s:21; esclusione: la runa presa (oggetto 244) senza aver parlato con Nomaan"
     },
     {
      "id": "sherry",
@@ -385,7 +421,12 @@
        }
       ]
      },
-     "fonte": "src/converse/A009_Sherry.u6s:139 (JOIN); src/converse/A048_Lyssandra.u6s:104; mappa/web/dati/luoghi.json (Jhelom)"
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 244
+     },
+     "escluso_testo": "Hai preso la Runa del Valore senza l'aiuto di Sherry.",
+     "fonte": "src/converse/A009_Sherry.u6s:139 (JOIN); src/converse/A048_Lyssandra.u6s:104; mappa/web/dati/luoghi.json (Jhelom); esclusione: la runa presa (oggetto 244) senza Sherry in compagnia a Jhelom"
     },
     {
      "id": "runa",
@@ -544,7 +585,24 @@
       "npc": 64,
       "bit": 5
      },
-     "fonte": "src/converse/A064_Selganor.u6s:256"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:256; esclusione: src/converse/A064_Selganor.u6s:160-166 (la runa avuta senza il bit 6 della gilda)"
     },
     {
      "id": "requisiti",
@@ -554,7 +612,24 @@
       "npc": 64,
       "bit": 7
      },
-     "fonte": "src/converse/A064_Selganor.u6s:69"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A064_Selganor.u6s:69; esclusione: src/converse/A064_Selganor.u6s:160-166 (come sopra)"
     },
     {
      "id": "tronco",
@@ -563,7 +638,24 @@
       "tipo": "oggetto",
       "obj": 274
      },
-     "fonte": "src/converse/A054_Ben.u6s:184"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A054_Ben.u6s:184; esclusione: src/converse/A064_Selganor.u6s:160-166 (come sopra)"
     },
     {
      "id": "asse",
@@ -572,7 +664,24 @@
       "tipo": "oggetto",
       "obj": 277
      },
-     "fonte": "src/converse/A069_Aaron.u6s:78"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A069_Aaron.u6s:78; esclusione: src/converse/A064_Selganor.u6s:160-166 (come sopra)"
     },
     {
      "id": "flauto",
@@ -581,7 +690,24 @@
       "tipo": "oggetto",
       "obj": 153
      },
-     "fonte": "src/converse/A067_Julia.u6s:237"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "fonte": "src/converse/A067_Julia.u6s:237; esclusione: src/converse/A064_Selganor.u6s:160-166 (come sopra)"
     },
     {
      "id": "gilda",
@@ -591,7 +717,25 @@
       "npc": 64,
       "bit": 6
      },
-     "fonte": "src/converse/A064_Selganor.u6s:166"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 246
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 64,
+         "bit": 6
+        }
+       }
+      ]
+     },
+     "escluso_testo": "Hai avuto la Runa del Sacrificio senza passare dalla gilda degli artigiani.",
+     "fonte": "src/converse/A064_Selganor.u6s:166; esclusione: src/converse/A064_Selganor.u6s:160-166 (Selganor la tiene nella borsa: GIVE e SETF 6 insieme; la runa senza il bit 6 è venuta per un'altra strada)"
     },
     {
      "id": "runa",
@@ -654,7 +798,12 @@
       "npc": 89,
       "bit": 0
      },
-     "fonte": "src/converse/A089_Marney.u6s:13"
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 248
+     },
+     "escluso_testo": "Hai trovato la Runa della Spiritualità senza mai parlare con Marney.",
+     "fonte": "src/converse/A089_Marney.u6s:13; esclusione: src/converse/A089_Marney.u6s:13, 69 (la runa nel cesto del baule di Marney, 81,493,0)"
     },
     {
      "id": "runa",
@@ -1098,7 +1247,7 @@
        }
       ]
      },
-     "fonte": "src/converse/A033_Mariah.u6s:85; mod/converse/A033_Mariah.u6s:92, 99-100 (L004, la lettura con le due metà della tavola: dall'audit del 15/12/2026 accende anche il bit 7, e il bit 6 «profezia letta»)"
+     "fonte": "src/converse/A033_Mariah.u6s:85; mod/converse/A033_Mariah.u6s:100, 107-108 (L004, la lettura con le due metà della tavola: dall'audit del 15/12/2026 accende anche il bit 7, e il bit 6 «profezia letta»)"
     },
     {
      "id": "frammento",
@@ -1117,7 +1266,7 @@
       "npc": 33,
       "bit": 6
      },
-     "fonte": "mod/converse/A033_Mariah.u6s:44-62, 72-87, 98-101 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah)"
+     "fonte": "mod/converse/A033_Mariah.u6s:52-70, 80-95, 106-109 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah)"
     },
     {
      "id": "sin_vraal",
@@ -1127,7 +1276,16 @@
       "npc": 141,
       "bit": 0
      },
-     "fonte": "src/converse/B042_Sin_Vraal.u6s:13"
+     "escluso_se": {
+      "tipo": "conteggio",
+      "metrica": "png_uccisi",
+      "k1": [
+       141
+      ],
+      "min": 1
+     },
+     "escluso_testo": "Sin'Vraal è morto prima che lo conoscessi.",
+     "fonte": "src/converse/B042_Sin_Vraal.u6s:13; esclusione: metrica png_uccisi (Sin'Vraal, attore 141)"
     }
    ]
   },
@@ -1263,7 +1421,12 @@
       "npc": 169,
       "bit": 0
      },
-     "fonte": "src/converse/B070_Valkadesh.u6s:146"
+     "escluso_se": {
+      "tipo": "oggetto",
+      "obj": 76
+     },
+     "escluso_testo": "Ti sei arreso a Draxinusom senza il consiglio di Valkadesh.",
+     "fonte": "src/converse/B070_Valkadesh.u6s:146; esclusione: src/converse/B068_Draxinusom.u6s:113 (l'amuleto, oggetto 76)"
     },
     {
      "id": "draxinusom",
@@ -1302,7 +1465,21 @@
       "npc": 168,
       "bit": 2
      },
-     "fonte": "mod/converse/B069_Naxatilor.u6s:108"
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "oggetto",
+        "obj": 395
+       },
+       {
+        "tipo": "oggetto",
+        "obj": 396
+       }
+      ]
+     },
+     "escluso_testo": "Hai trovato la lente rotta prima che Naxatilor ti mandasse a cercarla.",
+     "fonte": "mod/converse/B069_Naxatilor.u6s:108; esclusione: mappa/web/dati/oggetti_5.json (la lente rotta a 124,194,5, nella Sala della Conoscenza)"
     },
     {
      "id": "sala",
@@ -1495,7 +1672,13 @@
       "npc": 165,
       "bit": 0
      },
-     "fonte": "src/converse/B066_Bolesh.u6s:35"
+     "escluso_se": {
+      "tipo": "flag",
+      "npc": 200,
+      "bit": 0
+     },
+     "escluso_testo": "Hai raggiunto l'Altare della Singolarità senza le parole del capitano Bolesh.",
+     "fonte": "src/converse/B066_Bolesh.u6s:35; esclusione: src/converse/B101_Singularity.u6s:6 (il primo colloquio con l'Altare)"
     },
     {
      "id": "tempio",
@@ -1882,7 +2065,16 @@
       "npc": 90,
       "bit": 5
      },
-     "fonte": "mod/converse/A090_Michael.u6s:133"
+     "escluso_se": {
+      "tipo": "conteggio",
+      "metrica": "png_uccisi",
+      "k1": [
+       90
+      ],
+      "min": 1
+     },
+     "escluso_testo": "Michael è morto prima che gli mettessi davanti la verità: lo spettro di Quenton non avrà pace.",
+     "fonte": "mod/converse/A090_Michael.u6s:133; esclusione: mod/converse/A090_Michael.u6s:120-135; mod/converse/A091_Quenton.u6s:110-125 (la pace vuole il bit 5 di Michael)"
     },
     {
      "id": "pace",
@@ -1892,7 +2084,28 @@
       "npc": 91,
       "bit": 5
      },
-     "fonte": "mod/converse/A091_Quenton.u6s:125"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "png_uccisi",
+        "k1": [
+         90
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 90,
+         "bit": 5
+        }
+       }
+      ]
+     },
+     "fonte": "mod/converse/A091_Quenton.u6s:125; esclusione: mod/converse/A091_Quenton.u6s:110-125 (come sopra)"
     }
    ]
   },
@@ -2103,7 +2316,28 @@
       "npc": 116,
       "bit": 5
      },
-     "fonte": "src/converse/B017_Homer.u6s:246, 250-256"
+     "escluso_se": {
+      "tipo": "tutte",
+      "di": [
+       {
+        "tipo": "luogo",
+        "x": 179,
+        "y": 211,
+        "z": 1,
+        "r": 2
+       },
+       {
+        "tipo": "non",
+        "di": {
+         "tipo": "flag",
+         "npc": 116,
+         "bit": 5
+        }
+       }
+      ]
+     },
+     "escluso_testo": "Hai trovato la buca del tesoro senza promettere nulla a Homer.",
+     "fonte": "src/converse/B017_Homer.u6s:246, 250-256; esclusione: mod/converse/B017_Homer.u6s:258-266 (il no alla promessa: SETF 1, niente indicazioni; la buca a 179,211,1)"
     },
     {
      "id": "scavo",
@@ -2146,7 +2380,16 @@
       "npc": 116,
       "bit": 4
      },
-     "fonte": "mod/converse/B017_Homer.u6s:199-207 (F6.5: conto del portatore (OBJCOUNT) a 199, DELETE 81 dal portatore a 200, OBJCOUNT che riconta a 201, NEW a Homer a 205, ADDKARMA 10 e SETF 4 a 206-207)"
+     "escluso_se": {
+      "tipo": "conteggio",
+      "metrica": "png_uccisi",
+      "k1": [
+       116
+      ],
+      "min": 1
+     },
+     "escluso_testo": "Homer è morto: il mantello di tempesta non tornerà a lui.",
+     "fonte": "mod/converse/B017_Homer.u6s:199-207 (F6.5: conto del portatore (OBJCOUNT) a 199, DELETE 81 dal portatore a 200, OBJCOUNT che riconta a 201, NEW a Homer a 205, ADDKARMA 10 e SETF 4 a 206-207); esclusione: metrica png_uccisi (Homer, attore 116)"
     }
    ]
   },
@@ -3016,8 +3259,16 @@
       "npc": 141,
       "bit": 0
      },
+     "escluso_se": {
+      "tipo": "conteggio",
+      "metrica": "png_uccisi",
+      "k1": [
+       141
+      ],
+      "min": 1
+     },
      "stato_di": "giocatore",
-     "fonte": "src/converse/B042_Sin_Vraal.u6s:13 (SETF 0)"
+     "fonte": "src/converse/B042_Sin_Vraal.u6s:13 (SETF 0); esclusione: metrica png_uccisi (Sin'Vraal, attore 141)"
     },
     {
      "id": "rinuncia",
@@ -3027,8 +3278,43 @@
       "npc": 157,
       "bit": 1
      },
+     "escluso_se": {
+      "tipo": "una",
+      "di": [
+       {
+        "tipo": "conteggio",
+        "metrica": "png_uccisi",
+        "k1": [
+         157
+        ],
+        "min": 1
+       },
+       {
+        "tipo": "tutte",
+        "di": [
+         {
+          "tipo": "conteggio",
+          "metrica": "png_uccisi",
+          "k1": [
+           141
+          ],
+          "min": 1
+         },
+         {
+          "tipo": "non",
+          "di": {
+           "tipo": "flag",
+           "npc": 141,
+           "bit": 0
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "escluso_testo": "De Hugh non saprà mai chi era davvero il demone del deserto.",
      "stato_di": "mondo",
-     "fonte": "mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126)"
+     "fonte": "mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126); esclusione: mod/converse/B058_de_Hugh.u6s:55-64, 115-126 (la verità chiede solo il bit 0 di Sin'Vraal: si perde con de Hugh morto, o con Sin'Vraal ucciso prima di conoscerlo)"
     }
    ]
   },
@@ -4487,7 +4773,7 @@
      }
     ]
    },
-   "fonte": "mod/converse/A005_Lord_British.u6s:119 (R01: SETF 1); mod/converse/A005_Lord_British.u6s:125 (R02: SETF 2); mod/converse/A007_Geoffrey.u6s:51 (R04: SETF 1); mod/converse/A006_Nystul.u6s:71 (R07: SETF 1); mod/converse/A033_Mariah.u6s:13 (R08: SETF 1); mod/converse/A015_Anya.u6s:50 (R09: SETF 6); mod/converse/A015_Anya.u6s:45 (R10: SETF 6); mod/converse/A025_Cullen.u6s:39 (R11: SETF 1); mod/converse/A044_Nomaan.u6s:31 (R12: SETF 1); mod/converse/A059_Lenora.u6s:29 (R13: SETF 2); mod/converse/A060_Boskin.u6s:48 (R14: SETF 2); mod/converse/A066_Gwenno.u6s:17 (R15: SETF 1); mod/converse/A094_Conor.u6s:23 (R16: SETF 1); mod/converse/A089_Marney.u6s:36 (R17: SETF 1); mod/converse/A039_Aganar.u6s:25 (R31: SETF 1); mod/converse/B025_Gertan.u6s:24 (R32: SETF 1); mappa/web/dati/reazioni.json (F6.2, R01, R02, R04, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R31, R32)"
+   "fonte": "mod/converse/A005_Lord_British.u6s:119 (R01: SETF 1); mod/converse/A005_Lord_British.u6s:125 (R02: SETF 2); mod/converse/A007_Geoffrey.u6s:51 (R04: SETF 1); mod/converse/A006_Nystul.u6s:78 (R07: SETF 1); mod/converse/A033_Mariah.u6s:13 (R08: SETF 1); mod/converse/A015_Anya.u6s:50 (R09: SETF 6); mod/converse/A015_Anya.u6s:45 (R10: SETF 6); mod/converse/A025_Cullen.u6s:39 (R11: SETF 1); mod/converse/A044_Nomaan.u6s:31 (R12: SETF 1); mod/converse/A059_Lenora.u6s:29 (R13: SETF 2); mod/converse/A060_Boskin.u6s:48 (R14: SETF 2); mod/converse/A066_Gwenno.u6s:17 (R15: SETF 1); mod/converse/A094_Conor.u6s:23 (R16: SETF 1); mod/converse/A089_Marney.u6s:36 (R17: SETF 1); mod/converse/A039_Aganar.u6s:25 (R31: SETF 1); mod/converse/B025_Gertan.u6s:24 (R32: SETF 1); mappa/web/dati/reazioni.json (F6.2, R01, R02, R04, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R31, R32)"
   },
   {
    "id": "skara_brae_ricorda",
@@ -4573,7 +4859,7 @@
      }
     ]
    },
-   "fonte": "mod/converse/A005_Lord_British.u6s:130 (R03: SETF 3); mod/converse/A007_Geoffrey.u6s:61 (R06: SETF 3); mod/converse/A002_Dupre.u6s:28 (R27: SETF 2); mod/converse/A003_Shamino.u6s:30 (R29: SETF 2); mod/converse/A004_Iolo.u6s:28 (R28: SETF 2); mod/converse/A010_Chuckles.u6s:27 (R30: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R03, R06, R27, R29, R28, R30)"
+   "fonte": "mod/converse/A005_Lord_British.u6s:143 (R03: SETF 3); mod/converse/A007_Geoffrey.u6s:67 (R06: SETF 3); mod/converse/A002_Dupre.u6s:44 (R27: SETF 2); mod/converse/A003_Shamino.u6s:46 (R29: SETF 2); mod/converse/A004_Iolo.u6s:51 (R28: SETF 2); mod/converse/A010_Chuckles.u6s:27 (R30: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R03, R06, R27, R29, R28, R30)"
   },
   {
    "id": "un_gargoyle_a_corte",

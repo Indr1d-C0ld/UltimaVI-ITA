@@ -271,3 +271,25 @@
 .traguardo.evidenziato { outline: calc(2 * var(--px)) solid var(--fuoco); outline-offset: calc(2 * var(--px)); }
 .traguardo:focus { outline: calc(2 * var(--px)) solid var(--fuoco); outline-offset: calc(2 * var(--px)); }
 .quando { font: .875rem/1.25rem var(--f-lettura); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Onda 2: «Quasi fatti» (i traguardi da sbloccare piu' vicini alla soglia) e il campo «Cerca»
+   --------------------------------------------------------------------------------------------------------------- */
+.quasi-fatti { margin: 0 0 calc(10 * var(--px)); }
+.quasi-fatti h2 { margin: 0 0 calc(3 * var(--px)); }
+.lista-quasi { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(3 * var(--px)) calc(8 * var(--px));
+  grid-template-columns: minmax(0, max-content) minmax(calc(40 * var(--px)), calc(90 * var(--px))) max-content; align-items: center; }
+.lista-quasi li { display: contents; }
+.voce-quasi { display: flex; align-items: center; gap: calc(3 * var(--px)); min-width: 0; }
+.voce-quasi > .tessera { flex: none; }
+.titolo-quasi { overflow-wrap: anywhere; }
+.lista-quasi .numero { color: var(--spento); }
+@container pagina (max-width: 40em) {
+  /* sotto i 320 pixel di gioco (il telefono): il titolo sopra, la barra e il numero sotto */
+  .lista-quasi { grid-template-columns: minmax(0, 1fr) max-content; }
+  .lista-quasi .voce-quasi { grid-column: 1 / -1; }
+}
+.cerca-traguardi { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: 0; }
+#cerca-traguardi { width: min(calc(150 * var(--px)), 60vw); }
+.conta-ricerca { flex-basis: 100%; margin: 0; }
+.conta-ricerca:empty { display: none; }

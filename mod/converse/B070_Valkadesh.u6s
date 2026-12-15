@@ -1,0 +1,206 @@
+; Valkadesh - CONVERSE.B elemento 70, NPC 169
+; Onda 2 dell'audit del 15/12/2026 (lotto R4, il mondo si accorge di te nella seconda meta' del gioco):
+;   bit 1 R46, Beh Lem (164), suo figlio (src/converse/B065_Beh_Lem.u6s:115, 130), nella compagnia: una volta sola,
+;   dopo il primo incontro (che finisce a L001) e dopo il saluto di ritorno (che ora salta a L900). Valkadesh
+;   prima non notava il figlio: guardava solo l'amuleto.
+    SIDENT 169 "Valkadesh"
+    SLOOK "a tall, thin, winged gargoyle.\n"
+    SCONVERSE
+    IF 21 VAR d3:0 EQ EVAL
+    JUMP L002
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Greetings, friend '$P.\""
+    WAIT
+    TEXT "\n\n"
+    ELSE
+    JUMP L000
+    ENDIF
+    IF d3:76 d3:0 OBJINPARTY d3:1 EQ EVAL
+    TEXT "\"To see you have done the honorable thing.\""
+    WAIT
+    TEXT "\n\"To have earned much respect from my people by doing this!\""
+    ELSE
+    TEXT "\"To hope your travels have brought you wisdom?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"To wish to hear about it!\""
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"To regret that, and to wish to aid you.\""
+    ENDANSWER
+    ENDIF
+    JUMP L900
+L000:
+    TEXT "\"To offer greetings, False Prophet.\""
+    WAIT
+    TEXT "\n\n\"To have waited long for you to return to this side of the world.\""
+    WAIT
+    TEXT "\n\n\"To believe that the Book of Prophecies is wrong.\""
+    WAIT
+    TEXT "\n\n\"To believe that I can reason with you, persuade you to spare my people.\""
+    WAIT
+    TEXT "\n\n\"To wish to address you honorably: To ask your name?\"\n"
+    ASK
+    KEYWORDS "*"
+    ANSWER
+    ENDANSWER
+    DECL 0 SVAR
+    ASSIGN 35 SVAR EVAL
+    TEXT "\"Noble '$0, to see that you are a being of honor and respect.\""
+    WAIT
+    TEXT "\n\n\"To not betray that honor - to return the @Codex!\""
+    WAIT
+    TEXT "\n\n\"To save my people from the @prophecy!\""
+    ENDIF
+L900:
+    IF d3:164 INPARTY d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nValkadesh turns to Beh Lem, and his stern face softens.*\n\n\"To see my son at your side!\"*\n\n\"To trust that he has chosen his companions well. To ask you to watch over him.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To be called Valkadesh Wis-lem, Valkadesh the Scholar.\""
+    WAIT
+    TEXT "\n\n\"To have been given a @partial name. To have yet to achieve full honor.\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"To be a Scholar. To be seeking a way to avert the @prophecy.\""
+    JUMP L001
+    KEYWORDS "part,full,hono"
+    ANSWER
+    TEXT "\"To be greatly honored by even a partial name.\""
+    WAIT
+    TEXT "\n\n\"To be customary among my people to give names only to those most worthy.\""
+    JUMP L001
+    KEYWORDS "prop"
+    ANSWER
+    TEXT "\"To be written in the Book of Prophecies that you would destroy our world.\""
+    WAIT
+    TEXT "\n\n\"To also be written that only the @sacrifice of the False Prophet would save us.\""
+    JUMP L001
+    KEYWORDS "code"
+    ANSWER
+    TEXT "\"To believe that it is not too late.\""
+    WAIT
+    TEXT "\n\n\"To beg you to return the Codex.\""
+    WAIT
+    TEXT "\n\n\"Avert the @prophecy! Save your life, and my people's lives as well!\""
+    JUMP L001
+    KEYWORDS "sacr"
+    ANSWER
+    TEXT "\"To be the only alternative to returning the Codex.\""
+    WAIT
+    TEXT "\n\n\"Without the Codex, to have no @choice but to sacrifice your life!\""
+    JUMP L001
+    KEYWORDS "choi"
+    ANSWER
+    TEXT "\"Wait! To know that sacrifice has three meanings: of self, of others and of valuables.\""
+    WAIT
+    TEXT "\n\n\"Perhaps to find a better @answer in one of those other meanings.\""
+    JUMP L001
+    KEYWORDS "find,answ"
+    ANSWER
+    TEXT "\"To be unable to help more.\""
+    WAIT
+    TEXT "\n\n\"To suggest you seek out @Naxatilor himself for further enlightenment.\""
+    JUMP L001
+    KEYWORDS "naxa,seer"
+    ANSWER
+    TEXT "\"To learn much from Naxatilor, the wisest gargoyle.\""
+    WAIT
+    TEXT "\n\n\"To find his chambers just to the northeast of the Hall of Knowledge.\""
+    WAIT
+    TEXT "\n\n\"To suggest you go there and ask him of sacrifice.\""
+    JUMP L001
+    KEYWORDS "drax,lead,inqu"
+    ANSWER
+    TEXT "\"To go to Draxinusom, the Inquisitor and leader of my race.\""
+    WAIT
+    TEXT "\n\n\"To find his chambers just to the northwest of the Hall of Knowledge.\""
+    WAIT
+    TEXT "\n\n\"To @surrender to him, that you may travel @freely in our land.\""
+    JUMP L001
+    KEYWORDS "free"
+    ANSWER
+    TEXT "\"To know that the moons are not properly aligned yet for the ritual.\""
+    WAIT
+    TEXT "\n\n\"To assure you that you will not be sacrificed for many weeks.\""
+    WAIT
+    TEXT "\n\n\"To assure you further that surrender is the only way you can travel among my people.\""
+    JUMP L001
+    KEYWORDS "surr"
+    ANSWER
+    IF d3:76 d3:0 OBJINPARTY d3:1 EQ EVAL
+    TEXT "\"To have done the honorable thing and now be respected and unfeared by my people.\""
+    ELSE
+    TEXT "\"To travel to the @Inquisitor.\""
+    WAIT
+    TEXT "\n\n\"To tell the Inquisitor that you surrender.\""
+    WAIT
+    TEXT "\n\n\"Then to be no longer a threat, and no longer be feared.\""
+    ENDIF
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"May your precision and persistence lead to success!\"\n"
+    BYE
+    ELSE
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "As you turn to leave, the gargoyle stops you."
+    WAIT
+    TEXT "\n\n\"Wait,\" he calls. \"To be feared and hated by all gargoyles.\""
+    WAIT
+    TEXT "\n\n\"To be unsafe for you right now, False Prophet.\""
+    WAIT
+    TEXT "\n\n\"To surrender is only answer.\""
+    WAIT
+    TEXT "\n\n\"To surrender to Inquisitor.\""
+    WAIT
+    TEXT "\n\n\"Then to be no longer a threat, and then not to be feared by my people!\""
+    WAIT
+    TEXT "\n\n\"To surrender to the @Inquisitor, and then to be @free to look for the solution.\""
+    JUMP L001
+    ENDIF
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"To be confused by your accent.\""
+    WAIT
+    TEXT "\n\n\"To ask what $Z means?\""
+    JUMP L001
+    ENDANSWER
+L002:
+    TEXT "The gargoyle smiles, but his grin is somehow disturbing."
+    WAIT
+    TEXT "\n\n\"I human @friend. Walk talk you.\""
+L003:
+    TEXT "\n"
+    ASK
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Want much to talk.\""
+    WAIT
+    TEXT "\n\n\"@Captain John speak; Captain John go!\"\n"
+    BYE
+    KEYWORDS "frie"
+    ANSWER
+    TEXT "\"@Captain John gargoyle friend. Captain John speak.\""
+    JUMP L003
+    KEYWORDS "capt,john"
+    ANSWER
+    TEXT "\"Must Captain John go. Only he speak. Must go!\""
+    JUMP L003
+    KEYWORDS "*"
+    ANSWER
+    TEXT "In a thick accent, the gargoyle croaks, \"I bad with human language.\""
+    WAIT
+    TEXT "\n\n\"With @Captain John must to speak.\""
+    JUMP L003
+    ENDANSWER

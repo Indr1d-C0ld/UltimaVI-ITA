@@ -7,7 +7,8 @@
 // e il piede della pagina dice da dove vengono i numeri.
 require __DIR__ . '/inc/comune.php';
 
-testata('statistiche');
+// onda 2: le schede dell'epilogo «Che ne e' stato di Britannia» (assets/epilogo.js, assets/css/epilogo.css)
+testata('statistiche', '', [con_versione('assets/css/epilogo.css')]);
 ?>
 <div class="pagina" role="main">
   <div class="pagina-interna cronaca-avatar">
@@ -19,4 +20,4 @@ testata('statistiche');
     </article>
   </div>
 </div>
-<?php piede(['assets/cronaca_avatar.js']);
+<?php piede(['assets/epilogo.js', 'assets/cronaca_avatar.js']);

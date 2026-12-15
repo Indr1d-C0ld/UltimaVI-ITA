@@ -43,17 +43,17 @@ Lua e in questo documento.
 
 | Chiave | Voce nel menu | `msgid` (`scummvm_extra.po`, `gui`) | C++ (`enum Comfort`) | Di serie | Purista | Che cosa fa | Proposta | Stato |
 |---|---|---|---|---|---|---|---|---|
-| `dispensa_sicura` | Dispensa sicura | `Safe pantry:` | `kComfortSafePantry` | sì | **com'è** | al bivacco, come l'originale (prova P9), non si mangiano mai l'aglio (67) né l'uovo di drago (417) e non si bevono vino (115), idromele (116) e birra (117); ordine di preferenza dei cibi; il messaggio dice che cosa si mangia o che cosa si conserva; conferma al doppio clic su aglio e uovo. Spenta: come Nuvie | 3 | **fatta** (`TimedRest::eat`, `use_food`) |
+| `dispensa_sicura` | Dispensa sicura | `Safe pantry:` | `kComfortSafePantry` | sì | **com'è** | al bivacco, come l'originale (prova P9), non si mangiano mai l'aglio (67) né l'uovo di drago (417) e non si bevono vino (115), idromele (116) e birra (117); ordine di preferenza dei cibi; il messaggio dice che cosa si mangia o che cosa si conserva, e dall'onda 2 di chi era il cibo preso dallo zaino di un altro («… dallo zaino di Dupre»); conferma al doppio clic su aglio e uovo. Spenta: come Nuvie | 3 | **fatta** (`TimedRest::eat`, `use_food`) |
 | `portachiavi` | Portachiavi di compagnia | `Party keyring:` | `kComfortPartyKeyring` | sì | no | una porta si **sblocca** (non si apre) se la chiave ce l'ha chiunque della compagnia: «sbloccata con la chiave di Iolo» | 9 | **fatta** (`use_door`, `use_container`) |
-| `reagenti_mancanti` | Quali reagenti mancano | `Tell missing reagents:` | `kComfortMissingReagents` | sì | no | quando un incantesimo non parte, il gioco dice quali reagenti mancano, con i nomi del glossario | 10 (a) | **fatta** (`Magic::cast`) |
+| `reagenti_mancanti` | Quali reagenti mancano | `Tell missing reagents:` | `kComfortMissingReagents` | sì | no | quando un incantesimo non parte, il gioco dice quali reagenti mancano, con i nomi del glossario; dall'onda 2 già nel libro, alla scelta di un incantesimo a 0, che resta aperto senza spendere il turno | 10 (a) | **fatta** (`Magic::cast`; onda 2: `SpellView::refuse_missing_reagents`, `Magic::refuse_in_book`) |
 | `reagenti_compagnia` | Reagenti dai compagni | `Reagents from companions:` | `kComfortPartyReagents` | sì | no | chi lancia prende i reagenti che gli mancano da un compagno accanto (vivo, sveglio, non paralizzato e, dall'onda 1, non ammaliato: `comfort_companion_near`); dall'onda 1 anche il numero accanto all'incantesimo nel libro conta i reagenti dei compagni accanto, che prima mostrava 0 per un incantesimo che si poteva lanciare (`SpellView::set_spell_caster`) | 10 (b) | **fatta** (`Magic::cast`, `views/spell_view.cpp`) |
 | `parole_accentate` | Parole accentate cliccabili | `Clickable accented words:` | `kComfortAccentedWords` | sì | **com'è** | le parole chiave con l'accento diventano pulsanti interi (prima «virt» per *virtù*, 32 casi); nella pergamena classica il clic prende la parola anche sulla prima lettera | 11 | **fatta** (`ConverseGump`, `MsgScroll`, `Font`) |
 | `ora_lune` | Data e lune dagli orologi | `Date and moons on clocks:` | `kComfortClockMoons` | sì | no | guardando un orologio o una meridiana anche la data e la meta dei portali lunari (con la regola dell'originale, sotto) | 24 | **fatta** (`look_clock`) |
 | `portali_combattimento` | Portali in combattimento | `Moongates in combat mode:` | `kComfortMoongateCombat` | sì | no | accesa: il portale lunare funziona anche in modo combattimento, come ha sempre fatto ScummVM. Spenta: in modo combattimento ci si ferma sopra il portale, senza messaggio, come nell'originale | — (prova P8) | **fatta** (`enter_moongate`) |
-| `diario_gioco` | Diario nel gioco (tasto J) | `In-game journal (J key):` | `kComfortGameJournal` | sì | no | il tasto **J** legge nella pergamena dei messaggi, pagina per pagina come i libri, il diario che il cronista scrive in `privato/diario_gioco.txt` (le ultime righe della cronaca e le missioni aperte); Esc a fine pagina salta alle missioni, poi chiude. Spenta: J è un tasto sconosciuto («cosa?»), come nell'originale | 28 | **fatta** (`misc/journal.cpp`, `ActionJournal`) |
-| `mappa_mondo` | Carta di Britannia (W) | `Map of Britannia (W key):` | `kComfortWorldMap` | sì | no | il tasto **W**, in superficie, apre sulla finestra della mappa `WORLDMAP.BMP`, la carta di Origin che l'originale non mostra mai (un pixel per grado del sestante), con la compagnia che lampeggia e un mirino che le frecce muovono di un grado; Invio scrive i gradi come il sestante. La **sfera di cristallo**, in superficie, fa scegliere il punto sulla carta invece di chiedere i gradi. Sotto terra W dice una riga e la sfera chiede i gradi. Spenta: W è un tasto sconosciuto («cosa?») e la sfera chiede i gradi, come nell'originale | 32 | **fatta** (`gui/widgets/world_map.cpp`, `ActionWorldMap`, `use_crystal_ball`) |
+| `diario_gioco` | Diario nel gioco (tasto J) | `In-game journal (J key):` | `kComfortGameJournal` | sì | no | il tasto **J** legge nella pergamena dei messaggi, pagina per pagina come i libri, il diario che il cronista scrive in `privato/diario_gioco.txt` (le ultime righe della cronaca e le missioni aperte); Esc a fine pagina salta alle missioni, poi chiude; dall'onda 2, con `canto_bardo` accesa, in fondo «ULTIMO CANTO», l'ultima strofa cantata al bivacco. Spenta: J è un tasto sconosciuto («cosa?»), come nell'originale | 28 | **fatta** (`misc/journal.cpp`, `ActionJournal`) |
+| `mappa_mondo` | Carta di Britannia (W) | `Map of Britannia (W key):` | `kComfortWorldMap` | sì | no | il tasto **W**, in superficie, apre sulla finestra della mappa `WORLDMAP.BMP`, la carta di Origin che l'originale non mostra mai (un pixel per grado del sestante), con la compagnia che lampeggia e un mirino che le frecce muovono di un grado; Invio scrive i gradi come il sestante. La **sfera di cristallo**, in superficie, fa scegliere il punto sulla carta invece di chiedere i gradi. Sotto terra W dice una riga e la sfera chiede i gradi. Dall'onda 2 la carta segna le pietre lunari sepolte dalla compagnia lontano dal loro santuario e, con `ora_lune` accesa, quella a cui portano ora i portali. Spenta: W è un tasto sconosciuto («cosa?») e la sfera chiede i gradi, come nell'originale | 32 | **fatta** (`gui/widgets/world_map.cpp`, `ActionWorldMap`, `use_crystal_ball`) |
 | `canto_bardo` | Il bardo canta le gesta | `Bard sings our deeds:` | `kComfortBardSong` | sì | no | al bivacco, finiti i pasti e dopo la riga di chi monta di guardia, il bardo della compagnia (Iolo, se no Gwenno o Leodon) canta nella pergamena la strofa che il cronista scrive in `privato/canto_bivacco.txt` sulle ultime imprese; `vivo.json` dice quale strofa ha cantato e chi (`canto`, `cantore`), e il cronista la scrive nella Cronaca. Senza file, o con un file vecchio o che non torna, la riga di sempre. Spenta: «Iolo suona una melodia.», come oggi (l'originale dice «Iolo fa musica.») | D29, D30 | **fatta** (`misc/bard_song.cpp`, `TimedRest`) |
-| `barra_karma` | Barra del karma | `Karma bar:` | `kComfortKarmaBar` | sì | no | la barra a cinque tacche del karma nel margine dello schermo (nello stile nuovo sopra la mappa) e le righe «Il tuo spirito si fa più leggero…» / «Un'ombra scende sul tuo spirito…» quando cambia fascia. Spenta: niente barra e niente righe, come l'originale e Nuvie; riaccesa, la fascia di quel momento non viene annunciata | audit 15/12/2026, rilievo 7 | **fatta** (`gui/widgets/karma_bar.cpp`) |
+| `barra_karma` | Barra del karma | `Karma bar:` | `kComfortKarmaBar` | sì | no | la barra a cinque tacche del karma nel margine dello schermo (nello stile nuovo sopra la mappa) e le righe «Il tuo spirito si fa più leggero…» / «Un'ombra scende sul tuo spirito…» quando cambia fascia. Spenta: niente barra e niente righe, come l'originale e Nuvie; riaccesa, la fascia di quel momento non viene annunciata. Dall'onda 2 un clic sulla barra o sul ritratto dell'Avatar nella sua vista scrive la fascia («Il vostro karma: Viandante onesto.») | audit 15/12/2026, rilievo 7 | **fatta** (`gui/widgets/karma_bar.cpp`; onda 2: `views/actor_view.cpp`) |
 
 Il pulsante del menu è `Comforts` → «Comodità»; i due pulsanti sono `Purist mode` →
 «Modalità purista» e `All on` → «Tutte accese».
@@ -805,3 +805,57 @@ la strofa cantata da `vivo.json`. *Nota del 14/10/2026 (chiusura della F6.7): il
 §10.5 ora dice l'ordine di qui, il canto dopo la riga della guardia; per il cronista non cambia niente. Il commento
 della comodità in `N:misc/comforts.cpp:71` dice ancora «before the sleep»: va corretto alla prossima modifica del
 motore.*
+
+## Onda 2 del motore (16 dicembre 2026)
+
+Le aggiunte «Nel gioco» dell'audit del 15/12/2026 (`audit-2026-12-15/RAPPORTO.md`, «Profondità» 11;
+`audit-2026-12-15/motore.md`, proposte 6, 7, 8, 9, 10). Nessuna comodità nuova: la finestra Comodità ha già
+undici righe e ne entrano undici. Ognuna vive sotto una comodità che c'è, quindi con la comodità spenta, e nella
+modalità purista, il gioco è quello di prima. Nessun Lua: `ultima.dat` non cambia. Resoconto, prove e schermate:
+`audit-2026-12-15/onda2/gioco.md`.
+
+**Le pietre lunari sulla Carta di Britannia** (`mappa_mondo`; `N:gui/widgets/world_map.cpp`, `load_stones`). Origin
+ha disegnato i santuari su `WORLDMAP.BMP`: due gradi per due di azzurro chiaro (colore 11; sono sette, la
+Spiritualità non è in superficie). Una pietra ancora al suo santuario quindi non si segna: la carta lo mostra già, e
+il segno non svela niente. Si segnano:
+- le pietre sepolte **lontano dal loro santuario** (la tabella `g_moonstone_loc_tbl`, `Weather::get_moonstone`,
+  confrontata con le posizioni d'inizio, le `PIETRE_INIZIALI` del cronista): le ha trovate e risepolte la compagnia.
+  Un grado magenta chiaro (13) in una X nera;
+- con `ora_lune` accesa, **la pietra a cui portano ora i portali blu**, se c'è una luna in cielo e la pietra è sepolta
+  in superficie (`moongate_stone_now`, la regola dell'originale, ora esportata da `u6_usecode.cpp` con
+  `moonstone_virtue_name`): un grado blu (9, il blu dei portali) in un anello nero di otto gradi. È la notizia che
+  l'orologio dà già con `ora_lune` («I portali lunari portano alla pietra lunare dell'Onestà»): la carta dice dove.
+  Vale anche per una pietra al suo santuario.
+
+Una pietra portata con sé (0,0,0) o sepolta sotto terra non si segna. Col mirino su una pietra segnata, sotto la carta
+al posto dei gradi c'è il suo nome, «Pietra dell'Onestà» (voce `Moonstone %s`); dove non sta nella larghezza (stile
+originale, 20 lettere: «Pietra della Spiritualità») la virtù sola (contesto `motore/virtue`). La tabella si legge una
+volta all'apertura: con la carta aperta il mondo è fermo.
+
+**L'ultimo canto in fondo al diario** (`diario_gioco` e `canto_bardo`; `N:misc/journal.cpp`, `N:misc/bard_song.cpp`).
+Il cronista può togliere `canto_bivacco.txt` dopo il canto, quindi il motore tiene in memoria le righe cantate, il
+bardo e i minuti di gioco della strofa (`bard_song_last_verse`). Il tasto J, dopo le missioni aperte, scrive una riga
+vuota, «ULTIMO CANTO», «Iolo cantò:» e i versi, come terza sezione che Esc salta. Niente se in questa sessione del
+motore non si è cantato, se `canto_bardo` è spenta, o se la partita caricata è più vecchia delle gesta della strofa.
+Senza il file del diario: «Il diario è vuoto.» e poi il canto. Le righe si dimenticano alla fine del motore
+(`bard_song_reset` anche in `Script::~Script`: nessuna stringa statica sopravvive a `g_system`).
+
+**Quali reagenti mancano, già nel libro** (`reagenti_mancanti`; `N:views/spell_view.cpp`, `spell_view_gump.cpp`,
+`N:core/magic.cpp`, `N:core/events.cpp`). Lanciando dal libro (C), la scelta di un incantesimo che segna 0 perché manca
+un reagente (clic sul nome o sulla mappa, Invio) scrive subito «Luce», «Mancano i reagenti: cenere sulfurea.» e di
+nuovo «Lancia-»: il libro resta aperto, il turno non passa, si può scegliere un altro incantesimo o chiudere con Esc.
+Il conto è quello del libro, cioè quello di `Magic::cast`: i reagenti di chi lancia e, con `reagenti_compagnia`, quelli
+dei compagni accanto. Solo per i reagenti: un livello o dei punti magia troppo bassi vanno avanti fino a `cast()`, che
+lo dice come prima. Il registro scrive lo stesso `lancio_negato` `reagenti` con `mancano`. Spenta (e nella purista) il
+lancio parte, il libro si chiude e `cast()` dice «Mancano i reagenti.», come Nuvie. Con il lancio illimitato (trucco)
+non interviene.
+
+**Dispensa sicura: di chi è il cibo** (`dispensa_sicura`; `TimedRest::eat`). Quando il cibo viene dallo zaino di un
+altro della compagnia: «Sir Thomas mangia una porzione di carne dallo zaino di Dupre.». Il registro, a comodità accesa
+o spenta, scrive `da` nell'evento `cibo` (e nella `bevanda` del doppio clic, `eat_food`), `TELEMETRIA.md` §3.
+
+**Il karma per nome** (`barra_karma`; `KarmaBar::tell_tier`, `ActorView::MouseDown`). La vista dell'Avatar nello stile
+originale ha una sola riga libera, di sette lettere, e «Sentiero della Virtù» ne ha venti: il nome non ci sta. Un clic
+sul ritratto dell'Avatar nella sua vista, o sulla barra, scrive nella pergamena «Il vostro karma: Esemplare di Virtù.»
+(al prompt dei comandi, fuori dai dialoghi). Il ritratto di un compagno, o la comodità spenta, non fanno nulla.
+

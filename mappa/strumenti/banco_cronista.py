@@ -1609,11 +1609,34 @@ def dati_allineati_ai_listati(e):
         e.uguale(fuori, [], '%s chiede solo bit di reazioni' % tid)
     usati = {b for tid in ('sulla_bocca_di_tutti', 'skara_brae_ricorda', 'le_malelingue', 'un_gargoyle_a_corte')
              for b in flag_della_condizione(tr[tid]['condizione'])}
-    resto = sorted(r['id'] for r in tutte if (r['npc'], r['bit']) not in usati)
+    resto = sorted(r['id'] for r in tutte if (r['npc'], r['bit']) not in usati and r['lotto'] != 'R4')
     e.uguale(resto, ['R25', 'R26', 'R33'], 'le reazioni fuori da ogni traguardo sono le tre del lotto R3 che non sono '
-             'ne\' karma ne\' il gargoyle')
+             'ne\' karma ne\' il gargoyle (il lotto R4, onda 2, non ha traguardi)')
     passi_legati = sorted({r['passo'] for r in tutte if r['passo']})
     e.vero(len(passi_legati) >= 10, 'le reazioni legate a un passo del catalogo: %d passi' % len(passi_legati))
+
+
+@prova('onda2')
+def reazioni_della_seconda_meta(e):
+    """Il lotto R4 (onda 2 dell'audit del 15/12/2026): quindici reazioni della seconda meta' del gioco, contro i listati
+    come gli altri lotti (chi parla, il SETF nelle righe citate, i passi del catalogo); niente karma, un bit nuovo
+    ciascuna; il cronista le sente come le altre (Lord British e la profezia, Valkadesh e suo figlio)."""
+    voci = controlla_reazioni(e, ('R4',), 15)
+    e.uguale(sorted(r['id'] for r in voci), ['R%d' % n for n in range(34, 49)], 'gli id vanno da R34 a R48')
+    e.uguale(sorted(r['id'] for r in voci if r['tipo'] != 'impresa'), ['R46'], 'tutte imprese, salvo Beh Lem dal padre')
+    e.uguale(sorted(r['id'] for r in voci if r['passo'] == 'libro_profezie/traduzione'),
+             ['R34', 'R35', 'R36', 'R37', 'R38', 'R39'], 'sei parlano della profezia letta da Mariah')
+    e.vero(all(not r.get('solo_se') and 'si_rispegne' not in r for r in voci), 'niente «solo_se», niente karma')
+    sito = Sito('reazioni_r4')
+    c = sito.cronista()
+    sito.dai(c, ora='10:00', flag={5: 0x01, 169: 0x01})
+    e.uguale(righe(c, 'reazione'), [], 'Lord British e Valkadesh conosciuti, niente reazioni')
+    sito.dai(c, ora='10:05', flag={5: 0x11, 169: 0x03})
+    e.uguale(sorted(x[2] for x in righe(c, 'reazione')), ['R34', 'R46'], 'il bit 4 di Lord British e il bit 1 di '
+             'Valkadesh: R34 e R46')
+    e.uguale(sorted(x[1] for x in righe(c, 'reazione')), sorted([reazione('R34')['diario'], reazione('R46')['diario']]),
+             'con le righe del file')
+    sito.chiudi()
 
 
 # ===== F6.3b: «Comincia il viaggio» e i salvataggi nei sotterranei ======================================================
@@ -3909,6 +3932,66 @@ def resoconti_e_bollettini(e):
     sito.chiudi()
 
 
+# ----- onda2, Mappa viva: il compagno della sessione nel resoconto (aggregati.Resoconto; cronista.md, proposta 5) ------
+@prova('onda2')
+def compagno_della_sessione(e):
+    """Il resoconto nomina il compagno della sessione: fra i compagni (non l'Avatar, non la nave) chi ha abbattuto piu'
+    nemici e, a pari merito, chi ha inflitto piu' danni (nella storia della sessione). L'Avatar, che ne abbatte di piu',
+    non conta; Dupre e Iolo uno a testa, Iolo con piu' danni. Una sessione in cui combatte solo l'Avatar non ha il
+    compagno."""
+    sito = Sito('compagno_sessione')
+    sito.t = time.time() - 5
+    c = sito.cronista()
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    gm = C.minuti_di_gioco({'data': '7-04-0161', 'ora': '09:00'})
+    sito.dai(c, ora='09:00', **k)
+    sito.segmento([{'gm': gm, 'x': 307, 'y': 352, 'z': 0, 't': 'caricamento', 'slot': 1}])
+    sito.dai(c, ora='09:01', **k)
+
+    def danno(chi, a, dan):
+        return {'gm': gm + 5, 'x': 307, 'y': 352, 'z': 0, 't': 'danno', 'da': chi, 'das': 410, 'compagnia': 1, 'a': a,
+                'as': 368, 'compagno': 0, 'dan': dan, 'pf': 0, 'causa': 'attacco'}
+    righe_battaglia = (colpi([(200, 368), (201, 368), (202, 368)], gm + 5)
+                       + [danno(2, 203, 12)] + colpi([(203, 368)], gm + 5, chi=2)
+                       + [danno(4, 204, 20)] + colpi([(204, 368)], gm + 5, chi=4))
+    # dodici eventi a un decimo di secondo l'uno dall'altro (di serie mezzo secondo: i primi cadrebbero prima della
+    # sessione, che comincia con il primo stato)
+    ms0 = (sito.n + 1) * 500
+    sito.segmento([dict(r, ms=ms0 + 100 * i) for i, r in enumerate(righe_battaglia)])
+    sito.dai(c, ora='09:06', **k)
+    sito.dai(c, ora='09:07', **k)
+    sid = c.sessione_id
+    c.giro_registro(ultimo=True)
+    c.chiudi_sessione()
+    c.db.commit()
+    r = c.db.execute('SELECT testo, dati FROM resoconti WHERE sessione=?', (sid,)).fetchone()
+    e.vero(r is not None, 'il resoconto della sessione')
+    if r is None:
+        return
+    d = json.loads(r[1])
+    e.uguale(d.get('compagno'), {'attore': 4, 'nome': 'Iolo', 'uccisioni': 1, 'danni': 20},
+             'il compagno della sessione: Iolo (a pari uccisioni con Dupre, con piu\' danni; l\'Avatar non conta)')
+    e.dentro('Compagno della sessione: Iolo (1 nemico abbattuto, 20 danni).', r[0], 'e la frase nel testo')
+    # la sessione dopo: combatte solo l'Avatar
+    time.sleep(1.1)
+    gm2 = C.minuti_di_gioco({'data': '7-04-0161', 'ora': '10:00'})
+    sito.dai(c, ora='10:00', **k)
+    sito.segmento(colpi([(210, 368)], gm2 + 1))
+    sito.dai(c, ora='10:02', **k)
+    sito.dai(c, ora='10:03', **k)
+    sid2 = c.sessione_id
+    c.giro_registro(ultimo=True)
+    c.chiudi_sessione()
+    c.db.commit()
+    r2 = c.db.execute('SELECT testo, dati FROM resoconti WHERE sessione=?', (sid2,)).fetchone()
+    e.vero(r2 is not None and sid2 != sid, 'il resoconto della seconda sessione')
+    if r2 is None:
+        return
+    e.uguale(json.loads(r2[1]).get('compagno', 'manca'), None, 'solo l\'Avatar ha combattuto: nessun compagno della sessione')
+    e.vero('Compagno della sessione' not in r2[0], 'e nessuna frase')
+    sito.chiudi()
+
+
 # ----- l'albo dei record (telemetria.py: RECORD, segna(), annunci(); PROGETTO_F5.md §3.5) ------------------------------
 @prova('F6.11')
 def albo_dei_record(e):
@@ -4670,6 +4753,209 @@ def salvataggi_strani(e):
     e.uguale(S.cartella_scummvm(None, sito.cartella, (), None, config=link), os.path.join(ARGS.radice, 'da_config'),
              'scummvm.ini collegamento: la savepath si legge')
     sito.chiudi()
+
+
+# ----- onda 2, DIARIO: strade diverse, voci di taverna, quasi fatti, missioni ferme (diario_extra.py) ------------------
+def uccisione(sito, gm, vittima, specie=376):
+    """Un segmento con l'uccisione di un attore fisso da parte dell'Avatar (metrica png_uccisi)."""
+    sito.segmento([{'gm': gm, 'x': 307, 'y': 352, 'z': 0, 't': 'uccisione', 'a': vittima, 'as': specie, 'compagno': 0,
+                    'da': 1, 'das': 376, 'compagnia': 1, 'arma': 43, 'causa': 'attacco', 'esp': 0}])
+
+
+def voci(c, partita=1):
+    return memoria(c, partita, 'voci') or []
+
+
+@prova('diario')
+def strade_diverse_dal_vivo(e):
+    """Le strade diverse nuove del catalogo: la Runa del Valore presa senza Sherry, la Runa del Sacrificio avuta senza la
+    gilda (con la gilda nessun passo escluso), Michael ucciso prima del confronto (anche la pace di Quenton e' perduta),
+    Sin'Vraal ucciso prima di conoscerlo; una riga per missione, e la missione arriva al 100%."""
+    sito, c, k, gm = con_registro('strade_diverse')
+    sito.dai(c, ora='09:10', inv=rune(244), **k)
+    e.uguale([p for p in esclusi(c) if p.startswith('runa_valore/')], ['runa_valore/nomaan', 'runa_valore/sherry'],
+             'la Runa del Valore senza Nomaan e senza Sherry: due passi esclusi')
+    e.uguale(riga_di(c, 'runa_valore/sherry'), ['La Runa del Valore: Hai preso la Runa del Valore senza l\'aiuto di Sherry.'],
+             'con la sua riga')
+    e.uguale(riga_di(c, 'runa_valore/nomaan'), [], 'e una riga sola (Nomaan non ne ha)')
+    e.dentro('runa_valore/runa', passi(c), 'la runa e\' presa')
+    sito.dai(c, ora='09:12', inv=rune(244, 246), **k)
+    sac = [p for p in esclusi(c) if p.startswith('runa_sacrificio/')]
+    e.uguale(len(sac), 6, 'la Runa del Sacrificio senza il bit della gilda: i sei passi prima della runa esclusi (%s)' % sac)
+    e.uguale(len(riga_di(c, 'runa_sacrificio/gilda')), 1, 'una riga, sulla gilda')
+    # Michael ucciso prima del confronto, Sin'Vraal prima di conoscerlo
+    uccisione(sito, gm + 20, 90)
+    uccisione(sito, gm + 21, 141, 363)
+    sito.dai(c, ora='09:22', inv=rune(244, 246), **k)
+    sito.dai(c, ora='09:23', inv=rune(244, 246), **k)
+    e.uguale(sorted(p for p in esclusi(c) if p.startswith('fantasma_quenton/')),
+             ['fantasma_quenton/confronto', 'fantasma_quenton/pace'], 'Michael ucciso: confronto e pace esclusi')
+    e.dentro('libro_profezie/sin_vraal', esclusi(c), 'Sin\'Vraal ucciso prima di conoscerlo: escluso fra le profezie')
+    e.dentro('demone_del_deserto/rinuncia', esclusi(c), 'e la rinuncia di de Hugh (non sapra\' mai chi era)')
+    e.vero('runa_onore/piedistallo' not in esclusi(c) and 'mappa_strappata/mantello' not in esclusi(c),
+           'nient\'altro: Homer e\' vivo, il piedistallo non c\'entra')
+    sito.chiudi()
+    # con la gilda: la runa data da Selganor insieme al bit 6, nessun passo escluso
+    sito, c, k, gm = con_registro('strade_gilda')
+    sito.dai(c, ora='09:10', inv=rune(246), flag={64: 0xe0}, **k)
+    e.uguale([p for p in esclusi(c) if p.startswith('runa_sacrificio/')], [], 'con la gilda (64/6) nessun passo escluso')
+    e.dentro('runa_sacrificio/gilda', passi(c), 'e la gilda e\' compiuta')
+    sito.chiudi()
+
+
+@prova('diario')
+def voce_di_taverna_ogni_giorno(e):
+    """Una voce per giorno di gioco, tre livelli, nella memoria 'voci': il primo giorno senza conversazioni e' una voce
+    qualunque; dopo una conversazione con parole mai chieste, il giorno dopo la voce viene da una di quelle (con il nome
+    di chi l'ha detta), mai da una parola chiesta; lo stesso giorno non cambia, un caricamento a un giorno gia' visto
+    non ne aggiunge; il diario in gioco la mostra in cima, al livello di spoiler scelto."""
+    sito, c, k, gm = con_registro('voci_taverna')
+    v = voci(c)
+    e.uguale([x['giorno'] for x in v], ['7-04-0161'], 'il primo giorno ha la sua voce')
+    e.uguale([x['tipo'] for x in v[0]['voci']] if v else None, ['generica', 'generica', 'nuova'],
+             'senza conversazioni, una voce qualunque (con «Tutto» una missione non cominciata)')
+    e.dentro('VOCE DI TAVERNA\n', sito.file(C.DIARIO_GIOCO)[0] or '', 'il diario in gioco la mostra')
+    parla(sito, gm + 5, 4, [detto('"Una storia, o forse il tuo liuto?"', 'storia', 'liuto'), chiedi('liuto', 'liut')], 1)
+    sito.dai(c, ora='09:20', **k)
+    e.uguale(len(voci(c)), 1, 'lo stesso giorno la voce non cambia')
+    k2 = dict(k, data='7-05-0161')
+    sito.dai(c, ora='08:00', **k2)
+    v = voci(c)
+    e.uguale([x['giorno'] for x in v], ['7-04-0161', '7-05-0161'], 'il giorno dopo, una voce nuova')
+    nuova = v[-1]['voci'] if v else [{}] * 3
+    e.uguale([(x.get('tipo'), x.get('npc'), x.get('parola')) for x in nuova], [('parola', 4, 'storia')] * 3,
+             'dalla parola mai chiesta a Iolo, a ogni livello (nessuna missione cominciata)')
+    e.vero(all('Iolo' in x.get('testo', '') and '«storia»' in x.get('testo', '') or 'storia' in x.get('testo', '')
+               for x in nuova), 'con Iolo e la parola: %r' % nuova[0].get('testo'))
+    e.vero(not any('liuto' in x.get('testo', '') for x in nuova), 'mai la parola chiesta')
+    testo = sito.file(C.DIARIO_GIOCO)[0] or ''
+    cima = testo.partition('\nCRONACA\n')[0]
+    e.vero('VOCE DI TAVERNA' in cima and 'Iolo' in cima, 'il diario in gioco la mostra prima della cronaca')
+    e.vero(all(len(r) <= C.LARGHEZZA_DIARIO for r in testo.split('\n')), 'in righe di 17')
+    # un caricamento a un giorno gia' visto: nessuna voce nuova
+    sito.dai(c, ora='10:00', caricamenti=2, **k)
+    e.uguale(len(voci(c)), 2, 'un caricamento al giorno prima non aggiunge voci')
+    sito.chiudi()
+
+
+@prova('diario')
+def voci_e_livelli_di_spoiler(e):
+    """Con una missione cominciata le voci cambiano per livello: con «Nessuno» solo parole e fili aperti, con «Prudente»
+    anche l'indizio vago del prossimo passo, con «Tutto» anche le missioni non cominciate. Nessuna voce di «Nessuno»
+    nomina un passo o un indizio."""
+    sito, c, k, gm = con_registro('voci_livelli')
+    indizi = carica('indizi.json')
+    tipi = {0: set(), 1: set(), 2: set()}
+    testi0 = []
+    f = {6: 0x80}                                                   # Nystul: «Le prime piste» cominciata
+    for g in range(1, 13):
+        sito.dai(c, ora='09:00', flag=f, **dict(k, data='7-%02d-0161' % (4 + g)))
+    for x in voci(c)[1:]:                                          # il primo giorno e' quello di con_registro()
+        for liv, v in enumerate(x['voci']):
+            tipi[liv].add(v.get('tipo'))
+            if liv == 0:
+                testi0.append(v.get('testo', ''))
+    e.uguale(tipi[0], {'filo'}, 'con «Nessuno» le voci sono i fili aperti (niente parole: nessuna conversazione)')
+    e.uguale(tipi[1], {'filo', 'indizio'}, 'con «Prudente» anche l\'indizio vago')
+    e.uguale(tipi[2], {'filo', 'indizio', 'nuova'}, 'con «Tutto» anche le missioni non cominciate')
+    vaghi = [x['indizi'][0] for x in indizi.values() if isinstance(x, dict) and x.get('indizi')]
+    e.vero(not any(t and t in v for v in testi0 for t in vaghi), 'nessuna voce di «Nessuno» contiene un indizio')
+    e.vero(all('Le prime piste' in t for t in testi0), 'e parlano della missione cominciata')
+    # due missioni cominciate: le voci di due giorni di fila non parlano della stessa (se ce n'e' un'altra)
+    f = {**f, 13: 0x80}                                             # Ariana: «La Runa della Compassione» cominciata
+    for g in range(13, 19):
+        sito.dai(c, ora='09:00', flag=f, **dict(k, data='8-%02d-0161' % g))
+    ultime = [x['voci'][0].get('quest') for x in voci(c)[-6:]]
+    e.vero(all(a != b for a, b in zip(ultime, ultime[1:])), 'con due fili aperti si alternano: %s' % ultime)
+    sito.spoiler(0)
+    sito.dai(c, ora='09:30', flag=f, **dict(k, data='7-16-0161'))
+    cima = ' '.join((sito.file(C.DIARIO_GIOCO)[0] or '').partition('\nCRONACA\n')[0].split())
+    e.vero('Le prime piste' in cima, 'nel diario in gioco la voce del livello scelto: %r' % cima)
+    sito.chiudi()
+
+
+@prova('diario')
+def voci_nelle_partite_unite(e):
+    """Unendo due partite le voci di taverna di tutte e due restano, un giorno una volta (vale quella della partita in
+    cui l'altra confluisce), nell'ordine dei giorni."""
+    v = lambda g, t: {'giorno': g, 'voci': [{'tipo': 'generica', 'testo': t}] * 3}
+    a = {'voci': [v('7-04-0161', 'A1'), v('7-06-0161', 'A2')]}
+    b = {'voci': [v('7-05-0161', 'B1'), v('7-06-0161', 'B2')]}
+    f = C.fondi_memorie(C.completa_memoria(dict(a)), C.completa_memoria(dict(b)), False, set())
+    e.uguale([(x['giorno'], x['voci'][0]['testo']) for x in f.get('voci', [])],
+             [('7-04-0161', 'A1'), ('7-05-0161', 'B1'), ('7-06-0161', 'B2')], 'le voci dei due, il 6 luglio quella di B')
+    f = C.fondi_memorie(C.completa_memoria({}), C.completa_memoria({}), False, set())
+    e.vero('voci' not in f, 'senza voci nessuna chiave nuova')
+    # dal vivo: due partite con le loro voci, unite con la richiesta del sito
+    sito = Sito('voci_unite')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00', avatar='Uno')
+    sito.dai(c, ora='09:00', data='7-05-0161', avatar='Uno', nuova=1, sessione='S20261216-000002-b0c2', ramo=1)
+    pid = [r[0] for r in c.db.execute('SELECT id FROM partite ORDER BY id')]
+    if e.uguale(len(pid), 2, 'due partite (la seconda dal nuovo inizio)'):
+        esito = sito.richiesta(c, 'unisci', pid[0], pid[1])
+        e.uguale(esito[0], 'fatta', 'unite: %r' % (esito,))
+        e.uguale([x['giorno'] for x in voci(c, pid[1])], ['7-04-0161', '7-05-0161'], 'nella viva le voci dei due giorni')
+    sito.chiudi()
+
+
+@prova('diario')
+def quasi_fatti_secondo_lo_spoiler(e):
+    """«Quasi fatti»: i traguardi a soglia piu' avanzati, dal piu' vicino; i segreti e quelli che
+    anticipano molto (spoiler 2) solo con «Tutto»; nel diario in gioco al piu' tre, prima della cronaca, e le
+    percentuali dei traguardi dei passi non lo fanno riscrivere a ogni passo."""
+    sito, c, k, gm = con_registro('quasi_fatti')
+    D = C.diario_extra
+    c.mem['avanzamento'] = {'g_rune_4': [3, 4], 'gargoyle_20': [19, 20], 'g_camminatore': [410, 1000],
+                            'mercante_di_lana': [9, 10], 'sconosciuto': [1, 2]}
+    ids = lambda liv: [t['id'] for t, _, _ in D.quasi_fatti(c, 1, liv)]
+    e.uguale(ids(2)[:1], ['gargoyle_20'] if 'mercante_di_lana' not in [t['id'] for t in c.traguardi] else ['gargoyle_20'],
+             'con «Tutto» il piu\' vicino per primo')
+    e.vero('gargoyle_20' not in ids(0) and 'gargoyle_20' not in ids(1) and 'gargoyle_20' in ids(2),
+           'il segreto solo con «Tutto» (con «Prudente» la griglia dei Traguardi lo tiene coperto)')
+    if 'mercante_di_lana' in [t['id'] for t in c.traguardi]:
+        e.vero('mercante_di_lana' not in ids(1) and 'mercante_di_lana' in ids(2), 'lo spoiler 2 solo con «Tutto»')
+    e.vero('sconosciuto' not in ids(2), 'un id che non e\' un traguardo non c\'e\'')
+    e.uguale(D.misura(3, 4), '3 su 4', 'le soglie piccole a numeri')
+    e.uguale(D.misura(410, 1000), '41%', 'le grandi a percentuale')
+    e.uguale(D.chiave_quasi([({'id': 'x'}, 410, 1000)]), D.chiave_quasi([({'id': 'x'}, 414, 1000)]),
+             'quattro passi in piu\' non cambiano la chiave del diario in gioco')
+    sito.dai(c, ora='09:10', inv=rune(242, 243, 244), **k)
+    testo = sito.file(C.DIARIO_GIOCO)[0] or ''
+    cima = ' '.join(testo.partition('\nCRONACA\n')[0].split())
+    e.vero('QUASI FATTI' in cima and 'Metà del cammino: 3 su 4.' in cima, 'nel diario in gioco: %r' % cima[-120:])
+    sito.chiudi()
+
+
+@prova('diario')
+def missioni_ferme_e_domande_mai_fatte(e):
+    """Per una missione aperta senza passi da due giorni di gioco, «Ferma da N giorni.»; la persona del prossimo passo
+    con le parole che le avete sentito dire e mai chiesto, con «Tutto» sempre, con «Prudente» solo se l'indizio vago
+    la nomina, con «Nessuno» mai."""
+    sito, c, k, gm = con_registro('ferme')
+    f = {6: 0x80}
+    sito.dai(c, ora='09:10', flag=f, **k)                          # Nystul (6/7): «Le prime piste» 1 su 5
+    parla(sito, gm + 12, 5, [detto('"I santuari! Le virtù!"', 'santuari', 'virtù'), chiedi('virtu', 'virt')], 1)
+    sito.dai(c, ora='09:20', flag=f, **k)
+    sito.spoiler(2)
+    sito.dai(c, ora='10:00', flag=f, **dict(k, data='7-07-0161'))
+    aperte = ' '.join(missioni_aperte(sito).split())
+    e.dentro('Le prime piste (1 passo su 5) Ferma da 3 giorni.', aperte, 'tre giorni dopo: ferma da 3 giorni')
+    e.dentro('A Lord British non avete mai chiesto di «santuari».'.replace('«', '"').replace('»', '"'), aperte,
+             'con «Tutto» la persona del prossimo passo (pietra_nera: Lord British) e la parola mai chiesta')
+    e.vero('virtù' not in aperte.split('Ferma da')[1].split('\n')[0] if 'Ferma da' in aperte else False,
+           'non la parola gia\' chiesta')
+    sito.spoiler(1)
+    sito.dai(c, ora='10:01', flag=f, **dict(k, data='7-07-0161'))
+    aperte = ' '.join(missioni_aperte(sito).split())
+    e.vero('Ferma da 3 giorni.' in aperte and 'Lord British non avete' not in aperte,
+           'con «Prudente» l\'indizio vago non nomina Lord British: la persona non si dice')
+    sito.spoiler(0)
+    sito.dai(c, ora='10:02', flag=f, **dict(k, data='7-07-0161'))
+    aperte = ' '.join(missioni_aperte(sito).split())
+    e.vero('Ferma da 3 giorni.' in aperte and 'non avete mai chiesto' not in aperte, 'con «Nessuno» solo i giorni')
+    sito.chiudi()
+
 
 
 # ----- il giro delle prove -----------------------------------------------------------------------------------------------

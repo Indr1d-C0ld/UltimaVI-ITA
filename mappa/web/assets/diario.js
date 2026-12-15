@@ -77,6 +77,9 @@
   // firme delle sezioni gia' disegnate: il giro periodico ridisegna solo quello che e' cambiato,
   // cosi' una selezione nel testo o il fuoco da tastiera non spariscono ogni 5 secondi
   var firme = {};
+  // onda 2: capitoli, voci di taverna, quasi fatti, missioni ferme e strade diverse (assets/diario_extra.js, che si
+  // crea in fondo con U6.DiarioExtra; senza quel file il diario resta com'era)
+  var extra = null;
 
   // --- «Cosa fare adesso» (proposta 18) e resoconti (F5.6) -------------------------------------------------------
   // indizi: dati/indizi.json, { "quest/passo": { dove: { luogo, x, y, z, png, ore }, indizi: [vago, chiaro,
@@ -358,9 +361,9 @@
         '" aria-label="' + esc('Dividi da qui: «' + e.testo + '» del ' + U6.dataReale(e.reale)) + '">dividi da qui</button>');
     }
     var date = '<div class="date-evento"><span class="quando-evento"><span class="data-reale">' + esc(U6.dataReale(e.reale).split(', ')[1]) +
-      '</span>' + dataBritannia(e.gioco) + '</span>' + carrieraEvento(e) + ' <span class="azioni-evento">' + azioni.join(' · ') +
+      '</span>' + dataBritannia(e.gioco) + '</span>' + carrieraEvento(e) + (extra ? extra.segnoEvento(e) : '') + ' <span class="azioni-evento">' + azioni.join(' · ') +
       '</span></div>';
-    return '<li class="evento evento-' + esc(e.tipo) + '" data-id="' + e.id + '">' +
+    return '<li class="evento evento-' + esc(e.tipo) + (extra ? extra.classeEvento(e) : '') + '" data-id="' + e.id + '">' +
       '<span class="icona-evento" title="' + esc(t[0]) + '" aria-hidden="true">' + segnoTipo(e.tipo, e) + '</span>' +
       '<div class="corpo-evento">' + (e.tipo === 'resoconto' ? cartaResoconto(e) :
         '<div class="testo-evento messaggi">' + testoEvento(canto ? testaCanto(e, canto) : e) + '</div>' + battutaReazione(e) +
@@ -510,6 +513,7 @@
 
   // eventi dal piu' recente, ognuno sotto l'intestazione del suo giorno reale
   function htmlEventi(lista) {
+    if (extra && extra.conCapitoli()) return extra.htmlCapitoli(lista, rigaEvento, giorno);   // onda 2: i capitoli
     var html = [], ultimoGiorno = '';
     lista.forEach(function (e) {
       var g = giorno(e.reale);
@@ -541,6 +545,7 @@
     var q = ricerca(), lista = el('cronaca');
     var vis = nuovi.filter(function (e) { return visibile(e, q); }).reverse();
     if (!vis.length) return;
+    if (extra && extra.conCapitoli()) { disegnaCronaca(); return; }    // onda 2: un capitolo nuovo o un titolo che cambia
     var cima = lista.firstElementChild;
     if (!cima || !cima.classList.contains('giorno-reale')) { disegnaCronaca(); return; }   // lista vuota o avviso
     // il piu' vecchio dei nuovi e' dello stesso giorno della cima: l'intestazione si rifa' sopra di lui
@@ -646,6 +651,7 @@
       var pc = Math.round(100 * n / q.passi.length);
       var righe = q.passi.map(function (p) {
         var k = q.id + '/' + p.id, f = fatti[k];
+        if (f && +f.escluso && extra) return extra.passoEscluso(q, p, f, livello);     // onda 2: un'altra strada
         if (p.manuale && (!f || f.manuale)) {
           if (!f && livello === 0) return '';                  // coperto, e contato fra i nascosti
           if (!f && !spoiler && !rivelati[k]) {
@@ -663,7 +669,9 @@
       }).join('');
       // i passi coperti: quelli da fare, salvo (con «Prudente») quelli da spuntare a mano, che hanno il loro pulsante
       var mancanti = q.passi.filter(function (p) { return !fatti[q.id + '/' + p.id] && (!p.manuale || livello === 0); }).length;
-      var quanti = n + (n === 1 ? ' passo su ' : ' passi su ') + q.passi.length + ' (' + pc + '%)';
+      var altre = extra ? extra.esclusi(q, fatti) : 0;
+      var quanti = n + (n === 1 ? ' passo su ' : ' passi su ') + q.passi.length + ' (' + pc + '%)' +
+        (altre ? ', ' + (altre === 1 ? 'uno' : altre) + ' per un\'altra strada' : '');
       return '<article class="cartiglio missione' + (pc === 100 ? ' completa' : '') + '">' +
         '<h3>' + esc(q.titolo) + (pc === 100 ? ' <span class="sigillo-ankh" role="img" aria-label="Missione compiuta" title="Missione compiuta"></span>' : '') +
         '</h3><p class="tipo-missione">' + (q.tipo === 'principale' ? 'principale' : 'secondaria') + (q.luogo ? ' · ' + esc(q.luogo) : '') + '</p>' +
@@ -958,7 +966,7 @@
     return '<li class="voce-adesso prossimo" id="prossimo-' + esc(v.q.id) + '">' +
       '<span class="icona-cosa" aria-hidden="true">' + U6.tesseraHtml(T_PASSO) + '</span>' +
       '<div class="corpo-cosa"><h4 class="titolo-cosa" tabindex="-1">' + esc(v.q.titolo) + '</h4>' +
-      '<p class="conto-cosa">' + esc(quanti) + '</p>' + corpo + '</div></li>';
+      '<p class="conto-cosa">' + esc(quanti) + '</p>' + corpo + (extra ? extra.noteProssimo(v, grado) : '') + '</div></li>';
   }
 
   function disegnaAdesso() {
@@ -1128,6 +1136,7 @@
       }
       if (cambiato('missioni', [partita, passi, spunte])) disegnaMissioni();
       aggiornaAdesso();
+      if (extra) extra.carica(completo);
       mostraAncora();
     });
   }
@@ -1496,6 +1505,7 @@
   document.addEventListener('u6:spoiler', function () {
     scriviSpoiler();
     if (applicata) { disegnaMissioni(); aggiornaAdesso(); }
+    if (applicata && extra) { extra.ridisegna(); if (extra.conCapitoli()) disegnaCronaca(); }
   });
   // lo stato dal vivo, ogni 20 secondi da cielo.js: «Adesso» si ridisegna se cambiano posizione, ora o gioco acceso
   document.addEventListener('u6:vivo', function (e) {
@@ -1587,6 +1597,16 @@
   if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(colonneStat); }).observe(el('statistiche'));
   document.addEventListener('u6:preferenze', function () { requestAnimationFrame(colonneStat); });
 
+  if (typeof U6.DiarioExtra === 'function') {
+    extra = U6.DiarioExtra({
+      partita: function () { return partita; }, ultimoId: function () { return ultimoId; },
+      eventi: function () { return eventi; }, passi: function () { return passi; }, persone: function () { return persone; },
+      indizi: function () { return indizi; }, catalogo: function () { return catalogo; }, livello: livelloSpoiler,
+      missioniAperte: function () { return missioniAperte(passiFatti()); },
+      disegnaCronaca: disegnaCronaca,
+      ridisegnaAdesso: function () { delete firme.adesso; if (applicata) aggiornaAdesso(); }
+    });
+  }
   el('pannello-partite').open = U6.leggi('diario.partite', false) === true;
   scriviSpoiler();
   leggiAncora();

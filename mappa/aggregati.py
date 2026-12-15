@@ -2191,6 +2191,7 @@ class Resoconto:
         passi [{quest, passo, titolo}], record [{record, testo}], oro {inizio, fine, speso, pagamenti, ricevuto}, karma
         {inizio, fine, fascia}, conversazioni {n, png (gli interlocutori: registro.interlocutore(), le guardie e i fuochi
         fatui per script), con (i loro nomi, interlocutore_it(): 'Iolo', "l'altare della Compassione e una guardia")},
+        compagno {attore, nome, uccisioni, danni} (onda 2: il compagno della sessione, o null),
         battaglie [{id, testo, esito, luogo, x, y, z, gioco, reale_inizio, secondi, minuti, nemici, uccisi, danni_fatti,
         danni_subiti, cadute, abbandonata, stima}] (tutte, con il bollettino), esiti {esito: quante} (solo le battaglie
         della storia), esiti_cancellate {esito: quante} (le battaglie abbandonate: un caricamento le ha cancellate),
@@ -2266,6 +2267,20 @@ class Resoconto:
                            for m, n in sorted(per_membro.items(), key=lambda x: (-x[1], x[0]))],
             'per_specie': [{'specie': int(k) if cifre(k) else k, 'nome': self.nomi_specie(k)[0 if n == 1 else 1], 'n': n}
                            for k, n in sorted(per_specie.items(), key=lambda x: (-x[1], x[0]))]}
+        # ----- il compagno della sessione (onda 2): fra i compagni (non l'Avatar, non la nave) chi ha abbattuto piu'
+        # nemici nella storia della sessione e, a pari merito, chi ha inflitto piu' danni (poi il numero d'attore piu'
+        # basso); nessuno se nessun compagno ha colpito
+        danni = {}
+        for _k1, k2, _n, somma, _st in self.cubo(pid, sid, 'danni_fatti', 'storia'):
+            if della_compagnia(k2):
+                danni[k2] = danni.get(k2, 0) + int(somma or 0)
+        compagni = [m for m in set(per_membro) | set(danni) if cifre(m) and int(m) > 1
+                    and (per_membro.get(m, 0) or danni.get(m, 0))]
+        dati['compagno'] = None
+        if compagni:
+            m = min(compagni, key=lambda m: (-per_membro.get(m, 0), -danni.get(m, 0), int(m)))
+            dati['compagno'] = {'attore': int(m), 'nome': self.membro_it(m, nomi, avatar), 'uccisioni': per_membro.get(m, 0),
+                                'danni': danni.get(m, 0)}
         # ----- oro e karma all'inizio (lo stato di sessione) e alla fine (l'ultimo stato), o dalle serie
         oro0 = sess.get('oro') if intero(sess.get('oro')) is not None else self.serie_a(pid, 'oro', inizio)
         oro1 = None
@@ -2431,6 +2446,12 @@ class Resoconto:
             else:                # nessuno nella storia: «altri» non ha a chi riferirsi
                 frasi.append('Un nemico abbattuto in un tratto poi cancellato da un caricamento.' if u['abbandonate'] == 1
                              else 'Nemici abbattuti in un tratto poi cancellato da un caricamento: %d.' % u['abbandonate'])
+        if d.get('compagno'):
+            # 'Compagno della sessione: Iolo (2 nemici abbattuti, 35 danni).'
+            v = d['compagno']
+            perche = [numero_it(v['uccisioni'], 'nemico abbattuto', 'nemici abbattuti') if v['uccisioni'] else '',
+                      numero_it(v['danni'], 'danno', 'danni') if v['danni'] else '']
+            frasi.append('Compagno della sessione: %s (%s).' % (v['nome'], ', '.join(x for x in perche if x)))
         if d['cadute']:
             frasi.append('Cadute: %s.' % elenco_it(['%s%s' % (v['nome'], ' (%d volte)' % v['n'] if v['n'] > 1 else '')
                                                     for v in d['cadute']]))

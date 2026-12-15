@@ -1,0 +1,1310 @@
+{
+ "_nota": "Generato da mappa/strumenti/genera_biblioteca.py (che spiega i campi): non modificare a mano.",
+ "tipi": [
+  {
+   "id": "libro",
+   "nome": "Libri",
+   "uno": "libro",
+   "tessera": 690
+  },
+  {
+   "id": "pergamena",
+   "nome": "Pergamene e lettere",
+   "uno": "pergamena",
+   "tessera": 691
+  },
+  {
+   "id": "insegna",
+   "nome": "Insegne e cartelli",
+   "uno": "insegna",
+   "tessera": 1184
+  },
+  {
+   "id": "gargoyle",
+   "nome": "Scritte gargoyle",
+   "uno": "scritta gargoyle",
+   "tessera": 618
+  },
+  {
+   "id": "lapide",
+   "nome": "Lapidi e croci",
+   "uno": "lapide",
+   "tessera": 892
+  },
+  {
+   "id": "quadro",
+   "nome": "Quadri",
+   "uno": "quadro",
+   "tessera": 678
+  }
+ ],
+ "testi": {
+  "0": {
+   "tipo": "insegna",
+   "titolo": "La macchina del moto perpetuo.",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "1": {
+   "tipo": "insegna",
+   "titolo": "A sinistra: la fontana misteriosa.",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "2": {
+   "tipo": "insegna",
+   "titolo": "Un monolito.",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "3": {
+   "tipo": "insegna",
+   "titolo": "Le ossa di Zog.",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "4": {
+   "tipo": "insegna",
+   "titolo": "Reperti draconici.",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "5": {
+   "tipo": "insegna",
+   "titolo": "Latteria",
+   "luogo": "Paws",
+   "z": 0
+  },
+  "6": {
+   "tipo": "insegna",
+   "titolo": "Macello",
+   "luogo": "Paws",
+   "z": 0
+  },
+  "7": {
+   "tipo": "insegna",
+   "titolo": "Casa in vendita.",
+   "luogo": "Lycaeum",
+   "z": 0
+  },
+  "8": {
+   "tipo": "insegna",
+   "titolo": "Attenti alla bestia!",
+   "luogo": "Cove",
+   "z": 0
+  },
+  "9": {
+   "tipo": "insegna",
+   "titolo": "Cimitero dell'Abbazia",
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "10": {
+   "tipo": "insegna",
+   "titolo": "Siete pregati di lasciare le armi sul tavolo.",
+   "luogo": "Jhelom",
+   "z": 0
+  },
+  "11": {
+   "tipo": "insegna",
+   "titolo": "Il Pozzo dell'Umiltà",
+   "luogo": "New Magincia",
+   "z": 0
+  },
+  "12": {
+   "tipo": "insegna",
+   "titolo": "Da questa parte!",
+   "luogo": "Isola di Sutek",
+   "z": 0,
+   "copie": 2
+  },
+  "13": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Cantrell",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "14": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Spector",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "15": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Malone",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "16": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Bourbonnais",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "17": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Beyvin",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "18": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Jannati",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "19": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Romero",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "20": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Dwyer",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "21": {
+   "tipo": "insegna",
+   "titolo": "La cripta di Gabriella",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "22": {
+   "tipo": "insegna",
+   "titolo": "Camera del Vortice - ingresso vietato",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "23": {
+   "tipo": "insegna",
+   "titolo": "Camera degli Umani",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "24": {
+   "tipo": "insegna",
+   "titolo": "Camera Librum",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "25": {
+   "tipo": "insegna",
+   "titolo": "Naxatilor il veggente",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "26": {
+   "tipo": "insegna",
+   "titolo": "Lord Draxinusom",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "27": {
+   "tipo": "insegna",
+   "titolo": "Guaritore",
+   "luogo": "Terra dei Gargoyle",
+   "z": 5
+  },
+  "28": {
+   "tipo": "insegna",
+   "titolo": "Artigiano",
+   "luogo": "Terra dei Gargoyle",
+   "z": 5
+  },
+  "29": {
+   "tipo": "insegna",
+   "titolo": "Cuoco",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "30": {
+   "tipo": "insegna",
+   "titolo": "Armaiolo",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "31": {
+   "tipo": "insegna",
+   "titolo": "La Sala della Conoscenza",
+   "luogo": "Sala della Conoscenza",
+   "z": 5,
+   "copie": 2
+  },
+  "32": {
+   "tipo": "gargoyle",
+   "titolo": "La Lastra Sacrificale",
+   "luogo": "Tempio dei Re",
+   "z": 5,
+   "copie": 2
+  },
+  "33": {
+   "tipo": "insegna",
+   "titolo": "Qui giacciono gli onorati resti di coloro che furono sacrificati.",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "34": {
+   "tipo": "gargoyle",
+   "titolo": "In questa camera riposano le ossa dei re.",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "35": {
+   "tipo": "insegna",
+   "titolo": "Qui giacciono coloro che non ebbero nome.",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "36": {
+   "tipo": "insegna",
+   "titolo": "VICOLO AVATAR",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "37": {
+   "tipo": "insegna",
+   "titolo": "VICOLO DEL CAMPANARO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "38": {
+   "tipo": "insegna",
+   "titolo": "ANELLO DEL SERPENTE",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0,
+   "copie": 2
+  },
+  "39": {
+   "tipo": "insegna",
+   "titolo": "VIA DEL RE",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0,
+   "copie": 4
+  },
+  "40": {
+   "tipo": "insegna",
+   "titolo": "IL SENTIERO SPIRITUALE",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "41": {
+   "tipo": "insegna",
+   "titolo": "Cordaio",
+   "luogo": "Paws",
+   "z": 0
+  },
+  "42": {
+   "tipo": "insegna",
+   "titolo": "Filatore",
+   "luogo": "Paws",
+   "z": 0
+  },
+  "43": {
+   "tipo": "insegna",
+   "titolo": "LA LUNGA TIRATA",
+   "runico": 1,
+   "z": 0,
+   "copie": 3
+  },
+  "44": {
+   "tipo": "insegna",
+   "titolo": "VIA DEL PESCEFANGO",
+   "runico": 1,
+   "luogo": "Minoc",
+   "z": 0
+  },
+  "45": {
+   "tipo": "pergamena",
+   "titolo": "Questa pergamena è piena di appunti di Lord British sulle sue…",
+   "luogo": "Castello di Lord British",
+   "z": 0
+  },
+  "46": {
+   "tipo": "pergamena",
+   "titolo": "\"Con affetto, dal cugino Manrel.\"",
+   "luogo": "Cripte di Moonglow",
+   "z": 2
+  },
+  "47": {
+   "tipo": "pergamena",
+   "titolo": "Se cercate l'indizio, c'è qualcosa per voi sotto una pianta a…",
+   "luogo": "Castello di Lord British",
+   "z": 0
+  },
+  "48": {
+   "tipo": "pergamena",
+   "titolo": "Il prossimo suggerimento è sotto un alveare a Minoc.",
+   "luogo": "Serpent's Hold",
+   "z": 0
+  },
+  "49": {
+   "tipo": "pergamena",
+   "titolo": "State andando bene! Ora dovreste frugare nel clavicembalo della…",
+   "luogo": "Minoc",
+   "z": 0
+  },
+  "50": {
+   "tipo": "pergamena",
+   "titolo": "Ben fatto! Ora andate a frugare nei letti della prigione di Yew.",
+   "luogo": "Moonglow",
+   "z": 0
+  },
+  "51": {
+   "tipo": "pergamena",
+   "titolo": "I più a quest'ora avrebbero già rinunciato... Ma visto che voi non…",
+   "luogo": "Yew",
+   "z": 0
+  },
+  "52": {
+   "tipo": "pergamena",
+   "titolo": "Ci siete quasi! Frugate nei leoni di pietra del castello di Lord…",
+   "luogo": "New Magincia",
+   "z": 0
+  },
+  "53": {
+   "tipo": "pergamena",
+   "titolo": "Ho eyo he hum! Avete vinto, avete vinto! Andate alla capanna di…",
+   "luogo": "Castello di Lord British",
+   "z": 0
+  },
+  "54": {
+   "tipo": "insegna",
+   "titolo": "La casa di Iolo",
+   "luogo": "Fuochi fatui",
+   "z": 0
+  },
+  "55": {
+   "tipo": "libro",
+   "titolo": "Il grande libro del forno di Baldwin",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "56": {
+   "tipo": "libro",
+   "titolo": "L'avventura di Uberto da far rizzare i capelli",
+   "luogo": "Castello di Lord British",
+   "z": 0
+  },
+  "57": {
+   "tipo": "libro",
+   "titolo": "Questo libro sembra essere il giornale di bordo di una nave…",
+   "luogo": "Trinsic",
+   "z": 0
+  },
+  "58": {
+   "tipo": "libro",
+   "titolo": "L'arte perduta della mongolfiera",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 3
+  },
+  "59": {
+   "tipo": "libro",
+   "titolo": "Trattato sulla tradizione dei gargoyle, di Norlick il Vecchio",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 3
+  },
+  "60": {
+   "tipo": "libro",
+   "titolo": "Racconti ingarbugliati",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 3
+  },
+  "61": {
+   "tipo": "libro",
+   "titolo": "I Cavalieri della Leggenda, Volume I",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 3
+  },
+  "62": {
+   "tipo": "libro",
+   "titolo": "La Prima Era delle Tenebre",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 2
+  },
+  "63": {
+   "tipo": "libro",
+   "titolo": "La Seconda Era delle Tenebre",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 2
+  },
+  "64": {
+   "tipo": "libro",
+   "titolo": "La Terza Era delle Tenebre",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 2
+  },
+  "65": {
+   "tipo": "libro",
+   "titolo": "La Ricerca dell'Avatar",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 2
+  },
+  "66": {
+   "tipo": "libro",
+   "titolo": "Guerrieri del Destino",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 4
+  },
+  "67": {
+   "tipo": "libro",
+   "titolo": "Il viandante del vento",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "68": {
+   "tipo": "libro",
+   "titolo": "Le Caverne di Freitag",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "69": {
+   "tipo": "libro",
+   "titolo": "Il grande libro di strategia dei giochi da tavolo di Snilwit",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "70": {
+   "tipo": "libro",
+   "titolo": "Di sogni e visioni",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "71": {
+   "tipo": "libro",
+   "titolo": "Il tiro con la balestra, di Iolo Fitzowen",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "72": {
+   "tipo": "libro",
+   "titolo": "L'Almanacco dei buoni consigli di Dilzal",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "73": {
+   "tipo": "libro",
+   "titolo": "Il sapere delle piante",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "74": {
+   "tipo": "libro",
+   "titolo": "Il Mago di Oz, di L. Frank Baum",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "75": {
+   "tipo": "libro",
+   "titolo": "Alice nel Paese delle Meraviglie, di Lewis Carroll",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "76": {
+   "tipo": "libro",
+   "titolo": "Il libro perduto dei mantra",
+   "luogo": "Biblioteca del Lycaeum",
+   "z": 1
+  },
+  "77": {
+   "tipo": "lapide",
+   "titolo": "UN DONO CERCATE",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "78": {
+   "tipo": "lapide",
+   "titolo": "PER UN DRUIDO",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "79": {
+   "tipo": "lapide",
+   "titolo": "PROVATE IL NOSTRO",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "80": {
+   "tipo": "lapide",
+   "titolo": "IMBALSAMANTE FLUIDO",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "81": {
+   "tipo": "lapide",
+   "titolo": "BURMA GRAVE",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "82": {
+   "tipo": "lapide",
+   "titolo": "QUEL CHE VOI SIETE IO FUI UN TEMPO",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "83": {
+   "tipo": "lapide",
+   "titolo": "PER IL COMPLEANNO DELLA SPOSA",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "84": {
+   "tipo": "lapide",
+   "titolo": "FANCIULLI E FANCIULLE DAI RICCI DORATI",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "85": {
+   "tipo": "lapide",
+   "titolo": "QUESTO GRAN MUSICISTA",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "86": {
+   "tipo": "lapide",
+   "titolo": "QUI GIACE IL CORPO DI JOHN",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "87": {
+   "tipo": "lapide",
+   "titolo": "CARDINI ARRUGGINITI",
+   "runico": 1,
+   "luogo": "Yew",
+   "z": 0
+  },
+  "88": {
+   "tipo": "lapide",
+   "titolo": "QUI GIACE ED  UOMO ASSAI LOQUACE",
+   "runico": 1,
+   "luogo": "Empath Abbey",
+   "z": 0
+  },
+  "89": {
+   "tipo": "lapide",
+   "titolo": "PRIMO MARITO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "90": {
+   "tipo": "lapide",
+   "titolo": "SECONDO MARITO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "91": {
+   "tipo": "lapide",
+   "titolo": "TERZO MARITO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "92": {
+   "tipo": "lapide",
+   "titolo": "QUARTO MARITO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "93": {
+   "tipo": "lapide",
+   "titolo": "QUINTO MARITO",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "94": {
+   "tipo": "lapide",
+   "titolo": "SEBBENE A CINQUE MARITI SIA SOPRAVVISSUTA",
+   "runico": 1,
+   "luogo": "Britain",
+   "z": 0
+  },
+  "95": {
+   "tipo": "quadro",
+   "titolo": "Questo dipinto raffigura una scala quadrata senza inizio né fine.…",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "96": {
+   "tipo": "quadro",
+   "titolo": "Questo è il dipinto di un dipinto appeso a una parete. Il dipinto…",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "97": {
+   "tipo": "quadro",
+   "titolo": "Questo dipinto mostra una scena stranamente familiare. In un…",
+   "luogo": "Britain",
+   "z": 0
+  },
+  "98": {
+   "tipo": "quadro",
+   "titolo": "Questo è un vostro ritratto, assai sontuoso. In fondo alla cornice,…",
+   "luogo": "Castello di Lord British",
+   "z": 0
+  },
+  "99": {
+   "tipo": "quadro",
+   "titolo": "Questo è un dipinto del celebre Capitano Fox.",
+   "luogo": "Castello di Lord British",
+   "z": 0,
+   "copie": 5
+  },
+  "100": {
+   "tipo": "quadro",
+   "titolo": "Questo dipinto è opera della rinomata artista Helen Garriott.",
+   "luogo": "Empath Abbey",
+   "z": 0,
+   "copie": 6
+  },
+  "101": {
+   "tipo": "quadro",
+   "titolo": "Questo dipinto reca la firma del noto artista Musgrave.",
+   "luogo": "Castello di Lord British",
+   "z": 0,
+   "copie": 7
+  },
+  "102": {
+   "tipo": "quadro",
+   "titolo": "Questo è un dipinto dello stimato artista Elmore.",
+   "luogo": "Empath Abbey",
+   "z": 0,
+   "copie": 5
+  },
+  "103": {
+   "tipo": "quadro",
+   "titolo": "Questo dipinto mostra un satiro che suona il flauto di Pan per le…",
+   "luogo": "Britain",
+   "z": 0,
+   "copie": 2
+  },
+  "104": {
+   "tipo": "quadro",
+   "titolo": "Questo è il dipinto di una tigre e di un drago pronti a darsi…",
+   "luogo": "Paws",
+   "z": 0
+  },
+  "105": {
+   "tipo": "libro",
+   "titolo": "Il Libro del Rituale",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "106": {
+   "tipo": "libro",
+   "titolo": "Il Libro del Mondo Sotterraneo",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "107": {
+   "tipo": "libro",
+   "titolo": "Il Libro dell'Amministrazione",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "108": {
+   "tipo": "libro",
+   "titolo": "Il Libro della Prosperità",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "109": {
+   "tipo": "libro",
+   "titolo": "Il Libro della Famiglia",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "110": {
+   "tipo": "libro",
+   "titolo": "Il Libro dei Cerchi",
+   "luogo": "Tempio della Singolarità",
+   "z": 5
+  },
+  "111": {
+   "tipo": "gargoyle",
+   "titolo": "Il Codex della Saggezza Suprema",
+   "luogo": "Tempio della Singolarità",
+   "z": 5
+  },
+  "112": {
+   "tipo": "gargoyle",
+   "titolo": "Il Libro delle Profezie",
+   "luogo": "Tempio della Singolarità",
+   "z": 5
+  },
+  "113": {
+   "tipo": "gargoyle",
+   "titolo": "Il Libro dei Cerchi",
+   "luogo": "Tempio della Singolarità",
+   "z": 5
+  },
+  "114": {
+   "tipo": "lapide",
+   "titolo": "QUI GIACE IL CAPITANO HAWKINS",
+   "runico": 1,
+   "luogo": "Isola di Sutek",
+   "z": 1
+  },
+  "115": {
+   "tipo": "insegna",
+   "titolo": "Da questa parte",
+   "luogo": "Nei sotterranei",
+   "z": 1,
+   "copie": 3
+  },
+  "116": {
+   "tipo": "insegna",
+   "titolo": "Lanciatevi verso la morte!",
+   "luogo": "Isola di Sutek",
+   "z": 1
+  },
+  "117": {
+   "tipo": "insegna",
+   "titolo": "Da quella parte",
+   "luogo": "Nei sotterranei",
+   "z": 1
+  },
+  "118": {
+   "tipo": "insegna",
+   "titolo": "Il Labirinto della Morte!",
+   "luogo": "Nei sotterranei",
+   "z": 2
+  },
+  "119": {
+   "tipo": "insegna",
+   "titolo": "Accesso vietato",
+   "luogo": "Nei sotterranei",
+   "z": 3
+  },
+  "120": {
+   "tipo": "pergamena",
+   "titolo": "Al latore della presente è concesso il permesso di visitare le…",
+   "dono": 1
+  },
+  "121": {
+   "tipo": "insegna",
+   "titolo": "Passo del Kafiristan",
+   "luogo": "Cove",
+   "z": 0,
+   "copie": 3
+  },
+  "122": {
+   "tipo": "pergamena",
+   "titolo": "Progetti per la costruzione di una mongolfiera ad aria calda.",
+   "dono": 1
+  },
+  "123": {
+   "tipo": "insegna",
+   "titolo": "La Lente del Vortice",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "124": {
+   "tipo": "insegna",
+   "titolo": "Il Cubo del Vortice",
+   "luogo": "Sala della Conoscenza",
+   "z": 5
+  },
+  "125": {
+   "tipo": "gargoyle",
+   "titolo": "L'Altare della Singolarità",
+   "luogo": "Tempio dei Re",
+   "z": 5
+  },
+  "126": {
+   "tipo": "libro",
+   "titolo": "Il Libro della Spiritualità",
+   "luogo": "Skara Brae",
+   "z": 0,
+   "copie": 9
+  },
+  "127": {
+   "tipo": "libro",
+   "titolo": "Le pagine aperte del Codex",
+   "in_cima": 1,
+   "luogo": "Il Codex",
+   "z": 0
+  }
+ },
+ "taccuino": {
+  "mantra": [
+   {
+    "id": "onesta",
+    "virtu": "Onestà",
+    "mantra": "ahm",
+    "altare": 192,
+    "runa": 0,
+    "tessera": 872,
+    "fonti": [
+     {
+      "npc": 41,
+      "cerca": "la parola che cercate e ahm"
+     }
+    ]
+   },
+   {
+    "id": "compassione",
+    "virtu": "Compassione",
+    "mantra": "mu",
+    "altare": 193,
+    "runa": 1,
+    "tessera": 873,
+    "fonti": [
+     {
+      "npc": 12,
+      "cerca": "il mantra della compassione e mu"
+     },
+     {
+      "npc": 11,
+      "cerca": "non so che cosa significhi mu",
+      "nota": "senza saperne il senso"
+     }
+    ]
+   },
+   {
+    "id": "valore",
+    "virtu": "Valore",
+    "mantra": "ra",
+    "altare": 194,
+    "runa": 2,
+    "tessera": 874,
+    "fonti": [
+     {
+      "npc": 49,
+      "cerca": "cantate ra amici miei",
+      "nota": "nella sua canzone"
+     }
+    ]
+   },
+   {
+    "id": "giustizia",
+    "virtu": "Giustizia",
+    "mantra": "beh",
+    "altare": 195,
+    "runa": 3,
+    "tessera": 875,
+    "fonti": [
+     {
+      "npc": 59,
+      "cerca": "il mantra della giustizia e beh"
+     }
+    ]
+   },
+   {
+    "id": "sacrificio",
+    "virtu": "Sacrificio",
+    "mantra": "cah",
+    "altare": 196,
+    "runa": 4,
+    "tessera": 876,
+    "fonti": [
+     {
+      "npc": 65,
+      "cerca": "questa e la parola del sacrificio"
+     }
+    ]
+   },
+   {
+    "id": "onore",
+    "virtu": "Onore",
+    "mantra": "summ",
+    "altare": 197,
+    "runa": 5,
+    "tessera": 877,
+    "fonti": [
+     {
+      "npc": 76,
+      "cerca": "ora ricordo summ"
+     }
+    ]
+   },
+   {
+    "id": "spiritualita",
+    "virtu": "Spiritualità",
+    "mantra": "om",
+    "altare": 198,
+    "runa": 6,
+    "tessera": 878,
+    "fonti": [],
+    "libri": [
+     126
+    ]
+   },
+   {
+    "id": "umilta",
+    "virtu": "Umiltà",
+    "mantra": "lum",
+    "altare": 199,
+    "runa": 7,
+    "tessera": 879,
+    "fonti": [
+     {
+      "npc": 94,
+      "cerca": "il mantra dell umilta e lum"
+     },
+     {
+      "npc": 98,
+      "cerca": "lum sia un mantra efficacissimo"
+     }
+    ]
+   }
+  ],
+  "sillabe": [
+   {
+    "id": "controllo",
+    "principio": "Controllo",
+    "sillaba": "Un",
+    "fonti": [
+     {
+      "npc": 189,
+      "regex": "^\\s*un\\.\\.\\.\\."
+     }
+    ]
+   },
+   {
+    "id": "passione",
+    "principio": "Passione",
+    "sillaba": "Or",
+    "fonti": [
+     {
+      "npc": 190,
+      "regex": "^\\s*or\\.\\.\\.\\."
+     }
+    ]
+   },
+   {
+    "id": "diligenza",
+    "principio": "Diligenza",
+    "sillaba": "Us",
+    "fonti": [
+     {
+      "npc": 191,
+      "regex": "^\\s*us\\.\\.\\.\\."
+     }
+    ]
+   }
+  ],
+  "singolarita": {
+   "mantra": "Unorus",
+   "passo": [
+    "sacra_missione",
+    "mantra"
+   ]
+  },
+  "parole": [
+   {
+    "id": "beh_lem",
+    "gargoyle": "Beh Lem",
+    "traduzione": "soltanto uno",
+    "fonti": [
+     {
+      "npc": 164,
+      "cerca": "essere chiamato beh lem che significa soltanto uno"
+     }
+    ]
+   }
+  ],
+  "parole_scritte": [
+   {
+    "testo": 22,
+    "gargoyle": "vorteks klau, ni canportas",
+    "traduzione": "Camera del Vortice - ingresso vietato"
+   },
+   {
+    "testo": 23,
+    "gargoyle": "hiuman klau",
+    "traduzione": "Camera degli Umani"
+   },
+   {
+    "testo": 24,
+    "gargoyle": "librum klau",
+    "traduzione": "Camera Librum"
+   },
+   {
+    "testo": 25,
+    "gargoyle": "naksatilor vidlem",
+    "traduzione": "Naxatilor il veggente"
+   },
+   {
+    "testo": 26,
+    "gargoyle": "prilem draksinusom",
+    "traduzione": "Lord Draxinusom"
+   },
+   {
+    "testo": 27,
+    "gargoyle": "inmanilem",
+    "traduzione": "Guaritore"
+   },
+   {
+    "testo": 28,
+    "gargoyle": "beninlem",
+    "traduzione": "Artigiano"
+   },
+   {
+    "testo": 29,
+    "gargoyle": "kansinlem",
+    "traduzione": "Cuoco"
+   },
+   {
+    "testo": 30,
+    "gargoyle": "agracarinlem",
+    "traduzione": "Armaiolo"
+   },
+   {
+    "testo": 31,
+    "gargoyle": "atri skitas",
+    "traduzione": "La Sala della Conoscenza"
+   },
+   {
+    "testo": 32,
+    "gargoyle": "kahmanizende tablap",
+    "traduzione": "La Lastra Sacrificale"
+   },
+   {
+    "testo": 33,
+    "gargoyle": "teresta sit summle mancar lemmur kahle.",
+    "traduzione": "Qui giacciono gli onorati resti di coloro che furono sacrificati."
+   },
+   {
+    "testo": 34,
+    "gargoyle": "kuante esta klau anpor os prilemmur",
+    "traduzione": "In questa camera riposano le ossa dei re."
+   },
+   {
+    "testo": 35,
+    "gargoyle": "teresta sit lem antende nom",
+    "traduzione": "Qui giacciono coloro che non ebbero nome."
+   },
+   {
+    "testo": 105,
+    "gargoyle": "kodeks rit",
+    "traduzione": "Il Libro del Rituale"
+   },
+   {
+    "testo": 106,
+    "gargoyle": "kodeks destermur",
+    "traduzione": "Il Libro del Mondo Sotterraneo"
+   },
+   {
+    "testo": 107,
+    "gargoyle": "kodeks benmontas",
+    "traduzione": "Il Libro dell'Amministrazione"
+   },
+   {
+    "testo": 108,
+    "gargoyle": "kodeks benommani",
+    "traduzione": "Il Libro della Prosperità"
+   },
+   {
+    "testo": 109,
+    "gargoyle": "kodeks xen",
+    "traduzione": "Il Libro della Famiglia"
+   },
+   {
+    "testo": 110,
+    "gargoyle": "kodeks kir",
+    "traduzione": "Il Libro dei Cerchi"
+   },
+   {
+    "testo": 111,
+    "gargoyle": "kodeks ultim uis",
+    "traduzione": "Il Codex della Saggezza Suprema"
+   },
+   {
+    "testo": 112,
+    "gargoyle": "kodeks balsil",
+    "traduzione": "Il Libro delle Profezie"
+   },
+   {
+    "testo": 113,
+    "gargoyle": "kodeks kir",
+    "traduzione": "Il Libro dei Cerchi"
+   },
+   {
+    "testo": 123,
+    "gargoyle": "vorteks lorrel",
+    "traduzione": "La Lente del Vortice"
+   },
+   {
+    "testo": 124,
+    "gargoyle": "vorteks kuad",
+    "traduzione": "Il Cubo del Vortice"
+   },
+   {
+    "testo": 125,
+    "gargoyle": "ara pritas",
+    "traduzione": "L'Altare della Singolarità"
+   }
+  ],
+  "burle": [
+   {
+    "id": "ariana",
+    "parola": "mo, om, mu, um",
+    "spiega": "Ariana non si ricorda il Mantra della Compassione",
+    "fonti": [
+     {
+      "npc": 13,
+      "cerca": "o forse era om"
+     }
+    ]
+   },
+   {
+    "id": "mul",
+    "parola": "mul",
+    "spiega": "il «mantra dell’orgoglio», detto da un mendicante a Van Kellian",
+    "fonti": [
+     {
+      "npc": 46,
+      "cerca": "il mantra dell orgoglio e mul"
+     }
+    ]
+   },
+   {
+    "id": "libro_perduto",
+    "parola": "Spam, Meow, Zowie…",
+    "spiega": "fra i mantra veri del Libro perduto dei mantra",
+    "libri": [
+     76
+    ]
+   }
+  ]
+ },
+ "canzoni": [
+  {
+   "id": "culham",
+   "titolo": "Cantate «ra»",
+   "npc": 49,
+   "luogo": "Jhelom",
+   "inizio": "pareva una salita da niente",
+   "fine": "cantate ra amici miei cantate ra",
+   "ultima": true
+  },
+  {
+   "id": "lazeena_santuario",
+   "titolo": "La rima della riva",
+   "npc": 19,
+   "luogo": "Cove",
+   "inizio": "a sud di loch lake e a nord della marina",
+   "fine": "lezzo mette in fuga ogni uomo del mondo"
+  },
+  {
+   "id": "lazeena_olandese",
+   "titolo": "La canzone dell’Olandese",
+   "npc": 19,
+   "luogo": "Cove",
+   "inizio": "l olandese era una nave immensa",
+   "fine": "giunse a riposare e mai piu salpera"
+  },
+  {
+   "id": "lazeena_vive",
+   "titolo": "Vive!",
+   "npc": 19,
+   "luogo": "Cove",
+   "inizio": "vive a cove giace dal dolore piegato",
+   "fine": "e insieme a me di nuovo cantera"
+  },
+  {
+   "id": "mandrake",
+   "titolo": "Il drago, il porcospino e la zingarella",
+   "npc": 180,
+   "luogo": "Buccaneer’s Den",
+   "inizio": "il drago e un tipo squamoso e fiero",
+   "fine": "che splendida giornata di sole qui"
+  },
+  {
+   "id": "van_kellian_dama",
+   "titolo": "La mia dama",
+   "npc": 46,
+   "luogo": "Jhelom",
+   "inizio": "va il mondo tutto sottosopra",
+   "fine": "canta ho eyo he hum"
+  },
+  {
+   "id": "van_kellian_sospiro",
+   "titolo": "Per lei sospiro",
+   "npc": 46,
+   "luogo": "Jhelom",
+   "inizio": "benche disdegni di parlarmi"
+  },
+  {
+   "id": "sionnach_virtuosa",
+   "titolo": "La ballata della Virtuosa",
+   "npc": 179,
+   "luogo": "Buccaneer’s Den",
+   "inizio": "un uomo del sud da serpent s hold",
+   "fine": "sulla riva del loch lake la virtuosa giace"
+  },
+  {
+   "id": "sionnach_tamburo",
+   "titolo": "Il richiamo di battaglia",
+   "npc": 179,
+   "luogo": "Buccaneer’s Den",
+   "inizio": "suona cosi rum te tum",
+   "fine": "questo e un richiamo di battaglia"
+  },
+  {
+   "id": "pietre",
+   "titolo": "Pietre",
+   "npc": 66,
+   "luogo": "Yew",
+   "pietre": true,
+   "inizio": "nella notazione numerica corrente fa cosi"
+  },
+  {
+   "id": "kenneth",
+   "titolo": "Una deliziosa melodia",
+   "npc": 11,
+   "luogo": "Britain",
+   "melodia": true,
+   "inizio": "kenneth suona per voi una deliziosa melodia"
+  }
+ ],
+ "pietre": "6 7 8 9 8 7 8 7 6 7 6 5 3",
+ "strumenti": [
+  {
+   "obj": 153,
+   "nome": "flauto di Pan",
+   "tessera": 692
+  },
+  {
+   "obj": 156,
+   "nome": "clavicembalo",
+   "tessera": 695
+  },
+  {
+   "obj": 157,
+   "nome": "arpa",
+   "tessera": 696
+  },
+  {
+   "obj": 158,
+   "nome": "liuto",
+   "tessera": 697
+  },
+  {
+   "obj": 296,
+   "nome": "xilofono",
+   "tessera": 1023
+  }
+ ]
+}

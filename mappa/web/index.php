@@ -155,6 +155,7 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
         <?= interruttore_mappa('segui', 'Segui', [1785], 'Segui: la carta segue l\'Avatar') ?>
         <?= comando_mappa('apri-mostra', 'Mostra', [595, 694], 'Mostra: che cosa c\'è sulla carta, e gli strati della cronaca', ' aria-expanded="false" aria-controls="pannello-mostra"') ?>
         <?= comando_mappa('apri-ora', 'Ora', [698, 861], 'Ora: a che ora guardare i personaggi', ' aria-expanded="false" aria-controls="pannello-ora"') ?>
+        <?= comando_mappa('apri-vicini', 'Vicini', [402], 'Vicini: chi sta vicino alla compagnia adesso, secondo le agende', ' aria-expanded="false" aria-controls="pannello-vicini"', 'salmone') ?>
         <?= comando_mappa('nuova-nota', 'Nota', [689], 'Nota: posate una nota sulla carta', ' aria-pressed="false"') ?>
         <?= comando_mappa('apri-lune', 'Lune', [605], 'Lune: le fasi e dove portano i portali lunari', ' aria-expanded="false" aria-controls="pannello-lune" hidden') ?>
         <?= comando_mappa('disegna', 'Disegna', [678], 'Disegna: tracciate sulla carta (la tavolozza si apre qui sotto)', ' aria-pressed="false" aria-controls="tavolozza-disegno"') ?>
@@ -227,6 +228,9 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
         <div class="rampa"><span>poco</span><span id="calore-rampa" class="rampa-passi" aria-hidden="true"></span><span>molto</span></div>
         <p id="calore-stato" class="nota-grigia" aria-live="polite"></p>
       </div>
+      <!-- onda 2: i traguardi della partita appuntati sulla carta, dove li si e' sbloccati (gli eventi del diario) -->
+      <label class="interruttore"><input type="checkbox" id="strato-traguardi" aria-describedby="traguardi-stato"><span class="chiave-legenda"><span class="segno-evento-via segno-traguardo"><?= tessera_html(592, '', 'mezza') ?></span></span>Traguardi sbloccati</label>
+      <p id="traguardi-stato" class="nota-grigia opzioni-strato" aria-live="polite"></p>
       <label class="interruttore"><input type="checkbox" id="strato-via" aria-controls="opzioni-via"><span class="pallino" data-colore="via" aria-hidden="true"></span>La via percorsa</label>
       <div id="opzioni-via" class="opzioni-strato" hidden>
         <label class="campo-strato">Sessione <select id="via-sessione"></select></label>
@@ -256,6 +260,16 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
     <input type="range" id="ora" min="0" max="23" value="12" aria-label="Ora del giorno" aria-describedby="ora-testo">
     <p id="ora-testo" class="nota-grigia"></p>
     <p><button type="button" id="ora-del-gioco" hidden>L'ora del gioco</button></p>
+  </div>
+</section>
+
+<!-- onda 2, «Chi è vicino adesso»: le persone che, secondo le loro agende all'ora del gioco, stanno vicino alla
+     compagnia (app.js, «chi e' vicino»); solo chi si e' gia' incontrato, salvo con lo spoiler «Tutto» -->
+<section id="pannello-vicini" class="rotolo pannello-strumento" aria-labelledby="titolo-vicini" hidden>
+  <div class="dentro-strumento">
+    <h2 id="titolo-vicini">Chi è vicino</h2>
+    <button type="button" class="chiudi-strumento come-link" data-chiudi="pannello-vicini">chiudi</button>
+    <div id="vicini-contenuto" class="contenuto-modulo" aria-live="polite"></div>
   </div>
 </section>
 

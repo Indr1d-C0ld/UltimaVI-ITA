@@ -1,0 +1,48 @@
+/* L'epilogo «Che ne è stato di Britannia» (assets/epilogo.js; onda 2 dell'audit del 15/12/2026): le schede dei fili
+   della storia, per la pagina delle Virtù (virtu.php) e per la «Cronaca dell'Avatar» stampabile (cronaca_avatar.php),
+   che caricano questo foglio con testata(). Fuori da @layer base come i fogli delle pagine. Solo i token di base.css. */
+.epilogo > h2 { margin-top: 0; }
+.epilogo-chiuso { max-width: 40em; }
+.avviso-anteprima { margin: 0 0 calc(6 * var(--px)); padding: calc(3 * var(--px)) calc(6 * var(--px));
+  border: var(--px) dashed var(--parola-chiave); color: var(--inchiostro); }
+.apertura-epilogo { display: flex; flex-wrap: wrap; gap: calc(6 * var(--px)) calc(10 * var(--px)); align-items: center;
+  margin: 0 0 calc(6 * var(--px)); }
+.apertura-epilogo p { flex: 1 1 calc(160 * var(--px)); margin: 0; font-family: var(--f-lettura); font-size: 1.25rem;
+  line-height: 1.6; font-style: italic; color: var(--inchiostro-scena); }
+.scena-epilogo, .scena-scheda-epilogo { display: block; max-width: 100%; height: auto; image-rendering: pixelated;
+  border: var(--px) solid var(--orlo); background: var(--c00); }
+.scena-epilogo { width: calc(160 * var(--px)); }
+.bilancio-epilogo { margin: 0 0 calc(6 * var(--px)); color: var(--spento); }
+.schede-epilogo { display: grid; grid-template-columns: 1fr; gap: calc(6 * var(--px)); }
+@container pagina (min-width: 800px) {
+  .schede-epilogo { grid-template-columns: 1fr 1fr; }
+}
+.scheda-epilogo { display: flex; gap: calc(6 * var(--px)); align-items: flex-start; background: var(--carta);
+  border: var(--px) solid var(--filo); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06);
+  padding: calc(5 * var(--px)) calc(7 * var(--px)); break-inside: avoid; }
+.scheda-epilogo.esito-chiuso { border-left: calc(3 * var(--px)) solid var(--nota-oro); }
+.scheda-epilogo.esito-lasciato { border-left: calc(3 * var(--px)) dashed var(--spento); }
+.scheda-epilogo.esito-amaro { border-left: calc(3 * var(--px)) solid var(--parola-chiave); }
+.scheda-epilogo.esito-mai { opacity: .85; border-style: dashed; }
+.ritratto-epilogo { flex: none; width: calc(56 * var(--px) / 2 * 1.5); height: auto; image-rendering: pixelated;
+  border: var(--px) solid var(--orlo); background: var(--c00); }
+.scheda-epilogo > .scena-scheda-epilogo { flex: none; width: calc(100 * var(--px)); }
+.corpo-scheda-epilogo { min-width: 0; font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: var(--interlinea-lettura); }
+.corpo-scheda-epilogo h3 { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.corpo-scheda-epilogo p { margin: calc(2 * var(--px)) 0 0; }
+.luogo-epilogo { color: var(--spento); font-size: .875rem; }
+.esito-epilogo { font-variant: small-caps; }
+.esito-amaro .esito-epilogo { color: var(--parola-chiave); }
+.voce-epilogo { margin: calc(3 * var(--px)) 0 0; padding-left: calc(6 * var(--px)); border-left: var(--px) solid var(--filo);
+  font-style: italic; }
+.voce-epilogo p { margin: 0; }
+.voce-epilogo footer { color: var(--spento); font-style: normal; font-size: .875rem; }
+.voce-epilogo footer::before { content: "— "; }
+.strade-non-prese { margin-top: calc(10 * var(--px)); }
+.strade-non-prese > h3 { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); margin: 0; }
+.chiusura-epilogo { margin: calc(8 * var(--px)) 0 0; font-family: var(--f-narrativa); color: var(--inchiostro-scena); text-align: center; }
+
+@media print {
+  .scheda-epilogo { box-shadow: none; }
+  .avviso-anteprima { border-style: solid; }
+}

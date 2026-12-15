@@ -2400,7 +2400,7 @@ index a8740b6e..47e9370d 100644
  			return true;
  		}
 diff --git a/engines/ultima/nuvie/core/events.cpp b/engines/ultima/nuvie/core/events.cpp
-index 8cf2b7d5..f9b9a50d 100644
+index 8cf2b7d5..4917978e 100644
 --- a/engines/ultima/nuvie/core/events.cpp
 +++ b/engines/ultima/nuvie/core/events.cpp
 @@ -53,6 +53,7 @@
@@ -2557,7 +2557,22 @@ index 8cf2b7d5..f9b9a50d 100644
  			scroll->display_string("\n");
  		}
  		scroll->display_string("\n");
-@@ -3698,7 +3727,10 @@ bool Events::can_move_obj_between_actors(Obj *obj,
+@@ -3195,6 +3224,14 @@ void Events::doAction() {
+ 			else
+ 				magic->resume();
+ 		} else {
++			// fan addition (onda 2), comfort "reagenti_mancanti": Return on a spell of the book without its
++			// reagents says which ones are missing, and the book stays open (SpellView::refuse_missing_reagents;
++			// a click is refused by the book itself, before target_spell)
++			if (mode == CAST_MODE && magic->choosing_in_book() && view_manager->get_spell_view()
++			        && view_manager->get_spell_view()->refuse_missing_reagents()) {
++				key_redirect((CallBack *) magic, nullptr); // the keys to the book again, as in newAction(CAST_MODE)
++				return;
++			}
+ 			if (mode == CAST_MODE)
+ 				magic->cast();
+ 			else
+@@ -3698,7 +3735,10 @@ bool Events::can_move_obj_between_actors(Obj *obj,
  
  	if (target_actor) {
  		if (display_name) {
@@ -2569,7 +2584,7 @@ index 8cf2b7d5..f9b9a50d 100644
  			scroll->display_string(".");
  		}
  
-@@ -3742,7 +3774,7 @@ void Events::display_move_text(Actor *target_actor, Obj *obj) {
+@@ -3742,7 +3782,7 @@ void Events::display_move_text(Actor *target_actor, Obj *obj) {
  		scroll->display_string("\nWhere? ");
  	else
  		scroll->display_string(" To ");
@@ -2667,7 +2682,7 @@ index bff8e52d..1f94f79e 100644
  	ViewManager *view_manager;
  	EffectManager *effect_manager;
 diff --git a/engines/ultima/nuvie/core/magic.cpp b/engines/ultima/nuvie/core/magic.cpp
-index 2e9ea224..c3d78d55 100644
+index 2e9ea224..f5b2c5ff 100644
 --- a/engines/ultima/nuvie/core/magic.cpp
 +++ b/engines/ultima/nuvie/core/magic.cpp
 @@ -43,10 +43,29 @@
@@ -2708,7 +2723,7 @@ index 2e9ea224..c3d78d55 100644
  	} else if (spellbook_obj != nullptr) {
  		state = MAGIC_STATE_SELECT_SPELL;
  		clear_cast_buffer();
-@@ -115,8 +135,10 @@ bool Magic::start_new_spell() {
+@@ -115,13 +135,40 @@ bool Magic::start_new_spell() {
  		Game::get_game()->get_view_manager()->set_spell_mode(event->player->get_actor(), spellbook_obj);
  		Game::get_game()->get_view_manager()->get_spell_view()->grab_focus();
  		return true;
@@ -2720,7 +2735,37 @@ index 2e9ea224..c3d78d55 100644
  
  	state = MAGIC_STATE_READY;
  	return false;
-@@ -156,6 +178,7 @@ bool Magic::cast() {
+ }
+ 
++// "mandragora, seta di ragno": the reagents of a mask, with the names of the glossary (comfort "reagenti_mancanti")
++static Common::String missing_reagents_list(uint8 missing) {
++	Common::String list;
++	for (uint8 shift = 0; shift < 8; shift++) {
++		if (missing & (1 << shift)) {
++			if (!list.empty())
++				list += ", ";
++			list += translate_ctxt("reagent", reagent[shift]);
++		}
++	}
++	return list;
++}
++
++void Magic::refuse_in_book(Actor *caster, uint8 index, uint8 missing) {
++	if (!spell[index] || !missing)
++		return;
++	// as cast() writes it after "Cast-", the name of the spell, then the reagents; then "Cast-" again,
++	// for the book is still open for another spell (or Esc)
++	event->scroll->display_string(spell[index]->name);
++	event->scroll->display_fmt_string("\nMissing reagents: %s.\n", missing_reagents_list(missing).c_str());
++	event->scroll->display_string("Cast-");
++	Game::get_game()->get_sound_manager()->playSfx(NUVIE_SFX_FAILURE);
++	tel_refused("reagenti", caster, index, missing);
++}
++
+ bool Magic::cast() {
+ 	if (magic_script != nullptr)
+ 		return false;
+@@ -156,6 +203,7 @@ bool Magic::cast() {
  	if (index >= 256) {
  		DEBUG(0, LEVEL_DEBUGGING, "didn't find spell in spell list\n");
  		event->scroll->display_string("\nThat spell is not in thy spellbook!\n");
@@ -2728,7 +2773,7 @@ index 2e9ea224..c3d78d55 100644
  		return false;
  	}
  //20110701 Pieter Luteijn: add an assert(spell[index]) to be sure it's not nullptr?
-@@ -171,6 +194,7 @@ bool Magic::cast() {
+@@ -171,6 +219,7 @@ bool Magic::cast() {
  	}
  
  	if (Game::get_game()->has_unlimited_casting()) {
@@ -2736,7 +2781,7 @@ index 2e9ea224..c3d78d55 100644
  		cast_spell_directly(index);
  		return true;
  	}
-@@ -213,6 +237,7 @@ bool Magic::cast() {
+@@ -213,6 +262,7 @@ bool Magic::cast() {
  
  	if (right == nullptr && left == nullptr) {
  		event->scroll->display_string("\nNo spellbook is readied.\n");
@@ -2744,7 +2789,7 @@ index 2e9ea224..c3d78d55 100644
  		return false;
  	}
  
-@@ -226,12 +251,14 @@ bool Magic::cast() {
+@@ -226,12 +276,14 @@ bool Magic::cast() {
  	}
  	if (!spells) {
  		event->scroll->display_string("\nNo spells in the spellbook.\n");
@@ -2759,7 +2804,7 @@ index 2e9ea224..c3d78d55 100644
  		return false;
  	}
  
-@@ -239,28 +266,71 @@ bool Magic::cast() {
+@@ -239,28 +291,63 @@ bool Magic::cast() {
  	uint8 spell_level = MIN(8, (index / 16) + 1);
  	if (caster->get_level() < spell_level) {
  		event->scroll->display_string("\nYour level is not high enough.\n");
@@ -2816,17 +2861,9 @@ index 2e9ea224..c3d78d55 100644
 +		missing &= ~lent;
 +		/* Fan addition, comfort "reagenti_mancanti": the game says which reagents are missing,
 +		 * with the names of the glossary (translate_ctxt "reagent"), not only "No Reagents". */
-+		if (comfort_enabled(kComfortMissingReagents)) {
-+			Common::String list;
-+			for (uint8 shift = 0; shift < 8; shift++) {
-+				if (missing & (1 << shift)) {
-+					if (!list.empty())
-+						list += ", ";
-+					list += translate_ctxt("reagent", reagent[shift]);
-+				}
-+			}
-+			event->scroll->display_fmt_string("\nMissing reagents: %s.\n", list.c_str());
-+		} else
++		if (comfort_enabled(kComfortMissingReagents))
++			event->scroll->display_fmt_string("\nMissing reagents: %s.\n", missing_reagents_list(missing).c_str());
++		else
 +			event->scroll->display_string("\nNo Reagents.\n");
 +		Game::get_game()->get_sound_manager()->playSfx(NUVIE_SFX_FAILURE);
 +		tel_refused("reagenti", caster, index, missing);
@@ -2835,7 +2872,7 @@ index 2e9ea224..c3d78d55 100644
  
  	/* TODO check all pre-requisites before continue */
  	// 'spell failed' because of bad luck
-@@ -273,10 +343,32 @@ bool Magic::cast() {
+@@ -273,10 +360,32 @@ bool Magic::cast() {
  		if (1 << shift & spell[index]->reagents) {
  			// FIXME Although we just checked, maybe something is messed up, so we
  			// should probably check that we're not passing nullptr to delete_obj
@@ -2869,6 +2906,32 @@ index 2e9ea224..c3d78d55 100644
  	cast_spell_directly(index);
  
  	event->player->subtract_movement_points(spell_level * 3 + 10);
+diff --git a/engines/ultima/nuvie/core/magic.h b/engines/ultima/nuvie/core/magic.h
+index ea2d26a1..b0d2d5be 100644
+--- a/engines/ultima/nuvie/core/magic.h
++++ b/engines/ultima/nuvie/core/magic.h
+@@ -102,6 +102,10 @@ public:
+ 	bool start_new_spell();
+ 	Obj *book_equipped();
+ 	bool cast();
++	/* Fan addition (onda 2), comfort "reagenti_mancanti": the spell book, at a click on a spell that has
++	 * not its reagents (SpellView::refuse_missing_reagents), says which ones are missing, as cast() would,
++	 * but the book stays open and the turn is not spent; missing is a mask of the reagents (as Spell). */
++	void refuse_in_book(Actor *caster, uint8 index, uint8 missing);
+ 	void cast_spell_directly(uint8 spell_num);
+ 
+ 	uint16 callback(uint16 msg, CallBack *caller, void *data = nullptr) override;
+@@ -135,6 +139,10 @@ public:
+ 		if (magic_script && state == MAGIC_STATE_ACQUIRE_SPELL) return true;
+ 		else return false;
+ 	}
++	// the book is open and no syllable typed: the spell is the one chosen in the book (onda 2)
++	bool choosing_in_book() const {
++		return state == MAGIC_STATE_SELECT_SPELL && cast_buffer_len == 0;
++	}
+ 	bool is_selecting_spell() const {
+ 		if (magic_script && state == MAGIC_STATE_SELECT_SPELL) return true;
+ 		else return false;
 diff --git a/engines/ultima/nuvie/core/player.cpp b/engines/ultima/nuvie/core/player.cpp
 index 0a5c05e7..cdf371bf 100644
 --- a/engines/ultima/nuvie/core/player.cpp
@@ -2943,7 +3006,7 @@ index 06a4cd32..f692ab8f 100644
  	DEBUG(0, LEVEL_DEBUGGING, "%s (%x): flags1:", desc_buf, tile_num);
  	print_b(LEVEL_INFORMATIONAL, tileP->flags1);
 diff --git a/engines/ultima/nuvie/core/timed_event.cpp b/engines/ultima/nuvie/core/timed_event.cpp
-index 5de44040..dbadef26 100644
+index 5de44040..bd45b67c 100644
 --- a/engines/ultima/nuvie/core/timed_event.cpp
 +++ b/engines/ultima/nuvie/core/timed_event.cpp
 @@ -41,6 +41,11 @@
@@ -2997,7 +3060,7 @@ index 5de44040..dbadef26 100644
  			}
  			++print_message;
  		}
-@@ -796,30 +817,133 @@ void TimedRest::timed(uint32 evtime) {
+@@ -796,30 +817,142 @@ void TimedRest::timed(uint32 evtime) {
  	}
  }
  
@@ -3092,13 +3155,22 @@ index 5de44040..dbadef26 100644
  
  	if (food) {
 -		scroll->display_fmt_string("%s has food.\n", actor->get_name());
-+		if (pantry) // never a drink: the message says what is eaten
++		// whose food it was (onda 2): another member of the party, when it comes from his pack
++		Actor *owner = food->get_actor_holding_obj();
++		if (owner == actor)
++			owner = nullptr;
++		if (pantry && owner) // never a drink: the message says what is eaten, and from whose pack
++			scroll->display_fmt_string("%s eats %s from the pack of %s.\n", actor->get_name(), food_name(food).c_str(),
++			                           owner->get_name());
++		else if (pantry)
 +			scroll->display_fmt_string("%s eats %s.\n", actor->get_name(), food_name(food).c_str());
 +		else
 +			scroll->display_fmt_string("%s has food.\n", actor->get_name());
 +		if (Game::get_game()->get_game_type() == NUVIE_GAME_U6) { // the event log: a meal at the camp
 +			TelemetryEvent ev_food("cibo");
 +			ev_food.num("a", actor->get_actor_num()).num("obj", food->obj_n).num("q", food->quality).num("riposo", 1);
++			if (owner) // the food was in the pack of another (onda 2)
++				ev_food.num("da", owner->get_actor_num());
 +			if (spared) // Nuvie's rule would have taken this one
 +				ev_food.num("dispensa", spared->obj_n);
 +			ev_food.emit();
@@ -3503,10 +3575,10 @@ index 1466f50e..4235c715 100644
  
 diff --git a/engines/ultima/nuvie/gui/widgets/karma_bar.cpp b/engines/ultima/nuvie/gui/widgets/karma_bar.cpp
 new file mode 100644
-index 00000000..7f3aa013
+index 00000000..55d14628
 --- /dev/null
 +++ b/engines/ultima/nuvie/gui/widgets/karma_bar.cpp
-@@ -0,0 +1,140 @@
+@@ -0,0 +1,164 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -3597,6 +3669,30 @@ index 00000000..7f3aa013
 +	forget_tier = true;
 +}
 +
++bool KarmaBar::tell_tier() {
++	Game *game = Game::get_game();
++	if (!game || game->get_game_type() != NUVIE_GAME_U6 || !comfort_enabled(kComfortKarmaBar))
++		return false;
++	Player *player = game->get_player();
++	MsgScroll *scroll = game->get_scroll();
++	Events *event = game->get_event();
++	if (!player || !scroll || !event || event->get_mode() != MOVE_MODE || game->user_paused()
++	        || (game->get_converse() && game->get_converse()->running()))
++		return false;
++	Common::String msg = Common::String::format(translate("Thy karma: %s.\n"), translate(tier_names[get_tier(player->get_karma())]));
++	scroll->display_string("\n");
++	scroll->display_string(msg);
++	scroll->display_string("\n");
++	scroll->display_prompt();
++	return true;
++}
++
++GUI_status KarmaBar::MouseDown(int x, int y, Shared::MouseButton button) {
++	if (button == Shared::BUTTON_LEFT && tell_tier())
++		return GUI_YUM;
++	return GUI_PASS;
++}
++
 +void KarmaBar::announce(int tier) {
 +	MsgScroll *scroll = game->get_scroll();
 +	const char *fmt = tier > announced_tier ? "Thy spirit grows lighter. Thy karma: %s.\n"
@@ -3649,10 +3745,10 @@ index 00000000..7f3aa013
 +} // End of namespace Ultima
 diff --git a/engines/ultima/nuvie/gui/widgets/karma_bar.h b/engines/ultima/nuvie/gui/widgets/karma_bar.h
 new file mode 100644
-index 00000000..c8562551
+index 00000000..18031e22
 --- /dev/null
 +++ b/engines/ultima/nuvie/gui/widgets/karma_bar.h
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,73 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -3690,7 +3786,8 @@ index 00000000..c8562551
 + * strip between the map and the right-hand panel of original+, on the right edge of
 + * the map below the sun and moon ribbon in the new style. Hidden with the map.
 + * Karma (0-99) is never shown as a number; crossing into another tier is announced
-+ * in the message scroll once no conversation or command is in progress.
++ * in the message scroll once no conversation or command is in progress. A click on the bar, or on
++ * the Avatar's portrait in the actor view, tells the name of the tier (onda 2).
 + */
 +class KarmaBar : public GUI_Widget {
 +public:
@@ -3705,6 +3802,12 @@ index 00000000..c8562551
 +	static const char *get_tier_name(int tier); // English; translate() gives the fan translation
 +	// after loading a savegame: take the new karma as it is, without announcing it
 +	static void forget_last_tier();
++	// onda 2: a click on the bar, or on the Avatar's portrait in the actor view (views/actor_view.cpp),
++	// writes the name of the tier in the message scroll ("Il vostro karma: Viandante onesto."); only with
++	// the comfort "barra_karma" on and at the command prompt. False if nothing was written
++	static bool tell_tier();
++
++	GUI_status MouseDown(int x, int y, Shared::MouseButton button) override;
 +
 +private:
 +	Game *game;
@@ -4028,10 +4131,10 @@ index d0a1391f..d79fd4e6 100644
  
 diff --git a/engines/ultima/nuvie/gui/widgets/world_map.cpp b/engines/ultima/nuvie/gui/widgets/world_map.cpp
 new file mode 100644
-index 00000000..553f2289
+index 00000000..f757b3ba
 --- /dev/null
 +++ b/engines/ultima/nuvie/gui/widgets/world_map.cpp
-@@ -0,0 +1,394 @@
+@@ -0,0 +1,484 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -4059,6 +4162,8 @@ index 00000000..553f2289
 +#include "ultima/nuvie/conf/configuration.h"
 +#include "ultima/nuvie/core/game.h"
 +#include "ultima/nuvie/core/events.h"
++#include "ultima/nuvie/core/game_clock.h"
++#include "ultima/nuvie/core/weather.h"
 +#include "ultima/nuvie/core/player.h"
 +#include "ultima/nuvie/actors/actor.h"
 +#include "ultima/nuvie/files/u6_lzw.h"
@@ -4096,6 +4201,22 @@ index 00000000..553f2289
 +static const uint8 COLOR_CROSS = 0;
 +static const uint8 COLOR_PARTY = 15;     // the party: a white degree in a black cross, blinking
 +static const uint8 COLOR_PARTY_EDGE = 0;
++// the moonstones (onda 2): two colours the picture does not use. A stone the party buried: a light magenta
++// degree in a black X; the stone the blue moongates lead to now: a light blue degree, the blue of the
++// moongates, in a black ring of eight degrees
++static const uint8 COLOR_STONE = 13;
++static const uint8 COLOR_GATE = 9;
++static const uint8 COLOR_STONE_EDGE = 0;
++
++// the eight moonstones at their shrines when the game begins (SAVEGAME/OBJLIST, g_moonstone_loc_tbl of
++// u6/init.lua; PIETRE_INIZIALI of mappa/cronista.py), Honesty to Humility. Origin drew the shrines on
++// WORLDMAP.BMP, two by two degrees of light cyan (colour 11, seven of them: Spirituality is not on the
++// surface), so a stone still at its shrine is not marked as a stone; a stone buried anywhere else was
++// found and buried there by the party
++static const uint16 STONE_START[8][3] = {
++	{ 0x3a7, 0x106, 0 }, { 0x1f7, 0x166, 0 }, { 0x9f, 0x3ae, 0 }, { 0x127, 0x26, 0 },
++	{ 0x33f, 0xa6, 0 }, { 0x147, 0x336, 0 }, { 0x17, 0x16, 1 }, { 0x397, 0x3a6, 0 }
++};
 +
 +// the crystal ball takes these degrees (U6UseCode::use_crystal_ball): latitude -44..80, longitude -37..88
 +static const int BALL_MIN_X = ORIGIN_X - 37, BALL_MAX_X = ORIGIN_X + 88;
@@ -4108,6 +4229,7 @@ index 00000000..553f2289
 +static const char *const TEXT_TITLE = "Map of Britannia";
 +static const char *const TEXT_DEGREES = "%d{%s %d{%s";                  // under the picture ('{': degree sign)
 +static const char *const TEXT_SEXTANT = "\n%d{%s, %d{%s\n";             // as the sextant writes them
++static const char *const TEXT_STONE = "Moonstone %s";  // under the picture, the cross hair on a stone (ctxt "moonstone")
 +
 +// the degrees of a pixel of the map, with the words of the sextant: the latitude, its letter, the
 +// longitude, its letter (use_sextant: 38 is 0 W, 45 is 0 N)
@@ -4225,6 +4347,7 @@ index 00000000..553f2289
 +	party_y = CLIP(loc.y / TILES_PER_DEGREE, 0, MAP_DEGREES - 1);
 +	cross_x = CLIP(party_x, min_x, max_x);
 +	cross_y = CLIP(party_y, min_y, max_y);
++	load_stones();
 +
 +	paused_world = !game->world_paused();
 +	if (paused_world)
@@ -4232,6 +4355,46 @@ index 00000000..553f2289
 +}
 +
 +WorldMap::~WorldMap() {
++}
++
++/* The moonstones on the map (onda 2, under the comfort of the map): the stones buried on the surface
++ * away from their shrine, that is found and buried again by the party (where.x 0 is a stone carried);
++ * and, with the comfort "ora_lune" too (misc/comforts.h), the stone the blue moongates lead to now, if
++ * a moon is in the sky and the stone is buried on the surface: the clock already names it, the map shows
++ * where it is. Read once: the world stands still while the map is open. */
++void WorldMap::load_stones() {
++	stones.clear();
++	Game *game = Game::get_game();
++	Weather *weather = game->get_weather();
++	if (!weather)
++		return;
++	int gate = -1;
++	if (comfort_enabled(kComfortClockMoons) && game->get_clock() && weather->is_moon_visible())
++		gate = moongate_stone_now(game->get_clock());
++	for (uint8 i = 0; i < ARRAYSIZE(STONE_START); i++) {
++		MapCoord where = weather->get_moonstone(i);
++		if (where.z != 0 || (where.x == 0 && where.y == 0))
++			continue; // below ground, or carried
++		bool moved = where.x != STONE_START[i][0] || where.y != STONE_START[i][1] || STONE_START[i][2] != 0;
++		if (!moved && i != gate)
++			continue;
++		StoneMark mark;
++		mark.px = CLIP(where.x / TILES_PER_DEGREE, 0, MAP_DEGREES - 1);
++		mark.py = CLIP(where.y / TILES_PER_DEGREE, 0, MAP_DEGREES - 1);
++		mark.stone = i;
++		mark.gate = i == gate;
++		stones.push_back(mark);
++	}
++}
++
++// the stone marked on a degree (the moongates first: two stones can lie in one degree), or nullptr
++const WorldMap::StoneMark *WorldMap::stone_at(int px, int py) const {
++	const StoneMark *found = nullptr;
++	for (uint i = 0; i < stones.size(); i++) {
++		if (stones[i].px == px && stones[i].py == py && (!found || stones[i].gate))
++			found = &stones[i];
++	}
++	return found;
 +}
 +
 +void WorldMap::draw_cell(int px, int py, uint8 color) {
@@ -4255,6 +4418,26 @@ index 00000000..553f2289
 +		scr->fill(COLOR_FRAME, area.right - 1, area.top, 1, area.height());
 +	}
 +	scr->blit(map_x, map_y, pixels.data(), 8, side, side, side, false); // index 255 is white, not clear
++
++	// the moonstones, under the party: the buried ones first, the moongates' one on top
++	for (int pass = 0; pass < 2; pass++) {
++		for (uint i = 0; i < stones.size(); i++) {
++			const StoneMark &m = stones[i];
++			if (m.gate != (pass == 1))
++				continue;
++			if (m.gate) {
++				for (int dy = -1; dy <= 1; dy++)
++					for (int dx = -1; dx <= 1; dx++)
++						draw_cell(m.px + dx, m.py + dy, (dx || dy) ? COLOR_STONE_EDGE : COLOR_GATE);
++			} else {
++				draw_cell(m.px - 1, m.py - 1, COLOR_STONE_EDGE);
++				draw_cell(m.px + 1, m.py - 1, COLOR_STONE_EDGE);
++				draw_cell(m.px - 1, m.py + 1, COLOR_STONE_EDGE);
++				draw_cell(m.px + 1, m.py + 1, COLOR_STONE_EDGE);
++				draw_cell(m.px, m.py, COLOR_STONE);
++			}
++		}
++	}
 +
 +	// the party, blinking: a white degree in a black cross
 +	if ((SDL_GetTicks() / BLINK_MS) % 2 == 0) {
@@ -4282,6 +4465,16 @@ index 00000000..553f2289
 +		if (top >= area.top && tw <= area.width())
 +			font->drawString(scr, title, area.left + (area.width() - tw) / 2, top + (MARGIN - 8) / 2, COLOR_TEXT, COLOR_TEXT);
 +		Common::String degrees = degrees_text(TEXT_DEGREES, cross_x, cross_y);
++		// the cross hair on a marked stone: its name instead of the degrees ("Pietra dell'Onestà"), or the
++		// virtue alone where the whole name does not fit (the original style: 20 letters)
++		const StoneMark *stone = stone_at(cross_x, cross_y);
++		const char *virtue = stone ? moonstone_virtue_name(stone->stone) : nullptr;
++		if (virtue) {
++			Common::String name = Common::String::format(translate(TEXT_STONE), translate_ctxt("moonstone", virtue));
++			if (font->getStringWidth(name.c_str()) > area.width())
++				name = translate_ctxt("virtue", virtue);
++			degrees = name;
++		}
 +		int dw = font->getStringWidth(degrees.c_str());
 +		if (bottom + MARGIN <= area.bottom && dw <= area.width())
 +			font->drawString(scr, degrees.c_str(), area.left + (area.width() - dw) / 2, bottom + (MARGIN - 8) / 2,
@@ -4428,10 +4621,10 @@ index 00000000..553f2289
 +} // End of namespace Ultima
 diff --git a/engines/ultima/nuvie/gui/widgets/world_map.h b/engines/ultima/nuvie/gui/widgets/world_map.h
 new file mode 100644
-index 00000000..80b2d275
+index 00000000..0d4704a7
 --- /dev/null
 +++ b/engines/ultima/nuvie/gui/widgets/world_map.h
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,124 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -4489,6 +4682,12 @@ index 00000000..80b2d275
 + * whose place is chosen on the map instead of typed in degrees (U6UseCode::use_crystal_ball; the
 + * ball then looks with the same reckoning, U6UseCode::crystal_ball_look). With the comfort off, as in
 + * the purist mode, there is no map: W is an unknown key and the ball asks for the degrees, as in DOS.
++ *
++ * The moonstones (onda 2, mappa/studio/COMODITA.md, «Carta di Britannia»): a stone the party has dug up
++ * and buried again away from its shrine is a light magenta degree in a black X; with the comfort
++ * "ora_lune" too, the stone the blue moongates lead to now (the one the clock names) is a light blue
++ * degree in a black ring. The stones still at their shrines are not marked: Origin drew the shrines on
++ * the picture. With the cross hair on a marked stone, the line below names it instead of the degrees.
 + */
 +class WorldMap : public GUI_Widget {
 +public:
@@ -4521,6 +4720,17 @@ index 00000000..80b2d275
 +	void move_cross(int dx, int dy);
 +	bool map_point(int x, int y, int &px, int &py) const; // the degree under a screen point
 +	void draw_cell(int px, int py, uint8 color);          // one degree of the picture, clipped to it
++
++	// a moonstone marked on the map (onda 2): one found and buried away from its shrine, or the one the
++	// blue moongates lead to now (with the comfort "ora_lune")
++	struct StoneMark {
++		int px, py;  // its degree
++		uint8 stone; // 0-7, Honesty to Humility
++		bool gate;   // the blue moongates lead to it now
++	};
++	void load_stones();
++	const StoneMark *stone_at(int px, int py) const;
++	Common::Array<StoneMark> stones;
 +
 +	Purpose purpose;
 +	Common::Array<uint8> pixels; // the picture, already scaled: (128 * scale) squared
@@ -5371,10 +5581,10 @@ index e5625850..1738a99f 100644
  } // End of namespace Nuvie
 diff --git a/engines/ultima/nuvie/misc/bard_song.cpp b/engines/ultima/nuvie/misc/bard_song.cpp
 new file mode 100644
-index 00000000..29f833d6
+index 00000000..400f0462
 --- /dev/null
 +++ b/engines/ultima/nuvie/misc/bard_song.cpp
-@@ -0,0 +1,256 @@
+@@ -0,0 +1,280 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -5425,6 +5635,12 @@ index 00000000..29f833d6
 +
 +static uint32 last_sung = 0;  // the number of the last verse sung in this engine session
 +static uint8 last_singer = 0; // the actor who sang it
++// the verse itself (onda 2), for the journal of the J key: the chronicler may take the file away after
++// the song, so the lines stay here as the scroll printed them, with the game minutes of its deeds
++static Common::Array<Common::String> last_lines;
++static uint64 last_minutes = 0;
++
++static int64 game_minutes(GameClock *clock);
 +
 +Actor *bard_song_bard(Party *party) {
 +	if (!party)
@@ -5458,6 +5674,22 @@ index 00000000..29f833d6
 +void bard_song_reset() {
 +	last_sung = 0;
 +	last_singer = 0;
++	last_lines.clear(); // also at the end of the engine: no static string outlives g_system
++	last_minutes = 0;
++}
++
++bool bard_song_last_verse(Common::Array<Common::String> &lines, uint8 &singer) {
++	lines.clear();
++	singer = 0;
++	Game *game = Game::get_game();
++	GameClock *clock = game ? game->get_clock() : nullptr;
++	if (!last_sung || last_lines.empty() || !clock)
++		return false;
++	if ((int64)last_minutes > game_minutes(clock))
++		return false; // a saved game loaded from before the deeds of the verse
++	lines = last_lines;
++	singer = last_singer;
++	return true;
 +}
 +
 +// a byte the chronicler may write in a line of the verse (TELEMETRIA.md, sections 9.2 and 10.2): the
@@ -5625,6 +5857,8 @@ index 00000000..29f833d6
 +	}
 +	last_sung = number;
 +	last_singer = bard->get_actor_num();
++	last_lines = lines;
++	last_minutes = minutes;
 +	debug(1, "Nuvie: %s sang the song %u", bard->get_name(), number);
 +	return true;
 +}
@@ -5633,10 +5867,10 @@ index 00000000..29f833d6
 +} // End of namespace Ultima
 diff --git a/engines/ultima/nuvie/misc/bard_song.h b/engines/ultima/nuvie/misc/bard_song.h
 new file mode 100644
-index 00000000..0d61b286
+index 00000000..7cdb481c
 --- /dev/null
 +++ b/engines/ultima/nuvie/misc/bard_song.h
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,102 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -5661,6 +5895,7 @@ index 00000000..0d61b286
 +#ifndef NUVIE_MISC_BARD_SONG_H
 +#define NUVIE_MISC_BARD_SONG_H
 +
++#include "common/array.h"
 +#include "common/str.h"
 +#include "ultima/nuvie/core/nuvie_defs.h"
 +
@@ -5727,7 +5962,12 @@ index 00000000..0d61b286
 +uint32 bard_song_last();
 +uint8 bard_song_singer();
 +
-+void bard_song_reset(); // engine start: nothing sung yet
++// the last verse sung in this engine session (onda 2, the end of the journal of the J key): its lines as
++// the scroll printed them and the actor who sang it; false before any song, and when the game in play is
++// earlier than the deeds of the verse (a saved game loaded from before them)
++bool bard_song_last_verse(Common::Array<Common::String> &lines, uint8 &singer);
++
++void bard_song_reset(); // engine start and end: nothing sung yet, nothing kept
 +
 +} // End of namespace Nuvie
 +} // End of namespace Ultima
@@ -6248,10 +6488,10 @@ index 00000000..acc0542d
 +#endif
 diff --git a/engines/ultima/nuvie/misc/journal.cpp b/engines/ultima/nuvie/misc/journal.cpp
 new file mode 100644
-index 00000000..9b4fe9f7
+index 00000000..9770472f
 --- /dev/null
 +++ b/engines/ultima/nuvie/misc/journal.cpp
-@@ -0,0 +1,356 @@
+@@ -0,0 +1,414 @@
 +/* ScummVM - Graphic Adventure Engine
 + *
 + * ScummVM is the legal property of its developers, whose names
@@ -6288,6 +6528,9 @@ index 00000000..9b4fe9f7
 +#include "ultima/nuvie/misc/comforts.h"
 +#include "ultima/nuvie/misc/translation.h"
 +#include "ultima/nuvie/misc/journal.h"
++#include "ultima/nuvie/misc/bard_song.h"
++#include "ultima/nuvie/actors/actor_manager.h"
++#include "ultima/nuvie/actors/actor.h"
 +
 +namespace Ultima {
 +namespace Nuvie {
@@ -6305,6 +6548,30 @@ index 00000000..9b4fe9f7
 +// named here and not written in display_string(), so tools/estrai_scummvm.py leaves them there
 +static const char *const JOURNAL_READ = "Read the journal:\n";
 +static const char *const JOURNAL_EMPTY = "The journal is empty.\n";
++// onda 2: the last verse of the bard at the end of the journal (comfort "canto_bardo", misc/bard_song.h),
++// for who missed it at the camp; a heading as those of the chronicler ("CRONACA", "MISSIONI APERTE")
++static const char *const SONG_HEAD = "LAST SONG";
++static const char *const SONG_SINGER = "%s sang:";
++
++// the lines of the last verse, with the heading and the bard; none before any song (bard_song_last_verse)
++static void last_song_lines(Common::Array<Common::String> &out) {
++	out.clear();
++	if (!comfort_enabled(kComfortBardSong))
++		return;
++	Common::Array<Common::String> verse;
++	uint8 singer = 0;
++	if (!bard_song_last_verse(verse, singer))
++		return;
++	Game *game = Game::get_game();
++	Actor *bard = game->get_actor_manager() ? game->get_actor_manager()->get_actor(singer) : nullptr;
++	out.push_back(translate(SONG_HEAD));
++	// the name as the game writes it, not looked up in the table (as MsgScroll::display_name)
++	Common::String name = bard ? bard->get_name() : "";
++	if (!name.empty())
++		out.push_back(Common::String::format(translate(SONG_SINGER), name.c_str()));
++	for (uint i = 0; i < verse.size(); i++)
++		out.push_back(verse[i]);
++}
 +
 +// the letters of ISO-8859-1 from 0xc0 to 0xff without their marks (the ones the chronicler
 +// does not turn into the accented letters of the font)
@@ -6556,10 +6823,24 @@ index 00000000..9b4fe9f7
 +	Common::Array<Common::String> lines;
 +	Common::String path = journal_path();
 +	bool found = !path.empty() && read_journal(path, lines);
++	Common::Array<Common::String> song;
++	last_song_lines(song);
++	if (!found)
++		lines.clear();
++	// the verse after the journal, a blank line between them
++	const uint song_start = lines.size() + (found ? 1 : 0);
++	if (!song.empty()) {
++		if (found)
++			lines.push_back("");
++		for (uint i = 0; i < song.size(); i++)
++			lines.push_back(song[i]);
++	}
 +
 +	scroll->display_string(JOURNAL_READ);
-+	if (!found) {
++	if (!found)
 +		scroll->display_string(JOURNAL_EMPTY);
++	if (lines.empty()) {
++		// nothing to read: the journal is empty and no verse was sung
 +	} else if (game->is_using_text_gumps()) {
 +		// as a book in the scroll gump (look_sign)
 +		Common::String text;
@@ -6576,29 +6857,46 @@ index 00000000..9b4fe9f7
 +		game->get_view_manager()->open_scroll_gump(text.c_str(), text.size());
 +	} else {
 +		// as a book in the message scroll (look_sign): a key at every page, and the scroll does not
-+		// translate it. The chronicle and the quests are two sections, that Esc cuts short.
-+		uint quests = lines.size();
-+		for (uint i = 0; i < lines.size(); i++) {
++		// translate it. The chronicle, the quests and the last verse are three sections, that Esc cuts short.
++		const uint journal_end = song.empty() ? lines.size() : song_start;
++		uint quests = journal_end;
++		for (uint i = 0; i < journal_end; i++) {
 +			if (lines[i] == QUESTS_LINE) {
 +				quests = i;
 +				break;
 +			}
 +		}
-+		Common::String chronicle, open_quests;
++		Common::String chronicle, open_quests, last_song;
 +		for (uint i = 0; i < quests; i++)
 +			chronicle += lines[i] + "\n";
-+		for (uint i = quests; i < lines.size(); i++) {
-+			open_quests += lines[i];
++		for (uint i = quests; i < journal_end; i++)
++			open_quests += lines[i] + "\n";
++		for (uint i = journal_end; i < lines.size(); i++) {
++			last_song += lines[i];
 +			if (i + 1 < lines.size())
-+				open_quests += '\n';
++				last_song += '\n';
 +		}
-+		if (open_quests.empty() && !chronicle.empty())
-+			chronicle.deleteLastChar();
++		// the blank line before the verse goes with it: at the end of the quests the scroll drops it
++		if (!last_song.empty() && found) {
++			last_song = "\n" + last_song;
++			if (open_quests.hasSuffix("\n\n"))
++				open_quests.deleteLastChar();
++			else if (open_quests.empty() && chronicle.hasSuffix("\n\n"))
++				chronicle.deleteLastChar();
++		}
++		// no new line after the last line of all
++		if (last_song.empty()) {
++			if (!open_quests.empty())
++				open_quests.deleteLastChar();
++			else if (!chronicle.empty())
++				chronicle.deleteLastChar();
++		}
 +		// right under the line of the command: the first page break comes after ten new lines, and
 +		// the line of the command is the one that the first page scrolls away, as for a book
 +		scroll->set_autobreak(true);
 +		scroll->display_skippable_section(chronicle);
 +		scroll->display_skippable_section(open_quests);
++		scroll->display_skippable_section(last_song);
 +		scroll->display_string("\n\t"); // '\t' = auto break off
 +	}
 +	scroll->display_string("\n");
@@ -9095,7 +9393,7 @@ index 00000000..525449d1
 +
 +#endif
 diff --git a/engines/ultima/nuvie/nuvie.cpp b/engines/ultima/nuvie/nuvie.cpp
-index 4c1766cc..b8591d01 100644
+index 4c1766cc..d37119f9 100644
 --- a/engines/ultima/nuvie/nuvie.cpp
 +++ b/engines/ultima/nuvie/nuvie.cpp
 @@ -37,9 +37,11 @@
@@ -9234,6 +9532,15 @@ index 4c1766cc..b8591d01 100644
  	}
  }
  
+@@ -410,7 +459,7 @@ bool NuvieEngine::playIntro() {
+ 		return true;
+ 
+ 
+-	if (_script->play_cutscene("/intro.lua")) {
++	if (_script->play_cutscene("/intro.lua") && !shouldQuit()) { // onda 2: a quit during the scenes is a quit
+ 		bool should_quit = false;
+ 		_config->value("config/quit", should_quit, false);
+ 		if (!should_quit) {
 diff --git a/engines/ultima/nuvie/save/obj_list.h b/engines/ultima/nuvie/save/obj_list.h
 index d728da58..23687a5d 100644
 --- a/engines/ultima/nuvie/save/obj_list.h
@@ -9536,7 +9843,7 @@ index 173620b8..3435d700 100644
  	/**
  	 * Transfers in a character from a previous Ultima game
 diff --git a/engines/ultima/nuvie/script/script.cpp b/engines/ultima/nuvie/script/script.cpp
-index 6295f7e3..f6fce61f 100644
+index 6295f7e3..113aeac9 100644
 --- a/engines/ultima/nuvie/script/script.cpp
 +++ b/engines/ultima/nuvie/script/script.cpp
 @@ -44,6 +44,11 @@
@@ -9589,17 +9896,18 @@ index 6295f7e3..f6fce61f 100644
  	nscript_init_actor(L);
  	nscript_init_cutscene(L, cfg, gui, sm);
  
-@@ -877,6 +899,9 @@ Script::Script(Configuration *cfg, GUI *gui, SoundManager *sm, nuvie_game_t type
+@@ -877,6 +899,10 @@ Script::Script(Configuration *cfg, GUI *gui, SoundManager *sm, nuvie_game_t type
  }
  
  Script::~Script() {
 +	telemetry_shutdown(); // the events of the last second
 +	preferences_forget_config(); // the configuration of this engine is about to go
 +	live_state_release();
++	bard_song_reset(); // the verse kept for the journal: no static string outlives g_system
  	if (L)
  		lua_close(L);
  }
-@@ -943,6 +968,10 @@ bool Script::play_cutscene(const char *script_file) {
+@@ -943,6 +969,10 @@ bool Script::play_cutscene(const char *script_file) {
  
  	ConsoleHide();
  
@@ -9610,7 +9918,7 @@ index 6295f7e3..f6fce61f 100644
  	// FIXME: For now we disable the keymapper during cutscenes so input works correctly
  	// (e.g. for character name entry or skipping the intro)
  
-@@ -964,8 +993,10 @@ MovementStatus Script::call_player_before_move_action(sint16 *rel_x, sint16 *rel
+@@ -964,8 +994,10 @@ MovementStatus Script::call_player_before_move_action(sint16 *rel_x, sint16 *rel
  		if (!lua_isnil(L, -1)) {
  			*rel_y = (sint16)lua_tointeger(L, -1);
  		}
@@ -9622,7 +9930,7 @@ index 6295f7e3..f6fce61f 100644
  		case 0 :
  			return CAN_MOVE;
  		case 1 :
-@@ -1090,6 +1121,28 @@ bool Script::call_actor_hit(Actor *actor, uint8 dmg, bool display_hit_msg) {
+@@ -1090,6 +1122,28 @@ bool Script::call_actor_hit(Actor *actor, uint8 dmg, bool display_hit_msg) {
  	return true;
  }
  
@@ -9651,7 +9959,7 @@ index 6295f7e3..f6fce61f 100644
  bool Script::call_look_obj(Obj *obj) {
  	lua_getglobal(L, "look_obj");
  
-@@ -1098,7 +1151,7 @@ bool Script::call_look_obj(Obj *obj) {
+@@ -1098,7 +1152,7 @@ bool Script::call_look_obj(Obj *obj) {
  	if (call_function("look_obj", 1, 1) == false)
  		return false;
  
@@ -9660,7 +9968,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  int Script::call_obj_get_readiable_location(Obj *obj) {
-@@ -1109,7 +1162,29 @@ int Script::call_obj_get_readiable_location(Obj *obj) {
+@@ -1109,7 +1163,29 @@ int Script::call_obj_get_readiable_location(Obj *obj) {
  	if (call_function("obj_get_readiable_location", 1, 1) == false)
  		return -1;
  
@@ -9691,7 +9999,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::actor_get_max_magic_points(const Actor *actor) {
-@@ -1118,7 +1193,7 @@ uint8 Script::actor_get_max_magic_points(const Actor *actor) {
+@@ -1118,7 +1194,7 @@ uint8 Script::actor_get_max_magic_points(const Actor *actor) {
  
  	if (call_function("actor_get_max_magic_points", 1, 1) == false)
  		return 0;
@@ -9700,7 +10008,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_actor_get_obj(Actor *actor, Obj *obj, Obj *container) {
-@@ -1134,7 +1209,7 @@ bool Script::call_actor_get_obj(Actor *actor, Obj *obj, Obj *container) {
+@@ -1134,7 +1210,7 @@ bool Script::call_actor_get_obj(Actor *actor, Obj *obj, Obj *container) {
  	if (call_function("actor_get_obj", num_args, 1) == false)
  		return false;
  
@@ -9709,7 +10017,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_actor_subtract_movement_points(Actor *actor, uint8 points) {
-@@ -1164,7 +1239,7 @@ uint8 Script::call_actor_str_adj(Actor *actor) {
+@@ -1164,7 +1240,7 @@ uint8 Script::call_actor_str_adj(Actor *actor) {
  
  	if (call_function("actor_str_adj", 1, 1) == false)
  		return 0;
@@ -9718,7 +10026,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::call_actor_dex_adj(Actor *actor) {
-@@ -1173,7 +1248,7 @@ uint8 Script::call_actor_dex_adj(Actor *actor) {
+@@ -1173,7 +1249,7 @@ uint8 Script::call_actor_dex_adj(Actor *actor) {
  
  	if (call_function("actor_dex_adj", 1, 1) == false)
  		return 0;
@@ -9727,7 +10035,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::call_actor_int_adj(Actor *actor) {
-@@ -1182,7 +1257,7 @@ uint8 Script::call_actor_int_adj(Actor *actor) {
+@@ -1182,7 +1258,7 @@ uint8 Script::call_actor_int_adj(Actor *actor) {
  
  	if (call_function("actor_int_adj", 1, 1) == false)
  		return 0;
@@ -9736,7 +10044,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_use_keg(Obj *obj) {
-@@ -1205,7 +1280,7 @@ bool Script::call_has_usecode(Obj *obj, UseCodeEvent usecode_type) {
+@@ -1205,7 +1281,7 @@ bool Script::call_has_usecode(Obj *obj, UseCodeEvent usecode_type) {
  	if (call_function("has_usecode", 2, 1) == false)
  		return false;
  
@@ -9745,7 +10053,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  ScriptThread *Script::call_use_obj(Obj *obj, Actor *actor) {
-@@ -1237,7 +1312,7 @@ bool Script::call_ready_obj(Obj *obj, Actor *actor) {
+@@ -1237,7 +1313,7 @@ bool Script::call_ready_obj(Obj *obj, Actor *actor) {
  	if (call_function("ready_obj", 2, 1) == false)
  		return false;
  
@@ -9754,7 +10062,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_move_obj(Obj *obj, sint16 rel_x, sint16 rel_y) {
-@@ -1250,7 +1325,7 @@ bool Script::call_move_obj(Obj *obj, sint16 rel_x, sint16 rel_y) {
+@@ -1250,7 +1326,7 @@ bool Script::call_move_obj(Obj *obj, sint16 rel_x, sint16 rel_y) {
  	if (call_function("move_obj", 3, 1) == false)
  		return false;
  
@@ -9763,7 +10071,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_handle_alt_code(uint16 altcode) {
-@@ -1296,6 +1371,7 @@ bool Script::call_magic_get_spell_list(Spell **spell_list) {
+@@ -1296,6 +1372,7 @@ bool Script::call_magic_get_spell_list(Spell **spell_list) {
  
  		lua_pop(L, 1);
  	}
@@ -9771,7 +10079,7 @@ index 6295f7e3..f6fce61f 100644
  
  	return true;
  }
-@@ -1315,7 +1391,7 @@ bool Script::call_can_get_obj_override(Obj *obj) const {
+@@ -1315,7 +1392,7 @@ bool Script::call_can_get_obj_override(Obj *obj) const {
  	if (call_function("can_get_obj_override", 1, 1) == false)
  		return false;
  
@@ -9780,7 +10088,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_out_of_ammo(Actor *attacker, Obj *weapon, bool print_message) {
-@@ -1330,14 +1406,14 @@ bool Script::call_out_of_ammo(Actor *attacker, Obj *weapon, bool print_message)
+@@ -1330,14 +1407,14 @@ bool Script::call_out_of_ammo(Actor *attacker, Obj *weapon, bool print_message)
  	if (call_function("out_of_ammo", 3, 1) == false)
  		return false;
  
@@ -9797,7 +10105,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_is_ranged_select(UseCodeType operation) {
-@@ -1346,7 +1422,7 @@ bool Script::call_is_ranged_select(UseCodeType operation) {
+@@ -1346,7 +1423,7 @@ bool Script::call_is_ranged_select(UseCodeType operation) {
  
  	if (call_function("is_ranged_select", 1, 1) == false)
  		return false;
@@ -9806,7 +10114,20 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_function(const char *func_name, int num_args, int num_return, bool print_stacktrace) const{
-@@ -1431,6 +1507,7 @@ MapCoord Script::call_moonstone_get_loc(uint8 phase) {
+@@ -1361,7 +1438,11 @@ bool Script::call_function(const char *func_name, int num_args, int num_return,
+ 
+ 	int result = lua_pcall(L, num_args, num_return, error_index);
+ 	if (result != 0) {
+-		DEBUG(0, LEVEL_ERROR, "Script Error: %s(), %s\n", func_name, luaL_checkstring(L, -1));
++		const char *msg = lua_tostring(L, -1);
++		if (cutscene_quit_error(msg)) // a scene ended by a request to quit (onda 2): not an error
++			::debug(1, "Nuvie: %s(): the scene ends, the engine quits", func_name);
++		else
++			DEBUG(0, LEVEL_ERROR, "Script Error: %s(), %s\n", func_name, msg ? msg : "(not a string)");
+ 		lua_pop(L, 1);
+ 	}
+ 
+@@ -1431,6 +1512,7 @@ MapCoord Script::call_moonstone_get_loc(uint8 phase) {
  	get_tbl_field_uint16(L, "x", &loc.x);
  	get_tbl_field_uint16(L, "y", &loc.y);
  	get_tbl_field_uint8(L, "z", &loc.z);
@@ -9814,7 +10135,7 @@ index 6295f7e3..f6fce61f 100644
  
  	return loc;
  }
-@@ -1466,7 +1543,7 @@ uint8 Script::call_get_combat_range(uint16 absx, uint16 absy) {
+@@ -1466,7 +1548,7 @@ uint8 Script::call_get_combat_range(uint16 absx, uint16 absy) {
  	lua_pushnumber(L, (lua_Number)absy);
  	if (call_function("get_combat_range", 2, 1) == false)
  		return 9;
@@ -9823,7 +10144,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::call_get_weapon_range(uint16 obj_n) {
-@@ -1474,7 +1551,7 @@ uint8 Script::call_get_weapon_range(uint16 obj_n) {
+@@ -1474,7 +1556,7 @@ uint8 Script::call_get_weapon_range(uint16 obj_n) {
  	lua_pushnumber(L, (lua_Number)obj_n);
  	if (call_function("get_weapon_range", 1, 1) == false)
  		return 1;
@@ -9832,7 +10153,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::call_play_midgame_sequence(uint16 seq_num) {
-@@ -1482,7 +1559,7 @@ uint8 Script::call_play_midgame_sequence(uint16 seq_num) {
+@@ -1482,7 +1564,7 @@ uint8 Script::call_play_midgame_sequence(uint16 seq_num) {
  	lua_pushnumber(L, (lua_Number)seq_num);
  	if (call_function("play_midgame_sequence", 1, 1) == false)
  		return 1;
@@ -9841,7 +10162,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_talk_script(uint8 script_number) {
-@@ -1501,7 +1578,7 @@ bool Script::call_talk_to_obj(Obj *obj) {
+@@ -1501,7 +1583,7 @@ bool Script::call_talk_to_obj(Obj *obj) {
  	if (call_function("talk_to_obj", 1, 1) == false)
  		return false;
  
@@ -9850,7 +10171,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_talk_to_actor(Actor *actor) {
-@@ -1512,14 +1589,15 @@ bool Script::call_talk_to_actor(Actor *actor) {
+@@ -1512,14 +1594,15 @@ bool Script::call_talk_to_actor(Actor *actor) {
  	if (call_function("talk_to_actor", 1, 1) == false)
  		return false;
  
@@ -9869,7 +10190,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  uint8 Script::call_get_portrait_number(Actor *actor) {
-@@ -1527,7 +1605,7 @@ uint8 Script::call_get_portrait_number(Actor *actor) {
+@@ -1527,7 +1610,7 @@ uint8 Script::call_get_portrait_number(Actor *actor) {
  	nscript_new_actor_var(L, actor->get_actor_num());
  	if (call_function("get_portrait_number", 1, 1) == false)
  		return 1;
@@ -9878,7 +10199,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  bool Script::call_player_attack() {
-@@ -1539,16 +1617,18 @@ bool Script::call_player_attack() {
+@@ -1539,16 +1622,18 @@ bool Script::call_player_attack() {
  uint16 Script::call_get_tile_to_object_mapping(uint16 tile_n) {
  	lua_getglobal(L, "get_tile_to_object_mapping");
  	lua_pushnumber(L, (lua_Number)tile_n);
@@ -9901,7 +10222,7 @@ index 6295f7e3..f6fce61f 100644
  }
  
  ScriptThread *Script::new_thread(const char *scriptfile) {
-@@ -2403,6 +2483,110 @@ static int nscript_config_get_game_type(lua_State *L) {
+@@ -2403,6 +2488,110 @@ static int nscript_config_get_game_type(lua_State *L) {
     @function config_get_language
     @return a two character string representing the currently selected language. "en" is the default if no language has been selected.
   */
@@ -10012,7 +10333,7 @@ index 6295f7e3..f6fce61f 100644
  static int nscript_config_get_language(lua_State *L) {
  	Std::string value;
  	Script::get_script()->get_config()->value(config_get_game_key(Script::get_script()->get_config()) + "/language", value, "en");
-@@ -2799,6 +2983,10 @@ Resurrect dead party members
+@@ -2799,6 +2988,10 @@ Resurrect dead party members
   */
  static int nscript_party_resurrect_dead_members(lua_State *L) {
  	Party *party = Game::get_game()->get_party();
@@ -10110,7 +10431,7 @@ index 209b9960..eaa538f8 100644
  	if (toss) {
  		ActorManager *actor_manager = Game::get_game()->get_actor_manager();
 diff --git a/engines/ultima/nuvie/script/script_cutscene.cpp b/engines/ultima/nuvie/script/script_cutscene.cpp
-index 075ae343..ca62db62 100644
+index 075ae343..4cfc0b95 100644
 --- a/engines/ultima/nuvie/script/script_cutscene.cpp
 +++ b/engines/ultima/nuvie/script/script_cutscene.cpp
 @@ -35,6 +35,7 @@
@@ -10134,6 +10455,74 @@ index 075ae343..ca62db62 100644
  
  	lua_pushinteger(L, x);
  	lua_pushinteger(L, y);
+@@ -917,7 +921,27 @@ static int nscript_canvas_set_opacity(lua_State *L) {
+ 	return 0;
+ }
+ 
++/* Fan fix (onda 2): a request to quit during a scene (Ctrl+Q, the close button of the window, SIGTERM:
++ * EVENT_QUIT, after which g_engine->shouldQuit() is true) ends the scene at once. The scripts of the
++ * scenes check engine_should_quit() only in some of their loops (the gypsy's questions, the name of the
++ * Avatar, the pages after the questions do not): the scene went on, and the game started all the same.
++ * canvas_update() and input_poll() run in every loop of every scene, so there a Lua error unwinds the
++ * whole script (run_lua_file returns false, NuvieEngine::playIntro gives up, the ending goes back to the
++ * game loop, which ends). Lua unwinds with longjmp: the error is raised before any C++ object with a
++ * destructor is on this frame. */
++static const char *const CUTSCENE_QUIT = "nuvie: quit requested during a scene";
++
++static void cutscene_check_quit(lua_State *L) {
++	if (g_engine->shouldQuit())
++		luaL_error(L, "%s", CUTSCENE_QUIT);
++}
++
++bool cutscene_quit_error(const char *msg) {
++	return msg && strstr(msg, CUTSCENE_QUIT) != nullptr;
++}
++
+ static int nscript_canvas_update(lua_State *L) {
++	cutscene_check_quit(L);
+ 	cutScene->update();
+ 	return 0;
+ }
+@@ -986,7 +1010,14 @@ static int nscript_get_mouse_y(lua_State *L) {
+ 	return 1;
+ }
+ 
++static int nscript_input_poll_events(lua_State *L);
++
+ static int nscript_input_poll(lua_State *L) {
++	cutscene_check_quit(L); // no C++ object on this frame yet
++	return nscript_input_poll_events(L);
++}
++
++static int nscript_input_poll_events(lua_State *L) {
+ 	Common::Event event;
+ 	bool poll_mouse_motion;
+ 	if (lua_isnil(L, 1))
+@@ -1038,6 +1069,11 @@ static int nscript_input_poll(lua_State *L) {
+ 				case DO_ACTION_KEY:
+ 					key.keycode = Common::KEYCODE_RETURN;
+ 					break;
++				case QUIT_KEY:
++					// fan fix (onda 2): in a scene Ctrl+Q quits without the dialog, which the scene would not
++					// show (and before the game, Events::quitDialog has no map window); the next poll ends the scene
++					g_engine->quitGame();
++					continue;
+ 				default:
+ 					if (keybinder->handle_always_available_keys(a)) continue;
+ 					break;
+diff --git a/engines/ultima/nuvie/script/script_cutscene.h b/engines/ultima/nuvie/script/script_cutscene.h
+index 9a2fb5cb..9dfa0f73 100644
+--- a/engines/ultima/nuvie/script/script_cutscene.h
++++ b/engines/ultima/nuvie/script/script_cutscene.h
+@@ -110,6 +110,8 @@ struct CSMidGameData {
+ };
+ 
+ void nscript_init_cutscene(lua_State *L, Configuration *cfg, GUI *gui, SoundManager *sm);
++// fan fix (onda 2): true for the error that ends a scene when the engine is asked to quit (not a script error)
++bool cutscene_quit_error(const char *msg);
+ 
+ class ScriptCutscene : public GUI_Widget {
+ private:
 diff --git a/engines/ultima/nuvie/sound/decoder/pc_speaker_stream.cpp b/engines/ultima/nuvie/sound/decoder/pc_speaker_stream.cpp
 index 98fad31e..52446339 100644
 --- a/engines/ultima/nuvie/sound/decoder/pc_speaker_stream.cpp
@@ -10458,7 +10847,7 @@ index 13574d32..1200aed0 100644
  
  	{ &U6UseCode::use_fan,              OBJ_U6_FAN, 0, 0, USE_EVENT_USE, OBJTYPE_NONE },
 diff --git a/engines/ultima/nuvie/usecode/u6_usecode.cpp b/engines/ultima/nuvie/usecode/u6_usecode.cpp
-index 6e87b701..15686789 100644
+index 6e87b701..86928fbf 100644
 --- a/engines/ultima/nuvie/usecode/u6_usecode.cpp
 +++ b/engines/ultima/nuvie/usecode/u6_usecode.cpp
 @@ -50,6 +50,10 @@
@@ -10472,7 +10861,7 @@ index 6e87b701..15686789 100644
  
  namespace Ultima {
  namespace Nuvie {
-@@ -121,6 +125,84 @@ static const struct {
+@@ -121,6 +125,88 @@ static const struct {
  	{0x29b, 0x43,  0x0}
  };
  
@@ -10504,7 +10893,7 @@ index 6e87b701..15686789 100644
 + * rule of the original DOS game (test P8, decision D21a; the reasons are in enter_moongate).
 + * look_clock tells it too, with the comfort "ora_lune" (misc/comforts.h).
 + */
-+static uint8 moongate_stone_now(GameClock *clock) {
++uint8 moongate_stone_now(GameClock *clock) {
 +	uint8 day = clock->get_day();
 +	uint8 hour = clock->get_hour();
 +	uint8 minute = clock->get_minute();
@@ -10532,6 +10921,10 @@ index 6e87b701..15686789 100644
 +	"Honesty", "Compassion", "Valor", "Justice", "Sacrifice", "Honor", "Spirituality", "Humility"
 +};
 +
++const char *moonstone_virtue_name(uint8 stone) {
++	return stone < ARRAYSIZE(moonstone_virtue) ? moonstone_virtue[stone] : nullptr;
++}
++
 +/* Fan addition, comfort "portachiavi" (misc/comforts.h): the companion who carries the key
 + * (quality key_quality) the controlled character lacks, or nullptr. In party mode the whole
 + * party counts, as it does for the Orb of the Moons and the ship deeds; in solo mode the
@@ -10557,7 +10950,7 @@ index 6e87b701..15686789 100644
  static const uint8 USE_U6_POTION_BLUE   = 0;
  static const uint8 USE_U6_POTION_RED    = 1;
  static const uint8 USE_U6_POTION_YELLOW = 2;
-@@ -441,35 +523,51 @@ void U6UseCode::lock(Obj *obj) {
+@@ -441,35 +527,51 @@ void U6UseCode::lock(Obj *obj) {
  // USE: unlock locked doors, open/close other doors
  bool U6UseCode::use_door(Obj *obj, UseCodeEvent ev) {
  	Obj *key_obj;
@@ -10619,7 +11012,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -542,11 +640,8 @@ bool U6UseCode::use_passthrough(Obj *obj, UseCodeEvent ev) {
+@@ -542,11 +644,8 @@ bool U6UseCode::use_passthrough(Obj *obj, UseCodeEvent ev) {
  	if (!map->actor_at_location(new_x, new_y, obj->z)) {
  		obj_manager->move(obj, new_x, new_y, obj->z);
  		obj->frame_n = new_frame_n;
@@ -10633,7 +11026,7 @@ index 6e87b701..15686789 100644
  	} else if (print)
  		scroll->display_string("\nNot now!\n");
  
-@@ -610,8 +705,11 @@ bool U6UseCode::use_switch(Obj *obj, UseCodeEvent ev) {
+@@ -610,8 +709,11 @@ bool U6UseCode::use_switch(Obj *obj, UseCodeEvent ev) {
  	}
  
  	toggle_frame(obj);
@@ -10646,7 +11039,7 @@ index 6e87b701..15686789 100644
  	return true;
  }
  
-@@ -646,11 +744,16 @@ bool U6UseCode::use_secret_door(Obj *obj, UseCodeEvent ev) {
+@@ -646,11 +748,16 @@ bool U6UseCode::use_secret_door(Obj *obj, UseCodeEvent ev) {
  			obj->frame_n--;
  		else
  			obj->frame_n++;
@@ -10664,7 +11057,7 @@ index 6e87b701..15686789 100644
  		return true;
  	}
  	return true;
-@@ -662,23 +765,43 @@ bool U6UseCode::use_secret_door(Obj *obj, UseCodeEvent ev) {
+@@ -662,23 +769,43 @@ bool U6UseCode::use_secret_door(Obj *obj, UseCodeEvent ev) {
   */
  bool U6UseCode::use_container(Obj *obj, UseCodeEvent ev) {
  	if (ev == USE_EVENT_USE) {
@@ -10708,7 +11101,7 @@ index 6e87b701..15686789 100644
  			process_effects(obj, items.actor_ref); //run any effects that might be stored in this container. Eg Poison explosion.
  
  			if (Game::get_game()->doubleclick_opens_containers() && obj->obj_n != OBJ_U6_DEER
-@@ -692,7 +815,8 @@ bool U6UseCode::use_container(Obj *obj, UseCodeEvent ev) {
+@@ -692,7 +819,8 @@ bool U6UseCode::use_container(Obj *obj, UseCodeEvent ev) {
  				bool found_objects = search_obj(obj, items.actor_ref);
  				scroll->display_string(found_objects ? ".\n" : "nothing.\n");
  			}
@@ -10718,7 +11111,7 @@ index 6e87b701..15686789 100644
  		return true;
  	} else if (ev == USE_EVENT_SEARCH) { // search message already printed
  		return UseCode::search_container(obj);
-@@ -751,6 +875,7 @@ bool U6UseCode::use_rune(Obj *obj, UseCodeEvent ev) {
+@@ -751,6 +879,7 @@ bool U6UseCode::use_rune(Obj *obj, UseCodeEvent ev) {
  
  
  				scroll->display_string("\nDone!\n");
@@ -10726,7 +11119,7 @@ index 6e87b701..15686789 100644
  			} else
  				scroll->display_string("\nNo effect!\n");
  		} else
-@@ -863,6 +988,7 @@ bool U6UseCode::use_bell(Obj *obj, UseCodeEvent ev) {
+@@ -863,6 +992,7 @@ bool U6UseCode::use_bell(Obj *obj, UseCodeEvent ev) {
  		obj_manager->animate_forwards(bell, 2);
  	}
  	Game::get_game()->get_sound_manager()->playSfx(NUVIE_SFX_BELL);
@@ -10734,7 +11127,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -912,6 +1038,7 @@ bool U6UseCode::use_crank(Obj *obj, UseCodeEvent ev) {
+@@ -912,6 +1042,7 @@ bool U6UseCode::use_crank(Obj *obj, UseCodeEvent ev) {
  		obj_manager->animate_forwards(obj, 3);
  		drawbridge_open(x, y, level, b_width);
  	}
@@ -10742,7 +11135,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -1117,6 +1244,7 @@ bool U6UseCode::use_orb(Obj *obj, UseCodeEvent ev) {
+@@ -1117,6 +1248,7 @@ bool U6UseCode::use_orb(Obj *obj, UseCodeEvent ev) {
  	obj_manager->add_obj(gate, true);
  	game->get_map_window()->updateBlacking(); // next update not until Effect completes
  	scroll->display_string("a red moon gate appears.\n");
@@ -10750,7 +11143,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -1167,6 +1295,7 @@ bool U6UseCode::use_fishing_pole(Obj *obj, UseCodeEvent ev) {
+@@ -1167,6 +1299,7 @@ bool U6UseCode::use_fishing_pole(Obj *obj, UseCodeEvent ev) {
  		fish = new Obj();
  
  		fish->obj_n = OBJ_U6_FISH;
@@ -10758,7 +11151,7 @@ index 6e87b701..15686789 100644
  		if (!player_actor->can_carry_object(fish)) {
  			scroll->display_string("\nGot it, but can't carry it.\n");
  			if (use_boat_find_land(&x, &y, &z) == false) { //we couldn't find an empty spot for the fish.
-@@ -1312,6 +1441,7 @@ bool U6UseCode::use_shovel(Obj *obj, UseCodeEvent ev) {
+@@ -1312,6 +1445,7 @@ bool U6UseCode::use_shovel(Obj *obj, UseCodeEvent ev) {
  		ladder_obj = obj_manager->get_obj_of_type_from_location(OBJ_U6_LADDER, ladder.x, ladder.y, ladder.z);
  		if (ladder_obj && ladder_obj->frame_n == 1) { // ladder up.
  			scroll->display_string("You dig a hole.\n");
@@ -10766,7 +11159,7 @@ index 6e87b701..15686789 100644
  			dug_up_obj = new_obj(OBJ_U6_HOLE, 0, dig_at.x, dig_at.y, dig_at.z); //found a connecting ladder, dig a hole
  		}
  	}
-@@ -1334,10 +1464,12 @@ bool U6UseCode::use_shovel(Obj *obj, UseCodeEvent ev) {
+@@ -1334,10 +1468,12 @@ bool U6UseCode::use_shovel(Obj *obj, UseCodeEvent ev) {
  		Obj *fountain = obj_manager->get_obj_of_type_from_location(OBJ_U6_FOUNTAIN, dig_at.x, dig_at.y, dig_at.z);
  		if ((NUVIE_RAND() % 2)) { // original lets you stack fountains
  			scroll->display_string("You find a water fountain.\n");
@@ -10779,7 +11172,7 @@ index 6e87b701..15686789 100644
  			dug_up_obj = new_obj(OBJ_U6_GOLD_NUGGET, 0, dig_at.x, dig_at.y, dig_at.z);
  			dug_up_obj->status |= OBJ_STATUS_OK_TO_TAKE;
  		}
-@@ -1385,23 +1517,28 @@ bool U6UseCode::use_fountain(Obj *obj, UseCodeEvent ev) {
+@@ -1385,23 +1521,28 @@ bool U6UseCode::use_fountain(Obj *obj, UseCodeEvent ev) {
  			size_t wishSize = items.string_ref->size() + 1;
  			char *wish = (char *)malloc(wishSize);
  			Common::strcpy_s(wish, wishSize, items.string_ref->c_str());
@@ -10812,7 +11205,7 @@ index 6e87b701..15686789 100644
  			// must be able to carry it
  			if (!wish_actor->can_carry_object(OBJ_U6_MEAT_PORTION, 1)) {
  				scroll->display_string(", but you can't carry it.\n\n");
-@@ -1424,6 +1561,7 @@ bool U6UseCode::use_rubber_ducky(Obj *obj, UseCodeEvent ev) {
+@@ -1424,6 +1565,7 @@ bool U6UseCode::use_rubber_ducky(Obj *obj, UseCodeEvent ev) {
  	if (items.actor_ref == player->get_actor())
  		scroll->display_string("\nSqueak!\n");
  	Game::get_game()->get_sound_manager()->playSfx(NUVIE_SFX_RUBBER_DUCK); //FIXME towns says "Quack! Quack!" and plays sfx twice.
@@ -10820,7 +11213,7 @@ index 6e87b701..15686789 100644
  	return true;
  }
  
-@@ -1462,19 +1600,29 @@ sint16 U6UseCode::parseLatLongString(U6UseCodeLatLonEnum mode, Std::string *inpu
+@@ -1462,19 +1604,29 @@ sint16 U6UseCode::parseLatLongString(U6UseCodeLatLonEnum mode, Std::string *inpu
   */
  bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
  	static enum { GET_LAT, GET_LON} mode = GET_LAT;
@@ -10851,7 +11244,7 @@ index 6e87b701..15686789 100644
  		mode = GET_LAT;
  		scroll->display_string("Enter degrees followed by N, S, E or W.\n\nAt latitude=");
  		scroll->set_input_mode(true);
-@@ -1483,14 +1631,13 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
+@@ -1483,14 +1635,13 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
  		return false;
  	} else if (ev == USE_EVENT_MESSAGE && items.string_ref) {
  		if (mode == GET_LAT) {
@@ -10867,7 +11260,7 @@ index 6e87b701..15686789 100644
  			scroll->display_string("\n");
  			scroll->display_string("  longitude=");
  			scroll->set_input_mode(true);
-@@ -1505,18 +1652,7 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
+@@ -1505,18 +1656,7 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
  				return false;
  			}
  
@@ -10887,7 +11280,7 @@ index 6e87b701..15686789 100644
  		}
  
  	}
-@@ -1524,34 +1660,58 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
+@@ -1524,34 +1664,58 @@ bool U6UseCode::use_crystal_ball(Obj *obj, UseCodeEvent ev) {
  	return false;
  }
  
@@ -10968,7 +11361,7 @@ index 6e87b701..15686789 100644
  	return false;
  }
  
-@@ -1573,21 +1733,52 @@ bool U6UseCode::use_firedevice_message(Obj *obj, bool lit) {
+@@ -1573,21 +1737,59 @@ bool U6UseCode::use_firedevice_message(Obj *obj, bool lit) {
  /* USE: Eat/drink food object. Hic!
   */
  bool U6UseCode::use_food(Obj *obj, UseCodeEvent ev) {
@@ -11014,7 +11407,14 @@ index 6e87b701..15686789 100644
  
 +void U6UseCode::eat_food(Obj *obj, Actor *actor) {
 +	bool drink = (obj->obj_n == OBJ_U6_WINE || obj->obj_n == OBJ_U6_MEAD || obj->obj_n == OBJ_U6_ALE);
-+	tel_obj_event(drink ? "bevanda" : "cibo", obj, actor).num("q", obj->quality).emit();
++	{
++		TelemetryEvent ev_food = tel_obj_event(drink ? "bevanda" : "cibo", obj, actor);
++		ev_food.num("q", obj->quality);
++		Actor *owner = obj->get_actor_holding_obj(); // onda 2: food from the pack of another
++		if (owner && owner != actor)
++			ev_food.num("da", owner->get_actor_num());
++		ev_food.emit();
++	}
 +	if (actor == player->get_actor()) {
 +		if (obj->obj_n == OBJ_U6_WINE || obj->obj_n == OBJ_U6_MEAD
 +		        || obj->obj_n == OBJ_U6_ALE) {
@@ -11030,7 +11430,7 @@ index 6e87b701..15686789 100644
  
  /* USE: Use potion. If actor2 is passed, give them the potion, else select
   * actor2. */
-@@ -1603,13 +1794,21 @@ bool U6UseCode::use_potion(Obj *obj, UseCodeEvent ev) {
+@@ -1603,13 +1805,21 @@ bool U6UseCode::use_potion(Obj *obj, UseCodeEvent ev) {
  			return true;
  		} else { // use potion
  			sint8 party_num = party->get_member_num(items.actor2_ref);
@@ -11054,7 +11454,7 @@ index 6e87b701..15686789 100644
  				switch (obj->frame_n) {
  				case USE_U6_POTION_RED:
  					((U6Actor *)items.actor2_ref)->set_poisoned(false);
-@@ -1710,6 +1909,7 @@ bool U6UseCode::use_key(Obj *obj, UseCodeEvent ev) {
+@@ -1710,6 +1920,7 @@ bool U6UseCode::use_key(Obj *obj, UseCodeEvent ev) {
  			if (obj->obj_n == OBJ_U6_LOCK_PICK && lock_pick_dex_check() == true) {
  				Game::get_game()->get_sound_manager()->playSfx(NUVIE_SFX_FAILURE);
  				scroll->display_string("\nKey broke.\n");
@@ -11062,7 +11462,7 @@ index 6e87b701..15686789 100644
  				if (obj->qty > 1) {
  					obj->qty -= 1;
  				} else {
-@@ -1729,9 +1929,13 @@ bool U6UseCode::use_key(Obj *obj, UseCodeEvent ev) {
+@@ -1729,9 +1940,13 @@ bool U6UseCode::use_key(Obj *obj, UseCodeEvent ev) {
  				if (is_locked(door_obj)) {
  					unlock(door_obj);
  					scroll->display_string("\nunlocked!\n");
@@ -11076,7 +11476,7 @@ index 6e87b701..15686789 100644
  				}
  			} else if (is_door(door_obj) && door_obj->frame_n <= 3
  			           && ((obj->obj_n == OBJ_U6_KEY && door_obj->quality != 0 && door_obj->quality == obj->quality)
-@@ -1787,6 +1991,7 @@ bool U6UseCode::use_boat(Obj *obj, UseCodeEvent ev) {
+@@ -1787,6 +2002,7 @@ bool U6UseCode::use_boat(Obj *obj, UseCodeEvent ev) {
  			Obj *objP = ship_actor->make_obj();
  			objP->qty = ship_actor->get_hp(); // Hull Strength
  
@@ -11084,7 +11484,7 @@ index 6e87b701..15686789 100644
  			party->exit_vehicle(lx, ly, lz);
  
  			obj_manager->add_obj(objP);
-@@ -1840,6 +2045,7 @@ bool U6UseCode::use_boat(Obj *obj, UseCodeEvent ev) {
+@@ -1840,6 +2056,7 @@ bool U6UseCode::use_boat(Obj *obj, UseCodeEvent ev) {
  	}
  
  // use it (replace ship with vehicle actor)
@@ -11092,7 +11492,7 @@ index 6e87b701..15686789 100644
  	ship_actor->init_from_obj(obj, ACTOR_CHANGE_BASE_OBJ_N);
  	if (obj->obj_n == OBJ_U6_SHIP)
  		ship_actor->set_hp(obj->qty); // Hull Strength
-@@ -1975,6 +2181,7 @@ bool U6UseCode::use_balloon_plans(Obj *obj, UseCodeEvent ev) {
+@@ -1975,6 +2192,7 @@ bool U6UseCode::use_balloon_plans(Obj *obj, UseCodeEvent ev) {
  		if (balloon && obj_manager->add_obj(balloon)) {
  			balloon->set_ok_to_take(true);
  			scroll->display_string("Done!\n");
@@ -11100,7 +11500,7 @@ index 6e87b701..15686789 100644
  		}
  	}
  
-@@ -2047,6 +2254,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
+@@ -2047,6 +2265,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
  		obj->obj_n = OBJ_U6_INFLATED_BALLOON;
  		obj->frame_n = 3;
  		scroll->display_string("\nDone!\n");
@@ -11108,7 +11508,7 @@ index 6e87b701..15686789 100644
  		return true;
  	}
  
-@@ -2059,6 +2267,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
+@@ -2059,6 +2278,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
  		if (use_boat_find_land(&lx, &ly, &lz)) { //we must be next to land to disembark
  			Obj *objP;
  
@@ -11116,7 +11516,7 @@ index 6e87b701..15686789 100644
  			party->show();
  			balloon_actor->hide();
  			balloon_actor->set_worktype(0);
-@@ -2097,6 +2306,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
+@@ -2097,6 +2317,7 @@ bool U6UseCode::use_balloon(Obj *obj, UseCodeEvent ev) {
  	}
  
  // use it (replace ship with vehicle actor)
@@ -11124,7 +11524,7 @@ index 6e87b701..15686789 100644
  	balloon_actor->init_from_obj(obj, ACTOR_CHANGE_BASE_OBJ_N);
  	balloon_actor->show(); // Swift!
  	obj_manager->remove_obj_from_map(obj);
-@@ -2157,6 +2367,7 @@ bool U6UseCode::fill_bucket(uint16 filled_bucket_obj_n) {
+@@ -2157,6 +2378,7 @@ bool U6UseCode::fill_bucket(uint16 filled_bucket_obj_n) {
  	player_actor->inventory_add_object(bucket);
  
  	scroll->display_string("\nDone\n");
@@ -11132,7 +11532,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -2185,6 +2396,7 @@ bool U6UseCode::use_churn(Obj *obj, UseCodeEvent ev) {
+@@ -2185,6 +2407,7 @@ bool U6UseCode::use_churn(Obj *obj, UseCodeEvent ev) {
  
  	butter->obj_n = OBJ_U6_BUTTER;
  	player_actor->inventory_add_object(butter);
@@ -11140,7 +11540,7 @@ index 6e87b701..15686789 100644
  	player_actor->inventory_add_object(bucket);
  	if (!game->is_new_style())
  		view_manager->set_inventory_mode();
-@@ -2218,6 +2430,7 @@ bool U6UseCode::use_beehive(Obj *obj, UseCodeEvent ev) {
+@@ -2218,6 +2441,7 @@ bool U6UseCode::use_beehive(Obj *obj, UseCodeEvent ev) {
  	player_actor->inventory_remove_obj(honey_jar);
  
  	honey_jar->obj_n = OBJ_U6_JAR_OF_HONEY; //fill the empty jar with honey.
@@ -11148,7 +11548,7 @@ index 6e87b701..15686789 100644
  
  	player_actor->inventory_add_object(honey_jar);   // add the filled jar back to the player's inventory
  	if (!game->is_new_style())
-@@ -2247,9 +2460,11 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
+@@ -2247,9 +2471,11 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
  	player_actor = items.actor_ref;
  	if (player_actor->get_actor_num() == U6_SHERRY_ACTOR_NUM) {
  		scroll->display_string("Sherry says: \"Eeek!!! I'm afraid of horses!\"\n");
@@ -11160,7 +11560,7 @@ index 6e87b701..15686789 100644
  		return true;
  	} else if (obj->obj_n == OBJ_U6_HORSE && player_actor->obj_n == OBJ_U6_HORSE_WITH_RIDER) {
  		scroll->display_string("You're already on a horse!\n");
-@@ -2272,6 +2487,7 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
+@@ -2272,6 +2498,7 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
  		actor_obj->frame_n = actor->old_frame_n;
  
  		actor->init_from_obj(actor_obj);
@@ -11168,7 +11568,7 @@ index 6e87b701..15686789 100644
  
  		// create a temporary horse on the map.
  		actor_manager->create_temp_actor(OBJ_U6_HORSE, NO_OBJ_STATUS, obj->x, obj->y, obj->z, ACTOR_ALIGNMENT_DEFAULT, WORKTYPE_U6_ANIMAL_WANDER);
-@@ -2286,6 +2502,7 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
+@@ -2286,6 +2513,7 @@ bool U6UseCode::use_horse(Obj *obj, UseCodeEvent ev) {
  
  		player_actor->move(actor_obj->x, actor_obj->y, actor_obj->z); //this will center the map window
  		player_actor->init_from_obj(actor_obj);
@@ -11176,7 +11576,7 @@ index 6e87b701..15686789 100644
  
  		delete_obj(actor_obj);
  	}
-@@ -2308,6 +2525,7 @@ bool U6UseCode::use_fan(Obj *obj, UseCodeEvent ev) {
+@@ -2308,6 +2536,7 @@ bool U6UseCode::use_fan(Obj *obj, UseCodeEvent ev) {
  
  	//cycle through the wind directions.
  	weather->set_wind_dir(next_wind_dir_tbl[wind_dir]);
@@ -11184,7 +11584,7 @@ index 6e87b701..15686789 100644
  
  	return true;
  }
-@@ -2316,8 +2534,7 @@ bool U6UseCode::use_fan(Obj *obj, UseCodeEvent ev) {
+@@ -2316,8 +2545,7 @@ bool U6UseCode::use_fan(Obj *obj, UseCodeEvent ev) {
   */
  bool U6UseCode::use_sextant(Obj *obj, UseCodeEvent ev) {
  	MapCoord location;
@@ -11194,7 +11594,7 @@ index 6e87b701..15686789 100644
  	uint16 x, y;
  
  	if (ev != USE_EVENT_USE)
-@@ -2329,24 +2546,26 @@ bool U6UseCode::use_sextant(Obj *obj, UseCodeEvent ev) {
+@@ -2329,24 +2557,26 @@ bool U6UseCode::use_sextant(Obj *obj, UseCodeEvent ev) {
  	if (location.z == 0 || location.z == 5) {
  		x = location.x / (location.z ? 2 : 8);
  		if (x > 38) {
@@ -11227,7 +11627,7 @@ index 6e87b701..15686789 100644
  	} else
  		scroll->display_string("\nNot usable\n");
  
-@@ -2416,6 +2635,8 @@ bool U6UseCode::look_sign(Obj *obj, UseCodeEvent ev) {
+@@ -2416,6 +2646,8 @@ bool U6UseCode::look_sign(Obj *obj, UseCodeEvent ev) {
  			if (obj->quality == 0)
  				book_num = 126;
  			if ((data = book->get_book_data(book_num))) {
@@ -11236,7 +11636,7 @@ index 6e87b701..15686789 100644
  				/*
  				             // FIX Any alternate-font text is in < >, Runic is capitalized,
  				             // Gargish is lower-case. Translations follow untranslated text and
-@@ -2476,16 +2697,53 @@ bool U6UseCode::look_sign(Obj *obj, UseCodeEvent ev) {
+@@ -2476,16 +2708,53 @@ bool U6UseCode::look_sign(Obj *obj, UseCodeEvent ev) {
  bool U6UseCode::look_clock(Obj *obj, UseCodeEvent ev) {
  	GameClock *clock = game->get_clock();
  	if (obj->obj_n == OBJ_U6_SUNDIAL
@@ -11291,7 +11691,7 @@ index 6e87b701..15686789 100644
  
  /* test (need to determine use of true/false return)
   */
-@@ -2497,6 +2755,7 @@ bool U6UseCode::look_mirror(Obj *obj, UseCodeEvent ev) {
+@@ -2497,6 +2766,7 @@ bool U6UseCode::look_mirror(Obj *obj, UseCodeEvent ev) {
  		items.actor_ref->get_location(&x, &y, &z);
  		if (x == obj->x && y > obj->y && y <= (obj->y + 2)) {
  			scroll->display_string("\nYou can see yourself!");
@@ -11299,7 +11699,7 @@ index 6e87b701..15686789 100644
  			game->get_event()->display_portrait(items.actor_ref);
  		}
  		scroll->display_string("\n");
-@@ -2613,33 +2872,48 @@ bool U6UseCode::enter_moongate(Obj *obj, UseCodeEvent ev) {
+@@ -2613,33 +2883,48 @@ bool U6UseCode::enter_moongate(Obj *obj, UseCodeEvent ev) {
  			}
  			exitPos = MapCoord(x, y, z);
  		} else if (obj->obj_n == OBJ_U6_MOONGATE) {
@@ -11366,7 +11766,7 @@ index 6e87b701..15686789 100644
  		party->walk(obj, &exitPos);
  		return true;
  	} else if (ev == USE_EVENT_PASS && party->get_autowalk()) // party can use now
-@@ -2654,6 +2928,7 @@ bool U6UseCode::enter_moongate(Obj *obj, UseCodeEvent ev) {
+@@ -2654,6 +2939,7 @@ bool U6UseCode::enter_moongate(Obj *obj, UseCodeEvent ev) {
   */
  bool U6UseCode::use_powder_keg(Obj *obj, UseCodeEvent ev) {
  	if (ev == USE_EVENT_USE) {
@@ -11374,7 +11774,7 @@ index 6e87b701..15686789 100644
  		game->get_script()->call_use_keg(obj);
  	}
  	return true;
-@@ -2669,6 +2944,7 @@ bool U6UseCode::use_cannon(Obj *obj, UseCodeEvent ev) {
+@@ -2669,6 +2955,7 @@ bool U6UseCode::use_cannon(Obj *obj, UseCodeEvent ev) {
  
  	if (ev == USE_EVENT_USE) {
  		scroll->display_string("\nFire!\n");
@@ -11382,7 +11782,7 @@ index 6e87b701..15686789 100644
  // FIXME: new UseCodeEffect(obj, cannonballtile, dir) // sets WAIT mode
  		new CannonballEffect(obj); // sets WAIT mode
  		// Note: waits for effect to complete and sends MESG_EFFECT_COMPLETE
-@@ -2904,6 +3180,7 @@ bool U6UseCode::use_peer_gem(Obj *obj, UseCodeEvent ev) {
+@@ -2904,6 +3191,7 @@ bool U6UseCode::use_peer_gem(Obj *obj, UseCodeEvent ev) {
  	uint16 x, y;
  	uint8 z;
  	player->get_location(&x, &y, &z);
@@ -11391,10 +11791,25 @@ index 6e87b701..15686789 100644
  	new PeerEffect(x - (x % 8) - 18, y - (y % 8) - 18, z, obj); // wrap to chunk boundary,
  	// and center in 11x11 MapWindow
 diff --git a/engines/ultima/nuvie/usecode/u6_usecode.h b/engines/ultima/nuvie/usecode/u6_usecode.h
-index d2b91cca..794c605c 100644
+index d2b91cca..70a20c7f 100644
 --- a/engines/ultima/nuvie/usecode/u6_usecode.h
 +++ b/engines/ultima/nuvie/usecode/u6_usecode.h
-@@ -153,6 +153,7 @@ public:
+@@ -41,6 +41,14 @@ class U6UseCode;
+ class CallBack;
+ class Configuration;
+ class MsgScroll;
++class GameClock;
++
++/* Fan addition: the moonstone (0-7, Honesty to Humility) a blue moongate leads to at this moment, by
++ * the rule of the original DOS game (enter_moongate, look_clock with the comfort "ora_lune", the map of
++ * Britannia with the comfort "mappa_mondo"), and the English name of its virtue, for translate_ctxt
++ * "moonstone" (or nullptr out of range). */
++uint8 moongate_stone_now(GameClock *clock);
++const char *moonstone_virtue_name(uint8 stone);
+ 
+ // U6ObjectType properties
+ #define OBJTYPE_NONE      0x0000
+@@ -153,6 +161,7 @@ public:
  	bool use_switch(Obj *obj, UseCodeEvent ev);
  	bool use_crank(Obj *obj, UseCodeEvent ev);
  	bool use_food(Obj *obj, UseCodeEvent ev);
@@ -11402,7 +11817,7 @@ index d2b91cca..794c605c 100644
  	bool use_firedevice(Obj *obj, UseCodeEvent ev);
  	bool use_fan(Obj *obj, UseCodeEvent ev);
  	bool use_sextant(Obj *obj, UseCodeEvent ev);
-@@ -179,11 +180,15 @@ public:
+@@ -179,11 +188,15 @@ public:
  	bool use_fountain(Obj *obj, UseCodeEvent ev);
  	bool use_rubber_ducky(Obj *obj, UseCodeEvent ev);
  	bool use_crystal_ball(Obj *obj, UseCodeEvent ev);
@@ -11419,18 +11834,19 @@ index d2b91cca..794c605c 100644
  	bool enter_dungeon(Obj *obj, UseCodeEvent ev);
  	bool enter_moongate(Obj *obj, UseCodeEvent ev);
 diff --git a/engines/ultima/nuvie/views/actor_view.cpp b/engines/ultima/nuvie/views/actor_view.cpp
-index de37680c..660c9028 100644
+index de37680c..82400dbe 100644
 --- a/engines/ultima/nuvie/views/actor_view.cpp
 +++ b/engines/ultima/nuvie/views/actor_view.cpp
-@@ -31,6 +31,7 @@
+@@ -31,6 +31,8 @@
  #include "ultima/nuvie/core/player.h"
  #include "ultima/nuvie/core/events.h"
  #include "ultima/nuvie/keybinding/keys.h"
 +#include "ultima/nuvie/misc/translation.h"
++#include "ultima/nuvie/gui/widgets/karma_bar.h"
  
  namespace Ultima {
  namespace Nuvie {
-@@ -210,11 +211,11 @@ void ActorView::display_actor_stats() {
+@@ -210,11 +212,11 @@ void ActorView::display_actor_stats() {
  	hp_text_color = actor->get_hp_text_color();
  
  	Common::sprintf_s(buf, "%d", Game::get_game()->get_script()->call_actor_str_adj(actor)); //actor->get_strength());
@@ -11444,7 +11860,7 @@ index de37680c..660c9028 100644
  	font->drawString(screen, buf, area.left + 5 * 16 + x_off + str_len, area.top + y_off + 16 + 8, actor->get_dex_text_color(), 0);
  
  	Common::sprintf_s(buf, "INT:%d", Game::get_game()->get_script()->call_actor_int_adj(actor));
-@@ -237,17 +238,17 @@ void ActorView::display_actor_stats() {
+@@ -237,17 +239,17 @@ void ActorView::display_actor_stats() {
  		return;
  	}
  
@@ -11465,6 +11881,26 @@ index de37680c..660c9028 100644
  	Common::sprintf_s(buf, "%d/%d", actor->get_level(), actor->get_exp());
  	font->drawString(screen, buf, area.left + 5 * 16, area.top + 16 + 9 * 8);
  
+@@ -271,8 +273,18 @@ GUI_status ActorView::MouseWheel(sint32 x, sint32 y) {
+ 	return GUI_YUM;
+ }
+ 
++/* Fan addition (onda 2): a click on the Avatar's portrait tells the tier of the karma bar (comfort
++ * "barra_karma", KarmaBar::tell_tier): the view has no room for it, one line of seven letters at most. */
+ GUI_status ActorView::MouseDown(int x, int y, Shared::MouseButton button) {
+-	return GUI_PASS;
++	if (button != Shared::BUTTON_LEFT || MD || !portrait || Game::get_game()->get_game_type() != NUVIE_GAME_U6)
++		return GUI_PASS;
++	Actor *actor = in_party ? party->get_actor(cur_party_member) : Game::get_game()->get_player()->get_actor();
++	if (!actor || actor->get_actor_num() != 1) // the karma is the Avatar's
++		return GUI_PASS;
++	if (x < area.left || x >= area.left + portrait->get_portrait_width() || y < area.top + 8
++	        || y >= area.top + 8 + portrait->get_portrait_height())
++		return GUI_PASS;
++	return KarmaBar::tell_tier() ? GUI_YUM : GUI_PASS;
+ }
+ 
+ /* Move the cursor around and use command icons.
 diff --git a/engines/ultima/nuvie/views/container_view_gump.cpp b/engines/ultima/nuvie/views/container_view_gump.cpp
 index 5049a705..0f7a0ef8 100644
 --- a/engines/ultima/nuvie/views/container_view_gump.cpp
@@ -11669,7 +12105,7 @@ index 2ceabacf..e86408de 100644
  
  } // End of namespace Nuvie
 diff --git a/engines/ultima/nuvie/views/spell_view.cpp b/engines/ultima/nuvie/views/spell_view.cpp
-index 95afc903..6f1fdb27 100644
+index 95afc903..60496726 100644
 --- a/engines/ultima/nuvie/views/spell_view.cpp
 +++ b/engines/ultima/nuvie/views/spell_view.cpp
 @@ -41,6 +41,8 @@
@@ -11723,6 +12159,109 @@ index 95afc903..6f1fdb27 100644
  	font->drawString(screen, Common::String::format("%d", get_available_spell_count(spell)).c_str(), area.left + NEWMAGIC_BMP_W - 24, area.top + (line_num * 8));
  
  	if (spell->num == selected_spell)
+@@ -332,6 +349,41 @@ void SpellView::add_command_icons(Screen *tmp_screen, void *view_manager) {
+ 	this->AddWidget(right_button);
+ }
+ 
++/* Fan addition (onda 2), comfort "reagenti_mancanti" (misc/comforts.h): a spell chosen in the book to be
++ * cast whose count is 0 because a reagent is missing says at once which ones (Magic::refuse_in_book), and
++ * the book stays open: the turn is not spent, and another spell can be chosen. The count of the book is the
++ * one cast() uses: the caster's reagents, and with "reagenti_compagnia" those of the companions next to
++ * him. Only for the reagents: a level or magic points too low go on to cast(), which says so as before.
++ * Off (also in the purist mode) the click casts and cast() says "No Reagents.", as Nuvie. */
++bool SpellView::refuse_missing_reagents() {
++	Game *game = Game::get_game();
++	Events *event = game->get_event();
++	Magic *magic = game->get_magic();
++	// casting from the book: the keys go to Magic meanwhile (KEYINPUT_MODE, Events::key_redirect)
++	if (event_mode || !caster || !magic || !comfort_enabled(kComfortMissingReagents) || game->has_unlimited_casting()
++	        || event->is_looking_at_spellbook() || !magic->choosing_in_book())
++		return false;
++	sint16 index = get_selected_spell();
++	if (index < 0 || index > 255)
++		return false;
++	Spell *spell = magic->get_spell((uint8)index);
++	if (!spell || spell->reagents == 0)
++		return false;
++	uint8 spell_level = MIN(8, (index / 16) + 1); // the checks cast() makes before the reagents
++	if (caster->get_level() < spell_level || caster->get_magic() < spell_level)
++		return false;
++	uint8 missing = 0;
++	for (int shift = 0; shift < 8; shift++) {
++		if ((spell->reagents & (1 << shift)) && caster_reagents[shift] == 0)
++			missing |= 1 << shift;
++	}
++	if (!missing)
++		return false;
++	magic->refuse_in_book(caster, (uint8)index, missing);
++	update_display = true;
++	return true;
++}
++
+ void SpellView::event_mode_select_spell() {
+ 	sint16 spellNum = get_selected_spell();
+ 	Game::get_game()->get_event()->select_spell_num(spellNum);
+@@ -372,6 +424,8 @@ GUI_status SpellView::KeyDown(const Common::KeyState &key) {
+ 			event_mode_select_spell();
+ 			return GUI_YUM;
+ 		}
++		if (refuse_missing_reagents())
++			return GUI_YUM;
+ 
+ 		return GUI_PASS;
+ 	case CANCEL_ACTION_KEY:
+@@ -437,6 +491,8 @@ GUI_status SpellView::MouseDown(int x, int y, Shared::MouseButton button) {
+ 			return GUI_YUM;
+ 		}
+ 
++		if (refuse_missing_reagents())
++			return GUI_YUM;
+ 		event->target_spell();
+ 		if (event->get_mode() == INPUT_MODE) {
+ 			y += area.top;
+@@ -467,7 +523,7 @@ GUI_status SpellView::MouseDown(int x, int y, Shared::MouseButton button) {
+ 			show_spell_description();
+ 		else if (event_mode)
+ 			event_mode_select_spell();
+-		else
++		else if (!refuse_missing_reagents())
+ 			Game::get_game()->get_event()->target_spell();
+ 	}
+ 
+diff --git a/engines/ultima/nuvie/views/spell_view.h b/engines/ultima/nuvie/views/spell_view.h
+index 96379b0e..b2bd75e3 100644
+--- a/engines/ultima/nuvie/views/spell_view.h
++++ b/engines/ultima/nuvie/views/spell_view.h
+@@ -59,6 +59,7 @@ protected:
+ public:
+ 	SpellView(const Configuration *cfg);
+ 	~SpellView() override;
++	bool refuse_missing_reagents(); // comfort "reagenti_mancanti" (onda 2): true if the book said what is missing
+ 
+ 	virtual bool init(Screen *tmp_screen, void *view_manager, uint16 x, uint16 y, Font *f, Party *p, TileManager *tm, ObjManager *om);
+ 
+diff --git a/engines/ultima/nuvie/views/spell_view_gump.cpp b/engines/ultima/nuvie/views/spell_view_gump.cpp
+index f4ecd91c..e2bf459a 100644
+--- a/engines/ultima/nuvie/views/spell_view_gump.cpp
++++ b/engines/ultima/nuvie/views/spell_view_gump.cpp
+@@ -314,6 +314,8 @@ GUI_status SpellViewGump::MouseDown(int x, int y, Shared::MouseButton button) {
+ 			close_spellbook();
+ 			return GUI_YUM;
+ 		}
++		if (!event_mode && refuse_missing_reagents()) // comfort "reagenti_mancanti" (onda 2): the book stays open
++			return GUI_YUM;
+ 		if (!event_mode)
+ 			event->target_spell(); //Simulate a global key down event.
+ 		if (event->get_mode() == INPUT_MODE)
+@@ -338,7 +340,7 @@ GUI_status SpellViewGump::MouseUp(int x, int y, Shared::MouseButton button) {
+ 			show_spell_description();
+ 		else if (event_mode) {
+ 			event_mode_select_spell();
+-		} else {
++		} else if (!refuse_missing_reagents()) { // comfort "reagenti_mancanti" (onda 2)
+ 			//Simulate a global key down event.
+ 			Game::get_game()->get_event()->target_spell();
+ 		}
 diff --git a/engines/ultima/nuvie/views/view_manager.cpp b/engines/ultima/nuvie/views/view_manager.cpp
 index 9bccdf3d..202e08b4 100644
 --- a/engines/ultima/nuvie/views/view_manager.cpp

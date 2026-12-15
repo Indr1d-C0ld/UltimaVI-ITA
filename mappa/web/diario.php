@@ -7,6 +7,9 @@
 // aperta con l'indizio al livello di spoiler, da dati/indizi.json, e in cima cio' che si puo' fare adesso secondo lo
 // stato dal vivo); nella cronaca le righe 'resoconto' sono carte con il resoconto della sessione e i bollettini delle
 // battaglie (api.php?azione=resoconto). Sul telefono la colonna di destra si scioglie e «Cosa fare adesso» va in cima.
+// Onda 2 (audit del 15/12/2026, assets/diario_extra.js): in cima la voce di taverna di oggi, i traguardi quasi fatti e
+// le missioni ferme (api.php?azione=diario_extra); la cronaca in capitoli (per sessione, per giorno di Britannia o senza);
+// nelle missioni i passi chiusi da un'altra strada, barrati col loro ricordo.
 require __DIR__ . '/inc/comune.php';
 testata('diario');
 ?>
@@ -20,6 +23,22 @@ testata('diario');
     <!-- onda 1, D9: senza nessuna partita, al posto degli otto zeri il cartiglio «Il primo viaggio» (U6.primoViaggio) -->
     <section id="primo-viaggio" class="primo-viaggio cartiglio" aria-labelledby="titolo-primo-viaggio" hidden></section>
     <dl id="statistiche" class="statistiche vellum"></dl>
+
+    <!-- onda 2: lo scrive diario_extra.js; resta nascosto finche' non c'e' niente da dire -->
+    <section id="in-cima" class="in-cima" aria-label="Le notizie del giorno" hidden>
+      <article class="cartiglio riquadro-cima voce-taverna" aria-labelledby="t-voce">
+        <h2 id="t-voce"><?= tessera_html(402) ?> Voce di taverna</h2>
+        <div id="voce-taverna"></div>
+      </article>
+      <article class="cartiglio riquadro-cima quasi-fatti" aria-labelledby="t-quasi">
+        <h2 id="t-quasi"><?= tessera_html(527) ?> Quasi fatti</h2>
+        <div id="quasi-fatti"></div>
+      </article>
+      <article class="cartiglio riquadro-cima missioni-ferme" aria-labelledby="t-ferme">
+        <h2 id="t-ferme"><?= tessera_html(691) ?> Missioni ferme</h2>
+        <div id="missioni-ferme"></div>
+      </article>
+    </section>
 
     <details id="pannello-partite" class="scheda pannello-partite">
       <summary><span class="pulsante" data-famiglia="grigio"><?= tessera_html(409) ?></span><span class="titolo-pannello">Partite</span>
@@ -37,6 +56,8 @@ testata('diario');
       <section class="sezione-cronaca" aria-labelledby="t-cronaca">
         <h2 id="t-cronaca">Cronaca</h2>
         <div id="filtro-eventi" class="filtri" role="group" aria-label="Tipi di evento da mostrare"></div>
+        <!-- onda 2: come dividere la cronaca in capitoli (diario_extra.js) -->
+        <p id="scelta-capitoli" class="scelta-capitoli nota-grigia" role="group" aria-label="Capitoli della cronaca"></p>
         <!-- la finestra dei messaggi del gioco: pergamena e inchiostro 48. In alto, accanto agli eventi piu' recenti,
              il prompt ">" con l'ankh che gira, che e' la ricerca: si scrive dopo il ">" e l'ankh segue il testo -->
         <div class="rotolo finestra-messaggi">
@@ -89,4 +110,4 @@ testata('diario');
   </form>
 </dialog>
 <div id="avvisi" class="avvisi" aria-live="polite"></div>
-<?php piede(['assets/diario.js']);
+<?php piede(['assets/diario_extra.js', 'assets/diario.js']);

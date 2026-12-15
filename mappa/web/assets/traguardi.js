@@ -53,7 +53,8 @@
 
   // tutti: i traguardi attivi del catalogo; perId: id -> traguardo. sbloccati: quelli della partita (piu' le spunte a
   // mano); carriera: quelli validi per tutte le partite (le righe con partita 0 della cronaca)
-  var tutti = [], perId = {}, sbloccati = {}, carriera = {}, filtroStato = '', filtroCat = '',
+  // cercato: il testo del campo «Cerca» (onda 2), gia' normalizzato
+  var tutti = [], perId = {}, sbloccati = {}, carriera = {}, filtroStato = '', filtroCat = '', cercato = '',
     primoGiro = true, partita = 0;
   // categoria della pagina di ogni traguardo (id -> chiave), calcolata una volta col catalogo; daNuovi: i traguardi di
   // traguardi_nuovi.json, che la categoria della pagina ce l'hanno gia'
@@ -363,14 +364,15 @@
     // sul telefono i filtri sono solo tessere: il nome della scelta si legge qui sotto
     el('categoria-scelta').textContent = scelta.nome + ' · ' + qScelta[0] + ' su ' + qScelta[1];
 
-    // la griglia: le carte della scelta, meno quelle che il livello di spoiler tiene fuori (contate a parte)
+    // la griglia: le carte della scelta, meno quelle che il livello di spoiler tiene fuori (contate a parte). Con la
+    // ricerca (onda 2) le carte celate non si contano: di loro non si sa se risponderebbero
     var celati = { segreto: 0, anticipa: 0 };
     var lista = tutti.filter(function (t) {
       var s = !!sblocco(t);
       if (!((!filtroStato || (filtroStato === 'si') === s) && (!filtroCat || catDi[t.id] === filtroCat))) return false;
       var perche = celata(t, livello);
-      if (perche) celati[perche]++;
-      return !perche;
+      if (perche && !cercato) celati[perche]++;
+      return !perche && (!cercato || testoVisibile(t, livello).indexOf(cercato) >= 0);
     }).sort(function (a, b) {
       var sa = sblocco(a), sb = sblocco(b);
       if (!!sa !== !!sb) return sa ? -1 : 1;
@@ -414,13 +416,54 @@
         '<p class="etichette"><span class="categoria-traguardo">' + U6.tesseraHtml(c.tessera, 0.5) +
           '<span class="nome-categoria">' + esc(c.breve || c.nome) + '</span></span>' + bolli(t, s, nascosto) + '</p></div>' +
         '</article>';
-    }).join('') || '<p class="vuoto">' + (celati.segreto + celati.anticipa ? 'Nessun traguardo da mostrare con questi filtri e questo livello di spoiler.' :
+    }).join('') || '<p class="vuoto">' + (cercato ? 'Nessun traguardo risponde a «' + esc(el('cerca-traguardi').value.trim()) + '» con questi filtri.' :
+      celati.segreto + celati.anticipa ? 'Nessun traguardo da mostrare con questi filtri e questo livello di spoiler.' :
       'Nessun traguardo con questi filtri: cambiate categoria o stato.') + '</p>');
+    var conta = cercato ? (lista.length === 1 ? 'Un traguardo risponde' : lista.length + ' traguardi rispondono') + ' alla ricerca.' : '';
+    if (el('conta-ricerca').textContent !== conta) el('conta-ricerca').textContent = conta;
+    quasiFatti(livello);
     // quanti ne tiene fuori il livello di spoiler
     var nota = el('celati');
     nota.hidden = !(celati.segreto + celati.anticipa);
     nota.textContent = nota.hidden ? '' : testoCelati(celati.segreto, celati.anticipa, livello);
     scriviSpoiler(livello);
+  }
+
+  // --- onda 2: la ricerca e «Quasi fatti» ----------------------------------------------------------------------
+  // Il testo in cui si cerca e' quello che la carta mostra: niente del titolo di un segreto coperto, niente della
+  // descrizione velata dal livello di spoiler (cercando non si scopre cio' che la carta tiene coperto). Il nome della
+  // categoria vale anche lui («magia», «virtù»)
+  function testoVisibile(t, livello) {
+    var s = sblocco(t), nascosto = t.segreto && !s && livello < 2, velata = !s && !nascosto && livello < 2 && spoilerDi(t) > 0;
+    var c = infoCategoria(catDi[t.id]);
+    return U6.normalizza((nascosto ? 'segreto' : t.titolo || '') + ' ' + (nascosto || velata ? '' : t.descrizione || '') + ' ' + c.nome);
+  }
+  // «Quasi fatti» (onda 2, la stessa regola del Diario): i traguardi da sbloccare con la barra «n/soglia» piu' avanti,
+  // fra quelli che la griglia mostra a questo livello di spoiler (niente segreti coperti, niente carte celate): almeno
+  // un passo fatto e non ancora la soglia, dal piu' vicino in proporzione (a pari merito la soglia piu' piccola, poi il
+  // titolo: come api_diario.php per il Diario). Dei sotterranei conta la carta del fondo. I primi QUASI; un clic porta
+  // alla carta nella griglia
+  var QUASI = 5;
+  function candidatiQuasi(livello) {
+    return tutti.map(function (t) {
+      if (sblocco(t) || celata(t, livello) || (t.segreto && livello < 2)) return null;
+      var c = t.condizione || {};
+      if (c.tipo === 'profondita' && (!fondoDi[c.ingresso] || fondoDi[c.ingresso].t !== t)) return null;
+      var q = progresso(t);
+      return q && q.n > 0 && q.n < q.max ? { t: t, q: q } : null;
+    }).filter(Boolean).sort(function (a, b) {
+      return (b.q.n / b.q.max - a.q.n / a.q.max) || (a.q.max - b.q.max) || String(a.t.titolo).localeCompare(String(b.t.titolo));
+    }).slice(0, QUASI);
+  }
+  function quasiFatti(livello) {
+    var voci = candidatiQuasi(livello), box = el('quasi-fatti');
+    box.hidden = !voci.length;
+    riscrivi('lista-quasi', voci.map(function (v) {
+      var detto = leggiMisura(v.t, v.q), c = infoCategoria(catDi[v.t.id]);
+      return '<li><a href="#t=' + encodeURIComponent(v.t.id) + '" data-id="' + esc(v.t.id) + '" class="voce-quasi">' +
+        U6.tesseraHtml(c.tessera, 0.5) + '<span class="titolo-quasi">' + esc(v.t.titolo) + '</span></a>' +
+        barra(v.q.n, v.q.max, v.t.titolo, true, false, detto[1]) + '<span class="numero">' + numeroBarra(detto[0]) + '</span></li>';
+    }).join(''));
   }
 
   // le barre "n/soglia" seguono statistiche e avanzamento a ogni giro, senza ridisegnare (il fuoco resta dov'e'); se
@@ -532,7 +575,7 @@
       // aggiorna aggiornaContatori
       var barre = tutti.filter(function (t) { return progresso(t); }).map(function (t) { return t.id; });
       var f = JSON.stringify([p, nuovi, carr, barre, ai]);
-      if (f !== firma) { firma = f; disegna(); if (daMostrare) mostraChiesto(); } else aggiornaContatori();
+      if (f !== firma) { firma = f; disegna(); if (daMostrare) mostraChiesto(); } else { aggiornaContatori(); quasiFatti(livelloSpoiler()); }
       aggiornaRune();
     });
   }
@@ -557,6 +600,27 @@
     });
   }
 
+  // la ricerca (onda 2): a ogni lettera, un attimo dopo l'ultima; Esc la svuota
+  var attesaCerca = 0;
+  el('cerca-traguardi').addEventListener('input', function () {
+    clearTimeout(attesaCerca);
+    attesaCerca = setTimeout(function () {
+      cercato = U6.normalizza(el('cerca-traguardi').value.trim());
+      scriviHash();
+      if (applicata) disegna();
+    }, 150);
+  });
+  el('cerca-traguardi').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && this.value) { e.preventDefault(); this.value = ''; this.dispatchEvent(new Event('input')); }
+  });
+  // un «Quasi fatto»: la sua carta nella griglia, senza cambiare i filtri se la mostrano gia'
+  el('lista-quasi').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-id]');
+    if (!a) return;
+    e.preventDefault();
+    daMostrare = a.getAttribute('data-id');
+    mostraChiesto();
+  });
   el('filtro-stato').addEventListener('click', function (e) {
     var b = e.target.closest('[data-stato]');
     if (!b) return;
@@ -582,12 +646,16 @@
     filtroStato = st === 'si' || st === 'no' ? st : '';
     filtroCat = cat && /^[a-z0-9_]+$/.test(cat) ? cat : '';
     daMostrare = t && /^[A-Za-z0-9_.:-]+$/.test(t) ? t : null;
+    var q = (h.get('q') || '').slice(0, 80);
+    if (el('cerca-traguardi').value !== q) el('cerca-traguardi').value = q;
+    cercato = U6.normalizza(q.trim());
     premi('filtro-stato', 'data-stato', filtroStato);
   }
   function scriviHash() {
     var h = new URLSearchParams();
     if (filtroCat) h.set('cat', filtroCat);
     if (filtroStato) h.set('stato', filtroStato);
+    if (el('cerca-traguardi').value.trim()) h.set('q', el('cerca-traguardi').value.trim());
     daMostrare = null;
     var nuovo = h.toString();
     if (nuovo !== location.hash.slice(1)) history.replaceState(history.state, '', nuovo ? '#' + nuovo : location.pathname + location.search);
@@ -597,8 +665,15 @@
   function mostraChiesto() {
     if (!daMostrare || !perId[daMostrare]) return;
     var c = document.getElementById('t-' + daMostrare);
-    if (!c && (filtroCat || filtroStato)) { filtroCat = ''; filtroStato = ''; premi('filtro-stato', 'data-stato', ''); disegna(); c = document.getElementById('t-' + daMostrare); }
-    if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); }
+    if (!c && (filtroCat || filtroStato || cercato)) {
+      filtroCat = ''; filtroStato = ''; cercato = ''; el('cerca-traguardi').value = '';
+      premi('filtro-stato', 'data-stato', ''); disegna(); c = document.getElementById('t-' + daMostrare);
+    }
+    if (c) {
+      el('griglia').querySelectorAll('.traguardo.evidenziato').forEach(function (x) { if (x !== c) x.classList.remove('evidenziato'); });
+      c.classList.add('evidenziato');
+      c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true });
+    }
     else el('celati').textContent = 'Il traguardo chiesto non si mostra con questo livello di spoiler. ' + el('celati').textContent;
     daMostrare = null;
   }

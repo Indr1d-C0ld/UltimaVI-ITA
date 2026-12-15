@@ -117,6 +117,11 @@ if [ "$STATICI" = no ]; then
         prova "interprete (test_u6interp)" python3 tools/test_u6interp.py
         prova "listati (roundtrip)" python3 tools/roundtrip.py
         prova "rilocazione (reloc_test)" python3 tools/reloc_test.py
+        prova "traguardi e ingressi" python3 mappa/strumenti/controlla_traguardi.py
+        prova "botteghe" python3 mappa/strumenti/genera_botteghe.py --controlla
+        prova "biblioteca (dati)" python3 mappa/strumenti/genera_biblioteca.py --controlla
+        prova "biblioteca (prove)" python3 mappa/strumenti/prova_biblioteca.py
+        prova "virtù ed epilogo" python3 mappa/strumenti/controlla_virtu.py
         if [ "$BANCO" = si ] && [ ! -d scummvm-it/engines/ultima/nuvie ]; then
             echo "salto   banco del cronista           vuole i sorgenti di scummvm-it/ (README, «Come si prepara», passo 2)"
             FALLITI+=("banco del cronista (manca scummvm-it/)")

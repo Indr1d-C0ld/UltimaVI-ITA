@@ -11,7 +11,15 @@
     IF 21 VAR d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
     TEXT "She looks up from her books, her eyes shining.*\n\n\"Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!\"*\n\n"
     SETF d3:235 EVAL d3:1 EVAL
+    JUMP L900
     ENDIF
+; Onda 2 dell'audit del 15/12/2026 (lotto R4): bit 2 R45, ha trovato Sin'Vraal (bit 0 di 141) dopo che Mariah ha
+;   letto la profezia (bit 6), una volta sola; R08 ora salta a L900, cosi' ne esce una per conversazione.
+    IF d3:141 0 FLAG d3:235 d3:6 FLAG LAND d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    TEXT "She leans forward eagerly.*\n\n\"Thou didst find Sin'Vraal in the desert! I have thought of little else since I read thee that prophecy.\"*\n\n\"If ever he wishes to visit the Lycaeum, he shall have a chair beside mine, gargoyle or no.\"*\n\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L900:
     TEXT "\"Good $T, $G, can I help thee?\""
 L000:
     TEXT "\n"

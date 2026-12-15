@@ -2582,9 +2582,11 @@ case 'cronaca_sintesi':
         $st->execute([$partita]);
         $risposta['traguardi'] = array_map(fn(array $t): array => ['aiuti' => $t['aiuti'] === null ? null : (int)$t['aiuti']] + $t
             + ['ereditato' => isset($ereditati[$t['traguardo']])], $st->fetchAll(PDO::FETCH_ASSOC));
-        $st = $pdo->prepare('SELECT quest, passo, reale, gioco FROM passi WHERE partita = ?');
+        // onda 2: 'escluso' 1 per un passo chiuso da un'altra strada (escluso_se del catalogo; 0 in una cronaca di prima)
+        $escluso = in_array('escluso', colonne($pdo, 'passi'), true) ? 'escluso' : '0 AS escluso';
+        $st = $pdo->prepare("SELECT quest, passo, reale, gioco, $escluso FROM passi WHERE partita = ?");
         $st->execute([$partita]);
-        $risposta['passi'] = $st->fetchAll(PDO::FETCH_ASSOC);
+        $risposta['passi'] = array_map(fn(array $p): array => ['escluso' => (int)$p['escluso']] + $p, $st->fetchAll(PDO::FETCH_ASSOC));
         $st = $pdo->prepare("SELECT valore FROM memoria WHERE partita = ? AND chiave = 'stat'");
         $st->execute([$partita]);
         $risposta['stat'] = json_decode((string)($st->fetchColumn() ?: '{}'), true) ?: [];
@@ -4213,6 +4215,38 @@ case 'ritratto_attiva':
         rispondi(404, ['errore' => 'azione non ancora disponibile']);
     }
     require $inoltro;
+    rispondi(500, ['errore' => 'azione senza risposta']);
+
+// onda 2 (audit del 15/12/2026): il cammino delle virtu' e l'epilogo «Che ne e' stato di Britannia» (inc/api_epilogo.php)
+case 'epilogo':
+    if (!is_file(__DIR__ . '/inc/api_epilogo.php')) {
+        rispondi(404, ['errore' => 'azione non ancora disponibile']);
+    }
+    require __DIR__ . '/inc/api_epilogo.php';
+    rispondi(500, ['errore' => 'azione senza risposta']);
+
+// onda 2: la Biblioteca dell'Avatar (testi letti, taccuino dei mantra, canzoniere; inc/api_biblioteca.php)
+case 'biblioteca':
+    if (!is_file(__DIR__ . '/inc/api_biblioteca.php')) {
+        rispondi(404, ['errore' => 'azione non ancora disponibile']);
+    }
+    require __DIR__ . '/inc/api_biblioteca.php';
+    rispondi(500, ['errore' => 'azione senza risposta']);
+
+// onda 2, Mappa viva: l'oro passato di mano nei dialoghi, per i segni sulla curva dell'oro (inc/api_mappa.php)
+case 'oro_eventi':
+    if (!is_file(__DIR__ . '/inc/api_mappa.php')) {
+        rispondi(404, ['errore' => 'azione non ancora disponibile']);
+    }
+    require __DIR__ . '/inc/api_mappa.php';
+    rispondi(500, ['errore' => 'azione senza risposta']);
+
+// onda 2, DIARIO: voci di taverna, quasi fatti, missioni ferme e parole mai chieste (inc/api_diario.php)
+case 'diario_extra':
+    if (!is_file(__DIR__ . '/inc/api_diario.php')) {
+        rispondi(404, ['errore' => 'azione non ancora disponibile']);
+    }
+    require __DIR__ . '/inc/api_diario.php';
     rispondi(500, ['errore' => 'azione senza risposta']);
 
 default:
