@@ -1,0 +1,154 @@
+; Karina - CONVERSE.B elemento 35, NPC 134
+; F6.4, i fili sciolti: "Le due sorelle" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.6; D20 a, D23 a).
+;   Karina chiede notizie della sorella Penumbra e nell'originale crede a qualunque "si'" (src/converse/B035_Karina.u6s:
+;   90-101). Ora, al "si'" di L003, tre IF in fila, ciascuno chiuso da un JUMP (niente IF annidati):
+;   - il saluto di Penumbra (bit 4 di Penumbra, 41, acceso dalla sua parola "kari,sist") e il bit 1 di Karina spento:
+;     riceve il saluto, +2 di karma, SETF 1: una volta sola;
+;   - Penumbra incontrata (bit 0 di Penumbra, acceso al primo colloquio, mod/converse/A041_Penumbra.u6s): la risposta
+;     di sempre;
+;   - senza neanche quello: la bugia si vede, -2 di karma a ogni bugia (D23 a; la prova e' affidabile).
+;   Bit 1 di Karina libero, verificato il 9/10/2026 (f6/prove/f64/dialoghi-b/bit_prima.txt). Niente parole chiave nuove.
+    SIDENT 134 "Karina"
+    SLOOK "a gypsy girl poised on the verge of womanhood."
+    SCONVERSE
+    IF d3:135 d3:7 FLAG EVAL
+    TEXT "*\n\"How could you be so mean to Kador! You go and apologize to my poor little dog this instant!\"\n"
+    BYE
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    JUMP L001
+    KEYWORDS "advi"
+    ANSWER
+    JUMP L004
+    KEYWORDS "buy,sell"
+    ANSWER
+    TEXT "\"I have nothing to sell you. Talk to my father.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"@Father says I'm supposed to @dance for @gorgios.\""
+    JUMP L000
+    KEYWORDS "gorg"
+    ANSWER
+    TEXT "\"That's what we call anyone who isn't a @gypsy.\""
+    JUMP L000
+    KEYWORDS "gyps"
+    ANSWER
+    TEXT "\"It's a nice life, but it gets lonely. I miss my @sister.\""
+    JUMP L000
+    KEYWORDS "sist"
+    ANSWER
+    JUMP L002
+    KEYWORDS "penu"
+    ANSWER
+    TEXT "\""
+    JUMP L003
+    KEYWORDS "fath,zolt"
+    ANSWER
+    TEXT "\"He is Zoltan, @king of the gypsies!\""
+    JUMP L000
+    KEYWORDS "king"
+    ANSWER
+    TEXT "\"Well, that's what he says.\""
+    JUMP L000
+    KEYWORDS "capt,john,silv,tabl,lyca"
+    ANSWER
+    TEXT "\"Ask my father.\""
+    JUMP L000
+    KEYWORDS "danc"
+    ANSWER
+    TEXT "\"Oh, I just couldn't, not in front of so many @people.\""
+    JUMP L000
+    KEYWORDS "coul,fron,many,peop"
+    ANSWER
+    TEXT "\"I'd be too @embarassed!\""
+    JUMP L000
+    KEYWORDS "emba"
+    ANSWER
+    TEXT "\"Well... Do you promise not to make fun of me?\" "
+    JUMP L005
+    KEYWORDS "dog,kado"
+    ANSWER
+    TEXT "\"He's such a sweet little doggie...\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Good bye, and sweet dreams to you.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I can't help you with that.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"My name is Karina.\" she says, looking shyly at the ground. \"Do you think it's a pretty name?\" "
+    SETF d3:235 EVAL 0 EVAL
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Thank you.\""
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Oh.\""
+    ENDANSWER
+    JUMP L000
+L002:
+    TEXT "\"Her name is Penumbra. "
+L003:
+    TEXT "Have you any news of her?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"If you do, please come tell me. I miss her so much...\""
+    JUMP L000
+    ENDANSWER
+    IF d3:41 d3:4 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    TEXT "\nYou give her Penumbra's message: she is well, and she thinks of her sister."
+    WAIT
+    TEXT "\n\n\"She thinks of me...\" Her eyes fill with tears, and she throws her arms around you. \"Thank you! Now I know she hasn't forgotten me.\""
+    ADDKARMA d3:2 EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    JUMP L000
+    ENDIF
+    IF d3:41 d3:0 FLAG EVAL
+    TEXT "\n\"Oh! I'm so glad to hear she's okay!\" She throws her arms around you and kisses you on the cheek."
+    JUMP L000
+    ENDIF
+    TEXT "\nShe looks at you, hurt. \"You haven't even met her, have you?\""
+    SUBKARMA d3:2 EVAL
+    JUMP L000
+L004:
+    TEXT "\"I have to ask you for a gold piece for my advice. Is that okay?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"It was my father's idea!\""
+    JUMP L000
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:1 LT EVAL
+    TEXT "\n\"I'm sorry. I'm not supposed to help you unless you pay.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:1 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:1 EVAL
+    TEXT "\n\"Ask our dog, @Kador, to do some tricks for you. He knows lots of them!\""
+    JUMP L000
+L005:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "She turns away from you.\n"
+    SUBKARMA d3:5 EVAL
+    BYE
+    ENDANSWER
+    TEXT "\nSuddenly she starts dancing a dance of haunting beauty, to the sound of music that seems to emanate from nowhere.*\n\nIt's one of the most wondrous sights you've ever seen.*\n\nAfter a timeless time, the music ceases, and she turns and runs away.\n"
+    IF d3:235 d3:7 FLAG d3:0 EQ EVAL
+    ADDKARMA d3:10 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    ENDIF
+    WORKTYPE d3:235 EVAL d3:154 EVAL
+    BYE

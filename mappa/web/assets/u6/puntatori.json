@@ -1,0 +1,156 @@
+{
+ "fonte": "ul6/U6MCGA.PTR (core/cursor.cpp); caldo = pixel che sta sotto il mouse",
+ "uso": "cursor: url(u6/puntatori/00-2x.png) 2 2, default;  per il disegno: url(u6/puntatori/01-2x.png) 8 8, crosshair  (percorsi relativi a assets/)",
+ "puntatori": {
+  "00": {
+   "nome": "freccia",
+   "larghezza": 11,
+   "altezza": 15,
+   "caldo": [
+    1,
+    1
+   ],
+   "file": "puntatori/00.png",
+   "file_2x": "puntatori/00-2x.png",
+   "caldo_2x": [
+    2,
+    2
+   ]
+  },
+  "01": {
+   "nome": "mirino",
+   "larghezza": 9,
+   "altezza": 9,
+   "caldo": [
+    4,
+    4
+   ],
+   "file": "puntatori/01.png",
+   "file_2x": "puntatori/01-2x.png",
+   "caldo_2x": [
+    8,
+    8
+   ]
+  },
+  "02": {
+   "nome": "nord",
+   "larghezza": 11,
+   "altezza": 11,
+   "caldo": [
+    5,
+    1
+   ],
+   "file": "puntatori/02.png",
+   "file_2x": "puntatori/02-2x.png",
+   "caldo_2x": [
+    10,
+    2
+   ]
+  },
+  "03": {
+   "nome": "nord-est",
+   "larghezza": 10,
+   "altezza": 10,
+   "caldo": [
+    8,
+    1
+   ],
+   "file": "puntatori/03.png",
+   "file_2x": "puntatori/03-2x.png",
+   "caldo_2x": [
+    16,
+    2
+   ]
+  },
+  "04": {
+   "nome": "est",
+   "larghezza": 11,
+   "altezza": 11,
+   "caldo": [
+    9,
+    5
+   ],
+   "file": "puntatori/04.png",
+   "file_2x": "puntatori/04-2x.png",
+   "caldo_2x": [
+    18,
+    10
+   ]
+  },
+  "05": {
+   "nome": "sud-est",
+   "larghezza": 10,
+   "altezza": 10,
+   "caldo": [
+    8,
+    8
+   ],
+   "file": "puntatori/05.png",
+   "file_2x": "puntatori/05-2x.png",
+   "caldo_2x": [
+    16,
+    16
+   ]
+  },
+  "06": {
+   "nome": "sud",
+   "larghezza": 11,
+   "altezza": 11,
+   "caldo": [
+    5,
+    9
+   ],
+   "file": "puntatori/06.png",
+   "file_2x": "puntatori/06-2x.png",
+   "caldo_2x": [
+    10,
+    18
+   ]
+  },
+  "07": {
+   "nome": "sud-ovest",
+   "larghezza": 10,
+   "altezza": 10,
+   "caldo": [
+    1,
+    8
+   ],
+   "file": "puntatori/07.png",
+   "file_2x": "puntatori/07-2x.png",
+   "caldo_2x": [
+    2,
+    16
+   ]
+  },
+  "08": {
+   "nome": "ovest",
+   "larghezza": 11,
+   "altezza": 11,
+   "caldo": [
+    1,
+    5
+   ],
+   "file": "puntatori/08.png",
+   "file_2x": "puntatori/08-2x.png",
+   "caldo_2x": [
+    2,
+    10
+   ]
+  },
+  "09": {
+   "nome": "nord-ovest",
+   "larghezza": 10,
+   "altezza": 10,
+   "caldo": [
+    1,
+    1
+   ],
+   "file": "puntatori/09.png",
+   "file_2x": "puntatori/09-2x.png",
+   "caldo_2x": [
+    2,
+    2
+   ]
+  }
+ }
+}

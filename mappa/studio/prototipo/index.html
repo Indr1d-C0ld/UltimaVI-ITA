@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario · Britannia</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<!-- fascia nera: il titolo come nell'introduzione (TITLES.SHP 0, 283x52, a 1x) -->
+<header class="fascia">
+  <img class="logo" src="../../web/assets/u6/forme/titles-00.png" width="283" height="52" alt="Ultima VI">
+  <p class="motto racconto">Britannia<small>compagno di viaggio</small></p>
+</header>
+
+<div class="schermo">
+
+  <div class="testata">
+    <!-- la barra dei comandi: in alto la riga di data e vento (command_bar.cpp display_information) -->
+    <nav class="barra-comandi" aria-label="Sezioni">
+      <p class="riga-data gioco">4 luglio 161 · ore 10:00</p>
+      <ul class="comandi">
+        <li><a class="comando" href="#" title="Mappa"><span class="pulsante"><span class="tessera" style="--tx:53;--ty:10"></span></span><span class="etichetta">Mappa</span></a></li>
+        <li><a class="comando" href="#" aria-current="page" title="Diario"><span class="pulsante"><span class="tessera" style="--tx:51;--ty:10"></span></span><span class="etichetta">Diario</span></a></li>
+        <li><a class="comando" href="#" title="Traguardi"><span class="pulsante magenta"><span class="tessera" style="--tx:16;--ty:9"></span></span><span class="etichetta">Traguardi</span></a></li>
+        <li><a class="comando" href="#" title="Quaderno"><span class="pulsante"><span class="tessera" style="--tx:49;--ty:10"></span></span><span class="etichetta">Quaderno</span></a></li>
+        <li><a class="comando" href="#" title="Manuale"><span class="pulsante"><span class="tessera" style="--tx:58;--ty:8"></span></span><span class="etichetta">Manuale</span></a></li>
+        <li><a class="comando" href="#" title="Incantesimi"><span class="pulsante blu"><span class="tessera" style="--tx:56;--ty:8"></span></span><span class="etichetta">Incantesimi</span></a></li>
+        <li><a class="comando" href="#" title="Statistiche"><span class="pulsante blu"><span class="tessera" style="--tx:29;--ty:13"></span></span><span class="etichetta">Statistiche</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- striscia del cielo alle 10 del 4 luglio: sole in posizione 5, Trammel e Felucca in fase 2
+         (sun_moon_strip_widget.cpp display_sun_moon / display_moons, con le stesse coordinate x2) -->
+    <div class="cielo-blocco">
+      <div class="cielo" role="img" aria-label="Cielo: mattino, sole alto a est; Trammel e Felucca crescenti">
+        <span class="tessera astro" style="--tx:42;--ty:5;left:160px;top:-6px"></span>
+        <span class="tessera astro" style="--tx:14;--ty:9;left:48px;top:2px"></span>
+        <span class="tessera astro" style="--tx:14;--ty:9;left:80px;top:-4px"></span>
+        <span class="terra">
+          <span class="tessera" style="--tx:32;--ty:5"></span><span class="tessera" style="--tx:33;--ty:5"></span><span class="tessera" style="--tx:34;--ty:5"></span><span class="tessera" style="--tx:35;--ty:5"></span><span class="tessera" style="--tx:36;--ty:5"></span><span class="tessera" style="--tx:37;--ty:5"></span><span class="tessera" style="--tx:38;--ty:5"></span><span class="tessera" style="--tx:39;--ty:5"></span><span class="tessera" style="--tx:40;--ty:5"></span>
+        </span>
+      </div>
+      <p class="gioco" style="margin:0">Britain · 307,352</p>
+    </div>
+  </div>
+
+  <div class="colonne">
+    <main>
+      <h1>Diario di viaggio</h1>
+      <p class="sottotitolo">Partita di Aurelia, iniziata il 21 settembre 2026 · 14 ore di gioco</p>
+
+      <!-- la finestra dei messaggi: pergamena 31, inchiostro 48, cursore ad ankh -->
+      <section class="rotolo" aria-labelledby="t-cronaca">
+        <h2 id="t-cronaca" class="nascosto">Cronaca</h2>
+        <ol class="messaggi">
+          <li><span class="tessera" style="--tx:58;--ty:13" title="Sessione"></span><span>Riprendi il viaggio.</span><span class="quando">oggi, 09:12 · 4 luglio 161, ore 8:00</span></li>
+          <li><span class="tessera" style="--tx:38;--ty:9" title="Luogo"></span><span>Arrivi a <span class="parola">Britain</span>.</span><span class="quando">oggi, 09:20 · ore 8:40</span></li>
+          <li><span class="tessera" style="--tx:18;--ty:6" title="Incontro"></span><span>Conosci <span class="parola">Iolo</span>, il bardo.</span><span class="quando">oggi, 09:31 · ore 9:15</span></li>
+          <li><span class="tessera" style="--tx:0;--ty:6" title="Compagnia"></span><span>Shamino si unisce alla compagnia.</span><span class="quando">oggi, 09:40 · ore 9:30</span></li>
+          <li><span class="tessera" style="--tx:29;--ty:9" title="Portali"></span><span>Attraversi un portale lunare.</span><span class="quando">oggi, 10:02 · ore 9:55</span></li>
+          <li><span class="tessera" style="--tx:60;--ty:13" title="Morte"></span><span>Dupre cade in battaglia.</span><span class="quando">oggi, 10:11 · ore 10:00</span></li>
+        </ol>
+        <p class="prompt" aria-hidden="true">&gt;<span class="ankh-cursore"><span>&#xE005;&#xE006;&#xE007;&#xE008;</span></span></p>
+      </section>
+
+      <!-- pagina di lettura: testo lungo nel carattere di lettura, cornice del cartiglio finale (END.SHP 10) -->
+      <article class="pagina-lettura">
+        <h2 style="margin-top:0">La missione dell'Avatar</h2>
+        <p>Lord British ti ha richiamato in Britannia: i gargoyle sbucano dai sotterranei, hanno occupato i santuari
+          delle virtù e il regno è in guerra. Qui si segnano le grandi tappe del viaggio; i dettagli sono nelle altre
+          missioni. È un testo lungo: per questo usa il carattere di lettura, non quello a 8 pixel.</p>
+        <p class="testo-runico"><span class="rune">BRITAIN</span><small>Cartello in rune: «Britain»</small></p>
+      </article>
+    </main>
+
+    <aside aria-labelledby="t-traguardi">
+      <h2 id="t-traguardi" style="margin-top:0">Traguardi</h2>
+      <div class="riepilogo">
+        <span class="contatore">23 <small>su 147</small></span>
+        <span class="barra" role="img" aria-label="16 per cento"><span style="width:16%"></span></span>
+      </div>
+
+      <div class="schede">
+        <article class="traguardo sbloccato">
+          <div class="medaglia"><span class="pulsante magenta"><span class="tessera" style="--tx:16;--ty:9"></span></span><span class="sigillo" aria-hidden="true">&#xE005;</span></div>
+          <div>
+            <h3>Il primo mantra</h3>
+            <p>Medita con il mantra giusto all'altare di un santuario.</p>
+            <p class="meta">24/09/2026, 10:41 · in Britannia: 4 luglio 161, ore 10:00</p>
+            <span class="categoria"><span class="tessera x1" style="--tx:16;--ty:9"></span>Virtù</span>
+          </div>
+        </article>
+
+        <article class="traguardo sbloccato">
+          <div class="medaglia"><span class="pulsante"><span class="tessera" style="--tx:29;--ty:9"></span></span><span class="sigillo" aria-hidden="true">&#xE005;</span></div>
+          <div>
+            <h3>Viaggio lunare</h3>
+            <p>Attraversa un portale lunare blu.</p>
+            <p class="meta">24/09/2026, 10:02 · in Britannia: 4 luglio 161, ore 9:55</p>
+            <span class="categoria"><span class="tessera x1" style="--tx:38;--ty:9"></span>Viaggi</span>
+          </div>
+        </article>
+
+        <article class="traguardo bloccato">
+          <div class="medaglia"><span class="tessera" style="--tx:26;--ty:6"></span></div>
+          <div>
+            <h3>Viandante</h3>
+            <p>Percorri mille passi.</p>
+            <div class="riepilogo" style="margin:6px 0"><span class="barra" role="img" aria-label="640 passi su 1000"><span style="width:64%"></span></span><span class="gioco">640/1000</span></div>
+            <span class="categoria"><span class="tessera x1" style="--tx:38;--ty:9"></span>Viaggi</span>
+          </div>
+        </article>
+
+        <article class="traguardo bloccato segreto">
+          <div class="medaglia"><span class="tessera" style="--tx:26;--ty:6"></span></div>
+          <div>
+            <h3 class="rune" title="Traguardo segreto">SEGRETO</h3>
+            <p class="meta">Scritto in rune: si rivelerà quando lo sbloccherai.</p>
+          </div>
+        </article>
+      </div>
+    </aside>
+  </div>
+
+  <section class="campionario" aria-labelledby="t-campionario">
+    <h2 id="t-campionario">Campionario</h2>
+    <ul class="tinte">
+      <li><i style="background:#fff7c3"></i>pergamena · 31</li>
+      <li><i style="background:#820000"></i>inchiostro · 48</li>
+      <li><i style="background:#690800"></i>inchiostro delle scene · 3e</li>
+      <li><i style="background:#aa0000"></i>parola chiave · 04</li>
+      <li><i style="background:#ffcb14"></i>oro · 36</li>
+      <li><i style="background:#d37100"></i>fiamma · 39</li>
+      <li><i style="background:#5555ff"></i>selezione · 09</li>
+      <li><i style="background:#eb925d"></i>pulsante · 40</li>
+      <li><i style="background:#656565"></i>testo spento · 19</li>
+      <li><i style="background:#000000"></i>schermo · 00</li>
+    </ul>
+    <div class="caratteri">
+      <div><span class="etichetta">U6 Carattere (U6.CH), 16 px</span><span class="gioco">Città di Britain: c'è Iolo. Perché no? Così sì, più «forte» · È</span></div>
+      <div><span class="etichetta">U6 Racconto (U6.SET), 16 e 24 px</span><span class="racconto">Un portale rosso si apre dal pavimento. È l'ora.</span><br><span class="racconto" style="font-size:24px;line-height:28px">Il Codex della Saggezza Suprema</span></div>
+      <div><span class="etichetta">U6 Rune, 16 px (maiuscole = rune, minuscole = gargoyle)</span><span class="rune">VIRTUE</span> · <span class="rune">vas flam</span></div>
+      <div><span class="etichetta">Lettura (URW Bookman), 17 px</span><span style="font-size:17px">Onestà, Compassione, Valore, Giustizia, Sacrificio, Onore, Spiritualità, Umiltà. <em>Corsivo</em>, <strong>nero</strong>.</span></div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<?php
+// Diario automatico (PROGETTO_F5.md 5.5, "la finestra dei messaggi e il libro"): la cronaca degli eventi di gioco
+// nel rotolo, le missioni nei cartigli con l'avanzamento, le statistiche come la scheda del personaggio, il pannello
+// delle partite. Il disegno e' in assets/css/pagine/diario.css, il comportamento in assets/diario.js.
+// Il titolo ha tabindex -1: ci arriva il fuoco dopo «Apri nel diario» (il pulsante sparisce dal pannello).
+// F5.6: nella colonna di destra, sopra le missioni, «Cosa fare adesso» (proposta 18: il prossimo passo di ogni missione
+// aperta con l'indizio al livello di spoiler, da dati/indizi.json, e in cima cio' che si puo' fare adesso secondo lo
+// stato dal vivo); nella cronaca le righe 'resoconto' sono carte con il resoconto della sessione e i bollettini delle
+// battaglie (api.php?azione=resoconto). Sul telefono la colonna di destra si scioglie e «Cosa fare adesso» va in cima.
+require __DIR__ . '/inc/comune.php';
+testata('diario');
+?>
+<div class="pagina">
+  <div class="pagina-interna">
+    <div class="riga-titolo">
+      <h1 id="titolo-diario" tabindex="-1">Diario di viaggio</h1>
+      <label id="scelta-partita" class="scelta-partita" hidden><span class="etichetta-campo">Partita</span> <select id="partita"></select></label>
+    </div>
+    <p id="sottotitolo" class="nota-grigia sottotitolo"></p>
+    <dl id="statistiche" class="statistiche vellum"></dl>
+
+    <details id="pannello-partite" class="scheda pannello-partite">
+      <summary><span class="pulsante" data-famiglia="grigio"><?= tessera_html(409) ?></span><span class="titolo-pannello">Partite</span>
+        <small id="riassunto-partite" class="riassunto-partite"></small></summary>
+      <p class="nota-grigia">Il cronista riconosce una partita dal nome dell'Avatar, dal ritratto e dalle persone che ha
+        conosciuto; caratteristiche e primo giorno di gioco li registra soltanto. Se sbaglia, correggilo da qui: le
+        richieste le applica il cronista mentre gira, cioè a gioco aperto, oppure subito con il comando
+        <code>python3 mappa/cronista.py --richieste</code>.</p>
+      <ul id="elenco-partite" class="elenco-partite"></ul>
+      <h3 class="titolo-richieste">Richieste</h3>
+      <ol id="richieste-partite" class="richieste-partite"></ol>
+    </details>
+
+    <div class="colonne-diario">
+      <section class="sezione-cronaca" aria-labelledby="t-cronaca">
+        <h2 id="t-cronaca">Cronaca</h2>
+        <div id="filtro-eventi" class="filtri" role="group" aria-label="Tipi di evento da mostrare"></div>
+        <!-- la finestra dei messaggi del gioco: pergamena e inchiostro 48. In alto, accanto agli eventi piu' recenti,
+             il prompt ">" con l'ankh che gira, che e' la ricerca: si scrive dopo il ">" e l'ankh segue il testo -->
+        <div class="rotolo finestra-messaggi">
+          <label class="prompt prompt-cerca"><span class="segno-prompt" aria-hidden="true">&gt;</span><input id="cerca-eventi" type="search"
+            placeholder="Cerca nella cronaca…" aria-label="Cerca nella cronaca" autocomplete="off" spellcheck="false"><span
+            class="ankh-gira" aria-hidden="true"></span></label>
+          <ol id="cronaca" class="cronaca">
+            <li class="caricamento"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="colonna-destra">
+        <section class="sezione-adesso" aria-labelledby="t-adesso">
+          <h2 id="t-adesso">Cosa fare adesso</h2>
+          <!-- il livello di spoiler globale (D19, scelto nelle Preferenze) al posto dell'interruttore «Mostra anche i
+               passi non ancora compiuti»: diario.js scrive che cosa mostra delle missioni e degli indizi; il pulsante
+               resta lo stesso (chiuse le Preferenze, il fuoco torna li') -->
+          <p class="nota-grigia livello-spoiler"><span id="livello-spoiler"></span>
+            <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>
+          <!-- lo scrive diario.js: «Adesso» dallo stato dal vivo (chi e' al suo posto a quest'ora, i luoghi vicini),
+               poi il prossimo passo di ogni missione aperta con l'indizio -->
+          <div id="adesso" class="vellum pannello-adesso">
+            <p class="caricamento"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</p>
+          </div>
+        </section>
+
+        <section class="sezione-missioni" aria-labelledby="t-missioni">
+          <h2 id="t-missioni">Missioni</h2>
+          <div id="missioni" class="missioni"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog id="modulo-partita" aria-labelledby="titolo-modulo-partita">
+  <form method="dialog" id="form-partita">
+    <h2 id="titolo-modulo-partita"></h2>
+    <div id="spiega-modulo-partita" class="spiega-modulo"></div>
+    <label id="campo-destinazione" hidden>Unisci alla partita <select name="destinazione"></select></label>
+    <p id="errore-partita" class="errore-modulo" role="alert" hidden></p>
+    <!-- la conferma e' l'unico pulsante d'invio: Invio conferma, Esc annulla -->
+    <p class="pulsanti">
+      <button type="button" value="annulla">Annulla</button>
+      <button value="conferma" class="primario" id="conferma-partita"></button>
+    </p>
+  </form>
+</dialog>
+<div id="avvisi" class="avvisi" aria-live="polite"></div>
+<?php piede(['assets/diario.js']);

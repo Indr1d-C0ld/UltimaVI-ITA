@@ -1,0 +1,439 @@
+; Tobatha - CONVERSE.A elemento 81, NPC 81
+; F5.7: la cura del veleno (cure, L009-L014) controllava le ferite (WOUNDED) invece
+;   dell'avvelenamento: un avvelenato illeso si sentiva dire "non sei avvelenato", un ferito
+;   non avvelenato pagava 10 monete per nulla. Ora POISONED, come Tiberius, Tara e Stephanie.
+;   revisione.md, voce 2.
+; F6.5, la resurrezione pagata (mappa/studio/PROGETTO_F6.md par. 3.7 punto 2, decisioni D32 a e D53 a;
+;   prove P-B5 in mappa/studio/_lavoro/f6/prove_dos_f60.md par. 3). Nell'originale chi porta il corpo e ha
+;   400 monete era resuscitato gratis: al "si'" il controllo OBJCOUNT saltava a L021 senza togliere nulla
+;   (src/converse/A081_Tobatha.u6s:335-338), e RESURRECT (:408) non tocca l'oro, nell'originale (prove B1, B4, B5) e in Nuvie
+;   (core/converse_interpret.cpp:744-770). Pagava solo chi non le aveva, con la colletta (:345-399).
+;   Ora nel ramo ELSE un DELETE di 400 monete dal portatore, prima di RESURRECT. OBJCOUNT e DELETE
+;   guardano gli stessi posti (inventario, borse anche annidate, l'oro dentro il corpo: B4, B5, A5, d1),
+;   quindi si toglie sempre quanto il controllo ha contato. DELETE prende le pile nell'ordine
+;   dell'inventario: se il corpo viene prima dell'oro del portatore (il caso normale, raccolto con G va in
+;   testa) paga per primo il morto, con l'oro che ha nel corpo, come gia' fa la colletta (d1, d3, d5, sd1,
+;   sd5): accettato con la D53 (a). La colletta resta com'e'. Nessun testo nuovo: come nelle cure a
+;   pagamento dell'originale, l'oro si toglie senza una riga che lo dica.
+    SIDENT 81 "Tobatha"
+    SLOOK "a doddering old woman."
+    SCONVERSE
+    TEXT "\n"
+    WAIT
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE EVAL
+    JUMP L016
+    ENDIF
+    TEXT "\"Who are you and what d'ye want?\""
+L000:
+    TEXT "\n"
+    ASK
+    IF d3:0 d3:2 RAND EVAL
+    TEXT "\n\"Eh? Speak up!\""
+    JUMP L000
+    ENDIF
+    KEYWORDS "heal"
+    ANSWER
+    JUMP L001
+    KEYWORDS "cure"
+    ANSWER
+    JUMP L009
+    KEYWORDS "resu"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"Eh? What foolishness is this?\""
+    WAIT
+    TEXT "\n\n\"There ain't no dead person here!\""
+    JUMP L000
+    ELSE
+    SETNAME 0 VAR EVAL
+    JUMP L017
+    ENDIF
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"My name's @Tobatha.\""
+    SETF d3:235 EVAL 0 EVAL
+    WAIT
+    TEXT "\n\n\"But you can call me @maam, youngster.\""
+    JUMP L000
+    KEYWORDS "toba"
+    ANSWER
+    TEXT "\"That's @maam to you, youngster. Respect your elders!\""
+    JUMP L000
+    KEYWORDS "maam,ma'a"
+    ANSWER
+    TEXT "\"That's better. Now, what did you want?\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Job? I'm a mender of the @inflicted!\""
+    WAIT
+    TEXT "\n\n\"If I weren't, why would you be here?\""
+    WAIT
+    TEXT "\n\n\"Now stop this foolishness and tell me what you want, youngster.\""
+    JUMP L000
+    KEYWORDS "infl"
+    ANSWER
+    TEXT "\"I can @heal, @cure, and even @raise dead!\""
+    JUMP L000
+    KEYWORDS "than"
+    ANSWER
+    TEXT "\"Oh, sure! Thou art just trying to get on my good side.\""
+    WAIT
+    TEXT "\n\n\"Well, it won't work!\""
+    JUMP L000
+    KEYWORDS "bye,no"
+    ANSWER
+    TEXT "\"Hmph! And not so much as a @thank-you.\""
+    WAIT
+    TEXT "\n\n\"Well, that's kids today for ye! No manners, the lot of 'em!\"\n"
+    BYE
+    KEYWORDS "yes"
+    ANSWER
+    TEXT "\"Well, what can I do for thee?\""
+    JUMP L000
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Don't bother me with that!\""
+    JUMP L000
+    ENDANSWER
+L001:
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L002
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    JUMP L006
+    ELSE
+    TEXT "\"What do you mean, heal? Thou art not wounded!\""
+    JUMP L008
+    ENDIF
+L002:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L004
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L003
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L003:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L002
+L004:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"What do you mean, heal? None of you are wounded!\""
+    JUMP L008
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L006
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L005:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L006
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L005
+    ENDIF
+L006:
+    SETNAME 3 VAR EVAL
+    TEXT "\"Aye, I see thy wound, $Y.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 30 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:30 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "Laying hands upon $Y, Tobatha mends the wounds."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:30 EVAL
+    HEAL 3 VAR EVAL
+    JUMP L000
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:30 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "\"Well, if thou wilt not pay, why should I heal thee?\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L007:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"You youngsters think everything should be free!\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art not too bad, for a youngster.\""
+    WAIT
+    TEXT "\n\n\"All right, I'll heal ye.\""
+    WAIT
+    TEXT "\n\nLaying hands upon $Y, Tobatha mends the wounds."
+    HEAL 3 VAR EVAL
+    JUMP L008
+    ENDIF
+L008:
+    WAIT
+    TEXT "\n\n\"What else ya want?\""
+    JUMP L000
+L009:
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L010
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    JUMP L014
+    ELSE
+    TEXT "\"What do you mean, cure? Thou art not poisoned!\""
+    JUMP L008
+    ENDIF
+L010:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L012
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED d3:0 EQ EVAL
+    JUMP L011
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L011
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L011:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L010
+L012:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"What do you mean, cure? None of you are poisoned!\""
+    JUMP L008
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L014
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L013:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L014
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L013
+    ENDIF
+L014:
+    SETNAME 3 VAR EVAL
+    TEXT "\"Aye, $Y, I can tell that thou art poisoned.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 10 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:10 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "Laying hands upon $Y, Tobatha removes the poison."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:10 EVAL
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:10 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "\"Well if thou won't pay, thou won't get cured!\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L015:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"You youngsters think everything should be free!\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art not too bad, for a youngster.\""
+    WAIT
+    TEXT "\n\n\"All right, I'll cure ye.\""
+    WAIT
+    TEXT "\n\nLaying hands upon $Y, Tobatha removes the poison."
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF
+L016:
+    SETNAME 0 VAR EVAL
+    TEXT "\"Well, ain't that just like youngsters?\""
+    WAIT
+    TEXT "\n\n\"Makin' mistakes and expecting their elders to bail them out.\""
+    WAIT
+    TEXT "\n\n\"Well, today's your lucky day.\""
+    WAIT
+    TEXT "\n\n"
+L017:
+    TEXT "\"Wilt thou make an offering of 400 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 0 VAR d3:88 OBJCOUNT d4:400 LT EVAL
+    JUMP L018
+    ELSE
+    DELETE 0 VAR EVAL d3:88 EVAL d3:0 EVAL d4:400 EVAL
+    JUMP L021
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then go see a gravedigger. I'll reckon his price'll be lower.\""
+    JUMP L000
+    ENDANSWER
+L018:
+    DECL 1 VAR
+    ASSIGN d4:400 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+L019:
+    IF 3 VAR 23 VAR GT EVAL
+    TEXT "\"That ain't enough money.\""
+    WAIT
+    TEXT "\n\n\"Thou art #1 gold piece\\s short.\""
+    WAIT
+    TEXT "\n\n\"Go see a gravedigger. I'll reckon his price'll be lower.\""
+    JUMP L000
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 3 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    IF 5 VAR 1 VAR LT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR 5 VAR ADD EVAL
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 ADD EVAL
+    JUMP L019
+    ELSE
+    TEXT "Your party takes up a collection for their fallen comrade."
+    DECL 1 VAR
+    ASSIGN d4:400 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L020
+    ENDIF
+L020:
+    IF 3 VAR 4 VAR EQ EVAL
+    DELETE 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 1 VAR EVAL
+    WAIT
+    TEXT "\n\n"
+    JUMP L021
+    ENDIF
+    DECL 5 VAR
+    ASSIGN 3 VAR d3:0 NPC d3:88 OBJCOUNT EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR 5 VAR SUB EVAL
+    DELETE 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL 5 VAR EVAL
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 ADD EVAL
+    JUMP L020
+L021:
+    TEXT "Tobatha lays hands upon the corpse..."
+    WAIT
+    TEXT "\n\n\"Doman...\""
+    WAIT
+    TEXT "\n\n\"thixus...\""
+    WAIT
+    TEXT "\n\n\"anretu!\""
+    RESURRECT 0 VAR EVAL
+    WAIT
+    TEXT "\n\nAnd the dead live again!"
+    DECL 0 VAR
+    ASSIGN d4:339 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 NE EVAL
+    SETNAME 0 VAR EVAL
+    WAIT
+    TEXT "\n\n\"I see that $Y's got another one.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L017
+    ELSE
+    JUMP L000
+    ENDIF

@@ -1,0 +1,163 @@
+; Sandy - CONVERSE.A elemento 75, NPC 75
+; F3: tolta "map" dal gruppo evasivo "map,lord,whit", che oscurava "map,pira": dopo aver
+;   ricevuto l'uovo di drago (flag 2) Sandy deve parlare dei pezzi di mappa anche se si
+;   chiede della mappa. Prima dell'uovo "map,pira" salta alla stessa risposta evasiva (L002).
+; F6.5, la consegna dell'uovo di drago (mappa/studio/PROGETTO_F6.md par. 3.7 punto 1, decisione D31 a; la
+;   forma decisa nella F6.0b, par. 2.2 regola 2). Sandy cerca l'uovo (417) in tutta la compagnia con OBJINPARTY e lo
+;   prendeva con GIVE dal portatore. Nell'originale GIVE non prende da una borsa: con l'uovo in una borsa il bit 2 (la
+;   torta, il passo dei pezzi di mappa) si accendeva e l'uovo restava al giocatore (prova C1,
+;   mappa/studio/_lavoro/f6/prove_dos_f60.md par. 4). Ora conta le uova del portatore (OBJCOUNT, che scende nelle
+;   borse), toglie un uovo con DELETE dal portatore (nell'originale anche da una borsa, anche annidata: prove A1, A4, A5,
+;   par. 2), riconta, e solo se il conto e' sceso crea l'uovo nel proprio zaino con NEW (Sandy lo tiene, come col
+;   GIVE dell'originale) e accende il bit 2. Il conto e non un nuovo OBJINPARTY, perche' le uova di drago sono dieci
+;   (Destard): un altro uovo nella compagnia non vuol dire che la consegna sia fallita. Se il conto non scende,
+;   niente NEW ne' bit: la risposta del "no" dell'originale, e si torna alle domande. La variabile 1 e' libera.
+;   Come nell'originale, con un altro uovo nella compagnia Sandy lo chiede di nuovo (senza premio).
+    SIDENT 75 "Sandy"
+    SLOOK "a shifty-eyed man with a strange smile. He smells of rancid grease and cooking smoke."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    TEXT "\"Hello there, $G.\""
+    DECL 0 VAR
+    ASSIGN d4:417 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    JUMP L001
+    ENDIF
+    TEXT "*\n\n\"That big, carefully wrapped bundle could only be a dragon's egg!\""
+    WAIT
+    TEXT "\n\n\"Will you give it to me?\""
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"I guess I cannot help you much, then.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    DECL 1 VAR
+    ASSIGN 0 VAR d4:417 OBJCOUNT EVAL
+    DELETE 0 VAR EVAL d4:417 EVAL d3:0 EVAL d3:1 EVAL
+    IF 0 VAR d4:417 OBJCOUNT 1 VAR GE EVAL
+    TEXT "\"I guess I cannot help you much, then.\""
+    JUMP L001
+    ENDIF
+    NEW d3:235 EVAL d4:417 EVAL d3:0 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:2 EVAL
+    TEXT "\"Now I can make Humble Pie!\" Overjoyed, he gives you a hug."
+    WAIT
+    TEXT "\n\n\"So, does the subject of @pirates interest you?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "He shrugs. \"As you wish.\""
+    JUMP L001
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+L000:
+    TEXT "\"Well, first, there is one in Serpent's Hold. I cannot recall her name, but she has a piece of the map with her.\""
+    WAIT
+    TEXT "\n\n\"Second, there is one on Dagger Isle. A hermit.\""
+    WAIT
+    TEXT "\n\n\"Third, I know of a pirate at Empath Abbey, or thereabouts. Nathaniel Moorehead was his name.\""
+    WAIT
+    TEXT "\n\n\"The @fourth... but then maybe I've said too much already.\""
+    JUMP L001
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"My name is Sandstone Angus.\""
+    WAIT
+    TEXT "\n\n\"Most folks call me Sandy.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I cook for Lord @Whitsaber.\""
+    WAIT
+    TEXT "\n\n\"He especially likes my recipe for fish in a white wine @sauce.\""
+    JUMP L001
+    KEYWORDS "fish,wine,sauc"
+    ANSWER
+    TEXT "\"It's my specialty!\""
+    JUMP L001
+    KEYWORDS "four,said,much,alre"
+    ANSWER
+    IF d3:235 d3:2 FLAG d3:1 EQ EVAL
+    TEXT "\"Before Lord Whitsaber came to Trinsic to be our mayor, he had another job...\""
+    WAIT
+    TEXT "\n\"As first mate to Captain Hawkins himself! His real name is Alastor Gordon.\""
+    JUMP L001
+    ENDIF
+    JUMP L003
+    KEYWORDS "lord,whit"
+    ANSWER
+L002:
+    TEXT "\"Hmmm. I'd better get back to cooking... Excuse me.\""
+    WAIT
+    TEXT "\n\nHe walks away mumbling, \"Magincian @pastry...\""
+    IF d3:235 d3:2 FLAG d3:1 EQ EVAL
+    JUMP L001
+    ENDIF
+    TEXT "\n"
+    BYE
+    KEYWORDS "map,pira"
+    ANSWER
+    IF d3:235 d3:2 FLAG d3:1 EQ EVAL
+    JUMP L000
+    ELSE
+    JUMP L002
+    ENDIF
+    KEYWORDS "pie,magi,past"
+    ANSWER
+    IF d3:235 d3:2 FLAG d3:1 EQ EVAL
+    TEXT "\"Truly it shall be a magnificent desert!\""
+    JUMP L001
+    ENDIF
+    TEXT "\"I could do you a @favor if you did one for me first.\""
+    JUMP L001
+    KEYWORDS "favo,firs"
+    ANSWER
+    JUMP L004
+    KEYWORDS "egg"
+    ANSWER
+    TEXT "\"Only a @dragon's will do.\""
+    JUMP L001
+    KEYWORDS "drag"
+    ANSWER
+    TEXT "\"There's a lair in the dungeon Destard, to the northwest.\""
+    WAIT
+    TEXT "\n\n\"It's not far.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Bye.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+L003:
+    TEXT "\"Sorry, I can't help you with that.\""
+    ENDANSWER
+    JUMP L001
+L004:
+    TEXT "\"Let's see...\""
+    WAIT
+    TEXT "\n\n\"'A golden orb on a crystal sea, in a box sans hinges, lid, or key.'\""
+    WAIT
+    TEXT "\n\n\"I'll give you one guess to this riddle.\"\n"
+    ASK
+    KEYWORDS "egg"
+    ANSWER
+    TEXT "\"Very good!\""
+    JUMP L005
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"It's an egg, of course.\""
+    ENDANSWER
+L005:
+    WAIT
+    TEXT "\n\n\"To make Magincian pastry, I require one dragon's @egg.\""
+    JUMP L001

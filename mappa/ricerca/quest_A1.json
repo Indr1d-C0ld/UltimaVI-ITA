@@ -1,0 +1,2147 @@
+{
+  "fonti_lette": [
+    "A002_Dupre.u6s",
+    "A003_Shamino.u6s",
+    "A004_Iolo.u6s",
+    "A005_Lord_British.u6s",
+    "A006_Nystul.u6s",
+    "A007_Geoffrey.u6s",
+    "A008_Tholden.u6s",
+    "A009_Sherry.u6s",
+    "A010_Chuckles.u6s",
+    "mod/converse/A011_Kenneth.u6s (confrontato con src: cambia solo l'ordine del blocco 'mu')",
+    "A012_Nan.u6s",
+    "A013_Ariana.u6s",
+    "A014_Matt.u6s",
+    "A015_Anya.u6s",
+    "A016_Gwenneth.u6s",
+    "A017_Peyton.u6s",
+    "A018_Max.u6s",
+    "A019_Lazeena.u6s",
+    "A020_Fyodor.u6s",
+    "A021_Daver.u6s",
+    "A022_Efram.u6s",
+    "A023_Rufus.u6s",
+    "A024_Nema.u6s",
+    "A025_Cullen.u6s",
+    "A026_Tiberius.u6s",
+    "A027_Wilbur.u6s",
+    "A028_Arty.u6s",
+    "A029_Lynn.u6s",
+    "A030_Terri.u6s",
+    "A031_Kytyn.u6s",
+    "A032_Maldric.u6s",
+    "A033_Mariah.u6s",
+    "A034_Thariand.u6s",
+    "mod/converse/A035_Ephemerides.u6s (confrontato con src: cambia solo il menu d'acquisto)",
+    "A036_Xiao.u6s",
+    "A037_Dargoth.u6s",
+    "A038_Rob.u6s",
+    "A039_Aganar.u6s",
+    "A040_Manrel.u6s",
+    "A041_Penumbra.u6s",
+    "A042_Derydlus.u6s",
+    "A043_Zellivan.u6s",
+    "A044_Nomaan.u6s",
+    "A045_Stelnar.u6s",
+    "A046_Van_Kellian.u6s",
+    "A047_Heftimus.u6s",
+    "A048_Lyssandra.u6s",
+    "A049_Culham.u6s",
+    "A050_Jerris.u6s"
+  ],
+  "quest": [
+    {
+      "id": "ritorno_britannia",
+      "titolo": "Il ritorno in Britannia",
+      "tipo": "principale",
+      "luogo": "Castello di Lord British (Britain)",
+      "png": [
+        5,
+        6,
+        7
+      ],
+      "sintesi": "Appena arrivati, Lord British vi mette alla prova sul Compendio e vi racconta dell'invasione gargoyle; Nystul e Sir Geoffrey vi indicano le prime piste: il libro da mostrare a Mariah e i superstiti di Cove.",
+      "passi": [
+        {
+          "id": "prova_compendio",
+          "testo": "Lord British vi ha riconosciuto e vi ha dato la chiave del castello.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 5,
+            "bit": 7
+          },
+          "fonte": "src/converse/A005_Lord_British.u6s:59",
+          "certezza": "alta",
+          "nota": "Tre domande a caso sul Compendio (righe 18-55, 301-501). La chiave è l'oggetto 64 qualità 1 (NEW alla riga 58); se la perdete ve ne dà un'altra (riga 95)."
+        },
+        {
+          "id": "parla_nystul",
+          "testo": "Nystul vi ha chiesto di portare il libro trovato da Iolo a Mariah, al Lycaeum.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 6,
+            "bit": 7
+          },
+          "fonte": "src/converse/A006_Nystul.u6s:10",
+          "certezza": "alta",
+          "nota": "Il bit 7 si accende all'inizio del primo colloquio. Il libro è il Libro delle Profezie (oggetto 60) nello zaino di Iolo (controllo alla riga 20)."
+        },
+        {
+          "id": "pietra_nera",
+          "testo": "Lord British vi ha spiegato come aprire i portali con la pietra nera.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 5,
+            "bit": 5
+          },
+          "fonte": "src/converse/A005_Lord_British.u6s:160",
+          "certezza": "alta",
+          "nota": "Facoltativo. Parole chiave port/piet/nera/orb/lun (moon,gate,ston,blac,orb). Nystul vi manda da lui (A006_Nystul.u6s:52)."
+        },
+        {
+          "id": "parla_geoffrey",
+          "testo": "Sir Geoffrey vi ha mandato a Cove, dai superstiti della spedizione al Santuario della Compassione.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 7,
+            "bit": 7
+          },
+          "fonte": "src/converse/A007_Geoffrey.u6s:16",
+          "certezza": "alta",
+          "nota": "Geoffrey parla solo dopo la prova del Compendio (controlla il bit 7 di Lord British, riga 7)."
+        },
+        {
+          "id": "arrivo_cove",
+          "testo": "Siete arrivati a Cove.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 547,
+            "y": 355,
+            "z": 0,
+            "r": 12
+          },
+          "fonte": "src/converse/A007_Geoffrey.u6s:23",
+          "certezza": "media",
+          "nota": "Coordinate del centro di Cove da mappa/web/dati/luoghi.json; raggio stimato. Il seguito è Gertan (PNG 124, B025_Gertan.u6s), fuori da questo gruppo (Geoffrey lo nomina alla riga 41)."
+        }
+      ]
+    },
+    {
+      "id": "libro_profezie",
+      "titolo": "Un libro in una lingua sconosciuta",
+      "tipo": "principale",
+      "luogo": "Lycaeum (Moonglow)",
+      "png": [
+        6,
+        33,
+        4
+      ],
+      "sintesi": "Il libro trovato da Iolo è scritto in una lingua che nessuno conosce. Mariah, al Lycaeum, riconosce la scrittura, ma per decifrarlo le serve l'altra metà di un'antica tavola d'argento.",
+      "passi": [
+        {
+          "id": "consiglio_nystul",
+          "testo": "Nystul vi ha consigliato di portare il libro a Mariah.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 6,
+            "bit": 7
+          },
+          "fonte": "src/converse/A006_Nystul.u6s:10",
+          "certezza": "alta",
+          "nota": "Se Iolo non ha più il libro Nystul lo dice (righe 20-25), ma il bit si accende comunque."
+        },
+        {
+          "id": "esame_mariah",
+          "testo": "Avete superato la prova di magia di Mariah.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 33,
+            "bit": 5
+          },
+          "fonte": "src/converse/A033_Mariah.u6s:182",
+          "certezza": "alta",
+          "nota": "Domanda a caso sul significato di una sillaba magica (Zu, Quas, Hur, Jux, Ort; righe 92-179). Senza questo bit Mariah non parla d'altro."
+        },
+        {
+          "id": "prima_lettura",
+          "testo": "Mariah ha riconosciuto la scrittura: è il Libro delle Profezie.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 33,
+            "bit": 7
+          },
+          "fonte": "src/converse/A033_Mariah.u6s:85",
+          "certezza": "alta",
+          "nota": "Serve il Libro delle Profezie (oggetto 60) in compagnia e che non si abbiano già entrambi i pezzi della tavola (righe 37-47)."
+        },
+        {
+          "id": "frammento_studio",
+          "testo": "Avete preso il frammento d'argento dallo studio di Mariah.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 390
+          },
+          "fonte": "src/converse/A033_Mariah.u6s:77",
+          "certezza": "media",
+          "nota": "Nessun flag: si riconosce dal possesso. Oggetto 390 ('frammento d'argento'), il pezzo che Mariah ha da tempo (riga 73), sulla mappa a 897,443 z0 (mappa/web/dati/oggetti_0.json)."
+        },
+        {
+          "id": "tavola_trovata",
+          "testo": "Avete trovato l'altra metà della tavola d'argento.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 389
+          },
+          "fonte": "src/converse/A033_Mariah.u6s:77",
+          "certezza": "media",
+          "nota": "Nessun flag. Oggetto 389 ('tavola d'argento'), sulla mappa a 155,213 z4 in un sotterraneo (oggetti_4.json). Mariah dice di aver avuto il suo pezzo da degli zingari che forse sanno dov'è l'altro (riga 54)."
+        },
+        {
+          "id": "traduzione",
+          "testo": "Mariah ha tradotto la profezia del Falso Profeta.",
+          "condizione": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "oggetto",
+                "obj": 60
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 389
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 390
+              }
+            ]
+          },
+          "fonte": "src/converse/A033_Mariah.u6s:42",
+          "certezza": "media",
+          "nota": "La traduzione (testo alla riga 89) non accende nessun flag: la condizione dice solo che ora è possibile (libro + due pezzi, righe 39-43). Per un riconoscimento esatto servirebbe sapere che si è parlato con Mariah (PNG 33) in quello stato. Il seguito è Sin'Vraal nel deserto (PNG 141, B042_Sin_Vraal.u6s), fuori da questo gruppo."
+        }
+      ]
+    },
+    {
+      "id": "runa_compassione",
+      "titolo": "La Runa della Compassione",
+      "tipo": "principale",
+      "luogo": "Britain (Conservatorio e Taverna del Cinghiale Blu)",
+      "png": [
+        8,
+        11,
+        12,
+        13,
+        15
+      ],
+      "sintesi": "Tholden affidò la runa ai bardi del Conservatorio, che l'hanno data alla piccola Ariana. Lei ve la presterà solo col permesso dei genitori, che gestiscono la Taverna del Cinghiale Blu. Il mantra, 'mu', lo sa Nan.",
+      "passi": [
+        {
+          "id": "chiede_runa",
+          "testo": "Ariana vi ha mandato a chiedere il permesso ai suoi genitori.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 7
+          },
+          "fonte": "src/converse/A013_Ariana.u6s:102",
+          "certezza": "alta",
+          "nota": "Bisogna rispondere sì a 'ti serve?' e a 'sei in una missione importante?'. Si accende anche il bit 5 (riga 103), che significa 'permesso non ancora concesso'. Tholden indica il Conservatorio (A008_Tholden.u6s:28); Nan dice il mantra (A012_Nan.u6s:48)."
+        },
+        {
+          "id": "permesso_anya",
+          "testo": "Anya vi ha dato il permesso di prendere in prestito la runa.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "flag 13 bit 7 acceso E flag 13 bit 5 spento: Anya spegne il bit 5 di Ariana quando concede il permesso. Servirebbe una condizione 'bit spento' (oppure 'altro' calcolato dal cronista)."
+          },
+          "fonte": "src/converse/A015_Anya.u6s:150",
+          "certezza": "alta",
+          "nota": "Anya parla solo mentre lavora in taverna (variabile 32 = 144, riga 9). Matt, il padre, è sordomuto (A014_Matt.u6s)."
+        },
+        {
+          "id": "runa_ottenuta",
+          "testo": "Ariana vi ha consegnato la Runa della Compassione.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 6
+          },
+          "fonte": "src/converse/A013_Ariana.u6s:120",
+          "certezza": "alta",
+          "nota": "GIVE dell'oggetto 243 all'Avatar alla riga 121. Se il bit 5 è ancora acceso (avete detto di avere il permesso senza averlo) perdete 10 punti di karma (righe 116-117) e il bit 5 resta acceso."
+        }
+      ]
+    },
+    {
+      "id": "runa_onesta",
+      "titolo": "La Runa dell'Onestà",
+      "tipo": "principale",
+      "luogo": "Moonglow",
+      "png": [
+        39,
+        40,
+        41
+      ],
+      "sintesi": "Lord Aganar affidò la runa all'onesto Beyvin, che ora riposa nelle catacombe sotto Moonglow. Penumbra conosce il mantra; Manrel, il cugino di Beyvin, ha la chiave della cripta.",
+      "passi": [
+        {
+          "id": "chiave_cripta",
+          "testo": "Manrel vi ha dato la chiave della cripta di Beyvin e dei fiori da lasciare sulla tomba.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 40,
+            "bit": 7
+          },
+          "fonte": "src/converse/A040_Manrel.u6s:113",
+          "certezza": "alta",
+          "nota": "Chiave = oggetto 64 qualità 12 (GIVE alla riga 112); fiori = oggetto 139 (NEW alla riga 111). Parole chiave beyv/serr/chia/port/crip (beyv,lock,key,door,cryp), poi due sì."
+        },
+        {
+          "id": "cripta_beyvin",
+          "testo": "Siete scesi nelle catacombe fino alla cripta di Beyvin.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 220,
+            "y": 148,
+            "z": 2,
+            "r": 3
+          },
+          "fonte": "src/converse/A041_Penumbra.u6s:43",
+          "certezza": "media",
+          "nota": "Posizione dal cartello 'La cripta di Beyvin' (libro 17, traduzione/libri.po:93) a 220,150 z2 (oggetti_2.json); raggio stimato."
+        },
+        {
+          "id": "runa_ottenuta",
+          "testo": "Avete recuperato la Runa dell'Onestà dalla tomba di Beyvin.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 242
+          },
+          "fonte": "src/converse/A041_Penumbra.u6s:57",
+          "certezza": "alta",
+          "nota": "Nessun flag: la runa (oggetto 242) giace in un mucchio d'ossa a 219,147 z2, accanto a dei fiori. Il mantra 'ahm' lo rivela Penumbra per 5 monete (riga 99)."
+        }
+      ]
+    },
+    {
+      "id": "sherry",
+      "titolo": "L'amica di Lord British",
+      "tipo": "secondaria",
+      "luogo": "Castello di Lord British",
+      "png": [
+        9,
+        5
+      ],
+      "sintesi": "Sherry, la topolina parlante di Lord British, è disposta ad aiutarvi e a seguirvi, ma prima vuole un po' di formaggio.",
+      "passi": [
+        {
+          "id": "chiede_formaggio",
+          "testo": "Sherry vi ha chiesto del formaggio.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 9,
+            "bit": 6
+          },
+          "fonte": "src/converse/A009_Sherry.u6s:63",
+          "certezza": "alta",
+          "nota": "Si accende anche alla riga 101 (domanda 'hai del formaggio?')."
+        },
+        {
+          "id": "formaggio_dato",
+          "testo": "Avete dato del formaggio a Sherry.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 9,
+            "bit": 5
+          },
+          "fonte": "src/converse/A009_Sherry.u6s:126",
+          "certezza": "alta",
+          "nota": "Formaggio = oggetto 132 (DELETE/NEW alle righe 123-124). Il brie di Rob alla Bottiglia Blu è lo stesso oggetto (A038_Rob.u6s:201); la torta di Anya no."
+        },
+        {
+          "id": "si_unisce",
+          "testo": "Sherry si è unita alla compagnia.",
+          "condizione": {
+            "tipo": "compagnia",
+            "npc": 9
+          },
+          "fonte": "src/converse/A009_Sherry.u6s:139",
+          "certezza": "alta",
+          "nota": "JOIN può fallire su una barca o con la compagnia al completo (righe 144-151). Congedandola torna al castello (LEAVE alla riga 203)."
+        }
+      ]
+    },
+    {
+      "id": "runa_valore",
+      "titolo": "La Runa del Valore",
+      "tipo": "principale",
+      "luogo": "Jhelom (taverna Spada e Barile)",
+      "png": [
+        43,
+        44,
+        48,
+        49,
+        50,
+        9
+      ],
+      "sintesi": "Nomaan vinse la runa al torneo di Zellivan, ma alla Spada e Barile un ratto gliela portò via in un buco del muro. La piccola Lyssandra ha un'idea: un topo potrebbe recuperarla. Il mantra 'ra' è nella canzone di Culham.",
+      "passi": [
+        {
+          "id": "sherry_compagnia",
+          "testo": "Sherry, la topolina di Lord British, viaggia con voi.",
+          "condizione": {
+            "tipo": "compagnia",
+            "npc": 9
+          },
+          "fonte": "src/converse/A009_Sherry.u6s:139",
+          "certezza": "alta",
+          "nota": "Sherry 'passa per aperture troppo strette per voi' (A009_Sherry.u6s:184); l'idea è di Lyssandra (A048_Lyssandra.u6s:104). Il racconto di Nomaan (A044_Nomaan.u6s:85-111) non accende flag."
+        },
+        {
+          "id": "runa_ottenuta",
+          "testo": "Avete recuperato la Runa del Valore dalla tana del ratto.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 244
+          },
+          "fonte": "src/converse/A044_Nomaan.u6s:107",
+          "certezza": "alta",
+          "nota": "Nessun flag: la runa (oggetto 244) giace a 157,843 z0, oltre la tana di topo (oggetto 213 a 156,844) nel muro della taverna; accanto ci sono anche del formaggio e un anello dell'invisibilità. Da verificare: si recupera presumibilmente guidando Sherry da sola (meccanica di gioco, non di dialogo)."
+        }
+      ]
+    },
+    {
+      "id": "lente_concava",
+      "titolo": "Una lente da duplicare",
+      "tipo": "principale",
+      "luogo": "Osservatorio di Ephemerides (Moonglow)",
+      "png": [
+        35,
+        41
+      ],
+      "sintesi": "L'astronomo Ephemerides può ricavare una copia concava della vostra lente, ma per fonderla gli serve una spada di vetro.",
+      "passi": [
+        {
+          "id": "lente_gargoyle",
+          "testo": "Avete con voi la lente dei gargoyle.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 396
+          },
+          "fonte": "mod/converse/A035_Ephemerides.u6s:125",
+          "certezza": "media",
+          "nota": "Il dialogo controlla solo il possesso dell'oggetto 396. La lente la fa il Fabbricante di lenti (PNG 170, B071_Lensmaker.u6s:125) partendo dalla lente rotta (395): fuori da questo gruppo."
+        },
+        {
+          "id": "lente_affidata",
+          "testo": "Ephemerides ha tenuto la lente per studiarla e vi ha chiesto una spada di vetro.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 35,
+            "bit": 7
+          },
+          "fonte": "mod/converse/A035_Ephemerides.u6s:145",
+          "certezza": "alta",
+          "nota": "Parole chiave lent/vort/conc (vort,lens,conc). GIVE della lente 396 a Ephemerides alla riga 146."
+        },
+        {
+          "id": "spada_vetro",
+          "testo": "Avete una spada di vetro da portare a Ephemerides.",
+          "condizione": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 35,
+                "bit": 7
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 48
+              }
+            ]
+          },
+          "fonte": "mod/converse/A035_Ephemerides.u6s:151",
+          "certezza": "media",
+          "nota": "Le spade di vetro (oggetto 48) le fabbrica Dale a Minoc (PNG 70, A070_Dale.u6s:115); se ne trovano anche nei sotterranei."
+        },
+        {
+          "id": "lente_britannia",
+          "testo": "Ephemerides ha fuso la spada di vetro e vi ha dato la lente di Britannia.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 35,
+            "bit": 6
+          },
+          "fonte": "mod/converse/A035_Ephemerides.u6s:189",
+          "certezza": "alta",
+          "nota": "Restituisce la lente 396 (riga 191) e crea la lente di Britannia, oggetto 394 (NEW alla riga 192). Penumbra, con la divinazione completa, parla di una lente viola rotta e di una blu (A041_Penumbra.u6s:219-221)."
+        }
+      ]
+    },
+    {
+      "id": "mago_di_oz",
+      "titolo": "Un libro per il re",
+      "tipo": "secondaria",
+      "luogo": "Castello di Lord British",
+      "png": [
+        5,
+        20,
+        34
+      ],
+      "sintesi": "Lord British colleziona libri rari e ha promesso una grande ricompensa a chi gli porterà una copia del 'Mago di Oz'.",
+      "passi": [
+        {
+          "id": "libro_trovato",
+          "testo": "Avete trovato una copia del Mago di Oz.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 151,
+            "qual": 75
+          },
+          "fonte": "src/converse/A005_Lord_British.u6s:248",
+          "certezza": "alta",
+          "nota": "Libro qualità 75 (= testo 74 di libri.json, 'Il Mago di Oz'), sulla mappa a 236,100 z1. Ne parlano Lord British (parole mago/oz/libr), Fyodor (A020_Fyodor.u6s:69-71) e Thariand (A034_Thariand.u6s:63)."
+        },
+        {
+          "id": "libro_consegnato",
+          "testo": "Avete consegnato il libro a Lord British, che vi ha ricompensato con delle gemme.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "nessun flag: il libro 151/75 esce dalla compagnia (DELETE, riga 270) mentre si parla con Lord British (PNG 5) e arrivano gemme (oggetto 77, fino a 20, NEW alla riga 271)."
+          },
+          "fonte": "src/converse/A005_Lord_British.u6s:270",
+          "certezza": "media",
+          "nota": "Se potete portare meno di 5 gemme Lord British rimanda la consegna (righe 252-261)."
+        }
+      ]
+    },
+    {
+      "id": "caccia_chuckles",
+      "titolo": "L'indizio del giullare",
+      "tipo": "secondaria",
+      "luogo": "Castello di Lord British, poi mezza Britannia",
+      "png": [
+        10,
+        132
+      ],
+      "sintesi": "Chuckles ha un indizio 'importante', ma non ve lo dice: vi manda a frugare nel forziere della stanza di Nystul, e da lì comincia una caccia al tesoro di pergamene per tutta Britannia.",
+      "passi": [
+        {
+          "id": "pergamena_castello",
+          "testo": "Avete trovato la prima pergamena nel forziere della stanza di Nystul.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 48
+          },
+          "fonte": "src/converse/A010_Chuckles.u6s:111",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 48: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: forziere a 296,369 z0; testo 47 (traduzione/libri.po:243): rimanda a una pianta di Serpent's Hold."
+        },
+        {
+          "id": "pergamena_serpent",
+          "testo": "Avete trovato la pergamena sotto una pianta a Serpent's Hold.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 49
+          },
+          "fonte": "traduzione/libri.po:248",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 49: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: a 557,933 z0; testo 48: rimanda a un alveare di Minoc."
+        },
+        {
+          "id": "pergamena_minoc",
+          "testo": "Avete trovato la pergamena sotto un alveare di Minoc.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 50
+          },
+          "fonte": "traduzione/libri.po:253",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 50: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: a 582,93 z0; testo 49: rimanda al clavicembalo della Taverna della Bottiglia Blu."
+        },
+        {
+          "id": "pergamena_moonglow",
+          "testo": "Avete trovato la pergamena nel clavicembalo della Bottiglia Blu.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 51
+          },
+          "fonte": "traduzione/libri.po:258",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 51: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: dentro il clavicembalo a 934,532 z0; testo 50: rimanda ai letti della prigione di Yew."
+        },
+        {
+          "id": "pergamena_yew",
+          "testo": "Avete trovato la pergamena nei letti della prigione di Yew.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 52
+          },
+          "fonte": "traduzione/libri.po:263",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 52: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: dentro un letto a 243,177 z0; testo 51: rimanda a un calderone di New Magincia."
+        },
+        {
+          "id": "pergamena_magincia",
+          "testo": "Avete trovato la pergamena sotto un calderone di New Magincia.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 53
+          },
+          "fonte": "traduzione/libri.po:268",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 53: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: a 750,668 z0; testo 52: rimanda ai leoni di pietra del castello di Lord British."
+        },
+        {
+          "id": "pergamena_leone",
+          "testo": "Avete trovato l'ultima pergamena in un leone di pietra del castello: avete vinto!",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 152,
+            "qual": 54
+          },
+          "fonte": "traduzione/libri.po:273",
+          "certezza": "media",
+          "nota": "Pergamena (oggetto 152) qualità 54: la qualità è il numero del testo più 1 (mappa/strumenti/genera_dati.py:167). Posizione: dentro un leone di pietra a 305,366 z0; testo 53: 'andate alla capanna di Iolo e chiedete al cavallo Smith l'indizio'."
+        },
+        {
+          "id": "smith",
+          "testo": "Siete andati alla capanna di Iolo a chiedere l'indizio al cavallo Smith.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 195,
+            "y": 232,
+            "z": 0,
+            "r": 8
+          },
+          "fonte": "src/converse/A004_Iolo.u6s:29",
+          "certezza": "bassa",
+          "nota": "Iolo dice che la sua capanna è nella Foresta Profonda a sud di Yew e che lì vive il cavallo Smith. Coordinate da luoghi.json ('Capanna di Iolo'). Il vero passo finale è il dialogo di Smith (PNG 132, B033_Smith.u6s), fuori da questo gruppo: meglio sostituirlo con un suo flag."
+        }
+      ]
+    },
+    {
+      "id": "ottavo_cerchio",
+      "titolo": "Il segreto dei fuochi fatui",
+      "tipo": "secondaria",
+      "luogo": "Moonglow (bottega di Xiao)",
+      "png": [
+        36,
+        201
+      ],
+      "sintesi": "Xiao insegna incantesimi di tutti i cerchi, ma quelli dell'Ottavo li vende solo a chi ha parlato con i fuochi fatui e ne ha appreso il segreto.",
+      "passi": [
+        {
+          "id": "segreto_fuochi",
+          "testo": "I fuochi fatui vi hanno svelato il loro segreto.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 201,
+            "bit": 3
+          },
+          "fonte": "src/converse/A036_Xiao.u6s:243",
+          "certezza": "media",
+          "nota": "Qui c'è solo il controllo: il bit lo accende il dialogo del Fuoco fatuo (PNG 201, B102_Wisp.u6s), fuori da questo gruppo."
+        },
+        {
+          "id": "incantesimo_ottavo",
+          "testo": "Avete comprato da Xiao un incantesimo dell'Ottavo Cerchio.",
+          "condizione": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 113
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 114
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 115
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 116
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 118
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 119
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 120
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 58,
+                "qual": 121
+              }
+            ]
+          },
+          "fonte": "src/converse/A036_Xiao.u6s:234",
+          "certezza": "media",
+          "nota": "NEW dell'incantesimo: oggetto 58 con qualità = numero dell'incantesimo (tabella L025, riga 433): Vento di morte 113, Eclissi 114, Ammaliamento di massa 115, Morte di massa 116, Melma 118, Evocazione demoniaca 119, Ferma tempo 120, Terremoto 121. Serve un libro di magia (oggetto 57). Da verificare che il cronista veda gli incantesimi dentro il libro di magia."
+        }
+      ]
+    },
+    {
+      "id": "mappa_heftimus",
+      "titolo": "Le chiacchiere di un vecchio pirata",
+      "tipo": "secondaria",
+      "luogo": "Jhelom",
+      "png": [
+        47
+      ],
+      "sintesi": "Per venti monete (o dieci, se tirate sul prezzo) il vecchio pirata Heftimus rivela dove finì il suo pezzo di mappa: nel sotterraneo Wrong, dove dei ratti gli impedirono di bruciarlo.",
+      "passi": [
+        {
+          "id": "pezzo_wrong",
+          "testo": "Avete trovato il pezzo di mappa perduto da Heftimus nel sotterraneo Wrong.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 406
+          },
+          "fonte": "src/converse/A047_Heftimus.u6s:130",
+          "certezza": "bassa",
+          "nota": "Da verificare. Il pagamento (righe 113-122) non accende flag. I pezzi di mappa sono gli oggetti 400-408; 406 giace a 149,5 z3, nella zona sotterranea sotto l'ingresso di Wrong (500,81 -> scala a 124,17 z1) ma vicina anche a Covetous (627,113 -> 155,25 z1). Altri pezzi senza portatore: 403 (237,53 z1), 400 (248,40 z4). La caccia alla mappa continua con PNG di altri gruppi (Whitsaber 76, Homer 116, Arturos 138, Morchella 156, Ybarra 185 hanno pezzi)."
+        }
+      ]
+    }
+  ],
+  "incontri": [
+    {
+      "npc": 2,
+      "nome": "Dupre",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A002_Dupre.u6s:5",
+      "nota": "Bit 0 all'inizio di ogni dialogo."
+    },
+    {
+      "npc": 3,
+      "nome": "Shamino",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A003_Shamino.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 4,
+      "nome": "Iolo",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A004_Iolo.u6s:5",
+      "nota": "Il menu segreto (spam tre volte di fila, poi humbug; righe 108-139) può accendere o spegnere qualunque bit di qualunque PNG (righe 175-205), creare oggetti (173), cambiare karma (428, 436) e quest_flag (421-422)."
+    },
+    {
+      "npc": 5,
+      "nome": "Lord British",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "prova del Compendio superata, chiave del castello consegnata",
+        "5": "vi ha spiegato la pietra nera e i portali"
+      },
+      "fonte": "src/converse/A005_Lord_British.u6s:5 (bit 0), :59 (bit 7), :160 (bit 5)"
+    },
+    {
+      "npc": 6,
+      "nome": "Nystul",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "primo colloquio fatto: libro da portare a Mariah, domanda sulla pietra"
+      },
+      "fonte": "src/converse/A006_Nystul.u6s:61 (bit 0), :10 (bit 7)",
+      "nota": "Il bit 0 si accende solo alla fine del primo colloquio."
+    },
+    {
+      "npc": 7,
+      "nome": "Geoffrey",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "primo colloquio fatto: missione dei superstiti di Cove"
+      },
+      "fonte": "src/converse/A007_Geoffrey.u6s:36 (bit 0), :16 (bit 7)",
+      "nota": "Parla solo se Lord British ha il bit 7 (riga 7)."
+    },
+    {
+      "npc": 8,
+      "nome": "Tholden",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A008_Tholden.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 9,
+      "nome": "Sherry",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "Dupre ha commentato 'parlate con un topo?' (solo con Dupre in compagnia)",
+        "6": "ha chiesto del formaggio",
+        "5": "ha ricevuto il formaggio (condizione per unirsi)"
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:39 (bit 0), :19 (bit 7), :63 e :101 (bit 6), :126 (bit 5)",
+      "nota": "Bit 0 solo chiedendo il nome. JOIN alla riga 139, LEAVE alla riga 203."
+    },
+    {
+      "npc": 10,
+      "nome": "Chuckles",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A010_Chuckles.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 11,
+      "nome": "Kenneth",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "mod/converse/A011_Kenneth.u6s:9",
+      "nota": "Bit 0 all'inizio del dialogo."
+    },
+    {
+      "npc": 12,
+      "nome": "Nan",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A012_Nan.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 13,
+      "nome": "Ariana",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "in attesa del permesso dei genitori per la runa (spento alla consegna, riga 119)",
+        "5": "permesso non ancora concesso (spento da Anya, A015_Anya.u6s:150; se ancora acceso alla consegna -10 karma)",
+        "6": "Runa della Compassione consegnata",
+        "4": "le avete promesso di tornare ad ascoltarla da grande (+10 karma)"
+      },
+      "fonte": "src/converse/A013_Ariana.u6s:14 (bit 0), :102 (bit 7), :103 (bit 5), :120 (bit 6), :77 (bit 4)",
+      "nota": "Bit 0 dopo averle detto il vostro nome al primo incontro."
+    },
+    {
+      "npc": 14,
+      "nome": "Matt",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A014_Matt.u6s:11",
+      "nota": "È sordomuto: il bit 0 si accende solo se Dupre è in compagnia e ve lo presenta."
+    },
+    {
+      "npc": 15,
+      "nome": "Anya",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A015_Anya.u6s:128",
+      "nota": "Parla solo mentre lavora in taverna (riga 9). Bit 0 al congedo del primo colloquio. Spegne il bit 5 di Ariana (riga 150)."
+    },
+    {
+      "npc": 16,
+      "nome": "Gwenneth",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "comprata l'unica balestra tripla (400 monete)",
+        "3": "vi ha fatto credito una volta (solo con Iolo in compagnia)"
+      },
+      "fonte": "src/converse/A016_Gwenneth.u6s:12 (bit 0), :186 (bit 2), :451 (bit 3)"
+    },
+    {
+      "npc": 17,
+      "nome": "Peyton",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A017_Peyton.u6s:19 (anche :27)"
+    },
+    {
+      "npc": 18,
+      "nome": "Max",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A018_Max.u6s:13"
+    },
+    {
+      "npc": 19,
+      "nome": "Lazeena",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A019_Lazeena.u6s:19",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 20,
+      "nome": "Fyodor",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A020_Fyodor.u6s:27",
+      "nota": "Bit 0 chiedendo il nome e dicendo il vostro."
+    },
+    {
+      "npc": 21,
+      "nome": "Daver",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A021_Daver.u6s:15",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 22,
+      "nome": "Efram",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A022_Efram.u6s:25",
+      "nota": "Bit 0 al saluto, solo quando è in bottega."
+    },
+    {
+      "npc": 23,
+      "nome": "Rufus",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A023_Rufus.u6s:35",
+      "nota": "Bit 0 al saluto, solo quando è alla forgia."
+    },
+    {
+      "npc": 24,
+      "nome": "Nema",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A024_Nema.u6s:14",
+      "nota": "Bit 0 chiedendo il nome e dicendo il vostro."
+    },
+    {
+      "npc": 25,
+      "nome": "Cullen",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A025_Cullen.u6s:11"
+    },
+    {
+      "npc": 26,
+      "nome": "Tiberius",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A026_Tiberius.u6s:40",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 27,
+      "nome": "Wilbur",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A027_Wilbur.u6s:13"
+    },
+    {
+      "npc": 28,
+      "nome": "Arty",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A028_Arty.u6s:13",
+      "nota": "Bit 0 al saluto solo se NON è in taverna a bere (variabile 32 diversa da 138)."
+    },
+    {
+      "npc": 29,
+      "nome": "Lynn",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A029_Lynn.u6s:14"
+    },
+    {
+      "npc": 30,
+      "nome": "Terri",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A030_Terri.u6s:130",
+      "nota": "Bit 0 al primo colloquio, non mentre mangia."
+    },
+    {
+      "npc": 31,
+      "nome": "Kytyn",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A031_Kytyn.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 32,
+      "nome": "Maldric",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A032_Maldric.u6s:8"
+    },
+    {
+      "npc": 33,
+      "nome": "Mariah",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "5": "superata la prova sulle sillabe magiche",
+        "7": "ha esaminato il Libro delle Profezie (prima lettura del titolo)"
+      },
+      "fonte": "src/converse/A033_Mariah.u6s:15 (bit 0), :182 (bit 5), :85 (bit 7)",
+      "nota": "Bit 0 solo chiedendo il nome, possibile solo dopo la prova."
+    },
+    {
+      "npc": 34,
+      "nome": "Thariand",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A034_Thariand.u6s:12",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 35,
+      "nome": "Ephemerides",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "ha preso in custodia la lente gargoyle (oggetto 396)",
+        "6": "ha fatto la copia concava: lente di Britannia (oggetto 394) consegnata"
+      },
+      "fonte": "mod/converse/A035_Ephemerides.u6s:38 (bit 0), :145 (bit 7), :189 (bit 6)",
+      "nota": "Bit 0 solo chiedendo il nome. Di notte guarda al telescopio e non parla (righe 11-19)."
+    },
+    {
+      "npc": 36,
+      "nome": "Xiao",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A036_Xiao.u6s:25",
+      "nota": "Bit 0 solo chiedendo il nome. Legge il bit 3 del Fuoco fatuo (PNG 201) per l'Ottavo Cerchio (riga 243)."
+    },
+    {
+      "npc": 37,
+      "nome": "Dargoth",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A037_Dargoth.u6s:42",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 38,
+      "nome": "Rob",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A038_Rob.u6s:20",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 39,
+      "nome": "Aganar",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A039_Aganar.u6s:13"
+    },
+    {
+      "npc": 40,
+      "nome": "Manrel",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "vi ha dato la chiave della cripta di Beyvin (64/12) e i fiori (139)"
+      },
+      "fonte": "src/converse/A040_Manrel.u6s:14 (bit 0), :113 (bit 7)",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 41,
+      "nome": "Penumbra",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A041_Penumbra.u6s:9",
+      "nota": "Il bit 0 di Penumbra è letto da Taynith (B037_Taynith.u6s:88; mod/converse:90)."
+    },
+    {
+      "npc": 42,
+      "nome": "Derydlus",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A042_Derydlus.u6s:9"
+    },
+    {
+      "npc": 43,
+      "nome": "Zellivan",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A043_Zellivan.u6s:11"
+    },
+    {
+      "npc": 44,
+      "nome": "Nomaan",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A044_Nomaan.u6s:21",
+      "nota": "Non parla durante la rissa (variabile 32 = 153)."
+    },
+    {
+      "npc": 45,
+      "nome": "Stelnar",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "Shamino ve l'ha presentato (Shamino in compagnia al primo incontro)"
+      },
+      "fonte": "src/converse/A045_Stelnar.u6s:24 o :33 (bit 0), :25 (bit 2)",
+      "nota": "Senza Shamino il bit 0 si accende solo chiedendo il nome."
+    },
+    {
+      "npc": 46,
+      "nome": "Van Kellian",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A046_Van_Kellian.u6s:14"
+    },
+    {
+      "npc": 47,
+      "nome": "Heftimus",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A047_Heftimus.u6s:35",
+      "nota": "Bisogna dargli almeno una moneta, altrimenti sputa e se ne va (righe 9-12, 133); poi chiedere il nome."
+    },
+    {
+      "npc": 48,
+      "nome": "Lyssandra",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A048_Lyssandra.u6s:27",
+      "nota": "Bit 0 solo chiedendo il nome."
+    },
+    {
+      "npc": 49,
+      "nome": "Culham",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A049_Culham.u6s:18",
+      "nota": "Bit 0 solo se al primo incontro gli dite il vostro vero nome (confronto con il nome del giocatore, riga 17)."
+    },
+    {
+      "npc": 50,
+      "nome": "Jerris",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/A050_Jerris.u6s:41",
+      "nota": "Bit 0 chiedendo il nome e dicendo il vostro."
+    }
+  ],
+  "traguardi": [
+    {
+      "id": "vero_avatar",
+      "titolo": "Il vero Avatar",
+      "descrizione": "Superate la prova del Compendio e ricevete da Lord British la chiave del castello.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 5,
+        "bit": 7
+      },
+      "fonte": "src/converse/A005_Lord_British.u6s:59",
+      "certezza": "alta"
+    },
+    {
+      "id": "pietra_dei_portali",
+      "titolo": "Pietre che aprono portali",
+      "descrizione": "Chiedete a Lord British della pietra nera che vi ha riportati in Britannia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 5,
+        "bit": 5
+      },
+      "fonte": "src/converse/A005_Lord_British.u6s:160",
+      "certezza": "alta"
+    },
+    {
+      "id": "rapporto_capitano",
+      "titolo": "A rapporto dal Capitano",
+      "descrizione": "Sir Geoffrey vi racconta della spedizione fallita al Santuario della Compassione.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 7,
+        "bit": 7
+      },
+      "fonte": "src/converse/A007_Geoffrey.u6s:16",
+      "certezza": "alta"
+    },
+    {
+      "id": "esame_mariah",
+      "titolo": "Il sapere del Compendio",
+      "descrizione": "Rispondete alla domanda di Mariah su una sillaba magica.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 5
+      },
+      "fonte": "src/converse/A033_Mariah.u6s:182",
+      "certezza": "alta"
+    },
+    {
+      "id": "libro_profezie",
+      "titolo": "Una scrittura sconosciuta",
+      "descrizione": "Mariah riconosce la lingua del libro trovato da Iolo.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 33,
+        "bit": 7
+      },
+      "fonte": "src/converse/A033_Mariah.u6s:85",
+      "certezza": "alta"
+    },
+    {
+      "id": "tavola_ricomposta",
+      "titolo": "La tavola ricomposta",
+      "descrizione": "Riunite le due metà dell'antica tavola d'argento.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "oggetto",
+            "obj": 389
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 390
+          }
+        ]
+      },
+      "fonte": "src/converse/A033_Mariah.u6s:42",
+      "certezza": "media",
+      "nota": "Nessun flag: possesso contemporaneo degli oggetti 389 e 390."
+    },
+    {
+      "id": "runa_compassione",
+      "titolo": "La Runa della Compassione",
+      "descrizione": "Ottenete la runa dalla piccola Ariana.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 13,
+        "bit": 6
+      },
+      "fonte": "src/converse/A013_Ariana.u6s:120",
+      "certezza": "alta"
+    },
+    {
+      "id": "runa_onesta",
+      "titolo": "La Runa dell'Onestà",
+      "descrizione": "Recuperate la runa dalla tomba di Beyvin.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 242
+      },
+      "fonte": "src/converse/A041_Penumbra.u6s:57",
+      "certezza": "alta",
+      "nota": "Nessun flag: possesso dell'oggetto 242."
+    },
+    {
+      "id": "runa_valore",
+      "titolo": "La Runa del Valore",
+      "descrizione": "Strappate la runa di Nomaan alla tana del ratto.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 244
+      },
+      "fonte": "src/converse/A044_Nomaan.u6s:107",
+      "certezza": "alta",
+      "nota": "Nessun flag: possesso dell'oggetto 244."
+    },
+    {
+      "id": "chiave_cripta",
+      "titolo": "Fiori per un cugino",
+      "descrizione": "Convincete Manrel ad affidarvi la chiave della cripta di Beyvin.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 40,
+        "bit": 7
+      },
+      "fonte": "src/converse/A040_Manrel.u6s:113",
+      "certezza": "alta"
+    },
+    {
+      "id": "lente_britannia",
+      "titolo": "Una lente concava",
+      "descrizione": "Ephemerides fonde una spada di vetro e vi consegna la lente di Britannia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 35,
+        "bit": 6
+      },
+      "fonte": "mod/converse/A035_Ephemerides.u6s:189",
+      "certezza": "alta"
+    },
+    {
+      "id": "topo_parlante",
+      "titolo": "Parlate con un topo?",
+      "descrizione": "Dupre dubita della vostra sanità mentale quando vi vede chiacchierare con Sherry.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 9,
+        "bit": 7
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:19",
+      "certezza": "alta",
+      "nota": "Solo se Dupre è in compagnia al primo dialogo con Sherry."
+    },
+    {
+      "id": "formaggio_sherry",
+      "titolo": "Un pezzo di formaggio",
+      "descrizione": "Regalate del formaggio a Sherry.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 9,
+        "bit": 5
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:126",
+      "certezza": "alta"
+    },
+    {
+      "id": "compagna_minuscola",
+      "titolo": "La compagna più piccola",
+      "descrizione": "Sherry, la topolina di Lord British, si unisce alla compagnia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 9
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:139",
+      "certezza": "alta"
+    },
+    {
+      "id": "spiritwood",
+      "titolo": "Vecchi compagni dello Spiritwood",
+      "descrizione": "Shamino vi presenta il suo vecchio compagno d'avventure Stelnar Starhelm.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 45,
+        "bit": 2
+      },
+      "fonte": "src/converse/A045_Stelnar.u6s:25",
+      "certezza": "alta",
+      "nota": "Solo con Shamino in compagnia al primo incontro con Stelnar."
+    },
+    {
+      "id": "corte_lord_british",
+      "titolo": "Di casa a corte",
+      "descrizione": "Fate conoscenza con Nystul, Sir Geoffrey, Tholden, Sherry, Chuckles e il cuoco Maldric.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 6,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 7,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 8,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 9,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 10,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 32,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A006_Nystul.u6s:61, A007_Geoffrey.u6s:36, A008_Tholden.u6s:12, A009_Sherry.u6s:39, A010_Chuckles.u6s:12, A032_Maldric.u6s:8",
+      "certezza": "alta",
+      "nota": "Tholden, Sherry e Chuckles si 'conoscono' solo chiedendo il nome."
+    },
+    {
+      "id": "conservatorio",
+      "titolo": "Amici del Conservatorio",
+      "descrizione": "Conoscete i bardi Kenneth e Nan e la loro allieva Ariana.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 11,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 12,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "mod/converse/A011_Kenneth.u6s:9, src/converse/A012_Nan.u6s:12, A013_Ariana.u6s:14",
+      "certezza": "alta"
+    },
+    {
+      "id": "volti_di_britain",
+      "titolo": "Volti di Britain",
+      "descrizione": "Fate conoscenza con tutti gli abitanti della città di Britain, dal fabbro Max al campanaro Daver.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 14,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 15,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 16,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 17,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 18,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 19,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 20,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 21,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 22,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 23,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 24,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 25,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 26,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 27,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 28,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 29,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 30,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 31,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A014_Matt.u6s:11 ... A031_Kytyn.u6s:12 (vedi 'incontri')",
+      "certezza": "alta",
+      "nota": "PNG 14-31. Matt si conosce solo con Dupre in compagnia; Anya solo al congedo mentre lavora; Arty solo fuori dalla taverna."
+    },
+    {
+      "id": "studiosi_lycaeum",
+      "titolo": "Tra gli studiosi",
+      "descrizione": "Conoscete Mariah, Thariand, Ephemerides, Xiao e Dargoth.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 33,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 34,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 35,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 36,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 37,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A033_Mariah.u6s:15, A034_Thariand.u6s:12, mod/converse/A035_Ephemerides.u6s:38, src/converse/A036_Xiao.u6s:25, A037_Dargoth.u6s:42",
+      "certezza": "alta"
+    },
+    {
+      "id": "gente_di_moonglow",
+      "titolo": "Gente di Moonglow",
+      "descrizione": "Conoscete Rob, Lord Aganar, Manrel, Penumbra e Derydlus.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 38,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 39,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 40,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 41,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 42,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A038_Rob.u6s:20, A039_Aganar.u6s:13, A040_Manrel.u6s:14, A041_Penumbra.u6s:9, A042_Derydlus.u6s:9",
+      "certezza": "alta"
+    },
+    {
+      "id": "spada_e_barile",
+      "titolo": "Habitué della Spada e Barile",
+      "descrizione": "Fate amicizia con gli avventori della taverna di Jhelom: Stelnar, Van Kellian, Lyssandra, Culham e Jerris.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 45,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 46,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 48,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 49,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 50,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A045_Stelnar.u6s:24, A046_Van_Kellian.u6s:14, A048_Lyssandra.u6s:27, A049_Culham.u6s:18, A050_Jerris.u6s:41",
+      "certezza": "alta",
+      "nota": "Culham si 'conosce' solo se gli dite il vostro vero nome. Arvin (51), l'oste, è fuori da questo gruppo."
+    },
+    {
+      "id": "jhelom",
+      "titolo": "Benvenuti a Jhelom",
+      "descrizione": "Conoscete Lord Zellivan, Nomaan l'armaiolo e il vecchio pirata Heftimus.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 43,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 44,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 47,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/A043_Zellivan.u6s:11, A044_Nomaan.u6s:21, A047_Heftimus.u6s:35",
+      "certezza": "alta",
+      "nota": "Heftimus parla solo dopo che gli avete dato almeno una moneta."
+    },
+    {
+      "id": "promessa_ariana",
+      "titolo": "Una promessa a una bambina",
+      "descrizione": "Promettete ad Ariana di tornare ad ascoltarla suonare quando sarà grande.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 13,
+        "bit": 4
+      },
+      "fonte": "src/converse/A013_Ariana.u6s:77",
+      "certezza": "alta",
+      "nota": "Dà anche 10 punti di karma (riga 76). Rispondere no toglie 5 punti (riga 70)."
+    },
+    {
+      "id": "bugia_ariana",
+      "titolo": "Una bugia a fin di bene?",
+      "descrizione": "Vi fate dare la runa da Ariana giurando di avere il permesso dei genitori... senza averlo.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 6
+          },
+          {
+            "tipo": "flag",
+            "npc": 13,
+            "bit": 5
+          }
+        ]
+      },
+      "fonte": "src/converse/A013_Ariana.u6s:116",
+      "certezza": "alta",
+      "nota": "Costa 10 punti di karma (riga 117); il bit 5 resta acceso per sempre."
+    },
+    {
+      "id": "permesso_onesto",
+      "titolo": "Con il permesso della mamma",
+      "descrizione": "Ottenete la runa di Ariana dopo aver chiesto davvero il permesso ad Anya.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "flag 13 bit 6 acceso e flag 13 bit 5 spento (bit 5 spento da Anya, A015_Anya.u6s:150)."
+      },
+      "fonte": "src/converse/A015_Anya.u6s:150",
+      "certezza": "alta"
+    },
+    {
+      "id": "speranza_matt",
+      "titolo": "Una speranza per Matt",
+      "descrizione": "Promettete ad Anya di cercare una magia che ridia l'udito a suo marito.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: risposta 'sì' ad Anya (righe 153-156; il 'no' toglie 5 di karma, riga 162). Servirebbe intercettare la risposta nel dialogo."
+      },
+      "fonte": "src/converse/A015_Anya.u6s:156",
+      "certezza": "alta",
+      "nota": "Nei dialoghi non esiste un seguito: Matt resta sordomuto."
+    },
+    {
+      "id": "menu_dei_bari",
+      "titolo": "Il menu dei bari",
+      "descrizione": "Dite a Iolo tre volte 'spam' e poi 'humbug': si apre il menu segreto degli sviluppatori.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: servirebbe riconoscere l'apertura del menu (testo 'Menu segreto dei bari!', riga 139). Il menu stesso può falsare flag, karma e quest_flag."
+      },
+      "fonte": "src/converse/A004_Iolo.u6s:115",
+      "certezza": "alta"
+    },
+    {
+      "id": "storia_di_dupre",
+      "titolo": "La storia del torneo",
+      "descrizione": "Chiedete a Iolo la sua storia preferita mentre Dupre è in compagnia: Dupre non gradisce.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parola 'stor' a Iolo con Dupre in compagnia (righe 87-97)."
+      },
+      "fonte": "src/converse/A004_Iolo.u6s:94",
+      "certezza": "alta"
+    },
+    {
+      "id": "signor_naso",
+      "titolo": "Signor Naso",
+      "descrizione": "Chiamate Lord British con il soprannome che non sopporta.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole mr/nose/nas/sign a Lord British (righe 216-218, 274-280)."
+      },
+      "fonte": "src/converse/A005_Lord_British.u6s:275",
+      "certezza": "alta"
+    },
+    {
+      "id": "balestra_tripla",
+      "titolo": "Tre dardi in un colpo",
+      "descrizione": "Comprate da Gwenneth l'unica balestra tripla che abbia mai messo in vendita.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 16,
+        "bit": 2
+      },
+      "fonte": "src/converse/A016_Gwenneth.u6s:186",
+      "certezza": "alta",
+      "nota": "Si chiede con la parola 'trip', mai evidenziata nel dialogo. Costa 400 monete (oggetto 50)."
+    },
+    {
+      "id": "credito_gwenneth",
+      "titolo": "Sulla fiducia",
+      "descrizione": "Con Iolo al vostro fianco, Gwenneth vi fa credito per un'arma che non potete permettervi.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 16,
+        "bit": 3
+      },
+      "fonte": "src/converse/A016_Gwenneth.u6s:451",
+      "certezza": "alta"
+    },
+    {
+      "id": "miao",
+      "titolo": "Miao!",
+      "descrizione": "Spaventate Sherry nominando i gatti.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole gatt/miao/miag/buh (cat,meow,boo) a Sherry (righe 32-35); Sherry fugge (WORKTYPE 154, riga 154)."
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:34",
+      "certezza": "alta"
+    },
+    {
+      "id": "salute",
+      "titolo": "Salute!",
+      "descrizione": "Rispondete 'salute' allo starnuto di Sherry.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole etci/salu/polv (kerc,bles,gesh,snee,dust) a Sherry (righe 66-71)."
+      },
+      "fonte": "src/converse/A009_Sherry.u6s:70",
+      "certezza": "alta"
+    },
+    {
+      "id": "prima_pergamena",
+      "titolo": "Frugare nella stanza di Nystul",
+      "descrizione": "Seguite il consiglio di Chuckles e trovate la pergamena nel forziere di Nystul.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 48
+      },
+      "fonte": "src/converse/A010_Chuckles.u6s:111",
+      "certezza": "media",
+      "nota": "Qualità = numero del testo (47) + 1."
+    },
+    {
+      "id": "caccia_completata",
+      "titolo": "Ho eyo he hum!",
+      "descrizione": "Trovate l'ultima pergamena della caccia al tesoro di Chuckles.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 152,
+        "qual": 54
+      },
+      "fonte": "traduzione/libri.po:273",
+      "certezza": "media",
+      "nota": "Pergamena del testo 53, dentro un leone di pietra del castello (305,366 z0)."
+    },
+    {
+      "id": "barzelletta",
+      "titolo": "Una suora, un drago e un pinguino",
+      "descrizione": "Chiedete a Chuckles la sua barzelletta migliore.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole sche/giul (jest) a Chuckles (righe 59-61, 113-123)."
+      },
+      "fonte": "src/converse/A010_Chuckles.u6s:114",
+      "certezza": "alta"
+    },
+    {
+      "id": "fusa",
+      "titolo": "Fusa",
+      "descrizione": "Chiedete a Kytyn, la curatrice del museo, di fare le fusa.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole fusa/miao/purr a Kytyn (righe 98-101)."
+      },
+      "fonte": "src/converse/A031_Kytyn.u6s:100",
+      "certezza": "alta"
+    },
+    {
+      "id": "cavallo_parlante",
+      "titolo": "Un cavallo che parla?",
+      "descrizione": "Chiedete a Wilbur, lo stalliere, del cavallo parlante: diventa nervosissimo.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole parl/ed/smit (ed,smit,talk) a Wilbur (righe 35-40)."
+      },
+      "fonte": "src/converse/A027_Wilbur.u6s:37",
+      "certezza": "alta"
+    },
+    {
+      "id": "sogno_preferito",
+      "titolo": "Il sogno preferito",
+      "descrizione": "Chiedete a Nema dei suoi sogni... e guardatela addormentarsi sul più bello.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole sogn/dream a Nema (righe 91-102; WORKTYPE 145, riga 101)."
+      },
+      "fonte": "src/converse/A024_Nema.u6s:99",
+      "certezza": "alta"
+    },
+    {
+      "id": "terra_piatta",
+      "titolo": "La Terra è piatta",
+      "descrizione": "Ephemerides vi mostra i progetti del suo planetario... per un mondo piatto.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parola plan/orre (orrery) o roto/tond/glob (roun) a Ephemerides (righe 91-102)."
+      },
+      "fonte": "mod/converse/A035_Ephemerides.u6s:97",
+      "certezza": "alta"
+    },
+    {
+      "id": "occhi_sul_cielo",
+      "titolo": "Occhi sul cielo",
+      "descrizione": "Possedete un sestante, un telescopio e una sfera di cristallo, come quelli della bottega di Ephemerides.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "oggetto",
+            "obj": 93
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 154
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 155
+          }
+        ]
+      },
+      "fonte": "mod/converse/A035_Ephemerides.u6s:258",
+      "certezza": "media",
+      "nota": "Si possono anche trovare altrove; telescopio e sfera si comprano solo grazie alla correzione F3."
+    },
+    {
+      "id": "ottavo_cerchio",
+      "titolo": "L'Ottavo Cerchio",
+      "descrizione": "Imparate da Xiao un incantesimo dell'Ottavo Cerchio.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 113
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 114
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 115
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 116
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 118
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 119
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 120
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 58,
+            "qual": 121
+          }
+        ]
+      },
+      "fonte": "src/converse/A036_Xiao.u6s:234",
+      "certezza": "media",
+      "nota": "Da verificare che il cronista veda gli incantesimi dentro il libro di magia."
+    },
+    {
+      "id": "divinazione",
+      "titolo": "Il futuro costa caro",
+      "descrizione": "Continuate a pagare Penumbra finché la visione non si fa chiara.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: sette offerte di fila nella divinazione (righe 101-225); la visione finale parla di una lente viola rotta e di una blu."
+      },
+      "fonte": "src/converse/A041_Penumbra.u6s:215",
+      "certezza": "alta"
+    },
+    {
+      "id": "brindisi_manrel",
+      "titolo": "Alla salute di Manrel!",
+      "descrizione": "Nominate Manrel a Derydlus quando il suo compagno di bevute è nei paraggi.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parola manr a Derydlus con Manrel (PNG 40) vicino (righe 45-55)."
+      },
+      "fonte": "src/converse/A042_Derydlus.u6s:51",
+      "certezza": "alta"
+    },
+    {
+      "id": "topo_o_ratto",
+      "titolo": "Topo o ratto?",
+      "descrizione": "Chiedete a Culham della runa di Nomaan mentre Stelnar e Jerris sono vicini: scoppia una rissa.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parole runa/topo/ratt/noma a Culham con Jerris (50) e Stelnar (45) vicini (righe 109-124); il cronista non vede i WORKTYPE 153 (righe 180-189)."
+      },
+      "fonte": "src/converse/A049_Culham.u6s:120",
+      "certezza": "alta"
+    },
+    {
+      "id": "nome_falso",
+      "titolo": "Un nome in cerca di storia",
+      "descrizione": "Presentatevi a Culham con un nome falso.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: al primo incontro il nome detto è diverso da quello del giocatore (righe 14-23); in quel caso il bit 0 di Culham resta spento."
+      },
+      "fonte": "src/converse/A049_Culham.u6s:22",
+      "certezza": "alta"
+    },
+    {
+      "id": "pirata_informatore",
+      "titolo": "Informazioni a pagamento",
+      "descrizione": "Pagate il vecchio Heftimus per sapere dove finì il suo pezzo di mappa.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: parola mapp/pezz (map) e pagamento di 20 o 10 monete (righe 61-64, 94-131)."
+      },
+      "fonte": "src/converse/A047_Heftimus.u6s:130",
+      "certezza": "alta"
+    },
+    {
+      "id": "armatore",
+      "titolo": "Armatore",
+      "descrizione": "Comprate da Arty il mastro d'ascia l'atto di proprietà di una nave.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "oggetto",
+            "obj": 149,
+            "qual": 7
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 149,
+            "qual": 8
+          }
+        ]
+      },
+      "fonte": "src/converse/A028_Arty.u6s:205",
+      "certezza": "alta",
+      "nota": "Atti con qualità 7 e 8 (300 monete, tabelle alle righe 274-277)."
+    },
+    {
+      "id": "barchetta",
+      "titolo": "Una barca a remi",
+      "descrizione": "Comprate da Arty l'atto di proprietà di una scialuppa.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "oggetto",
+            "obj": 149,
+            "qual": 134
+          },
+          {
+            "tipo": "oggetto",
+            "obj": 149,
+            "qual": 135
+          }
+        ]
+      },
+      "fonte": "src/converse/A028_Arty.u6s:205",
+      "certezza": "alta",
+      "nota": "Atti con qualità 134 e 135 (40 monete)."
+    },
+    {
+      "id": "pepite_in_corone",
+      "titolo": "Pepite in corone",
+      "descrizione": "Fate cambiare a Terri le vostre pepite d'oro in monete della zecca reale.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: le pepite (oggetto 89) spariscono e arrivano 10 monete per pepita (righe 108-121)."
+      },
+      "fonte": "src/converse/A030_Terri.u6s:112",
+      "certezza": "alta"
+    },
+    {
+      "id": "resurrezione",
+      "titolo": "E i morti tornano a vivere!",
+      "descrizione": "Fate resuscitare un compagno caduto da Tiberius a Britain o da Dargoth al Lycaeum.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: RESURRECT dopo 400 monete (A026_Tiberius.u6s:394, A037_Dargoth.u6s:364); si potrebbe riconoscere dal ritorno in compagnia di un membro morto."
+      },
+      "fonte": "src/converse/A026_Tiberius.u6s:394",
+      "certezza": "alta"
+    },
+    {
+      "id": "carita_tiberius",
+      "titolo": "Povero, ma giusto",
+      "descrizione": "Tiberius vi cura gratis: non avete di che pagare, ma la vostra causa è giusta.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "nessun flag: cura senza offerta se il karma è almeno 40 e l'oro non basta (righe 171-183, 294-306)."
+      },
+      "fonte": "src/converse/A026_Tiberius.u6s:176",
+      "certezza": "alta"
+    }
+  ],
+  "dubbi": [
+    "Menu segreto di Iolo (A004_Iolo.u6s:108-139): chi lo usa può accendere/spegnere qualunque bit di qualunque PNG, creare oggetti e cambiare karma e quest_flag. Il cronista registrerebbe progressi falsi: valutare se ignorarli o marcarli (non c'è un flag che dica che il menu è stato usato).",
+    "Ariana (13): il passo 'permesso ottenuto' e il traguardo 'Con il permesso della mamma' richiedono un bit SPENTO (13/5) con un altro acceso: il formato attuale non ha una condizione 'bit spento', li ho messi come 'altro'.",
+    "Mariah (33): la traduzione della profezia non accende nessun flag (A033_Mariah.u6s:89). Ho usato il possesso contemporaneo di 60+389+390, che dice solo che la traduzione è possibile.",
+    "Lord British (5): la consegna del Mago di Oz non accende flag (righe 270-271): riconoscibile solo dalla sparizione del libro 151/75 con arrivo di gemme 77 vicino a Lord British.",
+    "Rune dell'Onestà (242) e del Valore (244): nessun dialogo le consegna, sono oggetti sulla mappa (219,147 z2 e 157,843 z0); le condizioni usano il possesso. Per il Valore presumo che si recuperi con Sherry in modalità solitaria attraverso la tana di topo (156,844): meccanica di gioco da confermare.",
+    "Caccia al tesoro di Chuckles: ho assunto qualità pergamena = numero del testo + 1 (mappa/strumenti/genera_dati.py:167). Da confermare sul motore. Il passo finale è il dialogo di Smith (PNG 132, B033_Smith.u6s): chi lo legge dovrebbe fornire il flag che chiude la caccia.",
+    "Heftimus (47): il pezzo di mappa 'nel sotterraneo Wrong' è probabilmente l'oggetto 406 (149,5 z3), ma la zona è condivisa con Covetous; potrebbe essere 403 o 400. Da verificare da chi segue la caccia alla mappa del capitano Hawkins (Whitsaber 76, Homer 116, Arturos 138, Morchella 156, Ybarra 185).",
+    "Xiao (36): l'acquisto crea l'incantesimo (oggetto 58, qualità = numero incantesimo) nell'inventario: non so se il cronista veda gli incantesimi una volta messi nel libro di magia.",
+    "Continuazioni fuori gruppo: Gertan a Cove (124, B025) dopo Geoffrey; Sin'Vraal (141, B042) dopo la traduzione di Mariah; Fabbricante di lenti (170, B071) prima di Ephemerides; Dale (70, A070) per la spada di vetro; Fuoco fatuo (201, B102) per l'Ottavo Cerchio; Smith (132, B033) per la caccia di Chuckles; Charlotte (95, A095), la tessitrice di seta citata da Fyodor per la mongolfiera (A020_Fyodor.u6s:79-94).",
+    "Taynith (B037) legge il bit 0 di Penumbra (41): chi cura B037 tenga conto che il bit si accende al primo saluto (A041_Penumbra.u6s:9).",
+    "Anya (15) chiede di trovare una magia per ridare l'udito a Matt (A015_Anya.u6s:54-61, 152-164), ma nessun dialogo del gruppo ha un seguito: sembra un filo senza conclusione (lo tengo solo come traguardo 'altro').",
+    "Coordinate usate nei passi 'luogo' (Cove, cripta di Beyvin, capanna di Iolo): prese da luoghi.json e dalla posizione di cartelli/oggetti; i raggi sono stime."
+  ]
+}

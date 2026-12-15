@@ -1,0 +1,192 @@
+; Foodmaker - CONVERSE.B elemento 76, NPC 175
+; F6.4, "Troppo tardi?", il contorno facoltativo (mappa/studio/PROGETTO_F6.md par. 3.4, D20 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.2). Quando il Fabbricante e' tornato al lavoro (bit 1 di 172, acceso in
+;   mod/converse/B073_Goodscrafter.u6s), alla parola "good" (it. "arti,good") il Cuoco, che lo trovava patetico
+;   (righe 58-65), dice di avergli cucinato il primo pasto da un mese. Legge soltanto: nessun bit acceso, niente
+;   karma od oggetti, niente IF annidati.
+    SIDENT 175 "Foodmaker"
+    SLOOK "a large and boisterous gargoyle.*\n\nHe carries a 'knife' large enough to be a sword!"
+    WAIT
+    SCONVERSE
+    TEXT "\n"
+    IF 21 VAR d3:1 EQ d3:76 d3:0 OBJINPARTY d3:1 EQ LAND EVAL
+    JUMP L000
+    ENDIF
+    IF 21 VAR EVAL
+    TEXT "\"The False Prophet!\" the gargoyle shouts. \"Begone, begone!\""
+    ELSE
+    TEXT "\"An-bal-sil-fer!\" the gargoyle shouts. \"Gres por! Gres por!\""
+    ENDIF
+    WAIT
+    IF d3:4 INPARTY EVAL
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\nHalf-jokingly, Iolo says, \"We'd better do as he says.\""
+    WAIT
+    TEXT "\n\n\"After all, we don't know what kind of meat that is!\n"
+    BYE
+    ELSE
+    TEXT "\n"
+    BYE
+    ENDIF
+L000:
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"To welcome you back, False Prophet!\""
+    ELSE
+    TEXT "\"The False Prophet!\""
+    WAIT
+    TEXT "\n\n\"To welcome you to my place of cooking.\""
+    ENDIF
+    WAIT
+    TEXT "\n\n\"To offer you the best @food in all the world!\""
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "food"
+    ANSWER
+    IF 32 VAR d3:143 NE EVAL
+    TEXT "\"To not have food on me. To have you visit my shop.\""
+    JUMP L001
+    ENDIF
+    JUMP L002
+    KEYWORDS "hors,meat"
+    ANSWER
+    TEXT "\"To be famous among all gargoyles for the quality of my horseflesh!\""
+    JUMP L001
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"To be called Foodmaker, not having a name yet.\""
+    WAIT
+    TEXT "\n\n\"But to be the finest cook in the land!\""
+    WAIT
+    TEXT "\n\n\"To receive a name someday soon for my skill!\""
+    JUMP L001
+    KEYWORDS "good"
+    ANSWER
+; F6.4: il Fabbricante e' tornato al lavoro
+    IF d3:172 d3:1 FLAG EVAL
+    TEXT "\"The goodscrafter? To have cooked his first meal in a month!\" the huge gargoyle laughs."
+    JUMP L001
+    ENDIF
+    TEXT "\"The goodscrafter? To be pathetic!\" the huge gargoyle scowls."
+    WAIT
+    TEXT "\n\n\"To have self-pity, when strength and long work will give success!\""
+    WAIT
+    TEXT "\n\n\"To wish to hear no more about that creature.\""
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"To cook and serve food for all the gargoyles who live in these parts!\""
+    WAIT
+    TEXT "\n\n\"Also to guide and instruct the @wingless ones in cooking chores.\""
+    JUMP L001
+    KEYWORDS "wing"
+    ANSWER
+    TEXT "\"To have to watch their every move!\""
+    WAIT
+    TEXT "\n\n\"But to acknowledge that they are vital to our society.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    JUMP L004
+    ELSE
+    DECL 2 VAR
+    ASSIGN d3:1 23 VAR d3:1 ADD RAND EVAL
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L003
+    ENDIF
+    KEYWORDS "wine,bunc,grap,plan"
+    ANSWER
+    TEXT "\"Well, yes, of course to have that as well.\""
+    WAIT
+    TEXT "\n\n\"But to be famous for my roast horseflesh!\""
+    WAIT
+    TEXT "\n\n\"To offer you some of this fine @food!\""
+    JUMP L001
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"To not know what $Z is.\""
+    WAIT
+    TEXT "\n\n\"But to gladly cook it for you if you tell me the recipe!\""
+    JUMP L001
+    ENDANSWER
+L002:
+    TEXT "\"Yes, yes! To offer you this finely roasted @meat!\""
+    WAIT
+    TEXT "\n\nWith a few strokes of his huge knife, the gargoyle cuts you a slice of @meat."
+    WAIT
+    TEXT "\n\nDo you take the meat? "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "You"
+    IF 23 VAR EVAL
+    TEXT "r party eats the profferred food."
+    ELSE
+    TEXT " eat the profferred food."
+    ENDIF
+    WAIT
+    TEXT "\n\nThe flavor is unlike anything you've had before."
+    IF 23 VAR d3:4 INPARTY LAND d3:0 EQ EVAL
+    JUMP L001
+    ENDIF
+    WAIT
+    PORTRAIT d3:4 EVAL
+    TEXT "\n\nIolo speaks. \"I wonder what sort of @meat this is, $P.\""
+    WAIT
+    PORTRAIT d3:235 EVAL
+    TEXT "\n\nThe gargoyle beams with pride. \"To ask you: Is it not the best @meat you have ever eaten?\""
+    JUMP L001
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"To be saddened by your not liking!\""
+    WAIT
+    TEXT "\n\n\"To know of no finer cooker of @horseflesh than myself!\""
+    JUMP L001
+    ENDANSWER
+L003:
+    IF 0 VAR 24 VAR GT EVAL
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L004
+    ENDIF
+    DECL 2 VAR
+    ASSIGN d3:5 EVAL
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:0 NPC EVAL
+    IF d3:135 2 VAR WEIGHT 1 VAR CANCARRY GT EVAL
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    JUMP L003
+    ENDIF
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "\"Wait!\""
+    WAIT
+    TEXT "\n\n\"To give you some fine horseflesh to take with you on your trip!\""
+    WAIT
+    TEXT "\n\nDo you accept his gift? "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    NEW 1 VAR EVAL d3:135 EVAL d3:0 EVAL 2 VAR EVAL
+    SETNAME 1 VAR EVAL
+    TEXT "The chef gives "
+    IF 1 VAR d3:1 EQ EVAL
+    TEXT "you"
+    ELSE
+    TEXT "$Y"
+    ENDIF
+    TEXT " #2 horse chop\\s."
+    WAIT
+    TEXT "\n\n"
+    JUMP L004
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well then, to save it here for you!\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L004
+    ENDANSWER
+L004:
+    TEXT "\"To welcome you to come back when you are hungry again!\"\n"
+    BYE

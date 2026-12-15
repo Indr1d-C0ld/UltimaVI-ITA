@@ -1,0 +1,146 @@
+; Taynith - CONVERSE.B elemento 37, NPC 136
+; F3: tolta "lyca" da "silv,tabl,lyca", che rendeva irraggiungibile il blocco "lyca"
+;   dedicato al Lycaeum (evidenziato come @Lycaeum nel responso delle tessere).
+    SIDENT 136 "Taynith"
+    SLOOK "a mysterious gypsy woman wearing an ankh pendant.\n*"
+    SCONVERSE
+    DECL 1 VAR
+    ASSIGN d3:99 EVAL
+    IF d3:110 NPCNEARBY EVAL
+    TEXT "\"My chances to visit Dr. @Cat come all too seldom.\"\n*\n\"Seek me out later and I will speak with you.\"\n"
+    BYE
+    ENDIF
+    IF d3:135 d3:7 FLAG EVAL
+    TEXT "\"I have no time for those who are cruel to animals.\"\n"
+    BYE
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Welcome back, Avatar.\""
+    ELSE
+    TEXT "\"You are the Avatar. I had a vision that you would come to seek aid from me.\""
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Some know me as @Taynith. That is what you may call me.\""
+    JUMP L000
+    KEYWORDS "tayn,know,call,pati"
+    ANSWER
+    TEXT "\"Seek not my @true name. Let 'Taynith' suffice.\""
+    JUMP L000
+    KEYWORDS "true"
+    ANSWER
+    TEXT "\"You try my patience.\""
+    JUMP L000
+    KEYWORDS "job,aid"
+    ANSWER
+    TEXT "\"I tell @fortunes - for a price.\""
+    JUMP L000
+    KEYWORDS "tell,fort,sell,buy,pric,cons,tile,futu"
+    ANSWER
+    JUMP L002
+    KEYWORDS "advi"
+    ANSWER
+    JUMP L001
+    KEYWORDS "gorg"
+    ANSWER
+    TEXT "\"A gorgio - that's almost as good as being a gypsy!\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Our @paths will cross again. I have foreseen it.\"\n"
+    BYE
+    KEYWORDS "capt,john"
+    ANSWER
+    TEXT "\"Captain John? Yes, he brought us a silver tablet some time ago, to deliver to the Lycaeum.\"\n*\n\"@Zoltan took care of the deal, so he could tell you more than I.\""
+    JUMP L000
+    KEYWORDS "silv,tabl"
+    ANSWER
+    TEXT "\"Ask @Zoltan about it.\""
+    JUMP L000
+    KEYWORDS "zolt"
+    ANSWER
+    TEXT "\"King of the gypsies, sure as my name's Taynith.\""
+    JUMP L000
+    KEYWORDS "path"
+    ANSWER
+    TEXT "\"My path leads to @Paws, as soon as I have time to visit there.\""
+    JUMP L000
+    KEYWORDS "paw"
+    ANSWER
+    TEXT "\"My good @friend Dr. Cat lives there.\""
+    JUMP L000
+    KEYWORDS "frie,dr,cat"
+    ANSWER
+    TEXT "\"Ask him about the duck sometime.\""
+    JUMP L000
+    KEYWORDS "ask,duck"
+    ANSWER
+    TEXT "\"Yes, ask him!\""
+    JUMP L000
+    KEYWORDS "lyca"
+    ANSWER
+    TEXT "\"@Zoltan can tell you where it is.\""
+    JUMP L000
+    KEYWORDS "penu"
+    ANSWER
+    IF d3:41 0 FLAG EVAL
+    TEXT "\"I sense that you have met her already.\""
+    ELSE
+    TEXT "\"There is no need for me to direct you there. You are destined to meet her.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"No doubt.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"My advice will cost you two gold. Do you still want it?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Very well.\""
+    JUMP L000
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:2 LT EVAL
+    TEXT "\n\"Best check your purse.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:2 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:2 EVAL
+    TEXT "\n\"Look through the books at the @Lycaeum. You might learn something useful there.\""
+    JUMP L000
+L002:
+    TEXT "\"I charge six gold to cast my tiles. Are you interested?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Very well.\""
+    JUMP L000
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:6 LT EVAL
+    TEXT "\n\"Best check your purse.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:6 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:6 EVAL
+    TEXT "\nFrom the folds of her cloak, she withdraws a velvet pouch.\n\n*After shaking it gently, she casts forth three small squares of ivory, each with an image etched into its surface and a title at the bottom."
+    WAIT
+    TEXT "\n\nThe tiles are:\n\n"
+L003:
+    DECL 2 VAR
+    ASSIGN d3:0 d3:4 RAND EVAL
+    IF 2 VAR 1 VAR EQ EVAL
+    JUMP L003
+    ENDIF
+    DPRINT d2@L004 2 VAR EVAL
+    DECL 1 VAR
+    ASSIGN 2 VAR EVAL
+    TEXT "\n*\n\"If you consult the tiles another time, perhaps they will have more to say of your @future.\""
+    JUMP L000
+L004:
+    DATA "'Panda', 'Coin', and 'Bead of Glass'.\n*\nTaynith says: \"There is something made of glass that plays a very important role in your future, but the signs are unclear.\"*\n\n\"Seek out @Penumbra. Her crystal ball should hold more of an affinity for this item.\"\n*\n\"If you pay her enough, she can tell you more than I.\"\x00'Abyss', 'Mountains', and 'Maelstrom'.\n*\nTaynith says: \"This is strange.\"\n\n*\"The tiles show that to accomplish your ends, you must go down very far, then up very far, but you will not end up back where you started.\"*\n\n\"The 'Maelstrom' indicates something important as well, but I cannot determine what it means.\"\x00'Path', 'War', and 'Rogue'.\n*\nThe 'War' tile is particularly striking. It depicts a dragon and a tiger, each about to bite the others tail.\n*\nTaynith says: \"Britannia is on a path towards all out war, that is plain enough.\"\n*\n\"The 'Rogue' is one who would go against the wishes of his Lord to find another path.\"\x00'Bead of Glass', 'Maelstrom', and 'Clever Fish'.\n*\nTaynith frowns. \"I cannot interpret this pattern. I'm afraid you'll have to seek its meaning on your own.\"\x00'Shaman', 'Blademaster', and 'Clever Fish'.\n*\nTaynith says: \"All of these things and more must you be to find success in your quest.\"\x00"

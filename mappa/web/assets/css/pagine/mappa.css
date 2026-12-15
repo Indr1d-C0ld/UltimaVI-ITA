@@ -1,0 +1,675 @@
+/* Mappa (index.php, assets/app.js, assets/disegno.js). F5.4 (PROGETTO_F5.md 5.5, «Mappa: lo schermo di gioco», con le
+   decisioni del 30 settembre 2026): la carta a sinistra e a destra la colonna delle viste, larga come quelle del gioco
+   (136 pixel di gioco, 17 colonne del carattere): il cielo, la compagnia (party_view.cpp, al piu' cinque righe con le
+   frecce), la barra del karma nella striscia di carta fra la mappa e le viste (karma_bar.cpp nello stile Originale+),
+   i comandi della mappa come pulsanti del gioco (solo tessera: il nome nella riga sotto), la tavolozza del disegno
+   mentre si disegna, e il rotolo con le ultime righe della cronaca e il prompt che e' anche la ricerca. «Mostra», «Ora»
+   e i rotoli dei moduli (Lune, Sfera, Provviste) si aprono accanto alla colonna. Sotto circa 1024 px e sui tablet in
+   verticale la colonna e' un cassetto in basso: chiuso ne resta il prompt. Con poca altezza in pixel di gioco (la
+   scala 3x) la colonna e' compatta.
+   Leaflet (assets/leaflet/leaflet.css) non sta in nessun livello e vince su base.css: qui si correggono le sue regole
+   che toccano colori, caratteri, bordi arrotondati e ombre sfocate. Sulla carta personaggi e oggetti sono disegnati da
+   app.js su canvas (tessere del foglio degli sprite, contorni e cornici a pixel della tessera); restano nel DOM solo i
+   luoghi, le note, i segni della via e l'Avatar e i compagni dal vivo.
+   Le immagini dell'interfaccia passano dalle variabili --img-* con la versione (IMMAGINI di inc/comune.php). */
+
+:root {
+  /* la colonna: l'orlo di fiamma (8 pixel della cornice), la striscia di carta della barra del karma (12 pixel di
+     gioco), le viste (136, come nel gioco), 12 di margine a destra, dove il cielo (144) sporge come nel gioco. Il rotolo
+     prende tutta la larghezza dentro l'orlo: le sue fiamme (9 e 11 pixel) stanno nei due margini */
+  --largo-viste: calc(136 * var(--px));
+  --margine-viste: calc(12 * var(--px));
+  --largo-colonna: calc(8 * var(--px-cornice) + 160 * var(--px));
+  /* nel cassetto l'altezza del cassetto chiuso (la scrive app.js): va sommata a cio' che sta sopra il cassetto */
+  --alto-cassetto: 0px;
+  /* una riga dei messaggi (il rotolo): il corpo per l'interlinea dei messaggi, 10 pixel di gioco (24 px col testo
+     leggibile) */
+  --riga: calc(var(--corpo) * var(--interlinea-messaggi));
+  /* la salute della compagnia nei colori del motore (u6_actor.cpp, get_hp_text_color: 48, rosso 0c sotto 10, verde 0a
+     avvelenato); sulla pergamena il rosso e il verde del motore non si leggono (2,89:1 e 1,3:1): 04 e 6d */
+  --pf-critico: var(--c04);          /* 04, 7,14:1 */
+  --pf-veleno: var(--c6d);           /* 6d, 5,74:1 */
+  /* le icone degli strumenti di disegno: disegni a pixel di 12x12 pixel di gioco, usati come maschera e dipinti
+     con l'inchiostro (il gioco non ha tessere per linea, rettangolo o cerchio) */
+  --icona-mano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M9 1h2v1h-2zM8 2h1v1h-1zM11 2h1v1h-1zM7 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM2 8h3v1h-3zM2 9h2v1h-2zM1 10h1v1h-1z'/%3E%3C/svg%3E");
+  --icona-linea: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M10 0h2v1h-2zM9 1h3v1h-3zM8 2h3v1h-3zM7 3h3v1h-3zM6 4h3v1h-3zM5 5h3v1h-3zM4 6h3v1h-3zM3 7h3v1h-3zM2 8h3v1h-3zM1 9h3v1h-3zM0 10h3v1h-3zM0 11h2v1h-2z'/%3E%3C/svg%3E");
+  --icona-freccia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h7v1h-7zM7 1h5v1h-5zM8 2h4v1h-4zM7 3h5v1h-5zM6 4h3v1h-3zM10 4h2v1h-2zM5 5h3v1h-3zM11 5h1v1h-1zM4 6h3v1h-3zM3 7h3v1h-3zM2 8h3v1h-3zM1 9h3v1h-3zM0 10h3v1h-3zM0 11h2v1h-2z'/%3E%3C/svg%3E");
+  --icona-rettangolo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h12v1h-12zM0 2h12v1h-12zM0 3h2v1h-2zM10 3h2v1h-2zM0 4h2v1h-2zM10 4h2v1h-2zM0 5h2v1h-2zM10 5h2v1h-2zM0 6h2v1h-2zM10 6h2v1h-2zM0 7h2v1h-2zM10 7h2v1h-2zM0 8h2v1h-2zM10 8h2v1h-2zM0 9h12v1h-12zM0 10h12v1h-12z'/%3E%3C/svg%3E");
+  --icona-cerchio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h4v1h-4zM2 1h8v1h-8zM1 2h3v1h-3zM8 2h3v1h-3zM1 3h2v1h-2zM9 3h2v1h-2zM0 4h2v1h-2zM10 4h2v1h-2zM0 5h2v1h-2zM10 5h2v1h-2zM0 6h2v1h-2zM10 6h2v1h-2zM0 7h2v1h-2zM10 7h2v1h-2zM1 8h2v1h-2zM9 8h2v1h-2zM1 9h3v1h-3zM8 9h3v1h-3zM2 10h8v1h-8zM4 11h4v1h-4z'/%3E%3C/svg%3E");
+  --icona-testo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h12v1h-12zM0 1h12v1h-12zM0 2h2v1h-2zM4 2h4v1h-4zM10 2h2v1h-2zM0 3h1v1h-1zM4 3h4v1h-4zM11 3h1v1h-1zM4 4h4v1h-4zM4 5h4v1h-4zM4 6h4v1h-4zM4 7h4v1h-4zM4 8h4v1h-4zM4 9h4v1h-4zM3 10h6v1h-6zM2 11h8v1h-8z'/%3E%3C/svg%3E");
+  --icona-annulla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M3 1h1v1h-1zM2 2h2v1h-2zM1 3h7v1h-7zM0 4h8v1h-8zM1 5h7v1h-7zM2 6h2v1h-2zM8 6h1v1h-1zM3 7h1v1h-1zM9 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM9 10h1v1h-1zM6 11h3v1h-3z'/%3E%3C/svg%3E");
+}
+:root[data-tema="candela"] { --pf-critico: var(--c0c); --pf-veleno: var(--c0a); }   /* i colori del motore: 0c 5,13:1, 0a */
+
+/* ---------------------------------------------------------------------------------------------------------------
+   1. La testata compatta: le sezioni, il livello e il pulsante delle viste (in "dopo", accanto alle Preferenze e
+      sopra la colonna). La riga di data e il cielo non ci sono: stanno nella colonna (CIELO_NELLA_PAGINA); la ricerca
+      e' il prompt del rotolo
+   --------------------------------------------------------------------------------------------------------------- */
+/* il livello cede larghezza (il nome si tronca) prima che la barra esca dalla finestra, come succede con la scala 3x */
+.scelta-livello { flex: 0 1 auto; min-width: calc(48 * var(--px)); margin: 0; }
+.scelta-livello #livello { width: 100%; text-overflow: ellipsis; }
+.testata-dopo { justify-content: flex-end; }
+#apri-pannello { flex: none; }
+@media (min-width: 701px) {
+  :root.testata-compatta .barra-comandi { grid-template-columns: auto auto minmax(min-content, 1fr) auto auto auto; }
+  /* se la barra non entra nemmeno dopo tutti i passi di U6.adattaTestata (la scala 3x fra 701 e 964 px: COMPONENTI.md
+     §8) il livello e «Viste» vanno in testa, prima delle sezioni: nel cassetto «Viste» e' l'unico modo di aprirlo, e
+     cosi' resta nella finestra (escono le ultime sezioni e le Preferenze, come prima) */
+  :root.testata-compatta.senza-data .testata-dopo { grid-area: prima; min-width: min-content; justify-content: flex-start; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   2. La carta, le coordinate, gli avvisi: a sinistra della colonna (--largo-colonna), sopra la barra del telefono
+      (--alto-barra) e, nel cassetto, sopra il cassetto chiuso (--alto-cassetto)
+   --------------------------------------------------------------------------------------------------------------- */
+/* z-index 1: la carta e' un contesto suo, e i piani di Leaflet (fino a 1000 per i controlli) restano sotto la colonna
+   e sotto i rotoli */
+#mappa { position: fixed; z-index: 1; top: var(--alto-testata); left: 0; right: var(--largo-colonna);
+  bottom: calc(var(--alto-barra) + var(--alto-cassetto)); background: var(--c00); }
+body.pannello-chiuso #mappa { right: 0; }
+body.pannello-chiuso #pannello { display: none; }
+/* il fuoco da tastiera (con le frecce la mappa scorre): il contorno di base.css dentro il riquadro, su un velo sopra
+   i piani di Leaflet; non dopo un clic (fuoco-puntatore, app.js) */
+#mappa:focus-visible { outline: none; }
+#mappa:focus-visible:not(.fuoco-puntatore)::after { content: ""; position: absolute; inset: 0; z-index: 1000; pointer-events: none;
+  outline: var(--px) dashed var(--fuoco); outline-offset: calc(-2 * var(--px)); }
+
+/* le coordinate del punto sotto il puntatore «come il sestante» (Lat. 1 N, long. 0 W) e le caselle, in basso a destra
+   sulla carta; col calore acceso anche il suo valore. In Pergamena, come la risposta del sestante nel rotolo. Un clic
+   copia le coordinate da scrivere nella sfera di cristallo (copiabile) */
+.coordinate { position: fixed; z-index: 950; right: calc(var(--largo-colonna) + 4 * var(--px));
+  bottom: calc(4 * var(--px) + var(--alto-barra) + var(--alto-cassetto));
+  max-width: calc(100vw - var(--largo-colonna) - 8 * var(--px));
+  padding: var(--px) calc(4 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro);
+  background: var(--carta); border: var(--px) solid var(--filo); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); }
+.coordinate:empty { display: none; }
+.coordinate .caselle { color: var(--spento); }
+.coordinate.copiabile { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, copy; }
+body.pannello-chiuso .coordinate { right: calc(4 * var(--px)); max-width: calc(100vw - 8 * var(--px)); }
+/* gli avvisi (base.css, in basso a destra) non coprono la colonna ne' le coordinate */
+.avvisi { right: calc(var(--largo-colonna) + 4 * var(--px)); bottom: calc(var(--alto-barra) + var(--alto-cassetto) + 24 * var(--px)); }
+body.pannello-chiuso .avvisi { right: calc(4 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   3. La colonna delle viste
+   --------------------------------------------------------------------------------------------------------------- */
+/* pergamena; a sinistra l'orlo di fiamma (le 8 colonne esterne del lato sinistro della cornice), come il bordo del
+   gioco fra la mappa e le viste. Il rotolo prende l'altezza che avanza; se non avanza resta di quattro righe e scorre
+   la colonna. image-rendering si eredita: vale anche per le tessere dentro */
+.colonna { position: fixed; z-index: 900; top: var(--alto-testata); right: 0; bottom: var(--alto-barra); width: var(--largo-colonna);
+  display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: calc(2 * var(--px)) var(--margine-viste) calc(2 * var(--px)); background: var(--carta); color: var(--inchiostro);
+  border-left: calc(8 * var(--px-cornice)) solid transparent;
+  border-image: var(--img-cornice, url(../../u6/cornice.png)) 16 0 16 8 / 0 0 0 calc(8 * var(--px-cornice)) repeat; image-rendering: pixelated; }
+.viste { position: relative; flex: 1 0 auto; width: var(--largo-viste); display: flex; flex-direction: column; }
+
+/* le tessere del foglio degli sprite (assets/u6/sprite.png, dati/sprite.json): come .tessera di base.css, con l'altro
+   foglio; --largo-foglio e' la sua larghezza a 1x (la scrivono index.php e app.js) */
+.tessera.dal-foglio-sprite { background-image: var(--img-sprite, url(../../u6/sprite.png));
+  background-size: calc(var(--largo-foglio, 256) * var(--pt)) auto; }
+
+/* la barra del karma: 6 pixel di gioco nella striscia di carta, cinque segmenti di 14 (contorno compreso) con 1 pixel
+   fra l'uno e l'altro, accesi dal basso fino alla fascia (karma_bar.cpp, la misura dello stile nuovo: quella piena,
+   28, scenderebbe lungo il rotolo); colori 04 06 0e 02 0b, spenti in 08, contorno 00. Sta accanto alla compagnia,
+   sotto il cielo; il nome della fascia e' scritto sotto la compagnia (il colore da solo non basta) */
+.striscia-karma { position: absolute; left: calc(3 * var(--px)); top: calc(24 * var(--px)); width: calc(6 * var(--px));
+  display: flex; flex-direction: column; gap: var(--px); }
+.striscia-karma > span { height: calc(14 * var(--px)); background: var(--c08); box-shadow: inset 0 0 0 var(--px) var(--c00); }
+.striscia-karma > .acceso[data-fascia="0"] { background-color: var(--c04); }
+.striscia-karma > .acceso[data-fascia="1"] { background-color: var(--c06); }
+.striscia-karma > .acceso[data-fascia="2"] { background-color: var(--c0e); }
+.striscia-karma > .acceso[data-fascia="3"] { background-color: var(--c02); }
+.striscia-karma > .acceso[data-fascia="4"] { background-color: var(--c0b); }
+
+/* il cielo: 144 pixel di gioco, 8 oltre le viste, come nel gioco (sun_moon_strip_widget: le colline da x 8 a 152 della
+   vista della compagnia). Resta anche quando la testata toglie il suo (senza-cielo, telefono: non vale qui); col
+   modulo delle lune, toccato, apre «Lune» */
+/* (le regole della testata che lo tolgono, senza-cielo e quella del telefono, sono nel livello base: qui vince questa) */
+.colonna .cielo { display: block; flex: none;
+  width: calc(144 * var(--px)); height: calc(20 * var(--px)); margin: 0 calc(-8 * var(--px)) 0 0; image-rendering: pixelated; }
+.colonna .cielo[hidden] { display: none; }
+body.con-lune .colonna .cielo { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+
+/* la vista della compagnia (party_view.cpp, U6): righe di 16 pixel di gioco; a x 0 la colonna delle frecce (8 pixel:
+   «PartyView is 8px wider than other Views, for the arrows»), lo sprite a x 8, il nome a x 32 nella meta' bassa della
+   riga (al piu' 112, 14 caratteri: nel gioco il nome non ha limite), la salute "%3d" a x 120 nella meta' alta; la riga
+   sporge di 8 nel margine destro, come il cielo. Il testo e' nella cella di 8x8 del font: con l'interlinea di 10 la
+   cella parte un pixel sotto la riga, quindi ogni scritta sale di un pixel. I segni V (veleno) e ! (salute sotto 10)
+   oltre al colore, staccati dal numero da una cella vuota. Al piu' cinque righe: le frecce del font del gioco (glifi
+   24 e 25) ferme nella loro colonna, a y 0 e nella meta' bassa dell'ultima riga (party_view.cpp:364-384), senza
+   spostare le righe; li' un clic non sceglie mai un compagno */
+.vista-compagnia { flex: none; margin-top: calc(2 * var(--px)); }
+.righe-compagnia { position: relative; min-height: calc(74 * var(--px)); padding-left: calc(8 * var(--px)); }   /* la barra del karma e' alta 74: cio' che segue sta sotto */
+.membri { list-style: none; margin: 0; padding: 0; }
+.membri:empty { display: none; }
+.membri > li { margin: 0; }
+.membro { all: unset; position: relative; display: block; width: var(--largo-viste); height: calc(16 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); white-space: pre;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.membro:hover .nome-membro { color: var(--parola-chiave); }
+.membro:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: 0; }
+.membro .sprite-membro { position: absolute; left: 0; top: 0; }
+.nome-membro { position: absolute; left: calc(24 * var(--px)); top: calc(7 * var(--px)); max-width: calc(112 * var(--px)); overflow: hidden; }
+.salute-membro { position: absolute; left: calc(112 * var(--px)); top: calc(-1 * var(--px)); }
+.segni-membro { position: absolute; right: calc(32 * var(--px)); top: calc(-1 * var(--px)); }
+.membro[data-salute="critica"] :is(.salute-membro, .segni-membro) { color: var(--pf-critico); }
+.membro[data-salute="veleno"] :is(.salute-membro, .segni-membro) { color: var(--pf-veleno); }
+/* il gioco non e' acceso: l'ultimo stato noto, spento (la salute tiene il suo colore) */
+.vista-compagnia.spenta .membro { color: var(--spento); }
+.freccia-compagnia { all: unset; position: absolute; left: 0; top: 0; display: block; width: calc(8 * var(--px)); height: calc(8 * var(--px));
+  font: var(--corpo)/calc(8 * var(--px)) var(--f-pergamena); color: var(--parola-chiave); overflow: hidden;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.freccia-compagnia.giu { top: calc(72 * var(--px)); }   /* la meta' bassa della quinta riga (y 90 del gioco, 18 + 72) */
+.freccia-compagnia:hover { color: var(--inchiostro); }
+.freccia-compagnia:focus-visible { outline: var(--px) dashed var(--fuoco); }
+.freccia-compagnia[hidden] { display: none; }
+/* sotto la compagnia: la riga di data del gioco (con il vento) e lo stato («08:28 ScummVM», «fermo da 3 h»); la riga di
+   data puo' prendere anche il margine a destra (18 caratteri col vento) */
+.sotto-compagnia { margin: calc(2 * var(--px)) calc(-1 * var(--margine-viste)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena);
+  color: var(--spento); white-space: pre-wrap; }
+.sotto-compagnia > span { display: block; }
+.sotto-compagnia .riga-data { display: block; color: var(--inchiostro); }
+.sotto-compagnia .riga-data.spento { color: var(--spento); }
+.karma-nome { margin: calc(2 * var(--px)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.karma-nome .spento { font-family: var(--f-pergamena); }
+
+/* i comandi della mappa: pulsanti del gioco di sola tessera, sei per riga (21 pixel di gioco ciascuno, con 2 fra l'uno
+   e l'altro); il nome del comando sotto il puntatore o col fuoco (o, se no, dei comandi accesi) nella riga sotto, in
+   Narrativa come le etichette della barra. Gli interruttori (Dal vivo, Segui) sono caselle nascoste; un comando acceso
+   (interruttore, rotolo aperto, Nota, Disegna) resta premuto, di un pixel verso l'ombra, con la faccia della sua
+   famiglia e la riga blu 09 sotto, come la scelta della barra dei comandi */
+.comandi-mappa { flex: none; margin: calc(3 * var(--px)) 0 0; }
+.fila-comandi { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(2 * var(--px)); }
+.comandi-mappa .comando { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.comandi-mappa .comando[hidden] { display: none; }
+.comandi-mappa .comando > .pulsante { margin: 0 0 calc(3 * var(--px)) var(--px); }
+.interruttore-gioco:hover > .pulsante { --faccia: var(--luce); }
+.interruttore-gioco:has(input:checked) > .pulsante, .comandi-mappa [aria-pressed="true"] > .pulsante,
+.comandi-mappa [aria-expanded="true"] > .pulsante { --faccia: var(--faccia-famiglia, var(--c40)); transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.comandi-mappa .pulsante { --faccia-famiglia: var(--c40); }
+.comandi-mappa .pulsante[data-famiglia="magenta"] { --faccia-famiglia: var(--c0d); }
+.comandi-mappa .pulsante[data-famiglia="blu"] { --faccia-famiglia: var(--c09); }
+.interruttore-gioco:has(input:checked) > .pulsante::after, .comandi-mappa [aria-pressed="true"] > .pulsante::after,
+.comandi-mappa [aria-expanded="true"] > .pulsante::after {
+  content: ""; position: absolute; left: 0; top: calc(21 * var(--px)); width: calc(20 * var(--px)); height: var(--px); background: var(--c09); }
+.interruttore-gioco:has(input:focus-visible) { outline: var(--px) dashed var(--fuoco); outline-offset: var(--px); }
+.didascalia-comandi { min-height: var(--interlinea); margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.didascalia-comandi.indicato { color: var(--inchiostro); }
+
+/* la tavolozza del disegno (disegno.js, «Disegna»): c'e' solo mentre si disegna. Tre gruppi in due righe: gli strumenti
+   con «annulla», i sei colori, i tre tratti; pulsanti di 14 pixel di gioco, il disegno dentro a pixel interi (non
+   centrato dal browser). I pulsanti non sono pulsanti dei moduli: niente faccia salmone, ombra, iniziale rossa */
+.tavolozza-disegno { flex: none; display: flex; flex-wrap: wrap; gap: var(--px) calc(4 * var(--px)); margin: calc(2 * var(--px)) 0 0; }
+.gruppo-tavolozza { display: flex; flex: none; }
+.barra-disegno button { position: relative; display: block; flex: none; width: calc(14 * var(--px)); height: calc(14 * var(--px));
+  min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-shadow: none;
+  color: var(--inchiostro); font: var(--corpo)/1 var(--f-pergamena); transform: none;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.barra-disegno button::first-letter { color: inherit; }
+.barra-disegno button:hover { background: var(--carta-2); }
+.barra-disegno button:active { transform: none; box-shadow: none; }
+.barra-disegno button:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: calc(-1 * var(--px)); }
+/* la scelta (strumento, colore, tratto): la riga chiara col contorno blu 09 della scelta del gioco */
+.barra-disegno button.attivo { background: var(--carta-2); box-shadow: inset 0 0 0 var(--px) var(--fuoco); }
+.barra-disegno .icona { position: absolute; left: var(--px); top: var(--px); width: calc(12 * var(--px)); height: calc(12 * var(--px));
+  background: currentColor;
+  -webkit-mask: var(--icona) 0 0 / 100% 100% no-repeat; mask: var(--icona) 0 0 / 100% 100% no-repeat; }
+.barra-disegno [data-strumento="mano"] { --icona: var(--icona-mano); }
+.barra-disegno [data-strumento="linea"] { --icona: var(--icona-linea); }
+.barra-disegno [data-strumento="freccia"] { --icona: var(--icona-freccia); }
+.barra-disegno [data-strumento="rettangolo"] { --icona: var(--icona-rettangolo); }
+.barra-disegno [data-strumento="cerchio"] { --icona: var(--icona-cerchio); }
+.barra-disegno [data-strumento="testo"] { --icona: var(--icona-testo); }
+.barra-disegno [data-azione="annulla"] { --icona: var(--icona-annulla); }
+/* i campioni dei sei colori: un pallino a pixel di 9x9 col contorno nero 00 */
+.barra-disegno .campione span { --colore: var(--c17); position: absolute; left: calc(2 * var(--px)); top: calc(2 * var(--px));
+  width: calc(9 * var(--px)); height: calc(9 * var(--px));
+  background:
+    linear-gradient(var(--colore), var(--colore)) calc(3 * var(--px)) var(--px) / calc(3 * var(--px)) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) calc(2 * var(--px)) calc(2 * var(--px)) / calc(5 * var(--px)) calc(5 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) var(--px) calc(3 * var(--px)) / calc(7 * var(--px)) calc(3 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) calc(2 * var(--px)) 0 / calc(5 * var(--px)) calc(9 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) var(--px) var(--px) / calc(7 * var(--px)) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 0 calc(2 * var(--px)) / calc(9 * var(--px)) calc(5 * var(--px)) no-repeat; }
+/* i tre tratti: 1, 2 e 3 pixel di gioco d'inchiostro, a meta' del pulsante */
+.barra-disegno .tratto { position: absolute; left: calc(2 * var(--px)); top: calc(6 * var(--px)); width: calc(10 * var(--px));
+  height: calc(var(--spessore, 1) * var(--px)); background: currentColor; }
+.barra-disegno [data-spessore="3"] .tratto { top: calc(5 * var(--px)); }
+/* col disegno acceso il puntatore e' il mirino del gioco (puntatore 1, punto caldo 8,8 a 2x) */
+#mappa.disegno-attivo, #mappa.disegno-attivo .leaflet-interactive { cursor: var(--img-mirino, url(../../u6/puntatori/01-2x.png)) 8 8, crosshair; }
+#mappa.disegno-attivo { touch-action: none; }
+
+/* il rotolo: prende l'altezza che resta, largo quanto la colonna dentro l'orlo (le sue fiamme nei due margini), il
+   testo largo 136 pixel di gioco, cioe' 17 colonne del carattere come la finestra dei messaggi del gioco
+   (MSGSCROLL_U6_WIDTH). Le righe sono un numero intero (l'altezza di #scorrimento la scrive app.js, il resto resta
+   sopra, vuoto) e lo scorrimento si ferma su righe intere. Il prompt sta per primo nella pagina (col Tab si arriva
+   prima a lui che alle righe) e in fondo sullo schermo, come nel gioco */
+.rotolo-mappa { flex: 1 1 0; min-height: calc(29 * var(--px) + var(--interlinea) + 4 * var(--riga)); display: flex; flex-direction: column;
+  margin: calc(3 * var(--px)) calc(-1 * var(--margine-viste)) 0; padding: calc(15 * var(--px)) var(--margine-viste) calc(14 * var(--px)); }
+.rotolo-mappa > .prompt-cerca { order: 2; }
+.scorrimento { order: 1; flex: none; margin-top: auto; display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: none; }
+.scorrimento::-webkit-scrollbar { display: none; }   /* come nel gioco: si scorre con la rotella, le frecce e il dito */
+.righe-cronaca, .risultati { list-style: none; margin: 0; padding: 0; color: var(--inchiostro); overflow-wrap: anywhere; }
+.righe-cronaca > li, .risultati > li { margin: 0; }
+/* le righe (o i risultati) stanno in fondo allo scorrimento, accanto al prompt, anche quando sono meno delle righe che
+   il rotolo ha: il vuoto resta sopra, come nel gioco (revisione F5.4, difetto 7); con piu' righe il margine e' 0 e si
+   scorre come prima */
+.scorrimento > .righe-cronaca, .scorrimento > .risultati { flex: none; margin-top: auto; }
+.righe-cronaca .su-mappa { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.righe-cronaca .su-mappa:hover { color: var(--parola-chiave); }
+.righe-cronaca .su-mappa:focus-visible, .righe-cronaca a:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: 0; }
+/* le parole chiave: colore e sottolineatura di un pixel di gioco (il colore da solo, 04 contro 48, fa 1,39:1). La riga
+   e' alta 10 pixel e la cella del carattere finisce sulla linea di base a 9: la sottolineatura sta nell'ultimo pixel
+   della riga (scarto 0 dalla linea di base), non sporge nella riga sotto */
+.righe-cronaca a.parola-chiave { color: var(--parola-chiave); text-decoration: underline; text-decoration-thickness: var(--px);
+  text-underline-offset: 0; text-decoration-skip-ink: none; }
+.righe-cronaca a.parola-chiave:hover { color: var(--inchiostro); }
+.righe-cronaca .riga-comando { color: var(--inchiostro-scena); }
+.righe-cronaca .vuota { color: var(--spento); }
+/* i risultati: una voce per riga (la tessera del tipo e il nome), la migliore in fondo, accanto al prompt; la scelta
+   con la riga chiara e il segno blu 09 a sinistra, come la barra; il brano solo sulla voce scelta */
+.risultati:not([hidden]) { display: flex; flex-direction: column-reverse; }
+.risultati > li { display: flex; flex-wrap: wrap; align-items: flex-start; min-height: var(--riga); padding-left: var(--px);
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.risultati > li > .tessera { margin: max(0px, round(down, calc((var(--riga) - 16 * var(--pt)) / 2), var(--pixel-schermo))) var(--px) 0 0; }
+.risultati .nome-risultato { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--parola-chiave); }
+.risultati .brano { flex: 0 0 100%; color: var(--spento); white-space: normal; }
+.risultati > li:hover, .risultati > li[aria-selected="true"] { background: var(--carta-2); box-shadow: inset var(--px) 0 0 var(--fuoco); }
+.risultati .nessuno { color: var(--spento); cursor: default; }
+/* una figura di piu' tessere (gargoyle alato, ciclope) ridotta alla misura di una tessera da app.js (un'immagine a
+   pixel interi, i colori della tavolozza) */
+.tessera.figura-ridotta { background-size: 100% 100%; background-position: 0 0; }
+/* il prompt: ">" e il campo nel font del gioco, senza fondo ne' riga; il cursore del campo e' l'ankh che gira, messo
+   da app.js alla colonna del cursore (Pergamena ha celle di un corpo) */
+.prompt-cerca { position: relative; flex: none; display: flex; margin: 0; }
+.segno-prompt { flex: none; }
+#cerca { flex: 1 1 auto; min-width: 0; height: var(--interlinea); margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
+  background: transparent; color: var(--inchiostro); font: var(--corpo)/var(--interlinea) var(--f-messaggi); caret-color: transparent;
+  appearance: none; }
+#cerca::placeholder { color: var(--spento); opacity: 1; }
+/* il campo vuoto rientra di una cella del carattere del gioco (1 em di Pergamena, la larghezza dell'ankh): li' sta
+   l'ankh, e «cerca» comincia dopo, anche col testo leggibile, dove lo spazio sarebbe largo pochi pixel (revisione F5.4,
+   difetto 11) */
+#cerca:placeholder-shown { padding-left: var(--corpo); }
+#cerca::-webkit-search-cancel-button { display: none; }
+#cerca:focus-visible { outline: none; }
+.prompt-cerca:focus-within { box-shadow: 0 var(--px) 0 var(--fuoco); }
+#cursore-ankh { position: absolute; top: 0; left: var(--corpo); pointer-events: none; }
+#cursore-ankh[hidden] { display: none; }
+
+/* la colonna compatta (app.js: meno di 300 pixel di gioco d'altezza, cioe' la scala 3x su uno schermo basso): la
+   compagnia e il karma, i comandi, il rotolo; via il cielo, la riga di data e la didascalia dei comandi */
+body.colonna-compatta .colonna .cielo, body.colonna-compatta .sotto-compagnia, body.colonna-compatta .didascalia-comandi { display: none; }
+body.colonna-compatta .striscia-karma { top: calc(4 * var(--px)); }
+body.colonna-compatta .karma-nome .spento { display: none; }   /* solo il nome della fascia: una riga */
+body.colonna-compatta .karma-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.colonna-compatta .rotolo-mappa { min-height: calc(29 * var(--px) + var(--interlinea) + 2 * var(--riga)); }
+/* compatta e ancora troppo alta (cinque compagni e la tavolozza aperta, a 3x): la compagnia a tre righe, con le frecce
+   (app.js, compagnia-corta); la barra del karma scende nella sua striscia accanto a cio' che segue */
+body.compagnia-corta .righe-compagnia { min-height: 0; }
+body.compagnia-corta .freccia-compagnia.giu { top: calc(40 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   4. I rotoli accanto alla colonna: «Mostra», «Ora» e quelli dei moduli (Lune, Sfera, Provviste), sopra la carta,
+      sopra il riquadro delle coordinate; dentro scorre il contenuto (la cornice sta sul rotolo, che non scorre)
+   --------------------------------------------------------------------------------------------------------------- */
+.pannello-strumento { position: fixed; z-index: 950; top: calc(var(--alto-testata) + 2 * var(--px)); right: calc(var(--largo-colonna) + 2 * var(--px));
+  width: min(calc(172 * var(--px)), calc(100vw - var(--largo-colonna) - 8 * var(--px))); display: flex; flex-direction: column;
+  max-height: calc(100vh - var(--alto-testata) - var(--alto-barra) - 26 * var(--px));
+  max-height: calc(100dvh - var(--alto-testata) - var(--alto-barra) - var(--alto-cassetto) - 26 * var(--px)); }
+body.pannello-chiuso .pannello-strumento { right: calc(2 * var(--px)); }
+.dentro-strumento { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding-right: calc(2 * var(--px)); }
+.dentro-strumento > h2 { margin-top: 0; padding-right: calc(30 * var(--px)); }
+.chiudi-strumento { position: absolute; top: 0; right: calc(2 * var(--px)); }
+.dentro-strumento h3 { margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+.cielo-scelto { display: block; width: calc(144 * var(--px)); height: calc(20 * var(--px)); max-width: 100%; image-rendering: pixelated;
+  margin: calc(2 * var(--px)) 0; object-fit: cover; object-position: left; }
+/* il cursore dell'ora: sotto la didascalia c'e' posto per il contorno del fuoco, che non la copre */
+#ora { display: block; width: 100%; margin: calc(4 * var(--px)) 0 calc(4 * var(--px)); }
+#ora-testo { margin-top: calc(3 * var(--px)); }
+.contenuto-modulo { margin-top: calc(3 * var(--px)); }
+
+/* la legenda: la casella, la tessera della categoria a scala 1 (16 pixel di gioco, come tutto il resto) nella
+   cornice del suo colore, il nome. La cornice e' quella che la carta mette agli oggetti da vicino (app.js); i luoghi
+   col pallino e le note col rombo, come sulla carta */
+.legenda .interruttore { margin: calc(3 * var(--px)) 0; }
+.segno-legenda { flex: none; display: inline-block; margin-right: calc(4 * var(--px)); padding: var(--px); line-height: 0;
+  box-shadow: inset 0 0 0 var(--px) var(--colore, transparent); }
+.segno-legenda .tessera { display: block; }
+.segno-legenda.senza-cornice { box-shadow: none; }
+.segno-legenda.solo-pallino { padding: calc(5 * var(--px)) calc(6 * var(--px)) calc(6 * var(--px)) calc(5 * var(--px)); }
+.segno-legenda.solo-pallino .pallino { display: block; margin: 0; }
+.segno-legenda > .rombo-nota { margin: calc(3 * var(--px)) calc(4 * var(--px)) calc(4 * var(--px)) calc(3 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   5. Leaflet: fondo, caratteri, controlli, etichette, suggerimenti, popup nel rotolo
+   --------------------------------------------------------------------------------------------------------------- */
+.leaflet-container { background: var(--c00); font: inherit; }
+/* i collegamenti nei colori del sito, senza il lampo azzurro semitrasparente di Leaflet al tocco */
+.leaflet-container a { color: var(--parola-chiave); -webkit-tap-highlight-color: transparent; }
+/* il riquadro dello zoom (Maiusc e trascina): il tratteggio blu 09 della scelta, senza il velo bianco di Leaflet */
+.leaflet-zoom-box { border: var(--px) dashed var(--fuoco); background: none; }
+.leaflet-tile { image-rendering: pixelated; }
+#mappa.etichette-nascoste .etichetta-luogo { display: none; }
+
+/* le barre dei controlli: pergamena col filo e l'ombra verso sud-ovest, niente angoli tondi */
+.leaflet-bar, .leaflet-touch .leaflet-bar { background: var(--carta); border: var(--px) solid var(--filo); border-radius: 0;
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); }
+/* ingrandisci e riduci: il + e il - del carattere del gioco */
+.leaflet-bar a, .leaflet-touch .leaflet-bar a { width: calc(16 * var(--px)); height: calc(15 * var(--px)); border: 0; border-radius: 0;
+  background-color: transparent; color: var(--inchiostro); text-decoration: none; text-indent: 0;
+  font: var(--corpo-2)/calc(15 * var(--px)) var(--f-pergamena); }
+.leaflet-bar a:first-child, .leaflet-touch .leaflet-bar a:first-child { border-radius: 0; }
+.leaflet-bar a:last-child, .leaflet-touch .leaflet-bar a:last-child { border-radius: 0; }
+.leaflet-bar a + a { box-shadow: inset 0 var(--px) 0 var(--filo); }
+.leaflet-bar a:hover, .leaflet-bar a:focus { background-color: var(--carta-2); color: var(--inchiostro); }
+.leaflet-bar a.leaflet-disabled, .leaflet-bar a.leaflet-disabled:hover { background-color: transparent; color: var(--spento); }
+.leaflet-bar a:focus-visible { outline-offset: calc(-2 * var(--px)); }
+
+/* le scritte disegnate: grandezza e colore li decide il disegno (disegno.js); il contorno nero 00 e' netto */
+.disegno-testo { white-space: nowrap; font-weight: bold;
+  text-shadow: -1px -1px 0 var(--c00), 1px -1px 0 var(--c00), -1px 1px 0 var(--c00), 1px 1px 0 var(--c00),
+    0 -1px 0 var(--c00), 0 1px 0 var(--c00), -1px 0 0 var(--c00), 1px 0 0 var(--c00); }
+.disegno-testo span { position: relative; left: -50%; top: -0.6em; }
+
+/* i nomi dei luoghi: U6 Narrativa oro 36 col contorno nero di un pixel di gioco, sulla mappa (non sulla pergamena) */
+.segno-luogo .etichetta-luogo { position: absolute; left: calc(10 * var(--px)); top: calc(-2 * var(--px)); white-space: nowrap;
+  color: var(--c36); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  text-shadow: calc(-1 * var(--px)) 0 0 var(--c00), var(--px) 0 0 var(--c00), 0 calc(-1 * var(--px)) 0 var(--c00), 0 var(--px) 0 var(--c00),
+    calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--c00), var(--px) calc(-1 * var(--px)) 0 var(--c00),
+    calc(-1 * var(--px)) var(--px) 0 var(--c00), var(--px) var(--px) 0 var(--c00); }
+
+/* i suggerimenti al passaggio del puntatore (personaggi, oggetti, disegni col titolo): un cartellino di pergamena */
+.leaflet-tooltip { padding: var(--px) calc(4 * var(--px)); background: var(--carta); color: var(--inchiostro);
+  border: var(--px) solid var(--filo); border-radius: 0; box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06);
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.leaflet-tooltip small { font-size: inherit; color: var(--spento); }
+.leaflet-tooltip-top::before { border-top-color: var(--filo); }
+.leaflet-tooltip-bottom::before { border-bottom-color: var(--filo); }
+/* la punta dei suggerimenti (direction 'auto': a destra o a sinistra del segnaposto) e' un triangolo a pixel del
+   filo, 3x6 pixel di gioco, invece del triangolo di bordi di Leaflet, che ha i lati diagonali e sfuma */
+.leaflet-tooltip-left { margin-left: calc(-3 * var(--px)); }
+.leaflet-tooltip-right { margin-left: calc(3 * var(--px)); }
+.leaflet-tooltip-left::before, .leaflet-tooltip-right::before { top: 50%; width: calc(3 * var(--px)); height: calc(6 * var(--px));
+  margin: calc(-3 * var(--px)) 0 0; border: 0; }
+.leaflet-tooltip-left::before { left: calc(100% + var(--px));
+  background:
+    linear-gradient(var(--filo), var(--filo)) 0 50% / var(--px) calc(6 * var(--px)) no-repeat,
+    linear-gradient(var(--filo), var(--filo)) var(--px) 50% / var(--px) calc(4 * var(--px)) no-repeat,
+    linear-gradient(var(--filo), var(--filo)) calc(2 * var(--px)) 50% / var(--px) calc(2 * var(--px)) no-repeat; }
+.leaflet-tooltip-right::before { left: calc(-4 * var(--px));
+  background:
+    linear-gradient(var(--filo), var(--filo)) 0 50% / var(--px) calc(2 * var(--px)) no-repeat,
+    linear-gradient(var(--filo), var(--filo)) var(--px) 50% / var(--px) calc(4 * var(--px)) no-repeat,
+    linear-gradient(var(--filo), var(--filo)) calc(2 * var(--px)) 50% / var(--px) calc(6 * var(--px)) no-repeat; }
+
+/* il nome al passaggio del puntatore sopra un personaggio o un oggetto (app.js, sottoIlPuntatore): la punta in basso */
+.leaflet-tooltip.suggerimento-segno { white-space: nowrap; }
+
+/* i popup: il rotolo di base.css (la classe la mette app.js a tutti i popup: la cornice sta sul contenitore, che ha
+   la misura del contenuto); qui si tolgono il riquadro bianco e arrotondato di Leaflet */
+.leaflet-popup-content-wrapper { padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inchiostro); }
+.leaflet-popup-content { margin: 0; font-size: .9375rem; line-height: 1.5rem; }
+.leaflet-popup-content p { margin: 0 0 calc(3 * var(--px)); }
+.leaflet-popup-content h3 { margin: 0 0 calc(3 * var(--px)); color: var(--inchiostro-scena); }
+.leaflet-popup-content > h3:first-child { padding-right: calc(10 * var(--px)); }   /* il posto della chiusura */
+.leaflet-popup-content ul { margin: calc(2 * var(--px)) 0; padding-left: calc(9 * var(--px)); }
+.leaflet-popup-content small { color: var(--spento); }
+/* la punta: un triangolo a pixel nel colore della fiamma col contorno nero 00 (si stacca da qualunque mappa), sotto
+   la cornice e non dentro il suo margine; il margine del popup si accorcia di conseguenza, cosi' la punta arriva
+   vicino al punto come quella di Leaflet */
+.leaflet-popup { margin-bottom: calc(7 * var(--px)); }
+.leaflet-popup-tip-container { top: 100%; margin-top: 0; width: calc(11 * var(--px)); height: calc(6 * var(--px)); margin-left: calc(-5 * var(--px));
+  background:
+    linear-gradient(var(--c38), var(--c38)) 50% 0 / calc(9 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c38), var(--c38)) 50% calc(1 * var(--px)) / calc(7 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c39), var(--c39)) 50% calc(2 * var(--px)) / calc(5 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c39), var(--c39)) 50% calc(3 * var(--px)) / calc(3 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c3a), var(--c3a)) 50% calc(4 * var(--px)) / var(--px) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% 0 / calc(11 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% calc(1 * var(--px)) / calc(9 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% calc(2 * var(--px)) / calc(7 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% calc(3 * var(--px)) / calc(5 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% calc(4 * var(--px)) / calc(3 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 50% calc(5 * var(--px)) / var(--px) var(--px) no-repeat; }   /* 38 39 3a, 00 */
+.leaflet-popup-tip { display: none; }
+/* la chiusura: la x del carattere del gioco, dentro l'angolo in alto a destra del rotolo */
+.leaflet-container a.leaflet-popup-close-button { top: calc(13 * var(--px)); right: calc(12 * var(--px));
+  width: calc(10 * var(--px)); height: calc(10 * var(--px)); font: var(--corpo)/calc(10 * var(--px)) var(--f-pergamena);
+  color: var(--inchiostro); }
+.leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: var(--parola-chiave); }
+
+/* libri e cartelli nei popup: le rune dal foglio del gioco (rune.png, 2x), la traduzione sotto */
+.leaflet-popup-content .testo-libro { white-space: pre-wrap; max-height: 260px; overflow: auto; margin: 0 0 calc(3 * var(--px));
+  padding: calc(3 * var(--px)) calc(4 * var(--px)); background: var(--carta-2); }
+.scritta { line-height: 20px; }
+.glifo { display: inline-block; width: 16px; height: 16px; vertical-align: -3px;
+  background: var(--img-rune, url(../../rune.png)) no-repeat; background-size: 256px 128px; image-rendering: pixelated; }
+.glifo-spazio { display: inline-block; width: 10px; }
+.traduzione { display: block; font-style: italic; color: var(--spento); margin: 2px 0 6px; }
+
+/* le note: testo in Markdown, i tag come sigilli, le azioni in fila */
+.testo-nota { max-height: 240px; overflow: auto; }
+.testo-nota p { margin: 0 0 calc(2 * var(--px)); }
+.testo-nota :is(h3, h4, h5) { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); margin: calc(3 * var(--px)) 0 var(--px); }
+.tag-elenco { margin: calc(3 * var(--px)) 0 0; }
+.leaflet-container a.tag { color: var(--c31); }   /* 31 sulla ceralacca 04: Leaflet colora ogni collegamento */
+.azioni-nota { display: flex; align-items: center; gap: calc(6 * var(--px)); margin-top: calc(5 * var(--px)); }   /* in fila: fanno la larghezza del popup */
+.azioni-nota button { margin: 0; }
+
+/* sul telefono il popup non esce dallo schermo e non finisce sotto i controlli (maxWidth di Leaflet e' 380 px di
+   contenuto, piu' i 27 pixel di gioco del rotolo): il contenuto si stringe quanto basta a stare fra lo zoom a sinistra
+   (10 px dal bordo, largo 18 pixel di gioco, e i 4 px di margine che app.js, marginiPopup, chiede a Leaflet) e i 5 px
+   a destra. Le azioni della nota vanno a capo */
+@media (max-width: 700px) {
+  .leaflet-popup-content { max-width: calc(100vw - 45 * var(--px) - 20px); }
+  .azioni-nota { flex-wrap: wrap; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   6. I segni sulla carta. Personaggi e oggetti li disegna app.js su canvas, nei piani 'png' (380) e 'oggetti' (370):
+      da lontano pallini, poi le tessere del foglio degli sprite a pixel interi, da vicino gli sprite alla scala della
+      carta e le cornici degli oggetti; il contorno e l'anello sono dentro l'immagine, a pixel della tessera. Nel DOM
+      restano i luoghi (col nome nello stesso segnaposto: l'Avatar dal vivo ha uno scarto che lo mette sopra), le
+      note, i segni della via, l'Avatar e i compagni dal vivo (sprite in immagini data:, 600)
+   --------------------------------------------------------------------------------------------------------------- */
+.leaflet-piano-oggetti, .leaflet-piano-png { pointer-events: none; }
+.leaflet-piano-oggetti canvas, .leaflet-piano-png canvas { image-rendering: pixelated; }
+.segno-sprite { background: none; border: 0; }
+.segno-sprite > img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+/* il cursore del gioco (tessera 365, il bersaglio di «Guarda») sulla casella sotto il puntatore */
+.segno-cursore { pointer-events: none; background: none; border: 0; }
+.segno-cursore > img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+/* i pallini a pixel col contorno nero 00 (7x7 pixel di gioco): i luoghi sulla carta, la legenda, i segni della via */
+.pallino { --colore: var(--c17); display: inline-block; flex: none; width: calc(7 * var(--px)); height: calc(7 * var(--px));
+  margin: 0 calc(3 * var(--px)) 0 0;
+  background:
+    linear-gradient(var(--colore), var(--colore)) calc(2 * var(--px)) var(--px) / calc(3 * var(--px)) calc(5 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) var(--px) calc(2 * var(--px)) / calc(5 * var(--px)) calc(3 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) calc(2 * var(--px)) 0 / calc(3 * var(--px)) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) var(--px) var(--px) / calc(5 * var(--px)) calc(5 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 0 calc(2 * var(--px)) / calc(7 * var(--px)) calc(3 * var(--px)) no-repeat; }
+.pallino[data-colore="luoghi"] { --colore: var(--c36); }   /* 36 */
+.segno-luogo { background: none; border: 0; }
+.segno-luogo .pallino { display: block; margin: 0; }
+/* le note: un rombo a pixel di 9x9 pixel di gioco nel colore della nota, col contorno 00 */
+.rombo-nota { display: block; width: calc(9 * var(--px)); height: calc(9 * var(--px)); --colore: var(--nota-oro);
+  background:
+    linear-gradient(var(--colore), var(--colore)) calc(4 * var(--px)) var(--px) / var(--px) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) calc(3 * var(--px)) calc(2 * var(--px)) / calc(3 * var(--px)) calc(5 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) calc(2 * var(--px)) calc(3 * var(--px)) / calc(5 * var(--px)) calc(3 * var(--px)) no-repeat,
+    linear-gradient(var(--colore), var(--colore)) var(--px) calc(4 * var(--px)) / calc(7 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) calc(3 * var(--px)) 0 / calc(3 * var(--px)) calc(9 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) calc(2 * var(--px)) var(--px) / calc(5 * var(--px)) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) var(--px) calc(2 * var(--px)) / calc(7 * var(--px)) calc(5 * var(--px)) no-repeat,
+    linear-gradient(var(--c00), var(--c00)) 0 calc(3 * var(--px)) / calc(9 * var(--px)) calc(3 * var(--px)) no-repeat; }
+.segno-nota { background: none; border: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   7. Strati dalla cronaca (F5.2): «Calore» e «La via percorsa» (app.js, "strati dalla cronaca"); «Mappa esplorata»
+      (F5.4, lo strato e' di assets/esplorata.js): il pallino della pergamena velata, 32 (8e a lume di candela)
+   --------------------------------------------------------------------------------------------------------------- */
+/* nel pannello: le opzioni stanno sotto il nome dello strato, allineate al testo dopo la casella (10 + 4 pixel di
+   gioco) */
+.strati-cronaca { margin-top: calc(5 * var(--px)); }
+/* la partita scelta negli Annali (app.js, avvisoAnnali): la riga e sotto il pulsante per tornare alla piu' recente,
+   come «Mostra tutta la via» */
+#strati-annali-recente { display: block; margin: calc(4 * var(--px)) 0 calc(2 * var(--px)) var(--px); }
+.pallino[data-colore="calore"] { --colore: var(--c37); }    /* 37, l'ambra della presenza */
+.pallino[data-colore="esplorata"] { --colore: var(--carta-2); }   /* 32, la pergamena del velo (8e a lume di candela) */
+#esplorata-perche .come-link { font: inherit; }
+.pallino[data-colore="via"] { --colore: var(--c0e); }       /* 0e, la via a piedi */
+.pallino[data-colore="inizio"] { --colore: var(--c0a); }    /* 0a */
+.pallino[data-colore="fine"] { --colore: var(--c0c); }      /* 0c */
+.pallino[data-colore="ripresa"] { --colore: var(--c0f); }   /* 0f */
+.opzioni-strato { margin: 0 0 calc(5 * var(--px)) calc(14 * var(--px)); }
+.opzioni-strato[hidden] { display: none; }
+.campo-strato { display: block; margin: calc(3 * var(--px)) 0; }
+.campo-strato select { display: block; width: 100%; margin-top: var(--px); }
+.campo-strato input[type="range"] { display: block; width: 100%; margin-top: var(--px); }
+#calore-velatura-testo:not(:empty)::before { content: "· "; }
+/* la rampa del calore: i sei gradini della metrica scelta (i colori li mette app.js) col contorno nero 00, fra «poco»
+   e «molto» (che va a capo se non entra, con la scala dei pixel a 3x); i gradini, 8x6 pixel di gioco, scendono di 3
+   pixel di gioco per stare a meta' della riga di testo (1,5 rem arrotondati) */
+.rampa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(3 * var(--px)); margin: calc(3 * var(--px)) 0 0; }
+.rampa > span:not(.rampa-passi) { color: var(--spento); font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.rampa-passi { display: flex; flex: none; margin-top: calc(3 * var(--px)); border: var(--px) solid var(--c00); }
+.rampa-passi span { width: calc(8 * var(--px)); height: calc(6 * var(--px)); background: var(--colore, var(--c00)); }
+/* la legenda della via: in una colonna di 12 pixel di gioco i tre tratti (il colore del mezzo col contorno 00, come
+   sulla mappa), i pallini e un segno d'evento; accanto il testo, che va a capo nella sua colonna. I segni si centrano
+   sulla riga (1,5 rem arrotondati) a mano, arrotondando al pixel: niente align-items: center */
+.legenda-via { margin: calc(3 * var(--px)) 0 0; padding: 0; list-style: none; color: var(--spento); font-size: .9375rem;
+  line-height: round(1.5rem, var(--pixel-schermo)); }
+.legenda-via li { display: flex; }
+.chiave-legenda { flex: none; display: block; width: calc(12 * var(--px)); margin-right: calc(4 * var(--px)); line-height: 0; }
+.chiave-legenda > * { display: block; }
+.chiave-legenda > .pallino { margin: round(down, calc((round(1.5rem, var(--pixel-schermo)) - 7 * var(--px)) / 2), var(--px)) 0 0; }
+.tratto-via { --colore: var(--c0e); width: calc(12 * var(--px)); height: calc(4 * var(--px));
+  margin-top: round(down, calc((round(1.5rem, var(--pixel-schermo)) - 4 * var(--px)) / 2), var(--px));
+  background: var(--colore); box-shadow: inset 0 0 0 var(--px) var(--c00); }   /* 0e, contorno 00 */
+.tratto-via[data-via="mare"] { --colore: var(--c0b); }      /* 0b */
+.tratto-via[data-via="cielo"] { --colore: var(--c0d); }     /* 0d */
+.chiave-legenda > .segno-evento-via { width: max-content;
+  margin-top: round(down, calc((round(1.5rem, var(--pixel-schermo)) - 16px - 4 * var(--px)) / 2), var(--pixel-schermo)); }
+#via-centra { margin: calc(4 * var(--px)) 0 calc(2 * var(--px)) var(--px); }
+
+/* sulla mappa: il calore e' un'immagine di un pixel per zona, ingrandita a pixel netti; la velatura (1-4 del cursore)
+   lascia vedere un pixel di gioco su quattro, due (a scacchi), tre o tutti, come il retino dei disegni: una maschera
+   di 2x2 pixel di gioco che si ripete, ancorata all'immagine (che Leaflet mette a pixel interi) */
+.leaflet-image-layer.calore-immagine { image-rendering: pixelated; }
+.calore-immagine[data-velatura="1"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat; }
+.calore-immagine[data-velatura="2"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat; }
+.calore-immagine[data-velatura="3"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM1 1h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat; }
+/* la via: tratti senza sfumature sui bordi (i colori restano quelli della tavolozza) */
+.leaflet-pane svg path.via-tratto { shape-rendering: crispEdges; }
+/* i segni della via: i pallini come nella legenda; gli eventi, la mezza tessera del loro tipo su un cartellino di
+   pergamena 31 col contorno nero 00 (la misura la prende app.js da un cartellino di prova) */
+.segno-via { background: none; border: 0; }
+.segno-pallino .pallino { display: block; margin: 0; }
+.segno-evento-via { box-sizing: border-box; padding: var(--px); border: var(--px) solid var(--c00); background: var(--c31); line-height: 0; }
+.segno-evento-via > .tessera { display: block; }
+
+/* le botteghe (F6.6, app.js «le botteghe»): l'insegna, la mezza tessera della sua merce su un cartellino di pergamena 31
+   col contorno nero 00 come gli eventi della via (la misura la prende app.js da un cartellino di prova), appesa sopra il
+   posto del banco. Chiusa: sotto il retino della carta, un pixel di gioco si' e uno no (lo stato lo dicono anche il
+   suggerimento e il popup). Da lontano il pallino: 0a aperta, 08 chiusa */
+.segno-bottega { box-sizing: border-box; padding: var(--px); border: var(--px) solid var(--c00); background: var(--c31); line-height: 0; }
+.segno-bottega > .tessera { display: block; }
+.segno-bottega.chiusa::after { content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(var(--c31) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+.segno-bottega-pallino { background: none; border: 0; }
+.segno-bottega-pallino .pallino { display: block; margin: 0; }
+.pallino[data-colore="bottega"] { --colore: var(--c0a); }          /* 0a */
+.pallino[data-colore="bottega-chiusa"] { --colore: var(--c08); }   /* 08 */
+.leaflet-popup-content .listino-popup { margin: calc(2 * var(--px)) 0 var(--px); }
+#nota-botteghe { margin-top: calc(-2 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   8. Il cassetto: sotto circa 1024 px e sui tablet in verticale (la stessa condizione di app.js). La carta prende tutta
+      la larghezza; la colonna e' un cassetto in basso, sopra la barra delle sezioni del telefono, con l'orlo di fiamma
+      in alto. Chiuso (di serie) ne resta il prompt, una riga come la riga dei messaggi del gioco: sopra salgono i
+      risultati quando si cerca, la riga «Nota- dove?» col modo nota e la tavolozza mentre si disegna. Aperto (il
+      pulsante «Viste» della testata) mostra tutto, fino a sette decimi dello schermo, e scorre; un tocco sulla carta
+      lo richiude. I rotoli accanto coprono la carta fra la testata e il cassetto chiuso
+   --------------------------------------------------------------------------------------------------------------- */
+@media (max-width: 1024px), (orientation: portrait) and (max-width: 1200px) {
+  #mappa, body.pannello-chiuso #mappa { right: 0; }
+  body.pannello-chiuso #pannello { display: flex; }
+  /* aperto al piu' sette decimi dello spazio fra la testata e la barra, arrotondati al pixel di gioco (il cassetto e'
+     ancorato in basso: la sua cima, e con lei tutto il testo dentro, resta a pixel interi) */
+  .colonna { top: auto; left: 0; right: 0; width: auto; bottom: var(--alto-barra);
+    max-height: round(down, calc((100vh - var(--alto-testata) - var(--alto-barra)) * .72), var(--px));
+    max-height: round(down, calc((100dvh - var(--alto-testata) - var(--alto-barra)) * .72), var(--px));
+    padding: var(--px) var(--margine-viste) var(--px);
+    border-left: 0; border-top: calc(8 * var(--px-cornice)) solid transparent;
+    border-image: var(--img-cornice, url(../../u6/cornice.png)) 8 16 0 16 / calc(8 * var(--px-cornice)) 0 0 0 repeat; }
+  .viste { flex: none; width: auto; }
+  .striscia-karma { top: calc(23 * var(--px)); }
+  body.colonna-compatta .striscia-karma { top: calc(3 * var(--px)); }
+  body.pannello-aperto .rotolo-mappa { flex: none; min-height: 0; }
+  .coordinate, body.pannello-chiuso .coordinate { right: calc(4 * var(--px)); max-width: calc(100vw - 8 * var(--px)); }
+  .avvisi, body.pannello-chiuso .avvisi { right: calc(4 * var(--px)); }
+  .pannello-strumento, body.pannello-chiuso .pannello-strumento { right: calc(2 * var(--px));
+    width: min(calc(172 * var(--px)), calc(100vw - 4 * var(--px))); }
+  /* chiuso: solo il prompt (e cio' che gli sale sopra), senza la cornice del rotolo */
+  body:not(.pannello-aperto) :is(.striscia-karma, .colonna .cielo, .vista-compagnia, .comandi-mappa) { display: none; }
+  body:not(.pannello-aperto) .colonna .cielo { display: none; }
+  body:not(.pannello-aperto) .rotolo-mappa { flex: none; min-height: 0; margin: 0 calc(-1 * var(--margine-viste)); padding: var(--px) var(--margine-viste) 0; }
+  body:not(.pannello-aperto) .rotolo-mappa::before { display: none; }
+  body:not(.pannello-aperto) .tavolozza-disegno { margin: 0 0 calc(2 * var(--px)); }
+  body:not(.pannello-aperto) #risultati:not([hidden]) { padding-bottom: var(--px); }
+}
+/* il tablet e il computer piccolo (fra 701 e 1024 px): aperto, il cassetto mette le viste in due colonne (se ci stanno:
+   altrimenti app.js mette .cassetto-stretto e resta una colonna sola), a sinistra
+   il cielo, la compagnia e i comandi, a destra il rotolo alto quanto loro (contain: size, perche' la sua misura non
+   allunghi la griglia: la prende da lei) */
+@media (min-width: 701px) and (max-width: 1024px), (min-width: 701px) and (orientation: portrait) and (max-width: 1200px) {
+  body.pannello-aperto:not(.cassetto-stretto) .viste { display: grid; grid-template-columns: var(--largo-viste) calc(160 * var(--px));
+    grid-template-rows: auto auto auto auto 1fr; column-gap: calc(16 * var(--px)); align-items: start; }
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .cielo { grid-column: 1; grid-row: 1; }
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .vista-compagnia { grid-column: 1; grid-row: 2; }
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .comandi-mappa { grid-column: 1; grid-row: 3; }
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .tavolozza-disegno { grid-column: 1; grid-row: 4; }
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .rotolo-mappa { grid-column: 2; grid-row: 1 / -1; align-self: stretch; contain: size;
+    margin: 0; padding: calc(15 * var(--px)) calc(12 * var(--px)) calc(14 * var(--px)); min-height: calc(29 * var(--px) + var(--interlinea) + 4 * var(--riga)); }
+  /* se il cassetto non ci sta e scorre (il telefono in orizzontale: revisione F5.4, difetto 8) scorre la colonna delle
+     viste e il rotolo resta fermo in cima, alto al piu' quanto la parte del cassetto che si vede: il prompt resta in
+     fondo, come sul telefono in verticale. Il cassetto e' alto al piu' 72 centesimi (sopra, .colonna), meno l'orlo e il
+     suo margine; il rotolo scende fino a una riga */
+  body.pannello-aperto:not(.cassetto-stretto) .viste > .rotolo-mappa { position: sticky; top: var(--px);
+    min-height: calc(29 * var(--px) + var(--interlinea) + var(--riga));
+    max-height: calc(round(down, calc((100vh - var(--alto-testata) - var(--alto-barra)) * .72), var(--px)) - 8 * var(--px-cornice) - 2 * var(--px));
+    max-height: calc(round(down, calc((100dvh - var(--alto-testata) - var(--alto-barra)) * .72), var(--px)) - 8 * var(--px-cornice) - 2 * var(--px)); }
+}
+/* il telefono (fino a 700 px, ragionato per 360-375): nella testata una riga sola, il livello e il pulsante «Viste».
+   Aperto, il cassetto e' alto 85 centesimi dello spazio fra la testata e la barra (sopra resta una striscia di carta)
+   e il rotolo prende quello che avanza, come nella colonna: scorre solo lui, col prompt sempre in fondo (un solo
+   scorrimento). Se non avanza abbastanza (telefono in orizzontale) scorre il cassetto */
+@media (max-width: 700px) {
+  .testata-dopo { justify-content: space-between; }
+  .scelta-livello { flex: 1 1 auto; min-width: 0; }
+  #livello { width: 100%; }
+  body.pannello-aperto .colonna { max-height: none;
+    height: round(down, calc((100vh - var(--alto-testata) - var(--alto-barra)) * .85), var(--px));
+    height: round(down, calc((100dvh - var(--alto-testata) - var(--alto-barra)) * .85), var(--px)); }
+  body.pannello-aperto .viste { flex: 1 0 auto; }
+  body.pannello-aperto .rotolo-mappa { flex: 1 1 0; min-height: calc(29 * var(--px) + var(--interlinea) + 2 * var(--riga)); }
+}
+
+/* i due moduli: un poco piu' larghi del dialogo di serie, cosi' Elimina, Annulla e Salva stanno in una riga */
+#modulo-nota, #modulo-disegno { width: min(520px, calc(100vw - 24px)); }
+
+@media print {
+  #pannello, .coordinate, .pannello-strumento, .leaflet-control-container, #mappa::after { display: none; }
+  #mappa { right: 0; bottom: 0; }
+}

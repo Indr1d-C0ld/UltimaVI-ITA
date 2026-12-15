@@ -1,0 +1,135 @@
+; Michael - CONVERSE.A elemento 90, NPC 90
+; F3: se il fantasma di Quenton ha parlato (flag 6 di Quenton), accusarlo scatena il confronto:
+;   Michael confessa con disprezzo e attacca (WORKTYPE 153, come Sutek). Flag 5 di Michael: affrontato.
+    SIDENT 90 "Michael"
+    SLOOK "a tall man with muscles looking like huge snakes."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    TEXT "\"Speak,\" he growls at you, his voice as rough and cold as stone.\n"
+L000:
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Are you taking a @census?\" His powerful gaze is fixed on you.\n"
+    JUMP L000
+    KEYWORDS "cens"
+    ANSWER
+    TEXT "\"Yes, you know, counting people, taking down names...\"\n"
+    JUMP L000
+    KEYWORDS "mich"
+    ANSWER
+    TEXT "\"That name is given to friends so that they may feel they are close to me.\""
+    WAIT
+    TEXT "\n\n\"Since I have none, refrain from its use.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "ghos"
+    ANSWER
+    IF d3:91 d3:6 FLAG EVAL
+    JUMP L050
+    ENDIF
+    TEXT "\"That is a concern of the town, not mine.\"\n"
+    JUMP L000
+    KEYWORDS "quen"
+    ANSWER
+    IF d3:91 d3:6 FLAG EVAL
+    JUMP L050
+    ENDIF
+    TEXT "\"He was not fortunate. It is written that it is better to be fortunate than skilled.\""
+    WAIT
+    TEXT "\n\n\"He, I'm sure, would agree.\" His face betrays a slight grin.\n"
+    JUMP L000
+    KEYWORDS "murd,kill"
+    ANSWER
+    IF d3:91 d3:6 FLAG EVAL
+    JUMP L050
+    ENDIF
+    TEXT "\"All men have enemies. A @debt needed to be settled.\""
+    WAIT
+    TEXT "\n\n\"He hadn't the strength to settle it, so someone decided to take the initiative.\""
+    WAIT
+    TEXT "\n\nHe pulls out a knife and begins to pick at his nails.\n"
+    JUMP L000
+    KEYWORDS "debt,sett"
+    ANSWER
+    TEXT "\"Surely you don't buy the fable of the @gargoyle.\""
+    WAIT
+    TEXT "\n\n\"There wouldn't be enough left to bury if this were the case.\""
+    WAIT
+    TEXT "\n\n\"This was no monster who settled the debt, it was the work of man's hands.\""
+    WAIT
+    TEXT "\n\nHe brings the knife to his teeth and delicately works it between them.\n"
+    JUMP L000
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"Have you ever seen one?\""
+    WAIT
+    TEXT "\n\n\"If you had you would not believe the fairy tales \"being told by that incompetent mayor.\""
+    WAIT
+    TEXT "\n\nHe grabs the knife and holds it aloft. \"See this blade?\""
+    WAIT
+    TEXT "\n\n\"Their fangs are twice as long and thrice as sharp.\"\n"
+    JUMP L000
+    KEYWORDS "tren,bell,inco,mayo"
+    ANSWER
+    TEXT "\"He is a fool. The perfect man for his job.\"\n"
+    JUMP L000
+    KEYWORDS "yorl"
+    ANSWER
+    TEXT "\"I don't know him.\"\n"
+    JUMP L000
+    KEYWORDS "gide"
+    ANSWER
+    TEXT "\"Too kind for his own good.\"\n"
+    JUMP L000
+    KEYWORDS "stiv"
+    ANSWER
+    TEXT "\"An annoying little man. Makes good wine though.\"\n"
+    JUMP L000
+    KEYWORDS "marn"
+    ANSWER
+    TEXT "\"She is kind to me, and yet I believe this is genuine.\"\n"
+    JUMP L000
+    KEYWORDS "hora"
+    ANSWER
+    TEXT "\"Perhaps the wisest of us all.\"\n"
+    JUMP L000
+    KEYWORDS "lord,brit"
+    ANSWER
+    TEXT "\"He is one to be respected. I have seen him fight, firsthand.\""
+    WAIT
+    TEXT "\n\n\"He is a mighty warrior, as well as a just opponent.\"\n"
+    JUMP L000
+    KEYWORDS "accu,conf,just,trut,well"
+    ANSWER
+    IF d3:91 d3:6 FLAG EVAL
+    JUMP L050
+    ENDIF
+    TEXT "\"Speak plainly or not at all.\"\n"
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "He resumes cleaning his nails with his knife.\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "He ignores the question and you think it wise not to ask again.\n"
+    ENDANSWER
+    JUMP L000
+L050:
+    IF d3:235 d3:5 FLAG EVAL
+    TEXT "His hand is already on his knife. \"We have said all there is to say.\"\n"
+    WORKTYPE d3:235 EVAL d3:153 EVAL
+    BYE
+    ENDIF
+    TEXT "You tell Michael what the ghost of Quenton revealed to you."
+    WAIT
+    TEXT "\n\nFor a long moment he says nothing. Then he laughs, low and ugly."
+    WAIT
+    TEXT "\n\n\"So the dead talk now. A pity. The living are easier to silence.\""
+    WAIT
+    TEXT "\n\nHe draws his knife and comes at you!\n"
+    SETF d3:235 EVAL d3:5 EVAL
+    WORKTYPE d3:235 EVAL d3:153 EVAL
+    BYE

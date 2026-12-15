@@ -1,0 +1,121 @@
+; Morchella - CONVERSE.B elemento 57, NPC 156
+; F6.5, lo scudo del Serpente in cambio del pezzo di mappa (mappa/studio/PROGETTO_F6.md par. 3.7 punto 1, decisione
+;   D31 a; la forma decisa nella F6.0b, par. 2.2 regola 2). Senza il bit 7 Morchella cerca lo scudo magico (16) in tutta
+;   la compagnia con OBJINPARTY, lo prendeva con GIVE dal portatore e in cambio gli dava il pezzo di mappa 405. Nell'originale
+;   GIVE non prende da una borsa: con lo scudo in una borsa il pezzo di mappa arrivava, il bit 7 si accendeva e lo
+;   scudo restava al giocatore, che poteva consegnarlo altrove (prova C5, mappa/studio/_lavoro/f6/prove_dos_f60.md
+;   par. 4). Ora conta gli scudi del portatore (OBJCOUNT, che scende nelle borse), toglie lo scudo con DELETE dal
+;   portatore (nell'originale anche da una borsa, anche annidata: prove A1-A5, par. 2), riconta, e solo se il conto e' sceso
+;   lo crea nel proprio zaino con NEW (lo tiene: "credo proprio che me lo terro' io"), accende il bit 7 e da' il pezzo
+;   di mappa al portatore come nell'originale. Il conto e non un nuovo OBJINPARTY, perche' gli scudi magici nel mondo
+;   sono tre. Se il conto non scende, niente NEW, bit o mappa: le sue righe dell'originale per chi non ha lo scudo
+;   ("Se avessi uno scudo del Serpente d'Argento, lo darei a Caradon..."), e si torna alle domande. Non dovrebbe
+;   succedere: nell'originale DELETE prende anche lo scudo impugnato (prova della F6.5,
+;   mappa/studio/_lavoro/f6/prove/f65/dialoghi-a/LEGGIMI.txt), in ScummVM lo prende dall'inventario con le borse e
+;   con cio' che si impugna (N:actors/actor.cpp:746-764, 841-859). La variabile 1 e' libera.
+    SIDENT 156 "Morchella"
+    SLOOK "a tough-looking woman with a walk like a troll."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    TEXT "She stares insolently at you."
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I'm Morchella.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I be a retired @sailor, that I am."
+    IF d3:2 INPARTY EVAL
+    TEXT "\""
+    WAIT
+    PORTRAIT d3:2 EVAL
+    TEXT "\n\n\"Thou wert a @pirate!\""
+    WAIT
+    PORTRAIT d3:235 EVAL
+    TEXT "\n\n\"Well! How rude!\" She turns up her nose and leaves.\n"
+    BYE
+    ENDIF
+    TEXT " An honest one, mind ye.\""
+    JUMP L000
+    KEYWORDS "pira"
+    ANSWER
+    TEXT "\"I know nothing about that!\" She walks off in a huff.\n"
+    BYE
+    KEYWORDS "hone,sail"
+    ANSWER
+    TEXT "\"That's right, me bucko. Why, I've sailed with Lord @British and Captain @John."
+    JUMP L000
+    KEYWORDS "lord,brit"
+    ANSWER
+    TEXT "\"He walks with a limp, ye know. 'Fraid of mice, too, he is.\""
+    JUMP L000
+    KEYWORDS "capt,john"
+    ANSWER
+    TEXT "\"He offered to marry me but of course I refused. Didn't want to be tied down.\""
+    JUMP L000
+    KEYWORDS "map"
+    ANSWER
+    TEXT "She looks around furtively first. \"Well, now, I might have seen the likes of that in me travels...\""
+    WAIT
+    TEXT "\n\"Tell ye what, matey:\""
+    WAIT
+    TEXT "\n\n\"If ye give me a @shield of the Order of the Serpent, I'll tell ye where that map be at.\""
+    JUMP L000
+    KEYWORDS "cara,lad"
+    ANSWER
+    TEXT "\"I might even ask 'im to marry me.\" She winks slyly at you."
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"So long, matey.\"\n"
+    BYE
+    KEYWORDS "shie,serp,magi"
+    ANSWER
+    JUMP L001
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Don't know what to say 'bout that, matey.\""
+    JUMP L000
+L001:
+    IF d3:235 d3:7 FLAG EVAL
+    TEXT "\"Now all I need is a magic sword; then methinks I'll be a knight.\""
+    JUMP L000
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:16 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"If I had a Silver Serpent shield, I'd give it to @Caradon.\""
+    WAIT
+    TEXT "\n\n\"He's a fine, brave lad, he is.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"That be quite a prize there, matey. Will ye trade it to me for a bit o' map?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then leave me be!\" She turns her back angrily on you and walks off.\n"
+    BYE
+    ENDANSWER
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:16 OBJCOUNT EVAL
+    DELETE 0 VAR EVAL d3:16 EVAL d3:0 EVAL d3:1 EVAL
+    IF 0 VAR d3:16 OBJCOUNT 1 VAR GE EVAL
+    TEXT "\"If I had a Silver Serpent shield, I'd give it to @Caradon.\""
+    WAIT
+    TEXT "\n\n\"He's a fine, brave lad, he is.\""
+    JUMP L000
+    ENDIF
+    NEW d3:235 EVAL d3:16 EVAL d3:0 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    GIVE d4:405 EVAL d3:0 EVAL d3:235 EVAL 0 VAR EVAL
+    TEXT "\nFrom a little box Morchella hands over a piece of paper. It is a piece of the pirate map."
+    WAIT
+    TEXT "\n\n\"I was going to give this magic shield to Caradon, but methinks I'll keep it for meself instead!\""
+    WAIT
+    TEXT "\n\n\"Good $T, $G.\" She walks off.\n"
+    BYE

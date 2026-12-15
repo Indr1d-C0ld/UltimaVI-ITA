@@ -1,0 +1,223 @@
+/* Archivio (archivio.php, assets/archivio.js; PROGETTO_F5.md 5 bis.2): le schermate e i salvataggi.
+   La galleria e' una pellicola: fotogrammi neri (00) con le perforazioni sopra e sotto, da cui si vede la carta, e la
+   miniatura dentro; il visore e' il monitor, nero, con la schermata a scala intera; accanto la scheda nel vellum.
+   Solo i token di base.css (i colori della tavolozza hanno l'indice nel nome; qui in piu' solo --c31 e --c14 sul nero)
+   e misure in pixel di gioco (--px). Niente centrature del browser davanti ai caratteri del gioco: colonne larghe un
+   numero intero di pixel di gioco, file flex allineate a sinistra. Guida: mappa/studio/COMPONENTI.md. */
+
+/* la pagina e' piu' larga delle altre: il monitor a 3x (960 px) e la scheda accanto */
+.sezione-archivio { --largo-pagina: 1440px; }
+
+.schede-archivio { margin: 0 0 calc(8 * var(--px)); }
+.pannello:focus-visible { outline-offset: calc(4 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Ricerca e filtri: il pulsante "Guarda" come nel Quaderno, le tendine in fila, i tag come sigilli
+   --------------------------------------------------------------------------------------------------------------- */
+.filtri { margin: 0 0 calc(8 * var(--px)); }
+.filtri > * { margin: 0 0 calc(4 * var(--px)); }
+.filtri > :last-child { margin-bottom: 0; }
+.cerca { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); max-width: calc(300 * var(--px)); }
+.cerca > .pulsante { margin-top: var(--px); }
+.cerca > .pulsante:hover { --faccia: var(--luce); }
+.cerca > input { flex: 1; min-width: 0; caret-color: var(--inchiostro); }
+.piu-filtri > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena);
+  margin: 0 0 calc(3 * var(--px)); }
+.campi-filtri { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(8 * var(--px)); }
+.campo-filtro { display: flex; flex-direction: column; width: calc(96 * var(--px)); max-width: 100%; }
+/* i campi alti quanto la tendina (l'interlinea arrotondata al pixel di gioco e il padding di base.css): quelli delle
+   date hanno una misura loro, che a densita' 1,25 cadeva a mezzo pixel e spostava tutto cio' che viene dopo */
+.campo-filtro select, .campo-filtro input { width: 100%; height: calc(round(up, 1.5em, var(--px)) + 3 * var(--px)); }
+.etichetta-campo { display: block; margin: 0 0 var(--px); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  color: var(--inchiostro-scena); }
+.nuvola-tag { line-height: 0; }
+/* un tag lungo va a capo invece di uscire dal riquadro (scala 3x su un telefono stretto) */
+.nuvola-tag .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.riga-filtri { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(8 * var(--px)); }
+.conteggio { color: var(--spento); }
+.riga-filtri .come-link { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La galleria a pellicola: per partita (h2) e per giorno (h3); ogni fotogramma e' nero con le perforazioni (4x3
+   pixel ogni 8) sopra e sotto, e i fotogrammi si toccano, cosi' la pellicola continua da uno all'altro. La miniatura
+   e' 160x100 (meta' schermo): un suo pixel vale mezzo pixel di gioco, arrotondato al pixel intero dello schermo come
+   la mezza tessera (--pt-mini, la stessa regola di --pt in base.css per .tessera.mezza), quindi e' sempre netta
+   --------------------------------------------------------------------------------------------------------------- */
+.galleria { margin: 0 0 calc(8 * var(--px)); }
+.gruppo-partita + .gruppo-partita { margin-top: calc(12 * var(--px)); }
+.gruppo-partita > h2 { margin-top: calc(4 * var(--px)); }
+.numero-partita { color: var(--spento); }
+.giorno > h3 { margin: calc(6 * var(--px)) 0 calc(3 * var(--px)); }
+.giorni-gioco { margin: calc(-2 * var(--px)) 0 calc(3 * var(--px)); }
+.campo-filtro input[aria-invalid="true"] { box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--parola-chiave); }
+.pellicola { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)) 0; margin: 0; padding: 0;
+  list-style: none; }
+.fotogramma { --pt-mini: max(var(--pixel-schermo), round(calc(var(--s-mezza, .5) * var(--px)), var(--pixel-schermo)));
+  margin: 0; width: calc(160 * var(--pt-mini) + 8 * var(--px)); max-width: 100%;
+  padding: calc(7 * var(--px)) calc(4 * var(--px));
+  background:
+    linear-gradient(90deg, var(--carta) 0 calc(4 * var(--px)), transparent 0) calc(2 * var(--px)) calc(2 * var(--px)) / calc(8 * var(--px)) calc(3 * var(--px)) repeat-x,
+    linear-gradient(90deg, var(--carta) 0 calc(4 * var(--px)), transparent 0) calc(2 * var(--px)) calc(100% - 2 * var(--px)) / calc(8 * var(--px)) calc(3 * var(--px)) repeat-x,
+    var(--c00); }
+/* il fotogramma e' un pulsante senza la faccia dei pulsanti dei moduli (il foglio di pagina vince su base.css) */
+.apri-schermata { display: block; margin: 0; padding: 0; border: 0; background: var(--c00); box-shadow: none;
+  transform: none; line-height: 0; }
+.apri-schermata:active { transform: none; }
+.apri-schermata img { display: block; width: calc(160 * var(--pt-mini)); height: calc(100 * var(--pt-mini)); max-width: none;
+  image-rendering: pixelated; }
+/* la scelta: la riga blu 09 sotto, come nella barra dei comandi */
+.fotogramma.corrente .apri-schermata { box-shadow: 0 calc(2 * var(--px)) 0 var(--c09); }
+.apri-schermata:focus-visible { outline-color: var(--c0e); }
+.didascalia-fotogramma { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(3 * var(--px));
+  margin: calc(3 * var(--px)) 0 0; min-height: round(1.25rem, var(--pixel-schermo));
+  font-family: var(--f-lettura); font-size: .875rem; line-height: round(1.25rem, var(--pixel-schermo)); color: var(--c31); }
+.luogo-fotogramma { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ora-fotogramma { color: var(--c14); }
+/* i segni (mezze tessere) in cima alla riga della didascalia, spostati a meta' con un margine arrotondato al pixel dello
+   schermo: centrati dal browser cadrebbero a mezzo pixel */
+.segni { display: inline-flex; gap: var(--px); align-self: flex-start; }
+.segni .tessera { margin-top: max(0px, round(down, calc((round(1.25rem, var(--pixel-schermo)) - 16 * var(--pt)) / 2), var(--pixel-schermo))); }
+.fotogramma:has(.apri-schermata:hover) .luogo-fotogramma { color: var(--c0e); }
+.vuoto-archivio { max-width: calc(320 * var(--px)); }
+.pagine { margin: calc(8 * var(--px)) 0 0; }
+.pagine .scelte { align-items: baseline; }
+.puntini { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Il visore: il titolo coi comandi, il monitor nero con la schermata (la misura la scrive archivio.js: il multiplo
+   intero piu' grande che entra) e accanto la scheda nel vellum; sotto, annotazione e condivisione
+   --------------------------------------------------------------------------------------------------------------- */
+.visore { margin: 0 0 calc(12 * var(--px)); padding-bottom: calc(8 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 100% / 100% var(--px) no-repeat; scroll-margin-top: calc(4 * var(--px)); }
+.visore-testa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(8 * var(--px));
+  margin: 0 0 calc(4 * var(--px)); }
+.visore-testa h2 { flex: 1 1 calc(160 * var(--px)); min-width: 0; margin: calc(5 * var(--px)) 0 0; padding: 0; background: none;
+  font-size: var(--corpo-2); line-height: calc(20 * var(--px)); }
+.visore-testa h2:focus { outline: none; }
+@media (max-width: 700px) {
+  .visore-testa h2 { font-size: var(--corpo); line-height: var(--interlinea); margin-top: calc(6 * var(--px)); }
+}
+.visore-comandi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)); }
+.visore-comandi > button:not(.pulsante) { margin-top: calc(3 * var(--px)); }
+.visore-comandi .pulsante:disabled { --faccia: var(--c14); --luce: var(--c13); --buio: var(--c16); box-shadow: none;
+  cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, not-allowed; }
+
+/* due colonne: a sinistra il monitor e sotto annotazione e condivisione, a destra la scheda. La seconda colonna parte
+   a un pixel di gioco intero: la prima e' arrotondata per difetto */
+.visore-corpo { display: grid; align-items: start; gap: calc(8 * var(--px));
+  grid-template-columns: round(down, calc(100% - 188 * var(--px)), var(--px)) calc(180 * var(--px));
+  grid-template-rows: auto 1fr; grid-template-areas: "monitor scheda" "sotto scheda"; }
+.monitor { grid-area: monitor; min-width: 0; }
+/* il nero del monitor e' largo quanto l'immagine (la misura la scrive archivio.js), allineato a sinistra */
+.cornice-monitor { width: fit-content; max-width: 100%; padding: calc(4 * var(--px)); background: var(--c00);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); }
+.monitor img { display: block; max-width: none; image-rendering: pixelated; background: var(--c00); }
+/* solo un'immagine tenuta com'era, piu' larga del monitor: ridotta, e allora niente pixel netti */
+.monitor img.ridotta { max-width: 100%; image-rendering: auto; }
+.scala { margin: calc(2 * var(--px)) 0 0; color: var(--c14); }
+.scala:empty { display: none; }
+
+.scheda-schermata { grid-area: scheda; min-width: 0; }
+.scheda-schermata h3 { margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+.dati-schermata { margin: 0; }
+.dati-schermata dt { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena);
+  margin: calc(3 * var(--px)) 0 0; }
+.dati-schermata dt:first-child { margin-top: 0; }
+.dati-schermata dd { margin: 0; overflow-wrap: anywhere; }
+.dati-schermata .bollo { vertical-align: top; }
+.sulla-mappa { margin: calc(4 * var(--px)) 0 0; }
+/* le mezze tessere in linea col testo di lettura: in cima alla riga (che resta alta quanto l'interlinea, arrotondata) e
+   scese di meta' dell'avanzo, arrotondato al pixel dello schermo; con vertical-align: middle cadrebbero a frazioni di
+   pixel, e con loro tutto cio' che viene sotto */
+.sulla-mappa .tessera, .avviso-ritratto .tessera { vertical-align: top; position: relative;
+  top: max(0px, round(down, calc((var(--interlinea-lettura) - 16 * var(--pt)) / 2), var(--pixel-schermo))); }
+.compagnia { margin: 0; padding-left: round(1.25em, var(--pixel-schermo)); }
+/* le righe del diario in Lettura: nella colonna della scheda il carattere del gioco ne farebbe cinque righe l'una */
+.diario-minuto { list-style: none; margin: 0; padding: 0; max-height: calc(150 * var(--px)); overflow: auto;
+  font-size: .9375rem; line-height: round(1.375rem, var(--pixel-schermo)); }
+.diario-minuto > li { padding: var(--px) 0 calc(2 * var(--px));
+  background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.diario-minuto > li.vuoto { background: none; }
+.ora-diario { color: var(--spento); font-size: inherit; line-height: inherit; font-family: inherit; }
+
+/* annotazione e condivisione: affiancate se la colonna e' larga almeno 350 pixel di gioco (un contenitore), se no una
+   sotto l'altra; la seconda colonna parte a un pixel di gioco intero */
+.visore-sotto { grid-area: sotto; min-width: 0; container-type: inline-size; }
+.dentro-sotto { display: grid; align-items: start; gap: calc(8 * var(--px)); grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 700px) {
+  .dentro-sotto { grid-template-columns: round(down, calc((100% - 8 * var(--px)) / 2), var(--px)) minmax(0, 1fr); }
+}
+.visore-sotto h3 { margin: 0 0 calc(4 * var(--px)); }
+.annotazione textarea { width: 100%; min-height: calc(40 * var(--px)); }
+.campo-riga { display: block; margin: calc(4 * var(--px)) 0 0; }
+.campo-riga input { width: 100%; }
+.piede-nota { display: flex; flex-wrap: wrap; gap: 0 calc(8 * var(--px)); margin: calc(3 * var(--px)) 0 0; }
+.stato-nota { flex: 1 1 auto; margin: 0; }
+.stato-nota.errore, .stato-condivisione.errore { color: var(--parola-chiave); }
+.stato-condivisione { margin: calc(3 * var(--px)) 0 0; overflow-wrap: anywhere; }
+.stato-condivisione:empty { display: none; }
+/* il ritratto personale: l'avviso col filo rosso della parola chiave, e la conferma esplicita prima del collegamento */
+.avviso-ritratto { margin: 0 0 calc(4 * var(--px)); padding: calc(3 * var(--px)) calc(5 * var(--px));
+  border: var(--px) solid var(--parola-chiave); background: var(--carta-2); }
+.avviso-ritratto p { margin: 0; }
+
+.avviso-ritratto strong { color: var(--parola-chiave); }
+/* le caselle accanto alla prima riga dell'etichetta, scese di meta' dell'avanzo arrotondato al pixel dello schermo
+   (come nelle Preferenze): centrate dal browser, a densita' 1,25 cadevano a mezzo pixel, e l'ankh con loro */
+.pannello .interruttore { align-items: flex-start; }
+.pannello .interruttore > input {
+  margin-top: max(0px, round(down, calc((var(--interlinea-lettura) - 10 * var(--px)) / 2), var(--pixel-schermo))); }
+.pulsanti-condividi { justify-content: flex-start; }
+.cambia-didascalia { margin: calc(4 * var(--px)) 0 0; }
+.cambia-didascalia > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.pulsanti-scarica { justify-content: flex-start; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   I salvataggi: carte larghe 170 pixel di gioco in fila; il confronto nel cartiglio
+   --------------------------------------------------------------------------------------------------------------- */
+.spiega-salvataggi { max-width: 48rem; }
+.salvataggi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6 * var(--px)); }
+.salvataggio { width: calc(170 * var(--px)); max-width: 100%; min-width: 0; }
+.salvataggio h3 { margin: 0 0 calc(2 * var(--px)); overflow-wrap: anywhere; }
+.salvataggio h4 { margin: calc(4 * var(--px)) 0 var(--px); }
+/* i bolli in fila con uno stacco di pixel di gioco: separati da uno spazio del carattere di lettura, il secondo
+   partirebbe a una frazione di pixel */
+.bolli { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(2 * var(--px)) calc(3 * var(--px));
+  margin: 0 0 calc(3 * var(--px)); }
+.dati-salvataggio { margin: 0; }
+.dati-salvataggio dt { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); margin: calc(2 * var(--px)) 0 0; }
+.dati-salvataggio dd { margin: 0; overflow-wrap: anywhere; }
+.compagnia-salvataggio { margin: 0; padding-left: round(1.25em, var(--pixel-schermo)); }
+.confronta { margin-top: calc(4 * var(--px)); }
+.confronto { margin: 0 0 calc(8 * var(--px)); }
+.scorre { overflow-x: auto; }
+/* le colonne del confronto le arrotonda archivio.js (colonneIntere()) a pixel di gioco interi, dopo che il browser le
+   ha scelte: con le colonne automatiche le celle partivano a frazioni di pixel e il testo nel carattere del gioco
+   sfumava */
+.tabella-confronto { min-width: calc(240 * var(--px)); }
+.tabella-confronto tbody th { font-family: var(--f-narrativa); color: var(--inchiostro-scena); background: none; vertical-align: top;
+  padding: calc(2 * var(--px)) calc(6 * var(--px)) calc(2 * var(--px)) 0; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Schermi stretti: il visore in colonna (la scheda sotto il monitor), annotazione e condivisione una sotto l'altra
+   --------------------------------------------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .visore-corpo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "monitor" "scheda" "sotto"; }
+}
+@media (max-width: 700px) {
+  /* il monitor prende anche il margine della pagina, senza il nero intorno: 320 pixel entrano a 1x in 360 px */
+  .monitor { margin: 0 calc(-8 * var(--px)); }
+  .cornice-monitor { padding: 0; box-shadow: none; }
+  .campo-filtro { width: calc(50% - 4 * var(--px)); width: round(down, calc(50% - 4 * var(--px)), var(--px)); }
+  .salvataggio { width: 100%; }
+  /* alla scala 3x 96 pixel di gioco non bastano per le etichette: un campo per riga; i bolli vanno a capo */
+  :root[data-scala="3"] .campo-filtro { width: 100%; }
+  .etichetta-campo, .salvataggio .bollo { overflow-wrap: anywhere; }
+  .salvataggio .bollo { white-space: normal; max-width: 100%; }
+}
+
+@media print {
+  .filtri, .visore-comandi, .visore-sotto, .pagine, .schede-archivio { display: none !important; }
+  .fotogramma { background: none; padding: 0; }
+  .didascalia-fotogramma { color: inherit; }
+}

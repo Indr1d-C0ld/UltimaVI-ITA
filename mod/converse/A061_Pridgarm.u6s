@@ -1,0 +1,182 @@
+; Pridgarm - CONVERSE.A elemento 61, NPC 61
+; F6.5, la chiave della cella restituita (mappa/studio/PROGETTO_F6.md par. 3.7 punto 1, decisioni D31 a e D52 a;
+;   la forma decisa nella F6.0b, par. 2.2 regola 2). Col bit 2 (la chiave prestata, L002) Pridgarm cerca la chiave
+;   della cella d'isolamento (64 con qualita' 11) in tutta la compagnia con OBJINPARTY e la riprendeva con GIVE dal
+;   portatore. Nell'originale GIVE non prende da una borsa: con la chiave in una borsa davano +7 di karma e il bit 2 si
+;   spegneva, e la chiave restava al giocatore (prova C3, mappa/studio/_lavoro/f6/prove_dos_f60.md par. 4). Ora la
+;   toglie con DELETE dal portatore (nell'originale anche da una borsa: prove A1-A5, par. 2), controlla con un nuovo
+;   OBJINPARTY che la 64/11 non sia piu' nella compagnia (e' unica: nel salvataggio del pacchetto c'e' una sola chiave
+;   64 con qualita' 11, quella di Pridgarm), e solo allora la crea nel proprio zaino con NEW (la tiene, come col GIVE
+;   dell'originale: a L002 la presta con GIVE dal proprio inventario), dice "Obbligato", spegne il bit 2 e da' i 7
+;   punti di karma dell'originale (il prestito, a L002, ne toglie 5 e si prende la lettera di permesso).
+;   La qualita': l'originale la confronta in DELETE e in OBJINPARTY (prove A bis, d1, d2, par. 2.6), e la stessa forma vale
+;   in ScummVM solo con la correzione del motore della D52 (DELETE, GIVE e OBJINPARTY che confrontano la qualita'
+;   quando non e' 0). Senza, con un'altra chiave 64 nella compagnia ScummVM toglierebbe la prima chiave 64 e il
+;   controllo la troverebbe ancora: niente premio, e una chiave persa.
+;   Se il controllo fallisce, niente NEW, bit o karma: Pridgarm dice le sue righe dell'originale per la chiave che non
+;   c'e' ("Be', cosi' non mi serve a niente...", L005) e torna al suo intaglio. Il ramo di "Well, where is it?" ci
+;   arriva con un JUMP dopo l'ASK, al posto dell'IF con l'ELSE: niente IF annidati.
+    SIDENT 61 "Pridgarm"
+    SLOOK "an old man, tall and thin. He spends all his time whittling."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 d3:2 FLAG d3:0 EQ EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Good $T, $G. Done with the key yet?\""
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d3:64 d3:11 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"Well, where is it?\"\n"
+    ASK
+    JUMP L005
+    ENDIF
+    DELETE 0 VAR EVAL d3:64 EVAL d3:11 EVAL d3:1 EVAL
+    IF d3:64 d3:11 OBJINPARTY d4:32769 EQ EVAL
+    NEW d3:235 EVAL d3:64 EVAL d3:11 EVAL d3:1 EVAL
+    TEXT "\"Much obliged,\" the taciturn jailer says as he takes the key.\n"
+    CLEARF d3:235 EVAL d3:2 EVAL
+    ADDKARMA d3:7 EVAL
+    BYE
+    ENDIF
+L005:
+    TEXT "\n\"Well, that does me no good.\""
+    WAIT
+    TEXT "\n\n\"Need it here.\""
+    WAIT
+    TEXT "\n\nWithout another word, the jailer returns to his carving.\n"
+    BYE
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well, bring it back to me when you are.\""
+    WAIT
+    TEXT "\n\nWithout another word, the jailer returns to his carving.\n"
+    BYE
+L000:
+    TEXT "\"Good $T, $G. What can I do for you?\""
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "thie,robb"
+    ANSWER
+    TEXT "\"He's in @solitary, right over there.\""
+    JUMP L001
+    KEYWORDS "lock,see,meet,talk,soli,ther"
+    ANSWER
+    TEXT "\"You'll need my @key to get in there.\""
+    JUMP L001
+    KEYWORDS "key,your,give,plea"
+    ANSWER
+    TEXT "\"Yup, I could give you the key....\""
+    WAIT
+    TEXT "\n\n\"But not without Her Ladyship's @permission.\""
+    JUMP L001
+    KEYWORDS "perm,impo,ques,avat,lett,lady,must,need"
+    ANSWER
+    JUMP L002
+    KEYWORDS "brib,mone,pay,give"
+    ANSWER
+    JUMP L003
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Name's Pridgarm.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I mind the @jail.\""
+    WAIT
+    TEXT "\n\n\"Got a @prisoner in @solitary right now.\""
+    JUMP L001
+    KEYWORDS "jail"
+    ANSWER
+    TEXT "\"Got four of the cleanest @cells you could ask fer.\""
+    JUMP L001
+    KEYWORDS "cell"
+    ANSWER
+    JUMP L004
+    KEYWORDS "pris"
+    ANSWER
+    TEXT "\"Feller broke into the @grave of His Lordship, the late Mayor.\""
+    JUMP L001
+    KEYWORDS "rune,fami,free,feed,kids,rele,deal,go,allo,trad,brok,grav,lord"
+    ANSWER
+    TEXT "\"'Taint my place to talk about that. You should go see Her Ladyship, the Mayor.\""
+    JUMP L001
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "The jailer nods and says \"$T.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:0 d3:1 RAND EVAL
+    TEXT "\"Don't know nothing about that.\""
+    ELSE
+    TEXT "The old man simply shrugs and keeps on whittling."
+    ENDIF
+    JUMP L001
+    ENDANSWER
+L002:
+    TEXT "\"You got a letter of permission from Her Ladyship?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d3:152 d3:121 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"Gotta have a letter if you want to see the thief.\""
+    ELSE
+    TEXT "\"Okay, here's the key.\""
+    WAIT
+    TEXT "\n\n\"Give it back when you're done.\""
+    DELETE 0 VAR EVAL d3:152 EVAL d3:121 EVAL d3:1 EVAL
+    GIVE d3:64 EVAL d3:11 EVAL d3:235 EVAL 0 VAR EVAL
+    SETF d3:235 EVAL d3:2 EVAL
+    SUBKARMA d3:5 EVAL
+    ENDIF
+    JUMP L001
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Well, gotta have a letter if you want to see the thief.\""
+    JUMP L001
+    ENDANSWER
+L003:
+    TEXT "\"You offering me a bribe?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "He thinks for a moment."
+    WAIT
+    TEXT "\n\n\"Nope. Sorry, not interested.\""
+    JUMP L001
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Pity. Never been offered a bribe before.\""
+    JUMP L001
+    ENDANSWER
+L004:
+    TEXT "\"Say, you looking to get the keys to my jail cells?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Okay. Never had nobody sound so interested in jest hearing about the jail before.\""
+    JUMP L001
+    ENDANSWER
+    TEXT "\n\"Well, ya know, I shouldn't do this.\"*\n\n\"But Her Ladyship is a little too strict about who she puts in here.\"*\n\n\"So I make up fer it by being a little careless with the keys, if you take my meaning.\"*\n\nHe tosses you some keys, then turns his back on you.\n"
+    IF d3:1 d3:64 d3:7 HASOBJ d3:0 EQ EVAL
+    NEW d3:1 EVAL d3:64 EVAL d3:7 EVAL d3:1 EVAL
+    ENDIF
+    IF d3:1 d3:64 d3:8 HASOBJ d3:0 EQ EVAL
+    NEW d3:1 EVAL d3:64 EVAL d3:8 EVAL d3:1 EVAL
+    ENDIF
+    IF d3:1 d3:64 d3:9 HASOBJ d3:0 EQ EVAL
+    NEW d3:1 EVAL d3:64 EVAL d3:9 EVAL d3:1 EVAL
+    ENDIF
+    IF d3:1 d3:64 d3:10 HASOBJ d3:0 EQ EVAL
+    NEW d3:1 EVAL d3:64 EVAL d3:10 EVAL d3:1 EVAL
+    ENDIF
+    BYE

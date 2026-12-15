@@ -1,0 +1,999 @@
+{
+ "versione": 1,
+ "nota": "Correzioni a mano del listino delle botteghe (F6.6, D36 a), applicate da mappa/strumenti/genera_botteghe.py. Per ogni listato: «bottega» (campi della bottega) e «voci» (trova una voce coi campi dati: tipo, obj, riga del listato, servizio, porta, cerchio; poi «imposta» i campi, null li toglie; oppure «togli»; oppure «aggiungi» una voce intera). Ogni correzione ha la «fonte» (le righe rilette) e l'«impronta» di quelle righe: --controlla segnala le correzioni da rileggere quando le righe cambiano; --impronte le riscrive. Una correzione che non trova la sua voce ferma lo strumento.",
+ "botteghe": {
+  "B011_Dr__Cat": {
+   "bottega": {
+    "mestiere": "oste della Tana del Gatto",
+    "chiude_se": {
+     "png": 136,
+     "raggio": 5,
+     "testo": "chiuso se Taynith gli è vicina: «abbiamo molto di cui parlare»; secondo l'agenda accade la sera del 5º giorno della settimana (e in ScummVM, finché non segue il giorno della settimana, ogni sera)",
+     "fonte": "src/converse/B011_Dr__Cat.u6s:6-9"
+    },
+    "fonte": "src/converse/B011_Dr__Cat.u6s:6-9",
+    "perche": "il bancone chiuso quando Taynith gli sta vicino (NPCNEARBY)",
+    "impronta": "d1e5209b13f2"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "compra",
+      "riga": 618
+     },
+     "imposta": {
+      "nome": "libro di Snilwit (strategia dei giochi da tavolo)",
+      "prezzo": null,
+      "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («posa qualcosa, così puoi portare l'oro»)",
+      "prezzo_max": 200,
+      "prezzo_min": 50,
+      "paga": null,
+      "una_volta": true,
+      "missione": "libro_snilwit/venduto",
+      "scopre": "libro_snilwit/libro",
+      "spoiler": 1,
+      "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perle porta anche «gioca» (prima basta «sfida»)."
+     },
+     "fonte": "src/converse/B011_Dr__Cat.u6s:62-65,583-620",
+     "perche": "il prezzo non e' fisso: dipende da quanto peso chi vende puo' ancora portare",
+     "impronta": "5d3079380dd1"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 555
+     },
+     "imposta": {
+      "tipo": "gioco",
+      "nome": "il gioco delle perle (Nim)",
+      "paga": "avatar",
+      "prezzo_max": 50,
+      "descrizione": "Dieci perle; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
+      "condizione": null,
+      "missione": null,
+      "scopre": null,
+      "spoiler": null
+     },
+     "fonte": "src/converse/B011_Dr__Cat.u6s:51-57,62-65,434-469,555-568",
+     "perche": "la scommessa del gioco delle perle: si perde (riga 555) o si vince (563) la posta. C'e' da subito: «sfida» (inte,chal) porta al gioco senza condizioni (55-57); il bit 2, il libro venduto, apre solo la seconda strada, «gioca» (play,flip: 62-65). Le poste: oltre 50 si riducono a 50 finche' il bit 6 e' spento (463); la prima vittoria accende il bit 7, una vittoria dopo, con una posta, il bit 6 (565-568). Collaudo della F6.6, prova cl_drcat_sfida",
+     "impronta": "b7d6a5c4c3ce"
+    },
+    {
+     "trova": {
+      "tipo": "paga",
+      "riga": 563
+     },
+     "togli": true,
+     "fonte": "src/converse/B011_Dr__Cat.u6s:555-563",
+     "perche": "e' la vincita dello stesso gioco, gia' nella voce «gioco»",
+     "impronta": "0bb6f4197d40"
+    }
+   ],
+   "note": [
+    {
+     "testo": "Il gioco delle perle: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perle ne prende 2 e vince sempre.",
+     "spoiler": 2,
+     "fonte": "src/converse/B011_Dr__Cat.u6s:463,482,537-543,565-568",
+     "impronta": "bf6546149ab3"
+    }
+   ]
+  },
+  "B016_Budo": {
+   "bottega": {
+    "citta": "Buccaneer's Den",
+    "luogo": "Gilda dei Ladri",
+    "mestiere": "provveditore della gilda dei ladri",
+    "fonte": "src/converse/B016_Budo.u6s:84-92",
+    "impronta": "469020c27e02"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "vende"
+     },
+     "imposta": {
+      "condizione": "prezzo dei soci: a chi si presenta con la cintura della gilda Budo dà il benvenuto, e da allora fa lo sconto",
+      "missione": "gilda_ladri/membro",
+      "spoiler_soci": 1,
+      "scopre_soci": "gilda_ladri/membro"
+     },
+     "fonte": "src/converse/B016_Budo.u6s:84-92,196-212,318-331",
+     "tutte": true,
+     "perche": "con il suo bit 7 (il socio) la tabella dei prezzi L013 e' sostituita da L014",
+     "impronta": "41aa9184b6e2"
+    }
+   ]
+  },
+  "B019_Shawn": {
+   "bottega": {
+    "citta": "Buccaneer's Den",
+    "luogo": "Gilda dei Ladri",
+    "fonte": "src/converse/B019_Shawn.u6s:1-3",
+    "impronta": "39e409319536"
+   }
+  },
+  "A025_Cullen": {
+   "bottega": {
+    "mestiere": "fornaio",
+    "fonte": "mod/converse/A025_Cullen.u6s:1-12",
+    "impronta": "28649cda20a2"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "vende"
+     },
+     "imposta": {
+      "omaggio": "comprandone più di undici, uno in più «per fortuna», se lo si può portare"
+     },
+     "fonte": "mod/converse/A025_Cullen.u6s:207-213",
+     "tutte": true,
+     "perche": "l'interprete vede «a volte piu' merce»: e' il regalo oltre gli undici pezzi",
+     "impronta": "60fc18122255"
+    }
+   ]
+  },
+  "B039_Arturos": {
+   "bottega": {
+    "insegna": "indovino",
+    "mestiere": "re degli zingari",
+    "fonte": "src/converse/B039_Arturos.u6s:29-33",
+    "impronta": "e4b1490913d5"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 50
+     },
+     "imposta": {
+      "tipo": "furto",
+      "nome": "l'abbraccio di «zio Arturos»",
+      "prezzo": 75,
+      "paga": "avatar",
+      "descrizione": "Chi lo chiama zio riceve un grande abbraccio, e se l'Avatar ha almeno 75 monete gliene spariscono 75. Se Shamino è nella compagnia, al congedo se ne accorge.",
+      "spoiler": 2
+     },
+     "fonte": "src/converse/B039_Arturos.u6s:44-53",
+     "perche": "non si paga nulla: «zio Arturos» abbraccia e prende 75 monete",
+     "impronta": "1f6599c4f5e1"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 100
+     },
+     "imposta": {
+      "nome": "la lettura delle carte",
+      "prezzo": 2,
+      "paga": "avatar",
+      "descrizione": "2 monete per la prima carta, poi 5 per ogni carta in più che si sceglie di vedere; se non bastano, Arturos si accontenta di tutto quel che si ha."
+     },
+     "fonte": "src/converse/B039_Arturos.u6s:41-43,94-101,179-201",
+     "perche": "manca il secondo pagamento: 5 monete per ogni carta in piu' (la visita si ferma al primo)",
+     "impronta": "09904537cecb"
+    },
+    {
+     "trova": {
+      "tipo": "atto",
+      "riga": 256
+     },
+     "imposta": {
+      "nome": "una mappa",
+      "missione": "mappa_strappata/pezzo_402",
+      "scopre": "mappa_strappata/homer",
+      "spoiler": 1,
+      "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («ti faccio il favore di tenerla io»). Al terzo no non la vende più."
+     },
+     "fonte": "src/converse/B039_Arturos.u6s:211-266",
+     "perche": "contrattazione: 100, poi 75, poi 50 (e al terzo no non vende piu')",
+     "impronta": "747901a389e9"
+    }
+   ]
+  },
+  "A047_Heftimus": {
+   "bottega": {
+    "insegna": "offerte",
+    "mestiere": "mendicante, ex marinaio",
+    "fonte": "mod/converse/A047_Heftimus.u6s:12-24",
+    "impronta": "03f22b4acdd8"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 35
+     },
+     "imposta": {
+      "nome": "l'elemosina",
+      "paga": "avatar",
+      "descrizione": "Chiede l'elemosina appena gli si parla; si dà quanto si vuole. La prima volta che gli si danno almeno 10 monete, +2 di karma (una volta sola)."
+     },
+     "fonte": "mod/converse/A047_Heftimus.u6s:15-46",
+     "impronta": "2aa7e0390f74"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 140
+     },
+     "imposta": {
+      "nome": "una notizia",
+      "prezzi": [
+       20,
+       10
+      ],
+      "prezzo": null,
+      "contrattazione": true,
+      "paga": "avatar",
+      "descrizione": "Dove finì il suo pezzo della mappa di Hawkins: 20 monete; dopo un no, o se non le si hanno, 10.",
+      "missione": "mappa_strappata/pezzo_406",
+      "scopre": "mappa_strappata/homer",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/A047_Heftimus.u6s:108-150",
+     "perche": "le due voci (20 e 10) sono la stessa notizia: 10 dopo un no o senza 20 monete",
+     "impronta": "fc0192711dec"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 132
+     },
+     "togli": true,
+     "fonte": "mod/converse/A047_Heftimus.u6s:120-133",
+     "perche": "e' la stessa notizia a 10 monete, ora nella voce a 20",
+     "impronta": "c2166b4b819f"
+    }
+   ]
+  },
+  "B040_Andreas": {
+   "bottega": {
+    "insegna": "notizie",
+    "mestiere": "zingaro",
+    "fonte": "src/converse/B040_Andreas.u6s:33-38",
+    "impronta": "7495c4be7a52"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 171
+     },
+     "imposta": {
+      "tipo": "servizio",
+      "nome": "una sosta nel carro",
+      "servizio": "compagnia",
+      "prezzo": 10,
+      "paga": "avatar",
+      "descrizione": "Compagnia a pagamento, nel carro degli zingari: una volta per conversazione (dopo il «ciao» si può pagare di nuovo).",
+      "una_volta": null,
+      "spoiler": 2
+     },
+     "fonte": "src/converse/B040_Andreas.u6s:76-79,89-100,158-173",
+     "perche": "non una volta sola: il bit 7 che la blocca (173) si spegne al «ciao» (78); collaudo della F6.6",
+     "impronta": "c58b791cbb7b"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 211
+     },
+     "imposta": {
+      "tipo": "furto",
+      "nome": "la lezione di scherma",
+      "prezzo": 25,
+      "paga": "avatar",
+      "descrizione": "Un duello coi bastoni e qualche consiglio, il braccio sulla spalla: se l'Avatar ha almeno 25 monete, gliene spariscono 25.",
+      "spoiler": 2
+     },
+     "fonte": "src/converse/B040_Andreas.u6s:67-70,200-215",
+     "perche": "la «lezione di scherma» e' gratis: le 25 monete spariscono dalla borsa",
+     "impronta": "f6c4fa39aa45"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 231
+     },
+     "imposta": {
+      "nome": "dove si trova la tavola d'argento",
+      "prezzo": 7,
+      "paga": "avatar",
+      "descrizione": "Ripete quello che ha sentito da un bardo, e rimanda ad Arturos."
+     },
+     "fonte": "src/converse/B040_Andreas.u6s:71-73,217-235",
+     "impronta": "31bde06fe1fa"
+    }
+   ]
+  },
+  "B041_Wanda": {
+   "bottega": {
+    "insegna": "notizie",
+    "mestiere": "zingara",
+    "fonte": "src/converse/B041_Wanda.u6s:26-40",
+    "impronta": "971f8890b9e8"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 152
+     },
+     "imposta": {
+      "tipo": "servizio",
+      "nome": "una sosta nel carro",
+      "servizio": "compagnia",
+      "paga": "avatar",
+      "menu": null,
+      "descrizione": "Compagnia a pagamento: una volta per conversazione (dopo il «ciao» si può pagare di nuovo).",
+      "una_volta": null,
+      "spoiler": 2
+     },
+     "fonte": "src/converse/B041_Wanda.u6s:38-56,95-105,135-153",
+     "perche": "non una volta sola: il bit 7 che la blocca (153) si spegne al «ciao» (97, 105); collaudo della F6.6, prova cl_wanda (due pagamenti da 15)",
+     "impronta": "1718a22a205d"
+    }
+   ]
+  },
+  "A041_Penumbra": {
+   "bottega": {
+    "insegna": "indovino",
+    "mestiere": "veggente",
+    "fonte": "mod/converse/A041_Penumbra.u6s:25-30",
+    "impronta": "6171b08efb4b"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 107
+     },
+     "imposta": {
+      "nome": "il mantra di un santuario",
+      "descrizione": "Con i suoi poteri divina il mantra per 5 monete."
+     },
+     "fonte": "mod/converse/A041_Penumbra.u6s:93-110",
+     "impronta": "5d5411020b2e"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 263
+     },
+     "imposta": {
+      "nome": "la lettura dell'aura",
+      "descrizione": "Per 5 monete legge l'aura dello spirito."
+     },
+     "fonte": "mod/converse/A041_Penumbra.u6s:249-265",
+     "impronta": "fc6e8590474c"
+    },
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 136
+     },
+     "imposta": {
+      "nome": "la lettura del futuro",
+      "descrizione": "Chiede un'offerta, poi altre ancora a ogni passo della visione (otto in tutto); ci si può fermare quando si vuole."
+     },
+     "fonte": "mod/converse/A041_Penumbra.u6s:123-240",
+     "impronta": "1488a0c31c72"
+    }
+   ]
+  },
+  "B034_Zoltan": {
+   "bottega": {
+    "mestiere": "re degli zingari: reagenti, consigli e una danza",
+    "fonte": "src/converse/B034_Zoltan.u6s:32-35",
+    "impronta": "0a7cc967e158"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 151
+     },
+     "imposta": {
+      "nome": "un consiglio",
+      "descrizione": "«Visto che sono di buon umore», per 2 monete."
+     },
+     "fonte": "src/converse/B034_Zoltan.u6s:76-78,140-152",
+     "impronta": "4df2c9d1b9b7"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 168
+     },
+     "imposta": {
+      "nome": "la storia della tavola d'argento",
+      "descrizione": "Che cosa sanno gli zingari della tavola d'argento, per 10 monete."
+     },
+     "fonte": "src/converse/B034_Zoltan.u6s:79-81,161-170",
+     "impronta": "5b21d524989f"
+    },
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 193
+     },
+     "imposta": {
+      "nome": "la danza degli zingari",
+      "descrizione": "Dopo la danza si dà quanto si vuole; chi non dà nulla offende."
+     },
+     "fonte": "src/converse/B034_Zoltan.u6s:127-130,171-196",
+     "impronta": "1c3ebe49e752"
+    }
+   ]
+  },
+  "B035_Karina": {
+   "bottega": {
+    "insegna": "indovino",
+    "mestiere": "zingara, figlia di Zoltan",
+    "fonte": "mod/converse/B035_Karina.u6s:18-25",
+    "impronta": "33f29295b036"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 136
+     },
+     "imposta": {
+      "nome": "un consiglio",
+      "descrizione": "Una moneta: «è stata un'idea di mio padre»."
+     },
+     "fonte": "mod/converse/B035_Karina.u6s:124-139",
+     "impronta": "6f1dec05b17d"
+    }
+   ]
+  },
+  "B037_Taynith": {
+   "bottega": {
+    "insegna": "indovino",
+    "mestiere": "zingara",
+    "fonte": "mod/converse/B037_Taynith.u6s:23-30",
+    "impronta": "d97c5528f7a7"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 113
+     },
+     "imposta": {
+      "nome": "un consiglio",
+      "descrizione": "2 monete."
+     },
+     "fonte": "mod/converse/B037_Taynith.u6s:101-116",
+     "impronta": "68cba84e9e71"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 129
+     },
+     "imposta": {
+      "nome": "la lettura delle tessere d'avorio",
+      "descrizione": "Getta tre tessere d'avorio e ne legge il futuro, per 6 monete."
+     },
+     "fonte": "mod/converse/B037_Taynith.u6s:117-133",
+     "impronta": "e7ebd9265b23"
+    }
+   ]
+  },
+  "B038_Blaine": {
+   "bottega": {
+    "insegna": "notizie",
+    "mestiere": "zingaro giocoliere",
+    "fonte": "src/converse/B038_Blaine.u6s:13-20",
+    "impronta": "1b30075eeb88"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 62
+     },
+     "imposta": {
+      "nome": "un consiglio",
+      "descrizione": "Una moneta."
+     },
+     "fonte": "src/converse/B038_Blaine.u6s:49-65",
+     "impronta": "96915c01157c"
+    },
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 79
+     },
+     "imposta": {
+      "tipo": "servizio",
+      "servizio": "spettacolo",
+      "nome": "lo spettacolo del giocoliere",
+      "descrizione": "Tre bacchette accese in aria, per 5 monete."
+     },
+     "fonte": "src/converse/B038_Blaine.u6s:66-84",
+     "impronta": "9f7827504ced"
+    }
+   ]
+  },
+  "B036_Kador": {
+   "bottega": {
+    "insegna": "offerte",
+    "mestiere": "il cane degli zingari",
+    "fonte": "src/converse/B036_Kador.u6s:11-15",
+    "impronta": "334cfcb2c098"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 105
+     },
+     "imposta": {
+      "nome": "i giochi del cane",
+      "descrizione": "Dopo i suoi giochi, al saluto porge la ciotola: si dà quanto si vuole; chi non dà nulla perde 5 di karma, e la ciotola torna a ogni incontro finché non si dà qualcosa."
+     },
+     "fonte": "src/converse/B036_Kador.u6s:5-8,25-65,72-108",
+     "perche": "chi non da' nulla perde 5 di karma (92), e il bit 7 resta acceso: la ciotola torna (5-8) finche' non si da' qualcosa (107); collaudo della F6.6, prova cl_kador",
+     "impronta": "d3bbb83ee8ec"
+    }
+   ]
+  },
+  "B064_Finn": {
+   "bottega": {
+    "insegna": "offerte",
+    "mestiere": "finto mendicante",
+    "fonte": "src/converse/B064_Finn.u6s:104-112",
+    "impronta": "3045cc5c7ab7"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 123
+     },
+     "imposta": {
+      "nome": "l'elemosina",
+      "descrizione": "Si dà quanto si vuole; lui promette di restituirlo «più tardi»."
+     },
+     "fonte": "src/converse/B064_Finn.u6s:104-126",
+     "impronta": "abbe2c91943c"
+    }
+   ]
+  },
+  "B081_Mandrake": {
+   "bottega": {
+    "insegna": "offerte",
+    "mestiere": "bardo",
+    "fonte": "src/converse/B081_Mandrake.u6s:182-186",
+    "impronta": "b57cb0dece4a"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 206
+     },
+     "imposta": {
+      "nome": "per le canzoni",
+      "descrizione": "«Canto meglio con la pancia piena»: si dà quanto si vuole."
+     },
+     "fonte": "src/converse/B081_Mandrake.u6s:182-209",
+     "impronta": "c93f178cca2e"
+    },
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 257
+     },
+     "imposta": {
+      "nome": "per i racconti",
+      "descrizione": "Le sue storie valgono qualche moneta: si dà quanto si vuole."
+     },
+     "fonte": "src/converse/B081_Mandrake.u6s:236-262",
+     "impronta": "8e8ac17bae3f"
+    }
+   ]
+  },
+  "B048_Sylaina": {
+   "bottega": {
+    "insegna": "offerte",
+    "mestiere": "sarta, vedova di Nathaniel",
+    "fonte": "mod/converse/B048_Sylaina.u6s:31-40",
+    "impronta": "ae5af259a34a"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "offerta",
+      "riga": 162
+     },
+     "imposta": {
+      "nome": "un dono",
+      "descrizione": "Saputa la verità sulla carta del marito, le si può dare una parte dell'oro: quanto si vuole.",
+      "condizione": null,
+      "missione": "carta_di_nathaniel/verita",
+      "scopre": "carta_di_nathaniel/verita",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/B048_Sylaina.u6s:132-165",
+     "impronta": "3a50ee3e4eaa"
+    }
+   ]
+  },
+  "B013_Elad": {
+   "bottega": {
+    "insegna": "altro",
+    "mestiere": "capitano senza nave",
+    "fonte": "src/converse/B013_Elad.u6s:1-12",
+    "impronta": "af5566c98912"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "paga",
+      "riga": 160
+     },
+     "imposta": {
+      "nome": "la sua domanda",
+      "descrizione": "Elad chiede il Mantra dell'Onestà e paga 5 monete per qualunque risposta; una risposta sbagliata costa 5 di karma.",
+      "missione": "mantra_elad/risposta",
+      "scopre": "mantra_elad/risposta",
+      "spoiler": 1
+     },
+     "fonte": "src/converse/B013_Elad.u6s:140-170",
+     "impronta": "761a0247a116"
+    }
+   ]
+  },
+  "A068_Michelle": {
+   "bottega": {
+    "mestiere": "cestaia",
+    "fonte": "mod/converse/A068_Michelle.u6s:35-50",
+    "impronta": "2ae5e89c933c"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "consulto",
+      "riga": 300
+     },
+     "imposta": {
+      "tipo": "vende",
+      "obj": 422,
+      "nome": "lavoro su misura",
+      "prezzo": 300,
+      "colletta": true,
+      "paga": "membro",
+      "menu": null,
+      "condizione": "con i progetti della mongolfiera nella compagnia; si paga in anticipo, e la navicella (sei pietre) va al primo che la può portare",
+      "missione": "mongolfiera/navicella",
+      "scopre": "mongolfiera/progetti",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/A068_Michelle.u6s:63-86,251-307,353",
+     "perche": "la navicella si paga in anticipo (300) e arriva dopo la conversazione sul pallone (riga 353)",
+     "impronta": "580f01faca5d"
+    }
+   ]
+  },
+  "B004_Arbeth": {
+   "bottega": {
+    "mestiere": "filatore",
+    "fonte": "mod/converse/B004_Arbeth.u6s:21-30",
+    "impronta": "3daf964134e6"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "lavorazione",
+      "riga": 191
+     },
+     "imposta": {
+      "nome": "filatura della seta di ragno",
+      "descrizione": "Fila 40 fili di seta di ragno in un rocchetto di seta; paga chi si sceglie, che deve portare la seta.",
+      "missione": "mongolfiera/filo",
+      "scopre": "mongolfiera/progetti",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/B004_Arbeth.u6s:129-200",
+     "impronta": "b047a73228c2"
+    }
+   ]
+  },
+  "A095_Charlotte": {
+   "bottega": {
+    "mestiere": "tessitrice",
+    "fonte": "mod/converse/A095_Charlotte.u6s:1-12",
+    "impronta": "dfdfa0640282"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "lavorazione",
+      "riga": 129
+     },
+     "imposta": {
+      "nome": "tessitura della seta",
+      "descrizione": "Tesse il rocchetto di seta in un panno di seta; paga chi porta il rocchetto.",
+      "missione": "mongolfiera/stoffa",
+      "scopre": "mongolfiera/progetti",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/A095_Charlotte.u6s:112-134",
+     "impronta": "a4b818463919"
+    }
+   ]
+  },
+  "B003_Marissa": {
+   "bottega": {
+    "mestiere": "sarta",
+    "fonte": "src/converse/B003_Marissa.u6s:17-27",
+    "impronta": "52e9ca40e098"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "lavorazione",
+      "riga": 117
+     },
+     "imposta": {
+      "nome": "un lavoro di cucito su commissione",
+      "descrizione": "Cuce il panno di seta nell'involucro del pallone; paga chi porta il panno.",
+      "missione": "mongolfiera/involucro",
+      "scopre": "mongolfiera/progetti",
+      "spoiler": 1
+     },
+     "fonte": "src/converse/B003_Marissa.u6s:100-132",
+     "impronta": "46b367a4981e"
+    }
+   ]
+  },
+  "B047_Glen": {
+   "bottega": {
+    "citta": "Empath Abbey",
+    "luogo": "il cimitero dell'abbazia",
+    "mestiere": "becchino",
+    "fonte": "mod/converse/B047_Glen.u6s:105-128",
+    "impronta": "4d86c11ceebe"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "lavorazione",
+      "riga": 126
+     },
+     "imposta": {
+      "nome": "cremazione",
+      "descrizione": "Crema il corpo che porta la compagnia e restituisce l'urna con le ceneri a chi lo portava; le 15 monete le paga l'Avatar.",
+      "scopre": "becchini/inizio",
+      "spoiler": 1
+     },
+     "fonte": "mod/converse/B047_Glen.u6s:105-128",
+     "impronta": "4d86c11ceebe"
+    }
+   ]
+  },
+  "A036_Xiao": {
+   "bottega": {
+    "citta": "Lycaeum",
+    "luogo": "presso le Cripte, a nord del Lycaeum",
+    "mestiere": "maga del Consiglio",
+    "fonte": "src/converse/A036_Xiao.u6s:240-250",
+    "impronta": "b430fe977c44"
+   },
+   "voci": [
+    {
+     "trova": {
+      "cerchio": 8
+     },
+     "imposta": {
+      "condizione": "solo dopo che un fuoco fatuo ha dato il suo «campione di informazione»; e serve un libro di magia",
+      "missione": "fuochi_fatui/campione",
+      "scopre": "fuochi_fatui/campione",
+      "spoiler": 1
+     },
+     "fonte": "src/converse/A036_Xiao.u6s:240-250",
+     "tutte": true,
+     "perche": "l'ottavo cerchio solo dopo il bit 3 del fuoco fatuo (201)",
+     "impronta": "b430fe977c44"
+    }
+   ]
+  },
+  "A055_Le_nard": {
+   "bottega": {
+    "mestiere": "sarto",
+    "fonte": "src/converse/A055_Le_nard.u6s:13-20",
+    "impronta": "e77fed24008c"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "vende"
+     },
+     "imposta": {
+      "nota": "Contrattabile: a ogni «no» cala di 3 monete, fino a 9 in meno.",
+      "spoiler_prezzi": 2
+     },
+     "fonte": "src/converse/A055_Le_nard.u6s:92-127",
+     "tutte": true,
+     "perche": "a ogni no cala di 3, fino a 9 in meno: con «Prudente» si vede solo il primo prezzo",
+     "impronta": "4886c6129698"
+    }
+   ]
+  },
+  "A030_Terri": {
+   "bottega": {
+    "mestiere": "zecchiera del regno",
+    "fonte": "src/converse/A030_Terri.u6s:96-121",
+    "impronta": "0849ef202cf3"
+   },
+   "voci": [
+    {
+     "trova": {
+      "tipo": "compra",
+      "riga": 120
+     },
+     "imposta": {
+      "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dice «cento corone per ogni pietra d'oro», e il conto torna: una pepita pesa un decimo di pietra (ul6/TILEFLAG, oggetto 89)."
+     },
+     "fonte": "src/converse/A030_Terri.u6s:99-121",
+     "impronta": "e57d977e20d4"
+    }
+   ]
+  },
+  "A035_Ephemerides": {
+   "bottega": {
+    "citta": "Lycaeum",
+    "luogo": "a est del Lycaeum, sull'isola di Moonglow",
+    "mestiere": "astronomo",
+    "fonte": "mod/converse/A035_Ephemerides.u6s:1-8",
+    "impronta": "7353a90d1d90"
+   }
+  },
+  "A058_Nicodemus": {
+   "bottega": {
+    "citta": "Yew",
+    "luogo": "nella foresta, a est della Capanna di Iolo",
+    "mestiere": "mago: reagenti, incantesimi, bastoni",
+    "fonte": "src/converse/B038_Blaine.u6s:62-64",
+    "impronta": "69f54c406144"
+   }
+  },
+  "B088_Linda": {
+   "bottega": {
+    "citta": "Britain",
+    "luogo": "i campi a nord del castello di Lord British",
+    "mestiere": "contadina",
+    "fonte": "src/converse/B088_Linda.u6s:1-8",
+    "impronta": "a0d6685f6e8f"
+   }
+  },
+  "B049_Stephanie": {
+   "bottega": {
+    "citta": "Empath Abbey",
+    "fonte": "mod/converse/B049_Stephanie.u6s:1-12",
+    "impronta": "a38d9155da98"
+   }
+  },
+  "B050_Faren": {
+   "bottega": {
+    "citta": "Empath Abbey",
+    "mestiere": "vinaio dell'abbazia",
+    "fonte": "src/converse/B050_Faren.u6s:1-8",
+    "impronta": "f8d992ec6f81"
+   }
+  },
+  "B051_Zeke": {
+   "bottega": {
+    "citta": "Empath Abbey",
+    "mestiere": "apicoltore dell'abbazia",
+    "fonte": "src/converse/B051_Zeke.u6s:1-8",
+    "impronta": "6d4a93db1199"
+   }
+  }
+ },
+ "difetti": [
+  {
+   "id": "resurrezione_gratis",
+   "testo": "Nell'originale i sei guaritori resuscitavano gratis chi portava il corpo con 400 monete addosso (350 da Stephanie): pagavano solo i poveri, con la colletta.",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    26,
+    37,
+    65,
+    81,
+    87,
+    148
+   ],
+   "fonte": "src/converse/A026_Tiberius.u6s:321-325,386-394",
+   "spoiler": 2,
+   "impronta": "e24012f2647b"
+  },
+  {
+   "id": "charlotte_lana",
+   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «non vedo lana».",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    95
+   ],
+   "fonte": "src/converse/A095_Charlotte.u6s:132-152",
+   "spoiler": 2,
+   "impronta": "af9375d6cca0"
+  },
+  {
+   "id": "arturos_mappa",
+   "testo": "Arturos prende l'oro del pezzo di mappa prima di guardare se lo si può portare: se no si tiene mappa e monete. È nel suo carattere, e resta.",
+   "stato": "originale, voluto",
+   "png": [
+    138
+   ],
+   "fonte": "src/converse/B039_Arturos.u6s:256-263",
+   "spoiler": 2,
+   "impronta": "eac6eaef4159"
+  },
+  {
+   "id": "elad_mantra",
+   "testo": "Elad paga le 5 monete anche per un mantra sbagliato (togliendo 5 di karma).",
+   "stato": "originale, forse voluto",
+   "png": [
+    112
+   ],
+   "fonte": "src/converse/B013_Elad.u6s:156-167",
+   "spoiler": 2,
+   "impronta": "cd0585e25bba"
+  },
+  {
+   "id": "arbeth_offerta",
+   "testo": "Arbeth offre 6 monete per la lana e ne paga 10: il testo italiano dice 10.",
+   "stato": "allineato nella traduzione",
+   "png": [
+    103
+   ],
+   "fonte": "mod/converse/B004_Arbeth.u6s:335-348",
+   "spoiler": 2,
+   "impronta": "85151525caf1"
+  },
+  {
+   "id": "fentrissa_colletta",
+   "testo": "Nell'originale, se la colletta per un atto non bastava, Fentrissa rendeva l'oro a tutti tranne all'ultimo della compagnia, che perdeva le sue monete.",
+   "stato": "corretto nella versione italiana",
+   "png": [
+    121
+   ],
+   "fonte": "src/converse/B022_Fentrissa.u6s:182-222",
+   "spoiler": 2,
+   "impronta": "d3ead713e0c0"
+  }
+ ],
+ "assenti": [
+  {
+   "cosa": "addestratori",
+   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari delle virtù e Loubet, gratis.",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6; src/converse/B093_Honesty.u6s:111-113; src/converse/B059_Loubet.u6s:39",
+   "spoiler": 0
+  },
+  {
+   "cosa": "traghetti",
+   "testo": "Nessun dialogo prende oro per un passaggio: per andare per mare si comprano gli atti delle navi.",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 0
+  },
+  {
+   "cosa": "prezzi legati al karma",
+   "testo": "Nessun prezzo dipende dal karma: conta solo per le cure gratis. Cinque guaritori su sette (Tiberius, Tara, Tobatha, Stephanie, Sasha) curano e tolgono il veleno gratis a chi ha addosso meno del prezzo (le sue monete: l'oro del resto della compagnia non conta), se il karma è almeno 40; Dargoth e Dezana no: «Per guarirvi devo essere pagato.»",
+   "fonte": "mod/converse/A026_Tiberius.u6s:190,200,208-217,313,323,331-340; mod/converse/A037_Dargoth.u6s:168-180; mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 0
+  },
+  {
+   "cosa": "Aiuto e Armageddon",
+   "testo": "Nessun mago vende Aiuto né Armageddon (Armageddon lo dà un fuoco fatuo).",
+   "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6",
+   "spoiler": 2,
+   "scopre": "fuochi_fatui/campione"
+  }
+ ]
+}

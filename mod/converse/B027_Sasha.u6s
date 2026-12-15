@@ -1,0 +1,332 @@
+; Sasha - CONVERSE.B elemento 27, NPC 126
+; F6.4, la colomba di Cove, la parte facoltativa (mappa/studio/PROGETTO_F6.md par. 3.4, D20 (a); scheda in
+;   mappa/studio/_lavoro/f6/fili.md par. 4.1, punto 3, con la correzione della revisione, PROGETTO_F6.md par. 8.1,
+;   rilievo M2: il dolore, non la febbre). Sullo schermo i feriti di Cove non hanno nome ("persona che dorme"):
+;   alle parole nuove "arta,arte,laze" (it. "arte,arta,laze": Artagel nella canzone inglese di Lazeena, Artegal in
+;   quella italiana, e Lazeena) l'infermiera indica l'uomo coperto di cicatrici, che nel dolore chiama Lazeena.
+;   E' solo un aiuto: Artegal risponde al nome di Lazeena anche senza (mod/converse/B024_Artegal.u6s). Non legge
+;   ne' accende bit, niente karma od oggetti. Le altre risposte sono quelle dell'originale.
+    SIDENT 126 "Sasha"
+    SLOOK "a pretty young nurse with violet eyes."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    TEXT "\"Leave these men alone! Can't you see they need to @rest?\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"My name is Sasha.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I @tend the sick. I know how to @heal, @cure, and @resurrect.\""
+    JUMP L000
+    KEYWORDS "rest,need,alon,leav,slee"
+    ANSWER
+    TEXT "\"Aye, these men's wounds need @time to @heal.\""
+    JUMP L000
+    KEYWORDS "woun,time,tend,sick"
+    ANSWER
+    TEXT "\"Thou hast kept me from my duties long enough. Away with thee!\""
+    JUMP L000
+    KEYWORDS "heal"
+    ANSWER
+    TEXT "\"More wounded? I'll do what I can.\""
+    WAIT
+    TEXT "\n\nThe poor nurse seems weary beyond words.\n"
+    JUMP L001
+    KEYWORDS "cure"
+    ANSWER
+    TEXT "\"Poison? Yes, I can cure that. Let me see...\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L009
+    KEYWORDS "resu"
+    ANSWER
+    TEXT "Your question seems almost like a blow to the woman."
+    WAIT
+    TEXT "\n\n\"Nay, I cannot. I no longer have the energy, or the @reagents.\""
+    WAIT
+    TEXT "\n\n\"It has been a dark, dark day indeed.\""
+    WAIT
+    TEXT "\n\n\"I am sorry that I cannot help you, but we all @grieve today.\""
+    JUMP L000
+    KEYWORDS "ener,reag"
+    ANSWER
+    TEXT "\"I have aided many today.\""
+    WAIT
+    TEXT "\n\n\"These men are the last; they are beyond the help of all save @time itself.\""
+    JUMP L000
+    KEYWORDS "men,grie,toda,dark"
+    ANSWER
+    TEXT "\"These soldiers are the only survivors of an attempt to free the Shrine of @Compassion.\""
+    JUMP L000
+    KEYWORDS "shri,comp"
+    ANSWER
+    TEXT "\"Show thy compassion now and let them @sleep.\""
+    JUMP L000
+; F6.4: chi chiama Lazeena
+    KEYWORDS "arta,arte,laze"
+    ANSWER
+    TEXT "Sasha nods toward the scarred man."
+    WAIT
+    TEXT "\n\n\"In his pain he calls a woman's name... Lazeena, I think.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Goodbye.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"I cannot help thee with that.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L002
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    JUMP L006
+    ELSE
+    TEXT "\"Don't waste my time! Thou art not wounded!\""
+    WAIT
+    TEXT "\n\n\"'Tis hard enough tending to those truly sick. Begone!\""
+    JUMP L000
+    ENDIF
+L002:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L004
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED d3:0 EQ EVAL
+    JUMP L003
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L003
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L003:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L002
+L004:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"Don't waste my time! None of you are wounded!\""
+    WAIT
+    TEXT "\n\n\"'Tis hard enough tending to those truly sick. Begone!\""
+    JUMP L000
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L006
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L005:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR WOUNDED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L006
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L005
+    ENDIF
+L006:
+    SETNAME 3 VAR EVAL
+    TEXT "\"I see thy injury, $Y.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 40 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:40 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "Sasha approaches $Y and binds the wounds."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:40 EVAL
+    HEAL 3 VAR EVAL
+    JUMP L000
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:40 LT EVAL
+    JUMP L007
+    ELSE
+    TEXT "\"If thou wilt not pay, I cannot heal thee.\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L007:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"I'm sorry. Without an offering I cannot heal thee.\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art poor, but thy cause is just.\""
+    WAIT
+    TEXT "\n\n\"I will heal thee without payment.\""
+    WAIT
+    TEXT "\n\nSasha approaches $Y and binds the wounds."
+    HEAL 3 VAR EVAL
+    JUMP L008
+    ENDIF
+L008:
+    WAIT
+    TEXT "\n\n\"Is there aught else I can do for thee?\""
+    JUMP L000
+L009:
+    IF 23 VAR d3:0 GT EVAL
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 4 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L010
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d3:0 d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    JUMP L014
+    ELSE
+    TEXT "\"Don't waste my time! Thou art not poisoned!\""
+    WAIT
+    TEXT "\n\n\"'Tis hard enough tending to those truly sick. Begone!\""
+    JUMP L000
+    ENDIF
+L010:
+    IF 1 VAR 23 VAR GT EVAL
+    JUMP L012
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED d3:0 EQ EVAL
+    JUMP L011
+    ENDIF
+    IF 4 VAR d3:0 EQ EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    JUMP L011
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n"
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 4 VAR
+    ASSIGN 3 VAR EVAL
+L011:
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    JUMP L010
+L012:
+    IF 2 VAR d3:0 EQ EVAL
+    TEXT "\"Don't waste my time! None of you are poisoned!\""
+    WAIT
+    TEXT "\n\n\"'Tis hard enough tending to those truly sick. Begone!\""
+    JUMP L000
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN 4 VAR EVAL
+    JUMP L014
+    ENDIF
+    SETNAME 4 VAR EVAL
+    TEXT "#2) $Y\n\"Which of you?\" "
+    INPUTNUM 2 VAR
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L008
+    ENDIF
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L013:
+    DECL 3 VAR
+    ASSIGN 1 VAR d3:0 NPC EVAL
+    IF 3 VAR POISONED EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 SUB EVAL
+    ENDIF
+    IF 2 VAR d3:0 EQ EVAL
+    JUMP L014
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR 23 VAR LE EVAL
+    JUMP L013
+    ENDIF
+L014:
+    SETNAME 3 VAR EVAL
+    TEXT "\"I sense that thou art poisoned, $Y.\""
+    WAIT
+    TEXT "\n\n\"Wilt thou make an offering of 15 gold?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:15 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "Sasha grabs a vial and pours it down $Y's throat."
+    WAIT
+    TEXT "\n\n$Y feels much better."
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL d3:15 EVAL
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    IF 3 VAR d3:88 OBJCOUNT d3:15 LT EVAL
+    JUMP L015
+    ELSE
+    TEXT "\"If thou wilt not pay, I cannot cure thee.\""
+    JUMP L008
+    ENDIF
+    ENDANSWER
+L015:
+    IF 20 VAR d3:40 LT EVAL
+    TEXT "\"I'm sorry. Without an offering I cannot cure thee.\""
+    JUMP L000
+    ELSE
+    TEXT "\"Thou art poor, but thy cause is just.\""
+    WAIT
+    TEXT "\n\n\"I will cure thee without payment.\""
+    WAIT
+    TEXT "\n\nSasha grabs a vial and pours it down $Y's throat."
+    WAIT
+    TEXT "\n\n$Y feels much better."
+    CURE 3 VAR EVAL
+    JUMP L008
+    ENDIF

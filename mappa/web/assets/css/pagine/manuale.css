@@ -1,0 +1,324 @@
+/* Manuale: il Compendio (manuale.php, assets/manuale.js; PROGETTO_F5.md 5.5, estetica.md 4.5).
+   - I documenti sono libri visti di dorso, uno sopra l'altro: pelle, luce in alto e a destra, nervi e titolo d'oro,
+     l'etichetta di pergamena con la tessera; il libro scelto e' sfilato verso il testo, con la riga blu sotto.
+   - Le pagine stanno nei cartigli; la scansione dell'originale e' incorniciata dallo smusso grigio del rotolo
+     (NEWMAGIC.BMP: grigio 14 in alto e a sinistra, fuori dal filo nero 00).
+   - Titoli e capolettera in U6 Narrativa, testo in U6 Lettura, numeri e prefissi in U6 Pergamena.
+   - Le domande del Compendio come la scheda del personaggio: ritratto, nome, tabella (vellum e .tabella-scheda).
+   Colori: solo token della tavolozza (base.css) o scritti con l'indice accanto.
+   Colonne: ogni colonna che contiene testo nei font del gioco comincia a un numero intero di pixel di gioco dal bordo
+   (round(down, ..., var(--px)) per le colonne a sinistra, il resto a 1fr): a x frazionaria i tratti sfumano. Nelle
+   tabelle le percentuali diventano unita' del contenitore (cqi), perche' round() con % nelle celle vale auto. */
+
+:root { --ombra-oro: var(--c36); }                        /* 36 l'ombra d'oro di titoli e capolettera, verso sud-ovest */
+:root[data-tema="candela"] { --ombra-oro: var(--c3c); }   /* 3c: a lume di candela il titolo e' gia' d'oro */
+
+.pagina-manuale { display: grid; grid-template-columns: min(calc(160 * var(--px)), round(down, 36%, var(--px))) minmax(0, 1fr); }
+
+/* ------------------------------------------------ l'indice ------------------------------------------------- */
+#indice-manuale { overflow: auto; overscroll-behavior: contain;
+  padding: calc(6 * var(--px)) calc(8 * var(--px)) calc(20 * var(--px)) calc(6 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 100% 0 / var(--px) 100% no-repeat; }   /* il filo di fiamma a destra */
+#indice-manuale > * { margin-bottom: calc(4 * var(--px)); }
+#cerca-manuale { width: 100%; }
+.opzioni-manuale .interruttore { margin: var(--px) 0; }
+
+/* i libri, uno sopra l'altro: lunghezze diverse, il dorso scelto sfilato di 6 pixel verso destra */
+.libri { display: flex; flex-direction: column; align-items: flex-start; gap: calc(3 * var(--px));
+  margin: 0 0 calc(8 * var(--px)); padding: 0 0 calc(2 * var(--px)) var(--px); }
+.dorso { --pelle: var(--c8c); --luce-pelle: var(--c8a); --buio-pelle: var(--c8e);   /* bruno 8c 8a 8e */
+  --corto: 0px; --oro: var(--c36); --nervo: var(--c38);                               /* 36 le lettere, 38 i nervi */
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  column-gap: calc(4 * var(--px)); width: round(down, 100% - 8 * var(--px) - var(--corto), var(--px)); min-height: calc(20 * var(--px));
+  margin: 0; padding: calc(2 * var(--px)) calc(9 * var(--px)) calc(2 * var(--px)) calc(8 * var(--px));
+  border: 0; border-radius: 0; appearance: none; text-align: left; text-shadow: none;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--oro);
+  background:
+    linear-gradient(var(--nervo), var(--nervo)) calc(3 * var(--px)) 0 / var(--px) 100% no-repeat,                  /* nervi a sinistra */
+    linear-gradient(var(--nervo), var(--nervo)) calc(5 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--nervo), var(--nervo)) calc(100% - 4 * var(--px)) 0 / var(--px) 100% no-repeat,     /* e a destra */
+    linear-gradient(var(--nervo), var(--nervo)) calc(100% - 6 * var(--px)) 0 / var(--px) 100% no-repeat,
+    linear-gradient(var(--luce-pelle), var(--luce-pelle)) 0 0 / 100% var(--px) no-repeat,                   /* luce in alto */
+    linear-gradient(var(--luce-pelle), var(--luce-pelle)) 100% 0 / var(--px) 100% no-repeat,               /* e a destra */
+    linear-gradient(var(--buio-pelle), var(--buio-pelle)) 0 100% / 100% var(--px) no-repeat,                /* buio in basso */
+    linear-gradient(var(--buio-pelle), var(--buio-pelle)) 0 0 / var(--px) 100% no-repeat,                   /* e a sinistra */
+    var(--pelle);
+  box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c00); }                                                 /* 00 ombra a sud-ovest */
+.dorso::first-letter { color: inherit; }   /* niente iniziale rossa dei pulsanti dei moduli */
+.dorso[data-pelle="rosso"] { --pelle: #7d0000; --luce-pelle: var(--c04); --buio-pelle: #410000; }            /* 2c 04 2f */
+.dorso[data-pelle="verde"] { --pelle: #045900; --luce-pelle: #088600; --buio-pelle: #044100; }           /* 6e 6c 6f */
+.dorso[data-pelle="blu"] { --pelle: #003c71; --luce-pelle: #0059b6; --buio-pelle: #002441; }             /* 7d 7a 7f */
+.dorso[data-pelle="grigio"] { --pelle: var(--c1b); --luce-pelle: var(--c19); --buio-pelle: #202020; }    /* 1b 19 1d */
+.dorso[data-pelle="viola"] { --pelle: #590059; --luce-pelle: #860086; --buio-pelle: #410041; }           /* 9e 9c 9f: il libro dei conti */
+.dorso:nth-child(2) { --corto: calc(10 * var(--px)); }
+.dorso:nth-child(3) { --corto: calc(4 * var(--px)); }
+.dorso:nth-child(4) { --corto: calc(2 * var(--px)); }
+.dorso:nth-child(5) { --corto: calc(7 * var(--px)); }
+.dorso:nth-child(6) { --corto: calc(12 * var(--px)); }
+/* overflow-wrap: con la scala 3x sul telefono una parola («Differenze») e' piu' larga del dorso: va a capo invece di uscire */
+.dorso .titolo-dorso { display: block; padding: var(--px) 0; text-wrap: balance; overflow-wrap: anywhere; }
+/* l'etichetta di pergamena 31 col filo nero, sempre chiara (anche a lume di candela): la tessera ci si legge su ogni pelle */
+.etichetta-dorso { display: block; line-height: 0; padding: var(--px); background: var(--c31); box-shadow: 0 0 0 var(--px) var(--c00); }
+.dorso:hover { --oro: var(--c31); }                                                                        /* 31 */
+.dorso:active { transform: translate(calc(-1 * var(--px)), var(--px)); box-shadow: none; }
+.dorso.attivo, .dorso[aria-selected="true"] { --oro: var(--c31); transform: translateX(calc(6 * var(--px))); }
+.dorso.attivo:active, .dorso[aria-selected="true"]:active { transform: translate(calc(5 * var(--px)), var(--px)); }
+.dorso.attivo::after, .dorso[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0;
+  bottom: calc(-3 * var(--px)); height: var(--px); background: var(--c09); }                              /* 09 la scelta */
+.dorso:focus-visible { outline-offset: calc(3 * var(--px)); }
+
+/* l'indice delle voci */
+.titolo-indice { margin-top: calc(8 * var(--px)); }
+.apri-indice { display: none; }
+#voci-indice { list-style: none; margin: 0; padding: 0; }
+#voci-indice > li { margin: 0 0 calc(4 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+#voci-indice > li > a { color: var(--inchiostro-scena); text-decoration: none; }
+#voci-indice ul { list-style: none; margin: var(--px) 0 0; padding: 0 0 0 calc(6 * var(--px)); font: var(--corpo-lettura)/var(--interlinea-lettura) var(--f-lettura); }
+#voci-indice ul li { margin: 0 0 var(--px); }
+#voci-indice ul a { font-size: .9375rem; line-height: 1.375rem; color: var(--inchiostro); text-decoration: none; }
+#voci-indice a:hover { color: var(--parola-chiave); text-decoration: underline; }
+#voci-indice .libretto { font: .875rem/1.375rem var(--f-lettura); color: var(--spento); }
+#voci-indice .vuoto { font: italic .9375rem/1.375rem var(--f-lettura); }
+
+/* ------------------------------------------------- il testo ------------------------------------------------ */
+#testo-manuale { overflow: auto; overscroll-behavior: contain; padding: calc(6 * var(--px)) calc(10 * var(--px)) calc(30 * var(--px)); }
+.testata-documento { display: flex; align-items: center; gap: calc(8 * var(--px)); margin: 0 0 calc(8 * var(--px)); max-width: 48rem; }
+.testata-documento .codex { flex: none; width: calc(57 * var(--px)); height: calc(41 * var(--px)); image-rendering: pixelated; }
+.testata-documento h1 { margin: 0 0 calc(2 * var(--px)); text-shadow: calc(-1 * var(--px)) var(--px) 0 var(--ombra-oro); }
+.testata-documento > div { min-width: 0; }
+.testata-documento h1 { overflow-wrap: break-word; }
+.testata-documento p { margin: 0; }
+.testata-documento .interruttore { margin-top: calc(3 * var(--px)); }
+
+/* una pagina del Compendio in un cartiglio: il numero in alto, la scansione a sinistra (ferma mentre si legge), il testo.
+   Scansione e testo stanno circa come 1 a 1,4: la scansione e' arrotondata al pixel di gioco e il testo si prende il
+   resto, cosi' i titoli partono a x intera */
+.pagina-compendio { display: grid; grid-template-columns: round(down, (100% - 10 * var(--px)) / 2.4, var(--px)) minmax(0, 1fr);
+  grid-template-areas: "folio folio" "scansione testo";
+  column-gap: calc(10 * var(--px)); margin: 0 0 calc(8 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
+/* col testo inglese a fronte le due colonne di testo si prendono piu' spazio (1 a 2,2) */
+.pagina-compendio:has(.con-inglese) { grid-template-columns: round(down, (100% - 10 * var(--px)) / 3.2, var(--px)) minmax(0, 1fr); }
+.pagina-compendio:not(:has(.scansione)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "folio" "testo"; max-width: 48rem; }
+.pagina-compendio:not(:has(.scansione)):has(.con-inglese) { max-width: none; }
+.folio { grid-area: folio; display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 1ch; margin: 0 0 calc(2 * var(--px));
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.folio > span { white-space: nowrap; }
+.scansione { grid-area: scansione; position: sticky; top: calc(4 * var(--px)); align-self: start;
+  margin: calc(3 * var(--px)) 0 calc(6 * var(--px)) calc(3 * var(--px)); }
+/* lo smusso grigio del rotolo: filo nero 00 tutt'intorno, grigio 14 largo due pixel in alto e a sinistra */
+.smusso { display: block; line-height: 0;
+  box-shadow: 0 0 0 var(--px) var(--c00), calc(-1 * var(--px)) calc(-1 * var(--px)) 0 calc(2 * var(--px)) var(--c14); }
+/* la scansione e' una fotografia della pagina stampata, non grafica del gioco: si riduce con la sua misura naturale,
+   non a pixel; prima che arrivi ne tiene il posto (le pagine doppie del libretto sono 1100x850) */
+.smusso img { display: block; width: 100%; height: auto; aspect-ratio: auto 1100 / 850; background: var(--c31); }   /* 31 */
+.scansione figcaption { margin-top: calc(5 * var(--px)); font-size: .9375rem; line-height: 1.5rem; font-style: italic; color: var(--spento); }
+.testo-pagina { grid-area: testo; min-width: 0; }
+
+/* le sezioni: nel Compendio dentro la pagina; nel manuale d'uso e nel bestiario ognuna nel suo cartiglio */
+.sezione-manuale { margin: 0 0 calc(8 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
+.sezione-manuale.cartiglio { max-width: 48rem; }
+.sezione-manuale.cartiglio.con-inglese { max-width: none; }
+.sezione-manuale > h2 { margin-top: 0; }
+.testo-pagina > .sezione-manuale + .sezione-manuale > h2 { margin-top: calc(10 * var(--px)); }
+.sezione-manuale p { margin: 0 0 calc(5 * var(--px)); }
+.colonne-testo { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(8 * var(--px)); }
+.con-inglese .colonne-testo { grid-template-columns: round(down, (100% - 8 * var(--px)) / 2, var(--px)) minmax(0, 1fr); }
+/* il capolettera: U6 Narrativa a 24 pixel di gioco, inchiostro delle scene e ombra d'oro di un pixel del carattere */
+.sezione-manuale:not(.segue) .italiano > p:first-child::first-letter {
+  float: left; margin: calc(2 * var(--px)) calc(3 * var(--px)) 0 0;
+  font-family: var(--f-narrativa); font-size: var(--corpo-3); line-height: calc(24 * var(--px)); font-style: normal;
+  color: var(--inchiostro-scena); text-shadow: calc(-3 * var(--px)) calc(3 * var(--px)) 0 var(--ombra-oro); }
+/* il testo inglese a fronte: Lettura corsiva, grigia, dietro un filo */
+.inglese { padding-left: calc(6 * var(--px)); font-style: italic; color: var(--spento);
+  background: linear-gradient(var(--filo), var(--filo)) 0 0 / var(--px) 100% no-repeat; }
+.inglese h3 { margin-top: 0; color: var(--spento); }
+.segno-quiz { display: flex; align-items: center; gap: calc(3 * var(--px)); font-size: .9375rem; line-height: 1.5rem;
+  font-style: italic; color: var(--inchiostro-scena); }
+.segno-quiz .tessera { align-self: flex-start; margin-top: calc(2 * var(--px)); }
+
+/* --------------------------------- le domande: come la scheda del personaggio --------------------------------- */
+.scheda-domande { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(8 * var(--px)); align-items: start;
+  max-width: 56rem; margin: 0 0 calc(8 * var(--px)); scroll-margin-top: calc(4 * var(--px)); container-type: inline-size; }
+/* la tabella e' larga quanto il suo contenitore (.domande; sul telefono, dove .domande non ha scatola, la scheda):
+   100cqi e' la sua larghezza */
+.scheda-domande .domande { container-type: inline-size; }
+/* il ritratto ha il fondo di pergamena opaco (come nella vista del personaggio): lo incornicia lo smusso delle scansioni,
+   cosi' anche a lume di candela e' un quadro e non una toppa */
+.scheda-domande .ritratto { display: block; width: calc(56 * var(--px)); height: calc(64 * var(--px)); image-rendering: pixelated;
+  margin: calc(3 * var(--px)) 0 0 calc(3 * var(--px));
+  box-shadow: 0 0 0 var(--px) var(--c00), calc(-1 * var(--px)) calc(-1 * var(--px)) 0 calc(2 * var(--px)) var(--c14); }
+.scheda-domande h2 { margin-top: 0; }
+.scheda-domande .dove { margin: 0 0 calc(3 * var(--px)); }
+.tabella-quiz { width: 100%; }
+.tabella-quiz th:first-child { width: round(down, 62cqi, var(--px)); }   /* la risposta, circa il 38%, parte a x intera */
+.tabella-quiz td.domanda { font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: 1.5rem; }
+.tabella-quiz .domanda-en { display: block; font-size: .9375rem; line-height: 1.375rem; font-style: italic; color: var(--spento); }
+.tabella-quiz td.risposta { padding-top: calc(3 * var(--px)); }
+.tabella-quiz .risposta code { display: inline-block; line-height: var(--interlinea); margin: 0 0 var(--px); padding: 0 var(--px); }
+/* le risposte coperte: il retino del gioco, un pixel di fiamma si' e uno no, e il testo trasparente */
+.risposte-nascoste .risposta code { color: transparent; user-select: none;
+  background: repeating-conic-gradient(var(--filo) 0 25%, var(--carta-2) 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+
+/* --------------------------------------------- la ScummVM italiana ---------------------------------------------- */
+.foglio-scummvm { max-width: 64rem; container-type: inline-size; }   /* 100cqi e' la larghezza della tabella */
+.tabella-scummvm { width: 100%; }
+/* la voce 22%, il gioco originale 39%, la ScummVM italiana il resto: le colonne partono a x intera */
+.tabella-scummvm th[scope="row"] { width: round(down, 22cqi, var(--px)); padding-top: calc(3 * var(--px)); vertical-align: top; color: var(--inchiostro-scena); }
+.tabella-scummvm tbody tr:first-child > th { background: none; }   /* il filo delle intestazioni di colonna, non sotto la prima voce */
+.tabella-scummvm th[scope="row"] .bollo { margin-top: calc(2 * var(--px)); }
+.tabella-scummvm td { font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: 1.5rem; }
+.tabella-scummvm td:nth-child(2) { width: round(down, 39cqi, var(--px)); }
+/* «Come si avvia», in testa: capoversi di lettura */
+#m-avvio { margin-bottom: calc(6 * var(--px)); }
+#m-avvio p { font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: 1.5rem; margin: calc(3 * var(--px)) 0 0; }
+.ricette { list-style: none; margin: calc(3 * var(--px)) 0 0; padding: 0; }
+.ricette li { margin: 0 0 calc(3 * var(--px)); }
+.ricette .incantesimo { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.ricette .formula { font-size: .9375rem; color: var(--spento); }
+.reagente { display: inline-flex; align-items: center; gap: var(--px); margin-right: calc(3 * var(--px)); white-space: nowrap; }
+/* stretta (sul telefono, e accanto all'indice fino a circa 1150 px) la tabella diventa una scheda per riga: la voce come
+   titolo, poi le due colonne con il loro nome. In meno di 44rem tre colonne non ci stanno: il bollo della voce e i
+   reagenti che non vanno a capo allargherebbero le colonne oltre la loro misura, fuori dal pixel intero e dal foglio */
+@container (max-width: 44rem) {
+  .tabella-scummvm, .tabella-scummvm tbody, .tabella-scummvm tr, .tabella-scummvm th[scope="row"], .tabella-scummvm td,
+  .tabella-scummvm td:nth-child(2) { display: block; width: auto; }
+  .tabella-scummvm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabella-scummvm tr { padding: calc(3 * var(--px)) 0 calc(4 * var(--px)); }
+  .tabella-scummvm tbody tr + tr > * { background: none; }
+  .tabella-scummvm tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+  .tabella-scummvm td { padding: calc(2 * var(--px)) 0; }
+  .tabella-scummvm td::before { content: attr(data-dove); display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
+  /* la voce e il bollo «da verificare» vanno a capo se non entrano (scala 3x sul telefono); nella tabella a colonne
+     invece no: li' il bollo tiene larga la colonna della voce */
+  .tabella-scummvm th[scope="row"], .tabella-scummvm .bollo { overflow-wrap: anywhere; }
+  .tabella-scummvm .bollo { max-width: 100%; white-space: normal; }
+}
+
+/* ------------------------------------------------ le botteghe (F6.6) ------------------------------------------------
+   Il sesto libro (manuale.js, «le botteghe»): la testata coi filtri, per citta' un titolo e un cartiglio per bottega con
+   l'insegna sull'etichetta di pergamena (come i dorsi), le ore e «adesso» in Lettura, il listino come la tabella della
+   scheda del personaggio (la voce in Pergamena, sotto le sue note in Lettura in un blocco suo; il prezzo a destra e
+   «compra a» in una colonna sua). Stretto, il listino diventa una riga per voce col prezzo sotto. */
+/* le insegne che icone.png non ha vengono dal foglio degli sprite della Mappa (U6.Botteghe.tesseraHtml) */
+.tessera.dal-foglio-sprite { background-image: var(--img-sprite, url(../../u6/sprite.png));
+  background-size: calc(var(--largo-foglio, 256) * var(--pt)) auto; }
+.testata-botteghe .livello-botteghe { margin-top: calc(3 * var(--px)); }
+.testata-botteghe p + p { margin-top: calc(3 * var(--px)); }
+.filtri-botteghe { display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)) calc(10 * var(--px)); max-width: 48rem;
+  margin: 0 0 calc(8 * var(--px)); }
+.campo-bottega { display: flex; flex-direction: column; gap: var(--px); min-width: 0; flex: 0 1 calc(120 * var(--px)); }
+.campo-bottega > span { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.campo-bottega select { width: 100%; }
+.titolo-citta { max-width: 48rem; margin: calc(10 * var(--px)) 0 calc(4 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
+.bottega, .dove-si-trova, .giri-botteghe { max-width: 48rem; margin: 0 0 calc(8 * var(--px)); scroll-margin-top: calc(4 * var(--px)); }
+.bottega p, .dove-si-trova p, .giri-botteghe p { margin: 0 0 calc(3 * var(--px)); }
+.giri-botteghe > h2 { margin-top: 0; }
+/* la testa: l'insegna sull'etichetta di pergamena col filo nero (chiara anche a lume di candela), il nome e il mestiere */
+.testa-bottega { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(6 * var(--px)); align-items: start;
+  margin: 0 0 calc(4 * var(--px)); }
+.insegna-bottega { display: block; line-height: 0; padding: var(--px); margin: var(--px) 0 0 var(--px); background: var(--c31);
+  box-shadow: 0 0 0 var(--px) var(--c00); }
+.nome-bottega h3 { margin: calc(2 * var(--px)) 0 var(--px); color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+.nome-bottega .dove-bottega { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
+.adesso-bottega { color: var(--inchiostro-scena); }
+.collegamenti-bottega { font-size: .9375rem; line-height: 1.5rem; }
+/* il listino: largo quanto il cartiglio (100cqi), la voce si prende cio' che i prezzi lasciano. Il contenitore ha il
+   corpo dei caratteri del gioco (8 pixel di gioco): la misura della domanda qui sotto, in em, segue la scala dei pixel
+   (34em sono 272 pixel di gioco a ogni scala: la voce, e i due prezzi di 64 col loro stacco) */
+.foglio-listino { container-type: inline-size; font-size: var(--corpo); }
+.listino, .tabella-dove, .tabella-giri { width: 100%; }
+.listino th.numero, .listino td.numero { width: calc(64 * var(--px)); white-space: nowrap; }
+.cosa-voce { display: block; overflow-wrap: anywhere; }
+/* le note: Lettura piccola, un blocco suo sotto la voce in Pergamena (che cosi' parte sempre da un pixel intero) */
+.note-voce { display: block; margin: var(--px) 0 0; font: .875rem/1.375rem var(--f-lettura); color: var(--spento); overflow-wrap: anywhere; }
+.listino tr.solo-nome .cosa-voce, .listino tr.solo-nome td.numero { color: var(--spento); }
+.tabella-dove { margin: 0 0 calc(6 * var(--px)); }
+.tabella-dove caption { font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.tabella-dove td:first-child { width: round(down, 45cqi, var(--px)); }
+.dove-si-trova { container-type: inline-size; font-size: var(--corpo); }
+.dove-si-trova > table { font-size: var(--corpo); }
+.chi-dove { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.tabella-giri a { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.tabella-giri .note-voce + a { margin-top: calc(2 * var(--px)); }
+.nome-bottega .luogo-bottega { margin: var(--px) 0 0; font-size: .9375rem; line-height: 1.375rem; color: var(--spento); }
+.elenco-botteghe { margin: 0; padding-left: calc(10 * var(--px)); }
+.elenco-botteghe li { margin: 0 0 calc(2 * var(--px)); }
+/* stretto (il telefono, la scala 3x): una voce per riga, il prezzo e «compra a» sotto col loro nome */
+@container (max-width: 34em) {
+  .listino, .listino tbody, .listino tr, .listino td, .listino td.numero { display: block; width: auto; }
+  .listino thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .listino tr { padding: calc(2 * var(--px)) 0 calc(3 * var(--px)); }
+  .listino tbody tr + tr > * { background: none; }
+  .listino tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+  .listino td { padding: 0; }
+  .listino td.numero { text-align: left; }
+  .listino td.numero:empty { display: none; }
+  .listino td.numero::before { content: attr(data-colonna) ": "; font-family: var(--f-narrativa); color: var(--spento); }
+  .tabella-dove td:first-child { width: auto; }
+  .tabella-giri, .tabella-giri tbody, .tabella-giri tr, .tabella-giri td { display: block; width: auto; }
+  .tabella-giri thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabella-giri tr { padding: calc(2 * var(--px)) 0 calc(3 * var(--px)); }
+  .tabella-giri tbody tr + tr > * { background: none; }
+  .tabella-giri tbody tr + tr { background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+  .tabella-giri td { padding: 0 0 var(--px); }
+  .tabella-giri td.numero { text-align: left; }
+  .tabella-giri td[data-colonna]::before { content: attr(data-colonna) ": "; display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento); }
+  .tabella-giri td.numero::before { display: inline; }
+}
+
+/* --------------------------------- il telefono e le finestre strette: una colonna --------------------------------- */
+/* l'indice sta sopra il testo e scorre con la pagina (non piu' due riquadri che scorrono ognuno per conto suo);
+   le voci si aprono col pulsante «Indice» */
+@media (max-width: 900px) {
+  .pagina-manuale { display: block; }
+  #indice-manuale { overflow: visible; padding: calc(4 * var(--px)) calc(4 * var(--px)) 0; background: none; }
+  #testo-manuale { overflow: visible; padding: calc(4 * var(--px)) 0 calc(20 * var(--px));
+    background: linear-gradient(var(--filo), var(--filo)) 0 0 / 100% var(--px) no-repeat; }
+  .libri { max-width: 32rem; margin-bottom: calc(6 * var(--px)); }
+  .opzioni-manuale { display: flex; flex-wrap: wrap; gap: 0 calc(8 * var(--px)); }
+  .titolo-indice { display: none; }
+  .apri-indice { display: inline-block; margin: calc(2 * var(--px)) 0 calc(6 * var(--px)) var(--px); }
+  .apri-indice::after { content: "\2193"; margin-left: calc(3 * var(--px)); }   /* la freccia del font del gioco */
+  .indice-aperto .apri-indice::after { content: "\2191"; }
+  #voci-indice { display: none; }
+  .indice-aperto #voci-indice { display: block; margin-bottom: calc(8 * var(--px)); }
+  .testata-documento { margin-top: calc(4 * var(--px)); }
+  .pagina-compendio, .pagina-compendio:has(.con-inglese) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "folio" "scansione" "testo"; }
+  .scansione { position: static; max-width: 36rem; }
+  .con-inglese .colonne-testo { grid-template-columns: minmax(0, 1fr); }
+  .inglese { padding: calc(4 * var(--px)) 0 0; background-size: 100% var(--px); }
+}
+@media (max-width: 700px) {
+  .testata-documento .codex { display: none; }
+  /* i dorsi piu' sottili, con la tessera a mezza misura (come le piccole icone nel testo): i libri stanno in meno spazio */
+  .libri { gap: calc(2 * var(--px)); }
+  .dorso { min-height: calc(14 * var(--px)); padding-top: var(--px); padding-bottom: var(--px); }
+  .etichetta-dorso .tessera { --s: var(--s-mezza, .5); }   /* la misura di .tessera.mezza (--s-mezza, da comune.js) */
+  /* la scheda: il ritratto accanto al nome, la tabella sotto per tutta la larghezza */
+  .scheda-domande { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ritratto nome" "ritratto dove" "tabella tabella";
+    grid-template-rows: 1fr auto auto; }
+  .scheda-domande .domande { display: contents; }
+  .scheda-domande .ritratto { grid-area: ritratto; margin-bottom: calc(4 * var(--px)); }
+  .scheda-domande h2 { grid-area: nome; align-self: end; }
+  .scheda-domande .dove { grid-area: dove; align-self: start; }
+  .scheda-domande .tabella-quiz { grid-area: tabella; }
+  .tabella-quiz th:first-child { width: round(down, 66cqi, var(--px)); }   /* la risposta, circa il 34% */
+  /* con la scala 3x il ritratto occupa due terzi della riga: il nome va sotto, e ogni domanda ha la risposta sotto
+     (in due colonne «Risposta» allargava la tabella oltre la pagina) */
+  :root[data-scala="3"] .scheda-domande { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ritratto" "nome" "dove" "tabella";
+    grid-template-rows: auto; }
+  :root[data-scala="3"] .tabella-quiz, :root[data-scala="3"] .tabella-quiz :is(tbody, tr, td) { display: block; width: auto; }
+  :root[data-scala="3"] .tabella-quiz thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-scala="3"] .tabella-quiz tbody tr + tr > * { background: none; }
+  :root[data-scala="3"] .tabella-quiz tbody tr + tr {
+    background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 0 / calc(2 * var(--px)) var(--px) repeat-x; }
+}
+
+@media print {
+  .pagina-manuale { display: block; }
+  #indice-manuale { display: none; }
+  #testo-manuale { overflow: visible; padding: 0; }
+  .scansione { position: static; }
+  .smusso { box-shadow: none; }
+  .testata-documento .codex { display: none; }
+}

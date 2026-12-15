@@ -1,0 +1,356 @@
+; Cullen - CONVERSE.A elemento 25, NPC 25
+; F5.7: la compera del pane (L004-L011), quattro difetti dello stesso ciclo:
+;   - comprandone N se ne ricevevano N-1 (il ciclo L007 si fermava a 4 VAR - 1, unico fra le
+;     botteghe: Lynn, Michelle, Xiao, Horance... fermano a 4 VAR), e comprandone uno il ciclo non si
+;     fermava piu' finche' bastavano oro e forze: ora si ferma a N;
+;   - i controlli di oro e peso moltiplicavano per i pezzi gia' comprati mentre il ciclo toglie
+;     l'oro e da' il pane un pezzo alla volta: con 65 monete si vendevano solo 11 pagnotte da 3.
+;     Ora, come Lynn, ogni giro controlla un pezzo (oro >= prezzo, portata + oro pagato >= peso);
+;   - il pane "in regalo" oltre la dozzina (L010) non arrivava mai: il LAND era nel posto
+;     sbagliato ((piu' di 11 E portata) >= peso, cioe' 1 >= 3); ora piu' di 11 E portata >= peso;
+;   - "qualcos'altro? si'" (e un numero di articolo sbagliato) tornava a L004, che rifa' del numero
+;     dell'attore un indice della compagnia: la compera passava al compagno dopo. Ora L026 riparte
+;     dall'elenco con lo stesso compratore.
+;   bug_originali.md, F5.6 (tre pagnotte).
+; F6.2, il mondo si accorge di te: lotto R1, le imprese (mappa/studio/PROGETTO_F6.md par. 3.3; D12-D19 tutte (a)).
+;   R11 dopo la stretta di mano: Sherry (9) nella compagnia, bit 1 di Cullen, una volta sola. Il bit 2 resta per
+;   la carita' del fornaio, se mai la si scegliesse (D28 b, non scelta).
+    SIDENT 25 "Cullen"
+    SLOOK "a short, dark man, covered in white flour."
+    WAIT
+    SCONVERSE
+    TEXT "\n\"Hello "
+    IF d3:235 0 FLAG EVAL
+    TEXT "again"
+    ELSE
+    TEXT "there"
+    SETF d3:235 EVAL 0 EVAL
+    ENDIF
+    TEXT ", my friend"
+    IF 23 VAR EVAL
+    TEXT "s"
+    ENDIF
+    TEXT "!\""
+    WAIT
+    TEXT "\n\nAs he shakes your hand enthusiastically, clouds of flour fly off his clothes."
+    IF d3:9 INPARTY d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\nHe spots Sherry and freezes.*\n\n\"A mouse? In my bakery?!\" He peers closer. \"Wait... is that not Lord British's little friend?\"*\n\n\"Well, just this once. But she keeps her whiskers out of my dough!\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I'm Cullen, Cullen the @Baker.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I'd have thought that'd be obvious! I'm a @baker!\""
+    WAIT
+    TEXT "\n\nAs he laughs heartily, more clouds of flour rise off his clothing."
+    WAIT
+    TEXT "\n\n\"You can @buy bakery goods from me or perhaps you have some flour to @sell, eh?\""
+    JUMP L000
+    KEYWORDS "bake"
+    ANSWER
+    TEXT "\"I bake goods for Lord British himself!\" the man says proudly."
+    WAIT
+    TEXT "\n\n\"If you'd like to @buy some, just say the word!\""
+    JUMP L000
+    KEYWORDS "buy"
+    ANSWER
+    JUMP L001
+    KEYWORDS "sell,flou"
+    ANSWER
+    JUMP L012
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Come again soon!\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Hmmm... $Z...\""
+    WAIT
+    TEXT "\n\n\"$Z...\""
+    WAIT
+    TEXT "\n\n\"Nope, I don't know anything about that!\""
+    JUMP L000
+    ENDANSWER
+L001:
+    IF 32 VAR d3:144 NE EVAL
+    TEXT "\"Come to my shop when it's open!\""
+    JUMP L000
+    ENDIF
+    IF 23 VAR d3:0 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    JUMP L004
+    ENDIF
+L002:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:1 EVAL
+L003:
+    SETNAME 0 VAR d3:0 NPC EVAL
+    TEXT "#2) $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L003
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    TEXT "\"Suit yourself.\""
+    JUMP L000
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 23 VAR GT EVAL
+    JUMP L002
+    ENDIF
+L004:
+    DECL 9 VAR
+    ASSIGN 3 VAR EVAL
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:0 NPC EVAL
+    SETNAME 3 VAR EVAL
+L026:
+    DECL 0 VAR
+    ASSIGN d3:1 EVAL
+L005:
+    DECL 0 SVAR
+    ASSIGN d2@L025 0 VAR d3:1 SUB DATA EVAL
+    TEXT "#0) $0\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    IF d2@L024 0 VAR d3:1 SUB DATA d3:0 NE EVAL
+    JUMP L005
+    ENDIF
+    DECL 7 VAR
+    ASSIGN 0 VAR EVAL
+    TEXT "\"Which item?\" "
+    INPUTNUM 0 VAR
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"Suit thyself, $Y, but thou'lt find no better!\""
+    JUMP L000
+    ENDIF
+    IF 0 VAR 7 VAR GE EVAL
+    JUMP L026
+    ENDIF
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 SUB EVAL
+    DECL 1 VAR
+    ASSIGN d2@L023 0 VAR DATA EVAL
+    DECL 1 SVAR
+    ASSIGN d2@L025 0 VAR DATA EVAL
+    TEXT "\"Those cost #1 gold each.\""
+L006:
+    WAIT
+    TEXT "\n\n\"How many do you want, $Y?\" "
+    INPUT 4 VAR
+    IF 4 VAR d3:0 EQ EVAL
+    TEXT "\"Suit thyself, but thou'lt find no better!\""
+    JUMP L011
+    ENDIF
+    IF 4 VAR d3:50 GT EVAL
+    TEXT "\"Whoa! Don't buy out my entire stock!\""
+    JUMP L006
+    ENDIF
+    DECL 5 VAR
+    ASSIGN d3:0 EVAL
+L007:
+    IF 3 VAR CANCARRY d3:88 1 VAR WEIGHT ADD d2@L024 0 VAR DATA d3:1 WEIGHT LT EVAL
+    JUMP L008
+    ENDIF
+    IF 3 VAR d3:88 OBJCOUNT 1 VAR LT EVAL
+    JUMP L009
+    ENDIF
+    DELETE 3 VAR EVAL d3:88 EVAL d3:0 EVAL 1 VAR EVAL
+    NEW 3 VAR EVAL d2@L024 0 VAR DATA EVAL d3:0 EVAL d3:1 EVAL
+    DECL 5 VAR
+    ASSIGN 5 VAR d3:1 ADD EVAL
+    IF 5 VAR 4 VAR EQ EVAL
+    JUMP L010
+    ELSE
+    JUMP L007
+    ENDIF
+L008:
+    IF 5 VAR EVAL
+    TEXT "\"Thou canst not carry that many!\""
+    WAIT
+    TEXT "\n\n\"I will sell thee just #5 $1\\s.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L010
+    ELSE
+    TEXT "\"But thou canst not carry any $1s!\""
+    JUMP L011
+    ENDIF
+L009:
+    IF 5 VAR EVAL
+    TEXT "\"Thou hast not enough gold for that many!\""
+    WAIT
+    TEXT "\n\n\"I will sell thee just #5 $1\\s.\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L010
+    ELSE
+    TEXT "\"But thou canst not afford any $1!\""
+    JUMP L011
+    ENDIF
+L010:
+    TEXT "\"Here's thy $1"
+    IF 5 VAR d3:11 GT 3 VAR CANCARRY d2@L024 0 VAR DATA d3:1 WEIGHT GE LAND EVAL
+    NEW 3 VAR EVAL d2@L024 0 VAR DATA EVAL d3:0 EVAL d3:1 EVAL
+    TEXT ", plus one for luck!\""
+    ELSE
+    TEXT ", $Y.\""
+    ENDIF
+L011:
+    WAIT
+    TEXT "\n\n\"How about something else, $Y?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    JUMP L026
+    KEYWORDS "n"
+    ANSWER
+    IF 23 VAR d3:0 EQ EVAL
+    TEXT "\"Perhaps some other time, then.\""
+    JUMP L000
+    ENDIF
+    IF 23 VAR d3:1 GT EVAL
+    TEXT "\"Perhaps one of thy friends, then?\"\n\n"
+    JUMP L001
+    ENDIF
+    TEXT "\"Perhaps thy friend, then?\"\n\n"
+    IF 9 VAR EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+    ELSE
+    DECL 3 VAR
+    ASSIGN d3:1 EVAL
+    ENDIF
+    JUMP L004
+    ENDANSWER
+L012:
+    IF 32 VAR d3:144 NE EVAL
+    TEXT "\"Come to my shop when it's open!\""
+    JUMP L000
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    DECL 3 VAR
+    ASSIGN d3:0 EVAL
+L013:
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+L014:
+    IF 0 VAR d3:0 NPC d3:167 OBJCOUNT EVAL
+    DECL d2@L022 2 VAR DATA
+    ASSIGN 0 VAR EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    DECL 3 VAR
+    ASSIGN d3:1 EVAL
+    JUMP L015
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 1 VAR d3:7 LT EVAL
+    JUMP L014
+    ENDIF
+L015:
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    IF 0 VAR 23 VAR LE EVAL
+    JUMP L013
+    ENDIF
+    IF 3 VAR d3:0 EQ EVAL
+    TEXT "\"Sorry, none of you has any flour.\""
+    WAIT
+    TEXT "\n"
+    JUMP L021
+    ENDIF
+    IF 2 VAR d3:1 EQ EVAL
+    DECL 3 VAR
+    ASSIGN d2@L022 d3:0 DATA EVAL
+    JUMP L018
+    ENDIF
+L016:
+    DECL 0 VAR
+    ASSIGN d3:0 EVAL
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+L017:
+    SETNAME d2@L022 0 VAR DATA d3:0 NPC EVAL
+    TEXT "#1. $Y\n"
+    DECL 0 VAR
+    ASSIGN 0 VAR d3:1 ADD EVAL
+    DECL 1 VAR
+    ASSIGN 1 VAR d3:1 ADD EVAL
+    IF 0 VAR 2 VAR LT EVAL
+    JUMP L017
+    ENDIF
+    TEXT "\"Which of you?\" "
+    INPUTNUM 3 VAR
+    IF 3 VAR d3:0 EQ EVAL
+    JUMP L020
+    ENDIF
+    DECL 3 VAR
+    ASSIGN 3 VAR d3:1 SUB EVAL
+    IF 3 VAR 2 VAR GE EVAL
+    JUMP L016
+    ENDIF
+    DECL 3 VAR
+    ASSIGN d2@L022 3 VAR DATA EVAL
+L018:
+    DECL 4 VAR
+    ASSIGN 3 VAR d3:0 NPC d3:167 OBJCOUNT EVAL
+    SETNAME 3 VAR d3:0 NPC EVAL
+    IF 4 VAR d3:0 EQ EVAL
+    JUMP L019
+    ENDIF
+    TEXT "$N turns to $Y, and says \"Will you take 5 gold for that sack of flour?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Done!\" He hands $Y 5 gold pieces and takes the sack of flour."
+    DELETE 3 VAR d3:0 NPC EVAL d3:167 EVAL d3:0 EVAL d3:1 EVAL
+    NEW 3 VAR d3:0 NPC EVAL d3:88 EVAL d3:0 EVAL d3:5 EVAL
+    WAIT
+    TEXT "\n"
+    JUMP L021
+    KEYWORDS "n"
+    ANSWER
+    JUMP L020
+    ENDANSWER
+L019:
+    TEXT "\"Sorry, you haven't any flour.\""
+    WAIT
+    TEXT "\n"
+    JUMP L021
+L020:
+    TEXT "\"Changed your mind, eh?\" he folds his arms."
+    WAIT
+    TEXT "\n"
+    JUMP L021
+L021:
+    TEXT "\n\"Well, what else will it be then?\""
+    JUMP L000
+L022:
+    DATA "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+L023:
+    DATA "\x03\x00\x05\x00\x01\x00"
+L024:
+    DATA "\x80\x00\x83\x00\x82\x00\x00\x00"
+L025:
+    DATA "Bread\x00Cake\x00Rolls\x00"

@@ -1,0 +1,141 @@
+; Papa - CONVERSE.B elemento 44, NPC 143
+; F5.7: al primo pesce consegnava la chiave della cantina (64, qualita' 13) con GIVE senza
+;   controllare di averla (il controllo HASOBJ c'era solo per "lock,key"): se la chiave non ce
+;   l'ha piu' (presa con il borseggio, per esempio) il GIVE ne creava una nuova dal nulla. Ora
+;   controlla come "lock,key" e, senza chiave, ringrazia del pesce e lo dice. revisione.md, voce 6.
+    SIDENT 143 "Papa"
+    SLOOK "a huge male cyclops."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"Hoh, hoh. You back!\""
+    WAIT
+    TEXT "\n\n\"You bring good fish.\""
+    WAIT
+    TEXT "\n\n\"Bring more?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    JUMP L002
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"No fish?\" The cyclops seems sad."
+    JUMP L000
+    ENDANSWER
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Hoh! You bring fish?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    JUMP L002
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Get @fish!\""
+    JUMP L000
+    ENDANSWER
+    ENDIF
+    TEXT "\"Who you?\""
+    SETF d3:235 EVAL 0 EVAL
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Me cyclops.\""
+    WAIT
+    TEXT "\n\n\"@Tiny one say me 'Papa.'\""
+    JUMP L000
+    KEYWORDS "tiny,one"
+    ANSWER
+    TEXT "\"Find him on shore.\""
+    WAIT
+    TEXT "\n\n\"One-eye little one die long ago.\""
+    WAIT
+    TEXT "\n\n\"Female want little one, so keep tiny one.\""
+    WAIT
+    TEXT "\n\n\"Not strong like one-eye little one.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Live here! Eat, hunt!\""
+    JUMP L000
+    KEYWORDS "cell"
+    ANSWER
+    TEXT "\"Cellar no go. @Locked.\""
+    JUMP L000
+    KEYWORDS "lock,key"
+    ANSWER
+    IF d3:235 d3:64 d3:13 HASOBJ EVAL
+    TEXT "\"Got key. Want key?\" "
+    JUMP L001
+    ELSE
+    TEXT "\"No got key.\""
+    JUMP L000
+    ENDIF
+    KEYWORDS "big,bloc,blac,cube"
+    ANSWER
+    TEXT "\"Mine. In @cellar. No get!\""
+    JUMP L000
+    KEYWORDS "fish"
+    ANSWER
+    TEXT "\"Fish good.\""
+    WAIT
+    TEXT "\n\n\"Like eat much fish!\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Come back, bring "
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "more "
+    ENDIF
+    TEXT "fish!\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"What mean $Z?\""
+    JUMP L000
+    ENDANSWER
+L001:
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Want fish!\""
+    WAIT
+    TEXT "\n\n\"Use pole, get fish.\""
+    WAIT
+    TEXT "\n\n\"Want key, bring fish!\""
+    JUMP L000
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Why ask no want?\""
+    JUMP L000
+    ENDANSWER
+L002:
+    DECL 1 VAR
+    ASSIGN d3:0 EVAL
+    DECL 0 VAR
+    ASSIGN d4:265 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"Where fish? No smell fish.\""
+    JUMP L000
+    ENDIF
+    DELETE 0 VAR EVAL d4:265 EVAL d3:0 EVAL d3:1 EVAL
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"Good fish! Good friend!\""
+    JUMP L000
+    ENDIF
+    IF d3:235 d3:64 d3:13 HASOBJ d3:0 EQ EVAL
+    TEXT "\"Good fish! Good friend!\""
+    WAIT
+    TEXT "\n\nThe cyclops searches himself, puzzled. \"Key gone. No got key.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Good fish! Here, key.\""
+    WAIT
+    TEXT "\n\nThe cyclops hands you a large, rusted key."
+    GIVE d3:64 EVAL d3:13 EVAL d3:235 EVAL d3:1 EVAL
+    SETF d3:235 EVAL d3:2 EVAL
+    JUMP L000

@@ -1,0 +1,279 @@
+; Homer - CONVERSE.B elemento 17, NPC 116
+; F6.5, la consegna del mantello di tempesta (mappa/studio/PROGETTO_F6.md par. 3.7 punto 1, decisione D31 a; la
+;   forma decisa nella F6.0b, par. 2.2 regola 2). Col patto fatto (bit 5, L003) Homer cerca il mantello (81) in tutta
+;   la compagnia con OBJINPARTY e lo prendeva con GIVE dal portatore. Nell'originale GIVE non prende da una borsa: con il
+;   mantello in una borsa davano +10 di karma e il bit 4, e il mantello restava al giocatore (prova C4,
+;   mappa/studio/_lavoro/f6/prove_dos_f60.md par. 4). Ora conta i mantelli del portatore (OBJCOUNT, che scende nelle
+;   borse), toglie il mantello con DELETE dal portatore (nell'originale anche da una borsa, anche annidata: prove A1-A5,
+;   par. 2), riconta, e solo se il conto e' sceso lo crea nel proprio zaino con NEW (lo tiene, come col GIVE
+;   dell'originale), da' i 10 punti e accende il bit 4. Il conto e non un nuovo OBJINPARTY, perche' i mantelli di
+;   tempesta nel mondo sono tre. Il karma arriva una volta sola, come nell'originale: col bit 4 Homer congeda subito.
+;   Se il conto non scende, niente NEW, karma o bit: la riga dell'originale per chi non ha il mantello, e Homer
+;   congeda. Non dovrebbe succedere: nell'originale DELETE prende anche il mantello indossato (prova della F6.5,
+;   mappa/studio/_lavoro/f6/prove/f65/dialoghi-a/LEGGIMI.txt), in ScummVM lo prende dall'inventario con le borse e
+;   con cio' che si indossa (N:actors/actor.cpp:746-764, 841-859). La variabile 1 e' libera.
+    SIDENT 116 "Homer"
+    SLOOK "a shifty-eyed character. He carries a cane and walks with a slight limp."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    CLEARF d3:235 EVAL d3:7 EVAL
+    IF d4:400 d3:0 OBJINPARTY d4:32769 NE d4:401 d3:0 OBJINPARTY d4:32769 NE LAND d4:402 d3:0 OBJINPARTY d4:32769 NE LAND d4:403 d3:0 OBJINPARTY d4:32769 NE LAND d4:404 d3:0 OBJINPARTY d4:32769 NE LAND d4:405 d3:0 OBJINPARTY d4:32769 NE LAND d4:406 d3:0 OBJINPARTY d4:32769 NE LAND d4:407 d3:0 OBJINPARTY d4:32769 NE LAND EVAL
+    SETF d3:235 EVAL d3:7 EVAL
+    ENDIF
+    IF d3:235 d3:4 FLAG EVAL
+    TEXT "\"You served your purpose by bringing me the cloak... Now I have no further need of you.\""
+    WAIT
+    TEXT "\n\n\"I have big plans now, and no time to waste talking.\"\n"
+    BYE
+    ENDIF
+    IF d3:235 d3:2 FLAG EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    TEXT "\""
+    JUMP L005
+    ENDIF
+    IF d3:235 1 FLAG EVAL
+    CLEARF d3:235 EVAL 1 EVAL
+    TEXT "\""
+    JUMP L006
+    ENDIF
+    IF d3:235 d3:5 FLAG EVAL
+    JUMP L003
+    ENDIF
+    IF d3:235 d3:6 FLAG EVAL
+    JUMP L004
+    ENDIF
+    TEXT "He takes your measure, looking you over from head to toe. \"What do you want?\""
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Who wants to know?\"\n"
+    ASK
+    TEXT "\n\"Fine, '$Z' - if that's what your name really is... You can call me Homer.\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    KEYWORDS "home"
+    ANSWER
+    TEXT "\"Well, get on with it!\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I once sailed on the ship called '@Empire,' under Captain @Hawkins.\""
+    JUMP L000
+    KEYWORDS "empi,sail"
+    ANSWER
+    TEXT "\"It was wrecked on the cape, southwest of here. Not too far from Serpent's Hold.\""
+    KEYWORDS "hawk"
+    ANSWER
+    TEXT "His eyes light up with hatred. \"That heartless bastard...\""
+    WAIT
+    TEXT "\n\n\"He was killed by his own men, and it was no worse than he deserved.\""
+    WAIT
+    TEXT "\n\nHe hesitates, then adds quickly, \"Of course, I had nothing to do with it.\""
+    JUMP L000
+    KEYWORDS "silv,tabl"
+    ANSWER
+    IF d3:25 d3:0 OBJINPARTY d4:32769 NE EVAL
+    JUMP L001
+    ENDIF
+    TEXT "He regards you warily. \"Who sent you?\"\n"
+    ASK
+    TEXT "\n\"I see.\" He screws his face up into an even more suspicious expression than before."
+    WAIT
+    TEXT "\n\n\"Just why do you want to know about it, anyway?\"\n"
+    ASK
+    TEXT "\n\"You're not a member of the @guild. I don't have to tell you anything.\""
+    JUMP L000
+L001:
+    TEXT "\"You're looking for the silver tablet? It's part of Captain Hawkin's buried @treasure.\""
+    JUMP L000
+    KEYWORDS "buri,trea"
+    ANSWER
+    IF d3:25 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"It was buried in a small @cave.\""
+    ELSE
+    TEXT "\"Don't know anything about it.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "cave"
+    ANSWER
+    IF d3:25 d3:0 OBJINPARTY d4:32769 NE EVAL
+    JUMP L002
+    ELSE
+    TEXT "\"What are you talking about?\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "guil"
+    ANSWER
+    TEXT "\"Go ask Budo. And you didn't hear that from me, understand?\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:25 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"Farewell, brother thief.\""
+    ELSE
+    TEXT "\"Can't say its been a pleasure.\""
+    ENDIF
+    TEXT "\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:25 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"Can't help you there.\""
+    ELSE
+    TEXT "\"You've got an awful lot of questions... Maybe I don't care to talk about $Z.\""
+    ENDIF
+    ENDANSWER
+    JUMP L000
+L002:
+    TEXT "\"After Captain Hawkins passed away, we tore his treasure map into nine pieces.\""
+    WAIT
+    TEXT "\n\n\"The plan was, when nobody was looking for us any more, we'd get together and go dig it up.\""
+    WAIT
+    TEXT "\n\n\"Splitting up the map was my idea - that way nobody could doublecross the others.\""
+    WAIT
+    TEXT "\n\n\"I figure after all these years the others must have given up, so its alright for me to search for the treasure by myself.\""
+    WAIT
+    TEXT "\n\n\"Trouble is, I've got a bit of the gout in one leg, and I can't travel much any more.\""
+    WAIT
+    TEXT "\n\n\"Maybe we can help each other out.\""
+    WAIT
+    TEXT "\n\n\"I know where my piece of the map is hidden, and if you bring me the other eight pieces, perhaps we could make a deal.\""
+    WAIT
+    TEXT "\n\n\"I'll tell you all I know about where the pieces might be...\""
+    WAIT
+    TEXT "\n\n\"Ol' Hawknose set out for the Dry Land, to kill the daemon that is said to live there.\""
+    WAIT
+    TEXT "\n\n\"Sandy, the ship's cook, went to Trinsic with the first mate.\""
+    WAIT
+    TEXT "\n\n\"Old Ybarra said he was headed for the dungeon Shame, looking for more treasure.\""
+    WAIT
+    TEXT "\n\n\"I think one of the men died in a shipwreck.\""
+    WAIT
+    TEXT "\n\n\"Then there was one more... Can't remember his name, but I've heard tell he settled in Jhelom.\""
+    WAIT
+    TEXT "\n\n\"He'll be easy to recognize - he has a hook in place o' one of his hands.\""
+    WAIT
+    TEXT "\n\n\"That's all I know. Perhaps in your travels you can find out where the others have gone.\""
+    WAIT
+    TEXT "\n\n\"When you find the pieces, you can lay them out on the ground to see how they fit together.\""
+    WAIT
+    TEXT "\n\n\"But remember, only I know where the ninth piece is, so come back here when you've got the other eight.\"\n"
+    SETF d3:235 EVAL d3:6 EVAL
+    BYE
+L003:
+    TEXT "\"Have you found the storm cloak yet?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then get off your duff and go dig it up!\"\n"
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    TEXT "\"Then hand it over and we're even.\" His eyes gleam with greedy anticipation."
+    WAIT
+    TEXT "\n\nDo you give him the cloak? "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Blast ye! If I still had two good legs, I'd keelhaul the lot of you!\""
+    WAIT
+    TEXT "\n\n\"We had a deal! Besides, I helped steal that treasure myself, fair and square.\""
+    WAIT
+    TEXT "\n\"Can't trust anybody these days...\"\n"
+    SUBKARMA d3:10 EVAL
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    DECL 0 VAR
+    ASSIGN d3:81 d3:0 OBJINPARTY EVAL
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "You have no storm cloak to give him.\n"
+    BYE
+    ENDIF
+    DECL 1 VAR
+    ASSIGN 0 VAR d3:81 OBJCOUNT EVAL
+    DELETE 0 VAR EVAL d3:81 EVAL d3:0 EVAL d3:1 EVAL
+    IF 0 VAR d3:81 OBJCOUNT 1 VAR GE EVAL
+    TEXT "You have no storm cloak to give him.\n"
+    BYE
+    ENDIF
+    NEW d3:235 EVAL d3:81 EVAL d3:0 EVAL d3:1 EVAL
+    ADDKARMA d3:10 EVAL
+    SETF d3:235 EVAL d3:4 EVAL
+    TEXT "He takes the cloak from you. \"Thanks for keeping your word. There's not many that does, these days...\"\n"
+    BYE
+L004:
+    TEXT "\"So, have ye found the eight pieces of the map yet?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Then what are you wasting my time for?\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:235 d3:7 FLAG d3:0 EQ EVAL
+    TEXT "\"Best count again. You need eight pieces before I'll bargain with you.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Very well. I've been thinking about how we could work out a deal.\""
+    WAIT
+    TEXT "\n\n\"I know you want the silver tablet. Far as I'm concerned, you can have it.\""
+    WAIT
+    TEXT "\n\"All I really want is the magical cloak that's buried with the rest of the treasure.\""
+    WAIT
+    TEXT "\n\n\"So "
+L005:
+    TEXT "I'll tell you where the ninth piece of the map is if you promise to bring me the cloak.\""
+    WAIT
+    TEXT "\n\n\"The rest of the treasure should be loot enough to satisfy you. Is it a deal?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Suit yourself, mate, that's the only deal I'll offer.\"\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    TEXT "\n\"Okay. The ninth piece of the map is hidden...\""
+    WAIT
+    TEXT "\n\n\"Right here in my pocket!\" He grins wickedly."
+    WAIT
+    TEXT "\n\n\"I had to keep it safe while you were off gathering the others, didn't I?\""
+    WAIT
+    TEXT "\n\nHe hands you the last piece of the map.\n*\n\"The island in the upper left hand corner is Buccaneer's Den.\""
+    WAIT
+    GIVE d4:408 EVAL d3:0 EVAL d3:235 EVAL d3:1 EVAL
+    TEXT "\n\n\""
+L006:
+    TEXT "You'll keep your word and come right back here with the magic storm cloak, won't you?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Don't want to keep your word now that you have the map, eh?\""
+    WAIT
+    TEXT "\n\"Well, then, I won't tell you where you need to dig to find the treasure!\"\n"
+    SETF d3:235 EVAL 1 EVAL
+    BYE
+    KEYWORDS "y"
+    ANSWER
+    SETF d3:235 EVAL d3:5 EVAL
+    ENDANSWER
+    TEXT "\"Good. Then I'll tell you this:\""
+    WAIT
+    TEXT "\n\n\"When you reach the island marked with the X, find the three stones and stand in the center.\""
+    WAIT
+    TEXT "\n\n\"Then walk three paces due south, nine paces due west, and twelve more paces south.\""
+    WAIT
+    TEXT "\n\n\"That should put you right next to an old dead tree.\""
+    WAIT
+    TEXT "\n\n\"Dig in the patch of dirt just to the south of you, and you'll find the treasure!\""
+    WAIT
+    TEXT "\n\n\"Now go get it!\"\n"
+    BYE

@@ -1,0 +1,339 @@
+; Penumbra - CONVERSE.A elemento 41, NPC 41
+; F5.7: Penumbra, veggente del karma (PROGETTO_F5.md 6.2, proposta 2).
+;   parola "aura,karm" (annunciata da "fort,tell"): per cinque monete, pagate dall'Avatar come
+;   il mantra (OBJCOUNT/DELETE sull'attore 1), legge il karma (variabile 20) nelle cinque fasce
+;   della barra di ScummVM e del portale: 0-19 Path of Shadow, 20-39 Uncertain Road,
+;   40-59 Honest Wanderer, 60-79 Path of Virtue, 80-99 Paragon of Virtue.
+;   bit 1-3 di Penumbra: fascia dell'ultima lettura + 1 (1-5; 0 = mai letta), liberi in tutti
+;   i listati, nel catalogo e nel motore (Penumbra usa solo il bit 0, letto anche da Taynith).
+;   Alla lettura dopo dice se la luce e' cresciuta, calata o rimasta quella.
+;   Var 1 = fascia + 1 di adesso, var 2 = quella dell'ultima lettura. Niente IF annidati.
+; F6.4, i fili sciolti: "Le due sorelle" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.6; D20 a, D23 a).
+;   Parola nuova "kari,sist" (it. kari,sore,sist): Penumbra manda un saluto alla sorella Karina (B035), una riga sola,
+;   e accende il bit 4 (libero, verificato il 9/10/2026: f6/prove/f64/dialoghi-b/bit_prima.txt). Karina lo legge.
+    SIDENT 41 "Penumbra"
+    SLOOK "a small, inscrutable woman, cloaked in shadows."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    TEXT "\"Ah, hello Avatar. I was wondering when you would get here.\""
+    SETF d3:235 EVAL 0 EVAL
+    ELSE
+    TEXT "\"I see you have yet to fulfill your destiny.\""
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am the one known as @Penumbra.\""
+    JUMP L000
+    KEYWORDS "penu"
+    ANSWER
+    TEXT "\"I am the daughter of the eclipse.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"I am a @fortune teller.\""
+    JUMP L000
+    KEYWORDS "fort,tell"
+    ANSWER
+    TEXT "\"Yes, I can foretell your @future for you.\""
+    WAIT
+    TEXT "\n\n\"And for five gold coins I can read the @aura of your spirit.\""
+    JUMP L000
+    KEYWORDS "fore,futu"
+    ANSWER
+    JUMP L002
+    KEYWORDS "beyv"
+    ANSWER
+    TEXT "\"Yes he was a terribly @honest fellow.\""
+    WAIT
+    TEXT "\n\n\"Alas, though, he lacked the virtue of tact.\""
+    WAIT
+    TEXT "\n\n\"He told the truth once too often, and those he spoke of did not appreciate it.\""
+    WAIT
+    TEXT "\n\n\"He's buried in the catacombs under Moonglow now, pushing up @daffodils.\""
+    WAIT
+    TEXT "\n\n\"Even virtue has its price.\""
+    JUMP L000
+    KEYWORDS "daff"
+    ANSWER
+    TEXT "\"Yes, daffodils.\""
+    JUMP L000
+    KEYWORDS "hone"
+    ANSWER
+    TEXT "\"I can tell you of both the @rune and the @mantra.\""
+    JUMP L000
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"'Twas buried with @Beyvin, rest his shade.\""
+    JUMP L000
+    KEYWORDS "mant"
+    ANSWER
+    JUMP L001
+    KEYWORDS "aura,karm"
+    ANSWER
+    JUMP L020
+    KEYWORDS "kari,sist"
+    ANSWER
+    TEXT "\"Karina... I see her dancing in my visions. Tell her I am well, and that I think of her.\""
+    SETF d3:235 EVAL d3:4 EVAL
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Your destiny awaits.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"You must seek the answer to that elsewhere.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    TEXT "\"For five gold coins I can use my powers to divine the mantra for you. Shall I do this?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"It is a small price for so profound a word.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:5 LT EVAL
+    TEXT "\"Your ambitions outreach your means.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:5 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:5 EVAL
+    TEXT "She closes her eyes in concentration. For long minutes you wait."
+    WAIT
+    TEXT "\n\n"
+    IF d3:2 INPARTY EVAL
+    PORTRAIT d3:2 EVAL
+    TEXT "\"What are we waiting for!\" whispers Dupre."
+    WAIT
+    TEXT "\n\n\"She's doubtless fallen asleep, and you've wasted good money for nothing...\""
+    WAIT
+    PORTRAIT d3:235 EVAL
+    TEXT "\n\n"
+    ENDIF
+    TEXT "Finally Penumbra opens her eyes again. \"The word you seek is 'ahm.'\""
+    JUMP L000
+L002:
+    TEXT "\"I require a small donation for my services.\""
+L003:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L003
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "She holds her hands out on either side of her crystal ball, not quite touching it, and closes her eyes."
+    WAIT
+    TEXT "\n\nAfter a time, she speaks."
+    WAIT
+    TEXT "\n\n\"The future looks dark. All is unclear.\""
+    WAIT
+    TEXT "\n\n\"Some more gold would shed further light on your destiny...\""
+L004:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L004
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"Though all is dark, I see a light at the end of the tunnel.\""
+    WAIT
+    TEXT "\n\n\"Quickly - more coins before I lose the thread of this vision!\""
+L005:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L005
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"Much conflict lies before you. Your end...\""
+    WAIT
+    TEXT "\n\n\"I cannot see it. More gold is needed.\""
+L006:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L006
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"You shall travel throughout the land before you are through.\""
+    WAIT
+    TEXT "\n\n\"A few more coins and all should be clear.\""
+L007:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L007
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"You will journey into the depths of the earth...\""
+    WAIT
+    TEXT "\n\n\"Strange creatures will you face...\""
+    WAIT
+    TEXT "\n\n\"I can almost see the end now.\""
+L008:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L008
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"You and your companions will face terrible choices...\""
+    WAIT
+    TEXT "\n\n\"You will need powerful magic to prevail...\""
+    WAIT
+    TEXT "\n\n\"Wait... There is some barrier before me.\""
+    WAIT
+    TEXT "\n\n\"Give me just one more coin and I think I can break through it.\""
+L009:
+    TEXT "\n\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L009
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"So be it.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"Yes, now all is made clear to me!\""
+    WAIT
+    TEXT "\n\n\"I see a great Vortex.\""
+    WAIT
+    TEXT "\n\n\"There is a violet lens that is crucial to your quest. It is broken, and must be made whole.\""
+    WAIT
+    TEXT "\n\n\"But one lens is not enough! A blue lens is needed as well.\""
+    WAIT
+    TEXT "\n\n\"You must have two lenses, else all is for naught.\""
+    WAIT
+    TEXT "\n\nShe opens her eyes. \"I can see no more for now. Leave me, that I might rest.\"\n"
+    BYE
+L020:
+    TEXT "\"For five gold coins I shall read the aura of your spirit. Shall I do this?\" "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"So be it.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    IF d3:1 d3:88 OBJCOUNT d3:5 LT EVAL
+    TEXT "\"Your ambitions outreach your means.\""
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL d3:5 EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL d3:5 EVAL
+    TEXT "She gazes at you through her crystal ball, and the shadows about her seem to deepen."
+    WAIT
+    TEXT "\n\n"
+    DECL 1 VAR
+    ASSIGN d3:1 EVAL
+    IF 20 VAR d3:20 GE EVAL
+    DECL 1 VAR
+    ASSIGN d3:2 EVAL
+    ENDIF
+    IF 20 VAR d3:40 GE EVAL
+    DECL 1 VAR
+    ASSIGN d3:3 EVAL
+    ENDIF
+    IF 20 VAR d3:60 GE EVAL
+    DECL 1 VAR
+    ASSIGN d3:4 EVAL
+    ENDIF
+    IF 20 VAR d3:80 GE EVAL
+    DECL 1 VAR
+    ASSIGN d3:5 EVAL
+    ENDIF
+    IF 1 VAR d3:1 EQ EVAL
+    TEXT "\"Your aura is dark as a moonless night. You walk the Path of Shadow.\""
+    ENDIF
+    IF 1 VAR d3:2 EQ EVAL
+    TEXT "\"Your aura flickers like a guttering candle. Yours is an Uncertain Road.\""
+    ENDIF
+    IF 1 VAR d3:3 EQ EVAL
+    TEXT "\"Your aura burns with a steady, modest flame. Such is the light of an Honest Wanderer.\""
+    ENDIF
+    IF 1 VAR d3:4 EQ EVAL
+    TEXT "\"Your aura shines bright and clear. You walk the Path of Virtue.\""
+    ENDIF
+    IF 1 VAR d3:5 EQ EVAL
+    TEXT "\"Your aura blazes like the sun at noon. Such is the light of a Paragon of Virtue.\""
+    ENDIF
+    DECL 2 VAR
+    ASSIGN d3:0 EVAL
+    IF d3:235 d3:1 FLAG EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:1 ADD EVAL
+    ENDIF
+    IF d3:235 d3:2 FLAG EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:2 ADD EVAL
+    ENDIF
+    IF d3:235 d3:3 FLAG EVAL
+    DECL 2 VAR
+    ASSIGN 2 VAR d3:4 ADD EVAL
+    ENDIF
+    IF 2 VAR d3:0 NE 1 VAR 2 VAR GT LAND EVAL
+    WAIT
+    TEXT "\n\n\"Its light has grown since last I read it.\""
+    ENDIF
+    IF 1 VAR 2 VAR LT EVAL
+    WAIT
+    TEXT "\n\n\"Its light has waned since last I read it.\""
+    ENDIF
+    IF 1 VAR 2 VAR EQ EVAL
+    WAIT
+    TEXT "\n\n\"Its light is much as it was when last I read it.\""
+    ENDIF
+    CLEARF d3:235 EVAL d3:1 EVAL
+    CLEARF d3:235 EVAL d3:2 EVAL
+    CLEARF d3:235 EVAL d3:3 EVAL
+    IF 1 VAR d3:1 EQ 1 VAR d3:3 EQ LOR 1 VAR d3:5 EQ LOR EVAL
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+    IF 1 VAR d3:2 EQ 1 VAR d3:3 EQ LOR EVAL
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+    IF 1 VAR d3:3 GT EVAL
+    SETF d3:235 EVAL d3:3 EVAL
+    ENDIF
+    JUMP L000

@@ -1,0 +1,1843 @@
+{
+  "fonti_lette": [
+    "B052_Eckhart.u6s",
+    "B053_Gherick.u6s",
+    "B054_Shubin.u6s",
+    "B055_Amanda.u6s (mod/converse, confrontato con src/converse)",
+    "B056_Caradon.u6s",
+    "B057_Morchella.u6s",
+    "B058_de_Hugh.u6s",
+    "B059_Loubet.u6s",
+    "B060_Koranada.u6s",
+    "B061_Simon.u6s",
+    "B062_Tessa.u6s",
+    "B063_Seggallion.u6s",
+    "B064_Finn.u6s",
+    "B065_Beh_Lem.u6s",
+    "B066_Bolesh.u6s",
+    "B067_Caretaker.u6s",
+    "B068_Draxinusom.u6s",
+    "B069_Naxatilor.u6s (mod/converse, confrontato con src/converse)",
+    "B070_Valkadesh.u6s",
+    "B071_Lensmaker.u6s",
+    "B072_Snake_Charmer.u6s",
+    "B073_Goodscrafter.u6s",
+    "B074_Healer.u6s",
+    "B075_Weaponsmith.u6s",
+    "B076_Foodmaker.u6s",
+    "B077_Farmer_Nash.u6s",
+    "B078_Farmer_Krill.u6s",
+    "B079_Mole.u6s",
+    "B080_Sionnach.u6s",
+    "B081_Mandrake.u6s",
+    "B082_Sinjen.u6s",
+    "B083_Phoenix.u6s",
+    "B084_Captain_John.u6s",
+    "B085_Daros.u6s",
+    "B086_Ybarra.u6s",
+    "B087_Sentri.u6s",
+    "B088_Linda.u6s",
+    "B090_Mondain.u6s",
+    "B091_Minax.u6s",
+    "B092_Exodus.u6s",
+    "B093_Honesty.u6s",
+    "B094_Compassion.u6s",
+    "B095_Valor.u6s",
+    "B096_Justice.u6s",
+    "B097_Sacrifice.u6s",
+    "B098_Honor.u6s",
+    "B099_Spirituality.u6s",
+    "B100_Humility.u6s",
+    "B101_Singularity.u6s",
+    "B102_Wisp.u6s",
+    "B103_Guard.u6s",
+    "(consultati solo per contesto: B047_Glen.u6s righe 1-90, A035_Ephemerides.u6s riga 192, codice nuvie u6_usecode.cpp e events.cpp per rune, santuari, Cubo del Vortice e vocabolario)"
+  ],
+  "quest": [
+    {
+      "id": "falso_profeta",
+      "titolo": "Il Falso Profeta",
+      "tipo": "principale",
+      "luogo": "Terra dei Gargoyle",
+      "png": [
+        183,
+        164,
+        169,
+        167
+      ],
+      "sintesi": "Il Capitano John studia da anni i gargoyle, ne insegna la lingua e manda l'Avatar dal piccolo Beh Lem. Per muoversi senza pericolo tra i gargoyle bisogna arrendersi all'Inquisitore Draxinusom, come consiglia lo studioso Valkadesh.",
+      "passi": [
+        {
+          "id": "terra_gargoyle",
+          "testo": "Avete messo piede nella terra dei gargoyle, all'uscita di Hythloth.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 220,
+            "y": 219,
+            "z": 5,
+            "r": 20
+          },
+          "fonte": "mappa/web/dati/luoghi.json:1",
+          "certezza": "media",
+          "nota": "Coordinate dell'Uscita di Hythloth in luoghi.json; il Capitano John indica lì l'appuntamento quotidiano (a mezzogiorno) con Beh Lem (src/converse/B084_Captain_John.u6s:106)."
+        },
+        {
+          "id": "capitano_john",
+          "testo": "Il Capitano John vi ha raccontato la rovina del mondo dei gargoyle.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 183,
+            "bit": 0
+          },
+          "fonte": "src/converse/B084_Captain_John.u6s:137",
+          "certezza": "alta",
+          "nota": "Il bit 0 si accende solo al primo congedo, quando John insiste che senza Beh Lem i gargoyle attaccheranno. John sta a (229,239,4)."
+        },
+        {
+          "id": "vocabolario",
+          "testo": "Il Capitano John vi ha dato il vocabolario gargoyle.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 97
+          },
+          "fonte": "src/converse/B084_Captain_John.u6s:176",
+          "certezza": "alta",
+          "nota": "Si ottiene chiedendo della lingua (ling/parl) e rispondendo sì; solo se John ha ancora la pergamena (B084:98)."
+        },
+        {
+          "id": "lingua",
+          "testo": "Avete studiato la lingua dei gargoyle.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "byte gargoyle (OBJLIST 0x1c5f) = 1; si accende usando il vocabolario gargoyle (oggetto 97)"
+          },
+          "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2968",
+          "certezza": "alta",
+          "nota": "Nei dialoghi è la variabile 21 (GARGF): senza, quasi tutti i gargoyle rispondono solo 'An-bal-sil-fer' e chiudono (es. B066:7-15, B068:11-14)."
+        },
+        {
+          "id": "beh_lem",
+          "testo": "Beh Lem si è unito alla compagnia per farvi da guida.",
+          "condizione": {
+            "tipo": "compagnia",
+            "npc": 164
+          },
+          "fonte": "src/converse/B065_Beh_Lem.u6s:293",
+          "certezza": "alta",
+          "nota": "JOIN anche a B065:339 (se la compagnia è piena Beh Lem manda in superficie un compagno che non sia Dupre, Shamino o Iolo). Serve la lingua gargoyle: nel ramo 'pidgin' (B065:15-84) la parola 'unis/join' non c'è. Una volta dentro rifiuta di andarsene (B065:173-175)."
+        },
+        {
+          "id": "valkadesh",
+          "testo": "Lo studioso Valkadesh vi ha consigliato di arrendervi all'Inquisitore.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 169,
+            "bit": 0
+          },
+          "fonte": "src/converse/B070_Valkadesh.u6s:146",
+          "certezza": "alta",
+          "nota": "Bit 0 acceso solo al primo congedo (B070:142-160); serve la lingua gargoyle, altrimenti Valkadesh parla un pidgin e rimanda al Capitano John (B070:169-196)."
+        },
+        {
+          "id": "draxinusom",
+          "testo": "Avete affrontato l'Inquisitore Draxinusom.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 167,
+            "bit": 0
+          },
+          "fonte": "src/converse/B068_Draxinusom.u6s:30",
+          "certezza": "alta"
+        },
+        {
+          "id": "amuleto",
+          "testo": "Vi siete arresi: portate al collo l'Amuleto della Sottomissione.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 76
+          },
+          "fonte": "src/converse/B068_Draxinusom.u6s:113",
+          "certezza": "alta",
+          "nota": "Sequenza: resa/arre/surr -> sì -> sì -> sì -> 'Perché?' -> una fra vegg/stud/sacr/parl/valk/naxa -> sì all'amuleto (un solo 'no' è tollerato, B068:100-109). +10 karma (B068:114). L'amuleto indossato non si toglie più (scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2955-2957). Quasi tutti i gargoyle controllano che sia l'Avatar stesso a portarlo (OBJINPARTY == 1)."
+        }
+      ]
+    },
+    {
+      "id": "lente_vortice",
+      "titolo": "La richiesta del veggente",
+      "tipo": "principale",
+      "luogo": "Terra dei Gargoyle",
+      "png": [
+        168,
+        166,
+        170
+      ],
+      "sintesi": "Il veggente Naxatilor propone di riportare il Codex nel Vortice, perché serva a entrambi i popoli. Prima vuole che l'Avatar legga il Libro del Rituale e recuperi la Lente del Vortice nella Sala della Conoscenza.",
+      "passi": [
+        {
+          "id": "naxatilor",
+          "testo": "Naxatilor vi ha mandato alla Sala della Conoscenza.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 168,
+            "bit": 2
+          },
+          "fonte": "mod/converse/B069_Naxatilor.u6s:108",
+          "certezza": "alta",
+          "nota": "Percorso: sacrificio -> oggetti di valore (valo/ogge/beni) -> 'no' -> Vortice/rituale (vort/ritu/rest/ripo/retu). Serve l'Amuleto al collo dell'Avatar (B069:13-16). Il bit 2 si spegne più avanti (B069:193): il passo va registrato quando lo si vede acceso. Correzione F3 nel mod: tolta 'retu' da 'choi'."
+        },
+        {
+          "id": "sala",
+          "testo": "Avete raggiunto la Sala della Conoscenza.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 127,
+            "y": 175,
+            "z": 5,
+            "r": 20
+          },
+          "fonte": "mappa/web/dati/luoghi.json:1",
+          "certezza": "media",
+          "nota": "Il Custode (166) descrive le tre camere: Umana a est, Librum (libri, Libro del Rituale) a ovest, del Vortice (Cubo e Lente) a sud (B067:85-95). Leggere il libro non lascia tracce nello stato."
+        },
+        {
+          "id": "lente_rotta",
+          "testo": "Avete trovato i frammenti della Lente del Vortice.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 395
+          },
+          "fonte": "mappa/web/dati/oggetti_5.json:1",
+          "certezza": "alta",
+          "nota": "Lente rotta (395) a (124,194,5), nella camera del Vortice. Naxatilor e il Fabbricante la riconoscono (B069:160, B071:39)."
+        },
+        {
+          "id": "lente_riparata",
+          "testo": "Il Fabbricante di lenti ha rifatto la Lente del Vortice.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 396
+          },
+          "fonte": "src/converse/B071_Lensmaker.u6s:125",
+          "certezza": "alta",
+          "nota": "DELETE della 395 a B071:115. Se gli si chiede della lente senza i frammenti accende il bit 2 (B071:61), che spegne dopo la riparazione (B071:126)."
+        },
+        {
+          "id": "seconda_lente",
+          "testo": "Naxatilor vi ha spiegato che serve una seconda lente, concava, fatta da un umano.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "flag 168 bit 2 torna a 0 dopo essere stato acceso, mentre la compagnia possiede l'oggetto 396 (Lente del Vortice)"
+          },
+          "fonte": "mod/converse/B069_Naxatilor.u6s:193",
+          "certezza": "media",
+          "nota": "Il sì alla domanda sul Libro del Rituale è sulla fiducia (nessun controllo). La quest continua con il fabbricante di lenti umano Ephemerides (PNG 35, gruppo A): lente di Britannia 394 (mod/converse/A035_Ephemerides.u6s:192). Naxatilor insiste: concava (B069:126-133)."
+        }
+      ]
+    },
+    {
+      "id": "sacra_missione",
+      "titolo": "La sacra missione",
+      "tipo": "principale",
+      "luogo": "Terra dei Gargoyle",
+      "png": [
+        165,
+        200,
+        189,
+        190,
+        191
+      ],
+      "sintesi": "Un campo di forza attorno al Codex lascia passare solo chi è in sacra missione. La missione si riceve all'Altare della Singolarità, nel tempio tra le montagne del nord che si raggiunge solo volando, dopo aver compreso i tre principi dei gargoyle.",
+      "passi": [
+        {
+          "id": "bolesh",
+          "testo": "Il capitano Bolesh vi ha parlato del campo di forza attorno al Codex.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 165,
+            "bit": 0
+          },
+          "fonte": "src/converse/B066_Bolesh.u6s:35",
+          "certezza": "alta",
+          "nota": "Serve la lingua gargoyle e l'Amuleto: senza, Bolesh chiama le guardie e crolla (B066:20-26). Naxatilor lo indica nella casa del guaritore a nord (B069:134-141)."
+        },
+        {
+          "id": "tempio",
+          "testo": "Avete raggiunto l'Altare della Singolarità.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 200,
+            "bit": 0
+          },
+          "fonte": "src/converse/B101_Singularity.u6s:6",
+          "certezza": "alta",
+          "nota": "Bit acceso a ogni dialogo con l'altare. Tempio a (127,55,5), raggiungibile solo in volo (B066:79-85, B067:35-44, B075:107-110). Con karma < 40 l'altare rifiuta (B101:32-38)."
+        },
+        {
+          "id": "catacombe",
+          "testo": "L'Altare vi ha mandato nelle catacombe del Controllo, della Passione e della Diligenza.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 200,
+            "bit": 2
+          },
+          "fonte": "src/converse/B101_Singularity.u6s:156",
+          "certezza": "alta",
+          "nota": "Alla domanda 'Per chi cercate il Codex?' vale una risposta tra entr/tutt/ogn/pace/ambo/nost (both/our/peac/all/ever). Umani, se stessi, Lord British, i gargoyle o un singolo gargoyle sono risposte 'stolte' (B101:158-193)."
+        },
+        {
+          "id": "controllo",
+          "testo": "Nelle catacombe del Controllo avete ascoltato la statua di Mondain.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 189,
+            "bit": 0
+          },
+          "fonte": "src/converse/B090_Mondain.u6s:114",
+          "certezza": "alta",
+          "nota": "A ovest del tempio (B101:196-198; Santuario del Controllo 67,44,5). Mantra UN: pronunciarlo cambia solo la risposta, non lo stato (B090:74-97)."
+        },
+        {
+          "id": "passione",
+          "testo": "Nelle catacombe della Passione avete ascoltato la statua di Minax.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 190,
+            "bit": 0
+          },
+          "fonte": "src/converse/B091_Minax.u6s:113",
+          "certezza": "alta",
+          "nota": "A est (Santuario della Passione 188,44,5). Mantra OR, non registrato (B091:73-96)."
+        },
+        {
+          "id": "diligenza",
+          "testo": "Nelle catacombe della Diligenza avete ascoltato la statua di Exodus.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 191,
+            "bit": 0
+          },
+          "fonte": "src/converse/B092_Exodus.u6s:111",
+          "certezza": "alta",
+          "nota": "A sud (Santuario della Diligenza 108,220,5). Mantra US, non registrato (B092:71-94)."
+        },
+        {
+          "id": "mantra_singolarita",
+          "testo": "Avete pronunciato il Mantra della Singolarità: la sacra missione è cominciata.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "quest_flag (OBJLIST 0x1bf1) = 1"
+          },
+          "fonte": "src/converse/B101_Singularity.u6s:124",
+          "certezza": "alta",
+          "nota": "Accettati un-or-us, unorus e ogni permutazione con o senza trattini (B101:104, 128, 131). +10 karma (B101:122). L'altare chiede solo se il viaggio nelle catacombe è compiuto, non controlla i flag 189-191. Senza quest_flag le barriere bloccano: 'Non siete in una sacra missione!' (scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2380-2388)."
+        }
+      ]
+    },
+    {
+      "id": "otto_santuari",
+      "titolo": "Gli otto santuari",
+      "tipo": "principale",
+      "luogo": "Britannia",
+      "png": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "sintesi": "I gargoyle hanno occupato i santuari delle otto virtù. Usando la runa di una virtù accanto al campo di forza del suo santuario e pronunciandone il mantra, il campo si dissolve; poi si può meditare all'altare ripetendo il mantra.",
+      "passi": [
+        {
+          "id": "santuario_192",
+          "testo": "Avete meditato al Santuario dell'Onestà.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 192,
+            "bit": 0
+          },
+          "fonte": "src/converse/B093_Honesty.u6s:87",
+          "certezza": "alta",
+          "nota": "Mantra AHM (runa 242). +10 karma la prima volta nel ciclo (B093_Honesty.u6s:86); se l'esperienza basta, il meditante sale di livello (max 8) con +3 intelligenza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_193",
+          "testo": "Avete meditato al Santuario della Compassione.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 193,
+            "bit": 0
+          },
+          "fonte": "src/converse/B094_Compassion.u6s:85",
+          "certezza": "alta",
+          "nota": "Mantra MU (runa 243). +10 karma la prima volta nel ciclo (B094_Compassion.u6s:84); se l'esperienza basta, il meditante sale di livello (max 8) con +3 destrezza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_194",
+          "testo": "Avete meditato al Santuario del Valore.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 194,
+            "bit": 0
+          },
+          "fonte": "src/converse/B095_Valor.u6s:85",
+          "certezza": "alta",
+          "nota": "Mantra RA (runa 244). +10 karma la prima volta nel ciclo (B095_Valor.u6s:84); se l'esperienza basta, il meditante sale di livello (max 8) con +3 forza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_195",
+          "testo": "Avete meditato al Santuario della Giustizia.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 195,
+            "bit": 0
+          },
+          "fonte": "src/converse/B096_Justice.u6s:85",
+          "certezza": "alta",
+          "nota": "Mantra BEH (runa 245). +10 karma la prima volta nel ciclo (B096_Justice.u6s:84); se l'esperienza basta, il meditante sale di livello (max 8) con +1 intelligenza, +1 destrezza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_196",
+          "testo": "Avete meditato al Santuario del Sacrificio.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 196,
+            "bit": 0
+          },
+          "fonte": "src/converse/B097_Sacrifice.u6s:87",
+          "certezza": "alta",
+          "nota": "Mantra CAH (runa 246). +10 karma la prima volta nel ciclo (B097_Sacrifice.u6s:86); se l'esperienza basta, il meditante sale di livello (max 8) con +1 forza, +1 destrezza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_197",
+          "testo": "Avete meditato al Santuario dell'Onore.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 197,
+            "bit": 0
+          },
+          "fonte": "src/converse/B098_Honor.u6s:85",
+          "certezza": "alta",
+          "nota": "Mantra SUMM (runa 247). +10 karma la prima volta nel ciclo (B098_Honor.u6s:84); se l'esperienza basta, il meditante sale di livello (max 8) con +1 intelligenza, +1 forza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_198",
+          "testo": "Avete meditato al Santuario della Spiritualità.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 198,
+            "bit": 0
+          },
+          "fonte": "src/converse/B099_Spirituality.u6s:85",
+          "certezza": "alta",
+          "nota": "Mantra OM (runa 248). +10 karma la prima volta nel ciclo (B099_Spirituality.u6s:84); se l'esperienza basta, il meditante sale di livello (max 8) con +1 a intelligenza, forza e destrezza. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "santuario_199",
+          "testo": "Avete meditato al Santuario dell'Umiltà.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 199,
+            "bit": 0
+          },
+          "fonte": "src/converse/B100_Humility.u6s:87",
+          "certezza": "alta",
+          "nota": "Mantra LUM (runa 249). +10 karma la prima volta nel ciclo (B100_Humility.u6s:86); se l'esperienza basta, il meditante sale di livello (max 8) con solo il livello. Attenzione: quando tutti e otto i bit 0 (192-199) sono accesi vengono spenti tutti tranne quello del santuario appena usato: il passo va registrato al momento."
+        },
+        {
+          "id": "pietra_lunare",
+          "testo": "Avete raccolto una pietra lunare dall'altare di un santuario.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 73
+          },
+          "fonte": "mappa/web/dati/oggetti_0.json:1",
+          "certezza": "media",
+          "nota": "Le pietre lunari stanno sugli altari (stesse coordinate degli oggetti 393), la Spiritualità in oggetti_1.json (23,23,1). Le otto pietre si distinguono per il frame, non per la qualità: il cronista può solo contarle."
+        }
+      ]
+    },
+    {
+      "id": "destino_codex",
+      "titolo": "Il destino del Codex",
+      "tipo": "principale",
+      "luogo": "Il Codex",
+      "png": [
+        168,
+        166,
+        35
+      ],
+      "sintesi": "Per salvare entrambi i mondi il Codex va riportato nel Vortice: servono il Cubo del Vortice con dentro le otto pietre lunari, la Lente del Vortice dei gargoyle e una lente di Britannia, poste ai due lati del Codex.",
+      "passi": [
+        {
+          "id": "cubo",
+          "testo": "Avete ritrovato il Cubo del Vortice.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 62
+          },
+          "fonte": "mappa/web/dati/oggetti_4.json:1",
+          "certezza": "alta",
+          "nota": "Cubo a (147,57,4). Il Custode dice che fu rubato da umani fuggiti verso Stonegate attraverso la baia di Lost Hope (src/converse/B067_Caretaker.u6s:53-61)."
+        },
+        {
+          "id": "otto_pietre",
+          "testo": "Avete riunito tutte e otto le pietre lunari.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "almeno 8 oggetti 73 (pietra lunare) nella compagnia, contando anche quelli dentro il Cubo del Vortice (62)"
+          },
+          "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:815-820",
+          "certezza": "media",
+          "nota": "Il motore esige le otto pietre (frame 0-7) dentro il cubo."
+        },
+        {
+          "id": "lente_gargoyle",
+          "testo": "Avete la Lente del Vortice.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 396
+          },
+          "fonte": "src/converse/B071_Lensmaker.u6s:125",
+          "certezza": "alta"
+        },
+        {
+          "id": "lente_britannia",
+          "testo": "Avete la lente concava di Britannia.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 394
+          },
+          "fonte": "mod/converse/A035_Ephemerides.u6s:192",
+          "certezza": "alta",
+          "nota": "Fuori dal gruppo B2: PNG 35 (Ephemerides)."
+        },
+        {
+          "id": "codex",
+          "testo": "Avete raggiunto il Codex.",
+          "condizione": {
+            "tipo": "luogo",
+            "x": 923,
+            "y": 851,
+            "z": 0,
+            "r": 10
+          },
+          "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:808",
+          "certezza": "media",
+          "nota": "Codex a (923,851,0) (oggetti_0.json). Le barriere lo sbarrano a chi non ha quest_flag (scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2380-2388)."
+        },
+        {
+          "id": "finale",
+          "testo": "Il Codex è tornato nel Vortice.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "usare il Cubo (con le 8 pietre) entro 10 caselle dal Codex, con la lente di Britannia (394) a (921,851,0) e la Lente del Vortice (396) a (925,851,0): il Codex scompare e parte il finale"
+          },
+          "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:808-826",
+          "certezza": "bassa",
+          "nota": "Non osservabile dal cronista: il motore mostra il finale e chiude il gioco. Da gestire come evento speciale (es. sparizione del Codex dalla mappa)."
+        }
+      ]
+    },
+    {
+      "id": "scudo_serpente",
+      "titolo": "L'Ordine del Serpente d'Argento",
+      "tipo": "secondaria",
+      "luogo": "Serpent's Hold",
+      "png": [
+        159,
+        152
+      ],
+      "sintesi": "Koranada, maestro dell'Ordine del Serpente d'Argento, accoglie l'Avatar senza le solite prove, ma ogni membro deve farsi il proprio scudo: ci pensa il fabbro Gherick, se gli si portano i materiali.",
+      "passi": [
+        {
+          "id": "ordine",
+          "testo": "Koranada vi ha accolto nell'Ordine del Serpente d'Argento.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 159,
+            "bit": 7
+          },
+          "fonte": "src/converse/B060_Koranada.u6s:151",
+          "certezza": "alta",
+          "nota": "Si chiede dell'ordine (ordi/gild/serp) o di unirsi (unis/segu/entr) e si risponde sì."
+        },
+        {
+          "id": "materiali",
+          "testo": "Avete i materiali per lo scudo: uno scudo curvo, una pepita d'oro e una gemma.",
+          "condizione": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "oggetto",
+                "obj": 10
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 89
+              },
+              {
+                "tipo": "oggetto",
+                "obj": 77
+              }
+            ]
+          },
+          "fonte": "src/converse/B053_Gherick.u6s:112",
+          "certezza": "media",
+          "nota": "È il controllo di Gherick, non un setter: gli oggetti si trovano o si comprano altrove. Gherick chiama lo scudo curvo (10) 'scudo del serpente'."
+        },
+        {
+          "id": "scudo",
+          "testo": "Gherick vi ha forgiato lo scudo magico del Serpente d'Argento.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 152,
+            "bit": 2
+          },
+          "fonte": "src/converse/B053_Gherick.u6s:120",
+          "certezza": "alta",
+          "nota": "NEW scudo magico (16) a B053:116, consuma i tre materiali (113-115). Serve la bottega aperta e il bit 7 di Koranada (B053:46-50); un solo scudo (B053:40-45)."
+        }
+      ]
+    },
+    {
+      "id": "mappa_pirata",
+      "titolo": "Una mappa a pezzi",
+      "tipo": "secondaria",
+      "luogo": "Britannia",
+      "png": [
+        185,
+        156
+      ],
+      "sintesi": "Una vecchia mappa di pirati è stata strappata in più pezzi, finiti in mani diverse: un marinaio affamato perso nei sotterranei e una marinaia in pensione a Serpent's Hold ne custodiscono ciascuno uno.",
+      "passi": [
+        {
+          "id": "pezzo_ybarra",
+          "testo": "Ybarra vi ha ceduto il suo pezzo di mappa in cambio di cibo.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 404
+          },
+          "fonte": "src/converse/B086_Ybarra.u6s:128",
+          "certezza": "alta",
+          "nota": "Chiedere della mappa (mapp/pezz) e dire sì; due 'no' e Ybarra attacca (B086:132-145). Ogni cibo condiviso vale +1 karma (B086:112). Ybarra è a (81,30,4)."
+        },
+        {
+          "id": "pezzo_morchella",
+          "testo": "Morchella vi ha dato il suo pezzo di mappa in cambio dello scudo magico.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 156,
+            "bit": 7
+          },
+          "fonte": "src/converse/B057_Morchella.u6s:91",
+          "certezza": "alta",
+          "nota": "GIVE del pezzo 405 a B057:92, prende lo scudo magico 16 (B057:90): costa lo scudo fatto da Gherick (quest 'scudo_serpente'). Rifiutare la fa andare via offesa (B057:85-88)."
+        }
+      ]
+    },
+    {
+      "id": "becchini",
+      "titolo": "L'imbalsamatore e il becchino",
+      "tipo": "secondaria",
+      "luogo": "Empath Abbey",
+      "png": [
+        146,
+        178
+      ],
+      "sintesi": "Glen, l'imbalsamatore, e Mole, il suo becchino, non si rivolgono più la parola e usano l'Avatar come messaggero. Al centro della lite c'è una pala.",
+      "passi": [
+        {
+          "id": "inizio",
+          "testo": "Glen e Mole vi hanno affidato il primo messaggio.",
+          "condizione": {
+            "tipo": "una",
+            "di": [
+              {
+                "tipo": "flag",
+                "npc": 146,
+                "bit": 2
+              },
+              {
+                "tipo": "flag",
+                "npc": 178,
+                "bit": 2
+              }
+            ]
+          },
+          "fonte": "src/converse/B079_Mole.u6s:101",
+          "certezza": "alta",
+          "nota": "Glen chiede di sollecitare Mole (B047_Glen.u6s:75, PNG 146 fuori dal gruppo); Mole chiede di dire a Glen che gli serve una pala (B079:101) o risponde al messaggio di Glen (B079:37)."
+        },
+        {
+          "id": "glen_1",
+          "testo": "Glen: 'Usi la pala che gli diedi quando lo assunsi!'",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 146,
+            "bit": 3
+          },
+          "fonte": "src/converse/B047_Glen.u6s:29",
+          "certezza": "alta",
+          "nota": "PNG 146, gruppo B1: da verificare."
+        },
+        {
+          "id": "mole_1",
+          "testo": "Mole: 'Quella pala si è rotta al terzo giorno.'",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 3
+          },
+          "fonte": "src/converse/B079_Mole.u6s:32",
+          "certezza": "alta"
+        },
+        {
+          "id": "glen_2",
+          "testo": "Glen: 'Poteva comprarsene un'altra.'",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 146,
+            "bit": 4
+          },
+          "fonte": "src/converse/B047_Glen.u6s:24",
+          "certezza": "alta",
+          "nota": "PNG 146, gruppo B1."
+        },
+        {
+          "id": "mole_2",
+          "testo": "Mole: 'E con quali soldi?'",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 4
+          },
+          "fonte": "src/converse/B079_Mole.u6s:27",
+          "certezza": "alta"
+        },
+        {
+          "id": "glen_3",
+          "testo": "Glen accusa Mole di aver scialacquato l'indennità per l'attrezzatura.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 146,
+            "bit": 5
+          },
+          "fonte": "src/converse/B047_Glen.u6s:19",
+          "certezza": "alta",
+          "nota": "PNG 146, gruppo B1."
+        },
+        {
+          "id": "mole_3",
+          "testo": "Mole: 'Il vecchio taccagno non mi ha mai pagato!'",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 5
+          },
+          "fonte": "src/converse/B079_Mole.u6s:22",
+          "certezza": "alta"
+        },
+        {
+          "id": "glen_4",
+          "testo": "Glen ammette di essersi scordato di pagare Mole e vi ricompensa.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 146,
+            "bit": 6
+          },
+          "fonte": "src/converse/B047_Glen.u6s:13",
+          "certezza": "alta",
+          "nota": "PNG 146, gruppo B1: Glen offre gli oggetti di un mago morto (B047:14)."
+        },
+        {
+          "id": "mole_4",
+          "testo": "Mole ci crederà quando avrà le monete in mano.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 6
+          },
+          "fonte": "src/converse/B079_Mole.u6s:17",
+          "certezza": "alta"
+        },
+        {
+          "id": "pala",
+          "testo": "Avete regalato una pala a Mole.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 178,
+            "bit": 7
+          },
+          "fonte": "src/converse/B079_Mole.u6s:130",
+          "certezza": "alta",
+          "nota": "Scorciatoia: dare una pala (104) a Mole (dare/pala) accende tutti i bit 2-7 di Mole e 2-6 di Glen (B079:125-135), chiudendo la catena. Mole allora non scava più a mani nude (B079:4-6) e insinua che non tutti i corpi di Glen finiscono dove dovrebbero."
+        }
+      ]
+    },
+    {
+      "id": "commercio_xorinia",
+      "titolo": "Scambi con un altro piano",
+      "tipo": "secondaria",
+      "luogo": "Britannia",
+      "png": [
+        201
+      ],
+      "sintesi": "I fuochi fatui sono proiezioni di Xorinia, che commercia informazioni tra i piani dell'esistenza. Una fonte d'informazione abbastanza densa si può scambiare con qualcosa di valore.",
+      "passi": [
+        {
+          "id": "pagamento",
+          "testo": "Il fuoco fatuo vi ha spiegato come pagare Xorinia.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 201,
+            "bit": 7
+          },
+          "fonte": "src/converse/B102_Wisp.u6s:51",
+          "certezza": "alta",
+          "nota": "Parole paga/inte (paym/inte). Flag scritti esplicitamente sul PNG 201 (d3:201), condivisi da tutti i fuochi fatui."
+        },
+        {
+          "id": "libro",
+          "testo": "Avete con voi Il libro perduto dei mantra.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 151,
+            "qual": 77
+          },
+          "fonte": "src/converse/B102_Wisp.u6s:8",
+          "certezza": "media",
+          "nota": "Libro (151) di qualità 77 = testo 'libro 076' di libri.po (qualità-1). È il controllo del fuoco fatuo, non un setter: il libro si trova nel mondo."
+        },
+        {
+          "id": "scambio",
+          "testo": "Avete venduto il libro ai Rklbwm, tramite Xorinia.",
+          "condizione": {
+            "tipo": "flag",
+            "npc": 201,
+            "bit": 6
+          },
+          "fonte": "src/converse/B102_Wisp.u6s:82",
+          "certezza": "alta",
+          "nota": "Poi si sceglie: 'sì' = un'informazione (inutile) sulla conversione della materia; 'no' = pepite d'oro (89) fino a 255 per ogni membro, finché possono portarle (B102:93-120). Il libro NON viene tolto (nessun DELETE)."
+        }
+      ]
+    },
+    {
+      "id": "uovo_drago",
+      "titolo": "L'ingrediente mancante",
+      "tipo": "secondaria",
+      "luogo": "Serpent's Hold",
+      "png": [
+        153
+      ],
+      "sintesi": "Il cuoco Shubin vuole preparare la pasticceria di Magincia che gli ha insegnato Sandy, ma gli manca un ingrediente introvabile: un uovo di drago.",
+      "passi": [
+        {
+          "id": "uovo",
+          "testo": "Avete un uovo di drago.",
+          "condizione": {
+            "tipo": "oggetto",
+            "obj": 417
+          },
+          "fonte": "src/converse/B054_Shubin.u6s:91",
+          "certezza": "media",
+          "nota": "Controllo di Shubin, non un setter. Dieci uova (417) a z=4 fra (41,41) e (46,46) (oggetti_4.json)."
+        },
+        {
+          "id": "consegna",
+          "testo": "Avete portato un uovo di drago a Shubin.",
+          "condizione": {
+            "tipo": "altro",
+            "descrizione": "un uovo 417 lascia la compagnia parlando con Shubin (PNG 153) e il karma sale di 5"
+          },
+          "fonte": "src/converse/B054_Shubin.u6s:94",
+          "certezza": "bassa",
+          "nota": "DELETE a B054:94, ADDKARMA 5 a B054:95; nessun flag. Ripetibile: ogni uovo vale +5 karma."
+        }
+      ]
+    }
+  ],
+  "incontri": [
+    {
+      "npc": 151,
+      "nome": "Eckhart",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "vi ha regalato l'uva da tavola (grappolo 95, B052:83-84)"
+      },
+      "fonte": "src/converse/B052_Eckhart.u6s:23",
+      "nota": "L'uva la dà solo mentre lavora nella vigna (WORKTYPE 144) e se la compagnia non ne ha già."
+    },
+    {
+      "npc": 152,
+      "nome": "Gherick",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "ha forgiato lo scudo magico del Serpente (B053:120)"
+      },
+      "fonte": "src/converse/B053_Gherick.u6s:14"
+    },
+    {
+      "npc": 153,
+      "nome": "Shubin",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "vi ha dato un vassoio di panini (130, B054:111-112)"
+      },
+      "fonte": "src/converse/B054_Shubin.u6s:22"
+    },
+    {
+      "npc": 154,
+      "nome": "Amanda",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "mod/converse/B055_Amanda.u6s:25",
+      "nota": "Nessun altro bit. Mod F3: idromele/birra/vino ora vendono l'oggetto giusto."
+    },
+    {
+      "npc": 155,
+      "nome": "Caradon",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B056_Caradon.u6s:25"
+    },
+    {
+      "npc": 156,
+      "nome": "Morchella",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "ha scambiato lo scudo magico con il pezzo di mappa 405 (B057:90-92)"
+      },
+      "fonte": "src/converse/B057_Morchella.u6s:14"
+    },
+    {
+      "npc": 157,
+      "nome": "de Hugh",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B058_de_Hugh.u6s:7",
+      "nota": "Bit 0 acceso già al primo saluto."
+    },
+    {
+      "npc": 158,
+      "nome": "Loubet",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "vi ha dato la lezione di scherma (+1 destrezza all'Avatar, B059:39-40)"
+      },
+      "fonte": "src/converse/B059_Loubet.u6s:103",
+      "nota": "La lezione solo nella sua sala di scherma (WORKTYPE 144)."
+    },
+    {
+      "npc": 159,
+      "nome": "Koranada",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "7": "vi ha accolto nell'Ordine del Serpente d'Argento (B060:151)"
+      },
+      "fonte": "src/converse/B060_Koranada.u6s:22"
+    },
+    {
+      "npc": 160,
+      "nome": "Simon",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B061_Simon.u6s:11",
+      "nota": "Anche B061:20."
+    },
+    {
+      "npc": 161,
+      "nome": "Tessa",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B062_Tessa.u6s:13"
+    },
+    {
+      "npc": 162,
+      "nome": "Seggallion",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B063_Seggallion.u6s:19",
+      "nota": "Entra in compagnia (JOIN B063:100), esce con LEAVE (B063:127)."
+    },
+    {
+      "npc": 163,
+      "nome": "Finn",
+      "bit_conosciuto": null,
+      "altri_bit": {
+        "7": "ha sostenuto di essere Lord British (B064:17, 38, 55, 86); spento all'inizio di ogni dialogo (B064:5)"
+      },
+      "fonte": "src/converse/B064_Finn.u6s:17",
+      "nota": "Finn non accende mai il bit 0: 'bit_conosciuto' nullo."
+    },
+    {
+      "npc": 164,
+      "nome": "Beh Lem",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B065_Beh_Lem.u6s:189",
+      "nota": "Bit 0 al congedo, solo nel ramo con la lingua gargoyle. Entra in compagnia (B065:293, 339)."
+    },
+    {
+      "npc": 165,
+      "nome": "Bolesh",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B066_Bolesh.u6s:35",
+      "nota": "Solo con lingua gargoyle e Amuleto."
+    },
+    {
+      "npc": 166,
+      "nome": "Custode",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B067_Caretaker.u6s:16",
+      "nota": "Solo con lingua gargoyle."
+    },
+    {
+      "npc": 167,
+      "nome": "Draxinusom",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B068_Draxinusom.u6s:30",
+      "nota": "L'Amuleto (76) è un oggetto, non un flag (B068:113)."
+    },
+    {
+      "npc": 168,
+      "nome": "Naxatilor",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "vi ha mandato alla Sala della Conoscenza (B069:108); spento quando portate la Lente e dite di aver letto il Libro del Rituale (B069:193)"
+      },
+      "fonte": "mod/converse/B069_Naxatilor.u6s:46",
+      "nota": "Il bit 0 si accende SOLO se, al saluto, il karma è almeno 80 (B069:31-46); con karma più basso resta spento e il saluto da primo incontro si ripete a ogni visita."
+    },
+    {
+      "npc": 169,
+      "nome": "Valkadesh",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B070_Valkadesh.u6s:146",
+      "nota": "Bit 0 solo al primo congedo, con la lingua gargoyle."
+    },
+    {
+      "npc": 170,
+      "nome": "Fabbricante di lenti",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "vi ha chiesto i frammenti della lente (B071:61); spento dopo la riparazione (B071:126)"
+      },
+      "fonte": "src/converse/B071_Lensmaker.u6s:31",
+      "nota": "Senza lingua o Amuleto sviene (WORKTYPE 145, B071:11, 18)."
+    },
+    {
+      "npc": 171,
+      "nome": "Incantatore di serpenti",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B072_Snake_Charmer.u6s:23",
+      "nota": "Senza lingua o Amuleto fugge (WORKTYPE 154)."
+    },
+    {
+      "npc": 172,
+      "nome": "Artigiano",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B073_Goodscrafter.u6s:30"
+    },
+    {
+      "npc": 173,
+      "nome": "Guaritore",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "ha trovato la pozione giusta dopo due tentativi sbagliati (B074:218)"
+      },
+      "fonte": "src/converse/B074_Healer.u6s:43",
+      "nota": "Bit 0 anche al congedo (B074:62)."
+    },
+    {
+      "npc": 174,
+      "nome": "Armaiolo",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "vi ha regalato un boomerang (49, B075:196-197)",
+        "3": "vi ha regalato lo zu ylem (91, B075:240-241)"
+      },
+      "fonte": "src/converse/B075_Weaponsmith.u6s:28",
+      "nota": "Senza lingua o Amuleto attacca (WORKTYPE 153)."
+    },
+    {
+      "npc": 175,
+      "nome": "Cuoco",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B076_Foodmaker.u6s:152",
+      "nota": "Bit 0 al primo congedo, con l'offerta di braciole equine (135, B076:161); anche B076:140."
+    },
+    {
+      "npc": 176,
+      "nome": "Agricoltore Nash",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B077_Farmer_Nash.u6s:28"
+    },
+    {
+      "npc": 177,
+      "nome": "Agricoltore Krill",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B078_Farmer_Krill.u6s:28"
+    },
+    {
+      "npc": 178,
+      "nome": "Mole",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "primo messaggio con Glen (B079:37, 101)",
+        "3": "risposta 'la pala si è rotta' (B079:32)",
+        "4": "risposta 'con quali soldi?' (B079:27)",
+        "5": "risposta 'non mi ha mai pagato' (B079:22)",
+        "6": "risposta 'ci crederò quando...' (B079:17)",
+        "7": "ha ricevuto una pala nuova (B079:130)"
+      },
+      "fonte": "src/converse/B079_Mole.u6s:47",
+      "nota": "Con la pala accende anche i bit 2-6 di Glen (PNG 146, B079:131-135). Con un cadavere (339) in compagnia rimanda a Glen (B079:10-14)."
+    },
+    {
+      "npc": 179,
+      "nome": "Sionnach",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "4": "ha riconosciuto Iolo, che lo aveva conosciuto da ragazzo (B080:37)"
+      },
+      "fonte": "src/converse/B080_Sionnach.u6s:45",
+      "nota": "Non parla se Sylaina (147) non è nei paraggi (B080:7-18)."
+    },
+    {
+      "npc": 180,
+      "nome": "Mandrake",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B081_Mandrake.u6s:14"
+    },
+    {
+      "npc": 181,
+      "nome": "Sinjen",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B082_Sinjen.u6s:11"
+    },
+    {
+      "npc": 182,
+      "nome": "Phoenix",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B083_Phoenix.u6s:12"
+    },
+    {
+      "npc": 183,
+      "nome": "Capitano John",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B084_Captain_John.u6s:137",
+      "nota": "Bit 0 solo al primo congedo."
+    },
+    {
+      "npc": 184,
+      "nome": "Daros",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B085_Daros.u6s:7"
+    },
+    {
+      "npc": 185,
+      "nome": "Ybarra",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B086_Ybarra.u6s:21"
+    },
+    {
+      "npc": 186,
+      "nome": "Sentri",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B087_Sentri.u6s:18",
+      "nota": "Entra in compagnia (JOIN B087:60)."
+    },
+    {
+      "npc": 187,
+      "nome": "Linda",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B088_Linda.u6s:11"
+    },
+    {
+      "npc": 189,
+      "nome": "Statua di Mondain",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B090_Mondain.u6s:114",
+      "nota": "Catacombe del Controllo; acceso a fine del primo dialogo."
+    },
+    {
+      "npc": 190,
+      "nome": "Statua di Minax",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B091_Minax.u6s:113",
+      "nota": "Catacombe della Passione."
+    },
+    {
+      "npc": 191,
+      "nome": "Statua di Exodus",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B092_Exodus.u6s:111",
+      "nota": "Catacombe della Diligenza."
+    },
+    {
+      "npc": 192,
+      "nome": "Altare dell'Onestà",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B093_Honesty.u6s:87",
+      "nota": "Bit 0 = meditazione riuscita (mantra AHM) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 193,
+      "nome": "Altare della Compassione",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B094_Compassion.u6s:85",
+      "nota": "Bit 0 = meditazione riuscita (mantra MU) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 194,
+      "nome": "Altare del Valore",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B095_Valor.u6s:85",
+      "nota": "Bit 0 = meditazione riuscita (mantra RA) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 195,
+      "nome": "Altare della Giustizia",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B096_Justice.u6s:85",
+      "nota": "Bit 0 = meditazione riuscita (mantra BEH) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 196,
+      "nome": "Altare del Sacrificio",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B097_Sacrifice.u6s:87",
+      "nota": "Bit 0 = meditazione riuscita (mantra CAH) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 197,
+      "nome": "Altare dell'Onore",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B098_Honor.u6s:85",
+      "nota": "Bit 0 = meditazione riuscita (mantra SUMM) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 198,
+      "nome": "Altare della Spiritualità",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B099_Spirituality.u6s:85",
+      "nota": "Bit 0 = meditazione riuscita (mantra OM) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 199,
+      "nome": "Altare dell'Umiltà",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B100_Humility.u6s:87",
+      "nota": "Bit 0 = meditazione riuscita (mantra LUM) nel ciclo in corso; azzerato quando tutti e otto sono accesi."
+    },
+    {
+      "npc": 200,
+      "nome": "Altare della Singolarità",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "2": "vi ha mandato nelle catacombe dei tre principi (B101:156)"
+      },
+      "fonte": "src/converse/B101_Singularity.u6s:6",
+      "nota": "Bit 0 acceso a ogni dialogo. La sacra missione è quest_flag (B101:124), non un bit."
+    },
+    {
+      "npc": 201,
+      "nome": "Fuoco fatuo",
+      "bit_conosciuto": 0,
+      "altri_bit": {
+        "3": "vi ha regalato il campione: pergamena di Armageddon (58, qualità 112; B102:56-58)",
+        "6": "avete venduto Il libro perduto dei mantra (B102:82)",
+        "7": "vi ha spiegato come pagare Xorinia (B102:51)"
+      },
+      "fonte": "src/converse/B102_Wisp.u6s:12",
+      "nota": "Flag scritti esplicitamente su PNG 201 (d3:201), comuni a tutti i fuochi fatui."
+    },
+    {
+      "npc": 202,
+      "nome": "Guardia",
+      "bit_conosciuto": 0,
+      "altri_bit": {},
+      "fonte": "src/converse/B103_Guard.u6s:15",
+      "nota": "Usa d3:235: il bit va sull'attore temporaneo della guardia, non sul 202. Poco affidabile."
+    }
+  ],
+  "traguardi": [
+    {
+      "id": "uva_senza_semi",
+      "titolo": "Uva senza semi",
+      "descrizione": "Eckhart, vignaiolo di Empath Abbey, vi ha regalato un grappolo della sua uva da tavola.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 151,
+        "bit": 7
+      },
+      "fonte": "src/converse/B052_Eckhart.u6s:83",
+      "certezza": "alta"
+    },
+    {
+      "id": "panini_caldi",
+      "titolo": "Ancora caldi di forno",
+      "descrizione": "Shubin, preoccupato per la vostra magrezza, vi ha regalato un vassoio di panini.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 153,
+        "bit": 7
+      },
+      "fonte": "src/converse/B054_Shubin.u6s:112",
+      "certezza": "alta"
+    },
+    {
+      "id": "ordine_serpente",
+      "titolo": "Fratello del Serpente",
+      "descrizione": "Siete entrati nell'Ordine del Serpente d'Argento.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 159,
+        "bit": 7
+      },
+      "fonte": "src/converse/B060_Koranada.u6s:151",
+      "certezza": "alta"
+    },
+    {
+      "id": "scudo_serpente",
+      "titolo": "Uno scudo che brilla",
+      "descrizione": "Gherick vi ha forgiato lo scudo magico del Serpente d'Argento.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 152,
+        "bit": 2
+      },
+      "fonte": "src/converse/B053_Gherick.u6s:120",
+      "certezza": "alta"
+    },
+    {
+      "id": "ambidestro",
+      "titolo": "Ambidestro",
+      "descrizione": "Monsieur Loubet vi ha impartito una lezione di scherma: +1 destrezza.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 158,
+        "bit": 7
+      },
+      "fonte": "src/converse/B059_Loubet.u6s:40",
+      "certezza": "alta"
+    },
+    {
+      "id": "finto_re",
+      "titolo": "Sua Maestà in incognito",
+      "descrizione": "Un mendicante di Britain vi ha confidato di essere Lord British travestito.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 163,
+        "bit": 7
+      },
+      "fonte": "src/converse/B064_Finn.u6s:17",
+      "certezza": "media"
+    },
+    {
+      "id": "anatroccolo",
+      "titolo": "Anatroccolo",
+      "descrizione": "Daros, il burlone delle fogne, vi ha infilato qualcosa nello zaino con una pacca sulla spalla.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 169
+      },
+      "fonte": "src/converse/B085_Daros.u6s:57",
+      "certezza": "alta"
+    },
+    {
+      "id": "terza_pozione",
+      "titolo": "Alla terza va meglio",
+      "descrizione": "Avete bevuto le pozioni del Guaritore gargoyle finché non ha azzeccato la ricetta.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 173,
+        "bit": 2
+      },
+      "fonte": "src/converse/B074_Healer.u6s:218",
+      "certezza": "alta"
+    },
+    {
+      "id": "boomerang",
+      "titolo": "L'opera del maestro",
+      "descrizione": "L'Armaiolo gargoyle vi ha regalato uno degli ultimi boomerang del suo maestro.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 174,
+        "bit": 2
+      },
+      "fonte": "src/converse/B075_Weaponsmith.u6s:197",
+      "certezza": "alta"
+    },
+    {
+      "id": "zu_ylem",
+      "titolo": "Polvere che addormenta",
+      "descrizione": "L'Armaiolo gargoyle vi ha regalato un sacchetto di zu ylem.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 174,
+        "bit": 3
+      },
+      "fonte": "src/converse/B075_Weaponsmith.u6s:241",
+      "certezza": "alta"
+    },
+    {
+      "id": "carne_misteriosa",
+      "titolo": "Carne misteriosa",
+      "descrizione": "Il Cuoco gargoyle vi ha congedato offrendovi la sua famosa carne per il viaggio.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 175,
+        "bit": 0
+      },
+      "fonte": "src/converse/B076_Foodmaker.u6s:152",
+      "certezza": "media"
+    },
+    {
+      "id": "vecchie_conoscenze",
+      "titolo": "Vecchie conoscenze",
+      "descrizione": "Iolo ha ritrovato Sionnach, il tamburino che conobbe da ragazzo.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 179,
+        "bit": 4
+      },
+      "fonte": "src/converse/B080_Sionnach.u6s:37",
+      "certezza": "alta"
+    },
+    {
+      "id": "pala_nuova",
+      "titolo": "Una pala come si deve",
+      "descrizione": "Avete regalato una pala nuova a Mole il becchino.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 178,
+        "bit": 7
+      },
+      "fonte": "src/converse/B079_Mole.u6s:130",
+      "certezza": "alta"
+    },
+    {
+      "id": "campione_gratuito",
+      "titolo": "Il campione gratuito",
+      "descrizione": "Un fuoco fatuo vi ha regalato un 'campione di informazione': un incantesimo che pone fine a ogni vita.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 201,
+        "bit": 3
+      },
+      "fonte": "src/converse/B102_Wisp.u6s:58",
+      "certezza": "alta"
+    },
+    {
+      "id": "affari_xorinia",
+      "titolo": "Affari interplanari",
+      "descrizione": "Avete venduto un libro ai Rklbwm con la mediazione di Xorinia.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 201,
+        "bit": 6
+      },
+      "fonte": "src/converse/B102_Wisp.u6s:82",
+      "certezza": "alta"
+    },
+    {
+      "id": "mantra_perduti",
+      "titolo": "Mantra perduti",
+      "descrizione": "Avete trovato Il libro perduto dei mantra, dove tra i mantra veri spuntano Spam, Meow e Zowie.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 151,
+        "qual": 77
+      },
+      "fonte": "src/converse/B102_Wisp.u6s:8",
+      "certezza": "media"
+    },
+    {
+      "id": "resa_onorevole",
+      "titolo": "Resa onorevole",
+      "descrizione": "Vi siete arresi a Draxinusom e portate l'Amuleto della Sottomissione.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 76
+      },
+      "fonte": "src/converse/B068_Draxinusom.u6s:113",
+      "certezza": "alta"
+    },
+    {
+      "id": "lingua_gargoyle",
+      "titolo": "Parlare gargoyle",
+      "descrizione": "Avete imparato la lingua dei gargoyle.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "byte gargoyle (OBJLIST 0x1c5f) = 1"
+      },
+      "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2968",
+      "certezza": "alta"
+    },
+    {
+      "id": "piccolo_amico",
+      "titolo": "Un piccolo amico",
+      "descrizione": "Beh Lem, figlio dello studioso Valkadesh, viaggia con voi.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 164
+      },
+      "fonte": "src/converse/B065_Beh_Lem.u6s:293",
+      "certezza": "alta"
+    },
+    {
+      "id": "cavaliere_ashtalarea",
+      "titolo": "Da un altro mondo",
+      "descrizione": "Seggallion, cavaliere di Ashtalarea caduto in Britannia attraverso una fiamma blu, si è unito a voi.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 162
+      },
+      "fonte": "src/converse/B063_Seggallion.u6s:100",
+      "certezza": "alta"
+    },
+    {
+      "id": "attesa_sentri",
+      "titolo": "Finalmente in viaggio",
+      "descrizione": "Sentri, che vi aspettava a Serpent's Hold, si è unito alla compagnia.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "compagnia",
+        "npc": 186
+      },
+      "fonte": "src/converse/B087_Sentri.u6s:60",
+      "certezza": "alta"
+    },
+    {
+      "id": "aura_onore",
+      "titolo": "Un'aura d'onore",
+      "descrizione": "Il veggente Naxatilor ha letto nella vostra aura un essere d'onore.",
+      "segreto": true,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 168,
+        "bit": 0
+      },
+      "fonte": "mod/converse/B069_Naxatilor.u6s:46",
+      "certezza": "alta"
+    },
+    {
+      "id": "prima_meditazione",
+      "titolo": "Prima meditazione",
+      "descrizione": "Avete meditato con il mantra giusto all'altare di un santuario.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "una",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 192,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 193,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 194,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 195,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 196,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 197,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 198,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 199,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/B093_Honesty.u6s:87",
+      "certezza": "alta"
+    },
+    {
+      "id": "pellegrino",
+      "titolo": "Pellegrino delle otto virtù",
+      "descrizione": "Avete meditato a tutti e otto i santuari delle virtù.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "ciascuno dei flag 192-199 bit 0 visto acceso almeno una volta (non sono mai accesi tutti insieme: all'ottavo si azzerano)"
+      },
+      "fonte": "src/converse/B093_Honesty.u6s:89",
+      "certezza": "alta"
+    },
+    {
+      "id": "esempio_per_tutti",
+      "titolo": "Un esempio per tutti",
+      "descrizione": "Il vostro karma è tanto alto che gli altari vi additano come esempio.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "karma_min",
+        "valore": 80
+      },
+      "fonte": "src/converse/B093_Honesty.u6s:14",
+      "certezza": "alta"
+    },
+    {
+      "id": "ottavo_livello",
+      "titolo": "Ottavo livello",
+      "descrizione": "Un membro della compagnia ha raggiunto l'ottavo livello, il massimo che i santuari concedono.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "livello di un membro della compagnia >= 8"
+      },
+      "fonte": "src/converse/B093_Honesty.u6s:104",
+      "certezza": "media"
+    },
+    {
+      "id": "sopra_le_montagne",
+      "titolo": "Sopra le montagne",
+      "descrizione": "Avete raggiunto il Tempio della Singolarità, inaccessibile a piedi.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 200,
+        "bit": 0
+      },
+      "fonte": "src/converse/B101_Singularity.u6s:6",
+      "certezza": "alta"
+    },
+    {
+      "id": "vecchi_nemici",
+      "titolo": "Vecchi nemici",
+      "descrizione": "Avete ascoltato le statue di Mondain, Minax ed Exodus nelle catacombe.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 189,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 190,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 191,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/B090_Mondain.u6s:114",
+      "certezza": "alta"
+    },
+    {
+      "id": "in_sacra_missione",
+      "titolo": "In sacra missione",
+      "descrizione": "L'Altare della Singolarità vi ha affidato la sacra missione.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "altro",
+        "descrizione": "quest_flag (OBJLIST 0x1bf1) = 1"
+      },
+      "fonte": "src/converse/B101_Singularity.u6s:124",
+      "certezza": "alta"
+    },
+    {
+      "id": "senza_nome",
+      "titolo": "I senza nome",
+      "descrizione": "Avete parlato con tutti i gargoyle che non hanno ancora un nome: fabbricante di lenti, incantatore di serpenti, artigiano, guaritore, armaiolo e cuoco.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 170,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 171,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 172,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 173,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 174,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 175,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/B071_Lensmaker.u6s:31",
+      "certezza": "alta"
+    },
+    {
+      "id": "due_contadini",
+      "titolo": "Due modi di coltivare",
+      "descrizione": "Avete conosciuto entrambi i capi contadini gargoyle, Nash e Krill.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "tutte",
+        "di": [
+          {
+            "tipo": "flag",
+            "npc": 176,
+            "bit": 0
+          },
+          {
+            "tipo": "flag",
+            "npc": 177,
+            "bit": 0
+          }
+        ]
+      },
+      "fonte": "src/converse/B077_Farmer_Nash.u6s:28",
+      "certezza": "alta"
+    },
+    {
+      "id": "scudo_per_mappa",
+      "titolo": "Uno scudo per una mappa",
+      "descrizione": "Morchella si è presa il vostro scudo magico in cambio di un pezzo di mappa.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "flag",
+        "npc": 156,
+        "bit": 7
+      },
+      "fonte": "src/converse/B057_Morchella.u6s:91",
+      "certezza": "alta"
+    },
+    {
+      "id": "mappa_immangiabile",
+      "titolo": "Non si può mangiare",
+      "descrizione": "Ybarra vi ha ceduto il pezzo di mappa che non era riuscito a mangiare.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 404
+      },
+      "fonte": "src/converse/B086_Ybarra.u6s:128",
+      "certezza": "alta"
+    },
+    {
+      "id": "lente_restaurata",
+      "titolo": "Mani d'artista",
+      "descrizione": "Il vecchio Fabbricante di lenti ha rifatto la Lente del Vortice.",
+      "segreto": false,
+      "condizione": {
+        "tipo": "oggetto",
+        "obj": 396
+      },
+      "fonte": "src/converse/B071_Lensmaker.u6s:125",
+      "certezza": "alta"
+    }
+  ],
+  "dubbi": [
+    "Santuari 192-199: il bit 0 è la meditazione riuscita, ma quando si accende l'ottavo vengono spenti tutti tranne quello appena usato (B093:89-98 e uguali negli altri). Non è monotono: il cronista deve registrare l'evento quando lo vede; su un salvataggio preso a metà ciclo non si ricostruisce la storia. Stesso problema per Naxatilor bit 2 (acceso e poi spento, B069:108/193), Fabbricante di lenti bit 2 (B071:61/126) e Finn bit 7 (spento all'inizio di ogni dialogo, B064:5).",
+    "Naxatilor (168) accende il bit 0 solo se al saluto il karma è >= 80 (B069:31-46), altrimenti ripete il saluto da primo incontro: sembra un difetto dell'originale; qui è usato come traguardo segreto 'aura d'onore'. Finn (163) non accende mai il bit 0.",
+    "Condizioni che richiederebbero nuovi tipi: 'quest_flag' (0x1bf1), 'gargoyle' (0x1c5f), 'livello' di un membro, conteggio di oggetti (8 pietre lunari, anche dentro il Cubo). Ora sono 'altro'.",
+    "Fuoco fatuo: i flag stanno sul PNG 201 scritto in chiaro (d3:201), mentre il fuoco fatuo con cui si parla è un attore temporaneo (>200) mappato sullo script 201 (converse.cpp:151-158). Verificare che lo slot 201 non venga riusato/azzerato. La Guardia (202) invece usa d3:235: il suo bit 0 finisce sull'attore temporaneo, quindi non è utilizzabile.",
+    "Fuoco fatuo: lo scambio del Libro perduto dei mantra non toglie il libro (nessun DELETE, B102:82-121) e la pergamena di Armageddon si può ottenere di nuovo a ogni richiesta (B102:53-60). Il 'no' finale riempie di pepite d'oro tutta la compagnia: probabile fonte di ricchezza facile.",
+    "Libri: la qualità 77 del Libro perduto dei mantra corrisponde a 'libro 076' in traduzione/libri.po (il motore usa qualità-1, u6_usecode.cpp:2415). In mappa/web/dati/libri.json la chiave '77' è invece '<UN DONO CERCATE>': controllare quale convenzione usa libri.json. Il libro non compare negli oggetti_*.json esportati.",
+    "Shubin: la consegna dell'uovo di drago non accende nessun flag ed è ripetibile (+5 karma per uovo, 10 uova a z=4): non è rilevabile se non come variazione di karma + sparizione dell'uovo.",
+    "L'Altare della Singolarità non controlla le statue 189-191: basta rispondere sì e dire il mantra. Le statue sono quindi facoltative nel codice; i mantra UN/OR/US detti alle statue non lasciano traccia.",
+    "Mole/Glen: la pala data a Mole accende i bit 2-6 di Glen (B079:131-135), quindi il discorso della ricompensa di Glen (B047:10-15, bit 6) non si sentirà più. Da coordinare con chi ha B047 (PNG 146).",
+    "Morchella prende lo scudo magico fatto da Gherick, che ne fa uno solo (B053:40-45): il pezzo di mappa costa lo scudo e la frase d'onore di Koranada (B060:44-47 richiede bit 7 e scudo in compagnia).",
+    "Quest che continuano fuori dal gruppo B2: lente di Britannia concava da Ephemerides (PNG 35, A035:192); tavola d'argento del Capitano John per Mariah al Lycaeum (PNG 33); altri pezzi della mappa del pirata (oggetti 400-403, 406-408); Glen (146, B047); cintura della gilda dei ladri citata da Phoenix (182) e gestita da Budo (PNG 115, B016); Culham (PNG 49) canta il mantra del Valore (B061:29-41); Dr. Cat (110) citato da Mandrake (B081:105-109); Conor (94) maestro di Koranada. Unire la quest 'mappa_pirata' con quella degli altri gruppi.",
+    "Farmer Nash (B077:25-27) chiede il nome ma stampa $0 senza assegnarlo (Krill ha ASSIGN 35 SVAR, B078:24-25): probabile difetto dell'originale, stampa una stringa vecchia.",
+    "Sinjen (B082:13-16): la risposta a 'warr' non ha JUMP e cade nel blocco successivo; verificare il comportamento del motore (solo testo, nessun effetto sullo stato).",
+    "Ybarra L007: la tabella dei cibi contiene la sequenza '\\xd2\\xff' (B086:159) e finisce con 'JUNK 0': il disassemblatore potrebbe aver letto male un valore; innocuo per il catalogo.",
+    "Rune e santuari: dissolvere il campo di forza con runa+mantra (u6_usecode.cpp:713-756) non lascia traccia nello stato visibile; i passi usano la meditazione all'altare. I mantra del motore: AHM, MU, RA, BEH, CAH, SUMM, OM, LUM (u6_usecode.cpp:714), identici a quelli degli altari. Il riferimento al codice è ScummVM: si presume che l'eseguibile originale si comporti allo stesso modo.",
+    "Passi con luogo (uscita di Hythloth, Sala della Conoscenza, Codex): raggio scelto a occhio (10-20 caselle); da tarare sulla mappa.",
+    "Cuoco (175): il bit 0 si accende al primo congedo anche se si rifiuta la carne o nessuno può portarla; il traguardo 'carne misteriosa' è quindi 'congedato dal cuoco', certezza media."
+  ]
+}

@@ -1,0 +1,3120 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-U6-Source: lotto 13: B060_Koranada B061_Simon B062_Tessa B063_Seggallion B064_Finn B065_Beh_Lem B066_Bolesh B067_Caretaker B068_Draxinusom B069_Naxatilor B070_Valkadesh\n"
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B060_Koranada|nome"
+msgid "Koranada"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B060_Koranada|aspetto"
+msgid "a dignified man wearing a loose jacket decorated with a serpent."
+msgstr "un uomo dall'aria dignitosa, con un'ampia giubba decorata con un serpente."
+
+msgctxt "B060_Koranada"
+msgid "\n"
+msgstr ""
+
+msgctxt "B060_Koranada"
+msgid "\"It is good to see thee again, $P.\""
+msgstr "\"Che piacere rivedervi, $P.\""
+
+msgctxt "B060_Koranada"
+msgid "\"Hello, adventurer"
+msgstr "\"Salute a voi"
+
+msgctxt "B060_Koranada"
+msgid "s"
+msgstr ", avventurieri"
+
+msgctxt "B060_Koranada"
+msgid "!\""
+msgstr "!\""
+
+msgctxt "B060_Koranada"
+msgid "\n\n\"As guildmaster, I welcome thee in the name of the Order of the Silver Serpent.\""
+msgstr "\n\n\"In qualità di maestro della gilda, vi do il benvenuto in nome dell'Ordine del Serpente d'Argento.\""
+
+msgctxt "B060_Koranada"
+msgid "\n\n\"What is thy name?\"\n"
+msgstr "\n\n\"Qual è il vostro nome?\"\n"
+
+msgctxt "B060_Koranada"
+msgid "\n\"Well met, $G Avatar!\""
+msgstr "\n\"Lieto di conoscervi, $G Avatar!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B060_Koranada"
+msgid "\"I am Koranada, son of Kulebra.\""
+msgstr "\"Sono Koranada, figlio di Kulebra.\""
+
+#. risposta a: name
+msgctxt "B060_Koranada"
+msgid "\n\n\"My father was a brave @lighthouse keeper.\""
+msgstr "\n\n\"Mio padre era un coraggioso guardiano del @faro.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "job,ligh"
+msgstr "lavo,mest,faro,job,ligh"
+
+#. risposta a: job,ligh
+msgctxt "B060_Koranada"
+msgid "\"An earthquake destroyed the lighthouse, else I would have inherited the position of keeper in Greyhaven.\""
+msgstr "\"Un terremoto distrusse il faro; altrimenti avrei ereditato il posto di guardiano a Greyhaven.\""
+
+#. risposta a: job,ligh
+msgctxt "B060_Koranada"
+msgid "\n\n\"I traveled to Serpent's Hold to join the @Order instead.\""
+msgstr "\n\n\"Così venni invece a Serpent's Hold per entrare nell'@Ordine.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "orde,hold,guil"
+msgstr "ordi,gild,serp,orde,hold,guil"
+
+#. risposta a: orde,hold,guil
+msgctxt "B060_Koranada"
+msgid "\"We stand for the principle of @Courage.\""
+msgstr "\"Noi difendiamo il principio del @Coraggio.\""
+
+#. risposta a: orde,hold,guil
+msgctxt "B060_Koranada"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: orde,hold,guil
+msgctxt "B060_Koranada"
+msgid "\"We are honored by thy membership, worthy Avatar!\""
+msgstr "\"Siamo onorati di annoverarvi fra i nostri, Avatar!\""
+
+#. risposta a: orde,hold,guil
+msgctxt "B060_Koranada"
+msgid "\"Acquire a Silver Serpent @shield and thou wilt be admitted to the order, $G $P.\""
+msgstr "\"Procuratevi uno @scudo del Serpente d'Argento e l'Ordine vi accoglierà, $G $P.\""
+
+#. risposta a: orde,hold,guil
+msgctxt "B060_Koranada"
+msgid "\"Dost thou wish to join the Order of the Silver Serpent?\" "
+msgstr "\"Desiderate entrare nell'Ordine del Serpente d'Argento?\" "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "cour,brav"
+msgstr "cora,valo,cour,brav"
+
+#. risposta a: cour,brav
+msgctxt "B060_Koranada"
+msgid "\"Go and speak to de Hugh. Observe what he believes to be courage.\""
+msgstr "\"Andate a parlare con de Hugh. Osservate che cosa egli intende per coraggio.\""
+
+#. risposta a: cour,brav
+msgctxt "B060_Koranada"
+msgid "\n\n\"Though he is a fine fighter, he has yet to prove himself worthy of our @order.\""
+msgstr "\n\n\"Benché sia un valido combattente, deve ancora dimostrarsi degno del nostro @ordine.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "shie"
+msgstr "scud,shie"
+
+#. risposta a: shie
+msgctxt "B060_Koranada"
+msgid "\"The Serpent Shield of our order is a sacred symbol of our brotherhood of bravery.\""
+msgstr "\"Lo Scudo del Serpente del nostro ordine è il sacro simbolo della nostra fratellanza nel coraggio.\""
+
+#. risposta a: shie
+msgctxt "B060_Koranada"
+msgid "\"Carry it with pride!\""
+msgstr "\"Portatelo con orgoglio!\""
+
+#. risposta a: shie
+msgctxt "B060_Koranada"
+msgid "\"Its making is a magical @process.\""
+msgstr "\"Forgiarlo richiede un @procedimento magico.\""
+
+#. risposta a: shie
+msgctxt "B060_Koranada"
+msgid "\n\"@Gherick the Smithy will help thee make one.\""
+msgstr "\n\"@Gherick il fabbro vi aiuterà a forgiarne uno.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "magi,proc"
+msgstr "proc,magi"
+
+#. risposta a: magi,proc
+msgctxt "B060_Koranada"
+msgid "\"'Tis secret, as well.\""
+msgstr "\"Ed è pure un segreto.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "gher"
+msgstr ""
+
+#. risposta a: gher
+msgctxt "B060_Koranada"
+msgid "\"You will most likely find him at Siege Crafters.\""
+msgstr "\"Molto probabilmente lo troverete alla bottega Artefici d'Assedio.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "join"
+msgstr "unis,segu,entr,join"
+
+#. risposta a: join
+msgctxt "B060_Koranada"
+msgid "\"I have responsibilities here"
+msgstr "\"Ho dei doveri qui"
+
+#. risposta a: join
+msgctxt "B060_Koranada"
+msgid ",$G. But I am honored by the offer.\""
+msgstr ", $G. Ma sono onorato dell'offerta.\""
+
+#. risposta a: join
+msgctxt "B060_Koranada"
+msgid ". However...\""
+msgstr ". Tuttavia...\""
+
+#. risposta a: join
+msgctxt "B060_Koranada"
+msgid "\n\n\"Dost thou wish to join the Order of the Silver Serpent?\" "
+msgstr "\n\n\"Desiderate entrare nell'Ordine del Serpente d'Argento?\" "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "rune"
+msgstr "runa,rune"
+
+#. risposta a: rune
+msgctxt "B060_Koranada"
+msgid "\"Without the meaning, such a symbol is just a meaningless scratching.\""
+msgstr "\"Senza il suo significato, un simbolo simile non è che un graffio privo di senso.\""
+
+#. risposta a: rune
+msgctxt "B060_Koranada"
+msgid "\n\n\"We @meditate on valour here.\""
+msgstr "\n\n\"Qui noi @meditiamo sul valore.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "mant,medi"
+msgstr ""
+
+#. risposta a: mant,medi
+msgctxt "B060_Koranada"
+msgid "\"A mantra is a concept, a special word to be turned over and over in the mind.\""
+msgstr "\"Un mantra è un concetto, una parola speciale da rigirare e rigirare nella mente.\""
+
+#. risposta a: mant,medi
+msgctxt "B060_Koranada"
+msgid "\n\n\"When we meditate on a mantra, we do so in order to find the @meaning of that virtue.\""
+msgstr "\n\n\"Quando meditiamo su un mantra, lo facciamo per trovare il @significato di quella virtù.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "mean"
+msgstr "sign,sens,mean"
+
+#. risposta a: mean
+msgctxt "B060_Koranada"
+msgid "\"It is not enough just to know a mantra or possess a rune.\""
+msgstr "\"Non basta conoscere un mantra o possedere una runa.\""
+
+#. risposta a: mean
+msgctxt "B060_Koranada"
+msgid "\n\n\"In order to be @virtuous, one must act virtuously.\""
+msgstr "\n\n\"Per essere @virtuosi, bisogna agire virtuosamente.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "virt,avat"
+msgstr ""
+
+#. risposta a: virt,avat
+msgctxt "B060_Koranada"
+msgid "\"Sometimes one virtue conflicts with another, though both be numbered amongst the virtues of the Avatar.\""
+msgstr "\"Talvolta una virtù entra in conflitto con un'altra, benché entrambe siano annoverate fra le virtù dell'Avatar.\""
+
+#. risposta a: virt,avat
+msgctxt "B060_Koranada"
+msgid "\n\n\"The hero seeks to act with an awareness of these conflicts instead of merely following instinct.\""
+msgstr "\n\n\"L'eroe cerca di agire consapevole di tali conflitti, anziché seguire soltanto l'istinto.\""
+
+#. risposta a: virt,avat
+msgctxt "B060_Koranada"
+msgid "\n\n\"My teacher @Conor taught me this.\""
+msgstr "\n\n\"Me lo insegnò il mio maestro @Conor.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "cono"
+msgstr ""
+
+#. risposta a: cono
+msgctxt "B060_Koranada"
+msgid "\"A dear friend. He was guildmaster here when I was in training.\""
+msgstr "\"Un caro amico. Era maestro della gilda qui quando io ero apprendista.\""
+
+#. risposta a: cono
+msgctxt "B060_Koranada"
+msgid "\n\n\"He lives humbly in New Magincia now.\""
+msgstr "\n\n\"Ora vive umilmente a New Magincia.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B060_Koranada"
+msgid "\"Fare thee well.\"\n"
+msgstr "\"Addio, e state bene.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B060_Koranada"
+msgid "\"That I cannot help thee with.\""
+msgstr "\"In questo non posso aiutarvi.\""
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B060_Koranada|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B060_Koranada"
+msgid "\"There will always be a place here for thee, $G.\""
+msgstr "\"Qui ci sarà sempre un posto per voi, $G.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B060_Koranada|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "B060_Koranada"
+msgid "\"We would be greatly honored if thou wouldst join us, Avatar.\""
+msgstr "\"Saremmo molto onorati se vi uniste a noi, Avatar.\""
+
+#. risposta a: y
+msgctxt "B060_Koranada"
+msgid "\n\"Thy deeds speak well of thee, $P.\""
+msgstr "\n\"Le vostre gesta parlano bene di voi, $P.\""
+
+#. risposta a: y
+msgctxt "B060_Koranada"
+msgid "\n\n\"I shall waive the usual requirements since thy adventures are more than sufficient proof of thy courage.\""
+msgstr "\n\n\"Rinuncerò ai consueti requisiti, poiché le vostre avventure sono prova più che sufficiente del vostro coraggio.\""
+
+#. risposta a: y
+msgctxt "B060_Koranada"
+msgid "\n\n\"However, thou must still create thine own shield.\""
+msgstr "\n\n\"Tuttavia, dovrete comunque forgiarvi il vostro scudo.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B061_Simon|nome"
+msgid "Simon"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B061_Simon|aspetto"
+msgid "a muscular knight. He speaks in a raspy voice."
+msgstr "un cavaliere muscoloso. Parla con voce roca."
+
+msgctxt "B061_Simon"
+msgid "\n"
+msgstr ""
+
+msgctxt "B061_Simon"
+msgid "\"Good $T, $G.\""
+msgstr "\"Vi saluto, $G.\""
+
+msgctxt "B061_Simon"
+msgid "\"Greetings, $G Avatar!\""
+msgstr "\"Salve, $G Avatar!\""
+
+msgctxt "B061_Simon"
+msgid "\n\n\"Thou art most welcome in my castle, Avatar.\" He bows deeply to you."
+msgstr "\n\n\"Il mio castello vi accoglie con gioia, Avatar.\" Si inchina profondamente davanti a voi."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B061_Simon"
+msgid "\"Call me Simon, $G.\""
+msgstr "\"Chiamatemi Simon, $G.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B061_Simon"
+msgid "\"I am the lord of Serpent's Hold.\""
+msgstr "\"Sono il signore di Serpent's Hold.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "mant"
+msgstr ""
+
+#. risposta a: mant
+msgctxt "B061_Simon"
+msgid "\"I personally favor the mantra of Valour.\""
+msgstr "\"Personalmente, prediligo il mantra del Valore.\""
+
+#. risposta a: mant
+msgctxt "B061_Simon"
+msgid "\n\n\"I taught it to the bard @Culham in a song.\""
+msgstr "\n\n\"L'ho insegnato al bardo @Culham in una canzone.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "culh"
+msgstr ""
+
+#. risposta a: culh
+msgctxt "B061_Simon"
+msgid "\"He spends much time in Jhelom, though he be a @traveling bard.\""
+msgstr "\"Passa molto tempo a Jhelom, benché sia un bardo @girovago.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "trav"
+msgstr "giro,viag,trav"
+
+#. risposta a: trav
+msgctxt "B061_Simon"
+msgid "\"Yes, there's no telling where one might find him.\""
+msgstr "\"Sì, non si può mai dire dove lo si possa trovare.\""
+
+#. risposta a: trav
+msgctxt "B061_Simon"
+msgid "\n\n\"As I said, though, Jhelom is a good guess.\""
+msgstr "\n\n\"Ma, come dicevo, Jhelom è una buona ipotesi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "rune"
+msgstr "runa,rune"
+
+#. risposta a: rune
+msgctxt "B061_Simon"
+msgid "\"If I had a rune, I'd wear it proudly.\""
+msgstr "\"Se avessi una runa, la porterei con orgoglio.\""
+
+#. risposta a: rune
+msgctxt "B061_Simon"
+msgid "\n\n\"But others fear for the safety of such important talismans, hiding them in some peculiar places.\""
+msgstr "\n\n\"Ma altri temono per la sicurezza di talismani tanto importanti, e li nascondono nei luoghi più strani.\""
+
+#. risposta a: rune
+msgctxt "B061_Simon"
+msgid "\n\"I wonder if 'tis considered theft to seize a rune laid out for all to see...\""
+msgstr "\n\"Mi chiedo se sia considerato furto prendere una runa lasciata in bella vista...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B061_Simon"
+msgid "\"Goodbye. I hope thou wilt visit me again when thou hast time, friend.\"\n"
+msgstr "\"Arrivederci. Spero che tornerete a farmi visita, quando ne avrete il tempo.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B061_Simon|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B061_Simon"
+msgid "\"I wish I could help thee with that, Avatar.\""
+msgstr "\"Vorrei potervi aiutare in questo, Avatar.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B062_Tessa|nome"
+msgid "Tessa"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B062_Tessa|aspetto"
+msgid "a well dressed woman."
+msgstr "una donna ben vestita."
+
+msgctxt "B062_Tessa"
+msgid "\n"
+msgstr ""
+
+msgctxt "B062_Tessa"
+msgid "\"Welcome again to Serpent's Hold, Avatar!\""
+msgstr "\"Che piacere rivedervi a Serpent's Hold, Avatar!\""
+
+msgctxt "B062_Tessa"
+msgid "\"Ah, $G $P! A sailor from Britain said thou had returned to the land!\""
+msgstr "\"Ah, $G $P! Un marinaio di Britain mi ha detto che avevate fatto ritorno in queste terre!\""
+
+msgctxt "B062_Tessa"
+msgid "\n\n\"How glad I am to see that it is true!\""
+msgstr "\n\n\"Quanto sono lieta di vedere che è vero!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B062_Tessa"
+msgid "\"I'm Tessa. We met during thy last quest, Avatar!\""
+msgstr "\"Sono Tessa. Ci incontrammo durante la vostra ultima impresa, Avatar!\""
+
+#. risposta a: name
+msgctxt "B062_Tessa"
+msgid "\n\n\"Strange that thou didst not recognize me.\""
+msgstr "\n\n\"Strano che non mi abbiate riconosciuta.\""
+
+#. risposta a: name
+msgctxt "B062_Tessa"
+msgid "\n\n\"I would have hoped that the past years had not taken that much toll on me!\""
+msgstr "\n\n\"Speravo che gli anni trascorsi non mi avessero segnata fino a questo punto!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B062_Tessa"
+msgid "\"I'm the keeper of the Flame of @Courage.\""
+msgstr "\"Sono la custode della Fiamma del @Coraggio.\""
+
+#. risposta a: job
+msgctxt "B062_Tessa"
+msgid "\n\n\"I also help my husband @Simon run this town.\""
+msgstr "\n\n\"Aiuto anche mio marito @Simon a governare questa città.\""
+
+#. risposta a: job
+msgctxt "B062_Tessa"
+msgid "\n\n\"How fortunate we were to come here after the @earthquake!\""
+msgstr "\n\n\"Che fortuna abbiamo avuto a venire qui dopo il @terremoto!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "husb,simo"
+msgstr "mari,simo,husb"
+
+#. risposta a: husb,simo
+msgctxt "B062_Tessa"
+msgid "\"He is the lord of this hold.\""
+msgstr "\"Egli è il signore di questa rocca.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "flam,cour"
+msgstr "fiam,cora,flam,cour"
+
+#. risposta a: flam,cour
+#. u6-fix: nell'originale mancavano le virgolette di apertura
+#, u6-fix
+msgctxt "B062_Tessa"
+msgid "You'll find many courageous fighters here!\""
+msgstr "\"Qui troverete molti combattenti coraggiosi!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "eart,toll,year"
+msgstr "terr,anni,segn,eart,toll,year"
+
+#. risposta a: eart,toll,year
+msgctxt "B062_Tessa"
+msgid "\"After thy last quest, there were many great earthquakes.\""
+msgstr "\"Dopo la vostra ultima impresa, ci furono molti grandi terremoti.\""
+
+#. risposta a: eart,toll,year
+msgctxt "B062_Tessa"
+msgid "\n\n\"The island of Bordermarch sank into the sea, along with our keep!\""
+msgstr "\n\n\"L'isola di Bordermarch sprofondò nel mare, e con lei la nostra fortezza!\""
+
+#. risposta a: eart,toll,year
+msgctxt "B062_Tessa"
+msgid "\n\n\"Only through great fortune did Simon and I make it off the island alive!\""
+msgstr "\n\n\"Solo per gran fortuna Simon e io riuscimmo a lasciare l'isola vivi!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B062_Tessa"
+msgid "\"Farewell, Avatar! Be brave in thy quest!\"\n"
+msgstr "\"Addio, Avatar! Che il coraggio vi accompagni nella vostra impresa!\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B062_Tessa|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B062_Tessa"
+msgid "\"Pardon?\""
+msgstr "\"Come dite?\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B063_Seggallion|nome"
+msgid "Seggallion"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B063_Seggallion|aspetto"
+msgid "a huge, muscled warrior with a sad look in his eyes."
+msgstr "un guerriero enorme e muscoloso, con uno sguardo triste negli occhi."
+
+msgctxt "B063_Seggallion"
+msgid "\n"
+msgstr ""
+
+msgctxt "B063_Seggallion"
+msgid "He looks at you imploringly."
+msgstr "Vi guarda con aria implorante."
+
+msgctxt "B063_Seggallion"
+msgid "\n\n\"What is it?\""
+msgstr "\n\n\"Che c'è?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B063_Seggallion"
+msgid "\"Seggallion of...well now that won't mean anything to you.\""
+msgstr "\"Seggallion di... be', tanto non vi direbbe nulla.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "job"
+msgstr "lavo,mest,prof,job"
+
+#. risposta a: job
+msgctxt "B063_Seggallion"
+msgid "\"If you mean my profession, I would have to say a knight of @Ashtalarea.\""
+msgstr "\"Se intendete la mia professione, direi cavaliere di @Ashtalarea.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "asht"
+msgstr ""
+
+#. risposta a: asht
+msgctxt "B063_Seggallion"
+msgid "\"A land @unfamiliar to you, I'm sure. Just as unfamiliar as yours is to me.\""
+msgstr "\"Una terra a voi @sconosciuta, ne sono certo. Sconosciuta quanto la vostra lo è per me.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "unfa,land"
+msgstr "scon,terr,igno,unfa,land"
+
+#. risposta a: unfa,land
+msgctxt "B063_Seggallion"
+msgid "\"Yes, I was walking in the mountains of @Tyme when suddenly I heard a noise.\""
+msgstr "\"Sì, camminavo tra i monti di @Tyme quando all'improvviso udii un rumore.\""
+
+#. risposta a: unfa,land
+msgctxt "B063_Seggallion"
+msgid "\n\n\"It was dark and I heard this low growling.\""
+msgstr "\n\n\"Era buio, e sentii come un ringhio sommesso.\""
+
+#. risposta a: unfa,land
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Having just been released from @Pildar's clutches, I was tired and hungry.\""
+msgstr "\n\n\"Appena sfuggito alle grinfie di @Pildar, ero stanco e affamato.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "tyme"
+msgstr ""
+
+#. risposta a: tyme
+msgctxt "B063_Seggallion"
+msgid "\"That is a great range of mountains in my land. Wherever that is now.\""
+msgstr "\"Una grande catena di monti della mia terra. Ovunque essa sia, adesso.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "pild"
+msgstr ""
+
+#. risposta a: pild
+msgctxt "B063_Seggallion"
+msgid "\"From what I hear, he is not unlike your Mondain.\""
+msgstr "\"Da quel che ho sentito, non è molto diverso dal vostro Mondain.\""
+
+#. risposta a: pild
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Anyway, I peered into the darkness but could see nothing.\""
+msgstr "\n\n\"Ad ogni modo, scrutai nel buio, ma non riuscivo a vedere nulla.\""
+
+#. risposta a: pild
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Suddenly a huge wall of @blue flame appeared behind me.\""
+msgstr "\n\n\"D'un tratto, alle mie spalle comparve un'enorme muraglia di fiamme @blu.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "blue,flam"
+msgstr "blu,fiam,blue,flam"
+
+#. risposta a: blue,flam
+msgctxt "B063_Seggallion"
+msgid "\"Yes, blue like nothing I had seen in any spell.\""
+msgstr "\"Sì, blu come non l'avevo mai visto in nessun incantesimo.\""
+
+#. risposta a: blue,flam
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Anyway, just as I turned, the creature leapt from the woods.\""
+msgstr "\n\n\"Ad ogni modo, proprio mentre mi voltavo, la creatura balzò fuori dal bosco.\""
+
+#. risposta a: blue,flam
+msgctxt "B063_Seggallion"
+msgid "\n\n\"It hit me with such force, we both @entered the blue flame together.\""
+msgstr "\n\n\"Mi colpì con tale forza che @entrammo insieme nella fiamma blu.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "ente"
+msgstr "entr,ente"
+
+#. risposta a: ente
+msgctxt "B063_Seggallion"
+msgid "\"Well, it didn't burn us, we just fell through to the ground beyond it.\""
+msgstr "\"Be', non ci bruciò: cademmo semplicemente a terra dall'altra parte.\""
+
+#. risposta a: ente
+msgctxt "B063_Seggallion"
+msgid "\n\n\"After struggling for a while, I finally managed to kill it.\""
+msgstr "\n\n\"Dopo una lunga lotta, riuscii finalmente a ucciderla.\""
+
+#. risposta a: ente
+msgctxt "B063_Seggallion"
+msgid "\n\n\"That's when I wandered into this @community.\""
+msgstr "\n\n\"Fu allora che giunsi, vagando, in questa @comunità.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "comm"
+msgstr "comu,paes,comm"
+
+#. risposta a: comm
+msgctxt "B063_Seggallion"
+msgid "\"The people of this land are brave and honorable.\""
+msgstr "\"La gente di questa terra è coraggiosa e onorevole.\""
+
+#. risposta a: comm
+msgctxt "B063_Seggallion"
+msgid "\n\n\"They fed and clothed me when I discovered that my gold was not the same as yours.\""
+msgstr "\n\n\"Mi hanno sfamato e vestito, quando ho scoperto che il mio oro non era uguale al vostro.\""
+
+#. risposta a: comm
+msgctxt "B063_Seggallion"
+msgid "\n\n\"I know it is a @queer story, but true none the less.\""
+msgstr "\n\n\"Lo so, è una storia @strana, ma è vera nondimeno.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "quee"
+msgstr "stra,bizz,quee"
+
+#. risposta a: quee
+msgctxt "B063_Seggallion"
+msgid "\"Yes it is. Still, if I could I would like to join you on your quest.\""
+msgstr "\"Sì, lo è. Eppure, se potessi, vorrei unirmi a voi nella vostra impresa.\""
+
+#. risposta a: quee
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Perhaps one of the people in your land will know how to get me back to mine.\""
+msgstr "\n\n\"Forse qualcuno della vostra gente saprà come riportarmi nella mia terra.\""
+
+#. risposta a: quee
+msgctxt "B063_Seggallion"
+msgid "\n\n\"If not, at least I can thank your people by assisting you.\""
+msgstr "\n\n\"Altrimenti, potrò almeno ringraziare il vostro popolo aiutandovi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "join"
+msgstr "unis,segu,join"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B063_Seggallion"
+msgid "\"Farewell.\"\n"
+msgstr "\"Addio.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"That's one on me. 'Tain't never heard o' that.\""
+msgstr "\"Questa proprio non la so. Mai sentita 'na cosa del genere.\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"You don't look seperated to me.\" He laughs heartily."
+msgstr "\"A me pare che stiamo già insieme, no?\" Ride di gusto."
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"Not while you're in that thing!\""
+msgstr "\"Non finché state su quell'affare!\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"I wish I could, however, you seem to have enough strong arms already.\""
+msgstr "\"Mi piacerebbe, ma mi sembra che abbiate già abbastanza braccia robuste.\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\n\n\"If any should leave though, seek me out.\""
+msgstr "\n\n\"Però, se qualcuno dovesse andarsene, venite a cercarmi.\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "He bows low. \"Seggallion at your service.\""
+msgstr "Si inchina profondamente. \"Seggallion, al vostro servizio.\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\n\nYou can see by his broad smile and large physique, he would be a worthy opponent."
+msgstr "\n\nDal suo largo sorriso e dal fisico possente, capite che sarebbe un avversario da non sottovalutare."
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\n\n\"Shall we be off then?\"\n"
+msgstr "\n\n\"Ci mettiamo in cammino, allora?\"\n"
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"Am I standing in your light? Sorry.\""
+msgstr "\"Vi sto facendo ombra? Scusate.\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"Could we at least wait till we get back to shore?\""
+msgstr "\"Non potremmo almeno aspettare di tornare a riva?\""
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"I'll leave all these things with you.\"\n*\n\"It is hard to say goodbye, but I see your path leads elsewhere, so...\"\n"
+msgstr "\"Lascio a voi tutta questa roba.\"\n*\n\"Mi è difficile dirvi addio, ma vedo che la vostra strada porta altrove, dunque...\"\n"
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "\"You have a question?\""
+msgstr "\"Avete una domanda?\""
+
+#. risposta a: name
+msgctxt "B063_Seggallion"
+msgid "\"Seggallion. You can call me 'Segg' though.\""
+msgstr "\"Seggallion. Ma potete chiamarmi 'Segg'.\""
+
+#. risposta a: job
+msgctxt "B063_Seggallion"
+msgid "He looks at you puzzled. \"The same as yours now.\""
+msgstr "Vi guarda perplesso. \"Lo stesso vostro, ormai.\""
+
+#. risposta a: asht
+msgctxt "B063_Seggallion"
+msgid "\"Ask me again sometime. It is quite a story.\""
+msgstr "\"Chiedetemelo un'altra volta: c'è parecchio da raccontare.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B063_Seggallion|parole"
+msgid "leav"
+msgstr "lasc,vatt,leav"
+
+#. risposta a: *
+msgctxt "B063_Seggallion"
+msgid "He leans a bit closer. \"What was that?\""
+msgstr "Si avvicina un po'. \"Come avete detto?\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B064_Finn|nome"
+msgid "Finn"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B064_Finn|aspetto"
+msgid "a sly looking fellow, dressed in rags.\n"
+msgstr "un tipo dall'aria furba, vestito di stracci.\n"
+
+#. u6-fix: tolto lo spazio finale: il pezzo condizionale per le donne diventa ", buona donna"
+#, u6-fix
+msgctxt "B064_Finn"
+msgid "\"Hello my good "
+msgstr "\"Ehilà, salute a voi"
+
+msgctxt "B064_Finn"
+msgid "wo"
+msgstr ", buona donna"
+
+msgctxt "B064_Finn"
+msgid "man!\""
+msgstr "!\""
+
+msgctxt "B064_Finn"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "name,who,susp"
+msgstr "nome,chi,sosp,name,who,susp"
+
+#. risposta a: name,who,susp
+msgctxt "B064_Finn"
+msgid "He glances around quickly, to see if anyone seems to be listening. \"I'm Lord British. But don't tell anyone.\"\n*\n\"I'm in @disguise so I can mingle with the @commoners.\""
+msgstr "Si guarda rapidamente intorno, per vedere se qualcuno sta ascoltando. \"Sono Lord British. Ma non ditelo a nessuno.\"\n*\n\"Sono @travestito, così posso mescolarmi al @popolino.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B064_Finn"
+msgid "\"I'm pretending to be a @beggar. That way nobody will suspect who I really am. Here, give me a few coins to keep anyone from getting suspicious.\"\n"
+msgstr "\"Fingo di essere un @mendicante. Così nessuno sospetterà chi sono davvero. Su, datemi qualche moneta, che nessuno si insospettisca.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "ming,comm"
+msgstr "popo,mesc,gent,ming,comm"
+
+#. risposta a: ming,comm
+msgctxt "B064_Finn"
+msgid "\"Of course, nobody would dare say anything bad about me to my face. Nobody except @Chuckles, anyway.\"\n*\n\"But as a beggar, people will tell me just about anything!\""
+msgstr "\"Naturalmente nessuno oserebbe parlare male di me in faccia. Nessuno tranne @Chuckles, s'intende.\"\n*\n\"Ma a un mendicante la gente racconta quasi qualunque cosa!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "chuc"
+msgstr "chuc"
+
+#. risposta a: chuc
+msgctxt "B064_Finn"
+msgid "\"He's in disguise too, you know. He's really @Blackthorn.\""
+msgstr "\"Anche lui è travestito, sapete? In realtà è @Blackthorn.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "blac"
+msgstr "blac"
+
+#. risposta a: blac
+msgctxt "B064_Finn"
+msgid "\"I decided banishment was too harsh for him, so I brought him back and made him my jester.\"\n*\n\"The real Chuckles is tied up in my @dungeons. I got tired of him making fun of my nose.\""
+msgstr "\"Ho deciso che l'esilio era una pena troppo dura per lui, così l'ho richiamato e ne ho fatto il mio giullare.\"\n*\n\"Il vero Chuckles è legato nelle mie @segrete. Mi ero stancato di sentirlo prendere in giro il mio naso.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "bani,hars,jest,tied,dung"
+msgstr "esil,dura,giul,lega,segr,sott,bani,hars,jest,tied,dung"
+
+#. risposta a: bani,hars,jest,tied,dung
+msgctxt "B064_Finn"
+msgid "\"I'm Lord British, and I can do whatever I want to!\""
+msgstr "\"Sono Lord British, e posso fare tutto quello che voglio!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "disg"
+msgstr "trav,inco,disg"
+
+#. risposta a: disg
+msgctxt "B064_Finn"
+msgid "\"Very convincing, don't you think? I made it myself.\""
+msgstr "\"Molto convincente, non trovate? L'ho fatto con le mie mani.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "loan,roya,trea"
+msgstr "pres,real,teso,loan,roya,trea"
+
+#. risposta a: loan,roya,trea
+msgctxt "B064_Finn"
+msgid "\"I've got forty million crowns. Not to mention my secret bank @accounts.\""
+msgstr "\"Possiedo quaranta milioni di corone. Per non parlare dei miei @conti segreti in banca.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "ment,secr,bank,acco"
+msgstr "cont,menz,banc,ment,secr,bank,acco"
+
+#. risposta a: ment,secr,bank,acco
+msgctxt "B064_Finn"
+msgid "\"I told you not to mention that!\""
+msgstr "\"Vi avevo detto di non parlarne!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "lord,brit,beg"
+msgstr "mend,lord,brit,beg"
+
+#. risposta a: lord,brit,beg
+msgctxt "B064_Finn"
+msgid "\"I'm really Lord British. I can prove it to you. I know all of the @eight @mantras, and where the @runes are, too!\""
+msgstr "\"Sono davvero Lord British. Posso dimostrarvelo. Conosco tutti gli @otto @mantra, e so anche dove sono le @rune!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "eigh"
+msgstr "otto,eigh"
+
+#. risposta a: eigh
+msgctxt "B064_Finn"
+msgid "\"I killed a @dragon when I was eight, you know. With my bare hands, too!\""
+msgstr "\"Ho ucciso un @drago quando avevo otto anni, sapete? E a mani nude, per giunta!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "kill,drag,bare,hand"
+msgstr "ucci,drag,nude,mani,kill,bare,hand"
+
+#. risposta a: kill,drag,bare,hand
+msgctxt "B064_Finn"
+msgid "\"He was a big one - but he hadn't reckoned with the likes of me. I was a @tough kid.\""
+msgstr "\"Era bello grosso, ma non aveva fatto i conti con uno come me. Ero un ragazzino @tosto.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "reck,toug,kid"
+msgstr "tost,raga,duro,reck,toug,kid"
+
+#. risposta a: reck,toug,kid
+msgctxt "B064_Finn"
+msgid "\"I was so tough he couldn't chew me, and he had to spit me out. That's when I killed him.\""
+msgstr "\"Ero così tosto che non riusciva a masticarmi, e ha dovuto sputarmi fuori. Fu allora che l'ho ucciso.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "mant"
+msgstr "mant"
+
+#. risposta a: mant
+msgctxt "B064_Finn"
+msgid "\"Ok, here are the mantras:\njustice - do\ncompassion - re\nhonor - mi\nvalour - fa\nspirituality - so\nhumility - la\nsacrifice - ti\n"
+msgstr "\"D'accordo, ecco i mantra:\ngiustizia - do\ncompassione - re\nonore - mi\nvalore - fa\nspiritualità - sol\numiltà - la\nsacrificio - si\n"
+
+#. risposta a: mant
+msgctxt "B064_Finn"
+msgid "Gosh, wouldn't you know it? The Mantra of Honesty slips my mind at the moment...\""
+msgstr "Accidenti, ma guarda un po'! Il Mantra dell'Onestà proprio adesso mi sfugge...\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "rune"
+msgstr "runa,rune"
+
+#. risposta a: rune
+msgctxt "B064_Finn"
+msgid "\"I'll tell you this, because you look like someone who can keep a secret.\"\n*\n\"I sent out eight fake runes to all the lords, to fool everybody.\"\n*\n\"I put all the real ones in a little box, and hid it under my throne.\"\n*\n\"You can't see it there, because I turned it @invisible!\""
+msgstr "\"Ve lo dico perché avete l'aria di chi sa mantenere un segreto.\"\n*\n\"Ho mandato otto rune false a tutti i signori, per ingannare tutti quanti.\"\n*\n\"Quelle vere le ho messe tutte in una scatolina, e l'ho nascosta sotto il mio trono.\"\n*\n\"Non potete vederla, perché l'ho resa @invisibile!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "thro,box,invi,fool"
+msgstr "invi,tron,scat,inga,thro,box,fool"
+
+#. risposta a: thro,box,invi,fool
+msgctxt "B064_Finn"
+msgid "\"A clever trick, or my I'm not @Finn!\""
+msgstr "\"Un trucco astuto, o non mi chiamo @Finn!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "finn"
+msgstr "finn"
+
+#. risposta a: finn
+msgctxt "B064_Finn"
+msgid "\"Oh, that's just the name I'm pretending to go by. Of course you know I'm really Lord British.\"\n*\n\"I can see you're too smart to be fooled by this disguise.\""
+msgstr "\"Oh, quello è solo il nome che fingo di portare. Naturalmente voi sapete che sono Lord British.\"\n*\n\"Vedo che avete troppo acume per farvi ingannare da questo travestimento.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B064_Finn"
+msgid "\"If you need me later, I'll be at the Blue Boar, disguised as the tavernkeeper.\"\n*\n\"But I won't admit to it there if you ask me... Too many people that might hear.\""
+msgstr "\"Se avrete bisogno di me, sarò al Cinghiale Blu, travestito da oste.\"\n*\n\"Ma lì non lo ammetterò, se me lo chiederete... Troppa gente che potrebbe sentire.\""
+
+#. risposta a: bye
+msgctxt "B064_Finn"
+msgid "\nYou see Shamino smiling - an unusual sight.\n*\nNoticing your attention, he says \"Perhaps there's a little of Lord British in us all.\""
+msgstr "\nVedete Shamino sorridere: uno spettacolo insolito.\n*\nAccortosi della vostra attenzione, dice: \"Forse c'è un po' di Lord British in tutti noi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B064_Finn"
+msgid "\"Oh, I know all about that. But I think you'd be better off if you learned about it on your own.\""
+msgstr "\"Oh, so tutto in proposito. Ma credo che vi gioverebbe di più scoprirlo per conto vostro.\""
+
+#. risposta a: *
+msgctxt "B064_Finn"
+msgid "\nDo you give him any money? "
+msgstr "\nGli date del denaro? "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B064_Finn|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B064_Finn|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B064_Finn"
+msgid "\"Broke, are you? Well, come by after I'm done with this disguise,*\nand I'll give you a loan from the royal @treasury.\""
+msgstr "\"Al verde, eh? Be', passate a trovarmi quando avrò finito con questo travestimento,*\ne vi farò un prestito dal @tesoro reale.\""
+
+#. risposta a: n
+msgctxt "B064_Finn"
+msgid "\nHow much do you give? "
+msgstr "\nQuanto gli date? "
+
+#. risposta a: n
+msgctxt "B064_Finn"
+msgid "You don't have that much.\n"
+msgstr "Non ne avete così tanto.\n"
+
+#. risposta a: n
+msgctxt "B064_Finn"
+msgid "He takes the money. \"Good. I'll get this back to you later.\""
+msgstr "Prende il denaro. \"Bene. Ve lo restituirò più avanti.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B065_Beh_Lem|nome"
+msgid "Beh Lem"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B065_Beh_Lem|aspetto"
+msgid "a small, light-skinned gargoyle."
+msgstr "un piccolo gargoyle dalla pelle chiara."
+
+msgctxt "B065_Beh_Lem"
+msgid "\n\"To ask how I can help, mighty $P,\" Beh Lem asks."
+msgstr "\n\"Chiedere come io possa aiutarvi, possente $P\", domanda Beh Lem."
+
+msgctxt "B065_Beh_Lem"
+msgid "\nThe gargoyle greets you enthusiastically, but you can't understand him!"
+msgstr "\nIl gargoyle vi saluta con entusiasmo, ma non riuscite a capirlo!"
+
+msgctxt "B065_Beh_Lem"
+msgid "\n\nSeeing your confusion, he switches to the human language. It's obviously a strain for him."
+msgstr "\n\nVedendo la vostra confusione, passa alla lingua umana. Si vede che gli costa fatica."
+
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"Hello. I little human @speak.\""
+msgstr "\n\n\"Salve. Io poco umano @parlare.\""
+
+msgctxt "B065_Beh_Lem"
+msgid "\n\n$Y speaks. \"$P, let's away from here.\""
+msgstr "\n\n$Y parla. \"$P, andiamocene da qui.\""
+
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"There's naught of use this creature can tell us. Agreed?\" "
+msgstr "\n\n\"Questa creatura non può dirci nulla di utile. Siete d'accordo?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B065_Beh_Lem|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "The confused gargoyle waves good-bye.\n"
+msgstr "Il gargoyle, confuso, vi saluta con la mano.\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"As you wish, $G.\""
+msgstr "\"Come volete, $G.\""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "john,capt"
+msgstr "john,capi,capt"
+
+#. risposta a: john,capt
+msgctxt "B065_Beh_Lem"
+msgid "\"Captain John friend. He come here. I wait here.\""
+msgstr "\"Capitano John amico. Lui venire qui. Io aspettare qui.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B065_Beh_Lem"
+msgid "\"No name. I Beh Lem.\""
+msgstr "\"Niente nome. Io Beh Lem.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B065_Beh_Lem"
+msgid "\"I wait here. @Captain John come.\""
+msgstr "\"Io aspettare qui. @Capitano John venire.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "spea,huma,litt,lang,read"
+msgstr "parl,uman,ling,poco,legg,spea,huma,litt,lang,read"
+
+#. risposta a: spea,huma,litt,lang,read
+msgctxt "B065_Beh_Lem"
+msgid "\"@Captain John teach I human speak,\" the gargoyle says haltingly."
+msgstr "\"@Capitano John insegnare me parlare umano\", dice il gargoyle a fatica."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid "The gargoyle shrugs."
+msgstr "Il gargoyle si stringe nelle spalle."
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid "\"To greet you, human. To recognize you as the False @Prophet!\""
+msgstr "\"Salutarvi, umano. Riconoscere in voi il Falso @Profeta!\""
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid "\"Good $T, my friend"
+msgstr "\"Salute a voi"
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid "s"
+msgstr ", amici"
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid ". To have met @Valkadesh yet?\""
+msgstr ". Avere già incontrato @Valkadesh?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "capt,john,frie"
+msgstr "capi,john,amic,capt,frie"
+
+#. risposta a: capt,john,frie
+msgctxt "B065_Beh_Lem"
+msgid "\"To know Captain John! To help him and @Valkedesh in their work,\" the youngster says proudly."
+msgstr "\"Conoscere il Capitano John! Aiutare lui e @Valkadesh nel loro lavoro\", dice fiero il giovane."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "true"
+msgstr "vero,true"
+
+#. risposta a: true
+msgctxt "B065_Beh_Lem"
+msgid "\"To not receive a true name until I have proved myself @worthy.\""
+msgstr "\"Non ricevere un vero nome finché non mi sarò dimostrato @degno.\""
+
+#. risposta a: name
+msgctxt "B065_Beh_Lem"
+msgid "\"To be called Beh Lem, which means 'just one.' To have not yet received a @true name.\""
+msgstr "\"Essere chiamato Beh Lem, che significa 'soltanto uno'. Non avere ancora ricevuto un @vero nome.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "wort,prov"
+msgstr "degn,prov,meri,wort"
+
+#. risposta a: wort,prov
+msgctxt "B065_Beh_Lem"
+msgid "\"To not deserve a name yet. But to get one someday, just like my father @Valkadesh!\""
+msgstr "\"Non meritare ancora un nome. Ma ottenerne uno, un giorno, proprio come mio padre @Valkadesh!\""
+
+#. risposta a: job
+msgctxt "B065_Beh_Lem"
+msgid "\"To be here to help you, noble $P.\""
+msgstr "\"Essere qui per aiutarvi, nobile $P.\""
+
+#. risposta a: job
+msgctxt "B065_Beh_Lem"
+msgid "\"To be here to wait for Captain @John.\""
+msgstr "\"Essere qui ad aspettare il Capitano @John.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "fath,scho,valk"
+msgstr "padr,stud,valk,fath,scho"
+
+#. risposta a: fath,scho,valk
+msgctxt "B065_Beh_Lem"
+msgid "\"To very much respect Valkadesh my father.\""
+msgstr "\"Rispettare moltissimo Valkadesh, mio padre.\""
+
+#. risposta a: fath,scho,valk
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To want to be a scholar someday just like him!\"\n"
+msgstr "\n\n\"Volere diventare uno studioso, un giorno, proprio come lui!\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "dire"
+msgstr "indi,dire"
+
+#. risposta a: dire
+msgctxt "B065_Beh_Lem"
+msgid "\"To ask what directions were unclear?\""
+msgstr "\"Chiedere quali indicazioni non fossero chiare?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "join"
+msgstr "unis,segu,join"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "sacr"
+msgstr "sacr"
+
+#. risposta a: sacr
+msgctxt "B065_Beh_Lem"
+msgid "\"To not know much about that. But to be sure that @Valkadesh would know!\""
+msgstr "\"Non saperne molto. Ma essere certo che @Valkadesh lo saprebbe!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "cont,dili,pass"
+msgstr ""
+
+#. risposta a: cont,dili,pass
+msgctxt "B065_Beh_Lem"
+msgid "\"To be one of our guiding @principles.\""
+msgstr "\"Essere uno dei nostri @principi guida.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "prin"
+msgstr "prin"
+
+#. risposta a: prin
+msgctxt "B065_Beh_Lem"
+msgid "\"To be surprised that you don't know that!\""
+msgstr "\"Essere sorpreso che voi non lo sappiate!\""
+
+#. risposta a: prin
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To have three guiding principles - @control, @diligence, and @passion.\""
+msgstr "\n\n\"Avere tre principi guida: il @controllo, la @diligenza e la @passione.\""
+
+#. risposta a: prin
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To be the basis of all gargoyle beliefs.\""
+msgstr "\n\n\"Essere la base di tutte le credenze gargoyle.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "fals,prop"
+msgstr "fals,prof,prop"
+
+#. risposta a: fals,prop
+msgctxt "B065_Beh_Lem"
+msgid "\"To be feared by everybody - everybody except me and @Valkadesh, my father!\""
+msgstr "\"Essere temuto da tutti... tutti tranne me e @Valkadesh, mio padre!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "guid"
+msgstr "guid"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "leav"
+msgstr "lasc,vatt,leav"
+
+#. risposta a: leav
+msgctxt "B065_Beh_Lem"
+msgid "\"To wish to stay with you!\"\n*\n\"To not leave until there is peace between our races!\""
+msgstr "\"Volere restare con voi!\"\n*\n\"Non andarmene finché non ci sarà pace fra le nostre razze!\""
+
+#. risposta a: bye
+msgctxt "B065_Beh_Lem"
+msgid "\"May "
+msgstr "\"Che la "
+
+#. risposta a: bye
+#. u6-fix: il pezzo condizionale ha uno spazio finale: l'italiano cambia parola (nostra/vostra), non una lettera
+#, u6-fix
+msgctxt "B065_Beh_Lem"
+msgid "y"
+msgstr "vostra e la "
+
+#. risposta a: bye
+msgctxt "B065_Beh_Lem"
+msgid "our persistence and precision lead to success!\""
+msgstr "nostra perseveranza e precisione conducano al successo!\""
+
+#. risposta a: bye
+msgctxt "B065_Beh_Lem"
+msgid "\nDuring your absence, $9 decided to head for the surface, to inform Lord British of your progress."
+msgstr "\nDurante la vostra assenza, $9 ha deciso di tornare in superficie per informare Lord British dei vostri progressi."
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "lava,pits"
+msgstr "lava,pozz,foss,pits"
+
+#. risposta a: lava,pits
+msgctxt "B065_Beh_Lem"
+msgid "\"To be in danger from the lava! To stay far away!\""
+msgstr "\"Esserci pericolo nella lava! Starne ben lontani!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "moun"
+msgstr "mont,moun"
+
+#. risposta a: moun
+msgctxt "B065_Beh_Lem"
+msgid "\"To walk clockwise around the mountains from Hythloth to reach my father's @house.\""
+msgstr "\"Camminare in senso orario attorno alle montagne, da Hythloth, per raggiungere la @casa di mio padre.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "hous"
+msgstr "casa,dimo,hous"
+
+#. risposta a: hous
+msgctxt "B065_Beh_Lem"
+msgid "\"To find the house of Valkadesh my father through the pass east of the @Hall.\""
+msgstr "\"Trovare la casa di Valkadesh, mio padre, oltre il passo a est della @Sala.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "hall,know"
+msgstr "sala,cono,hall,know"
+
+#. risposta a: hall,know
+msgctxt "B065_Beh_Lem"
+msgid "\"To find the Hall of Knowledge to the south of the city.\""
+msgstr "\"Trovare la Sala della Conoscenza a sud della città.\""
+
+#. risposta a: hall,know
+msgctxt "B065_Beh_Lem"
+msgid "\"To avoid the Hall! To talk to @Valkadesh first!\""
+msgstr "\"Evitare la Sala! Parlare prima con @Valkadesh!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "all,ever"
+msgstr "tutt,ogni,all,ever"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "no"
+msgstr "no"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B065_Beh_Lem|parole"
+msgid "yes"
+msgstr "si,yes"
+
+#. risposta a: yes
+msgctxt "B065_Beh_Lem"
+msgid "\"Good! To know that he very much wanted to speak with you.\""
+msgstr "\"Bene! Sapere che lui desiderava molto parlare con voi.\""
+
+#. risposta a: *
+msgctxt "B065_Beh_Lem"
+msgid "\n\"To wish to meet Valkadesh?\" "
+msgstr "\n\"Desiderare incontrare Valkadesh?\" "
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\"To go with you and @guide you there!\""
+msgstr "\"Venire con voi e @guidarvi fin là!\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"Oh.\" The little gargoyle seems saddened."
+msgstr "\"Oh.\" Il piccolo gargoyle sembra rattristato."
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"To wish @directions to the house of Valkadesh?\" "
+msgstr "\"Desiderare @indicazioni per la casa di Valkadesh?\" "
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\"Then to not understand you.\""
+msgstr "\n\"Allora non capirvi.\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\"To go from the entrance to Hythloth westward, following the @mountains.\""
+msgstr "\"Andare verso ovest dall'ingresso di Hythloth, seguendo le @montagne.\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"Then to turn north, at the @Hall of Knowledge.\""
+msgstr "\n\n\"Poi svoltare a nord, presso la @Sala della Conoscenza.\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To walk east along the mountains until you come to a narrow pass.\""
+msgstr "\n\n\"Camminare verso est lungo le montagne fino a un passo stretto.\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To find the @house of Valkadesh through the pass!\""
+msgstr "\n\n\"Trovare la @casa di Valkadesh oltre il passo!\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To see it at 40 degrees south, 65 degrees east by the sextant.\""
+msgstr "\n\n\"Vederla a 40 gradi sud, 65 gradi est, secondo il sestante.\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"But to take care! To avoid the @lava pits and the @Hall of Knowledge!\""
+msgstr "\n\n\"Ma fare attenzione! Evitare le pozze di @lava e la @Sala della Conoscenza!\""
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\n\n\"To understand these @directions?\" "
+msgstr "\n\n\"Capire queste @indicazioni?\" "
+
+#. risposta a: y
+msgctxt "B065_Beh_Lem"
+msgid "\"Good!\""
+msgstr "\"Bene!\""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"To ask what was unclear?\""
+msgstr "\"Chiedere che cosa non fosse chiaro?\""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "The little gargoyle eagerly joins your group."
+msgstr "Il piccolo gargoyle si unisce entusiasta al vostro gruppo."
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"To wish very much to join you. But to not have enough room in your party for another.\""
+msgstr "\"Volere moltissimo unirmi a voi. Ma non esserci abbastanza posto nella vostra compagnia per un altro.\""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "$9 speaks. \"$G, I'll return to the surface and let everyone know of our progress.\""
+msgstr "$9 parla. \"$G, tornerò in superficie a far sapere a tutti dei nostri progressi.\""
+
+#. risposta a: n
+msgctxt "B065_Beh_Lem"
+msgid "\"To not be able to join you right now. To ask again later, perhaps.\"\n"
+msgstr "\"Non potermi unire a voi adesso. Chiedere di nuovo più tardi, forse.\"\n"
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B065_Beh_Lem|tabella"
+msgid "\"To know nothing about that.\""
+msgstr "\"Non saperne nulla.\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B065_Beh_Lem|tabella"
+msgid "\"To be young. To think you should ask someone older.\""
+msgstr "\"Essere giovane. Pensare che dovreste chiedere a qualcuno più anziano.\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B065_Beh_Lem|tabella"
+msgid "\"To truly wish I could help you with that.\""
+msgstr "\"Desiderare davvero potervi aiutare in questo.\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B065_Beh_Lem|tabella"
+msgid "\"To not understand what you mean by $Z.\""
+msgstr "\"Non capire che cosa intendiate con $Z.\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B065_Beh_Lem|tabella"
+msgid "\"To not have enough experience to answer that.\""
+msgstr "\"Non avere abbastanza esperienza per rispondere.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B066_Bolesh|nome"
+msgid "Bolesh"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B066_Bolesh|aspetto"
+msgid "a strong, winged gargoyle warrior. He is sorely wounded."
+msgstr "un robusto guerriero gargoyle alato, gravemente ferito."
+
+msgctxt "B066_Bolesh"
+msgid "\n"
+msgstr ""
+
+msgctxt "B066_Bolesh"
+msgid "The gargoyle struggles to sit up."
+msgstr "Il gargoyle si sforza di mettersi a sedere."
+
+msgctxt "B066_Bolesh"
+msgid "\n\nHe shouts, \"An-bal-sil-fer! Agra-lem! Agra-lem!\""
+msgstr "\n\nGrida: \"An-bal-sil-fer! Agra-lem! Agra-lem!\""
+
+msgctxt "B066_Bolesh"
+msgid "\n\nThe gargoyle collapses, exhausted.\n"
+msgstr "\n\nIl gargoyle ricade, sfinito.\n"
+
+msgctxt "B066_Bolesh"
+msgid "\n\nHe shouts, \"The False Prophet! Guards! Guards!\""
+msgstr "\n\nGrida: \"Il Falso Profeta! Guardie! Guardie!\""
+
+msgctxt "B066_Bolesh"
+msgid "\n\nThe gargoyle collapses, outraged but exhausted.\n"
+msgstr "\n\nIl gargoyle ricade, indignato ma sfinito.\n"
+
+msgctxt "B066_Bolesh"
+msgid "\n\n\"The False Prophet!\""
+msgstr "\n\n\"Il Falso Profeta!\""
+
+msgctxt "B066_Bolesh"
+msgid "\n\n\"But to wear the Amulet of Submission?\""
+msgstr "\n\n\"Ma portare l'Amuleto della Sottomissione?\""
+
+msgctxt "B066_Bolesh"
+msgid "\n\n\"Then to express awe at your honor and courage.\""
+msgstr "\n\n\"Allora esprimere ammirazione per il vostro onore e il vostro coraggio.\""
+
+msgctxt "B066_Bolesh"
+msgid "\"Greetings again, honored one.\""
+msgstr "\"Salutarvi di nuovo, voi che siete degno d'onore.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B066_Bolesh"
+msgid "\"To be named Bolesh Us-agra-lem, Bolesh the Troop-@Leader.\""
+msgstr "\"Chiamarmi Bolesh Us-agra-lem, Bolesh il @Capotruppa.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "job,lead"
+msgstr "lavo,mest,capo,guid,job,lead"
+
+#. risposta a: job,lead
+msgctxt "B066_Bolesh"
+msgid "\"To lead what remains of our forces into battle.\""
+msgstr "\"Guidare in battaglia ciò che resta delle nostre forze.\""
+
+#. risposta a: job,lead
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To have recently returned from a mission to your side of the world.\""
+msgstr "\n\n\"Essere tornato da poco da una missione nella vostra parte del mondo.\""
+
+#. risposta a: job,lead
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To have tried to reach the @Codex.\""
+msgstr "\n\n\"Avere cercato di raggiungere il @Codex.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "code"
+msgstr ""
+
+#. risposta a: code
+msgctxt "B066_Bolesh"
+msgid "\"To have had victory between our claws, but to have been thwarted on the verge of success!\""
+msgstr "\"Avere avuto la vittoria fra gli artigli, ma essere stato fermato a un passo dal successo!\""
+
+#. risposta a: code
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To have encountered an impervious @force field around the Codex.\""
+msgstr "\n\n\"Avere trovato un @campo di forza impenetrabile attorno al Codex.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "forc,fiel"
+msgstr "camp,forz,forc,fiel"
+
+#. risposta a: forc,fiel
+msgctxt "B066_Bolesh"
+msgid "\"To know that such a field surrounded the Codex when my people possessed it.\""
+msgstr "\"Sapere che un campo simile circondava il Codex quando il mio popolo lo possedeva.\""
+
+#. risposta a: forc,fiel
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To remember that only those on sacred @quests for wisdom could pass.\""
+msgstr "\n\n\"Ricordare che solo chi era impegnato in sacre @missioni in cerca di saggezza poteva passare.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "sacr,ques"
+msgstr "sacr,miss,impr,ques"
+
+#. risposta a: sacr,ques
+msgctxt "B066_Bolesh"
+msgid "\"To receive a sacred quest at the @Temple of Singularity.\""
+msgstr "\"Ricevere una sacra missione al @Tempio della Singolarità.\""
+
+#. risposta a: sacr,ques
+msgctxt "B066_Bolesh"
+msgid "\n\n\"But to be uncertain whether a human's request would be answered there.\""
+msgstr "\n\n\"Ma non essere certo che lì verrebbe esaudita la richiesta di un umano.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "temp,sing"
+msgstr ""
+
+#. risposta a: temp,sing
+msgctxt "B066_Bolesh"
+msgid "\"To find the temple in the mountains to the north.\""
+msgstr "\"Trovare il tempio fra le montagne a nord.\""
+
+#. risposta a: temp,sing
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To need to fly to get there, though!\""
+msgstr "\n\n\"Ma dover volare per arrivarci!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "fly"
+msgstr "vola,volo,ali,fly"
+
+#. risposta a: fly
+msgctxt "B066_Bolesh"
+msgid "\"Yes, to be accessible only to the superior winged gargoyles.\""
+msgstr "\"Sì, essere accessibile solo ai gargoyle alati, che sono superiori.\""
+
+#. risposta a: fly
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To be totally unreachable by land-bound worker gargoyles!\""
+msgstr "\n\n\"Essere del tutto irraggiungibile per i gargoyle lavoratori, costretti a terra!\""
+
+#. risposta a: fly
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To suppose that it is totally unreachable by land-bound humans as well.\""
+msgstr "\n\n\"Supporre che sia del tutto irraggiungibile anche per gli umani, costretti a terra come loro.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B066_Bolesh"
+msgid "\"Farewell, False Prophet.\""
+msgstr "\"Addio, Falso Profeta.\""
+
+#. risposta a: bye
+msgctxt "B066_Bolesh"
+msgid "\n\n\"To honor my people with your sacrifice.\"\n"
+msgstr "\n\n\"Onorare il mio popolo con il vostro sacrificio.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B066_Bolesh|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B066_Bolesh"
+msgid "Weakly, the gargoyle says, \"What?\""
+msgstr "Con un filo di voce, il gargoyle dice: \"Cosa?\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B067_Caretaker|nome"
+msgid "Caretaker"
+msgstr "Custode"
+
+#. Descrizione dell'aspetto
+msgctxt "B067_Caretaker|aspetto"
+msgid "an old, winged gargoyle. An odd device crafted of glass and metal rests upon his face."
+msgstr "un vecchio gargoyle alato. Sul volto porta uno strano congegno di vetro e metallo."
+
+msgctxt "B067_Caretaker"
+msgid "\n"
+msgstr ""
+
+msgctxt "B067_Caretaker"
+msgid "The gargoyle ignores you and continues writing.\n"
+msgstr "Il gargoyle vi ignora e continua a scrivere.\n"
+
+msgctxt "B067_Caretaker"
+msgid "\"Yes? To inquire about the reason for "
+msgstr "\"Sì? Chiedere il motivo di "
+
+msgctxt "B067_Caretaker"
+msgid "yet another "
+msgstr "ancora un'altra "
+
+msgctxt "B067_Caretaker"
+msgid "this "
+msgstr "questa "
+
+msgctxt "B067_Caretaker"
+msgid "interruption.\""
+msgstr "interruzione.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "code"
+msgstr ""
+
+#. risposta a: code
+msgctxt "B067_Caretaker"
+msgid "\"To suppose that you are making a joke.\""
+msgstr "\"Supporre che stiate scherzando.\""
+
+#. risposta a: code
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To know as well as you that you took the Codex to your side of the world!\""
+msgstr "\n\n\"Sapere bene quanto voi che il Codex l'avete portato voi nella vostra parte del mondo!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "temp,sing"
+msgstr ""
+
+#. risposta a: temp,sing
+msgctxt "B067_Caretaker"
+msgid "\"To not be a signpost!\""
+msgstr "\"Non essere un cartello stradale!\""
+
+#. risposta a: temp,sing
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To find the Temple of Singularity in the mountains to the north - if you can @fly!\""
+msgstr "\n\n\"Trovare il Tempio della Singolarità fra le montagne a nord... se sapete @volare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "fly"
+msgstr "vola,volo,ali,fly"
+
+#. risposta a: fly
+msgctxt "B067_Caretaker"
+msgid "\"To be unable to reach the mountain-locked Temple of Singularity on foot.\""
+msgstr "\"Non potersi raggiungere a piedi il Tempio della Singolarità, chiuso fra le montagne.\""
+
+#. risposta a: fly
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To only be able to reach that holy place if you are a winged gargoyle.\""
+msgstr "\n\n\"Potere raggiungere quel luogo sacro solo se si è gargoyle alati.\""
+
+#. risposta a: fly
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To find this most fitting and proper.\""
+msgstr "\n\n\"Trovarlo quanto mai giusto e appropriato.\""
+
+#. risposta a: fly
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To see no reason to let human riff-raff into the Temple.\""
+msgstr "\n\n\"Non vedere motivo di lasciar entrare nel Tempio la marmaglia umana.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "lens"
+msgstr "lent,lens"
+
+#. risposta a: lens
+msgctxt "B067_Caretaker"
+msgid "\"To find what you seek in the @Vortex Chamber.\""
+msgstr "\"Trovare ciò che cercate nella Camera del @Vortice.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "book,ritu"
+msgstr "libr,ritu,book"
+
+#. risposta a: book,ritu
+msgctxt "B067_Caretaker"
+msgid "\"To find what you seek in the @Librum Chamber.\""
+msgstr "\"Trovare ciò che cercate nella Camera @Librum.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "cube"
+msgstr "cubo,cube"
+
+#. risposta a: cube
+msgctxt "B067_Caretaker"
+msgid "\"To regret that that item is lost, stolen by human thieves years ago.\""
+msgstr "\"Rimpiangere che quell'oggetto sia perduto, rubato anni fa da ladri umani.\""
+
+#. risposta a: cube
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To have heard the humans mention the name @Stonegate as they fled.\""
+msgstr "\n\n\"Avere sentito gli umani fare il nome di @Stonegate, mentre fuggivano.\""
+
+#. risposta a: cube
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To have heard them say they would sail through Lost Hope Bay.\""
+msgstr "\n\n\"Averli sentiti dire che avrebbero navigato attraverso la Baia della Speranza Perduta.\""
+
+#. risposta a: cube
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To know nothing more about its whereabouts.\""
+msgstr "\n\n\"Non sapere altro su dove si trovi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "moon"
+msgstr "piet,luna,moon"
+
+#. risposta a: moon
+msgctxt "B067_Caretaker"
+msgid "\"To admit ignorance regarding the location of the moonstones.\""
+msgstr "\"Ammettere di ignorare dove si trovino le pietre lunari.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "ston,gate"
+msgstr ""
+
+#. risposta a: ston,gate
+msgctxt "B067_Caretaker"
+msgid "\"To suspect it to be someplace in the human-filled Underworld.\""
+msgstr "\"Sospettare che sia da qualche parte nel mondo sotterraneo, pieno di umani.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B067_Caretaker"
+msgid "\"To be called the Caretaker, in lieu of a name.\""
+msgstr "\"Essere chiamato il Custode, in luogo di un nome.\""
+
+#. risposta a: name
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To be honored by being allowed to perform my @duties as caretaker of this @Hall.\""
+msgstr "\n\n\"Avere l'onore di poter svolgere i miei @doveri di custode di questa @Sala.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "job,dut,care"
+msgstr "lavo,mest,dove,cust,job,dut,care"
+
+#. risposta a: job,dut,care
+msgctxt "B067_Caretaker"
+msgid "\"To care for my race's artifacts that rest here in the @Hall of Knowledge.\""
+msgstr "\"Avere cura dei manufatti della mia razza custoditi qui nella @Sala della Conoscenza.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "hall,know"
+msgstr "sala,cono,hall,know"
+
+#. risposta a: hall,know
+msgctxt "B067_Caretaker"
+msgid "\"To keep the treasured artifacts of our race here in this Hall, in the three @chambers.\""
+msgstr "\"Conservare i preziosi manufatti della nostra razza qui in questa Sala, nelle tre @camere.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "cham,vort,libr,huma"
+msgstr "came,stan,vort,libr,uman,cham,huma"
+
+#. risposta a: cham,vort,libr,huma
+msgctxt "B067_Caretaker"
+msgid "\"To have three rooms here:\""
+msgstr "\"Esserci tre stanze, qui:\""
+
+#. risposta a: cham,vort,libr,huma
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To keep artifacts from the @Underworld in the Human Chamber, to the east.\""
+msgstr "\n\n\"Conservare i manufatti del @mondo sotterraneo nella Camera Umana, a est.\""
+
+#. risposta a: cham,vort,libr,huma
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To keep valuable books in the Librum Chamber, to the west.\""
+msgstr "\n\n\"Conservare i libri preziosi nella Camera Librum, a ovest.\""
+
+#. risposta a: cham,vort,libr,huma
+msgctxt "B067_Caretaker"
+msgid "\n\n\"And to keep the @Cube and the @Lens in the Vortex Chamber, to the south.\""
+msgstr "\n\n\"E conservare il @Cubo e la @Lente nella Camera del Vortice, a sud.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "unde"
+msgstr "mond,sott,unde"
+
+#. risposta a: unde
+msgctxt "B067_Caretaker"
+msgid "\"Yes, the Underworld. To believe you know it as 'Britannia.'\""
+msgstr "\"Sì, il mondo sotterraneo. Credere che voi lo conosciate come 'Britannia'.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B067_Caretaker"
+msgid "Without another word, the gargoyle returns to his work.\n"
+msgstr "Senza aggiungere altro, il gargoyle torna al suo lavoro.\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B067_Caretaker|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B067_Caretaker"
+msgid "\"To lack any time for idle chatter.\""
+msgstr "\"Non avere tempo per le chiacchiere oziose.\""
+
+#. risposta a: *
+msgctxt "B067_Caretaker"
+msgid "\n\n\"To desire you to get to the point and then depart.\""
+msgstr "\n\n\"Desiderare che veniate al punto e poi ve ne andiate.\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B068_Draxinusom|nome"
+msgid "Draxinusom"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B068_Draxinusom|aspetto"
+msgid "a large, winged gargoyle of regal bearing."
+msgstr "un grande gargoyle alato dal portamento regale."
+
+msgctxt "B068_Draxinusom"
+msgid "\n"
+msgstr ""
+
+msgctxt "B068_Draxinusom"
+msgid "The gargoyle screams, \"An-bal-sil-fer! Klep lem! Por-aylem ter-ort ka!\"\n"
+msgstr "Il gargoyle urla: \"An-bal-sil-fer! Klep lem! Por-aylem ter-ort ka!\"\n"
+
+msgctxt "B068_Draxinusom"
+msgid "\"To be honored by your presence, noble $P. To feel sorrow that matters of state prevent conversation.\""
+msgstr "\"Essere onorato dalla vostra presenza, nobile $P. Dolermi che gli affari di stato impediscano di conversare.\""
+
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"To summon you when proper time for your sacrifice has come.\"\n"
+msgstr "\n\n\"Convocarvi quando sarà giunto il momento del vostro sacrificio.\"\n"
+
+msgctxt "B068_Draxinusom"
+msgid "\"To refrain from slaying you only because of the presence of the child, False Prophet!\""
+msgstr "\"Astenermi dall'uccidervi solo per la presenza del piccolo, Falso Profeta!\""
+
+msgctxt "B068_Draxinusom"
+msgid "\n\n"
+msgstr ""
+
+msgctxt "B068_Draxinusom"
+msgid "\"To demand to know why you have returned here, False Prophet!\""
+msgstr "\"Esigere di sapere perché siate di nuovo qui, Falso Profeta!\""
+
+msgctxt "B068_Draxinusom"
+msgid "\"To express astonishment at your audacity, False Prophet!\""
+msgstr "\"Esprimere stupore per la vostra audacia, Falso Profeta!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "surr,sacr"
+msgstr "resa,arre,sacr,surr"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B068_Draxinusom"
+msgid "\"To be named Draxinusom, leader of our race.\""
+msgstr "\"Chiamarmi Draxinusom, capo della nostra razza.\""
+
+#. risposta a: name
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"To demand to know why you have come before me!\""
+msgstr "\n\n\"Esigere di sapere perché vi presentiate al mio cospetto!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B068_Draxinusom"
+msgid "\"To be the leader of our race. To have little time to waste chatting with the False Prophet!\""
+msgstr "\"Essere il capo della nostra razza. Avere poco tempo da sprecare in chiacchiere con il Falso Profeta!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B068_Draxinusom"
+msgid "\"Flee, False Prophet! To seize you for sacrifice the instant my army returns from the Underworld!\""
+msgstr "\"Fuggite, Falso Profeta! Catturarvi per il sacrificio non appena il mio esercito tornerà dal mondo sotterraneo!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "*"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "seer,scho,sacr,talk,valk,naxa"
+msgstr "vegg,stud,sacr,parl,valk,naxa,seer,scho,talk"
+
+#. risposta a: seer,scho,sacr,talk,valk,naxa
+msgctxt "B068_Draxinusom"
+msgid "The gargoyle shows you a crystal amulet dangling from a leather cord."
+msgstr "Il gargoyle vi mostra un amuleto di cristallo che pende da un laccio di cuoio."
+
+#. risposta a: seer,scho,sacr,talk,valk,naxa
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"Hsss....To consent to wear this?\" "
+msgstr "\n\n\"Hsss... Acconsentire a indossare questo?\" "
+
+#. risposta a: seer,scho,sacr,talk,valk,naxa
+msgctxt "B068_Draxinusom"
+msgid "\n\nTrusted Dupre whispers frantically to you, \"You mustn't! It's some sort of magical trap!\""
+msgstr "\n\nIl fido Dupre vi sussurra concitato: \"Non dovete! Dev'essere una specie di trappola magica!\""
+
+#. risposta a: seer,scho,sacr,talk,valk,naxa
+msgctxt "B068_Draxinusom"
+msgid "\n\nThe gargoyle waits impatiently for an answer. \"Yes or no, False Prophet?\" "
+msgstr "\n\nIl gargoyle attende spazientito una risposta. \"Sì o no, Falso Profeta?\" "
+
+#. risposta a: bye
+msgctxt "B068_Draxinusom"
+msgid "\"To have known it all along!\""
+msgstr "\"Averlo saputo fin dall'inizio!\""
+
+#. risposta a: bye
+#. u6-fix: nell'originale le due battute restavano attaccate senza a capo
+#, u6-fix
+msgctxt "B068_Draxinusom"
+msgid "\"To be a fool for trusting the False Prophet for a moment!\""
+msgstr "\n\n\"Essere stato uno sciocco a fidarmi del Falso Profeta anche solo per un momento!\""
+
+#. risposta a: *
+msgctxt "B068_Draxinusom"
+msgid "\"To be suspicious of thy motives...\""
+msgstr "\"Diffidare delle vostre intenzioni...\""
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B068_Draxinusom|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B068_Draxinusom"
+msgid "\"To be necessary for surrender! To ask again for your acceptance of this.\"\n\nYour answer: "
+msgstr "\"Essere necessario per la resa! Chiedervi di nuovo di accettarlo.\"\n\nLa vostra risposta: "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B068_Draxinusom|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "The gargoyle hands you the amulet, and you slip the leather loop over your head."
+msgstr "Il gargoyle vi porge l'amuleto, e voi vi fate passare il laccio di cuoio attorno al collo."
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"To surprise me with the nobility of your deed. To no longer be a threat to my people.\""
+msgstr "\n\n\"Sorprendermi con la nobiltà del vostro gesto. Non essere più una minaccia per il mio popolo.\""
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"To bid you to travel among my people, talk to them, learn our ways.\""
+msgstr "\n\n\"Invitarvi a viaggiare fra la mia gente, a parlare con loro, a imparare i nostri costumi.\""
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\n\n\"To inform you when the time of your sacrifice has come.\"\n"
+msgstr "\n\n\"Informarvi quando sarà giunto il momento del vostro sacrificio.\"\n"
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\"Begone, False Prophet! To seize you for sacrifice the instant my army returns from the Underworld!\""
+msgstr "\"Andatevene, Falso Profeta! Catturarvi per il sacrificio non appena il mio esercito tornerà dal mondo sotterraneo!\""
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\"To be here to surrender?\" "
+msgstr "\"Essere qui per arrendervi?\" "
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\"To be willing to die to save my people?\" "
+msgstr "\"Accettare di morire per salvare il mio popolo?\" "
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\"To grant me your life?\" "
+msgstr "\"Concedermi la vostra vita?\" "
+
+#. risposta a: y
+msgctxt "B068_Draxinusom"
+msgid "\"Why?\""
+msgstr "\"Perché?\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B068_Draxinusom|tabella"
+msgid "\"To ignore the rhetoric of the False Prophet!\""
+msgstr "\"Ignorare la retorica del Falso Profeta!\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B068_Draxinusom|tabella"
+msgid "\"To grow impatient with your babbling!\""
+msgstr "\"Perdere la pazienza con i vostri vaniloqui!\""
+
+#. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
+msgctxt "B068_Draxinusom|tabella"
+msgid "\"To warn you of imminent attack!\""
+msgstr "\"Avvertirvi di un attacco imminente!\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B069_Naxatilor|nome"
+msgid "Naxatilor"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B069_Naxatilor|aspetto"
+msgid "a dark, rough-skinned gargoyle."
+msgstr "un gargoyle scuro, dalla pelle ruvida."
+
+msgctxt "B069_Naxatilor"
+msgid "\n"
+msgstr ""
+
+msgctxt "B069_Naxatilor"
+msgid "The venerable gargoyle does not acknowledge your presence.\n"
+msgstr "Il venerabile gargoyle non dà segno di accorgersi della vostra presenza.\n"
+
+msgctxt "B069_Naxatilor"
+msgid "\"To have nothing to say to you, False Prophet!\"\n"
+msgstr "\"Non avere nulla da dirvi, Falso Profeta!\"\n"
+
+msgctxt "B069_Naxatilor"
+msgid "\"To greet you again, $P.\""
+msgstr "\"Salutarvi di nuovo, $P.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\"To greet you, $P, Avatar of the Underworld.\""
+msgstr "\"Salutarvi, $P, Avatar del mondo sotterraneo.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To see the Amulet of Submission around your neck.\""
+msgstr "\n\n\"Vedere l'Amuleto della Sottomissione al vostro collo.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To consider your acceptance of this both noble and wise.\""
+msgstr "\n\n\"Considerare la vostra accettazione un gesto nobile e saggio insieme.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n"
+msgstr ""
+
+msgctxt "B069_Naxatilor"
+msgid "\"To observe by your aura that such honorable deeds are rare for you.\""
+msgstr "\"Osservare dalla vostra aura che gesti così onorevoli sono rari, per voi.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To not be surprised, then, that you are @fated to destroy a world.\""
+msgstr "\n\n\"Non stupirmi, dunque, che il vostro @destino sia distruggere un mondo.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\"To observe by your aura that you are not a being of evil.\""
+msgstr "\"Osservare dalla vostra aura che non siete una creatura malvagia.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To regret for your sake, then, that you are @fated to destroy a world.\""
+msgstr "\n\n\"Dolermi per voi, dunque, che il vostro @destino sia distruggere un mondo.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\"To observe by your aura that you are truly a being of honor.\""
+msgstr "\"Osservare dalla vostra aura che siete davvero una creatura d'onore.\""
+
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To be surprised, then, that you are @fated to destroy a world.\""
+msgstr "\n\n\"Stupirmi, dunque, che il vostro @destino sia distruggere un mondo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "scho,valk"
+msgstr "stud,valk,scho"
+
+#. risposta a: scho,valk
+msgctxt "B069_Naxatilor"
+msgid "\"To have spoken to Scholar Valkadesh?\""
+msgstr "\"Avere parlato con lo Studioso Valkadesh?\""
+
+#. risposta a: scho,valk
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Then surely to know what harm you have caused my world!\""
+msgstr "\n\n\"Allora sapere di certo quale danno avete causato al mio mondo!\""
+
+#. risposta a: scho,valk
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To have no @choice but to return the Codex!\""
+msgstr "\n\n\"Non avere altra @scelta che restituire il Codex!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "fate,dest,worl"
+msgstr "dest,fato,mond,fate,worl"
+
+#. risposta a: fate,dest,worl
+msgctxt "B069_Naxatilor"
+msgid "\"To have wreaked great havoc in this land by your theft of the Codex!\""
+msgstr "\"Avere seminato grande rovina in questa terra con il vostro furto del Codex!\""
+
+#. risposta a: fate,dest,worl
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To have no @choice but to return it!\""
+msgstr "\n\n\"Non avere altra @scelta che restituirlo!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "choi,retu"
+msgstr "scel,rest,ripo,choi,retu"
+
+#. risposta a: choi,retu
+msgctxt "B069_Naxatilor"
+msgid "\"To see only two alternatives: to return the @Codex, or to give up your life.\""
+msgstr "\"Vedere solo due alternative: restituire il @Codex, o rinunciare alla vostra vita.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "sacr"
+msgstr "sacr"
+
+#. risposta a: sacr
+msgctxt "B069_Naxatilor"
+msgid "\"Hss...Yes, to know of the three meanings of that word.\""
+msgstr "\"Hss... Sì, conoscere i tre significati di quella parola.\""
+
+#. risposta a: sacr
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To ask to which type of sacrifice you refer: @self, @others or items of @value?\""
+msgstr "\n\n\"Chiedere a quale tipo di sacrificio vi riferiate: di voi @stessi, degli @altri o di oggetti di @valore?\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "self"
+msgstr "stes,vita,self"
+
+#. risposta a: self
+msgctxt "B069_Naxatilor"
+msgid "\"To admire your willingness to sacrifice your life for the good of my people.\""
+msgstr "\"Ammirare la vostra disponibilità a sacrificare la vita per il bene del mio popolo.\""
+
+#. risposta a: self
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"But to doubt that that is the meaning of the prophecy.\""
+msgstr "\n\n\"Ma dubitare che sia questo il significato della profezia.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "othe"
+msgstr "altr,othe"
+
+#. risposta a: othe
+msgctxt "B069_Naxatilor"
+msgid "\"What?!\""
+msgstr "\"Cosa?!\""
+
+#. risposta a: othe
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To suggest that you can atone for your misdeed by bathing in the blood of others?!\""
+msgstr "\n\n\"Suggerire di poter espiare la vostra colpa bagnandovi nel sangue altrui?!\""
+
+#. risposta a: othe
+msgctxt "B069_Naxatilor"
+msgid "\"To find such thoughts well in keeping with the blackness of your aura!\""
+msgstr "\"Trovare tali pensieri in perfetta armonia con l'oscurità della vostra aura!\""
+
+#. risposta a: othe
+msgctxt "B069_Naxatilor"
+msgid "\"To find such thoughts unworthy of your honorable aura!\""
+msgstr "\"Trovare tali pensieri indegni della vostra aura onorevole!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "valu,item"
+msgstr "valo,ogge,beni,valu,item"
+
+#. risposta a: valu,item
+msgctxt "B069_Naxatilor"
+msgid "\"To know of only one item of true value--the Codex itself.\""
+msgstr "\"Conoscere un solo oggetto di vero valore: il Codex stesso.\""
+
+#. risposta a: valu,item
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Surely not to destroy the Codex!?\" "
+msgstr "\n\n\"Volere forse distruggere il Codex!?\" "
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "vort,ritu,retu"
+msgstr "vort,ritu,retu"
+
+#. risposta a: vort,ritu,retu
+msgctxt "B069_Naxatilor"
+msgid "\"To direct you to go to the Hall of Knowledge, south of here.\""
+msgstr "\"Indicarvi di andare alla Sala della Conoscenza, a sud di qui.\""
+
+#. risposta a: vort,ritu,retu
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"There to read the Book of Ritual.\""
+msgstr "\n\n\"Là leggere il Libro del Rituale.\""
+
+#. risposta a: vort,ritu,retu
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"There also to get the Vortex Lens!\""
+msgstr "\n\n\"Là prendere anche la Lente del Vortice!\""
+
+#. risposta a: vort,ritu,retu
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Then to return here, where I will tell you what must be done!\""
+msgstr "\n\n\"Poi tornare qui, dove vi dirò che cosa si deve fare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "both,peop"
+msgstr "entr,popo,both,peop"
+
+#. risposta a: both,peop
+msgctxt "B069_Naxatilor"
+msgid "\"To be able to see the @Vortex from both sides of the world!\""
+msgstr "\"Potersi vedere il @Vortice da entrambe le parti del mondo!\""
+
+#. risposta a: both,peop
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To benefit both races equally if the Codex is @returned there!\""
+msgstr "\n\n\"Giovare a entrambe le razze in egual misura, se il Codex vi viene @restituito!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B069_Naxatilor"
+msgid "\"To be called Naxatilor.\""
+msgstr "\"Chiamarmi Naxatilor.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B069_Naxatilor"
+msgid "\"To be a seer, mystic advisor to my people.\""
+msgstr "\"Essere un veggente, consigliere mistico del mio popolo.\""
+
+#. risposta a: job
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"But to be unable to avert what is written in the Book of Prophecies.\""
+msgstr "\n\n\"Ma non potere evitare ciò che è scritto nel Libro delle Profezie.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "lens,huma,seco"
+msgstr "lent,uman,seco,lens,huma"
+
+#. risposta a: lens,huma,seco
+msgctxt "B069_Naxatilor"
+msgid "\"To be sure to show the human lensmaker the Vortex Lens.\""
+msgstr "\"Ricordarvi di mostrare la Lente del Vortice al fabbricante di lenti umano.\""
+
+#. risposta a: lens,huma,seco
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Also to be sure to tell the human lensmaker that his lens must be concave!\""
+msgstr "\n\n\"E ricordarvi anche di dire al fabbricante di lenti umano che la sua lente deve essere concava!\""
+
+#. risposta a: lens,huma,seco
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To be most important--concave!\""
+msgstr "\n\n\"Essere importantissimo: concava!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "code"
+msgstr ""
+
+#. risposta a: code
+msgctxt "B069_Naxatilor"
+msgid "\"To know not where the Codex is.\""
+msgstr "\"Non sapere dove sia il Codex.\""
+
+#. risposta a: code
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"But to remember that Captain Bolesh just returned from the Codex!\""
+msgstr "\n\n\"Ma ricordare che il Capitano Bolesh è appena tornato dal Codex!\""
+
+#. risposta a: code
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To suggest you seek him. To try the healer's house to the north.\""
+msgstr "\n\n\"Suggerirvi di cercarlo. Provare alla casa del guaritore, a nord.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "hall,know"
+msgstr "sala,cono,hall,know"
+
+#. risposta a: hall,know
+msgctxt "B069_Naxatilor"
+msgid "\"To find the Vortex Lens in the Hall of Knowledge, south of here.\""
+msgstr "\"Trovare la Lente del Vortice nella Sala della Conoscenza, a sud di qui.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B069_Naxatilor"
+msgid "\"Farewell! To return when you have visited the Hall of Knowledge!\"\n"
+msgstr "\"Addio! Tornare quando avrete visitato la Sala della Conoscenza!\"\n"
+
+#. risposta a: bye
+msgctxt "B069_Naxatilor"
+msgid "\"Farewell, $P. To return when there is more we can discuss.\"\n"
+msgstr "\"Addio, $P. Tornare quando ci sarà altro di cui discutere.\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\"To have no time to discuss that.\""
+msgstr "\"Non avere tempo per discuterne.\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\"Yes, to see that the Vortex Lens is no longer whole.\""
+msgstr "\"Sì, vedere che la Lente del Vortice non è più intera.\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To go to the lensmaker, whose house is northeast of here.\""
+msgstr "\n\n\"Andare dal fabbricante di lenti, la cui casa è a nord-est di qui.\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To get the lens repaired there!\""
+msgstr "\n\n\"Là farvi riparare la lente!\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Then to return here with the whole lens!\"\n"
+msgstr "\n\n\"Poi tornare qui con la lente intera!\"\n"
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\"To require the Vortex Lens, foolish human!\""
+msgstr "\"Avere bisogno della Lente del Vortice, sciocco umano!\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To waste no more time!\""
+msgstr "\n\n\"Non perdere altro tempo!\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To go to the @Hall of Knowledge and get the lens!\""
+msgstr "\n\n\"Andare alla @Sala della Conoscenza e prendere la lente!\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To bring it to me personally, Avatar!\""
+msgstr "\n\n\"Portarla a me di persona, Avatar!\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\"Good, to see that you have the Vortex Lens.\""
+msgstr "\"Bene, vedere che avete la Lente del Vortice.\""
+
+#. risposta a: *
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To have read the Book of Ritual as well?\" "
+msgstr "\n\n\"Avere letto anche il Libro del Rituale?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B069_Naxatilor|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B069_Naxatilor"
+msgid "\"Then to go to the Hall of Knowledge and do so!\"\n"
+msgstr "\"Allora andare alla Sala della Conoscenza a leggerlo!\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B069_Naxatilor|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\"Good. To be unable to reverse the ritual myself.\""
+msgstr "\"Bene. Non potere invertire il rituale da solo.\""
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"But to know that the Codex itself will say how to return it to the Vortex.\""
+msgstr "\n\n\"Ma sapere che il Codex stesso dirà come riportarlo nel Vortice.\""
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To know also that you will need a second lens.\""
+msgstr "\n\n\"Sapere anche che vi servirà una seconda lente.\""
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To require a human-crafted @lens, so that your people may also see the @Codex.\""
+msgstr "\n\n\"Occorrere una @lente fabbricata dagli umani, perché anche il vostro popolo possa vedere il @Codex.\""
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\"To be utterly without hope in the face of such ignorance.\""
+msgstr "\"Essere del tutto senza speranza di fronte a tanta ignoranza.\""
+
+#. risposta a: y
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To refuse to converse with a daemon.\"\n"
+msgstr "\n\n\"Rifiutarmi di conversare con un demone.\"\n"
+
+#. risposta a: n
+msgctxt "B069_Naxatilor"
+msgid "\"Perhaps to have another alternative...\""
+msgstr "\"Forse esserci un'altra via...\""
+
+#. risposta a: n
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"Yes! To return the Codex to the @Vortex!\""
+msgstr "\n\n\"Sì! Riportare il Codex nel @Vortice!\""
+
+#. risposta a: n
+msgctxt "B069_Naxatilor"
+msgid "\n\n\"To then be available to @both our peoples!\""
+msgstr "\n\n\"Allora essere a disposizione di @entrambi i nostri popoli!\""
+
+#. Nome dell'NPC (compare in "Tu vedi..." e nei ritratti)
+msgctxt "B070_Valkadesh|nome"
+msgid "Valkadesh"
+msgstr ""
+
+#. Descrizione dell'aspetto
+msgctxt "B070_Valkadesh|aspetto"
+msgid "a tall, thin, winged gargoyle.\n"
+msgstr "un gargoyle alato, alto e magro.\n"
+
+#. u6-fix: l'originale ha un apostrofo al posto del ` (maiuscola) davanti al segnaposto
+#, u6-fix
+msgctxt "B070_Valkadesh"
+msgid "\"Greetings, friend '$P.\""
+msgstr "\"Salutarvi con amicizia, `$P.\""
+
+msgctxt "B070_Valkadesh"
+msgid "\n\n"
+msgstr ""
+
+msgctxt "B070_Valkadesh"
+msgid "\"To see you have done the honorable thing.\""
+msgstr "\"Vedere che avete agito con onore.\""
+
+msgctxt "B070_Valkadesh"
+msgid "\n\"To have earned much respect from my people by doing this!\""
+msgstr "\n\"Avere così guadagnato molto rispetto presso il mio popolo!\""
+
+msgctxt "B070_Valkadesh"
+msgid "\"To hope your travels have brought you wisdom?\" "
+msgstr "\"Sperare che i vostri viaggi vi abbiano portato saggezza?\" "
+
+#. Tasti accettati come risposta (es. "yn" = si/no)
+msgctxt "B070_Valkadesh|tasti"
+msgid "yn"
+msgstr "sny"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "y"
+msgstr "s,y"
+
+#. risposta a: y
+msgctxt "B070_Valkadesh"
+msgid "\"To wish to hear about it!\""
+msgstr "\"Desiderare sentirne parlare!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "n"
+msgstr ""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\"To regret that, and to wish to aid you.\""
+msgstr "\"Dolermene, e desiderare aiutarvi.\""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\"To offer greetings, False Prophet.\""
+msgstr "\"Porgervi il mio saluto, Falso Profeta.\""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To have waited long for you to return to this side of the world.\""
+msgstr "\n\n\"Avere atteso a lungo che tornaste in questa parte del mondo.\""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To believe that the Book of Prophecies is wrong.\""
+msgstr "\n\n\"Credere che il Libro delle Profezie sbagli.\""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To believe that I can reason with you, persuade you to spare my people.\""
+msgstr "\n\n\"Credere di poter ragionare con voi, persuadervi a risparmiare il mio popolo.\""
+
+#. risposta a: n
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To wish to address you honorably: To ask your name?\"\n"
+msgstr "\n\n\"Desiderare rivolgermi a voi con onore: chiedervi il vostro nome?\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "*"
+msgstr ""
+
+#. risposta a: *
+#. u6-fix: l'originale ha un apostrofo al posto del ` (maiuscola) davanti al segnaposto
+#, u6-fix
+msgctxt "B070_Valkadesh"
+msgid "\"Noble '$0, to see that you are a being of honor and respect.\""
+msgstr "\"Nobile `$0, vedere che siete una creatura d'onore e di rispetto.\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To not betray that honor - to return the @Codex!\""
+msgstr "\n\n\"Non tradire quell'onore: restituire il @Codex!\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To save my people from the @prophecy!\""
+msgstr "\n\n\"Salvare il mio popolo dalla @profezia!\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n"
+msgstr ""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "name"
+msgstr "nome,name"
+
+#. risposta a: name
+msgctxt "B070_Valkadesh"
+msgid "\"To be called Valkadesh Wis-lem, Valkadesh the Scholar.\""
+msgstr "\"Chiamarmi Valkadesh Wis-lem, Valkadesh lo Studioso.\""
+
+#. risposta a: name
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To have been given a @partial name. To have yet to achieve full honor.\""
+msgstr "\n\n\"Avere ricevuto un nome @parziale. Non avere ancora raggiunto il pieno onore.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "job"
+msgstr "lavo,mest,job"
+
+#. risposta a: job
+msgctxt "B070_Valkadesh"
+msgid "\"To be a Scholar. To be seeking a way to avert the @prophecy.\""
+msgstr "\"Essere uno Studioso. Cercare un modo di sventare la @profezia.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "part,full,hono"
+msgstr "parz,pien,onor,part,full,hono"
+
+#. risposta a: part,full,hono
+msgctxt "B070_Valkadesh"
+msgid "\"To be greatly honored by even a partial name.\""
+msgstr "\"Essere molto onorato anche solo da un nome parziale.\""
+
+#. risposta a: part,full,hono
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To be customary among my people to give names only to those most worthy.\""
+msgstr "\n\n\"Essere usanza, fra il mio popolo, dare nomi solo ai più meritevoli.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "prop"
+msgstr "prof,prop"
+
+#. risposta a: prop
+msgctxt "B070_Valkadesh"
+msgid "\"To be written in the Book of Prophecies that you would destroy our world.\""
+msgstr "\"Essere scritto nel Libro delle Profezie che voi avreste distrutto il nostro mondo.\""
+
+#. risposta a: prop
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To also be written that only the @sacrifice of the False Prophet would save us.\""
+msgstr "\n\n\"Essere scritto anche che solo il @sacrificio del Falso Profeta ci avrebbe salvati.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "code"
+msgstr ""
+
+#. risposta a: code
+msgctxt "B070_Valkadesh"
+msgid "\"To believe that it is not too late.\""
+msgstr "\"Credere che non sia troppo tardi.\""
+
+#. risposta a: code
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To beg you to return the Codex.\""
+msgstr "\n\n\"Supplicarvi di restituire il Codex.\""
+
+#. risposta a: code
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Avert the @prophecy! Save your life, and my people's lives as well!\""
+msgstr "\n\n\"Sventate la @profezia! Salvate la vostra vita, e anche quella del mio popolo!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "sacr"
+msgstr "sacr"
+
+#. risposta a: sacr
+msgctxt "B070_Valkadesh"
+msgid "\"To be the only alternative to returning the Codex.\""
+msgstr "\"Essere l'unica alternativa alla restituzione del Codex.\""
+
+#. risposta a: sacr
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Without the Codex, to have no @choice but to sacrifice your life!\""
+msgstr "\n\n\"Senza il Codex, non avere altra @scelta che sacrificare la vostra vita!\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "choi"
+msgstr "scel,choi"
+
+#. risposta a: choi
+msgctxt "B070_Valkadesh"
+msgid "\"Wait! To know that sacrifice has three meanings: of self, of others and of valuables.\""
+msgstr "\"Aspettate! Sapere che il sacrificio ha tre significati: di sé, degli altri e dei beni preziosi.\""
+
+#. risposta a: choi
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Perhaps to find a better @answer in one of those other meanings.\""
+msgstr "\n\n\"Forse trovare una @risposta migliore in uno di quegli altri significati.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "find,answ"
+msgstr "risp,trov,find,answ"
+
+#. risposta a: find,answ
+msgctxt "B070_Valkadesh"
+msgid "\"To be unable to help more.\""
+msgstr "\"Non potervi aiutare oltre.\""
+
+#. risposta a: find,answ
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To suggest you seek out @Naxatilor himself for further enlightenment.\""
+msgstr "\n\n\"Suggerirvi di cercare @Naxatilor in persona per ulteriori lumi.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "naxa,seer"
+msgstr "naxa,vegg,seer"
+
+#. risposta a: naxa,seer
+msgctxt "B070_Valkadesh"
+msgid "\"To learn much from Naxatilor, the wisest gargoyle.\""
+msgstr "\"Imparare molto da Naxatilor, il più saggio dei gargoyle.\""
+
+#. risposta a: naxa,seer
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To find his chambers just to the northeast of the Hall of Knowledge.\""
+msgstr "\n\n\"Trovare le sue stanze appena a nord-est della Sala della Conoscenza.\""
+
+#. risposta a: naxa,seer
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To suggest you go there and ask him of sacrifice.\""
+msgstr "\n\n\"Suggerirvi di andare là e chiedergli del sacrificio.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "drax,lead,inqu"
+msgstr "drax,capo,inqu,lead"
+
+#. risposta a: drax,lead,inqu
+msgctxt "B070_Valkadesh"
+msgid "\"To go to Draxinusom, the Inquisitor and leader of my race.\""
+msgstr "\"Andare da Draxinusom, l'Inquisitore e capo della mia razza.\""
+
+#. risposta a: drax,lead,inqu
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To find his chambers just to the northwest of the Hall of Knowledge.\""
+msgstr "\n\n\"Trovare le sue stanze appena a nord-ovest della Sala della Conoscenza.\""
+
+#. risposta a: drax,lead,inqu
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To @surrender to him, that you may travel @freely in our land.\""
+msgstr "\n\n\"@Arrendervi a lui, così da poter viaggiare @liberamente nella nostra terra.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "free"
+msgstr "libe,free"
+
+#. risposta a: free
+msgctxt "B070_Valkadesh"
+msgid "\"To know that the moons are not properly aligned yet for the ritual.\""
+msgstr "\"Sapere che le lune non sono ancora allineate come si deve per il rituale.\""
+
+#. risposta a: free
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To assure you that you will not be sacrificed for many weeks.\""
+msgstr "\n\n\"Assicurarvi che il vostro sacrificio non avverrà prima di molte settimane.\""
+
+#. risposta a: free
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To assure you further that surrender is the only way you can travel among my people.\""
+msgstr "\n\n\"Assicurarvi inoltre che la resa è l'unico modo per poter viaggiare fra il mio popolo.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "surr"
+msgstr "arre,resa,surr"
+
+#. risposta a: surr
+msgctxt "B070_Valkadesh"
+msgid "\"To have done the honorable thing and now be respected and unfeared by my people.\""
+msgstr "\"Avere agito con onore, e ora godere del rispetto del mio popolo, che non vi teme più.\""
+
+#. risposta a: surr
+msgctxt "B070_Valkadesh"
+msgid "\"To travel to the @Inquisitor.\""
+msgstr "\"Recarvi dall'@Inquisitore.\""
+
+#. risposta a: surr
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To tell the Inquisitor that you surrender.\""
+msgstr "\n\n\"Dire all'Inquisitore che vi arrendete.\""
+
+#. risposta a: surr
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Then to be no longer a threat, and no longer be feared.\""
+msgstr "\n\n\"Allora non essere più una minaccia, e non fare più paura.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "bye"
+msgstr "addi,arri,ciao,bye"
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\"May your precision and persistence lead to success!\"\n"
+msgstr "\"Che la vostra precisione e la vostra perseveranza conducano al successo!\"\n"
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "As you turn to leave, the gargoyle stops you."
+msgstr "Mentre vi voltate per andarvene, il gargoyle vi ferma."
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Wait,\" he calls. \"To be feared and hated by all gargoyles.\""
+msgstr "\n\n\"Aspettate\", vi chiama. \"Tutti i gargoyle temervi e odiarvi.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To be unsafe for you right now, False Prophet.\""
+msgstr "\n\n\"Non essere sicuro per voi, adesso, Falso Profeta.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To surrender is only answer.\""
+msgstr "\n\n\"Arrendervi essere sola risposta.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To surrender to Inquisitor.\""
+msgstr "\n\n\"Arrendervi a Inquisitore.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"Then to be no longer a threat, and then not to be feared by my people!\""
+msgstr "\n\n\"Allora non essere più una minaccia, e allora il mio popolo non temervi più!\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To surrender to the @Inquisitor, and then to be @free to look for the solution.\""
+msgstr "\n\n\"@Arrendervi all'@Inquisitore, e poi avere la @libertà di cercare la soluzione.\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\"To be confused by your accent.\""
+msgstr "\"Essere confuso dal vostro accento.\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"To ask what $Z means?\""
+msgstr "\n\n\"Chiedere che cosa significhi $Z?\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "The gargoyle smiles, but his grin is somehow disturbing."
+msgstr "Il gargoyle sorride, ma il suo ghigno ha qualcosa di inquietante."
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"I human @friend. Walk talk you.\""
+msgstr "\n\n\"Io @amico umani. Camminare parlare voi.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\"Want much to talk.\""
+msgstr "\"Volere molto parlare.\""
+
+#. risposta a: bye
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"@Captain John speak; Captain John go!\"\n"
+msgstr "\n\n\"@Capitano John parlare; Capitano John andare!\"\n"
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "frie"
+msgstr "amic,frie"
+
+#. risposta a: frie
+msgctxt "B070_Valkadesh"
+msgid "\"@Captain John gargoyle friend. Captain John speak.\""
+msgstr "\"@Capitano John amico gargoyle. Capitano John parlare.\""
+
+#. Parole chiave: separate da virgole, contano solo le prime 4 lettere
+msgctxt "B070_Valkadesh|parole"
+msgid "capt,john"
+msgstr "capi,john,capt"
+
+#. risposta a: capt,john
+msgctxt "B070_Valkadesh"
+msgid "\"Must Captain John go. Only he speak. Must go!\""
+msgstr "\"Dovere andare Capitano John. Solo lui parlare. Dovere andare!\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "In a thick accent, the gargoyle croaks, \"I bad with human language.\""
+msgstr "Con un accento marcato, il gargoyle gracchia: \"Io male con lingua umana.\""
+
+#. risposta a: *
+msgctxt "B070_Valkadesh"
+msgid "\n\n\"With @Captain John must to speak.\""
+msgstr "\n\n\"Con @Capitano John dovere parlare.\""
+

@@ -1,0 +1,165 @@
+; Sylaina - CONVERSE.B elemento 48, NPC 147
+; F6.4, i fili sciolti: "La carta di Nathaniel" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.4; D23 a, D24 a).
+;   Gli zingari le rubarono il medaglione con il pezzo di carta nautica di Nathaniel (src/converse/B048_Sylaina.u6s:
+;   59-84), il pezzo 402 che Arturos vende all'Avatar. Trovato il tesoro, l'Avatar glielo dice.
+;   Tesoro trovato = la tavola d'argento (389) nella compagnia, oppure il bit 4 di Homer (116, il mantello
+;   consegnato): i due passi "tesoro" e "mantello" di mappa_strappata nel catalogo. Il mantello di tempesta (81) nella
+;   compagnia NON conta: nel mondo ce ne sono altri due (un cassettone in una casa a nord di Yew, 233,131,0, e un
+;   cadavere a 180,211,4; W:dati/oggetti_0.json, oggetti_4.json), e la battuta svelerebbe il tesoro a chi non l'ha
+;   trovato (regola 5 del par. 2.2, come i fiori di Manrel).
+;   Alla parola "pira,map" (dopo la sua risposta di sempre) e alla parola nuova "trea,teso" (it. teso,trea), col tesoro
+;   trovato e il bit 1 spento: la verita' (L009), SETF 1 e +5 di karma una volta sola; poi il dono (L010): una parte
+;   dell'oro, quanta si vuole, pagata dall'Avatar (attore 1) come per Heftimus, senza karma (D24 a). Col bit 1 acceso
+;   "pira,map" ha una variante, e "trea,teso" la variante e di nuovo il dono. Ci tiene il corteggiatore, Sionnach.
+;   Bit 1 di Sylaina libero, verificato il 9/10/2026 (f6/prove/f64/dialoghi-b/bit_prima.txt). Niente IF annidati.
+    SIDENT 147 "Sylaina"
+    SLOOK "a voluptuous woman dressed in dark blue velvet over white cloth."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:179 NPCNEARBY EVAL
+    TEXT "\"Have you nothing better to do?\" she asks pointedly. \"Please excuse us.\"\n"
+    BYE
+    ENDIF
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    TEXT "\"Hello there, stranger. Can I help you?\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+    ELSE
+    TEXT "\"Hello, $G.\""
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I'm Sylaina @Moorehead.\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"When I need some money for food and such, I work as a @seamstress.\""
+    WAIT
+    TEXT "\n\n\"Most of the time, however, I live off the @seashore.\""
+    JUMP L000
+    KEYWORDS "seam,sew,embr,clot"
+    ANSWER
+    TEXT "\"Yes. I used to make such fine clothes for my @Nathaniel...\""
+    JUMP L000
+    KEYWORDS "nath"
+    ANSWER
+    TEXT "\"Though he was not a bad husband, I'll always remember him as something of a scoundrel.\""
+    WAIT
+    TEXT "\n\nShe smiles and her lovely eyes sparkle with memories."
+    WAIT
+    TEXT "\n\n\"They say he went down in a storm. He was a @pirate.\""
+    JUMP L000
+    KEYWORDS "moor"
+    ANSWER
+    TEXT "\"I'm a @widow now. I live in a cottage on the beach.\""
+    JUMP L000
+    KEYWORDS "sea,surf,ocea,beac,seas"
+    ANSWER
+    TEXT "\"There's always a bit of fish or gull's eggs to eat, with lobster once in a while.\""
+    WAIT
+    TEXT "\n\n\"I'm as carefree as a @gypsy.\""
+    JUMP L000
+    KEYWORDS "wido"
+    ANSWER
+    TEXT "\"My husband left me a little money, to support myself for a time, but I still like to sew fine clothing.\""
+    WAIT
+    TEXT "\n\n\"There are few things as relaxing as embroidering and sitting by the ocean, listening to the surf.\""
+    JUMP L000
+    KEYWORDS "gyps"
+    ANSWER
+    TEXT "\"They travel the road between Britain and Trinsic.\""
+    WAIT
+    TEXT "\n\n\"Normally I like them. They're a merry lot.\""
+    WAIT
+    TEXT "\n\n\"But one time a group of gypsies @stole my prized @locket!\""
+    JUMP L000
+    KEYWORDS "lock"
+    ANSWER
+    TEXT "\"My husband left me a gold locket.\""
+    WAIT
+    TEXT "\n\n\"It contained a piece of an old ship's chart. He said that chart would make me rich.\""
+    WAIT
+    TEXT "\n\n\"I didn't really care about the chart. But the locket...\""
+    WAIT
+    TEXT "\n\n\"That locket was all I had to remember @Nathaniel by.\""
+    WAIT
+    TEXT "\n\nShe sighs and looks away for a moment."
+    JUMP L000
+    KEYWORDS "pira,map"
+    ANSWER
+;   F6.4: dopo la verita' (bit 1) la risposta sa del tesoro
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, $G.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"My husband left me a gold locket wrapped in a piece of an old ship's chart. Maybe that's what you seek.\""
+    WAIT
+    TEXT "\n\n\"I don't have the locket or the map anymore. The gypsies came by one day and @stole them.\""
+    IF d4:389 d3:0 OBJINPARTY d4:32769 NE d3:116 d3:4 FLAG LOR EVAL
+    JUMP L009
+    ENDIF
+    JUMP L000
+    KEYWORDS "trea,teso"
+    ANSWER
+    IF d3:235 d3:1 FLAG EVAL
+    TEXT "\"Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, $G.\""
+    JUMP L010
+    ENDIF
+    IF d4:389 d3:0 OBJINPARTY d4:32769 NE d3:116 d3:4 FLAG LOR EVAL
+    TEXT "\"Treasure? What treasure?\""
+    JUMP L009
+    ENDIF
+    TEXT "\"Sorry, I cannot help you with that.\""
+    JUMP L000
+    KEYWORDS "stol"
+    ANSWER
+    TEXT "\"Yes--some gypsies are trustworthy, but others are scoundrels!\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Bye-bye.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"Sorry, I cannot help you with that.\""
+    JUMP L000
+    ENDANSWER
+;   F6.4: la verita' sulla carta di Nathaniel (bit 1, +5 una volta sola), poi il dono
+L009:
+    WAIT
+    TEXT "\n\nYou tell her where her husband's chart led: to Captain Hawkins' buried treasure."
+    WAIT
+    TEXT "\n\n\"So the old scoundrel told me the truth, for once.\" She laughs, then her eyes mist over."
+    WAIT
+    TEXT "\n\n\"Sionnach says I should stop living on memories. Perhaps he's right.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ADDKARMA d3:5 EVAL
+;   il dono: l'oro lo paga l'Avatar (attore 1), come Heftimus (src/converse/A047_Heftimus.u6s:8-27); niente karma
+L010:
+    WAIT
+    TEXT "\n\nDo you give her a share of the gold? "
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+L011:
+    TEXT "\nHow much do you give her? "
+    INPUT 0 VAR
+    IF 0 VAR d3:1 d3:88 OBJCOUNT GT EVAL
+    TEXT "You don't have that much."
+    JUMP L011
+    ENDIF
+    IF 0 VAR d3:0 EQ EVAL
+    JUMP L000
+    ENDIF
+    DELETE d3:1 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    NEW d3:235 EVAL d3:88 EVAL d3:0 EVAL 0 VAR EVAL
+    TEXT "\"Thank you, $G. I'll buy myself a new locket.\""
+    JUMP L000

@@ -1,0 +1,163 @@
+; Koranada - CONVERSE.B elemento 60, NPC 159
+; F6.4, i fili sciolti: "Il demone del deserto" (mappa/studio/PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.5; D21 a).
+;   Koranada manda l'Avatar da de Hugh: "Osservate che cosa egli intende per coraggio" (src/converse/B060_Koranada.u6s:
+;   54-58). Con il bit 1 di de Hugh (157: ha rinunciato alla caccia, mod/converse/B058_de_Hugh.u6s) la risposta a
+;   "cour,brav" nota il cambiamento. Legge soltanto: niente bit, karma o parole chiave nuove.
+    SIDENT 159 "Koranada"
+    SLOOK "a dignified man wearing a loose jacket decorated with a serpent."
+    WAIT
+    TEXT "\n"
+    SCONVERSE
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"It is good to see thee again, $P.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Hello, adventurer"
+    IF 23 VAR EVAL
+    TEXT "s"
+    ENDIF
+    TEXT "!\""
+    WAIT
+    TEXT "\n\n\"As guildmaster, I welcome thee in the name of the Order of the Silver Serpent.\""
+    WAIT
+    TEXT "\n\n\"What is thy name?\"\n"
+    ASK
+    TEXT "\n\"Well met, $G Avatar!\""
+    SETF d3:235 EVAL 0 EVAL
+    JUMP L000
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"I am Koranada, son of Kulebra.\""
+    WAIT
+    TEXT "\n\n\"My father was a brave @lighthouse keeper.\""
+    JUMP L000
+    KEYWORDS "job,ligh"
+    ANSWER
+    TEXT "\"An earthquake destroyed the lighthouse, else I would have inherited the position of keeper in Greyhaven.\""
+    WAIT
+    TEXT "\n\n\"I traveled to Serpent's Hold to join the @Order instead.\""
+    JUMP L000
+    KEYWORDS "orde,hold,guil"
+    ANSWER
+    TEXT "\"We stand for the principle of @Courage.\""
+    WAIT
+    TEXT "\n\n"
+    IF d3:235 d3:7 FLAG d3:16 d3:0 OBJINPARTY d4:32769 NE LAND EVAL
+    TEXT "\"We are honored by thy membership, worthy Avatar!\""
+    JUMP L000
+    ENDIF
+    IF d3:235 d3:7 FLAG EVAL
+    TEXT "\"Acquire a Silver Serpent @shield and thou wilt be admitted to the order, $G $P.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Dost thou wish to join the Order of the Silver Serpent?\" "
+    JUMP L001
+    KEYWORDS "cour,brav"
+    ANSWER
+;   F6.4: de Hugh ha rinunciato alla caccia (bit 1 di de Hugh)
+    IF d3:157 d3:1 FLAG EVAL
+    TEXT "\"I hear from de Hugh that he has given up his hunt for the gargoyle of the desert. To stay one's hand can take more courage than to strike.\""
+    WAIT
+    TEXT "\n\n\"Perhaps he has begun to learn.\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Go and speak to de Hugh. Observe what he believes to be courage.\""
+    WAIT
+    TEXT "\n\n\"Though he is a fine fighter, he has yet to prove himself worthy of our @order.\""
+    JUMP L000
+    KEYWORDS "shie"
+    ANSWER
+    TEXT "\"The Serpent Shield of our order is a sacred symbol of our brotherhood of bravery.\""
+    WAIT
+    TEXT "\n\n"
+    IF d3:16 d3:0 OBJINPARTY d4:32769 NE EVAL
+    TEXT "\"Carry it with pride!\""
+    JUMP L000
+    ENDIF
+    TEXT "\"Its making is a magical @process.\""
+    IF d3:235 d3:7 FLAG d3:1 EQ EVAL
+    WAIT
+    TEXT "\n\"@Gherick the Smithy will help thee make one.\""
+    ENDIF
+    JUMP L000
+    KEYWORDS "magi,proc"
+    ANSWER
+    TEXT "\"'Tis secret, as well.\""
+    JUMP L000
+    KEYWORDS "gher"
+    ANSWER
+    TEXT "\"You will most likely find him at Siege Crafters.\""
+    JUMP L000
+    KEYWORDS "join"
+    ANSWER
+    TEXT "\"I have responsibilities here"
+    IF d3:235 d3:7 FLAG EVAL
+    TEXT ",$G. But I am honored by the offer.\""
+    JUMP L000
+    ENDIF
+    TEXT ". However...\""
+    WAIT
+    TEXT "\n\n\"Dost thou wish to join the Order of the Silver Serpent?\" "
+    JUMP L001
+    KEYWORDS "rune"
+    ANSWER
+    TEXT "\"Without the meaning, such a symbol is just a meaningless scratching.\""
+    WAIT
+    TEXT "\n\n\"We @meditate on valour here.\""
+    JUMP L000
+    KEYWORDS "mant,medi"
+    ANSWER
+    TEXT "\"A mantra is a concept, a special word to be turned over and over in the mind.\""
+    WAIT
+    TEXT "\n\n\"When we meditate on a mantra, we do so in order to find the @meaning of that virtue.\""
+    JUMP L000
+    KEYWORDS "mean"
+    ANSWER
+    TEXT "\"It is not enough just to know a mantra or possess a rune.\""
+    WAIT
+    TEXT "\n\n\"In order to be @virtuous, one must act virtuously.\""
+    JUMP L000
+    KEYWORDS "virt,avat"
+    ANSWER
+    TEXT "\"Sometimes one virtue conflicts with another, though both be numbered amongst the virtues of the Avatar.\""
+    WAIT
+    TEXT "\n\n\"The hero seeks to act with an awareness of these conflicts instead of merely following instinct.\""
+    WAIT
+    TEXT "\n\n\"My teacher @Conor taught me this.\""
+    JUMP L000
+    KEYWORDS "cono"
+    ANSWER
+    TEXT "\"A dear friend. He was guildmaster here when I was in training.\""
+    WAIT
+    TEXT "\n\n\"He lives humbly in New Magincia now.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    TEXT "\"Fare thee well.\"\n"
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    TEXT "\"That I cannot help thee with.\""
+    ENDANSWER
+    JUMP L000
+L001:
+    ASKC "yn"
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"There will always be a place here for thee, $G.\""
+    JUMP L000
+    KEYWORDS "y"
+    ANSWER
+    ENDANSWER
+    TEXT "\"We would be greatly honored if thou wouldst join us, Avatar.\""
+    WAIT
+    TEXT "\n\"Thy deeds speak well of thee, $P.\""
+    WAIT
+    TEXT "\n\n\"I shall waive the usual requirements since thy adventures are more than sufficient proof of thy courage.\""
+    WAIT
+    TEXT "\n\n\"However, thou must still create thine own shield.\""
+    SETF d3:235 EVAL d3:7 EVAL
+    JUMP L000

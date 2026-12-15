@@ -1,0 +1,170 @@
+/* I pannelli dell'astronomo sulla Mappa (F5.4, agente ASTRONOMO): «Lune» (assets/lune.js, U6.Lune.pannello) e la
+   griglia della Sfera delle Lune (assets/sfera.js, U6.Sfera.griglia). Stanno dentro un rotolo della Mappa largo circa
+   150 pixel di gioco (i pannelli «Mostra» e «Ora»), e si allargano con lui sul telefono.
+   Le regole di studio/COMPONENTI.md: solo colori della tavolozza (con l'indice), pixel interi (misure in --px, niente
+   centrature del browser davanti ai caratteri del gioco quando l'avanzo puo' essere dispari), caratteri del gioco solo
+   a --corpo, icone = tessere (U6.tesseraHtml), testo di piu' di due righe in Lettura. I colori delle mete sono quelli
+   delle otto virtu' di Ultima IV, col contorno perche' il giallo e il bianco si vedano sulla pergamena: il colore non
+   e' mai l'unica informazione (c'e' l'elenco, la runa, il titolo).
+   Lo carica la pagina (index.php) o, se manca, lo aggiunge lune.js / sfera.js da se'. */
+
+.astro {
+  /* le mete: Onesta' 01, Compassione 0e, Valore 04, Giustizia 02, Sacrificio 39, Onore 05, Spiritualita' 0f, Umilta' 00 */
+  --virtu-0: var(--c01); --virtu-1: var(--c0e); --virtu-2: var(--c04); --virtu-3: var(--c02);
+  --virtu-4: var(--c39); --virtu-5: var(--c05); --virtu-6: var(--c0f); --virtu-7: var(--c00);
+  --contorno-meta: var(--c00);                     /* 00 sulla pergamena */
+  font: .9375rem/round(1.5rem, var(--pixel-schermo)) var(--f-lettura);
+  color: var(--inchiostro);
+}
+:root[data-tema="candela"] .astro { --contorno-meta: var(--c82); }   /* 82 sul fondo 8f: il nero dell'Umilta' si vede */
+.astro p { margin: 0 0 calc(3 * var(--px)); }
+/* le parole nei caratteri del gioco non si rimpiccioliscono: dove il rotolo tiene meno di 12 caratteri (la scala 3x sul
+   telefono) una parola piu' lunga, come «Spiritualità», va a capo dove capita invece di uscire dal rotolo */
+.astro :is(h3, .lune-quando-e, .lune-luna figcaption, .lune-finestra-nome, .sfera-dove, .sfera-meta-nome, .lune-campo) { overflow-wrap: anywhere; }
+.astro strong { font-weight: 700; }
+.astro .spento { color: var(--spento); }
+.astro h3 { margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Lune: la data, la striscia del cielo, le due lune, il portale
+   --------------------------------------------------------------------------------------------------------------- */
+.lune-quando-e { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.lune-quando-e .spento { display: block; }
+/* il cielo del gioco a quell'ora (cielo.js): 144x20 pixel di gioco; se il rotolo e' piu' stretto, si taglia a destra */
+.lune-striscia-riquadro { max-width: 100%; overflow: hidden; margin: calc(2 * var(--px)) 0; line-height: 0; }
+.lune-striscia { display: block; width: calc(144 * var(--px)); height: calc(20 * var(--px)); image-rendering: pixelated; }
+
+/* una luna per riga: la tessera della fase sul nero del cielo (20x20, la tessera a 2,2), accanto nome, fase e dove sta */
+.lune-cielo { display: flex; flex-direction: column; gap: calc(3 * var(--px)); margin: 0 0 calc(4 * var(--px)); }
+.lune-luna { display: flex; align-items: flex-start; gap: calc(4 * var(--px)); margin: 0; }
+.lune-notte { flex: none; display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); padding: calc(2 * var(--px));
+  background: var(--c00); line-height: 0; }
+/* il disegno della luna (e della pietra lunare, che e' lo stesso: tessere 584-591) a 2x: la luna sta nei 6x6 pixel
+   centrali della tessera (da 5 a 10), quindi della tessera doppia si mostra il riquadro centrale di 16x16 pixel di
+   gioco, spostandola di 8 (lune.js, disco()): 12 pixel di luna con 2 di margine, sempre a pixel interi */
+.lune-disco { display: block; flex: none; width: calc(16 * var(--px)); height: calc(16 * var(--px)); overflow: hidden; line-height: 0; }
+.lune-disco > .tessera { display: block; margin: calc(-8 * var(--px)) 0 0 calc(-8 * var(--px)); }
+/* la luna che decide la meta: la riga blu 09 sotto, come la voce scelta nella barra dei comandi */
+.lune-luna[data-prevale] .lune-notte { box-shadow: 0 var(--px) 0 0 var(--c09); }
+.lune-luna figcaption { min-width: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+.lune-luna figcaption > span { display: block; }
+.lune-nome { color: var(--inchiostro-scena); }
+.lune-dove.spento { color: var(--spento); }
+
+.lune-portale { margin: 0 0 calc(2 * var(--px)); }
+/* la mezza tessera del portale lunare accanto alla prima riga di lettura (COMPONENTI.md, 5 bis: scesa con un margine
+   arrotondato, non centrata dal browser) */
+.lune-portale-testa { display: flex; align-items: flex-start; gap: calc(3 * var(--px)); }
+.lune-portale-testa > .tessera { margin-top: max(0px, round(down, calc((round(1.5rem, var(--pixel-schermo)) - 16 * var(--pt)) / 2), var(--pixel-schermo))); }
+.lune-avviso, .sfera-avviso { color: var(--parola-chiave); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Le otto pietre lunari: il disegno (tessere 584-591) e sotto la runa del santuario (872-879)
+   --------------------------------------------------------------------------------------------------------------- */
+.lune-pietre { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(2 * var(--px)); margin: 0 0 calc(3 * var(--px)); padding: 0;
+  list-style: none; }
+.lune-pietra { position: relative; flex: none; width: calc(16 * var(--px)); padding-bottom: calc(2 * var(--px)); line-height: 0; }
+.lune-pietra-disegno, .lune-pietra-runa { display: block; line-height: 0; }
+.lune-pietra-ferma { display: block; }
+.lune-mostra { all: unset; display: block; cursor: pointer; }
+.lune-mostra:focus-visible { outline: var(--px) solid var(--fuoco); outline-offset: var(--px); }
+.lune-mostra:hover .lune-pietra-disegno { box-shadow: inset 0 0 0 var(--px) var(--filo); }
+/* la meta di adesso: la riga blu 09 sotto */
+.lune-pietra[data-meta]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--px); background: var(--c09); }
+/* la pietra che si ha con se' (lì non si apre un portale): velata dal retino della carta, un pixel si' e uno no */
+.lune-pietra[data-stato="portata"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(2 * var(--px));
+  z-index: 1; background: repeating-conic-gradient(var(--carta) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+/* la pietra sepolta lontano dal suo santuario: un filo punteggiato intorno */
+.lune-pietra[data-stato="spostata"] .lune-pietra-disegno { outline: var(--px) dotted var(--spento); outline-offset: calc(-1 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Il pianificatore e il calendario dei sette giorni
+   --------------------------------------------------------------------------------------------------------------- */
+.lune-pianifica { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(2 * var(--px)) calc(6 * var(--px));
+  margin: 0 0 calc(3 * var(--px)); }
+.lune-campo { display: flex; flex-direction: column; gap: var(--px); font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.lune-campo input { width: max(calc(28 * var(--px)), round(60px, var(--pixel-schermo))); margin: 0; }
+.lune-ora-gioco[hidden] { display: none; }
+
+/* il disegno scorre da solo se il rotolo e' piu' stretto (scala 3x sul telefono) */
+.lune-calendario-riquadro { max-width: 100%; overflow-x: auto; margin: 0 0 calc(3 * var(--px)); line-height: 0; }
+.lune-calendario { display: block; overflow: visible; }
+.lune-calendario text { font-family: var(--f-pergamena); font-size: 8px; }
+.lune-c-scritta { fill: var(--spento); }
+.lune-c-primo { fill: var(--inchiostro-scena); }
+.lune-c-fondo { fill: var(--filo); }
+.lune-c-orlo { fill: var(--contorno-meta); }
+.lune-c-retino { fill: var(--spento); }
+.lune-c-adesso { fill: var(--c09); }
+.lune-c-tratto[data-pietra="0"] .lune-c-dentro { fill: var(--virtu-0); }
+.lune-c-tratto[data-pietra="1"] .lune-c-dentro { fill: var(--virtu-1); }
+.lune-c-tratto[data-pietra="2"] .lune-c-dentro { fill: var(--virtu-2); }
+.lune-c-tratto[data-pietra="3"] .lune-c-dentro { fill: var(--virtu-3); }
+.lune-c-tratto[data-pietra="4"] .lune-c-dentro { fill: var(--virtu-4); }
+.lune-c-tratto[data-pietra="5"] .lune-c-dentro { fill: var(--virtu-5); }
+.lune-c-tratto[data-pietra="6"] .lune-c-dentro { fill: var(--virtu-6); }
+.lune-c-tratto[data-pietra="7"] .lune-c-dentro { fill: var(--virtu-7); }
+.lune-c-tratto[data-pietra="nessuna"] .lune-c-dentro { fill: url(#lune-retino); }
+
+/* l'elenco per meta: il segno del colore (4x16 col contorno), la runa (o la fase), il nome e le finestre */
+.lune-finestre { margin: 0 0 calc(3 * var(--px)); padding: 0; list-style: none; }
+.lune-finestra { display: flex; align-items: flex-start; gap: calc(3 * var(--px)); margin: 0 0 calc(3 * var(--px)); }
+.lune-finestra-segno { flex: none; display: flex; gap: var(--px); line-height: 0; }
+.lune-segno { display: block; box-sizing: border-box; width: calc(4 * var(--px)); height: calc(16 * var(--px));
+  border: var(--px) solid var(--contorno-meta); background: var(--carta); }
+.lune-segno[data-pietra="0"] { background: var(--virtu-0); }
+.lune-segno[data-pietra="1"] { background: var(--virtu-1); }
+.lune-segno[data-pietra="2"] { background: var(--virtu-2); }
+.lune-segno[data-pietra="3"] { background: var(--virtu-3); }
+.lune-segno[data-pietra="4"] { background: var(--virtu-4); }
+.lune-segno[data-pietra="5"] { background: var(--virtu-5); }
+.lune-segno[data-pietra="6"] { background: var(--virtu-6); }
+.lune-segno[data-pietra="7"] { background: var(--virtu-7); }
+.lune-segno[data-pietra="nessuna"] {
+  background: repeating-conic-gradient(var(--spento) 0 25%, var(--carta) 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+.lune-finestra-testo { min-width: 0; }
+.lune-finestra-nome { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.lune-finestra-ore { display: block; }
+.lune-finestra.vuota .lune-finestra-nome, .lune-finestra.vuota .lune-finestra-ore { color: var(--spento); }
+.lune-spoiler { margin-top: calc(4 * var(--px)); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   La Sfera delle Lune: la griglia 6x5 intorno all'Avatar (caselle di 20 pixel di gioco, uno di stacco), il dettaglio,
+   le mete
+   --------------------------------------------------------------------------------------------------------------- */
+.sfera-dove { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.sfera-dove .spento { display: block; }
+.sfera-griglia-riquadro { max-width: 100%; overflow-x: auto; margin: calc(3 * var(--px)) 0; }
+.sfera-griglia { display: grid; grid-template-columns: repeat(6, calc(20 * var(--px))); grid-auto-rows: calc(20 * var(--px));
+  gap: var(--px); width: max-content; margin: 0; }
+/* ogni casella: 20x20 con il filo 39; il numero in Pergamena a 8 (una o due cifre: l'avanzo e' pari, quindi il testo
+   centrato cade a pixel interi), la riga di 10 a 5 pixel dall'alto */
+.sfera-casella { all: unset; box-sizing: border-box; position: relative; display: block; width: calc(20 * var(--px));
+  height: calc(20 * var(--px)); padding: calc(4 * var(--px)) 0 0; border: var(--px) solid var(--filo); background: var(--carta-2);
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); text-align: center; cursor: pointer; }
+.sfera-casella:hover { background: var(--carta); }
+.sfera-casella:focus-visible { outline: var(--px) solid var(--fuoco); outline-offset: calc(-1 * var(--px)); z-index: 1; }   /* dentro: il riquadro che scorre taglierebbe quello fuori */
+.sfera-casella[aria-pressed="true"] { background: var(--carta); box-shadow: inset 0 calc(-2 * var(--px)) 0 0 var(--c09); }
+.sfera-avatar { padding: 0; }
+.sfera-avatar > .tessera { display: block; margin: 0 var(--px); margin-top: var(--px); }
+.sfera-nessuna { color: var(--spento); }
+.sfera-numero, .sfera-vuota { display: block; }
+.sfera-dettaglio { min-height: round(1.5rem, var(--pixel-schermo)); }
+
+.sfera-mete { margin: 0 0 calc(3 * var(--px)); padding: 0; list-style: none; }
+.sfera-meta { display: flex; align-items: flex-start; gap: calc(3 * var(--px)); margin: 0 0 calc(3 * var(--px)); }
+.sfera-meta-numero { flex: none; width: calc(16 * var(--px)); padding-top: calc(3 * var(--px)); text-align: right;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro-scena); }
+.sfera-meta-segno { flex: none; line-height: 0; }
+.sfera-meta-testo { min-width: 0; }
+.sfera-meta-nome { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.sfera-meta-dove { display: block; }
+
+/* il rotolo stretto (data-stretto, meno di 112 pixel di gioco: la scala 3x sul telefono): il testo delle voci va sotto
+   il numero e la tessera, largo quanto il rotolo */
+.astro[data-stretto] :is(.sfera-meta, .lune-finestra) { flex-wrap: wrap; row-gap: var(--px); }
+.astro[data-stretto] :is(.sfera-meta-testo, .lune-finestra-testo) { flex-basis: 100%; }
+
+@media print {
+  .lune-pianifica, .lune-striscia-riquadro { display: none; }
+}

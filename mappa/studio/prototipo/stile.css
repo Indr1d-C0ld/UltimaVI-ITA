@@ -1,0 +1,250 @@
+/* Britannia · prototipo estetico ispirato allo schermo di Ultima VI.
+   Colori: valori esatti della tavolozza U6PAL come la converte mappa/strumenti/estrai_grafica.py
+   (v*4 + v//16); tra parentesi l'indice. Grafica: mappa/web/assets/u6/ (qui con percorso assoluto,
+   nel sito diventa relativo: assets/u6/...). Un pixel di gioco = var(--px). */
+
+@font-face { font-family: "U6 Carattere"; src: url(font/u6-carattere.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "U6 Racconto"; src: url(font/u6-racconto.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "U6 Rune"; src: url(font/u6-rune.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lettura"; src: url(font/lettura.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lettura"; font-style: italic; src: url(font/lettura-corsivo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lettura"; font-weight: bold; src: url(font/lettura-nero.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  /* --- scala: tutto cio' che e' pixel art si ingrandisce di un intero --- */
+  --px: 2px;                                   /* 1 pixel di gioco */
+  --tessera: calc(16 * var(--px));             /* 32px */
+
+  /* --- tavolozza U6PAL --- */
+  --nero: #000000;           /* 00 */
+  --pergamena: #fff7c3;      /* 31 fondo dello schermo e della finestra dei messaggi */
+  --pergamena-2: #ffef86;    /* 32 */
+  --fiamma-1: #ffe749;       /* 33 */
+  --fiamma-2: #ffdf38;       /* 34 */
+  --fiamma-3: #ffd324;       /* 35 */
+  --oro: #ffcb14;            /* 36 */
+  --fiamma-4: #ffba00;       /* 37 */
+  --fiamma-5: #eb9200;       /* 38 */
+  --fiamma-6: #d37100;       /* 39 */
+  --brace: #be5500;          /* 3a */
+  --brace-2: #aa3c00;        /* 3b */
+  --tizzone: #962800;        /* 3c */
+  --tizzone-2: #7d1800;      /* 3d */
+  --inchiostro-scena: #690800; /* 3e testo delle scene (ending.lua, image_print colore 0x3e) */
+  --inchiostro: #820000;     /* 48 testo della finestra dei messaggi (FONT_COLOR_U6_NORMAL) */
+  --evidenza: #ff5555;       /* 0c FONT_COLOR_U6_HIGHLIGHT: solo decoro, 2.89:1 sulla pergamena */
+  --parola-chiave: #aa0000;  /* 04 al posto di 0c nel testo: 7.14:1 */
+  --veleno: #55ff55;         /* 0a PF di chi e' avvelenato (u6_actor.cpp get_hp_text_color) */
+  --selezione: #5555ff;      /* 09 riga sotto il comando scelto (command_bar.cpp) */
+  --smusso-1: #bababa;       /* 14 smusso grigio della finestra dei messaggi */
+  --smusso-2: #9a9a9a;       /* 16 */
+  --grigio-testo: #656565;   /* 19 testo spento sulla pergamena: 5.37:1 */
+  --ombra: #aa5500;          /* 06 ombra dei pulsanti, a sinistra e in basso */
+
+  /* famiglie dei pulsanti (tessere 384-415): faccia, luce (alto e destra), buio (sinistra e basso) */
+  --salmone: #eb925d;  --salmone-luce: #ffcb7d;  --salmone-buio: #920000;   /* 40 80 47: Parla, Guarda */
+  --blu: #5555ff;      --blu-luce: #55ffff;      --blu-buio: #0000aa;       /* 09 0b 01: Lancia, Riposa */
+  --rosso: #aa0000;    --rosso-luce: #ff5555;    --rosso-buio: #000000;     /* 04 0c 00: Attacca */
+  --magenta: #ff55ff;  --magenta-luce: #ffffff;  --magenta-buio: #aa00aa;   /* 0d 0f 05: vista compagnia */
+  --grigio: #aaaaaa;   --grigio-luce: #ffffff;   --grigio-buio: #555555;    /* 07 0f 08 */
+
+  /* colori che il motore fa ruotare (game_palette.cpp rotatePalette) */
+  --fuoco-0: #ff0000; --fuoco-1: #ff1c00; --fuoco-2: #ff4100; --fuoco-3: #ff6100;   /* e0-e3 */
+  --fuoco-4: #ff7d00; --fuoco-5: #ff9a00; --fuoco-6: #ffbe00; --fuoco-7: #ffdf00;   /* e4-e7 */
+
+  /* oro delle scritte del menu principale (glifi_menu.py LINES: 0e 21 22 23 24) */
+  --menu-1: #ffff55; --menu-2: #fbcb00; --menu-3: #f7a600; --menu-4: #ef8200; --menu-5: #eb6100;
+
+  /* caratteri */
+  --f-gioco: "U6 Carattere", "Courier New", monospace;
+  --f-racconto: "U6 Racconto", "Lettura", Georgia, serif;
+  --f-lettura: "Lettura", "Bookman Old Style", "URW Bookman", Georgia, serif;
+  --f-messaggi: var(--f-gioco);   /* la preferenza "testo leggibile" la porta a --f-lettura */
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--nero); }
+body { margin: 0; min-height: 100vh; background: var(--nero); color: var(--inchiostro);
+  font: 16px/1.5 var(--f-lettura); -webkit-font-smoothing: none; }
+img, .tessera, .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* pixel font: solo a 16, 24, 32 px (multipli di 8), niente grassetti o corsivi sintetici */
+.gioco { font-family: var(--f-gioco); font-size: 16px; line-height: 16px; font-synthesis: none; letter-spacing: 0; }
+.racconto { font-family: var(--f-racconto); font-size: 16px; line-height: 20px; font-synthesis: none; }
+.rune { font-family: "U6 Rune", var(--f-gioco); font-size: 16px; line-height: 16px; }
+
+/* --- tessere: una sola immagine (tessere.png, 64 per riga), posizione da --tx --ty --- */
+.tessera { --s: 2; --tx: 0; --ty: 0; display: inline-block; flex: none; vertical-align: middle;
+  width: calc(16px * var(--s)); height: calc(16px * var(--s));
+  background: url(../../web/assets/u6/tessere.png) no-repeat;
+  background-size: calc(1024px * var(--s)) calc(512px * var(--s));
+  background-position: calc(var(--tx) * -16px * var(--s)) calc(var(--ty) * -16px * var(--s)); }
+.tessera.x1 { --s: 1; }
+.tessera.x3 { --s: 3; }
+
+/* ===================== fascia nera: il titolo, come nell'introduzione ===================== */
+.fascia { display: flex; align-items: center; gap: 16px; padding: 8px 24px; min-height: 68px; }
+.fascia .logo { width: 283px; height: 52px; display: block; }
+.fascia .motto { color: var(--pergamena); }
+.fascia .motto small { display: block; color: var(--smusso-1); }
+
+/* ===================== lo schermo: pergamena con la cornice di fiamme ===================== */
+.schermo { position: relative; margin: 0 8px 8px; padding: 24px 32px 40px; background: var(--pergamena);
+  border: solid transparent; border-width: calc(16 * var(--px));
+  border-image: url(img/cornice.png) 16 fill / calc(16 * var(--px)) round;
+  image-rendering: pixelated; }
+
+/* riga dei comandi e del cielo, come in basso a sinistra e in alto a destra nel gioco */
+.testata { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: var(--px) solid var(--fiamma-6); }
+
+.barra-comandi { display: flex; flex-direction: column; gap: 8px; }
+.riga-data { margin: 0; }
+.comandi { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0 0 0 var(--px); }
+.comando { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--inchiostro);
+  min-width: 56px; padding-bottom: 6px; border-bottom: var(--px) solid transparent; }
+.comando .etichetta { font-family: var(--f-racconto); font-size: 16px; line-height: 16px; }
+
+/* il pulsante: faccia + luce in alto e a destra + buio a sinistra e in basso + ombra 06 fuori */
+.pulsante { --faccia: var(--salmone); --luce: var(--salmone-luce); --buio: var(--salmone-buio);
+  display: grid; place-items: center; width: calc(20 * var(--px)); height: calc(20 * var(--px)); background: var(--faccia);
+  box-shadow: inset 0 var(--px) 0 var(--luce), inset calc(-1 * var(--px)) 0 0 var(--luce),
+              inset var(--px) 0 0 var(--buio), inset 0 calc(-1 * var(--px)) 0 var(--buio),
+              calc(-1 * var(--px)) var(--px) 0 var(--ombra); }
+.pulsante.blu { --faccia: var(--blu); --luce: var(--blu-luce); --buio: var(--blu-buio); }
+.pulsante.rosso { --faccia: var(--rosso); --luce: var(--rosso-luce); --buio: var(--rosso-buio); }
+.pulsante.magenta { --faccia: var(--magenta); --luce: var(--magenta-luce); --buio: var(--magenta-buio); }
+.pulsante.grigio { --faccia: var(--grigio); --luce: var(--grigio-luce); --buio: var(--grigio-buio); }
+
+.comando:hover .pulsante { --faccia: var(--luce); }
+.comando:active .pulsante { transform: translate(calc(-1 * var(--px)), var(--px));
+  box-shadow: inset 0 var(--px) 0 var(--buio), inset calc(-1 * var(--px)) 0 0 var(--buio),
+              inset var(--px) 0 0 var(--luce), inset 0 calc(-1 * var(--px)) 0 var(--luce); }
+/* scelto: la riga 09 sotto l'icona (nel gioco 16x1 pixel sotto l'azione predefinita) */
+.comando[aria-current="page"] { border-bottom-color: var(--selezione); }
+.comando:focus-visible { outline: var(--px) dashed var(--selezione); outline-offset: 4px; }
+
+/* la striscia del cielo: 9 tessere 352-360, sole 361-363, lune 584-591 (sun_moon_strip_widget.cpp) */
+.cielo-blocco { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.cielo { position: relative; width: calc(152 * var(--px)); max-width: 100%; height: calc(16 * var(--px)); overflow: hidden; }
+.cielo .astro { position: absolute; z-index: 0; }
+.cielo .terra { position: absolute; z-index: 1; left: calc(8 * var(--px)); top: 0; display: flex; }
+
+/* ===================== contenuto ===================== */
+.colonne { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
+h1, h2 { font-family: var(--f-racconto); font-weight: normal; font-synthesis: none; color: var(--inchiostro-scena); margin: 0 0 12px; }
+/* titoli: inchiostro con l'ombra d'oro verso il basso a sinistra (la luce del gioco viene da nord-est) */
+h1 { font-size: 32px; line-height: 32px; text-shadow: calc(-1 * var(--px)) var(--px) 0 var(--oro); }
+h2 { font-size: 24px; line-height: 24px; text-shadow: calc(-1 * var(--px)) var(--px) 0 var(--fiamma-2); margin-top: 24px; }
+p { margin: 0 0 12px; }
+.sottotitolo { color: var(--grigio-testo); font-style: italic; margin-top: -4px; }
+
+/* il rotolo: la finestra dei messaggi di PAPER.BMP (x 171-319, y 106-195) come border-image */
+.rotolo { position: relative; padding: 8px 12px 8px 4px; background: var(--pergamena); border: solid transparent;
+  border-width: calc(13 * var(--px)) calc(8 * var(--px)) calc(11 * var(--px)) calc(5 * var(--px));
+  border-image: url(img/rotolo.png) 13 8 11 5 fill / calc(13 * var(--px)) calc(8 * var(--px)) calc(11 * var(--px)) calc(5 * var(--px)) repeat;
+  image-rendering: pixelated; }
+
+.messaggi { list-style: none; margin: 0; padding: 0; font-family: var(--f-messaggi); font-size: 16px; line-height: 20px; }
+.messaggi li { display: grid; grid-template-columns: var(--tessera) 1fr; gap: 0 12px; align-items: center; padding: 6px 0; }
+.messaggi .quando { grid-column: 2; font-family: var(--f-racconto); color: var(--grigio-testo); line-height: 16px; margin-top: 4px; }
+.parola { color: var(--parola-chiave); text-decoration: underline dotted; text-underline-offset: 4px; }
+.prompt { font-family: var(--f-gioco); font-size: 16px; line-height: 16px; margin: 10px 0 0 44px; display: flex; }
+/* l'ankh che gira: glifi 05-08 del font (U+E005-E008), 4 fotogrammi (msg_scroll.cpp drawCursor) */
+.ankh-cursore { display: inline-block; width: 16px; height: 16px; overflow: hidden; }
+.ankh-cursore span { display: inline-block; white-space: nowrap; animation: gira 0.8s steps(4) infinite; }
+@keyframes gira { to { transform: translateX(-64px); } }
+
+.pagina-lettura { margin-top: 24px; padding: 20px 24px; background: var(--pergamena); border: solid transparent;
+  border-width: calc(9 * var(--px)) calc(6 * var(--px));
+  border-image: url(../../web/assets/u6/forme/end-10.png) 9 6 fill / calc(9 * var(--px)) calc(6 * var(--px)) round;
+  image-rendering: pixelated; }
+.pagina-lettura p { font-size: 17px; line-height: 28px; color: var(--inchiostro); max-width: 62ch; }
+.pagina-lettura > p:first-of-type::first-letter { font-family: var(--f-racconto); font-size: 32px; float: left; line-height: 32px;
+  margin: 2px 6px 0 0; color: var(--inchiostro-scena); text-shadow: calc(-1 * var(--px)) var(--px) 0 var(--oro); }
+.testo-runico { color: var(--inchiostro-scena); }
+.testo-runico small { font: italic 14px/1.4 var(--f-lettura); color: var(--grigio-testo); display: block; margin-top: 4px; }
+
+/* ===================== traguardi ===================== */
+.riepilogo { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.contatore { font-family: var(--f-racconto); font-size: 32px; line-height: 32px; color: var(--inchiostro-scena); }
+.contatore small { font-size: 16px; color: var(--grigio-testo); }
+.barra { position: relative; height: calc(6 * var(--px)); flex: 1; background: var(--pergamena-2);
+  box-shadow: inset 0 0 0 var(--px) var(--inchiostro-scena); }
+.barra span { position: absolute; inset: var(--px) auto var(--px) var(--px); background:
+  repeating-linear-gradient(90deg, var(--fiamma-4) 0 4px, var(--fiamma-5) 4px 8px); }
+
+.schede { display: grid; gap: 16px; }
+.traguardo { display: grid; grid-template-columns: calc(20 * var(--px)) 1fr; gap: 14px; padding: 14px 16px;
+  background: var(--pergamena); border: var(--px) solid var(--fiamma-6); }
+.traguardo h3 { margin: 0 0 6px; font: 16px/20px var(--f-racconto); color: var(--inchiostro-scena); font-synthesis: none; }
+.traguardo h3.rune { font-family: "U6 Rune", var(--f-gioco); letter-spacing: 2px; }
+.traguardo p { margin: 0 0 6px; font-size: 15px; line-height: 22px; }
+.traguardo .meta { font-size: 13.5px; line-height: 20px; color: var(--grigio-testo); font-style: italic; margin: 0; }
+.traguardo .categoria { display: inline-flex; align-items: center; gap: 6px; font: 16px/16px var(--f-racconto); color: var(--inchiostro); margin-top: 4px; }
+
+/* sbloccato: incorniciato dalle fiamme del cartiglio finale (END.SHP 12, 318x48) */
+.traguardo.sbloccato { border: solid transparent; border-width: calc(9 * var(--px)) calc(6 * var(--px)) calc(6 * var(--px));
+  border-image: url(../../web/assets/u6/forme/end-12.png) 9 6 6 fill / calc(9 * var(--px)) calc(6 * var(--px)) calc(6 * var(--px)) round;
+  image-rendering: pixelated; padding: 8px 10px; }
+.medaglia { position: relative; width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
+.medaglia .pulsante { width: 100%; height: 100%; }
+.sbloccato .medaglia .pulsante { animation: brace 1.2s steps(1) infinite; }
+/* bordo che cambia colore come bracieri e candele (indici e0-e7, rotatePalette) */
+@keyframes brace {
+  0%    { outline: var(--px) solid var(--fuoco-0); }  12.5% { outline: var(--px) solid var(--fuoco-1); }
+  25%   { outline: var(--px) solid var(--fuoco-2); }  37.5% { outline: var(--px) solid var(--fuoco-3); }
+  50%   { outline: var(--px) solid var(--fuoco-4); }  62.5% { outline: var(--px) solid var(--fuoco-5); }
+  75%   { outline: var(--px) solid var(--fuoco-6); }  87.5% { outline: var(--px) solid var(--fuoco-7); } }
+.sigillo { position: absolute; right: -10px; top: -12px; font: 16px/16px var(--f-gioco); color: var(--inchiostro);
+  background: var(--oro); padding: 2px; box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--ombra); }
+
+.traguardo.bloccato { border-style: solid; border-color: var(--smusso-2); }
+.traguardo.bloccato h3 { color: var(--grigio-testo); text-shadow: none; }
+.traguardo.bloccato .medaglia { display: grid; place-items: center; background: var(--pergamena-2);
+  box-shadow: inset 0 0 0 var(--px) var(--smusso-2); }
+.traguardo.segreto { border-style: dashed; border-color: var(--inchiostro-scena); }
+
+/* ===================== campionario ===================== */
+.campionario { margin-top: 40px; }
+.tinte { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0 0 16px; }
+.tinte li { display: flex; gap: 8px; align-items: center; font: 14px/1.3 var(--f-lettura); }
+.tinte i { width: 32px; height: 32px; flex: none; box-shadow: inset 0 0 0 var(--px) var(--inchiostro-scena); }
+.caratteri div { margin-bottom: 12px; }
+.caratteri .etichetta { display: block; font: italic 13px/1.4 var(--f-lettura); color: var(--grigio-testo); }
+
+/* ===================== movimento ridotto ===================== */
+@media (prefers-reduced-motion: reduce) {
+  .ankh-cursore span, .sbloccato .medaglia .pulsante { animation: none; }
+  .sbloccato .medaglia .pulsante { outline: var(--px) solid var(--fuoco-6); }
+}
+
+/* ===================== telefono ===================== */
+@media (max-width: 760px) {
+  :root { --px: 2px; }
+  .fascia { padding: 8px 16px; min-height: 0; flex-wrap: wrap; gap: 4px 12px; }
+  .fascia .logo { width: 283px; max-width: 100%; height: auto; }
+  .fascia .motto small { display: none; }
+  /* cornice sottile: stessa immagine, pixel a 1x */
+  .schermo { margin: 0 0 84px; padding: 16px 8px 24px; border-width: 16px; border-image-width: 16px; }
+  .colonne { grid-template-columns: 1fr; }
+  .testata { margin-bottom: 16px; }
+  .cielo-blocco { align-items: flex-start; max-width: 100%; }
+  .testata > * { min-width: 0; max-width: 100%; }
+  /* i comandi scendono in basso, come la barra del gioco: sempre a portata di pollice */
+  .barra-comandi { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 10px 8px 8px;
+    background: var(--pergamena); border-top: solid transparent; border-width: 16px 0 0;
+    border-image: url(img/cornice.png) 16 0 0 / 16px 0 0 round; }
+  .riga-data { display: none; }
+  .comandi { justify-content: space-between; gap: 2px; padding: 0; }
+  .comando { min-width: 0; flex: 1; padding-bottom: 4px; }
+  .comando .etichetta { font-size: 16px; }
+  .comando .etichetta { display: none; }
+  h1 { font-size: 24px; line-height: 24px; }
+  .rotolo { padding-right: 6px; }
+  .messaggi li { grid-template-columns: var(--tessera) 1fr; gap: 0 8px; }
+  .prompt { margin-left: 40px; }
+}
