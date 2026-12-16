@@ -375,8 +375,8 @@ altrove per confrontare.
     python3 strumenti/banco_cronista.py --elenco           # gruppi e prove
     python3 strumenti/banco_cronista.py --cronista ALTRO/cronista.py --web COPIA_DEL_SITO --tieni
 
-Sono 90 prove in dodici gruppi: `storiche`, `F6.1`, `F6.2`, `F6.3`, `F6.3b`, `F6.4`, `F6.5`, `F6.6`, `F6.7`, `F6.9`,
-`F6.10` e `F6.11` (l'archivio delle schermate, le conversazioni e le parole mai chieste, i resoconti di sessione con i
+Sono 121 prove in sedici gruppi (90 fino al dicembre 2026): `storiche`, `F6.1`, `F6.2`, `F6.3`, `F6.3b`, `F6.4`, `F6.5`,
+`F6.6`, `F6.7`, `F6.9`, `F6.10`, `F6.11`, `audit`, `onda1`, `onda2` e `diario`; i primi dodici sono (l'archivio delle schermate, le conversazioni e le parole mai chieste, i resoconti di sessione con i
 bollettini, l'albo dei record). Lavora solo in una cartella temporanea (`--radice` per sceglierla, `--tieni` per non
 cancellarla): non tocca il sito pubblicato né la configurazione di ScummVM. Una riga per prova, col dettaglio dei
 controlli che non tornano, e in fondo il conto per gruppo. Legge anche `build/ul6` (o `ul6`) per i sotterranei e lancia
@@ -402,7 +402,7 @@ mancano dei moduli li scarica (serve la rete). `avvia.sh` lo aspetta finché `se
 
 oppure le parti una per una:
 
-    mappa/servi.sh 8090                # il solo sito (server integrato di PHP, di serie sulla 8080; i moduli
+    mappa/servi.sh 8090                # il solo sito (server integrato di PHP, di serie sulla 8090; i moduli
                                        # mbstring, pdo_sqlite e gd che mancano li estrae in scummvm-dipendenze/php/)
     ./gioca.sh                         # il solo gioco col cronista
 

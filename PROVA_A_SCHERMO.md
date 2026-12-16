@@ -50,7 +50,22 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 - [ ] Al bivacco il bardo canta la strofa (dopo almeno un'impresa nel Diario).
 - [ ] I traguardi nuovi scattano da soli: per esempio «Il menu dei bari» (a Iolo tre volte «spam», poi «humbug»).
 
-## 6. Sito e cronista
+## 6. Le aggiunte di dicembre 2026
+
+- [ ] Carta W: una pietra lunare dissotterrata e lasciata lontano dal suo santuario compare come punto magenta;
+      con le lune accese, la pietra a cui portano ora i portali blu come punto blu.
+- [ ] Diario J: in fondo, dopo le missioni aperte, «ULTIMO CANTO» con la strofa del bardo dell'ultimo bivacco.
+- [ ] Libro di magia: scegliendo un incantesimo a 0 il gioco dice quali reagenti mancano, senza perdere il turno;
+      i reagenti dei compagni accanto contano.
+- [ ] Bivacco con la dispensa sicura: «… mangia una porzione di … dallo zaino di Dupre».
+- [ ] Un clic sul ritratto dell'Avatar o sulla barra del karma: «Il vostro karma: …».
+- [ ] Chiudere la finestra (o Ctrl+Q) durante l'introduzione o la scena della zingara: il gioco esce subito.
+- [ ] Reazioni nuove, se la partita ci arriva: dopo che Mariah ha letto la profezia, Lord British, Nystul, Geoffrey,
+      Iolo, Shamino e Dupre ne parlano una volta; Valkadesh nota Beh Lem in compagnia.
+- [ ] Nel sito: Diario a capitoli con la strofa del bardo, «Quasi fatti», voci di taverna; Virtù (i due cerchi);
+      Biblioteca (i testi letti in gioco compaiono qui); sulla Mappa «Vicini» e il velo della notte.
+
+## 7. Sito e cronista
 
 - [ ] Sulla Mappa del sito c'è la carta a ogni ingrandimento (le tessere vengono dal repository) e la posizione
       segue la compagnia.
@@ -62,4 +77,4 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 
 ## Poi
 
-    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (90 prove): deve dire «tutto ok»
+    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (121 prove): deve dire «tutto ok»

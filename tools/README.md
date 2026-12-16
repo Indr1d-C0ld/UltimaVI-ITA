@@ -298,7 +298,7 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
     (`mappa/studio/COMODITA.md`); `ultima.dat` gira anche su un motore di serie (`translate` di
     ripiego in `common/common.lua`, `Actor.walk_in_to_schedule` controllata in `u6/actor.lua`).
 
-La patch tocca 103 file (dalla F6.9 anche
+La patch tocca 107 file (103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
 `engines/ultima/metaengine.cpp`); i file nuovi entrano in `git diff` con `git add -N`. Tutti i
 cambi del motore che valgono solo per Ultima VI controllano il gioco: dalla F6.8 anche quelli della
 finestra di testo, dell'aiuto dei tasti e dei modificatori da soli della F6.7 (D47:
