@@ -58,14 +58,14 @@
   // i 33 nomi brevi del libro (traduzione/scummvm_extra.po, msgctxt "motore/spellbook"), come in incantesimi.js
   var NOMI_BREVI = {
     'Detect Trap': 'Riv. trapp.', 'Dispel Magic': 'Diss. magia', 'Magic Arrow': 'Freccia mag.',
-    'Unlock Magic': 'Sblocco mag.', 'Dispel Field': 'Diss. campo', 'Fireball': 'P. di fuoco', 'Magic Lock': 'Blocco mag.',
-    'Mass Awaken': 'Risv. di m.', 'Mass Sleep': 'Sonno di m.', 'Peer': 'Sg. lontano', 'Repel Undead': 'Scaccia n.m.',
-    'Fire Field': 'C. di fuoco', 'Locate': 'Localizzaz.', 'Mass Dispel': 'Diss. di m.', 'Poison Field': 'C. velenoso',
-    'Sleep Field': 'C. del sonno', 'Energy Field': "C. d'energia", 'Insect Swarm': 'Sciame ins.',
-    'Seance': 'Seduta spir.', 'X-ray': 'V. a raggi X', 'Flame Wind': 'V. di fiamme', 'Mass Protect': 'Prot. di m.',
-    'Poison Wind': 'V. velenoso', 'Chain Bolt': 'Cat. fulmini', 'Energy Wind': "V. d'energia",
-    'Gate Travel': 'Viagg. port.', 'Mass Curse': 'Maled. di m.', 'Mass Invisibility': 'Invis. di m.',
-    'Wizard Eye': 'Occhio mago', 'Death Wind': 'V. di morte', 'Mass Charm': 'Ammal. di m.', 'Mass Kill': 'Morte di m.',
+    'Unlock Magic': 'Sblocco mag.', 'Dispel Field': 'Diss. campo', 'Fireball': 'Palla fuoco', 'Magic Lock': 'Blocco mag.',
+    'Mass Awaken': 'Risv. massa', 'Mass Sleep': 'Sonno massa', 'Peer': 'Sg. lontano', 'Repel Undead': 'Scacc. morti',
+    'Fire Field': 'Campo fuoco', 'Locate': 'Localizzaz.', 'Mass Dispel': 'Diss. massa', 'Poison Field': 'Campo velen.',
+    'Sleep Field': 'Campo sonno', 'Energy Field': 'Campo energ.', 'Insect Swarm': 'Sciame ins.',
+    'Seance': 'Seduta spir.', 'X-ray': 'V. a raggi X', 'Flame Wind': 'Vento fiamme', 'Mass Protect': 'Prot. massa',
+    'Poison Wind': 'Vento velen.', 'Chain Bolt': 'Cat. fulmini', 'Energy Wind': 'Vento energ.',
+    'Gate Travel': 'Viagg. port.', 'Mass Curse': 'Maled. massa', 'Mass Invisibility': 'Invis. massa',
+    'Wizard Eye': 'Occhio mago', 'Death Wind': 'Vento morte', 'Mass Charm': 'Ammal. massa', 'Mass Kill': 'Morte massa',
     'Summon': 'Evoc. demon.'
   };
   // i primati (3.5): quelli della F5.2 e quelli del motore (F5.6, METRICHE.md §7), nell'ordine dell'albo. titolo,
@@ -777,7 +777,7 @@
     var k = typeof d.karma === 'number' ? d.karma : null;
     box.innerHTML = ritrattoAvatar(p, true) + '<div class="viandante-testo"><h2 id="nome-viandante">' + esc(d.avatar || p.avatar || 'Avatar') + '</h2>' +
       '<p class="viandante-sotto">' +
-      (d.aiuti && d.aiuti.si ? bollo('con aiuti', 'la partita ha avuto un trucco vero: i suoi primati non entrano fra quelli di sempre', 'aiuti') : '') +
+      (d.aiuti && d.aiuti.si ? bollo('con aiuti', 'la partita ha avuto un trucco vero: i suoi record non entrano fra quelli di sempre', 'aiuti') : '') +
       (ms(p.inizio) !== null ? ' <span class="spento">dal ' + esc(dataBreve(ms(p.inizio), true)) + '</span>' : '') + '</p>' + riga +
       (k === null ? '<p class="viandante-karma nota-grigia">Karma: non ancora noto.</p>' :
         '<p class="viandante-karma">' + barraKarma(k) + ' <span class="karma-nome">' + esc(fascia(k).nome) + '</span> <span class="numero spento">' + k + '</span></p>') +
@@ -790,7 +790,7 @@
       '<p class="occhio-cifra">' + o.cifra + '</p><p class="occhio-nota">' + (o.nota || '') + '</p>' + (o.linea || '') + '</li>';
   }
   function disegnaOcchio(corpo) {
-    return Promise.all([cubo(['uccisioni'], { tutto: true }), cadute({ tutto: true })]).then(function (rr) {
+    return Promise.all([cubo(['uccisioni', 'pacifici'], { tutto: true }), cadute({ tutto: true })]).then(function (rr) {
       var c = rr[0], cd = rr[1];
       var d = riassunto, s = d.sessioni || {}, t = d.tendenze || {};
       var ore = Math.floor((s.secondi || 0) / 3600), min = Math.floor((s.secondi || 0) % 3600 / 60);
@@ -798,7 +798,7 @@
       if (registroScelto()) {
         // dal registro; nella carriera,
         // piu' le uccisioni stimate delle partite giocate prima del registro
-        var r = filtra(c.uccisioni, function (x) { return diCompagnia(x.k2); });
+        var r = U6.senzaPacifici(filtra(c.uccisioni, function (x) { return diCompagnia(x.k2); }), c.pacifici);
         var sp = perChiave(r, 'k1'), extra = senzaRegistro('uccisioni_stimate');
         Object.keys((partiteSenzaRegistro().length && d.senza_registro.uccisioni_stimate) || {}).forEach(function (k) { sp[k] = sp[k] || {}; });
         var specie = Object.keys(sp).length, tot = sommaN(r) + extra;
@@ -826,7 +826,7 @@
         voci.push({ nome: 'Karma più alto', tessera: 592, cifra: valoreONd(stat('karma_max')), nota: stat('karma_max') === null ? '' : esc(fascia(stat('karma_max')).nome) });
       } else {
         var oro = t.oro && t.oro.length ? t.oro[t.oro.length - 1] : null;
-        var senzaOro = { prima: 'la serie arriva con il cronista della F5.2', nessuna: 'nessuna sessione, per ora',
+        var senzaOro = { prima: 'la serie arriva con un cronista più recente', nessuna: 'nessuna sessione, per ora',
           vecchie: 'le sessioni sono di prima della serie' };
         voci.push({ nome: 'Oro', tessera: 608, cifra: valoreONd(oro),
           nota: oro !== null ? 'monete nella compagnia' : senzaOro[senzaRighe('serie')] || 'il cronista non l\'ha ancora visto',
@@ -893,7 +893,7 @@
           .sort(function (a, b) { return a.id - b.id; });
         if (!lista.length) {
           corpo.innerHTML = diversi + (carriera() ? soloPartita('Livelli ed esperienza dei membri') : vuoto({
-            prima: 'Livelli ed esperienza dei membri arrivano con la serie del cronista della F5.2: per questa partita non c\'è ancora.',
+            prima: 'Livelli ed esperienza dei membri arrivano con la serie di un cronista più recente: per questa partita non c\'è ancora.',
             nessuna: 'Livelli ed esperienza dei membri: nessuna sessione, per ora.',
             vecchie: 'Livelli ed esperienza dei membri si scrivono dalla prossima sessione: quelle di questa partita sono di prima della serie.'
           }[senzaRighe('serie')] || 'Livelli ed esperienza dei membri: il cronista non li ha ancora visti.')) + inArrivo('compagnia');
@@ -1029,7 +1029,7 @@
           { nome: 'Ore reali di gioco', tessera: 861, valore: esc(durata(s.secondi || 0)) },
           { nome: 'Sessioni', tessera: 890, valore: numero(s.numero || 0) }
         ].concat(giocare)) + vuoto({
-          prima: 'Il calendario, l\'orologio e le sessioni una per una arrivano con la tabella delle sessioni del cronista della F5.2.',
+          prima: 'Il calendario, l\'orologio e le sessioni una per una arrivano con la tabella delle sessioni di un cronista più recente.',
           vecchie: 'Il calendario, l\'orologio e le sessioni una per una cominciano dalla prossima sessione: quelle di questa partita sono di prima della tabella delle sessioni.'
         }[perche] || 'Nessuna sessione, per ora: il calendario, l\'orologio e le sessioni una per una si riempiono giocando.');
         return;
@@ -1238,7 +1238,7 @@
   // la piccola mappa di calore: la carta del livello (mondo.png in superficie, 1 pixel per zona di 8x8 caselle;
   // sotto terra la tessera d'insieme della Mappa) e sopra le zone colorate, con le rampe dello strato Calore della Mappa
   var METRICHE = [['presenza', 'Presenza: dove siete stati', 'ambra'], ['mare', 'Per mare', 'mare'],
-    ['cielo', 'In cielo', 'mare'], ['cadute', 'Cadute: morti e compagni caduti', 'fuoco']];
+    ['cielo', 'In cielo', 'mare'], ['cadute', 'Cadute dell\'Avatar e dei compagni', 'fuoco']];
   function disegnaCalore(box, l) {
     var z = sceltaCalore.z, metrica = sceltaCalore.metrica;
     if (!METRICHE.some(function (m) { return m[0] === metrica; })) metrica = 'presenza';
@@ -1256,7 +1256,7 @@
       var celle = r.celle || [];
       if (!celle.length) {
         disegno.innerHTML = vuoto(metrica === 'presenza' && !(riassunto.tabelle || {}).calore ?
-          'La mappa di calore arriva con la tabella del calore del cronista della F5.2.' : 'Niente da mostrare su questo livello.');
+          'La mappa di calore arriva con la tabella del calore di un cronista più recente.' : 'Niente da mostrare su questo livello.');
         return;
       }
       var unita = metrica === 'cadute' ? function (v) { return conta(v, 'caduta', 'cadute'); } : durata;
@@ -1291,12 +1291,14 @@
 
   // --- 5. battaglie ----------------------------------------------------------------------------------------------
   function disegnaBattaglie(corpo, l) {
-    var metriche = ['uccisioni', 'colpi', 'colpi_arma', 'colpi_255', 'danni_fatti', 'danni_subiti', 'incantesimi', 'comparse', 'png_uccisi'];
+    var metriche = ['uccisioni', 'colpi', 'colpi_arma', 'colpi_255', 'danni_fatti', 'danni_subiti', 'incantesimi', 'comparse', 'png_uccisi', 'pacifici'];
     if (!conCubo()) return disegnaBattaglieStimate(corpo, l);
     return Promise.all([nomi(), cubo(metriche), chiedi('battaglie', { lettura: letturaDi('uccisioni'), sessione: periodo, limite: 2000 }), pronteFigure(),
       cadute()]).then(function (r) {
       var c = r[1], bt = r[2], cd = r[4];
-      var uc = filtra(c.uccisioni, function (x) { return diCompagnia(x.k2); }), sp = perChiave(uc, 'k1');
+      // onda 3: chi non era un nemico (i pacifici) si conta a parte, non fra i nemici abbattuti
+      var pac = filtra(c.pacifici, function (x) { return diCompagnia(x.k2); });
+      var uc = U6.senzaPacifici(filtra(c.uccisioni, function (x) { return diCompagnia(x.k2); }), pac), sp = perChiave(uc, 'k1');
       // nella carriera, le uccisioni stimate dall'esperienza delle partite giocate prima del registro, col segno
       var extra = partiteSenzaRegistro().length ? riassunto.senza_registro.uccisioni_stimate || {} : {}, totExtra = somma(extra);
       Object.keys(extra).forEach(function (k) {
@@ -1325,9 +1327,10 @@
             (notaIntera('uccisioni_stimate', totUcc, true) ? '; ' + notaIntera('uccisioni_stimate', totUcc, true) : '') },
         { nome: 'Abitanti uccisi', tessera: 402, valore: valoreDi('png_uccisi', sommaN(filtra(c.png_uccisi, function (x) { return diCompagnia(x.k2); })), c.png_uccisi),
           nota: 'persone con un nome e animali delle fattorie' },
+        sommaN(pac) ? { nome: 'Uccisi senza motivo', tessera: 402, valore: valoreDi('pacifici', sommaN(pac), pac), nota: 'chi non vi aveva attaccato e non era un nemico' } : null,
         { nome: 'Il colpo più forte', tessera: 554, valore: valoreDi('colpi_arma', forte, c.colpi_arma, function (n) { return conta(n, 'danno', 'danni'); }), nota: 'esclusi i colpi da 255' },
         { nome: 'Colpi da 255', tessera: 559, valore: valoreDi('colpi_255', sommaN(filtra(c.colpi_255, function (x) { return diCompagnia(x.k2); })), c.colpi_255),
-          nota: 'la spada di vetro, la modalità dio' },
+          nota: 'la spada di vetro, l\'invulnerabilità dei trucchi' },
         // le cadute come nel colpo d'occhio, nella Compagnia e nella Vita: dal cubo, nella lettura e nel periodo (cadute())
         { nome: 'Cadute dell\'Avatar', tessera: 892, valore: valoreDi('morti', cd.avatar, cd.stima ? [{ stima: 1 }] : []),
           nota: [cd.evitateAvatar ? esc(conta(cd.evitateAvatar, 'evitata ricaricando', 'evitate ricaricando')) : '', notaIntera('morti', cd.avatarVissuto)].filter(Boolean).join('; ') },
@@ -1393,7 +1396,7 @@
         var cp = perChiave(c.comparse, 'k1');
         html += G.barre(ordinate(cp, 'somma').slice(0, 20).map(function (k) {
           return { nome: U6.maiuscola(nomeSpecie(+k, cp[k].somma !== 1)), valore: cp[k].somma, icona: iconaSpecie(+k), testo: numero(cp[k].somma) + ' da ' + conta(cp[k].n, 'uovo', 'uova') };
-        }), { titolo: 'Nemici comparsi', descrizione: 'Le creature nate dalle uova del mondo intorno a voi, per specie.', larghezza: l, intestazioni: ['Specie', 'Creature'] });
+        }), { titolo: 'Nemici comparsi', descrizione: 'Le creature comparse intorno a voi, per specie.', larghezza: l, intestazioni: ['Specie', 'Creature'] });
       }
       // le battaglie del periodo: in una sessione senza registro non ce ne sono di misurate
       if (periodoNonMisurato()) { corpo.innerHTML = html; return null; }
@@ -1434,14 +1437,15 @@
     { k: 'durata', nome: 'Durata', numerica: true, valore: function (b) { return (ms(b.reale_fine) || 0) - (ms(b.reale_inizio) || 0); } },
     { k: 'esito', nome: 'Esito', valore: function (b) { return b.esito || ''; } }
   ];
-  var ESITI_BATTAGLIA = { vittoria: 'vittoria', sconfitta: 'sconfitta', ritirata: 'ritirata' };
+  var ESITI_BATTAGLIA = { vittoria: 'vittoria', sconfitta: 'sconfitta', ritirata: 'ritirata',
+    aggressione: 'aggressione' };   // onda 3: la compagnia ha ucciso chi non l'aveva attaccata
   var datiBattaglie = null;
   function disegnaTabellaBattaglie(bt) {
     if (bt) datiBattaglie = bt;
     var box = el('tabella-battaglie'), b = (datiBattaglie && datiBattaglie.battaglie) || [];
     if (!box) return;
     if (!b.length) {
-      box.innerHTML = h3('Le battaglie') + vuoto(datiBattaglie && datiBattaglie.tabella ? 'Nessuna battaglia, per ora.' : 'Le battaglie arrivano con il cronista della F5.6.');
+      box.innerHTML = h3('Le battaglie') + vuoto(datiBattaglie && datiBattaglie.tabella ? 'Nessuna battaglia, per ora.' : 'Le battaglie arrivano con un cronista più recente.');
       return;
     }
     var col = COLONNE_BATTAGLIE.filter(function (c) { return c.k === ordineBattaglie.col; })[0] || COLONNE_BATTAGLIE[0];
@@ -1763,7 +1767,7 @@
         }
       } else {
         html += vuoto({
-          prima: 'L\'oro nel tempo arriva con la serie del cronista della F5.2.',
+          prima: 'L\'oro nel tempo arriva con la serie di un cronista più recente.',
           nessuna: 'L\'oro nel tempo: nessuna sessione, per ora.',
           vecchie: 'L\'oro nel tempo comincia dalla prossima sessione: quelle di questa partita sono di prima della serie.'
         }[senzaRighe('serie')] || 'L\'oro nel tempo: il cronista non ha ancora visto l\'oro della compagnia.');
@@ -1808,8 +1812,8 @@
           nota: 'libri, pergamene, cartelli, lapidi' } : null,
         { nome: 'Meditazioni ai santuari', tessera: 872, valore: valoreONd(stat('meditazioni')) },
         { nome: 'La lingua gargoyle', tessera: 690, valore: gargoyle ? 'la parlate' : 'non ancora' },
-        voci.tutte ? { nome: 'Voci su di te', tessera: 403, valore: voci.sentite + '/' + voci.tutte,
-          nota: 'chi ti ha parlato delle tue imprese' } : null
+        voci.tutte ? { nome: 'Voci su di voi', tessera: 403, valore: voci.sentite + '/' + voci.tutte,
+          nota: 'chi vi ha parlato delle vostre imprese' } : null
       ]);
       // i dieci interlocutori piu' frequenti
       if (conCubo() && c.dialoghi.length) {
@@ -1857,11 +1861,11 @@
     if (!tot) return { tutte: 0, sentite: 0, html: '' };
     var tutto = U6.spoiler() >= 2;
     var righe = tutte.filter(function (x) { return dette[x.id]; }).map(function (x) {
-      return '<li><strong>' + esc(nomePng(x.npc)) + '</strong> ti ha parlato ' + esc(x.argomento) + '.</li>';
+      return '<li><strong>' + esc(nomePng(x.npc)) + '</strong> vi ha parlato ' + esc(x.argomento) + '.</li>';
     });
     var altre = tutte.filter(function (x) { return !dette[x.id] && !sentite[x.npc + '/' + x.bit]; });
-    var html = '<h3>Le voci su di te</h3>' + (righe.length ? '<ul class="voci-su-di-te">' + righe.join('') + '</ul>' :
-      vuoto('Nessuno ti ha ancora parlato delle tue imprese.'));
+    var html = '<h3>Le voci su di voi</h3>' + (righe.length ? '<ul class="voci-su-di-te">' + righe.join('') + '</ul>' :
+      vuoto('Nessuno vi ha ancora parlato delle vostre imprese.'));
     if (altre.length && tutto) {
       // le due reazioni sullo stesso bit (R09 e R10) contano una voce: la seconda subito sotto la prima, come nella
       // scheda dei Personaggi
@@ -1873,8 +1877,8 @@
       });
       html += '<p class="nota-grigia">Ancora da sentire:</p><ul class="voci-su-di-te spente">' + ordinate.map(function (x, i) {
         var coppia = x.alternativa && i > 0 && ordinate[i - 1].id === x.alternativa;
-        return '<li class="nota-grigia">' + esc(x.riassunto || nomePng(x.npc) + ' ti parlerà ' + x.argomento + '.') +
-          (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirai una sola)</span>' : '') + '</li>';
+        return '<li class="nota-grigia">' + esc(x.riassunto || nomePng(x.npc) + ' vi parlerà ' + x.argomento + '.') +
+          (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirete una sola)</span>' : '') + '</li>';
       }).join('') + '</ul>';
     } else if (tot > n) {
       html += '<p class="nota-grigia">' + (tot - n === 1 ? 'Un\'altra voce da sentire: la mostra' : 'Altre ' + (tot - n) + ' voci da sentire: le mostra') +
@@ -2082,7 +2086,7 @@
       ]));
       if (!serie.length) {
         corpo.innerHTML = html + vuoto({
-          prima: 'Il karma nel tempo arriva con la serie del cronista della F5.2.',
+          prima: 'Il karma nel tempo arriva con la serie di un cronista più recente.',
           nessuna: 'Il karma nel tempo: nessuna sessione, per ora.',
           vecchie: 'Il karma nel tempo comincia dalla prossima sessione: quelle ' + (carriera() ? 'delle partite' : 'di questa partita') + ' sono di prima della serie.'
         }[senzaRighe('serie')] || 'Il karma nel tempo: il cronista non l\'ha ancora visto.') + inArrivo('karma');
@@ -2237,7 +2241,7 @@
         umani ? { nome: 'Tipi umani incontrati', tessera: 402, valore: visteUmane + '/' + umani, nota: 'guardie, contadini, guerrieri…' } : null,
         { nome: 'Del Compendio', tessera: 570, valore: Object.keys(vociViste).length + '/' + (N.creature.length || Object.keys(vociCompendio).length) },
         { nome: 'Specie abbattute', tessera: 554, valore: numero(viste.filter(function (s) { return s.uccise; }).length) + (viste.some(function (s) { return s.stima; }) ? ' ' + stima() : '') }
-      ]) + '<p class="nota-grigia">Una scheda per specie: le comparse dalle uova, le uccisioni della compagnia (da chi e con che cosa), le volte che la specie vi ha ucciso, i danni, la prima e l\'ultima volta. ' +
+      ]) + '<p class="nota-grigia">Una scheda per specie: le comparse, le uccisioni della compagnia (da chi e con che cosa), le volte che la specie vi ha ucciso, i danni, la prima e l\'ultima volta. ' +
         (tutto ? 'Con lo spoiler «Tutto» le specie mai incontrate hanno anche il nome.' : 'Le specie mai incontrate sono sagome con il punto di domanda (lo spoiler si sceglie nelle Preferenze).') + '</p>' +
         '<ul class="bestiario">' + viste.map(scheda).join('') + mai.map(scheda).join('') + '</ul>';
     });
@@ -2291,17 +2295,17 @@
           '<p class="record-dettagli nota-grigia">' + [chiR ? esc(chiR) : '', dove, quando].filter(Boolean).join(' · ') + '</p></li>';
       }).join('');
       var aiuti = !carriera() && riassunto.aiuti && riassunto.aiuti.si;
-      corpo.innerHTML = '<div class="schede scelta-record" role="tablist" aria-label="Quali primati">' + schede.map(function (s) {
+      corpo.innerHTML = '<div class="schede scelta-record" role="tablist" aria-label="Quali record">' + schede.map(function (s) {
         var si = s[0] === schedaRecord;
         return '<button type="button" role="tab" data-scheda-record="' + s[0] + '" aria-selected="' + si + '"' + (si ? '' : ' tabindex="-1"') + '>' + esc(s[1]) + '</button>';
       }).join('') + '</div>' +
         '<ol class="albo cartiglio" role="tabpanel" aria-label="' + esc(schede.filter(function (s) { return s[0] === schedaRecord; })[0][1]) + '">' + righe + '</ol>' +
         (schedaRecord === 'sessione' && d.ultima_sessione ? '<p class="nota-grigia">' + (periodo ? esc(U6.maiuscola(nomePeriodo())) : 'La sessione n. ' + d.ultima_sessione) + '.</p>' : '') +
-        (aiuti ? '<p class="nota-grigia">' + bollo('con aiuti', '', 'aiuti') + ' Questa partita ha avuto aiuti: i suoi primati non entrano fra quelli di sempre.</p>' : '') +
-        '<p class="nota-grigia">Un primato di sempre battuto si scrive anche nel Diario («Nuovo record»). Come i traguardi, i primati contano tutto il vissuto: uno preso in un tratto poi annullato resta.' +
-        (registroScelto() ? '' : cronacaConCubo() ? ' I primati del registro (il colpo più forte, la battaglia più lunga, il nemico più temibile…) si contano dalla prossima sessione: ' +
+        (aiuti ? '<p class="nota-grigia">' + bollo('con aiuti', '', 'aiuti') + ' Questa partita ha avuto aiuti: i suoi record non entrano fra quelli di sempre.</p>' : '') +
+        '<p class="nota-grigia">Un record di sempre battuto si scrive anche nel Diario («Nuovo record»). Come i traguardi, i record contano tutto il vissuto: uno preso in un tratto poi annullato resta.' +
+        (registroScelto() ? '' : cronacaConCubo() ? ' I record del registro (il colpo più forte, la battaglia più lunga, il nemico più temibile…) si contano dalla prossima sessione: ' +
           (carriera() ? 'le partite della carriera sono state giocate' : 'questa partita è stata giocata') + ' prima del registro.' :
-          ' I primati del registro (il colpo più forte, la battaglia più lunga, il nemico più temibile…) arrivano con il cronista della F5.6.') + '</p>';
+          ' I record del registro (il colpo più forte, la battaglia più lunga, il nemico più temibile…) arrivano con un cronista più recente.') + '</p>';
     });
   }
 
@@ -2594,7 +2598,7 @@
         (mancanti ? ': le misure che solo il registro conta, per loro, restano «—»' : '') + '.' : '') +
       (conCarriera ? ' Nella colonna della carriera si sommano le misure che si sommano; luoghi, abitanti, traguardi (con quelli di carriera) e passi delle missioni sono contati ' +
         'una volta sola anche se le partite li hanno in comune, come nel Codex; per livello, esperienza, karma più alto e oro vale il più alto. La media è per partita.' : '') +
-      (lista.some(function (p) { return p.aiuti; }) ? ' Le partite «con aiuti» sono nella tabella, ma i loro primati non valgono per quelli di sempre.' : '') + '</p>';
+      (lista.some(function (p) { return p.aiuti; }) ? ' Le partite «con aiuti» sono nella tabella, ma i loro record non valgono per quelli di sempre.' : '') + '</p>';
   }
   // i tempi ai traguardi e ai passi delle missioni: una riga per traguardo o passo, una colonna per partita, il piu'
   // veloce (in ore di gioco attivo) in evidenza
@@ -2768,7 +2772,7 @@
         var note = [];
         if (persa) note.push('La partita scelta l\'ultima volta non è più nella cronaca' + ((d.partite || []).length ? ': ecco la più recente.' : '.'));
         persa = false;
-        if (!carriera() && riassunto.aiuti && riassunto.aiuti.si) note.push('Partita con aiuti: i suoi primati non valgono per quelli di sempre.');
+        if (!carriera() && riassunto.aiuti && riassunto.aiuti.si) note.push('Partita con aiuti: i suoi record non valgono per quelli di sempre.');
         note.push(notaRegistro());
         statoPagina(note.filter(Boolean).join(' '));
         riquadri().forEach(function (det) { det.querySelector('.riquadro-corpo').innerHTML = ''; });

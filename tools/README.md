@@ -55,12 +55,36 @@ com'era la riprende da lì. Quelle che restano in `.perse` vanno rimesse a mano 
 Avvisa delle traduzioni che non entrano nel gioco (voce inglese sparita, in ogni catalogo) e dei listati di
 `mod/converse/` con un nome che non è quello di nessuno script.
 
+Installare e aggiornare:
+
+    tools/prepara.sh [--gioco CARTELLA|INSTALLATORE.exe] [--collegamento]   # da un clone nuovo, tutto; salta il già fatto
+    tools/aggiorna.sh [--pull] [--copia]   # dopo un aggiornamento: ScummVM se la patch è cambiata, build, sito
+    tools/stato_scummvm.sh sorgenti        # scummvm-it/ è v2.9.0 più la patch di oggi? se no, i file diversi
+    python3 tools/versione.py [--controlla|--note|--json]   # il numero di VERSIONE; la build lo scrive in U6IT.VER
+
+`tools/compila_scummvm.sh` lascia in `scummvm-it/.git/` l'impronta della patch con cui ha compilato (`u6-impronta`) e
+una copia della patch (`u6-patch-applicata`): lì git non le vede. `stato_scummvm.sh controlla` la confronta con la patch
+di oggi e avvisa, `allinea` toglie la patch di prima e mette la nuova.
+
 Giocare:
 
     ./avvia.sh           # il sito su http://127.0.0.1:8090/, il browser e gioca.sh insieme
     tools/crea_collegamento.sh   # il collegamento ad avvia.sh sul desktop e nel menu (icona in tools/collegamento/)
     ./gioca.sh           # la ScummVM di scummvm-it con lo stato per il sito e il cronista (mappa/LEGGIMI.md)
+    ./gioca.sh --fullscreen      # gli argomenti passano a ScummVM
     scummvm-it/scummvm --extrapath=scummvm-it/dati --themepath=scummvm-it/gui/themes --path=build/ul6 ultima:ultima6
+
+L'ultima riga è il gioco nudo, con la configurazione comune di ScummVM e un bersaglio provvisorio che non salva le
+impostazioni: serve alle prove. `gioca.sh` dall'onda 3 usa una cartella sua, `U6_DATI` (di serie
+`~/.local/share/ultima6-ita`):
+
+- `scummvm.ini`, col bersaglio vero `[ultima6]`: nasce al primo avvio e poi è di chi gioca. Di serie OpenGL, `fit`,
+  proporzioni 4:3 corrette e `sharp-bilinear-simple`: pixel nitidi e uguali a ogni grandezza;
+- `salvataggi/`: al primo avvio vi si **copiano** i salvataggi che la ScummVM di prima trovava da sé; il file `.copiati`
+  dice da dove e quanti, e finché c'è non si copia più.
+
+`--config=`, `--savepath=` e `SCUMMVM_SAVEPATH` vincono. Se OpenGL non parte, il gioco si riavvia da solo col disegno
+senza OpenGL.
 
 ## Collaudi
 
@@ -79,9 +103,17 @@ da sé se mancano).
     python3 tools/test_build.py     # traduzioni e mod finti su tutti i tipi di file
     python3 tools/test_u6interp.py  # l'interprete dei listati: regole del motore, dialoghi della F5.7 e della F6
     python3 mappa/strumenti/banco_cronista.py   # il cronista su siti usa e getta (vuole anche scummvm-it/)
+    python3 tools/test_partita.py               # esportare e importare la partita, archivi guasti compresi
+    python3 mappa/strumenti/fasi/tutti.py       # le righe dei listati citate dai dati del sito sono quelle di oggi?
+    python3 mappa/strumenti/fasi/prova_fasi.py  # i generatori che le scrivono
+    tools/controlla_patch.sh [--clona]          # la patch si applica a v2.9.0? con --clona da GitHub, come la CI
 
-Prima di spingere il ramo pubblico su GitHub: `tools/prima_di_pubblicare.sh` (di serie controlla il ramo
-`pubblico`). Fallisce se nei file o nei messaggi dei commit ci sono nomi e percorsi della macchina o del server di
+La CI (`.github/workflows/collaudi.yml`) lancia `collauda.sh --statici`, `controlla_patch.sh --clona` e
+`prima_di_pubblicare.sh`.
+
+Il ramo pubblico si spinge con `tools/pubblica_ramo.sh` (`--prova` si ferma ai controlli; CONTRIBUTING.md, «Pubblicare»),
+e `tools/installa_hook.sh` mette lo stesso controllo davanti a ogni `git push`. Il controllo è
+`tools/prima_di_pubblicare.sh` (di serie guarda il ramo `pubblico`). Fallisce se nei file o nei messaggi dei commit ci sono nomi e percorsi della macchina o del server di
 casa, indirizzi email che non sono «noreply», commit firmati con un indirizzo vero, o file che restano locali
 (gioco, build, sito, appunti di lavoro). Altre parole da fermare, una per riga, in
 `tools/prima_di_pubblicare.locale` (non tracciato).
@@ -170,15 +202,16 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   `misc/comforts.cpp`): una riga sì/no per ogni comodità aggiunta al gioco (dispensa
   sicura, portachiavi di compagnia, quali reagenti mancano, reagenti dai compagni,
   parole accentate cliccabili, data e lune dagli orologi, portali in combattimento,
-  diario nel gioco, carta di Britannia, canto del bardo), tutte accese di serie, e la **modalità
-  purista** che le spegne tutte tranne la dispensa sicura e le parole accentate (correggono
+  diario nel gioco, carta di Britannia, canto del bardo, barra del karma, segno sull'eroe in
+  combattimento, schermo largo 16:9), tutte accese di serie tranne lo schermo largo, in due pagine con la
+  spiegazione di ognuna, e la **modalità purista** che le spegne tutte tranne la dispensa sicura e le parole accentate (correggono
   difetti di Nuvie e della traduzione, non aggiungono comodità). Chi gioca già nella purista
   trova spente anche le comodità nuove, senza riscrivere il file `preferenze` (F6.7, D51 a:
   `misc/comforts.cpp`, `purist_for_new_comforts`). Il motore le legge con `comfort_enabled()`, il Lua con
   `comodita("chiave")`. Le scelte, e «Posizione sulla mappa web», si salvano
   anche nel file `preferenze` della cartella `U6_PREFERENZE` (o di
-  `U6_TELEMETRIA`), perché il bersaglio provvisorio `ultima:ultima6` di
-  `gioca.sh` non salva le impostazioni; `vivo.json` le riporta nel campo `comodita`.
+  `U6_TELEMETRIA`), perché un bersaglio provvisorio (`ultima:ultima6`, quello di
+  `gioca.sh` fino all'onda 2) non salva le impostazioni; `vivo.json` le riporta nel campo `comodita`.
   Chiavi, uso e prove in `mappa/studio/COMODITA.md`.
 - apre col tasto **J** il diario nel gioco (comodità `diario_gioco`, `misc/journal.cpp`):
   legge `diario_gioco.txt`, scritto dal cronista nella cartella `privato/` del sito
@@ -297,8 +330,14 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   - l'undicesima comodità `barra_karma` e il libro di magia che conta i reagenti dei compagni
     (`mappa/studio/COMODITA.md`); `ultima.dat` gira anche su un motore di serie (`translate` di
     ripiego in `common/common.lua`, `Actor.walk_in_to_schedule` controllata in `u6/actor.lua`).
+- **Onda 3** (dicembre 2026; `mappa/studio/COMODITA.md`, «Onda 3 del motore»; difetti in `traduzione/bug_originali.md`):
+  «Riprendi il viaggio» propone il salvataggio da cui si viene (`nuvie.cpp`, `findLatestSave`, `chooseJourney`; lo slot sta
+  nella chiave `u6it_journey_slot`); lo **schermo largo** 480×270 (`gui/widgets/background.cpp`, `command_bar.cpp`,
+  `core/egg_manager.cpp`); il libro di magia anche dalla tastiera; le parole scritte a dialogo finito non sono comandi;
+  Alt+S (la schermata) anche dove Nuvie spegne la mappa dei tasti: dialoghi, menu, diario, scene (`core/events.cpp`,
+  `Events::pollEvent`).
 
-La patch tocca 107 file (103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
+La patch tocca 116 file (107 all'onda 2 e 103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
 `engines/ultima/metaengine.cpp`); i file nuovi entrano in `git diff` con `git add -N`. Tutti i
 cambi del motore che valgono solo per Ultima VI controllano il gioco: dalla F6.8 anche quelli della
 finestra di testo, dell'aiuto dei tasti e dei modificatori da soli della F6.7 (D47:
@@ -717,6 +756,27 @@ Correzioni fatte:
   «corretto nella versione italiana». Con la stessa F6.8 la nostra ScummVM non crea più la moneta
   di `NEW` di 0 (sezione «ScummVM»).
 - Script e testi: vedi `traduzione/bug_originali.md`.
+
+## Copie della partita
+
+`tools/partita.py` mette in un archivio solo ciò che è di chi gioca: `privato/` del sito (cronaca, appunti, preferenze,
+ritratti, schermate, registri ancora da leggere), i salvataggi e le impostazioni della ScummVM italiana, che `gioca.sh`
+tiene in `U6_DATI` (di serie `~/.local/share/ultima6-ita`). Le impostazioni vanno senza i percorsi della macchina;
+importando valgono solo se qui non ce ne sono ancora. Se ci sono restano, tranne lo slot da cui «Riprendi il viaggio»
+riparte (`u6it_journey_slot`), che segue la partita importata, e `newgame` (un eroe creato e mai salvato), che si toglie.
+
+    python3 tools/partita.py esporta [DOVE] [--senza-schermate]   # di serie in ~/.local/share/ultima6-ita/copie/
+    python3 tools/partita.py elenca [ARCHIVIO]
+    python3 tools/partita.py importa ARCHIVIO [--sostituisci]
+
+- A gioco aperto, o col cronista che scrive, si rifiuta (gli stessi lucchetti di `gioca.sh` e del cronista).
+- La cronaca si copia con l'API di backup di SQLite, gli appunti come byte coi lucchetti, come fa il cronista. Non
+  segue collegamenti, e nell'archivio non finiscono nomi utente né percorsi della macchina.
+- Il primo file è `MANIFESTO.json`: versione, data, misura e SHA-256 di ogni file. Importando si accettano solo i file
+  del manifesto, con i nomi che il sito usa; i database devono essere interi, con le tabelle del sito e senza viste né
+  trigger; un archivio di una versione più nuova si rifiuta. I controlli finiscono prima di toccare il sito.
+- Su una partita che c'è già si rifiuta. Con `--sostituisci` prima la esporta fra le copie, poi scambia le cartelle; un
+  errore a metà rimette tutto com'era.
 
 ## Backup
 

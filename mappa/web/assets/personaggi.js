@@ -392,7 +392,7 @@
    Il livello di spoiler (D19): chi non si e' incontrato e' una sagoma (lo sprite spento in grigio 08/16) col nome
    «???» e il luogo in chiaro, e non si apre; con «Tutto» si vede e si apre ogni figurina (i non incontrati col retino
    della carta, come il muro dei ritratti degli Annali). Delle missioni si vedono i passi compiuti, e con «Tutto» anche
-   quelli da fare; il filtro «qualcosa da dirti» non c'e' con «Nessuno».
+   quelli da fare; il filtro «qualcosa da dirvi» non c'e' con «Nessuno».
    F5.6B: il registro delle conversazioni (proposta 21; api.php?azione=conversazioni, conversazione, parole): nella
    scheda di un personaggio il riquadro «Conversazioni» (quante, quante domande, le parole chieste e quelle lette
    evidenziate e mai chieste, l'elenco col testo, la ricerca) e la vista «Conversazioni» della partita, cercabile; la
@@ -445,8 +445,9 @@
   // la finestra della mappa del gioco: 11x11 tessere intorno all'Avatar (map_window.cpp)
   var RAGGIO_VISTA = 5;
   var SCHERMATE_MAX = 12;
-  // i grigi della sagoma (critica_estetica.md L7): il contorno e le parti scure in 08, il resto in 16
-  var GRIGIO_SCURO = [0x55, 0x55, 0x55], GRIGIO_CHIARO = [0x9a, 0x9a, 0x9a];   // 08, 16
+  // onda 3 (sito.md difetto 10): cinque grigi della tavolozza per luminosita' (1b 19 17 14 0f), come una statua: con due
+  // soli la figura era una macchia uguale per tutti; adesso si riconoscono testa, vesti e portamento, non i colori
+  var GRIGI = [[48, 0x45], [84, 0x65], [128, 0x86], [184, 0xba], [256, 0xff]];
   var SEGNO_FATTO = '<span class="segno segno-fatto" aria-hidden="true">☥</span><span class="nascosto">Compiuto: </span>';
   var SEGNO_DA_FARE = '<span class="segno segno-da-fare" aria-hidden="true"><span class="casella-vuota"></span></span>' +
     '<span class="nascosto">Da fare: </span>';
@@ -553,12 +554,14 @@
     });
   }
   function fatto(quest, passo) { return fatti[quest + '/' + passo] || null; }
-  function passiFatti(q) { return q.passi.filter(function (p) { return fatto(q.id, p.id); }).length; }
-  // ha qualcosa da dirti: un suo passo non ancora compiuto in una missione cominciata e non finita
+  // i passi compiuti davvero e quelli chiusi da un'altra strada (onda 3: non contano come compiuti)
+  function passiFatti(q) { return q.passi.filter(function (p) { var f = fatto(q.id, p.id); return f && !f.escluso; }).length; }
+  function passiEsclusi(q) { return q.passi.filter(function (p) { var f = fatto(q.id, p.id); return f && f.escluso; }).length; }
+  // ha qualcosa da dirvi: un suo passo non ancora compiuto in una missione cominciata e non finita
   function qualcosaDaDire(id) {
     return (missioniDi[id] || []).some(function (m) {
       var q = questPerId[m.quest], n = passiFatti(q);
-      return n > 0 && n < q.passi.length && m.passi.some(function (p) { return !fatto(q.id, p); });
+      return n > 0 && n < q.passi.length - passiEsclusi(q) && m.passi.some(function (p) { return !fatto(q.id, p); });
     });
   }
 
@@ -586,7 +589,7 @@
     }
     fatti = {};
     if (stato) {
-      (stato.passi || []).forEach(function (p) { fatti[p.quest + '/' + p.passo] = { reale: p.reale }; });
+      (stato.passi || []).forEach(function (p) { fatti[p.quest + '/' + p.passo] = { reale: p.reale, escluso: +p.escluso === 1 }; });
       (stato.spunte || []).forEach(function (s) { if (!fatti[s.chiave]) fatti[s.chiave] = { reale: s.reale, manuale: true }; });
     }
   }
@@ -642,8 +645,9 @@
         var d = g.getImageData(0, 0, 16, 16), p = d.data;
         for (var i = 0; i < p.length; i += 4) {
           if (!p[i + 3]) continue;
-          var col = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] < 60 ? GRIGIO_SCURO : GRIGIO_CHIARO;
-          p[i] = col[0]; p[i + 1] = col[1]; p[i + 2] = col[2]; p[i + 3] = 255;
+          var luce = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2], j = 0;
+          while (luce >= GRIGI[j][0] && j < GRIGI.length - 1) j++;
+          p[i] = p[i + 1] = p[i + 2] = GRIGI[j][1]; p[i + 3] = 255;
         }
         g.putImageData(d, 0, 0);
       }
@@ -743,7 +747,7 @@
   function figurina(v) {
     var noto = conosciuto(v.id), tutto = livelloSpoiler() === 2, visibile = noto || tutto;
     var did = didascalia(v, noto), luogo = luogoDi(v);
-    var etichetta = (visibile ? v.nome : 'Un personaggio che non hai ancora incontrato') + (luogo ? ', ' + luogo : '') +
+    var etichetta = (visibile ? v.nome : 'Un personaggio che non avete ancora incontrato') + (luogo ? ', ' + luogo : '') +
       (visibile && !noto ? ': non ancora incontrato' : '');
     var corpo = vista(v, visibile, noto) + (did ? '<span class="didascalia">' + esc(did) + '</span>' : '');
     if (!visibile) {
@@ -762,6 +766,18 @@
       '<span class="numero conto-barra" aria-hidden="true">' + n + '/' + tot + '</span></div>';
   }
   function conta(ids) { return ids.filter(conosciuto).length; }
+  // Onda 3 (campo.md 5): i gargoyle come popolo sono la seconda meta' della storia. Con «Nessuno» e «Prudente» la loro
+  // barra, la loro terra (e l'uscita di Hythloth, dove sta il primo) e le loro sagome non ci sono finche' la partita non
+  // ne ha conosciuto uno o non e' scesa nella Terra dei Gargoyle; con «Tutto» c'e' tutto
+  function gargoyleSvelati() {
+    if (livelloSpoiler() === 2 || GARGOYLE_ID.some(conosciuto)) return true;
+    if (stato && stato.stato && +stato.stato.z === 5) return true;
+    if (stato && (stato.incontri || []).some(function (i) { return +i.z === 5; })) return true;
+    return !!stato && (stato.passi || []).some(function (p) { return p.quest === 'terra_gargoyle' && p.passo === 'terra' && !+p.escluso; });
+  }
+  function coperto(v) {
+    return !!v && !conosciuto(v.id) && !gargoyleSvelati() && (GARGOYLE_ID.indexOf(v.id) >= 0 || /Gargoyle|Hythloth/.test(luogoDi(v)));
+  }
   // i nomi dei cameo nella nota, solo di chi si vede (lo spoiler: chi non si e' incontrato non si nomina)
   var NOMI_CAMEO = { 110: 'Dr. Cat', 10: 'Chuckles', 158: 'Monsieur Loubet' };
   function nomiCameo() {
@@ -770,24 +786,24 @@
     return visti.length === CAMEO.length ? ': ' + elenco : visti.length ? ' (fra loro ' + elenco + ')' : '';
   }
   function disegnaBarre() {
-    var abitanti = ABITANTI.filter(function (n) { return perId[n]; });
-    var compagni = album.filter(function (v) { return v.compagno; }).map(function (v) { return v.id; });
+    var abitanti = ABITANTI.filter(function (n) { return perId[n] && !coperto(perId[n]); }), svelati = gargoyleSvelati();
+    var compagni = album.filter(function (v) { return v.compagno && !coperto(v); }).map(function (v) { return v.id; });
     var perCitta = {};
     abitanti.forEach(function (n) {
       var g = gruppoCitta(perId[n]);
       (perCitta[g] = perCitta[g] || []).push(n);
     });
     var nomi = [CASTELLO].concat(cittaOrdine).concat(['Altri luoghi']).filter(function (g) { return perCitta[g]; });
-    el('barre').innerHTML = '<h2 id="titolo-barre">Chi hai conosciuto</h2>' +
+    el('barre').innerHTML = '<h2 id="titolo-barre">Chi avete conosciuto</h2>' +
       barra('Abitanti di Britannia', conta(abitanti), abitanti.length, true) +
       '<div class="barre-gruppi">' +
       barra('Compagni', conta(compagni), compagni.length) +
-      barra('Gargoyle', conta(GARGOYLE_ID), GARGOYLE_ID.length) +
+      (svelati ? barra('Gargoyle', conta(GARGOYLE_ID), GARGOYLE_ID.length) : '') +
       barra('Altari dei santuari', conta(ALTARI), ALTARI.length) +
       barra('Cameo', conta(CAMEO), CAMEO.length) + '</div>' +
       '<h3 class="titolo-citta">Per città</h3><div class="barre-citta">' +
       nomi.map(function (g) { return barra(g, conta(perCitta[g]), perCitta[g].length); }).join('') + '</div>' +
-      '<p class="nota-grigia nota-barre">Dupre, Shamino e Iolo viaggiano con te dall\'inizio; gli altri si contano quando ' +
+      '<p class="nota-grigia nota-barre">Dupre, Shamino e Iolo viaggiano con voi dall\'inizio; gli altri si contano quando ' +
       'il diario vede il primo incontro (o chi entra nella compagnia). Gli altari contano la meditazione; i cameo sono ' +
       'le comparse di chi faceva i giochi alla Origin' + nomiCameo() + '.</p>';
     el('barre').setAttribute('aria-busy', 'false');
@@ -796,6 +812,7 @@
   // --- l'album -------------------------------------------------------------------------------------------------------
   function passaFiltri(v) {
     var noto = conosciuto(v.id), tutto = livelloSpoiler() === 2;
+    if (coperto(v)) return false;
     if (scelta.mostra === 'noti' && !noto) return false;
     if (scelta.mostra === 'ignoti' && noto) return false;
     if (scelta.compagni && !v.compagno) return false;
@@ -869,10 +886,10 @@
   function scriviSpoiler() {
     var l = livelloSpoiler();
     el('livello-spoiler').innerHTML = 'Livello di spoiler: <strong>' + NOMI_SPOILER[l] + '</strong>. ' + [
-      'Chi non hai incontrato è una sagoma col suo luogo; delle missioni si vedono solo i passi compiuti.',
-      'Chi non hai incontrato è una sagoma col suo luogo; delle missioni si vedono i passi compiuti, e «qualcosa da dirti» ' +
+      'Chi non avete incontrato è una sagoma col suo luogo; delle missioni si vedono solo i passi compiuti.',
+      'Chi non avete incontrato è una sagoma col suo luogo; delle missioni si vedono i passi compiuti, e «qualcosa da dirvi» ' +
         'segna chi conta per una missione cominciata, senza dire perché.',
-      'Si vede ogni personaggio, anche chi non hai incontrato (col retino), con ogni passo delle missioni.'][l];
+      'Si vede ogni personaggio, anche chi non avete incontrato (col retino), con ogni passo delle missioni.'][l];
     el('riga-da-dirti').hidden = l === 0;
     // con «Nessuno» il filtro non c'e': non puo' restare acceso senza la casella per spegnerlo (l'album sarebbe vuoto)
     if (l === 0 && scelta.daDirti) {
@@ -897,7 +914,7 @@
   function testoIncontro(v) {
     if (v.id === 1) return '';
     if (!conosciuto(v.id)) return '<p>Non vi siete ancora incontrati.</p>';
-    if (SEMPRE_NOTI.indexOf(v.id) >= 0) return '<p>Viaggia con te dall\'inizio: era con Lord British quando sei arrivato.</p>';
+    if (SEMPRE_NOTI.indexOf(v.id) >= 0) return '<p>Viaggia con voi dall\'inizio: era con Lord British al vostro arrivo.</p>';
     if (v.id === GUARDIA) return '<p>Le guardie sono in ogni città: si parla con loro fin dal primo giorno.</p>';
     var i = incontro[v.id];
     if (i && i.tipo === 'evento') {
@@ -907,13 +924,13 @@
         '<p class="nota-grigia">Nella vita reale: ' + esc(U6.dataReale(i.reale)) + '.</p>';
     }
     if (i && i.tipo === 'caricato') {
-      return '<p>Vi conoscevate già nel salvataggio che hai caricato' + (i.gioco ? ' (il diario l\'ha visto il ' +
+      return '<p>Vi conoscevate già nel salvataggio che avete caricato' + (i.gioco ? ' (il diario l\'ha visto il ' +
         esc(U6.dataGioco(String(i.gioco).split(' ')[0])) + ')' : '') + '.</p>' +
         (i.reale ? '<p class="nota-grigia">Nella vita reale: ' + esc(U6.dataReale(i.reale)) + '.</p>' : '');
     }
-    if (stato && (stato.compagni || []).indexOf(v.id) >= 0) return '<p>Ha viaggiato nella tua compagnia.</p>';
-    if (ALTARI.indexOf(v.id) >= 0) return '<p>Hai meditato al suo altare.</p>';
-    if (v.id >= 189) return '<p>Ci hai già parlato: lo dice il suo segno nei flag del gioco (il diario scrive una riga d\'incontro ' +
+    if (stato && (stato.compagni || []).indexOf(v.id) >= 0) return '<p>Ha viaggiato nella vostra compagnia.</p>';
+    if (ALTARI.indexOf(v.id) >= 0) return '<p>Avete meditato al suo altare.</p>';
+    if (v.id >= 189) return '<p>Ci avete già parlato: lo dice il segno che il suo dialogo ha lasciato nel gioco (il diario scrive una riga d\'incontro ' +
       'solo per gli abitanti).</p>';
     return '<p>Vi conoscevate già quando il diario ha cominciato questa partita.</p>';
   }
@@ -1042,18 +1059,23 @@
       var righe = x.passi.map(function (pid) {
         var p = q.passi.filter(function (y) { return y.id === pid; })[0], f = fatto(q.id, pid);
         if (!f && !tutto) { nascosti++; return ''; }
+        // onda 3: un passo chiuso da un'altra strada non e' compiuto: col suo ricordo, come nel Diario (con «Nessuno» no)
+        if (f && f.escluso) {
+          return l === 0 ? '' : '<li class="altra-strada"><span class="segno segno-strada" aria-hidden="true">↷</span><span class="testo-passo"><s>' +
+            esc(p.testo) + '</s> Un\'altra strada' + (p.escluso_testo ? ': ' + esc(p.escluso_testo) : '.') + '</span></li>';
+        }
         return '<li class="' + (f ? 'fatto' : 'da-fare') + '">' + (f ? SEGNO_FATTO : SEGNO_DA_FARE) + '<span class="testo-passo">' +
-          esc(p.testo) + (f && f.reale ? ' <small class="quando">' + (f.manuale ? 'segnato a mano il ' : '') + esc(U6.dataReale(f.reale)) + '</small>' : '') +
+          esc(f ? p.testo : p.da_fare || p.testo) + (f && f.reale ? ' <small class="quando">' + (f.manuale ? 'segnato a mano il ' : '') + esc(U6.dataReale(f.reale)) + '</small>' : '') +
           '</span></li>';
       }).join('');
       // una missione di cui non si vede nessun suo passo non si nomina (senza «Tutto» direbbe che lo riguarda)
       if (!righe) return '';
-      var n = passiFatti(q), tot = q.passi.length;
+      var n = passiFatti(q), tot = q.passi.length - passiEsclusi(q);
       return '<div class="missione-scheda"><h4>' + esc(q.titolo) + ' <span class="numero spento">' + n + '/' + tot + '</span></h4>' +
         (righe ? '<ol class="passi">' + righe + '</ol>' : '') + '</div>';
     }).join('');
     var nota = !tutto && nascosti ? '<p class="nota-grigia">' + (blocchi ? 'Altri suoi passi' : 'I suoi passi') +
-      ' si vedono quando li compi, o con lo spoiler «Tutto».</p>' : '';
+      ' si vedono quando li compite, o con lo spoiler «Tutto».</p>' : '';
     if (!m.length) return '<p class="nota-grigia">Nessuna missione del diario passa da questo personaggio.</p>';
     return (blocchi || (nota ? '' : '<p class="nota-grigia">Nessun suo passo compiuto, per ora.</p>')) + nota;
   }
@@ -1061,22 +1083,22 @@
     // la guardia parla da attore temporaneo: il suo SETF accende il byte della guardia di quel momento, mai il 202
     // (genera_album.py, bit_accesi), quindi una barra non potrebbe salire (anche con un album.json di prima)
     if (v.id === GUARDIA) {
-      return '<p class="nota-grigia">Le guardie parlano da attori temporanei: quello che il loro dialogo segna nei flag resta ' +
+      return '<p class="nota-grigia">Le guardie parlano da attori temporanei: quello che il loro dialogo segna nel gioco resta ' +
         'alla guardia di quel momento, e il gioco non ne tiene un segno fisso.</p>';
     }
     var tot = (v.bit || []).length;
-    if (!tot) return '<p class="nota-grigia">Il suo dialogo non segna niente nei flag.</p>';
-    if (!flag) return '<p class="nota-grigia">Il diario non ha ancora visto i flag di dialogo di questa partita: li legge dallo stato ' +
+    if (!tot) return '<p class="nota-grigia">Il suo dialogo non lascia nessun segno nel gioco.</p>';
+    if (!flag) return '<p class="nota-grigia">Il diario non ha ancora visto che cosa si sa dei dialoghi di questa partita: lo legge dallo stato ' +
       'del gioco.</p>';
     var n = bitScoperti(v).length, pc = Math.round(100 * n / tot);
     return '<div class="avanzamento"><div class="barra-fiamma" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"' +
-      ' aria-valuetext="' + n + ' su ' + tot + '" aria-label="Che cosa sai di ' + esc(v.nome) + '"><span style="--pieno:' + pc + '"></span></div>' +
+      ' aria-valuetext="' + n + ' su ' + tot + '" aria-label="Che cosa sapete di ' + esc(v.nome) + '"><span style="--pieno:' + pc + '"></span></div>' +
       '<span class="numero" aria-hidden="true">' + n + '/' + tot + '</span></div>' +
-      '<p class="nota-grigia">' + plurale(n, 'cosa scoperta', 'cose scoperte') + ' su ' + tot + ': i segni che il suo dialogo lascia nei flag ' +
-      'del gioco (il primo è l\'incontro), letti dall\'ultimo stato che il diario ha visto.</p>';
+      '<p class="nota-grigia">' + plurale(n, 'cosa scoperta', 'cose scoperte') + ' su ' + tot + ': i segni che il suo dialogo lascia nel ' +
+      'gioco (il primo è l\'incontro), letti dall\'ultimo stato che il diario ha visto.</p>';
   }
-  // F6.2: l'argomento di reazioni.json e' scritto per gli Annali, dopo «ti ha parlato» («della lingua dei gargoyle»);
-  // sotto il titolo «Ti ha parlato di…» la voce va senza la preposizione e con l'articolo («La lingua dei gargoyle»).
+  // F6.2: l'argomento di reazioni.json e' scritto per gli Annali, dopo «vi ha parlato» («della lingua dei gargoyle»);
+  // sotto il titolo «Vi ha parlato di…» la voce va senza la preposizione e con l'articolo («La lingua dei gargoyle»).
   // dati_f62.py controlla che ogni argomento cominci con «di» o con una sua forma articolata
   var DI_ARTICOLATA = { "dell'": "l'", 'della ': 'la ', 'delle ': 'le ', 'dello ': 'lo ', 'degli ': 'gli ', 'dei ': 'i ',
     'del ': 'il ', 'di ': '', "d'": '' };
@@ -1084,10 +1106,10 @@
     var s = String(argomento || ''), m = /^(dell'|della |delle |dello |degli |dei |del |di |d')/.exec(s);
     return maiuscola(m ? DI_ARTICOLATA[m[1]] + s.slice(m[1].length) : s);
   }
-  // F6.2: «Ti ha parlato di…». Con «Nessuno» e «Prudente» solo le reazioni sentite (una non sentita non si mostra prima
+  // F6.2: «Vi ha parlato di…». Con «Nessuno» e «Prudente» solo le reazioni sentite (una non sentita non si mostra prima
   // del suo momento), e niente sezione se non ce ne sono; con «Tutto» anche le altre, col riassunto e senza la battuta.
   // Delle due reazioni sullo stesso bit (R09 e R10) resta fuori quella che non si puo' piu' sentire; con «Tutto», se
-  // non ne hai sentita nessuna, la seconda sta subito sotto la prima e dice che ne sentirai una sola.
+  // non ne hai sentita nessuna, la seconda sta subito sotto la prima e dice che ne sentirete una sola.
   // La nota in coda dice come si ripetono le voci che la scheda mostra, e solo quelle (non annuncia niente prima del
   // suo momento): una volta sola; il richiamo per il karma basso di nuovo se ci riparli col karma risalito (il CLEARF
   // della visita col karma a 'si_rispegne' o piu') e poi ricade; a ogni visita le voci 'sempre' (R07 di Nystul, D13 a)
@@ -1101,7 +1123,7 @@
       var quando = q.gioco && d.length === 2 ? 'il ' + U6.dataGioco(d[0], d[1]) : q.reale ? 'il ' + U6.dataReale(q.reale) : '';
       return '<li><strong>' + esc(temaDi(x.argomento)) + '</strong>' + (quando ? ' <span class="nota-grigia">· ' + esc(quando) + '</span>' : '') +
         (x.battuta ? '<blockquote class="presentazione">' + esc(x.battuta) + '</blockquote>' : '') + '</li>';
-    }).join('') + '</ul>' : '<p class="nota-grigia">Non ti ha ancora detto niente di te.</p>';
+    }).join('') + '</ul>' : '<p class="nota-grigia">Non vi ha ancora detto niente di voi.</p>';
     if (tutto && altre.length) {
       var ordinate = [];
       altre.forEach(function (x) {
@@ -1113,7 +1135,7 @@
         '<ul class="reazioni-scheda reazioni-da-sentire">' + ordinate.map(function (x, i) {
           var coppia = x.alternativa && i > 0 && ordinate[i - 1].id === x.alternativa;
           return '<li class="nota-grigia">' + esc(x.riassunto || temaDi(x.argomento)) +
-            (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirai una sola)</span>' : '') + '</li>';
+            (coppia ? ' <span>(in alternativa alla voce sopra: ne sentirete una sola)</span>' : '') + '</li>';
         }).join('') + '</ul>';
     }
     var mostrate = tutto ? dette.concat(altre) : dette;
@@ -1121,13 +1143,13 @@
     var karma = mostrate.filter(function (x) { return !x.sempre && x.tipo === 'karma'; });
     var una = mostrate.filter(function (x) { return !x.sempre && x.tipo !== 'karma'; });
     var quelle = sempre.map(function (x) { return 'quella ' + x.argomento; }).join(' e '), frasi = [];
-    if (una.length) frasi.push('te lo dice una volta sola' + (sempre.length ? ', tranne ' + quelle + ', che ti ripete a ogni visita' : ''));
-    else if (sempre.length) frasi.push(karma.length ? quelle + ' te la ripete a ogni visita' : 'te lo ripete a ogni visita');
+    if (una.length) frasi.push('ve lo dice una volta sola' + (sempre.length ? ', tranne ' + quelle + ', che vi ripete a ogni visita' : ''));
+    else if (sempre.length) frasi.push(karma.length ? quelle + ' ve la ripete a ogni visita' : 've lo ripete a ogni visita');
     if (karma.length) {
-      frasi.push('il richiamo per il karma basso' + (frasi.length ? ', invece,' : '') + ' te lo rifà se ci riparli col karma risalito' +
+      frasi.push('il richiamo per il karma basso' + (frasi.length ? ', invece,' : '') + ' ve lo rifà se ci riparlate col karma risalito' +
         (tutto && karma[0].si_rispegne ? ' (a ' + karma[0].si_rispegne + ' o più)' : '') + ' e poi il karma ricade');
     }
-    return html + '<p class="nota-grigia">Ciò che il mondo dice di te e delle tue imprese: ' + frasi[0] + '.' +
+    return html + '<p class="nota-grigia">Ciò che il mondo dice di voi e delle vostre imprese: ' + frasi[0] + '.' +
       (frasi[1] ? ' ' + maiuscola(frasi[1]) + '.' : '') + '</p>';
   }
   function soloLettere(s) { return U6.normalizza(s).replace(/[^a-z0-9]+/g, ''); }
@@ -1209,7 +1231,7 @@
       return testa + (membroDi(1) && U6.Compagno ? '<p class="pulsanti pulsanti-compagno"><button type="button" data-compagno="1"' +
         ' aria-haspopup="dialog">Scheda della compagnia</button></p>' : '') +
         sezione('Il ritratto', '<p>' + (stato && stato.avatar && typeof stato.avatar.ritratto === 'number' ?
-        'Il ritratto che hai scelto alla creazione dell\'Avatar, il ' + (stato.avatar.ritratto + 1) + 'º dei dodici.' :
+        'Il ritratto che avete scelto alla creazione dell\'Avatar, il ' + (stato.avatar.ritratto + 1) + 'º dei dodici.' :
         'Il ritratto dell\'Avatar arriva col primo stato della partita.') + '</p>');
     }
     var bottega = testoBottega(v);
@@ -1218,8 +1240,8 @@
       (bottega ? sezione('Bottega', bottega, 'sezione-bottega') : '') +
       sezione('Il primo incontro', testoIncontro(v)) +
       sezione('Missioni', testoMissioni(v)) +
-      sezione('Che cosa sai di ' + v.nome, testoSapere(v)) +
-      (testoReazioni(v) ? sezione('Ti ha parlato di…', testoReazioni(v)) : '') +
+      sezione('Che cosa sapete di ' + v.nome, testoSapere(v)) +
+      (testoReazioni(v) ? sezione('Vi ha parlato di…', testoReazioni(v)) : '') +
       sezione('Conversazioni', testoConversazioni(v)) +
       sezione('Appunti', testoAppunti(v)) +
       (conArchivio && stato && Array.isArray(stato.schermate) ? sezione('Schermate', testoSchermate(v)) : '');
@@ -1805,7 +1827,7 @@
     }).join('');
     var p = partite.filter(function (x) { return +x.id === +stato.partita; })[0];
     el('stato-album').textContent = !partite.length ? 'Il diario non ha ancora nessuna partita: si vedono Dupre, Shamino e Iolo, ' +
-      'che viaggiano con te dall\'inizio, e il resto come sagome.' :
+      'che viaggiano con voi dall\'inizio, e il resto come sagome.' :
       p ? 'La partita di ' + (p.avatar || 'Avatar') + ', ultimo segnale il ' + U6.dataReale(p.ultimo) + '.' : '';
   }
   function caricaPartita(silenziosa) {
@@ -1852,8 +1874,8 @@
     }, function (e) {
       if (mio !== caricamento) return;
       if (!silenziosa || !stato) {
-        el('stato-album').textContent = 'La partita non si legge adesso (' + e.message + '): si vedono i personaggi senza i tuoi incontri. ' +
-          'Riprova fra poco.';
+        el('stato-album').textContent = 'La partita non si legge adesso (' + e.message + '): si vedono i personaggi senza i vostri incontri. ' +
+          'Riprovate fra poco.';
         if (!stato) {
           stato = null;
           calcolaNoti();

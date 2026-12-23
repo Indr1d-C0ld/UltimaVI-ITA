@@ -333,7 +333,7 @@
   // la regola, sotto le pietre; con lo stato del gioco anche la scelta di adesso
   function fraseCombattimento(st) {
     var c = portaliInCombattimento(st);
-    return 'Col modo combattimento acceso il gioco originale non fa entrare nei portali lunari: ci si ferma sopra (prova P8). ' +
+    return 'Col modo combattimento acceso il gioco originale non fa entrare nei portali lunari: ci si ferma sopra. ' +
       'Qui invece si entra, salvo con la comodità «Portali in combattimento» spenta, a mano o dalla modalità purista' +
       (c.nota ? (c.entra ? ' (adesso è accesa)' : c.purista === true ? ' (adesso è spenta: modalità purista)' : ' (adesso è spenta)') : '') + '.';
   }
@@ -507,7 +507,7 @@
     var regola = liv === 0 ?
       'Ogni pietra ha il disegno di una fase della luna, e il portale sceglie la meta dalla fase della luna più alta (Compendio, «Cosmologia»).' :
       'Ogni pietra ha il disegno di una fase: il portale porta alla pietra che somiglia alla luna più vicina allo zenit, anche con la luna nuova (la pietra dell’Onestà).';
-    regola += ' È la regola del gioco originale (prova P8).';
+    regola += ' È la regola del gioco originale.';
     return '<h3 class="lune-titoletto">Le pietre lunari</h3><ol class="lune-pietre">' + voci + '</ol>' +
       '<p class="nota-grigia lune-regola">' + regola + '</p>' +
       (altro ? '<p class="nota-grigia lune-regola lune-combattimento">' + esc(altro) + '</p>' : '');
@@ -657,7 +657,7 @@
       '<button type="button" class="lune-ora-gioco" hidden></button>' +
       '</form>' +
       '<div class="lune-calendario-tutto"></div>' +
-      '<p class="nota-grigia lune-spoiler"><span></span> <button type="button" class="come-link" data-apri-preferenze>Cambialo nelle Preferenze</button></p>' +
+      '<p class="nota-grigia lune-spoiler"><span></span> <button type="button" class="come-link" data-apri-preferenze>Si cambia nelle Preferenze</button></p>' +
       '</div>';
     r.parti = {
       radice: el.querySelector('.lune'), quando: el.querySelector('.lune-quando-e'), striscia: el.querySelector('.lune-striscia'),

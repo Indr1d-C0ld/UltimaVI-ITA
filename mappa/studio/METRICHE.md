@@ -4,6 +4,8 @@
 
 *Correzioni del 6 ottobre dopo la revisione (versione delle regole 2, `aggregati.VERSIONE`): l'oro conta solo con un PNG fuori dalla compagnia e dalla parte della compagnia (§3.3); solo gli eventi di combattimento aprono e allungano una battaglia, e le battaglie tengono il loro id nei rifacimenti (§6); le serie dei record ripartono a ogni caricamento e i record che vengono dal cubo stanno sull'evento che li ha fatti (§7); un archivio troncato o rovinato lascia la partita com'era senza bloccare le altre né perdere gli eventi nuovi (§1, §10).*
 
+*Onda 3 (23/12/2026, versione delle regole 3): la metrica `pacifici` (§3.1) e l'esito `aggressione` (§6), da campo.md 12; `uccisioni` non cambia, quindi nemmeno i traguardi. Le condizioni `chiesto` e `detto` (§4). All'avvio il cronista rifà da sé gli aggregati.*
+
 Gli eventi che arrivano, con i loro campi, sono in `TELEMETRIA.md` (§3 i tipi). Il progetto è in `PROGETTO_F5.md` §2.7-2.8, §3.4-3.6; le decisioni sono D2a (due letture), D3a (stime col segno), D6a (aiuti). Qui si dice **che cosa il cronista ne ricava**: le righe della tabella `conteggi` (il «cubo»), la tabella `battaglie`, i record del motore nella tabella `record`, il segno «con aiuti» sui traguardi e come si valutano le condizioni `conteggio` e `cavalca`.
 
 Chi scrive: **solo il cronista** (`cronista.py` con il modulo `aggregati.py`). Il sito legge in sola lettura e deve tollerare che le tabelle o le colonne manchino (una cronaca di prima della F5.6).
@@ -74,6 +76,7 @@ Ogni riga dice da quali eventi nasce (TELEMETRIA.md §3), le chiavi, che cosa co
 |---|---|---|---|---|---|
 | `uccisioni` | `uccisione` con la vittima fuori dalla compagnia (`compagno` ≠ 1) | specie (`as`) | `chi` | uccisioni | esperienza del colpo (`esp`) |
 | `png_uccisi` | come `uccisioni`, con la vittima un attore fisso (`a` da 1 a 202: PNG con nome, animali delle fattorie) | attore (`a`) | `chi` | uccisioni | — |
+| `pacifici` | `uccisione` della compagnia con `esp` 0 (il gioco dà esperienza solo per chi è malvagio o caotico) di chi non l'aveva attaccata nell'ultima ora di gioco; un sottoinsieme di `uccisioni` (onda 3, versione 3) | specie (`as`) | `chi` | uccisioni | — |
 | `morti_altre` | `morte` di un attore fuori dalla compagnia **senza** l'`uccisione` subito prima (Armageddon, `Actor.kill`, trucchi) | specie (`as`) | `chi` del contesto | morti | — |
 | `navi_perdute` | `nave_perduta` | `origine` | `''` | navi | — |
 | `morti` | `morte` dell'Avatar (`avatar` 1, o l'attore 1) | `causa` (`''` se manca) | `chi` (dall'`uccisione` subito prima, se c'è) | morti | — |
@@ -164,6 +167,8 @@ Forma (traguardi_verificati.md §1.2; campi ammessi da `strumenti/controlla_trag
 
 **`cavalca`** `{"tipo": "cavalca", "min": N}`: quanti membri della compagnia hanno `obj` 431 (a cavallo) nello stato (`vivo.json`, `compagnia[].obj`).
 
+**Le condizioni sulle conversazioni** (onda 3), sulla tabella `conversazioni` e non sul cubo (`Cronista.conversato()`): `{"tipo": "chiesto", "npc": 5, "chiavi": "nose"}` è vera se una domanda a quell'interlocutore ha avuto risposta da una lista di parole chiave del copione che contiene `nose` (intera; una lista vale se ce n'è una); `{"tipo": "detto", "npc": 41, "testo": "è cresciuta"}` se il gioco (il PNG o il narratore, non il giocatore) ha scritto quella frase, senza badare a maiuscole e accenti. `npc` è l'interlocutore (202 le guardie, 201 i fuochi fatui). Valgono le conversazioni nella storia (`abbandonata` 0), contano in un `tutte` a soglia e sotto un `non` sono incerte come i `conteggio`.
+
 **Nomi delle condizioni attuali** (gruppo 5, ritoccati il 6 ottobre: solo metriche e chiavi): `curiosita/<sigla>` → `usi/<sigla>`; `curiosita/argano` → `leve/argano` (l'argano è un evento `leva`); `colto` → `furti`/`colto`; `oro/speso` → `oro_speso`; restano `uccisioni`, `incantesimi`, `pozioni` (distinte), `pasti`, `bevute`, `furti`, `cadute`, `resurrezioni`/`guaritore`.
 
 **Gruppi.** Il cronista valuta i gruppi 1-5. I quattro sospesi della F5 (`la_mano_tesa`, `giro_del_mondo`, `una_stagione`, `in_un_lampo`) sono sbloccati il 1/12/2026 (`traguardi_verificati.md`, nelle loro righe).
@@ -201,9 +206,9 @@ CREATE TABLE battaglie (id INTEGER PRIMARY KEY AUTOINCREMENT, partita INTEGER NO
 | `danni_fatti` | PF tolti dalla compagnia a chi ne sta fuori |
 | `danni_subiti` | PF persi dalla compagnia (ogni causa, durante la battaglia) |
 | `cadute` | morti dell'Avatar e compagni caduti |
-| `esito` | NULL finché è aperta; poi `sconfitta` (l'Avatar è morto), `vittoria` (morti tutti i nemici da vincere: quelli che hanno attaccato la compagnia, o, se nessuno l'ha attaccata, quelli che la compagnia ha colpito), `ritirata` (qualcuno di loro è rimasto in vita). Un dardo che devia su una guardia ne fa un «nemico» della colonna `nemici`, ma non uno da vincere |
+| `esito` | NULL finché è aperta; poi `sconfitta` (l'Avatar è morto), `vittoria` (morti tutti i nemici da vincere: quelli che hanno attaccato la compagnia, o, se nessuno l'ha attaccata, quelli che la compagnia ha colpito), `ritirata` (qualcuno di loro è rimasto in vita), `aggressione` (onda 3: nessuno ha attaccato la compagnia e tutti gli uccisi erano `pacifici`). Un dardo che devia su una guardia ne fa un «nemico» della colonna `nemici`, ma non uno da vincere |
 | `stima` | 1 per le battaglie stimate |
-| `dettaglio` | `{"secondi", "minuti", "membri": {"attore": {"colpi", "a_segno", "danni", "uccisioni"}}}` |
+| `dettaglio` | `{"secondi", "minuti", "membri": {"attore": {"colpi", "a_segno", "danni", "uccisioni"}}}`; con dei pacifici uccisi anche `"pacifici": {"specie": quanti}`, e `"pacifici"` nel membro che li ha uccisi |
 
 **L'id resta.** Quando una partita si rifà tutta (`--ricalcola-statistiche`, il cambio di versione, unisci, dividi, gli orfani adottati) una battaglia con la stessa sessione del motore, lo stesso ramo e lo stesso primo evento (`s`, `r`, `n_primo`; per le battaglie stimate il primo id di `stime_uccisioni`) riprende l'id che aveva, anche se nel frattempo è passata a un'altra partita: i record (`dettaglio.battaglia`) e il sito continuano a trovarla. Il record di sempre che resta a una partita «con aiuti» (§7) e nomina una battaglia che non c'è più va sulla battaglia della stessa partita cominciata nello stesso istante, o non ne nomina nessuna.
 

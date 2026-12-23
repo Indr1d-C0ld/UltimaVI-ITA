@@ -25,7 +25,7 @@
   // Le famiglie seguono la barra dei comandi: salmone i verbi del gioco, magenta la compagnia, blu la magia e il
   // libro, rosso il combattimento, grigio il salvataggio.
   var TIPI = {
-    sessione: ['Sessioni', 890, 'salmone'], luogo: ['Luoghi', 614, 'salmone'], livello: ['Profondità', 630, 'salmone'],
+    sessione: ['Sessioni', 890, 'salmone'], luogo: ['Arrivi', 614, 'salmone'], livello: ['Profondità', 630, 'salmone'],
     incontro: ['Incontri', 402, 'salmone'], compagnia: ['Compagnia', 384, 'magenta'],
     livello_personaggio: ['Crescita', 527, 'magenta'], karma: ['Karma', 872, 'magenta'], oggetto: ['Oggetti', 623, 'salmone'],
     quest: ['Missioni', 691, 'salmone'], traguardo: ['Traguardi', 0, 'magenta'], morte: ['Cadute', 892, 'rosso'],
@@ -41,7 +41,10 @@
     // F6.7: il canto al bivacco (rif il numero del bardo): il liuto (697), lo strumento di Iolo; magenta come la
     // compagnia, perche' canta un compagno. La tessera e' in ICONE['diario'] di strumenti/estrai_grafica.py (fra le
     // AGGIUNTE, F6.8): sta nel foglio ridotto icone.png anche senza il traguardo che la usa
-    canto: ['Canti', 697, 'magenta']
+    canto: ['Canti', 697, 'magenta'],
+    // onda 3 (dal cronista, campo.md 4): «Tornate al salvataggio delle 9:04 del 4 luglio 161.», a ogni caricamento che
+    // riporta indietro; la tessera dei «Tratti annullati» degli Annali (879)
+    ramo: ['Rami', 879, 'grigio']
   };
   var TESSERA_IGNOTA = 691;       // un tipo che il diario non conosce ancora: la pergamena
   var PORTALE_ROSSO = 603;        // il portale rosso della Sfera (il lunare, blu, e' la 605 di TIPI)
@@ -64,6 +67,12 @@
   var reazioni = {};
   var partita = null, partite = [], eventi = [], passi = [], traguardi = [], spunte = [], rivelati = {}, ultimoId = 0,
     filtri = U6.leggi('diario.filtri', {}), annotati = {}, inVolo = {};
+  // onda 3: gli eventi per id (il menu delle azioni, le annotazioni); le righe annullate dai caricamenti (api.php,
+  // 'annullate': il cronista puo' annullarne di vecchie, o riprenderle, quando l'albero dei rami cambia), e se nasconderle
+  var perId = {}, annullateNote = {}, nascondiAnnullate = U6.leggi('diario.annullate', false) === true;
+  // onda 3 (codice-onda2.md 9): la cronaca si disegna a pagine di MOSTRA righe, dalla piu' recente; «Mostra le righe
+  // precedenti» ne aggiunge altre. Con 60.000 righe disegnarle tutte chiedeva minuti
+  var MOSTRA = 300, mostrate = MOSTRA;
   // i traguardi di carriera (le righe con partita 0 della cronaca, 'traguardi_carriera' di api.php): valgono per tutte
   // le partite, ma la riga «Traguardo sbloccato» sta nel diario della partita in cui sono scattati, con rif = id
   var diCarriera = {};
@@ -122,7 +131,7 @@
     prima: 'riconosciuta dal cronista alla prima vista',
     nuovo_inizio: 'nuovo inizio: il gioco è ripartito dal 4 luglio 161',
     incompatibile: 'separata automaticamente: stesso nome, ma ritratto diverso o persone conosciute troppo diverse da quelle delle altre partite con quel nome',
-    richiesta: 'creata da te («da adesso è una partita nuova»)',
+    richiesta: 'creata da voi («da adesso è una partita nuova»)',
     divisione: 'divisa da un\'altra partita («dividi da qui»)',
     migrata: 'registrata prima delle impronte: ricostruita da nome e data d\'inizio'
   };
@@ -167,6 +176,7 @@
 
   function visibile(e, q) {
     if (ancoraEvento && e.id === ancoraEvento.id) return true;      // la riga dell'ancora si vede anche se filtri o ricerca la nasconderebbero
+    if (nascondiAnnullate && annullateNote[e.id]) return false;
     return filtri[e.tipo] !== false && (!q || U6.normalizza(e.testo).indexOf(q) >= 0);
   }
 
@@ -318,14 +328,20 @@
     return html + esc(t.slice(da));
   }
 
-  // la data di Britannia come la riga di data del gioco ("7-04-0161 08:19"), per esteso nel suggerimento e per chi
-  // legge con la sintesi vocale (D16, come la testata)
+  // la data di Britannia come la riga di data del gioco ("7-04-0161 08:19") con l'etichetta «in Britannia» (onda 3,
+  // sito.md difetto 9: accanto all'ora reale, ognuna dice che cos'e'), per esteso nel suggerimento e per chi legge con
+  // la sintesi vocale (D16, come la testata)
   function dataBritannia(gioco) {
     var d = gioco ? String(gioco).split(' ') : [];
     if (d.length !== 2) return '';
-    var esteso = 'in Britannia: ' + U6.dataGioco(d[0], d[1]);
-    return ' · <span class="data-gioco" title="' + esc(U6.maiuscola(esteso)) + '" aria-hidden="true">' + esc(d[0] + ' ' + d[1]) +
-      '</span><span class="nascosto">' + esc(esteso) + '</span>';
+    var esteso = U6.dataGioco(d[0], d[1]);
+    return '<span class="data-gioco" title="' + esc('In Britannia: ' + esteso) + '"><span class="etichetta-data">in Britannia</span> ' +
+      '<span aria-hidden="true">' + esc(d[0] + ' ' + d[1]) + '</span><span class="nascosto">' + esc(esteso) + '</span></span>';
+  }
+  function dataRealeEvento(e) {
+    var ora = U6.dataReale(e.reale).split(', ')[1] || '';
+    return ora ? '<span class="data-reale" title="' + esc('Ora reale: ' + U6.dataReale(e.reale)) + '"><span class="etichetta-data">reale</span> ' +
+      esc(ora) + '</span>' : '';
   }
 
   // la riga di un traguardo di carriera lo dice dopo le date, come un terzo blocco che va a capo intero: il traguardo
@@ -336,39 +352,109 @@
       '<span class="nascosto"> (traguardo di carriera: vale una volta sola)</span></span>';
   }
 
-  // sotto il testo, due blocchi che vanno a capo interi: le date e i comandi della riga
+  // Onda 3 (sito.md difetto 2, proposta 3): sotto il testo una sola riga grigia, con la data in Britannia e l'ora reale
+  // (ognuna con la sua etichetta), «per tutte le partite» o «un'altra strada» dove servono, la nota se c'e', e il
+  // pulsante delle azioni in alto a destra (tre punti disegnati a pixel, diario.css), che apre il menu della riga
+  // (azioniEvento: sulla mappa, fra i traguardi, nell'archivio, annota, dividi da qui). Prima i comandi erano una seconda riga, grande quanto il testo, su ogni evento. Una riga annullata
+  // (eventi.annullata del cronista: un tratto di gioco cancellato da un caricamento) e' grigia, con il suo bollo
   function rigaEvento(e) {
-    var t = TIPI[e.tipo] || ['Altro'], azioni = [], canto = partiCanto(e);
-    if (e.z != null) azioni.push('<a href="index.php#' + e.z + '/6/' + e.x + '/' + e.y + '" data-chiave="mappa:' + e.id + '">sulla mappa</a>');
-    // un record di sempre battuto (riga 'record', rif = il record): l'albo dei record e' il riquadro 'record' della
-    // pagina Statistiche (statistiche.php, RIQUADRI)
-    if (e.tipo === 'record' && conStatistiche) {
-      azioni.push('<a href="statistiche.php#riquadro-record" data-chiave="albo:' + e.id + '">nell\'albo</a>');
-    }
-    // un traguardo sbloccato (rif = l'id): la sua carta nella pagina Traguardi (onda 1, D13)
-    if (e.tipo === 'traguardo' && e.rif != null && /^[A-Za-z0-9_.:-]+$/.test(String(e.rif))) {
-      azioni.push('<a href="traguardi.php#t=' + encodeURIComponent(String(e.rif)) + '" data-chiave="traguardo:' + e.id + '">fra i traguardi</a>');
-    }
-    var scatto = e.tipo === 'schermata' && conArchivio && /^schermata:([1-9]\d{0,17})$/.exec(String(e.rif));
-    if (scatto) {
-      azioni.push('<a href="archivio.php#schermata=' + scatto[1] + '" data-chiave="archivio:' + e.id + '">nell\'archivio</a>');
-    }
-    azioni.push('<a href="#" class="annota" data-id="' + e.id + '">' + (annotati[e.id] ? 'vedi la nota' : 'annota') + '</a>');
-    // dal primo evento non si divide: la partita resterebbe vuota (lo rifiuterebbe anche api.php).
-    // Il nome accessibile dice da quale evento: fuori dalla riga i pulsanti sarebbero tutti uguali
-    if (eventi.length && e.id !== eventi[0].id) {
-      azioni.push('<button type="button" class="come-link dividi" data-chiave="dividi:' + e.id + '" data-evento="' + e.id +
-        '" aria-label="' + esc('Dividi da qui: «' + e.testo + '» del ' + U6.dataReale(e.reale)) + '">dividi da qui</button>');
-    }
-    var date = '<div class="date-evento"><span class="quando-evento"><span class="data-reale">' + esc(U6.dataReale(e.reale).split(', ')[1]) +
-      '</span>' + dataBritannia(e.gioco) + '</span>' + carrieraEvento(e) + (extra ? extra.segnoEvento(e) : '') + ' <span class="azioni-evento">' + azioni.join(' · ') +
-      '</span></div>';
-    return '<li class="evento evento-' + esc(e.tipo) + (extra ? extra.classeEvento(e) : '') + '" data-id="' + e.id + '">' +
+    var t = TIPI[e.tipo] || ['Altro'], canto = partiCanto(e), annullata = !!annullateNote[e.id];
+    var nota = annotati[e.id] ? ' <a class="nota-evento" href="quaderno.php#appunto=' + esc(String(annotati[e.id])) + '" data-chiave="nota:' +
+      e.id + '">la nota</a>' : '';
+    var date = '<div class="date-evento"><span class="quando-evento">' + dataBritannia(e.gioco) + (e.gioco ? ' · ' : '') + dataRealeEvento(e) +
+      '</span>' + carrieraEvento(e) + (extra ? extra.segnoEvento(e) : '') +
+      (annullata ? ' <span class="bollo" title="Un tratto di gioco che un caricamento ha annullato">annullata</span>' : '') + nota + '</div>' +
+      '<button type="button" class="come-link apri-azioni" aria-haspopup="menu" aria-expanded="false" data-evento="' + e.id +
+      '" data-chiave="azioni:' + e.id + '" title="Azioni" aria-label="' + esc('Azioni: «' + e.testo + '»') + '"></button>';
+    return '<li class="evento evento-' + esc(e.tipo) + (extra ? extra.classeEvento(e) : '') + (annullata ? ' evento-annullato' : '') +
+      '" data-id="' + e.id + '">' +
       '<span class="icona-evento" title="' + esc(t[0]) + '" aria-hidden="true">' + segnoTipo(e.tipo, e) + '</span>' +
       '<div class="corpo-evento">' + (e.tipo === 'resoconto' ? cartaResoconto(e) :
         '<div class="testo-evento messaggi">' + testoEvento(canto ? testaCanto(e, canto) : e) + '</div>' + battutaReazione(e) +
         strofaCanto(canto)) + date + '</div></li>';
   }
+  // le voci del menu di una riga: [html] di collegamenti e pulsanti (role menuitem)
+  function azioniEvento(e) {
+    var v = [], voce = function (href, testo, chiave) {
+      return '<a role="menuitem" href="' + esc(href) + '" data-chiave="' + esc(chiave) + '">' + esc(testo) + '</a>';
+    };
+    if (e.z != null) v.push(voce('index.php#' + e.z + '/6/' + e.x + '/' + e.y, 'Sulla Mappa', 'mappa:' + e.id));
+    // un record di sempre battuto (riga 'record', rif = il record): l'albo dei record e' il riquadro 'record' degli Annali
+    if (e.tipo === 'record' && conStatistiche) v.push(voce('statistiche.php#riquadro-record', 'Fra i record degli Annali', 'albo:' + e.id));
+    // un traguardo sbloccato (rif = l'id): la sua carta nella pagina Traguardi (onda 1, D13)
+    if (e.tipo === 'traguardo' && e.rif != null && /^[A-Za-z0-9_.:-]+$/.test(String(e.rif))) {
+      v.push(voce('traguardi.php#t=' + encodeURIComponent(String(e.rif)), 'Fra i Traguardi', 'traguardo:' + e.id));
+    }
+    var scatto = e.tipo === 'schermata' && conArchivio && /^schermata:([1-9]\d{0,17})$/.exec(String(e.rif));
+    if (scatto) v.push(voce('archivio.php#schermata=' + scatto[1], 'Nell\'Archivio', 'archivio:' + e.id));
+    v.push('<button type="button" role="menuitem" class="annota" data-id="' + e.id + '" data-chiave="annota:' + e.id + '">' +
+      (annotati[e.id] ? 'Apri la nota nel Quaderno' : 'Annota nel Quaderno') + '</button>');
+    // dal primo evento non si divide: la partita resterebbe vuota (lo rifiuterebbe anche api.php)
+    if (eventi.length && e.id !== eventi[0].id) {
+      v.push('<button type="button" role="menuitem" class="dividi stacco" data-evento="' + e.id + '" data-chiave="dividi:' + e.id +
+        '">Dividi la partita…</button>');
+    }
+    return v;
+  }
+  // il menu (uno solo, per tutte le righe): si apre sotto il pulsante «azioni», a pixel interi; Esc o un clic fuori lo
+  // chiudono e il fuoco torna al pulsante; le frecce passano da una voce all'altra
+  var menuAperto = null;
+  function menuAzioni() {
+    var m = el('menu-azioni');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'menu-azioni';
+    m.className = 'menu-tendina';
+    m.setAttribute('role', 'menu');
+    m.hidden = true;
+    document.body.appendChild(m);
+    m.addEventListener('keydown', function (e) {
+      var voci = Array.prototype.slice.call(m.querySelectorAll('[role="menuitem"]')), i = voci.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); chiudiMenu(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        voci[(i + (e.key === 'ArrowDown' ? 1 : voci.length - 1)) % voci.length].focus();
+      } else if (e.key === 'Tab') chiudiMenu(false);
+    });
+    m.addEventListener('click', function (e) {
+      var d = e.target.closest('button.dividi'), a = e.target.closest('button.annota');
+      if (d) { chiudiMenu(false); if (partita) apriModulo({ azione: 'dividi', partita: partita, evento: +d.dataset.evento }); }
+      else if (a) { chiudiMenu(false); annota(a.dataset.id); }
+      else if (e.target.closest('a')) chiudiMenu(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (menuAperto && !m.contains(e.target) && e.target !== menuAperto) chiudiMenu(false);
+    });
+    window.addEventListener('resize', function () { chiudiMenu(false); });
+    return m;
+  }
+  function chiudiMenu(rimetti) {
+    var m = el('menu-azioni'), b = menuAperto;
+    if (!m || !b) return;
+    menuAperto = null;
+    m.hidden = true;
+    b.setAttribute('aria-expanded', 'false');
+    if (rimetti && b.isConnected) b.focus();
+  }
+  function apriMenu(b) {
+    var id = +b.dataset.evento, ev = perId[id];
+    if (!ev) return;
+    if (menuAperto === b) { chiudiMenu(true); return; }
+    chiudiMenu(false);
+    var m = menuAzioni(), px = U6.pixel(), d = window.devicePixelRatio || 1;
+    m.innerHTML = azioniEvento(ev).join('');
+    m.hidden = false;
+    var r = b.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    var x = Math.min(r.left, window.innerWidth - mr.width - 2 * px), y = r.bottom + px;
+    if (y + mr.height > window.innerHeight - 2 * px) y = r.top - mr.height - px;
+    m.style.left = Math.round(Math.max(0, x) * d) / d + 'px';
+    m.style.top = Math.round(Math.max(0, y) * d) / d + 'px';
+    menuAperto = b;
+    b.setAttribute('aria-expanded', 'true');
+    var primo = m.querySelector('[role="menuitem"]');
+    if (primo) primo.focus();
+  }
+
   // F6.7: la riga di un canto al bivacco, «Al bivacco Iolo canta: «v1 / v2 / v3»», divisa nella testa e nei versi;
   // null per le altre righe (e per un testo che non ha quella forma, che si mostra com'e')
   function partiCanto(e) {
@@ -480,7 +566,7 @@
       var x = r.resoconto;
       // non ancora scritto (o una cronaca senza la tabella): non si ricorda, alla prossima apertura si riprova
       if (!x || typeof x !== 'object') {
-        mostraResoconto(s, '<p class="vuoto">' + (r.tabella === false ? 'La cronaca non ha ancora i resoconti delle sessioni: li scrive il cronista della F5.6.' :
+        mostraResoconto(s, '<p class="vuoto">' + (r.tabella === false ? 'La cronaca non ha ancora i resoconti delle sessioni: li scrive un cronista più recente (<code>./avvia.sh</code> aggiornato).' :
           'Il cronista non ha ancora scritto il resoconto di questa sessione.') + '</p>');
         return;
       }
@@ -526,8 +612,15 @@
   var attesaConta = 0, contaDetta = '';
   function disegnaCronaca() {
     var q = ricerca(), vis = eventi.filter(function (e) { return visibile(e, q); });
+    // a pagine: le MOSTRA (o piu') righe piu' recenti; la riga dell'ancora, se e' piu' indietro, allarga la pagina
+    if (ancoraEvento && !ancoraEvento.mostrata) {
+      for (var i = 0; i < vis.length; i++) if (vis[i].id === ancoraEvento.id) { mostrate = Math.max(mostrate, vis.length - i + 20); break; }
+    }
+    var parte = vis.length > mostrate ? vis.slice(vis.length - mostrate) : vis, resto = vis.length - parte.length;
+    var altre = resto ? '<li class="altre-righe"><button type="button" class="mostra-altre" data-chiave="altre-righe">' +
+      'Mostra le righe precedenti</button> <span class="nota-grigia">' + (resto === 1 ? 'ne resta 1' : 'ne restano ' + resto) + '</span></li>' : '';
     // la cronaca vuota perche' niente risponde alla ricerca (o ai filtri) lo dice, invece di dire che non c'e' niente
-    riscrivi('cronaca', htmlEventi(vis.slice().reverse()) ||
+    riscrivi('cronaca', (htmlEventi(parte.slice().reverse()) + altre) ||
       (eventi.length ? '<li class="vuoto">Nessun evento risponde alla ricerca o ai filtri scelti.</li>' :
       '<li class="vuoto">Ancora nessun evento. Avviate il gioco con <code>./avvia.sh</code>: il cronista annota tutto da solo.</li>'));
     // onda 1, D18: con una ricerca, quanti eventi rispondono, detto una volta quando la scrittura si ferma
@@ -545,7 +638,10 @@
     var q = ricerca(), lista = el('cronaca');
     var vis = nuovi.filter(function (e) { return visibile(e, q); }).reverse();
     if (!vis.length) return;
-    if (extra && extra.conCapitoli()) { disegnaCronaca(); return; }    // onda 2: un capitolo nuovo o un titolo che cambia
+    mostrate += vis.length;                          // la pagina cresce con le righe nuove: le vecchie restano dove sono
+    // onda 2: un capitolo nuovo o un titolo che cambia; onda 3 (codice-onda2.md 9): si rifa' solo la testa del capitolo
+    // in cima e si aggiungono le righe che mancano, senza riscrivere la cronaca (e perdere selezione e posizione)
+    if (extra && extra.conCapitoli()) { if (!extra.aggiungi(lista, vis, rigaEvento, giorno)) disegnaCronaca(); return; }
     var cima = lista.firstElementChild;
     if (!cima || !cima.classList.contains('giorno-reale')) { disegnaCronaca(); return; }   // lista vuota o avviso
     // il piu' vecchio dei nuovi e' dello stesso giorno della cima: l'intestazione si rifa' sopra di lui
@@ -562,7 +658,8 @@
 
   // Onda 1, D1: il filtro «Sessioni» conta le sessioni come la scheda in cima, cioe' le righe che le aprono (come
   // cronista.py, APRE_SESSIONE), non anche quelle che le chiudono
-  var APRE_SESSIONE = /^(Comincia|Riprendi) il viaggio/;
+  // onda 3: le righe del cronista al «voi» («Riprendete il viaggio», «Cominciate il viaggio») e quelle di prima
+  var APRE_SESSIONE = /^(Comincia(te)?|Riprend(i|ete)) il viaggio/;
   function disegnaFiltri() {
     var presenti = {}, conta = {};
     eventi.forEach(function (e) {
@@ -592,7 +689,7 @@
   // il livello globale (D19): 0 Nessuno, 1 Prudente (di serie), 2 Tutto. Nelle missioni:
   // - Nessuno: delle missioni cominciate solo i passi compiuti; i passi che il diario non vede da solo e non ancora
   //   spuntati restano coperti anche loro (contati fra i nascosti);
-  // - Prudente: come Nessuno, ma i passi da spuntare a mano si scoprono uno alla volta («mostralo per spuntarlo»);
+  // - Prudente: come Nessuno, ma i passi da spuntare a mano si scoprono uno alla volta («scopritelo per spuntarlo»);
   // - Tutto: tutte le missioni, anche quelle non cominciate, con ogni passo
   function livelloSpoiler() {
     var v = typeof U6.spoiler === 'function' ? +U6.spoiler() : 1;
@@ -627,6 +724,36 @@
     spunte.forEach(function (x) { if (x.tipo === 'passo' && !fatti[x.chiave]) fatti[x.chiave] = { reale: x.reale, manuale: true }; });
     return fatti;
   }
+  // Onda 3 (codice-onda2.md 1 e 19): il conto di una missione e' uno solo, qui, in «Cosa fare adesso» e in Virtù. I
+  // passi compiuti su quelli che si possono compiere: un passo escluso (chiuso da un'altra strada) non e' ne' fatto ne'
+  // da fare, e si dice a parte. Una missione e' cominciata se ha un passo compiuto davvero: un'uccisione che ne esclude
+  // uno non apre (e non svela) una missione mai vista
+  function contoMissione(q, fatti) {
+    var c = { fatti: 0, esclusi: 0, tutti: q.passi.length, prossimo: null };
+    q.passi.forEach(function (p) {
+      var f = fatti[q.id + '/' + p.id];
+      if (f && +f.escluso) c.esclusi++; else if (f) c.fatti++; else if (!c.prossimo) c.prossimo = p;
+    });
+    c.di = c.tutti - c.esclusi;
+    c.compiuta = !c.prossimo && c.fatti > 0;
+    c.testo = (c.fatti === 1 ? '1 passo compiuto su ' : c.fatti + ' passi compiuti su ') + c.di +
+      (c.esclusi ? ', ' + (c.esclusi === 1 ? 'uno' : c.esclusi) + ' per un\'altra strada' : '');
+    return c;
+  }
+  // luogo e sintesi a strati (onda 3, catalogo.json): con «Nessuno» e «Prudente» la versione prudente, a cui ogni strato
+  // aggiunge la sua frase (o cambia il luogo) quando il suo passo «dopo» e' fatto; con «Tutto» quella intera
+  function strati(q, fatti, livello) {
+    if (livello === 2) return { luogo: q.luogo_tutto || q.luogo, sintesi: q.sintesi_tutto || q.sintesi };
+    var r = { luogo: q.luogo, sintesi: q.sintesi };
+    (Array.isArray(q.strati) ? q.strati : []).forEach(function (s) {
+      if (!s || !fatti[s.dopo]) return;
+      if (s.luogo) r.luogo = s.luogo;
+      if (s.sintesi) r.sintesi = (r.sintesi ? r.sintesi + ' ' : '') + s.sintesi;
+    });
+    return r;
+  }
+  // un passo ancora da fare si dice all'imperativo (da_fare); il testo racconta il passo fatto, al passato
+  function daFare(p) { return typeof p.da_fare === 'string' && p.da_fare ? p.da_fare : p.testo; }
   // prima le principali, poi le secondarie, nell'ordine del catalogo
   function ordineMissioni(a, b) {
     return (a.tipo === 'principale' ? 0 : 1) - (b.tipo === 'principale' ? 0 : 1) || (a.ordine || 999) - (b.ordine || 999);
@@ -636,7 +763,7 @@
     var fatti = passiFatti();
     var livello = livelloSpoiler(), spoiler = livello === 2;
     var iniziate = catalogo.quest.filter(function (q) {
-      return spoiler || q.passi.some(function (p) { return fatti[q.id + '/' + p.id]; });
+      return spoiler || contoMissione(q, fatti).fatti > 0;
     });
     if (!iniziate.length) {
       riscrivi('missioni', '<p class="vuoto">' + (catalogo.quest.length ? 'Nessuna missione ancora iniziata.' :
@@ -647,8 +774,8 @@
     // prima che esista una partita una spunta non avrebbe dove essere salvata
     var bloccata = partita ? '' : ' disabled title="Si potrà segnare quando il cronista avrà aperto la prima partita"';
     riscrivi('missioni', iniziate.map(function (q) {
-      var n = q.passi.filter(function (p) { return fatti[q.id + '/' + p.id]; }).length;
-      var pc = Math.round(100 * n / q.passi.length);
+      var conto = contoMissione(q, fatti), testi = strati(q, fatti, livello);
+      var pc = conto.compiuta ? 100 : conto.di ? Math.min(99, Math.round(100 * conto.fatti / conto.di)) : 0;
       var righe = q.passi.map(function (p) {
         var k = q.id + '/' + p.id, f = fatti[k];
         if (f && +f.escluso && extra) return extra.passoEscluso(q, p, f, livello);     // onda 2: un'altra strada
@@ -656,29 +783,28 @@
           if (!f && livello === 0) return '';                  // coperto, e contato fra i nascosti
           if (!f && !spoiler && !rivelati[k]) {
             return '<li class="da-fare">' + SEGNO_DA_FARE + '<span class="testo-passo"><button type="button" class="rivela come-link" data-chiave="' +
-              esc(k) + '">Un passo che il diario non vede da solo: mostralo per spuntarlo</button></span></li>';
+              esc(k) + '">Un passo che il diario non vede da solo: scopritelo per spuntarlo</button></span></li>';
           }
           // la casella del gioco: vuota da fare, con l'ankh fatta (base.css)
           return '<li class="' + (f ? 'fatto' : 'da-fare') + ' manuale"><label class="interruttore"><input type="checkbox" class="spunta" data-chiave="' +
-            esc(k) + '"' + (f ? ' checked' : '') + bloccata + '><span class="testo-passo">' + esc(p.testo) + '</span></label>' +
+            esc(k) + '"' + (f ? ' checked' : '') + bloccata + '><span class="testo-passo">' + esc(f ? p.testo : daFare(p)) + '</span></label>' +
             (f ? '<small class="quando">segnato a mano il ' + esc(U6.dataReale(f.reale)) + '</small>' : '') + '</li>';
         }
         if (!f && !spoiler) return '';
         return '<li class="' + (f ? 'fatto' : 'da-fare') + '">' + (f ? SEGNO_FATTO : SEGNO_DA_FARE) + '<span class="testo-passo">' +
-          esc(p.testo) + (f ? ' <small class="quando">' + esc(U6.dataReale(f.reale)) + '</small>' : '') + '</span></li>';
+          esc(f ? p.testo : daFare(p)) + (f ? ' <small class="quando">' + esc(U6.dataReale(f.reale)) + '</small>' : '') + '</span></li>';
       }).join('');
       // i passi coperti: quelli da fare, salvo (con «Prudente») quelli da spuntare a mano, che hanno il loro pulsante
       var mancanti = q.passi.filter(function (p) { return !fatti[q.id + '/' + p.id] && (!p.manuale || livello === 0); }).length;
-      var altre = extra ? extra.esclusi(q, fatti) : 0;
-      var quanti = n + (n === 1 ? ' passo su ' : ' passi su ') + q.passi.length + ' (' + pc + '%)' +
-        (altre ? ', ' + (altre === 1 ? 'uno' : altre) + ' per un\'altra strada' : '');
+      var quanti = conto.testo;
       return '<article class="cartiglio missione' + (pc === 100 ? ' completa' : '') + '">' +
         '<h3>' + esc(q.titolo) + (pc === 100 ? ' <span class="sigillo-ankh" role="img" aria-label="Missione compiuta" title="Missione compiuta"></span>' : '') +
-        '</h3><p class="tipo-missione">' + (q.tipo === 'principale' ? 'principale' : 'secondaria') + (q.luogo ? ' · ' + esc(q.luogo) : '') + '</p>' +
-        (q.sintesi ? '<p class="nota-grigia sintesi">' + esc(q.sintesi) + '</p>' : '') +
+        '</h3><p class="tipo-missione">' + (q.tipo === 'principale' ? 'principale' : 'secondaria') + (testi.luogo ? ' · ' + esc(testi.luogo) : '') + '</p>' +
+        (testi.sintesi ? '<p class="nota-grigia sintesi">' + esc(testi.sintesi) + '</p>' : '') +
         '<div class="avanzamento"><div class="barra-fiamma" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"' +
         ' aria-valuetext="' + esc(quanti) + '" aria-label="' + esc('Avanzamento: ' + q.titolo) + '"><span style="--pieno:' + pc + '"></span></div>' +
-        '<span class="numero" title="' + esc(quanti) + '" aria-hidden="true">' + n + '/' + q.passi.length + '</span></div>' +
+        '<span class="numero" title="' + esc(quanti) + '" aria-hidden="true">' + conto.fatti + '/' + conto.di + '</span></div>' +
+        (conto.esclusi ? '<p class="nota-grigia">' + (conto.esclusi === 1 ? 'Un passo' : conto.esclusi + ' passi') + ' per un\'altra strada</p>' : '') +
         '<ol class="passi">' + righe + '</ol>' +
         (!spoiler && mancanti ? '<p class="nota-grigia">' + mancanti + (mancanti === 1 ? ' passo ancora nascosto' : ' passi ancora nascosti') + '</p>' : '') +
         '</article>';
@@ -692,18 +818,18 @@
   // al suo posto quando l'indizio dice un orario. Le missioni aperte sono quelle cominciate e non compiute, piu' la
   // missione dell'Avatar, aperta dall'inizio; con «Tutto» anche quelle non cominciate. I gradi dell'indizio:
   // 0 nessuno («c'e' ancora qualcosa da fare»), 1 il vago, 2 anche il chiaro (con «Prudente», a richiesta) con il
-  // posto e la persona, 3 tutti e tre con il passo e la fonte (con «Tutto»).
+  // posto e la persona, 3 tutti e tre con che cosa fare (con «Tutto»; la fonte di indizi.json, i listati del gioco, serve a chi
+  // lavora al progetto e non si mostra).
   function numero(v) { return typeof v === 'number' && isFinite(v); }
   function missioniAperte(fatti) {
     var ordinate = catalogo.quest.filter(function (q) { return Array.isArray(q.passi) && q.passi.length; }).sort(ordineMissioni);
     var prima = ordinate.filter(function (q) { return q.tipo === 'principale'; })[0];
     var aperte = [], nuove = [];
     ordinate.forEach(function (q) {
-      var fatto = 0, prossimo = null;
-      q.passi.forEach(function (p) { if (fatti[q.id + '/' + p.id]) fatto++; else if (!prossimo) prossimo = p; });
-      if (!prossimo) return;                                   // compiuta
-      var v = { q: q, p: prossimo, chiave: q.id + '/' + prossimo.id, fatti: fatto, tutti: q.passi.length };
-      (fatto || q === prima ? aperte : nuove).push(v);
+      var c = contoMissione(q, fatti);
+      if (!c.prossimo) return;                                 // compiuta
+      var v = { q: q, p: c.prossimo, chiave: q.id + '/' + c.prossimo.id, fatti: c.fatti, conto: c };
+      (c.fatti || q === prima ? aperte : nuove).push(v);
     });
     return { aperte: aperte, nuove: nuove };
   }
@@ -947,10 +1073,11 @@
   // il prossimo passo di una missione, al grado dell'indizio
   function htmlProssimo(v, livello) {
     var grado = gradoIndizio(v.chiave, livello), x = indizioDi(v.chiave), corpo = '';
-    var quanti = v.fatti ? v.fatti + (v.fatti === 1 ? ' passo compiuto su ' : ' passi compiuti su ') + v.tutti : 'non ancora cominciata';
+    var quanti = v.fatti ? v.conto.testo : 'non ancora cominciata';
     if (grado === 0) corpo = '<p class="indizio">C\'è ancora qualcosa da fare.</p>';
     else {
-      if (grado === 3) corpo += '<p class="passo-cosa"><span class="etichetta-passo">Prossimo passo:</span> ' + esc(v.p.testo) + '</p>';
+      // onda 3: «Che cosa fare», all'imperativo (da_fare del catalogo), e non il passo raccontato al passato
+      if (grado === 3 && v.p.da_fare) corpo += '<p class="passo-cosa"><span class="etichetta-passo">Che cosa fare:</span> ' + esc(v.p.da_fare) + '</p>';
       var testi = x ? x.indizi.slice(0, grado).filter(Boolean) : [];
       if (!testi.length) corpo += '<p class="indizio vuoto">Per questo passo il diario non ha ancora un indizio.</p>';
       else if (testi.length === 1) corpo += '<p class="indizio">' + esc(testi[0]) + '</p>';
@@ -961,7 +1088,6 @@
           '">Un indizio più chiaro</button></p>';
       }
       if (grado >= 2) corpo += htmlDove(v, x);
-      if (grado === 3 && x && x.fonte) corpo += '<p class="fonte-cosa nota-grigia">Fonte: ' + esc(x.fonte) + '</p>';
     }
     return '<li class="voce-adesso prossimo" id="prossimo-' + esc(v.q.id) + '">' +
       '<span class="icona-cosa" aria-hidden="true">' + U6.tesseraHtml(T_PASSO) + '</span>' +
@@ -1009,7 +1135,10 @@
       benvenuto.hidden = !primo;
       el('statistiche').hidden = primo;
     }
-    var ore = Math.floor((stat.secondi_di_gioco || 0) / 3600), min = Math.floor(((stat.secondi_di_gioco || 0) % 3600) / 60);
+    // onda 3 (campo.md 7): secondi_totali, che il cronista scrive a ogni stato (la sessione in corso compresa);
+    // secondi_di_gioco cresce solo alla chiusura di una sessione
+    var sec = +(stat.secondi_totali != null ? stat.secondi_totali : stat.secondi_di_gioco) || 0;
+    var ore = Math.floor(sec / 3600), min = Math.floor((sec % 3600) / 60);
     var voci = [
       ['Sessioni', stat.sessioni || 0], ['Tempo di gioco', ore + ' h ' + String(min).padStart(2, '0') + ' min'],
       ['Giorni in Britannia', stat.giorni || 0], ['Passi', Math.round(stat.passi || 0).toLocaleString('it-IT')],
@@ -1113,8 +1242,9 @@
       }
       disegnaScelta();
       var nuovi = (r.eventi || []).filter(function (e) { return e.id > ultimoId; });
-      if (completo) eventi = r.eventi || [];
-      else eventi = eventi.concat(nuovi);
+      if (completo) { eventi = r.eventi || []; perId = {}; eventi.forEach(function (e) { perId[e.id] = e; }); mostrate = MOSTRA; }
+      else { eventi = eventi.concat(nuovi); nuovi.forEach(function (e) { perId[e.id] = e; }); }
+      var ramiCambiati = segnaAnnullate(r.annullate);
       if (eventi.length) ultimoId = eventi[eventi.length - 1].id;
       passi = r.passi || [];
       traguardi = r.traguardi || [];                           // per il modulo di «dividi da qui»
@@ -1130,9 +1260,9 @@
       // un traguardo di carriera arrivato senza la sua riga (o la riga prima di lui: le due letture di api.php non
       // sono una sola) cambia il segno di righe gia' disegnate: la cronaca si riscrive
       var carriera = cambiato('carriera', Object.keys(diCarriera).sort());
-      if (cambiato('eventi', [partita, ultimoId]) || carriera) {
+      if (cambiato('eventi', [partita, ultimoId]) || carriera || ramiCambiati) {
         disegnaFiltri();
-        if (daCapo || carriera) disegnaCronaca(); else aggiungiEventi(nuovi);
+        if (daCapo || carriera || ramiCambiati) disegnaCronaca(); else aggiungiEventi(nuovi);
       }
       if (cambiato('missioni', [partita, passi, spunte])) disegnaMissioni();
       aggiornaAdesso();
@@ -1251,7 +1381,7 @@
     var stato;
     if (q.esito == null) {
       stato = '<span class="bollo esito">in attesa<span class="ankh-gira" aria-hidden="true"></span></span>: la applica il cronista al suo ' +
-        'prossimo giro, se il gioco è aperto; altrimenti lancia <code>python3 mappa/cronista.py --richieste</code>';
+        'prossimo giro, se il gioco è aperto; altrimenti lanciate <code>python3 mappa/cronista.py --richieste</code>';
     } else {
       stato = '<span class="bollo esito">' + (q.esito === 'fatta' ? 'fatta' : 'rifiutata') + '</span> il ' + esc(U6.dataReale(q.eseguita)) +
         (q.dettaglio ? ': ' + esc(q.dettaglio) : '') +
@@ -1358,7 +1488,7 @@
       });
       el('titolo-modulo-partita').textContent = 'Unisci la partita n. ' + m.partita;
       spiega(['Tutto quello che il diario sa della partita ' + nome + (p ? ', ' + p.eventi + (p.eventi === 1 ? ' evento' : ' eventi') : '') +
-        ', passa alla partita che scegli qui sotto: eventi, traguardi, passi delle missioni, spunte fatte a mano e statistiche. ' +
+        ', passa alla partita che scegliete qui sotto: eventi, traguardi, passi delle missioni, spunte fatte a mano e i conti degli Annali. ' +
         'La partita n. ' + m.partita + ' sparisce dall\'elenco e gli eventi delle due si mescolano in ordine di tempo.',
         'Non si torna indietro: «Dividi da qui» può soltanto separare di nuovo gli eventi da un certo punto in poi.']);
       el('conferma-partita').textContent = 'Unisci';
@@ -1366,8 +1496,8 @@
       el('titolo-modulo-partita').textContent = 'Da adesso è una partita nuova';
       spiega(['Il cronista chiude la partita ' + nome + ' così com\'è e apre una partita nuova, che parte dallo stato attuale del gioco: ' +
         'gli eventi, i passi e i traguardi da adesso in poi vanno lì.',
-        'Serve quando hai cominciato un\'altra campagna e il cronista non se n\'è accorto, per esempio perché l\'Avatar ha lo stesso nome. ' +
-        'Se ti sbagli, rimedi con «Unisci a…».']);
+        'Serve quando avete cominciato un\'altra campagna e il cronista non se n\'è accorto, per esempio perché l\'Avatar ha lo stesso nome. ' +
+        'Se vi sbagliate, rimediate con «Unisci a…».']);
       el('conferma-partita').textContent = 'Apri la partita nuova';
     } else {
       var dopo = eventi.filter(function (x) { return x.id >= m.evento; }).length;
@@ -1422,7 +1552,7 @@
       if (r.errore || !r.id) return 'La richiesta non è stata registrata: ' + (r.errore || 'risposta inattesa') + '.';
       return '';
     }, function () {
-      return 'La richiesta non è stata registrata: errore di collegamento. Riprova.';
+      return 'La richiesta non è stata registrata: errore di collegamento. Riprovate.';
     }).then(function (errore) {
       if (modulo !== m) return;                        // intanto il modulo e' stato riaperto per un'altra richiesta
       b.disabled = false;
@@ -1561,22 +1691,36 @@
   el('cronaca').addEventListener('click', function (e) {
     var r = e.target.closest('button.apri-resoconto');
     if (r) { apriResoconto(r); return; }
-    var d = e.target.closest('button.dividi');
-    if (d) {
-      if (partita) apriModulo({ azione: 'dividi', partita: partita, evento: +d.dataset.evento });
-      return;
+    var m = e.target.closest('button.apri-azioni');
+    if (m) { apriMenu(m); return; }
+    var altre = e.target.closest('button.mostra-altre');
+    if (altre) {
+      // le righe in fondo erano le ultime viste: il fuoco va alla prima di quelle nuove
+      var ultima = altre.closest('li').previousElementSibling, ultimaId = null;
+      while (ultima && !ultima.classList.contains('evento')) ultima = ultima.previousElementSibling;
+      if (ultima) ultimaId = ultima.dataset.id;
+      mostrate += MOSTRA;
+      disegnaCronaca();
+      var dopo = ultimaId && el('cronaca').querySelector('li.evento[data-id="' + ultimaId + '"]');
+      for (dopo = dopo && dopo.nextElementSibling; dopo && !dopo.classList.contains('evento'); dopo = dopo.nextElementSibling);
+      if (dopo) { dopo.setAttribute('tabindex', '-1'); dopo.focus(); }
     }
-    var a = e.target.closest('a.annota');
-    if (!a) return;
-    e.preventDefault();
-    var id = a.dataset.id;
+  });
+  // in stampa la cronaca intera, non la pagina disegnata (fino a 5.000 righe: oltre, la stampa sarebbe di mille fogli)
+  window.addEventListener('beforeprint', function () {
+    if (eventi.length <= mostrate || eventi.length > 5000) return;
+    mostrate = eventi.length;
+    disegnaCronaca();
+  });
+  // annotare una riga: l'annotazione nasce gia' con l'evento citato e il tag "diario"; il resto lo scrive il giocatore
+  function annota(id) {
+    id = String(id);
     if (annotati[id]) { location.href = 'quaderno.php#appunto=' + annotati[id]; return; }
     if (inVolo[id]) return;                    // doppio clic: l'annotazione e' gia' in arrivo
-    var ev = eventi.filter(function (x) { return String(x.id) === id; })[0];
+    var ev = perId[id];
     if (!ev) return;
     var g = ev.gioco ? ev.gioco.split(' ') : [];
     inVolo[id] = true;
-    // l'annotazione nasce gia' con l'evento citato e il tag "diario"; il resto lo scrive il giocatore
     U6.api('appunto_salva', { tipo: 'diario', titolo: ev.testo.slice(0, 110), rif: 'evento:' + id, tag: ['diario'],
       testo: '> ' + ev.testo + '\n> ' + U6.dataReale(ev.reale) + (g.length === 2 ? ' · in Britannia: ' + U6.dataGioco(g[0], g[1]) : '') + '\n\n' })
       .then(function (r) {
@@ -1584,7 +1728,36 @@
         annotati[id] = r.id;
         location.href = 'quaderno.php#appunto=' + r.id;
       }).catch(function () { delete inVolo[id]; });
-  });
+  }
+  // le righe annullate dai caricamenti (onda 3): l'elenco arriva a ogni lettura (api.php 'annullate'); true se e' cambiato
+  // (succede solo caricando un salvataggio): allora la cronaca si ridisegna, perche' cambiano anche i titoli dei capitoli
+  var firmaAnnullate = '';
+  function segnaAnnullate(lista) {
+    var firma = (Array.isArray(lista) ? lista : []).join(',');
+    if (firma === firmaAnnullate) return false;
+    firmaAnnullate = firma;
+    annullateNote = {};
+    (lista || []).forEach(function (id) { annullateNote[id] = true; });
+    disegnaSceltaAnnullate();
+    return true;
+  }
+  // l'interruttore delle righe annullate: c'e' solo quando ce n'e' qualcuna
+  function disegnaSceltaAnnullate() {
+    var box = el('scelta-annullate'), n = Object.keys(annullateNote).length;
+    if (!box) return;
+    box.hidden = !n;
+    if (!n) return;
+    box.innerHTML = '<label class="interruttore"><input type="checkbox" id="nascondi-annullate"' + (nascondiAnnullate ? ' checked' : '') +
+      '> Nascondi le righe annullate dai caricamenti <span class="nota-grigia">(' + n + ')</span></label>';
+  }
+  if (el('scelta-annullate')) {
+    el('scelta-annullate').addEventListener('change', function (e) {
+      if (e.target.id !== 'nascondi-annullate') return;
+      nascondiAnnullate = e.target.checked;
+      U6.scrivi('diario.annullate', nascondiAnnullate);
+      disegnaCronaca();
+    });
+  }
   // tornando dal Quaderno con "indietro" la pagina puo' riprendere dalla cache com'era: si rileggono le annotazioni
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
@@ -1603,7 +1776,7 @@
       eventi: function () { return eventi; }, passi: function () { return passi; }, persone: function () { return persone; },
       indizi: function () { return indizi; }, catalogo: function () { return catalogo; }, livello: livelloSpoiler,
       missioniAperte: function () { return missioniAperte(passiFatti()); },
-      disegnaCronaca: disegnaCronaca,
+      disegnaCronaca: disegnaCronaca, annullate: function () { return annullateNote; },
       ridisegnaAdesso: function () { delete firme.adesso; if (applicata) aggiornaAdesso(); }
     });
   }

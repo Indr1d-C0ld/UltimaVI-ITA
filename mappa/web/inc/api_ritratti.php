@@ -306,7 +306,7 @@ case 'ritratto_carica':
             ON CONFLICT(chiave) DO UPDATE SET caricato = excluded.caricato, attivo = 1');
         $st->execute([$chiave, $adesso]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     rispondi(200, ['chiave' => $chiave, 'caricato' => $adesso, 'attivo' => true,
         'immagine' => ritratti_url($chiave, $adesso)]);
@@ -318,7 +318,7 @@ case 'ritratto_elimina':
         $st = ritratti_tabella(db())->prepare('DELETE FROM ritratti WHERE chiave = ?');
         $st->execute([$chiave]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     // il file dopo la riga: senza riga ritratti.py non lo guarda. unlink toglie anche un link, senza seguirlo
     $f = ritratti_file($chiave);
@@ -339,7 +339,7 @@ case 'ritratto_attiva':
         $st = ritratti_tabella(db())->prepare('UPDATE ritratti SET attivo = ? WHERE chiave = ?');
         $st->execute([$attivo ? 1 : 0, $chiave]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     if ($st->rowCount() === 0) {
         rispondi(404, ['errore' => 'nessun ritratto personale per questa chiave']);

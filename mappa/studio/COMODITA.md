@@ -17,13 +17,17 @@ Onda 1 dell'audit del 15/12/2026 (sessione MOTORE): l'undicesima comodità, `bar
 karma e i suoi annunci, che erano l'unica aggiunta visibile anche nella purista); il libro degli
 incantesimi conta anche i reagenti dei compagni accanto quando `reagenti_compagnia` è accesa; un
 compagno ammaliato non presta più reagenti né chiavi.
+Onda 3 (22-23/12/2026, sessione MOTORE): la dodicesima e la tredicesima, `segno_avatar` e `schermo_largo`
+(l'unica spenta di serie), e la finestra a pagine con la spiegazione di ogni voce (§ «Onda 3 del motore»).
 
 Solo ScummVM (la nostra, `scummvm-it`) e solo Ultima VI. Nel menu di gioco (Esc) c'è un
 pulsante nuovo, **Comodità**, fra «Opzioni di gioco» e «Trucchi». Apre una finestra con una
 riga sì/no per ogni comodità, i pulsanti **Modalità purista** e **Tutte accese**, poi
 **Annulla** e **Salva**. Come nelle altre finestre del menu, le scelte valgono dopo «Salva».
+Dall'onda 3 le righe stanno in pagine da sette (pulsante «1/2», o PagSu e PagGiù) e sotto c'è la
+spiegazione della voce su cui sta il mouse, o scelta con le frecce.
 
-D20a: le comodità sono accese di serie e si spengono una per una. La modalità purista le
+D20a: le comodità sono accese di serie e si spengono una per una (tranne `schermo_largo`, che nasce spenta). La modalità purista le
 spegne tutte con un clic, tranne due, che lascia come sono: accese, a meno che il giocatore non
 le abbia spente a mano.
 
@@ -54,6 +58,8 @@ Lua e in questo documento.
 | `mappa_mondo` | Carta di Britannia (W) | `Map of Britannia (W key):` | `kComfortWorldMap` | sì | no | il tasto **W**, in superficie, apre sulla finestra della mappa `WORLDMAP.BMP`, la carta di Origin che l'originale non mostra mai (un pixel per grado del sestante), con la compagnia che lampeggia e un mirino che le frecce muovono di un grado; Invio scrive i gradi come il sestante. La **sfera di cristallo**, in superficie, fa scegliere il punto sulla carta invece di chiedere i gradi. Sotto terra W dice una riga e la sfera chiede i gradi. Dall'onda 2 la carta segna le pietre lunari sepolte dalla compagnia lontano dal loro santuario e, con `ora_lune` accesa, quella a cui portano ora i portali. Spenta: W è un tasto sconosciuto («cosa?») e la sfera chiede i gradi, come nell'originale | 32 | **fatta** (`gui/widgets/world_map.cpp`, `ActionWorldMap`, `use_crystal_ball`) |
 | `canto_bardo` | Il bardo canta le gesta | `Bard sings our deeds:` | `kComfortBardSong` | sì | no | al bivacco, finiti i pasti e dopo la riga di chi monta di guardia, il bardo della compagnia (Iolo, se no Gwenno o Leodon) canta nella pergamena la strofa che il cronista scrive in `privato/canto_bivacco.txt` sulle ultime imprese; `vivo.json` dice quale strofa ha cantato e chi (`canto`, `cantore`), e il cronista la scrive nella Cronaca. Senza file, o con un file vecchio o che non torna, la riga di sempre. Spenta: «Iolo suona una melodia.», come oggi (l'originale dice «Iolo fa musica.») | D29, D30 | **fatta** (`misc/bard_song.cpp`, `TimedRest`) |
 | `barra_karma` | Barra del karma | `Karma bar:` | `kComfortKarmaBar` | sì | no | la barra a cinque tacche del karma nel margine dello schermo (nello stile nuovo sopra la mappa) e le righe «Il tuo spirito si fa più leggero…» / «Un'ombra scende sul tuo spirito…» quando cambia fascia. Spenta: niente barra e niente righe, come l'originale e Nuvie; riaccesa, la fascia di quel momento non viene annunciata. Dall'onda 2 un clic sulla barra o sul ritratto dell'Avatar nella sua vista scrive la fascia («Il vostro karma: Viandante onesto.») | audit 15/12/2026, rilievo 7 | **fatta** (`gui/widgets/karma_bar.cpp`; onda 2: `views/actor_view.cpp`) |
+| `segno_avatar` | Segno sull'eroe in lotta | `Mark the Avatar in combat:` | `kComfortAvatarMark` | sì | no | in modo combattimento una freccina d'oro sta sopra il personaggio che si comanda, fra i compagni che si muovono da soli. Spenta: nessun segno, come nell'originale | prova sul campo, 29 | **fatta** (`gui/widgets/map_window.cpp`, `drawAvatarMark`) |
+| `schermo_largo` | Schermo largo 16:9 | `16:9 wide screen:` | `kComfortWideScreen` | **no** | no | 480×270 invece di 320×200: la mappa a tutta altezza (20 per 17 caselle) e a destra il pannello dell'originale, allungato, con quattro righe di pergamena in più. Vale dal prossimo avvio | G2, scelta dell'utente | **fatta** (`nuvie.cpp`, `gui/widgets/background.cpp`; § «Onda 3 del motore») |
 
 Il pulsante del menu è `Comforts` → «Comodità»; i due pulsanti sono `Purist mode` →
 «Modalità purista» e `All on` → «Tutte accese».
@@ -87,10 +93,10 @@ l'aglio. Tipi nuovi vanno prima concordati con il cronista; campi nuovi, facolta
 ci sono già passano così come sono (`registro.py`, `evento()`): si documentano in `TELEMETRIA.md`.
 
 Anche `vivo.json` le porta, nel campo **`comodita`**: `{"dispensa_sicura":1,"portachiavi":0,…,
-"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi undici) nel suo ordine e in fondo
+"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi tredici) nel suo ordine e in fondo
 **`purista`**: 1 se `comforts_purist_mode()`, cioè se tutte stanno al valore della purista
 (`portachiavi`, `reagenti_mancanti`, `reagenti_compagnia`, `ora_lune`, `portali_combattimento`,
-`diario_gioco`, `mappa_mondo`, `canto_bardo` e `barra_karma` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
+`diario_gioco`, `mappa_mondo`, `canto_bardo`, `barra_karma`, `segno_avatar` e `schermo_largo` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
 scorre le chiavi la salta. Il campo si aggiorna a ogni scrittura, cioè anche subito dopo «Salva».
 Al sito serve, per esempio, per sapere se in ScummVM al bivacco aglio, uovo e bevande restano
 nello zaino, come nell'originale (`dispensa_sicura` a 1), e se i portali in combattimento fanno come
@@ -101,9 +107,11 @@ l'originale (`portali_combattimento` a 0, sempre nella purista). Il formato è i
 1. **Impostazioni di ScummVM**: `ultima6/comodita/<chiave>` = `yes`/`no` nel dominio del gioco.
    Con un gioco aggiunto al lanciatore di ScummVM restano nel suo `scummvm.ini`, e basta questo
    (prova: un dominio `[ultima6]` permanente ha ricevuto le sette chiavi).
-2. **File `preferenze`**: `gioca.sh` avvia `ultima:ultima6` dalla riga di comando. Così ScummVM
-   crea un dominio provvisorio, che non si salva, e le scelte andrebbero perse a ogni avvio. Il
-   motore le tiene allora anche in un file, lo stesso meccanismo dell'«interruttore» del
+2. **File `preferenze`**: fino all'onda 2 `gioca.sh` avviava `ultima:ultima6` dalla riga di comando,
+   cioè un dominio provvisorio, che ScummVM non salva, e le scelte sarebbero andate perse a ogni avvio.
+   Dall'onda 3 il gioco ha una configurazione sua, col dominio vero `[ultima6]` (`$U6_DATI/scummvm.ini`),
+   ma il file resta, e vince: vale per chi dà un `--config=` suo e per i lanci a mano. Il
+   motore tiene le scelte anche in un file, lo stesso meccanismo dell'«interruttore» del
    registro:
    - cartella: quella di **`U6_PREFERENZE`**, altrimenti quella della coda del registro,
      **`U6_TELEMETRIA`**. `gioca.sh` esporta `U6_PREFERENZE="${U6_PREFERENZE:-$U6_TELEMETRIA}"`,
@@ -142,6 +150,8 @@ Esempio:
     mappa_mondo=no
     canto_bardo=no
     barra_karma=no
+    segno_avatar=no
+    schermo_largo=no
     posizione_mappa_web=si
 
 (questa è la modalità purista con la dispensa e le parole accentate accese, come la dà il
@@ -184,13 +194,12 @@ Le prove, nel gioco vero:
 
 1. `misc/comforts.h`: un valore nuovo in `enum Comfort`, prima di `kComfortCount`.
    `misc/comforts.cpp`: una riga nella tabella `COMFORTS[]`, nello stesso ordine, con chiave,
-   etichetta inglese, valore di serie (D20a: `true`) e valore della purista (`0`; `-1` solo per
+   etichetta inglese, valore di serie (D20a: `true`), valore della purista e spiegazione inglese (`0`; `-1` solo per
    ciò che ripara un difetto, di Nuvie o della traduzione, come la dispensa e le parole
    accentate). L'ordine della tabella è quello della
-   finestra. La finestra cresce da sola di 13 pixel per riga e ne contiene al massimo 11 nei
-   200 pixel dello schermo.
+   finestra, che ne mostra sette per pagina (`CD_PAGE_ROWS`) e aggiunge le pagine da sola.
 2. L'etichetta in `traduzione/scummvm_extra.po`, `msgctxt "gui"`, al massimo 28 caratteri,
-   accanto alle altre. Poi la tabella `build/ul6/u6it_gui.tab`. `tools/u6it.py build`
+   accanto alle altre, e la spiegazione, al massimo 96 caratteri (tre righe). Poi la tabella `build/ul6/u6it_gui.tab`. `tools/u6it.py build`
    rifarebbe tutta `build/ul6`. Qui si è fatto `python3 tools/u6it.py build --out <scratch>`,
    controllato con `diff -rq` che cambiasse solo `u6it_gui.tab` e copiato quel file solo.
 3. Nel codice, `comfort_enabled(kComfort...)` o `comodita("...")`.
@@ -859,3 +868,38 @@ originale ha una sola riga libera, di sette lettere, e «Sentiero della Virtù»
 sul ritratto dell'Avatar nella sua vista, o sulla barra, scrive nella pergamena «Il vostro karma: Esemplare di Virtù.»
 (al prompt dei comandi, fuori dai dialoghi). Il ritratto di un compagno, o la comodità spenta, non fanno nulla.
 
+## Onda 3 del motore (22-23 dicembre 2026)
+
+Dalla prova sul campo del 22/12/2026 e dalle scelte dell'utente G1 e G2. Resoconto, prove e schermate:
+`analisi-2026-12-22/onda3/motore.md`.
+
+**La finestra a pagine** (`N:menus/comforts_dialog.cpp`). Sette voci per pagina e tre righe di spiegazione
+(`comfort_help()`): quella della voce sotto il mouse o scelta con le frecce. Il pulsante «1/2», PagSu e PagGiù
+cambiano pagina; Invio cambia la voce scelta. «Modalità purista» e «Tutte accese» valgono per tutte le pagine.
+
+**Segno sull'eroe in lotta** (`segno_avatar`; `MapWindow::drawAvatarMark`). Una freccina coi colori del gioco sopra il
+personaggio che si comanda, solo in modo combattimento e se è sullo schermo.
+
+**Schermo largo 16:9** (`schermo_largo`). La misura dello schermo si sceglie prima di aprirlo, quindi vale dal prossimo
+avvio: dopo «Salva» la pergamena lo dice («Lo schermo cambierà al prossimo avvio del gioco.»). `nuvie.cpp` legge la
+scelta appena letta la configurazione e imposta 480×270 con lo stile `original+` **per quella sessione soltanto**
+(`Configuration::set_for_this_run`): chi la spegne ritrova lo schermo e lo stile di prima. 480×270 per due fa 960×540
+e per quattro 1920×1080: a schermo intero su un 16:9 non restano bande. Che cosa cambia:
+- la mappa occupa i 304 pixel a sinistra del pannello; il pannello è `PAPER.BMP` allungato a 270 righe
+  (`Background::make_long_panel`, solo righe dell'originale ripetute), la pergamena ha quattro righe in più
+  (`Game::get_panel_extra_lines`), e sotto stanno data, vento e le dieci icone dei comandi;
+- **le uova** (i mostri che nascono) si schiudono fuori dalla vista: nella mappa larga si vedono 11 caselle a est e a
+  ovest e 9 a nord e a sud, nell'originale 5. La distanza segue la vista (`MapWindow::get_sight`,
+  `EggManager::spawn_eggs`), così nessuno compare dal nulla. Provato nei due formati;
+- **chi si muove**: nell'originale agisce chi sta in una fascia attorno alla compagnia. Nella mappa larga agisce anche
+  chi è sullo schermo fuori da quella fascia (`map_is_on_screen` in `u6/actor.lua`): non resta fermo in piena vista;
+- scene, introduzione e creazione del personaggio restano 320×200, al centro.
+
+Non è l'originale: si vede più lontano. Per questo nasce spenta, e la purista la spegne.
+
+**Altre cose di quest'onda sotto comodità che c'erano già, o spente nella purista**: l'«ULTIMO CANTO» del diario J si
+dimentica quando si carica una partita (`bard_song_forget_verse`); il messaggio della dispensa tace nella purista; se
+un dialogo ha contato l'oro dell'Avatar e non è passata una moneta, alla fine una riga dice quale compagno ne ha di
+più («Shamino ha più oro di voi: 65 monete.», `Converse::tell_companions_gold`); una parola scritta quando il
+personaggio ha già chiuso il dialogo non diventa più una fila di comandi («La conversazione è finita.»,
+`Events::drop_word_after_talk`). Le ultime due non hanno una voce loro: valgono fuori dalla purista.

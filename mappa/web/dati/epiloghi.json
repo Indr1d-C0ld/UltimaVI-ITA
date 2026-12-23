@@ -1,7 +1,7 @@
 {
   "versione": 1,
   "nota": "L'epilogo «Che ne è stato di Britannia» (onda 2 dell'audit del 15/12/2026). Una scheda per ogni filo della storia; 'mostra' è la condizione per cui il filo è stato preso in mano (senza, la scheda non compare, e con lo spoiler «Tutto» compare fra le strade non prese col testo 'mai'); fra le 'varianti' vale la prima la cui condizione 'se' è vera (senza 'se': sempre). 'esito': chiuso (il filo è annodato), lasciato (è rimasto a metà), amaro (si è chiuso male). 'voce' è una battuta del gioco, citata da traduzione/dialoghi.po alla riga di 'fonte', detta da 'chi'. Le condizioni le valuta inc/api_epilogo.php (tipi nel suo commento); i segnaposto {avatar}, {karma}, {fascia}, {gargoyle}, {gargoyle_nomi}, {caduti}, {caduti_n}, {morti_ora}, {morti} li riempie lo stesso file. Fedeltà: si racconta solo ciò che i dialoghi dicono o fanno vedere; dove il gioco tace (i «grandi progetti» di Homer, la sorte di Michael, la guarigione di Artegal) l'epilogo lo dice. Lo controlla strumenti/controlla_virtu.py.",
-  "apertura": "Il Codex è tornato nel Vortice, e i due re l'hanno letto insieme, ciascuno nella lingua del suo regno. Da quel giorno la Saggezza Suprema non appartiene più a Britannia sola. Ma un viaggio non è fatto soltanto della sua meta: questa è la cronaca di ciò che vi siete lasciati alle spalle, filo per filo.",
+  "apertura": "Il Codex è tornato nel Vortice, e i due re l'hanno letto insieme, ciascuno nella lingua del suo regno. Da quel giorno la Saggezza Suprema non appartiene più a Britannia sola. Ma un viaggio non è fatto soltanto della sua meta: questa è la cronaca di ciò che avete lasciato alle spalle, filo per filo.",
   "chiusura": "«La via della vittoria è segnata dalle leggi della Virtù.» Così diceva Lord British; e questa, filo dopo filo, è stata la vostra.",
   "schede": [
     {
@@ -24,7 +24,7 @@
       "titolo": "Il silenzio di Matt",
       "luogo": "Britain, Taverna del Cinghiale Blu",
       "ritratto": 14,
-      "fonte": "mod/converse/A013_Ariana.u6s:210-218; mod/converse/A015_Anya.u6s:201, 494-507; dialoghi.po:3662, 3677",
+      "fonte": "mod/converse/A013_Ariana.u6s:210-218; mod/converse/A015_Anya.u6s:201, 494-507; dialoghi.po:3667, 3682",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -117,7 +117,7 @@
       "titolo": "La runa di Ariana",
       "luogo": "Britain",
       "ritratto": 13,
-      "fonte": "src/converse/A013_Ariana.u6s:146-164; mod/converse/A015_Anya.u6s:43-46, 194; dialoghi.po:3260, 3527",
+      "fonte": "mod/converse/A013_Ariana.u6s:146-164; mod/converse/A015_Anya.u6s:43-46, 194; dialoghi.po:3265, 3532",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -140,15 +140,21 @@
       "varianti": [
         {
           "se": {
+            "tipo": "reazione",
+            "id": "R10"
+          },
+          "esito": "amaro",
+          "testo": "Ariana vi ha dato la sua runa perché le avete giurato di avere il permesso dei genitori. Non l'avevate. Anya l'ha saputo, e non l'ha dimenticato.",
+          "voce": "Credevo che l'onestà vi stesse più a cuore.",
+          "chi": "Anya"
+        },
+        {
+          "se": {
             "tipo": "una",
             "di": [
               {
                 "tipo": "traguardo",
                 "id": "bugia_ariana"
-              },
-              {
-                "tipo": "reazione",
-                "id": "R10"
               },
               {
                 "tipo": "escluso",
@@ -157,9 +163,7 @@
             ]
           },
           "esito": "amaro",
-          "testo": "Ariana vi ha dato la sua runa perché le avete giurato di avere il permesso dei genitori. Non l'avevate. Anya l'ha saputo, e non l'ha dimenticato.",
-          "voce": "Credevo che l'onestà vi stesse più a cuore.",
-          "chi": "Anya"
+          "testo": "Ariana vi ha dato la sua runa perché le avete giurato di avere il permesso dei genitori. Non l'avevate. Per quanto il diario ha visto, Anya non l'ha mai saputo."
         },
         {
           "se": {
@@ -209,7 +213,7 @@
       "titolo": "Le rune restituite",
       "luogo": "Trinsic e Britain",
       "ritratto": 76,
-      "fonte": "mod/converse/A076_Whitsaber.u6s:186-196; mod/converse/A013_Ariana.u6s:248-256; dialoghi.po:3193, 20743, 20803",
+      "fonte": "mod/converse/A076_Whitsaber.u6s:186-196; mod/converse/A013_Ariana.u6s:248-256; dialoghi.po:3198, 20748, 20808",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -342,7 +346,7 @@
       "titolo": "La Colomba di Cove",
       "luogo": "Britain e Cove",
       "ritratto": 19,
-      "fonte": "mod/converse/A019_Lazeena.u6s:120-121; mod/converse/B024_Artegal.u6s:45-46; dialoghi.po:4844, 35161",
+      "fonte": "mod/converse/A019_Lazeena.u6s:120-121; mod/converse/B024_Artegal.u6s:45-46; dialoghi.po:4849, 35166",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -401,7 +405,7 @@
       "titolo": "Uno spettro senza voce",
       "luogo": "Skara Brae",
       "ritratto": 91,
-      "fonte": "mod/converse/A091_Quenton.u6s:90-126; mod/converse/A090_Michael.u6s:133; reazioni.json R18-R23; dialoghi.po:26968, 26978",
+      "fonte": "mod/converse/A091_Quenton.u6s:90-126; mod/converse/A090_Michael.u6s:133; reazioni.json R18-R23; dialoghi.po:26973, 26983",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -469,7 +473,7 @@
       "titolo": "Il demone del deserto",
       "luogo": "Serpent's Hold e il deserto",
       "ritratto": 141,
-      "fonte": "mod/converse/B058_de_Hugh.u6s:125-126; src/converse/B042_Sin_Vraal.u6s; dialoghi.po:39603, 39618, 44123",
+      "fonte": "mod/converse/B058_de_Hugh.u6s:125-126; src/converse/B042_Sin_Vraal.u6s; dialoghi.po:39608, 39623, 44128",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -558,7 +562,7 @@
       "titolo": "Homer e il mantello di tempesta",
       "luogo": "Buccaneer's Den",
       "ritratto": 116,
-      "fonte": "mod/converse/B017_Homer.u6s:164-266; dialoghi.po:33786, 33796, 33826",
+      "fonte": "mod/converse/B017_Homer.u6s:164-266; dialoghi.po:33801, 33831, 33886",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -601,22 +605,44 @@
         },
         {
           "se": {
-            "tipo": "una",
+            "tipo": "tutte",
             "di": [
               {
-                "tipo": "traguardo",
-                "id": "parola_non_data"
+                "tipo": "una",
+                "di": [
+                  {
+                    "tipo": "traguardo",
+                    "id": "parola_non_data"
+                  },
+                  {
+                    "tipo": "flag",
+                    "npc": 116,
+                    "bit": 1
+                  }
+                ]
               },
               {
-                "tipo": "flag",
-                "npc": 116,
-                "bit": 1
+                "tipo": "non",
+                "di": {
+                  "tipo": "una",
+                  "di": [
+                    {
+                      "tipo": "flag",
+                      "npc": 116,
+                      "bit": 5
+                    },
+                    {
+                      "tipo": "passo",
+                      "id": "mappa_strappata/promessa"
+                    }
+                  ]
+                }
               }
             ]
           },
           "esito": "amaro",
-          "testo": "Homer vi ha dato l'ultimo pezzo della mappa, ma voi non avete voluto promettergli il mantello. Il vecchio pirata non ha più detto dove scavare, e a Buccaneer's Den non si fida più di nessuno.",
-          "voce": "Non ci si può più fidare di nessuno...",
+          "testo": "Homer vi ha dato l'ultimo pezzo della mappa, ma voi non avete voluto promettergli il mantello. Il vecchio pirata non vi ha detto dove scavare.",
+          "voce": "Adesso che avete la mappa non volete più mantenere la parola, eh?",
           "chi": "Homer"
         },
         {
@@ -686,7 +712,7 @@
       "titolo": "La carta di Nathaniel",
       "luogo": "La spiaggia di Sylaina",
       "ritratto": 147,
-      "fonte": "mod/converse/B048_Sylaina.u6s:139-140; dialoghi.po:41178",
+      "fonte": "mod/converse/B048_Sylaina.u6s:139-140; dialoghi.po:41183",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -734,7 +760,7 @@
       "titolo": "Un pirata in cerca di virtù",
       "luogo": "Buccaneer's Den",
       "ritratto": 112,
-      "fonte": "src/converse/B013_Elad.u6s:158-167; dialoghi.po:32438",
+      "fonte": "src/converse/B013_Elad.u6s:158-167; dialoghi.po:32443",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -782,7 +808,7 @@
       "titolo": "Le due sorelle",
       "luogo": "La carovana degli zingari e Moonglow",
       "ritratto": 134,
-      "fonte": "mod/converse/B035_Karina.u6s:113-114; mod/converse/A041_Penumbra.u6s:82; dialoghi.po:10614, 37730",
+      "fonte": "mod/converse/B035_Karina.u6s:113-114; mod/converse/A041_Penumbra.u6s:82; dialoghi.po:10619, 37735",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -820,7 +846,7 @@
             ]
           },
           "esito": "chiuso",
-          "testo": "Avete portato a Karina il saluto di Penumbra, che la vede danzare nelle sue visioni. Le due sorelle non si sono incontrate, e la carovana è ripartita; ma Karina sa di non essere stata dimenticata.",
+          "testo": "Avete portato a Karina il saluto di Penumbra, che la vede danzare nelle sue visioni. Le due sorelle non si sono incontrate; ma Karina sa di non essere stata dimenticata.",
           "voce": "Grazie! Adesso so che non mi ha dimenticata.",
           "chi": "Karina"
         },
@@ -840,7 +866,7 @@
             ]
           },
           "esito": "lasciato",
-          "testo": "Penumbra vi aveva affidato un saluto per sua sorella Karina. La carovana degli zingari va e viene sulle strade di Britannia, e il saluto non è mai arrivato.",
+          "testo": "Penumbra vi aveva affidato un saluto per sua sorella Karina. Il saluto non è mai arrivato.",
           "voce": "Ditele che sto bene, e che penso a lei.",
           "chi": "Penumbra"
         },
@@ -855,7 +881,7 @@
       "titolo": "Beh Lem, «soltanto uno»",
       "luogo": "La Terra dei Gargoyle",
       "ritratto": 164,
-      "fonte": "src/converse/B065_Beh_Lem.u6s:293, 339; dialoghi.po:45429",
+      "fonte": "src/converse/B065_Beh_Lem.u6s:293, 339; mod/converse/B070_Valkadesh.u6s:58-62; dialoghi.po:45434, 46826",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -877,6 +903,25 @@
       "varianti": [
         {
           "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "morto",
+                "npc": 164
+              },
+              {
+                "tipo": "reazione",
+                "id": "R46"
+              }
+            ]
+          },
+          "esito": "amaro",
+          "testo": "Valkadesh vi aveva affidato suo figlio, e vi aveva chiesto di vegliare su di lui. Beh Lem voleva restare con voi finché non ci fosse stata pace fra le vostre razze: è caduto prima di vederla, e nessuno l'ha riportato in vita.",
+          "voce": "Confidare che abbia scelto bene i suoi compagni. Chiedervi di vegliare su di lui.",
+          "chi": "Valkadesh"
+        },
+        {
+          "se": {
             "tipo": "morto",
             "npc": 164
           },
@@ -884,6 +929,25 @@
           "testo": "Beh Lem, il figlio di Valkadesh, si era unito alla compagnia per restare con voi finché non ci fosse stata pace fra le vostre razze. È caduto prima di vederla, e nessuno l'ha riportato in vita.",
           "voce": "Non andarmene finché non ci sarà pace fra le nostre razze!",
           "chi": "Beh Lem"
+        },
+        {
+          "se": {
+            "tipo": "tutte",
+            "di": [
+              {
+                "tipo": "compagnia",
+                "npc": 164
+              },
+              {
+                "tipo": "reazione",
+                "id": "R46"
+              }
+            ]
+          },
+          "esito": "chiuso",
+          "testo": "Beh Lem, che non ha ancora un vero nome e si chiama «soltanto uno», ha mantenuto la promessa: è rimasto con voi fino alla pace fra le due razze. Valkadesh, che vi aveva chiesto di vegliare su di lui, può riabbracciare suo figlio; e il figlio, che vuole diventare studioso come il padre, avrà qualcosa da raccontargli.",
+          "voce": "Confidare che abbia scelto bene i suoi compagni. Chiedervi di vegliare su di lui.",
+          "chi": "Valkadesh"
         },
         {
           "se": {
@@ -914,7 +978,7 @@
       "titolo": "Troppo tardi?",
       "luogo": "La Terra dei Gargoyle",
       "ritratto": 172,
-      "fonte": "mod/converse/B073_Goodscrafter.u6s:53, 166-167; dialoghi.po:47560, 47585",
+      "fonte": "mod/converse/B073_Goodscrafter.u6s:53, 166-167; dialoghi.po:47565, 47590",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -1037,7 +1101,7 @@
       "titolo": "I fiori per Beyvin",
       "luogo": "Moonglow",
       "ritratto": 40,
-      "fonte": "mod/converse/A040_Manrel.u6s:126, 153-154; reazioni.json R31; dialoghi.po:10455",
+      "fonte": "mod/converse/A040_Manrel.u6s:126, 153-154; reazioni.json R31; dialoghi.po:10460",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -1085,7 +1149,7 @@
       "titolo": "L'amica di Lord British",
       "luogo": "Castello di Lord British",
       "ritratto": 9,
-      "fonte": "src/converse/A009_Sherry.u6s:126, 139; dialoghi.po:2105",
+      "fonte": "src/converse/A009_Sherry.u6s:126, 139; dialoghi.po:2110",
       "mostra": {
         "tipo": "una",
         "di": [
@@ -1129,7 +1193,7 @@
       "id": "gargoyle",
       "titolo": "I gargoyle caduti",
       "luogo": "Britannia e la Terra dei Gargoyle",
-      "fonte": "il cubo dei conteggi del cronista (uccisioni, specie 362 e 363; png_uccisi); traguardi_nuovi.json gargoyle_20; dialoghi.po:47532",
+      "fonte": "il cubo dei conteggi del cronista (uccisioni, specie 362 e 363; png_uccisi); traguardi_nuovi.json gargoyle_20; dialoghi.po:47537",
       "varianti": [
         {
           "se": {
@@ -1151,7 +1215,7 @@
         },
         {
           "esito": "chiuso",
-          "testo": "Per quanto il diario ha visto, la compagnia non ha abbattuto nessun gargoyle. Siete arrivati alla pace senza il sangue di quel popolo sulle mani."
+          "testo": "Per quanto il diario ha visto, la compagnia non ha abbattuto nessun gargoyle. La pace è arrivata senza il sangue di quel popolo sulle mani."
         }
       ]
     },
@@ -1182,7 +1246,7 @@
             "valore": 99
           },
           "esito": "chiuso",
-          "testo": "Siete arrivati al Codex con il karma al massimo: {karma}, «{fascia}». Per i due popoli, il Falso Profeta era la virtù fatta persona."
+          "testo": "Avete raggiunto il Codex con il karma al massimo: {karma}, «{fascia}». Per i due popoli, il Falso Profeta era la virtù fatta persona."
         },
         {
           "se": {
@@ -1190,7 +1254,7 @@
             "valore": 80
           },
           "esito": "chiuso",
-          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Naxatilor, leggendovi l'aura, avrebbe detto di vedere una creatura d'onore."
+          "testo": "Avete raggiunto il Codex con un karma di {karma}: «{fascia}». Naxatilor, leggendovi l'aura, avrebbe detto di vedere una creatura d'onore."
         },
         {
           "se": {
@@ -1198,7 +1262,7 @@
             "valore": 60
           },
           "esito": "chiuso",
-          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Qualche macchia c'è; il cammino resta quello della virtù."
+          "testo": "Avete raggiunto il Codex con un karma di {karma}: «{fascia}». Qualche macchia c'è; il cammino resta quello della virtù."
         },
         {
           "se": {
@@ -1206,7 +1270,15 @@
             "valore": 40
           },
           "esito": "lasciato",
-          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». Britannia vi ha visto inciampare più di una volta sulla via della virtù."
+          "testo": "Avete raggiunto il Codex con un karma di {karma}: «{fascia}». Britannia vi ha visto inciampare più di una volta sulla via della virtù."
+        },
+        {
+          "se": {
+            "tipo": "karma_min",
+            "valore": 20
+          },
+          "esito": "amaro",
+          "testo": "Avete raggiunto il Codex con un karma di {karma}: «{fascia}». A corte Lord British richiama chi ha il karma così basso. La missione è compiuta; la virtù, un po' meno."
         },
         {
           "se": {
@@ -1214,11 +1286,11 @@
             "valore": 0
           },
           "esito": "amaro",
-          "testo": "Siete arrivati al Codex con un karma di {karma}: «{fascia}». A corte Lord British e Sir Geoffrey richiamano chi ha il karma così basso. La missione è compiuta; la virtù, un po' meno."
+          "testo": "Avete raggiunto il Codex con un karma di {karma}: «{fascia}». A corte Lord British vi avrebbe richiamato, e anche Sir Geoffrey vi avrebbe chiesto di rimediare. La missione è compiuta; la virtù, no."
         },
         {
           "esito": "lasciato",
-          "testo": "Il diario non ha visto il karma con cui siete arrivati al Codex."
+          "testo": "Il diario non ha visto il karma con cui avete raggiunto il Codex."
         }
       ]
     },

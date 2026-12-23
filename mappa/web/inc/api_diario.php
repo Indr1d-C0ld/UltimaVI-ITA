@@ -38,8 +38,11 @@ function diario_traguardi(): array
     foreach ($liste as $lista) {
         foreach (is_array($lista) ? $lista : [] as $x) {
             if (is_array($x) && is_string($x['id'] ?? null) && is_string($x['titolo'] ?? null) && !isset($t[$x['id']])) {
+                // onda 3: della condizione quanto serve a scrivere il conto come i Traguardi (in ore, U6.misuraConto)
+                $c = is_array($x['condizione'] ?? null) ? $x['condizione'] : [];
                 $t[$x['id']] = ['titolo' => $x['titolo'], 'segreto' => !empty($x['segreto']),
-                    'spoiler' => is_int($x['spoiler'] ?? null) ? $x['spoiler'] : 0, 'carriera' => !empty($x['carriera'])];
+                    'spoiler' => is_int($x['spoiler'] ?? null) ? $x['spoiler'] : 0, 'carriera' => !empty($x['carriera']),
+                    'condizione' => array_intersect_key($c, array_flip(['tipo', 'nome', 'fatto', 'min']))];
             }
         }
     }
@@ -153,7 +156,9 @@ try {
     $risposta['quasi'] = array_slice(array_values($quasi), 0, QUASI_API);
 
     // l'ultimo passo di ogni missione: l'ultima riga 'quest' scritta
-    $st = $cr->prepare("SELECT rif, gioco, reale FROM eventi WHERE partita IN ($in) AND tipo = 'quest' AND rif IS NOT NULL ORDER BY id");
+    // onda 3: non le righe annullate da un caricamento (il futuro abbandonato), come ultimi_passi() del cronista
+    $st = $cr->prepare("SELECT rif, gioco, reale FROM eventi WHERE partita IN ($in) AND tipo = 'quest' AND rif IS NOT NULL"
+        . (in_array('annullata', colonne($cr, 'eventi'), true) ? ' AND annullata = 0' : '') . ' ORDER BY id');
     $st->execute($ids);
     $ultimi = [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {

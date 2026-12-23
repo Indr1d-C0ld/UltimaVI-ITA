@@ -217,7 +217,7 @@
       'Si entra con la compagnia riunita, e con la Sfera nello zaino di un compagno.</p>' +
       '<p class="nota-grigia sfera-spoiler">' + (liv === 0 ? 'Spoiler «Nessuno»: le mete non si nominano.' :
         liv === 1 ? 'Spoiler «Prudente»: non si nominano le mete della Terra dei Gargoyle.' : 'Spoiler «Tutto».') +
-      ' <button type="button" class="come-link" data-apri-preferenze>Cambialo nelle Preferenze</button></p>' +
+      ' <button type="button" class="come-link" data-apri-preferenze>Si cambia nelle Preferenze</button></p>' +
       '</div>';
     misura(el);
   }

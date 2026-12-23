@@ -1,0 +1,62 @@
+# I collaudi che non vogliono il gioco originale (che nel repository non c'e'), a ogni push e a ogni proposta.
+# Sono gli stessi comandi che si lanciano a mano: CONTRIBUTING.md, «Collaudi».
+name: Collaudi
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collaudi-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  statici:
+    name: Collaudi statici
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Programmi che mancano
+        run: |
+          mancano=()
+          command -v shellcheck >/dev/null || mancano+=(shellcheck)
+          command -v php >/dev/null || mancano+=(php-cli)
+          if [ ${#mancano[@]} -gt 0 ]; then
+            sudo apt-get update -q
+            sudo apt-get install -yq --no-install-recommends "${mancano[@]}"
+          fi
+      - name: tools/collauda.sh --statici
+        run: tools/collauda.sh --statici
+
+  patch:
+    name: La patch si applica a ScummVM 2.9.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: tools/controlla_patch.sh --clona
+
+  dati-di-casa:
+    name: Niente dati della macchina
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # in una proposta si guardano solo i file: chi contribuisce firma i commit come vuole
+      - name: tools/prima_di_pubblicare.sh
+        env:
+          INTERVALLO: ${{ github.event_name == 'pull_request' && 'HEAD..HEAD' || 'HEAD' }}
+        run: tools/prima_di_pubblicare.sh "$INTERVALLO"

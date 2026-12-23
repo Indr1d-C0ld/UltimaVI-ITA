@@ -207,10 +207,12 @@ def chiave_quasi(voci):
 # ----- missioni ferme --------------------------------------------------------------------------------------------------
 def ultimi_passi(cr, pid):
     """{missione: 'M-GG-AAAA HH:MM'} dell'ultimo passo di ogni missione, dalle righe 'quest' del diario (rif
-    'missione/passo'): l'ultima scritta, che e' l'ultimo passo vissuto anche dopo un caricamento."""
+    'missione/passo'): l'ultima scritta, che e' l'ultimo passo vissuto anche dopo un caricamento. Onda 3: non quelle
+    annullate da un caricamento (il futuro abbandonato), se la cronaca ha gia' la colonna."""
     ultimi = {}
-    for rif, gioco in cr.db.execute("SELECT rif, gioco FROM eventi WHERE partita=? AND tipo='quest' AND rif IS NOT NULL "
-                                    'ORDER BY id', (pid,)):
+    filtro = ' AND annullata=0' if 'annullata' in {r[1] for r in cr.db.execute('PRAGMA table_info(eventi)')} else ''
+    for rif, gioco in cr.db.execute("SELECT rif, gioco FROM eventi WHERE partita=? AND tipo='quest' AND rif IS NOT NULL%s "
+                                    'ORDER BY id' % filtro, (pid,)):
         if isinstance(rif, str) and '/' in rif and isinstance(gioco, str):
             ultimi[rif.split('/', 1)[0]] = gioco
     return ultimi
@@ -334,7 +336,10 @@ class Voci:
         diario = cr.diario
         diario.leggi_indizi()
         fatti = frozenset('%s/%s' % f for f in cr.fatti)
-        aperte, _ = diario.missioni(pid, fatti)
+        esclusi = frozenset('%s/%s' % f for f in getattr(cr, 'esclusi', ()))
+        # onda 3: una missione con soli passi esclusi non e' un filo aperto (codice-onda2.md, rilievo 1)
+        aperte, _ = diario.missioni(pid, fatti, esclusi)
+        fatti = fatti - esclusi
         ultimi = ultimi_passi(cr, pid)
         fili, indizi = [], []
         for q, passo, n, tutti in aperte:

@@ -45,7 +45,7 @@
    "Su ciascuno degli otto santuari c'è una pietra lunare, protetta dal campo di forza dei gargoyle: dissolto il campo con la runa e il mantra della virtù, la pietra si può prendere.",
    "A ogni santuario mettetevi accanto al campo di forza, usate la runa della sua virtù e scrivete il mantra (ahm, mu, ra, beh, cah, summ, om, lum, nell'ordine delle virtù); poi prendete la pietra lunare dall'altare. La Sfera delle Lune porta a tutti i santuari: per esempio, posata due passi a ovest e uno a sud di voi apre il portale per quello della Spiritualità. Ogni pietra raccolta chiude il portale lunare che conduceva lì."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 99-124 (red_moongate_tbl), 1223-1236; mappa/web/dati/oggetti_0.json e oggetti_1.json (pietre lunari 73 sugli otto altari)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); mappa/web/dati/oggetti_0.json e oggetti_1.json (pietre lunari 73 sugli otto altari)"
  },
  "missione_avatar/tra_i_gargoyle": {
   "dove": {
@@ -61,7 +61,7 @@
    "Il Capitano John, nelle catacombe di Hythloth, vi dà un vocabolario gargoyle da studiare; poi l'Inquisitore Draxinusom accetterà la vostra resa e vi darà l'Amuleto della Sottomissione.",
    "Usate il vocabolario gargoyle del Capitano John per imparare la lingua. Poi, nella Terra dei Gargoyle, parlate con Draxinusom nelle sue stanze a nord-ovest della Sala della Conoscenza (dalle 10 alle 22): dite «resa», rispondete sì alle tre domande, alla domanda «Perché?» rispondete «Valkadesh» (o «parlare») e accettate di indossare l'amuleto."
   ],
-  "fonte": "src/converse/B084_Captain_John.u6s:95-103, 171-178; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:3222-3229; src/converse/B068_Draxinusom.u6s:11-14, 35-37, 68-122, 128-157; src/converse/B070_Valkadesh.u6s:112-119"
+  "fonte": "src/converse/B084_Captain_John.u6s:95-103, 171-178; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (amulet_of_submission); src/converse/B068_Draxinusom.u6s:11-14, 35-37, 68-122, 128-157; src/converse/B070_Valkadesh.u6s:112-119"
  },
  "missione_avatar/strumenti": {
   "dove": {
@@ -109,7 +109,7 @@
    "La camera del Codex è a nord del Santuario dell'Umiltà, sulla stessa isola; la barriera all'ingresso sud lascia passare solo chi ha ricevuto la sacra missione all'Altare della Singolarità.",
    "Ricevuta la sacra missione, dal Santuario dell'Umiltà camminate verso nord; oppure usate la Sfera delle Lune posandola un passo a est e uno a sud di voi, e il portale vi lascia davanti alla barriera (923,876). Attraversatela verso nord ed entrate nella camera del Codex. Senza la missione la barriera vi respinge: «Non si passa!»."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2579-2591 (pass_quest_barrier; la barriera 416 è a 923,872,0 in ul6/LZOBJBLK), 118 (red_moongate_tbl[19] = 923,876,0), 1223-1236; mappa/web/dati/luoghi.json (Il Codex)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (pass_quest_barrier; la barriera 416 è a 923,872,0 in ul6/LZOBJBLK), 118 (red_moongate_tbl[19] = 923,876,0), 1223-1236; mappa/web/dati/luoghi.json (Il Codex)"
  },
  "missione_avatar/finale": {
   "dove": {
@@ -125,7 +125,7 @@
    "Nella camera del Codex le due lenti vanno posate a terra ai lati del Codex, le otto pietre lunari vanno messe dentro il Cubo del Vortice, e il Cubo va usato lì accanto.",
    "Posate la Lente di Britannia due passi a ovest del Codex (921,851) e la Lente gargoyle due passi a est (925,851), sulla stessa fila; mettete tutte e otto le pietre lunari nel Cubo del Vortice e, restando entro una decina di passi dal Codex, usate il Cubo."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:910-960 (lenti a 0x399,0x353 e 0x39d,0x353, otto pietre nel Cubo, Codex entro 10 passi); ul6/LZOBJBLK (Codex 59 a 923,851,0)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_vortex_cube: lenti a 0x399,0x353 e 0x39d,0x353, otto pietre nel Cubo, Codex entro 10 passi); ul6/LZOBJBLK (Codex 59 a 923,851,0)"
  },
  "prime_piste/nystul": {
   "dove": {
@@ -157,7 +157,7 @@
    "Chiedete a Lord British della pietra nera: ne ha una simile e vi spiegherà come aprire i portali.",
    "Dopo esservi fatti riconoscere, dite a Lord British «pietra» (o «portale»). Senza questa spiegazione non capite come si usa la Sfera delle Lune; poi, usandola, posatela a pochi passi da voi: il punto scelto decide la destinazione del portale."
   ],
-  "fonte": "src/converse/A005_Lord_British.u6s:143-160; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1193-1199, 1219-1236"
+  "fonte": "src/converse/A005_Lord_British.u6s:143-160; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_orb)"
  },
  "prime_piste/geoffrey": {
   "dove": {
@@ -237,7 +237,7 @@
    "Le catacombe sotto Moonglow si raggiungono dall'edificio delle Cripte, a nord del Lycaeum, o da una scala nascosta in una casa a est del paese; la cripta di Beyvin è al secondo livello sotterraneo, dietro una porta con il suo nome.",
    "Alle Cripte (868,347) la porta a vetri è sigillata dalla magia: apritela con Sblocco magico e scendete la scala a pioli. In alternativa, a Moonglow, la casa con la porta d'acciaio chiusa a chiave a 939,525 (servono grimaldelli) nasconde una porta segreta e, dietro alcuni barili, una scala a pioli (942,521). Al primo livello cercate la scala che scende al secondo (205,133); la cripta è la porta d'acciaio con l'insegna «La cripta di Beyvin» (219,150)."
   ],
-  "fonte": "mappa/web/dati/oggetti_2.json (insegna libro 17 a 220,150,2; porta 219,150,2); mappa/web/dati/oggetti_0.json (porta a vetri 867,346; scale a pioli 868,347 e 942,521; porta 939,525); ul6/LZOBJBLK (867,346 frame 15 = chiusa con la magia; 939,525 frame 11 qualità 0; porta segreta 941,523); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607, 1907-1910; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_02/unlock_magic.lua:7-9; src/converse/A041_Penumbra.u6s:43"
+  "fonte": "mappa/web/dati/oggetti_2.json (insegna libro 17 a 220,150,2; porta 219,150,2); mappa/web/dati/oggetti_0.json (porta a vetri 867,346; scale a pioli 868,347 e 942,521; porta 939,525); ul6/LZOBJBLK (867,346 frame 15 = chiusa con la magia; 939,525 frame 11 qualità 0; porta segreta 941,523); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_ladder, use_key); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_02/unlock_magic.lua:7-9; src/converse/A041_Penumbra.u6s:43"
  },
  "runa_onesta/runa": {
   "dove": {
@@ -426,7 +426,7 @@
   },
   "indizi": [
    "Il ladro sa dove ha nascosto la runa: smascherarlo funziona meglio che fargli promesse.",
-   "Boskin ha nascosto la runa all'Agnello Sgozzato, la locanda di Yew, sotto una pianta in vaso.",
+   "Boskin sa dov'è la runa, ma la sua storia non regge: smascherate la bugia e vi dirà in quale locanda di Yew l'ha nascosta.",
    "Chiedete a Boskin della runa, poi ditegli che mente («bugia»): ammetterà di non avere figli e vi chiederà di portare via la runa; rispondete sì e vi dirà il nascondiglio. Promettergli la libertà funziona lo stesso, ma è una bugia e costa karma. All'Agnello Sgozzato, a nord del centro di Yew, spostate la pianta in vaso vicino all'ingresso (237,156): sotto c'è la Runa della Giustizia."
   ],
   "fonte": "src/converse/A060_Boskin.u6s:50-53, 68-83, 105-145; mappa/web/dati/oggetti_0.json (pianta e Runa della Giustizia a 237,156,0)"
@@ -618,7 +618,7 @@
   },
   "indizi": [
    "La poesia scritta dalla madre parla di un nascondiglio fatto di promesse.",
-   "La seconda strofa della poesia nel medaglione di Marney parla di un cesto: Marney ne tiene uno nella cassa del corredo, in casa.",
+   "La seconda strofa della poesia nel medaglione di Marney parla di un cesto: chiedete a Marney del cesto, e vi dirà dove cercarlo.",
    "Chiedete a Marney del suo nome («Marney»), poi della «poesia» e del «cesto»: vi dirà di cercare nella cassa del corredo. Aprite il forziere nella sua casa (81,493): dentro, insieme al cesto, c'è la Runa della Spiritualità."
   ],
   "fonte": "src/converse/A089_Marney.u6s:41-70; mappa/web/dati/oggetti_0.json (forziere a 81,493,0 con cesto e Runa della Spiritualità)"
@@ -637,7 +637,7 @@
    "New Magincia si raggiunge per mare oppure con la Sfera delle Lune.",
    "Usate la Sfera delle Lune e posatela due passi a ovest di voi: il portale rosso vi porta a New Magincia (739,699). In alternativa ci si arriva in nave."
   ],
-  "fonte": "mappa/web/dati/luoghi.json (New Magincia); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:110 (red_moongate_tbl[11] = 739,699,0), 1223-1236"
+  "fonte": "mappa/web/dati/luoghi.json (New Magincia); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (red_moongate_tbl, riga 11 = 739,699,0; use_orb)"
  },
  "runa_umilta/runa": {
   "dove": {
@@ -669,7 +669,7 @@
    "Il Santuario dell'Onestà è nel nord-est di Britannia. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onestà accanto ad esso e pronunciando il mantra: il mantra ve lo rivela Penumbra, l'indovina di Moonglow, per cinque monete d'oro.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onestà e scrivete «ahm». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B093_Honesty.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 101 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 192 e campo di forza 51 a 935,263,0); src/converse/A041_Penumbra.u6s:71-99"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B093_Honesty.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 192 e campo di forza 51 a 935,263,0); src/converse/A041_Penumbra.u6s:71-99"
  },
  "santuari/santuario_0": {
   "dove": {
@@ -685,7 +685,7 @@
    "Il Santuario dell'Onestà è nel nord-est di Britannia. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onestà accanto ad esso e pronunciando il mantra: il mantra ve lo rivela Penumbra, l'indovina di Moonglow, per cinque monete d'oro. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onestà e scrivete «ahm». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «ahm»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B093_Honesty.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 101 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 192 e campo di forza 51 a 935,263,0); src/converse/A041_Penumbra.u6s:71-99"
+  "fonte": "src/converse/B093_Honesty.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 192 e campo di forza 51 a 935,263,0); src/converse/A041_Penumbra.u6s:71-99"
  },
  "santuari/liberazione_1": {
   "dove": {
@@ -701,7 +701,7 @@
    "Il Santuario della Compassione è poco a ovest di Cove. Il campo di forza dei gargoyle si dissolve usando la Runa della Compassione accanto ad esso e pronunciando il mantra: il mantra ve lo dice Nan, al Conservatorio di Britain.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa della Compassione e scrivete «mu». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B094_Compassion.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 103 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 193 e campo di forza 51 a 503,359,0); traduzione/dialoghi.po:2736 (A012_Nan)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B094_Compassion.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 193 e campo di forza 51 a 503,359,0); traduzione/dialoghi.po:2837 (A012_Nan)"
  },
  "santuari/santuario_1": {
   "dove": {
@@ -717,7 +717,7 @@
    "Il Santuario della Compassione è poco a ovest di Cove. Il campo di forza dei gargoyle si dissolve usando la Runa della Compassione accanto ad esso e pronunciando il mantra: il mantra ve lo dice Nan, al Conservatorio di Britain. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a nord di voi), mettetevi accanto al campo di forza, usate la Runa della Compassione e scrivete «mu». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «mu»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B094_Compassion.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 103 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 193 e campo di forza 51 a 503,359,0); traduzione/dialoghi.po:2736 (A012_Nan)"
+  "fonte": "src/converse/B094_Compassion.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 193 e campo di forza 51 a 503,359,0); traduzione/dialoghi.po:2837 (A012_Nan)"
  },
  "santuari/liberazione_2": {
   "dove": {
@@ -733,7 +733,7 @@
    "Il Santuario del Valore è a sud di Jhelom. Il campo di forza dei gargoyle si dissolve usando la Runa del Valore accanto ad esso e pronunciando il mantra: il mantra è nella canzone che Culham canta alla Spada e Barile di Jhelom.",
    "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest di voi), mettetevi accanto al campo di forza, usate la Runa del Valore e scrivete «ra». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B095_Valor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 109 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 194 e campo di forza 51 a 159,943,0); traduzione/dialoghi.po:12469 (A049_Culham)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B095_Valor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 194 e campo di forza 51 a 159,943,0); traduzione/dialoghi.po:13003 (A049_Culham)"
  },
  "santuari/santuario_2": {
   "dove": {
@@ -749,7 +749,7 @@
    "Il Santuario del Valore è a sud di Jhelom. Il campo di forza dei gargoyle si dissolve usando la Runa del Valore accanto ad esso e pronunciando il mantra: il mantra è nella canzone che Culham canta alla Spada e Barile di Jhelom. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest di voi), mettetevi accanto al campo di forza, usate la Runa del Valore e scrivete «ra». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «ra»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B095_Valor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 109 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 194 e campo di forza 51 a 159,943,0); traduzione/dialoghi.po:12469 (A049_Culham)"
+  "fonte": "src/converse/B095_Valor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 194 e campo di forza 51 a 159,943,0); traduzione/dialoghi.po:13003 (A049_Culham)"
  },
  "santuari/liberazione_3": {
   "dove": {
@@ -765,7 +765,7 @@
    "Il Santuario della Giustizia è a nord-est di Yew. Il campo di forza dei gargoyle si dissolve usando la Runa della Giustizia accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lenora, Sindaco di Yew, se le ammettete di non conoscerlo.",
    "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Giustizia e scrivete «beh». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B096_Justice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 119 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 195 e campo di forza 51 a 295,39,0); src/converse/A059_Lenora.u6s:54-59, 103-120"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B096_Justice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 195 e campo di forza 51 a 295,39,0); src/converse/A059_Lenora.u6s:54-59, 103-120"
  },
  "santuari/santuario_3": {
   "dove": {
@@ -781,7 +781,7 @@
    "Il Santuario della Giustizia è a nord-est di Yew. Il campo di forza dei gargoyle si dissolve usando la Runa della Giustizia accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lenora, Sindaco di Yew, se le ammettete di non conoscerlo. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata tre passi a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Giustizia e scrivete «beh». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «beh»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B096_Justice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 119 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 195 e campo di forza 51 a 295,39,0); src/converse/A059_Lenora.u6s:54-59, 103-120"
+  "fonte": "src/converse/B096_Justice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 195 e campo di forza 51 a 295,39,0); src/converse/A059_Lenora.u6s:54-59, 103-120"
  },
  "santuari/liberazione_4": {
   "dove": {
@@ -797,7 +797,7 @@
    "Il Santuario del Sacrificio è a est di Minoc. Il campo di forza dei gargoyle si dissolve usando la Runa del Sacrificio accanto ad esso e pronunciando il mantra: il mantra ve lo dice Tara, a Minoc.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa del Sacrificio e scrivete «cah». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B097_Sacrifice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 123 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 196 e campo di forza 51 a 831,167,0); traduzione/dialoghi.po:17079 (A065_Tara)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B097_Sacrifice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 196 e campo di forza 51 a 831,167,0); traduzione/dialoghi.po:17651 (A065_Tara)"
  },
  "santuari/santuario_4": {
   "dove": {
@@ -813,7 +813,7 @@
    "Il Santuario del Sacrificio è a est di Minoc. Il campo di forza dei gargoyle si dissolve usando la Runa del Sacrificio accanto ad esso e pronunciando il mantra: il mantra ve lo dice Tara, a Minoc. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a est e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa del Sacrificio e scrivete «cah». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «cah»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B097_Sacrifice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 123 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 196 e campo di forza 51 a 831,167,0); traduzione/dialoghi.po:17079 (A065_Tara)"
+  "fonte": "src/converse/B097_Sacrifice.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 196 e campo di forza 51 a 831,167,0); traduzione/dialoghi.po:17651 (A065_Tara)"
  },
  "santuari/liberazione_5": {
   "dove": {
@@ -829,7 +829,7 @@
    "Il Santuario dell'Onore è a sud-ovest di Trinsic. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onore accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lord Whitsaber, a Trinsic.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onore e scrivete «summ». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B098_Honor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 121 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 197 e campo di forza 51 a 327,823,0); src/converse/A076_Whitsaber.u6s:69-74"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B098_Honor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 197 e campo di forza 51 a 327,823,0); src/converse/A076_Whitsaber.u6s:69-74"
  },
  "santuari/santuario_5": {
   "dove": {
@@ -845,7 +845,7 @@
    "Il Santuario dell'Onore è a sud-ovest di Trinsic. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Onore accanto ad esso e pronunciando il mantra: il mantra ve lo dice Lord Whitsaber, a Trinsic. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata un passo a ovest e due a sud di voi), mettetevi accanto al campo di forza, usate la Runa dell'Onore e scrivete «summ». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «summ»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B098_Honor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 121 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 197 e campo di forza 51 a 327,823,0); src/converse/A076_Whitsaber.u6s:69-74"
+  "fonte": "src/converse/B098_Honor.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 197 e campo di forza 51 a 327,823,0); src/converse/A076_Whitsaber.u6s:69-74"
  },
  "santuari/liberazione_6": {
   "dove": {
@@ -861,7 +861,7 @@
    "Il Santuario della Spiritualità è sotto terra, raggiungibile solo attraverso i portali. Il campo di forza dei gargoyle si dissolve usando la Runa della Spiritualità accanto ad esso e pronunciando il mantra: il mantra nessuno ve lo dice chiaramente, ma è una delle sillabe che la piccola Ariana confonde con quello della Compassione.",
    "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Spiritualità e scrivete «om». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B099_Spirituality.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 115 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 198 e campo di forza 51 a 23,23,1); src/converse/A013_Ariana.u6s:37-39"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B099_Spirituality.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 198 e campo di forza 51 a 23,23,1); src/converse/A013_Ariana.u6s:37-39"
  },
  "santuari/santuario_6": {
   "dove": {
@@ -877,7 +877,7 @@
    "Il Santuario della Spiritualità è sotto terra, raggiungibile solo attraverso i portali. Il campo di forza dei gargoyle si dissolve usando la Runa della Spiritualità accanto ad esso e pronunciando il mantra: il mantra nessuno ve lo dice chiaramente, ma è una delle sillabe che la piccola Ariana confonde con quello della Compassione. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a sud di voi), mettetevi accanto al campo di forza, usate la Runa della Spiritualità e scrivete «om». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «om»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B099_Spirituality.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 115 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 198 e campo di forza 51 a 23,23,1); src/converse/A013_Ariana.u6s:37-39"
+  "fonte": "src/converse/B099_Spirituality.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 198 e campo di forza 51 a 23,23,1); src/converse/A013_Ariana.u6s:37-39"
  },
  "santuari/liberazione_7": {
   "dove": {
@@ -893,7 +893,7 @@
    "Il Santuario dell'Umiltà è nell'estremo sud-est, vicino all'ingresso di Hythloth. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Umiltà accanto ad esso e pronunciando il mantra: il mantra ve lo dice Conor, il pescatore di New Magincia.",
    "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Umiltà e scrivete «lum». Il campo si dissolve («Fatto!»)."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:860-878 (use_rune); src/converse/B100_Humility.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 105 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 199 e campo di forza 51 a 919,935,0); src/converse/A094_Conor.u6s:59-61"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune); src/converse/B100_Humility.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 199 e campo di forza 51 a 919,935,0); src/converse/A094_Conor.u6s:59-61"
  },
  "santuari/santuario_7": {
   "dove": {
@@ -909,7 +909,7 @@
    "Il Santuario dell'Umiltà è nell'estremo sud-est, vicino all'ingresso di Hythloth. Il campo di forza dei gargoyle si dissolve usando la Runa dell'Umiltà accanto ad esso e pronunciando il mantra: il mantra ve lo dice Conor, il pescatore di New Magincia. Poi si medita parlando all'altare.",
    "Raggiungete il santuario (con la Sfera delle Lune posata due passi a ovest e uno a nord di voi), mettetevi accanto al campo di forza, usate la Runa dell'Umiltà e scrivete «lum». Poi parlate all'altare, rispondete sì, scegliete chi medita e ripetete «lum»: la prima volta il karma sale di 10, e chi ha abbastanza esperienza sale di livello."
   ],
-  "fonte": "src/converse/B100_Humility.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 105 (red_moongate_tbl), 1223-1236; ul6/LZOBJBLK (altare 393 qualità 199 e campo di forza 51 a 919,935,0); src/converse/A094_Conor.u6s:59-61"
+  "fonte": "src/converse/B100_Humility.u6s:10-31, 59-88, 100-120; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, red_moongate_tbl, use_orb); ul6/LZOBJBLK (altare 393 qualità 199 e campo di forza 51 a 919,935,0); src/converse/A094_Conor.u6s:59-61"
  },
  "pietre_lunari/pietra_0": {
   "dove": {
@@ -925,7 +925,7 @@
    "La pietra lunare è sull'altare del Santuario dell'Onestà, sotto il campo di forza: dissolto il campo con la Runa dell'Onestà e il mantra, potete prenderla.",
    "Al Santuario dell'Onestà (con la Sfera delle Lune posata un passo a ovest e due a nord di voi) mettetevi accanto al campo di forza, usate la Runa dell'Onestà e scrivete «ahm»; poi prendete (Prendi) la pietra lunare dall'altare (935,263). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 935,263,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 101 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 935,263,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_1": {
   "dove": {
@@ -941,7 +941,7 @@
    "La pietra lunare è sull'altare del Santuario della Compassione, sotto il campo di forza: dissolto il campo con la Runa della Compassione e il mantra, potete prenderla.",
    "Al Santuario della Compassione (con la Sfera delle Lune posata un passo a est e due a nord di voi) mettetevi accanto al campo di forza, usate la Runa della Compassione e scrivete «mu»; poi prendete (Prendi) la pietra lunare dall'altare (503,359). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 503,359,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 103 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 503,359,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_2": {
   "dove": {
@@ -957,7 +957,7 @@
    "La pietra lunare è sull'altare del Santuario del Valore, sotto il campo di forza: dissolto il campo con la Runa del Valore e il mantra, potete prenderla.",
    "Al Santuario del Valore (con la Sfera delle Lune posata tre passi a ovest di voi) mettetevi accanto al campo di forza, usate la Runa del Valore e scrivete «ra»; poi prendete (Prendi) la pietra lunare dall'altare (159,943). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 159,943,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 109 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 159,943,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_3": {
   "dove": {
@@ -973,7 +973,7 @@
    "La pietra lunare è sull'altare del Santuario della Giustizia, sotto il campo di forza: dissolto il campo con la Runa della Giustizia e il mantra, potete prenderla.",
    "Al Santuario della Giustizia (con la Sfera delle Lune posata tre passi a ovest e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa della Giustizia e scrivete «beh»; poi prendete (Prendi) la pietra lunare dall'altare (295,39). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 295,39,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 119 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 295,39,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_4": {
   "dove": {
@@ -989,7 +989,7 @@
    "La pietra lunare è sull'altare del Santuario del Sacrificio, sotto il campo di forza: dissolto il campo con la Runa del Sacrificio e il mantra, potete prenderla.",
    "Al Santuario del Sacrificio (con la Sfera delle Lune posata un passo a est e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa del Sacrificio e scrivete «cah»; poi prendete (Prendi) la pietra lunare dall'altare (831,167). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 831,167,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 123 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 831,167,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_5": {
   "dove": {
@@ -1005,7 +1005,7 @@
    "La pietra lunare è sull'altare del Santuario dell'Onore, sotto il campo di forza: dissolto il campo con la Runa dell'Onore e il mantra, potete prenderla.",
    "Al Santuario dell'Onore (con la Sfera delle Lune posata un passo a ovest e due a sud di voi) mettetevi accanto al campo di forza, usate la Runa dell'Onore e scrivete «summ»; poi prendete (Prendi) la pietra lunare dall'altare (327,823). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 327,823,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 121 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 327,823,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_6": {
   "dove": {
@@ -1021,7 +1021,7 @@
    "La pietra lunare è sull'altare del Santuario della Spiritualità, sotto il campo di forza: dissolto il campo con la Runa della Spiritualità e il mantra, potete prenderla.",
    "Al Santuario della Spiritualità (con la Sfera delle Lune posata due passi a ovest e uno a sud di voi) mettetevi accanto al campo di forza, usate la Runa della Spiritualità e scrivete «om»; poi prendete (Prendi) la pietra lunare dall'altare (23,23). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_1.json (pietra lunare 73 a 23,23,1); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 115 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_1.json (pietra lunare 73 a 23,23,1); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "pietre_lunari/pietra_7": {
   "dove": {
@@ -1037,7 +1037,7 @@
    "La pietra lunare è sull'altare del Santuario dell'Umiltà, sotto il campo di forza: dissolto il campo con la Runa dell'Umiltà e il mantra, potete prenderla.",
    "Al Santuario dell'Umiltà (con la Sfera delle Lune posata due passi a ovest e uno a nord di voi) mettetevi accanto al campo di forza, usate la Runa dell'Umiltà e scrivete «lum»; poi prendete (Prendi) la pietra lunare dall'altare (919,935). Finché la tenete, i portali lunari che si aprono con le lune non portano più lì; quelli rossi della Sfera sì."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 919,935,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:836-889 (use_rune), 1139-1150 (use_moonstone), 105 (red_moongate_tbl), 2892-2895 (portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
+  "fonte": "mappa/web/dati/oggetti_0.json (pietra lunare 73 a 919,935,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_rune, use_moonstone, red_moongate_tbl; enter_moongate: portale blu); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/init.lua:502-512 (posizioni delle pietre)"
  },
  "libro_profezie/esame": {
   "dove": {
@@ -1149,7 +1149,7 @@
    "Papà vuole un pesce: usate una canna da pesca stando accanto all'acqua.",
    "Nel castello di Stonegate c'è una canna da pesca (607,291): prendetela, uscite verso nord fino all'acqua (a una quarantina di passi, vicino a 610,255) e usatela stando sulla riva, più volte: un pesce abbocca circa una volta su cinque."
   ],
-  "fonte": "src/converse/B044_Papa.u6s:96-105; mappa/web/dati/oggetti_0.json (canna da pesca a 607,291,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1276-1317"
+  "fonte": "src/converse/B044_Papa.u6s:96-105; mappa/web/dati/oggetti_0.json (canna da pesca a 607,291,0); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_fishing_pole)"
  },
  "cubo_ciclopi/chiave": {
   "dove": {
@@ -1181,7 +1181,7 @@
    "La cantina dei ciclopi scende per quattro livelli sotto Stonegate: servono la chiave di Papà, una leva, un congegno, due porte segrete e un incantesimo per i campi che circondano il blocco.",
    "Nel castello cercate la porta segreta (607,286) che chiude la scala a pioli centrale e scendete: al primo livello azionate la leva a est (152,71) e risalite. Scendete poi dalla scala a nord-est (609,285), passate la saracinesca ora aperta e scendete livello dopo livello fino al quarto. Lì il congegno a 151,69 spegne i campi elettrici della stanza a ovest; nella sua parete nord c'è una porta segreta (147,64), poi un campo velenoso e la porta d'acciaio che si apre con la chiave arrugginita (147,62). Il Cubo del Vortice è su un altare circondato da campi protettivi: dissolvetene uno con Dissolvi campo e prendete il Cubo (147,57)."
   ],
-  "fonte": "mappa/web/dati/oggetti_4.json (Cubo a 147,57,4; campi 319, 318 e 175; congegno 174 a 151,69,4); ul6/LZOBJBLK e ul6/LZDNGBLK (porte segrete 607,286,0 e 147,64,4; porta 147,62,4 qualità 13; leva 268 qualità 12 a 152,71,1 e saracinesca a 155,70,1; congegno e campi elettrici qualità 105); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607, 651-700; scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_03/dispel_field.lua:1-19; src/converse/B045_Mama.u6s:43-45"
+  "fonte": "mappa/web/dati/oggetti_4.json (Cubo a 147,57,4; campi 319, 318 e 175; congegno 174 a 151,69,4); ul6/LZOBJBLK e ul6/LZDNGBLK (porte segrete 607,286,0 e 147,64,4; porta 147,62,4 qualità 13; leva 268 qualità 12 a 152,71,1 e saracinesca a 155,70,1; congegno e campi elettrici qualità 105); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_ladder, use_switch); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/magic/circle_03/dispel_field.lua:1-19; src/converse/B045_Mama.u6s:43-45"
  },
  "terra_gargoyle/capitano_john": {
   "dove": {
@@ -1229,7 +1229,7 @@
    "Usate il vocabolario gargoyle del Capitano John per studiarlo.",
    "Selezionate nell'inventario il vocabolario gargoyle (la pergamena del Capitano John) e usatelo (Usa): compare «Studiate la pergamena!» e da quel momento capite la lingua dei gargoyle, anche nei dialoghi."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:3222-3229; scummvm-it/engines/ultima/nuvie/core/converse.cpp:120, 246; traduzione/scummvm.po:2148-2149"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (amulet_of_submission); scummvm-it/engines/ultima/nuvie/core/converse.cpp:120, 246; traduzione/scummvm.po:2148-2149"
  },
  "terra_gargoyle/terra": {
   "dove": {
@@ -1245,7 +1245,7 @@
    "Dalle catacombe del Capitano John una scala a pioli scende fino alla Terra dei Gargoyle.",
    "Dallo studio del Capitano John camminate per una trentina di passi fino alla scala a pioli che scende (220,218, quarto livello sotterraneo): sbucherete nella Terra dei Gargoyle, all'uscita di Hythloth (220,219)."
   ],
-  "fonte": "mappa/web/dati/luoghi.json (Uscita di Hythloth 220,219,5); ul6/LZDNGBLK (scala a pioli a 220,218,4); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:575-607"
+  "fonte": "mappa/web/dati/luoghi.json (Uscita di Hythloth 220,219,5); ul6/LZDNGBLK (scala a pioli a 220,218,4); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_ladder)"
  },
  "terra_gargoyle/beh_lem": {
   "dove": {
@@ -1322,7 +1322,7 @@
   },
   "indizi": [
    "Fra i gargoyle c'è un veggente che cerca una via per salvare entrambi i popoli senza spargere sangue: trovatelo.",
-   "Naxatilor vive appena a nord-est della Sala della Conoscenza e vi parla solo se capite la lingua dei gargoyle e portate addosso l'Amuleto della Sottomissione. Chiedetegli del sacrificio e del Vortice.",
+   "Naxatilor vive appena a nord-est della Sala della Conoscenza e vi parla solo se capite la lingua dei gargoyle e portate addosso l'Amuleto della Sottomissione: ascoltatelo, e chiedetegli come si potrebbe restituire il Codex.",
    "Con l'Amuleto della Sottomissione addosso e la lingua dei gargoyle imparata, andate da Naxatilor (verso 142,148 nella Terra dei Gargoyle, sveglio dalle 10 alle 22) e chiedete «Vortice» (vanno bene anche «rituale» o «restituire»). Se la parola non vi viene, chiedete «sacrificio», poi «valore», e rispondete no quando vi domanda se volete distruggere il Codex: sarà lui a nominare il Vortice. Vi manderà alla Sala della Conoscenza a leggere il Libro del Rituale e a prendere la Lente del Vortice."
   ],
   "fonte": "mod/converse/B069_Naxatilor.u6s:9-16 (lingua e amuleto), 68-73, 93-98, 99-108 (SETF 2), 203-218; src/converse/B070_Valkadesh.u6s:104-110; traduzione/dialoghi.po (B069_Naxatilor, parole vort,ritu,rest,ripo,retu); mappa/web/dati/personaggi.json (PNG 168)"
@@ -1437,7 +1437,7 @@
    "Sull'isola di Sutek, a est di Serpent's Hold, la scala per le catacombe è nel cuore del castello, difeso da una porta d'acciaio senza chiave, un ponte levatoio alzato, porte segrete, campi magici e saracinesche. Sotto, le ossa dell'aeronauta sono nel livello più profondo; Sutek, se gli chiedete dell'aeronauta, vi manda dal Tira e Molla, che sa dove sono le ossa.",
    "La porta d'acciaio del castello (787,964) non ha chiave: fatela saltare con un barile di polvere. Il ponte levatoio è alzato: abbassatelo lanciando Telecinesi sull'argano di destra (789,959). Dentro guardate da vicino le pareti per scoprire le porte segrete (la prima a 787,956); servono Dissolvi campo per i campi protettivi e Sblocco magico per le porte sigillate (795,950); le leve dietro la fila di campi magici (786-788,951) aprono le saracinesche: tirate quella centrale e una laterale. La scala per le catacombe è a 787,948, dietro la porta segreta di 787,946. Sotto, le uscite della sala sono sbarrate da campi elettrici: aprite la porta a vetri a nord-ovest (190,227) e usate il più a est dei quattro congegni (189,224) per liberare l'uscita sud; la scala di 195,251 porta al secondo livello, dove una porta segreta nella parete nord (195,248) conduce dal Tira e Molla, con una trappola subito dopo. Da lì si scende fino al quarto livello: i progetti sono addosso a un cadavere a 179,221."
   ],
-  "fonte": "mappa/web/dati/oggetti_4.json (cadavere 179,221,4 con i progetti); src/converse/B030_Sutek.u6s:38-42, 56-69; ul6/LZOBJBLK (castello: porta d'acciaio 300 a 787,964 fotogramma 9 qualità 255, ponte levatoio 269 e argani 288 a 785-789,959, porte segrete 334, campi 317-320, porte sigillate 300 fotogramma 13, saracinesche 310 nei vani di qualità 9 e 10, leve 268 a 786-788,951 di qualità 10, 9, 10); scripts/u6/magic/circle_02/telekinesis.lua (Telecinesi usa argani e leve); scripts/u6/init.lua:578-676 (il barile fa saltare le porte); src/converse/A064_Selganor.u6s:105-119; ul6/LZDNGBLK (porta segreta, oggetto 334, a 195,248,2: il sito la nasconde, mappa/strumenti/genera_dati.py:155); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:740-756 e core/events.cpp:1068-1086, 1100-1117 (Guarda da accanto fruga e scopre le porte segrete); traduzione/scummvm.po:2178; ul6/LZDNGBLK (campi elettrici, oggetto 175, nei vani 195,222 / 182,235 / 208,235 / 195,248 del primo livello, di qualità 101-104 come i congegni 174 a 186-189,224); u6_usecode.cpp:651-712 (use_switch); mappa/web/dati/ingressi.json (isola_sutek); percorso ricalcolato su ul6/MAP con gli oggetti del motore: senza il congegno e la porta segreta non si arriva"
+  "fonte": "mappa/web/dati/oggetti_4.json (cadavere 179,221,4 con i progetti); src/converse/B030_Sutek.u6s:38-42, 56-69; ul6/LZOBJBLK (castello: porta d'acciaio 300 a 787,964 fotogramma 9 qualità 255, ponte levatoio 269 e argani 288 a 785-789,959, porte segrete 334, campi 317-320, porte sigillate 300 fotogramma 13, saracinesche 310 nei vani di qualità 9 e 10, leve 268 a 786-788,951 di qualità 10, 9, 10); scripts/u6/magic/circle_02/telekinesis.lua (Telecinesi usa argani e leve); scripts/u6/init.lua:578-676 (il barile fa saltare le porte); src/converse/A064_Selganor.u6s:105-119; ul6/LZDNGBLK (porta segreta, oggetto 334, a 195,248,2: il sito la nasconde, mappa/strumenti/genera_dati.py:155); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_secret_door) e core/events.cpp:1068-1086, 1100-1117 (Guarda da accanto fruga e scopre le porte segrete); traduzione/scummvm.po:2178; ul6/LZDNGBLK (campi elettrici, oggetto 175, nei vani 195,222 / 182,235 / 208,235 / 195,248 del primo livello, di qualità 101-104 come i congegni 174 a 186-189,224); u6_usecode.cpp (use_switch); mappa/web/dati/ingressi.json (isola_sutek); percorso ricalcolato su ul6/MAP con gli oggetti del motore: senza il congegno e la porta segreta non si arriva"
  },
  "mongolfiera/filo": {
   "dove": {
@@ -1517,7 +1517,7 @@
    "Vi servono un calderone e una corda: la corda la vende Mortude, il cordaio di Paws; i calderoni non li vende nessuno, ma se ne trovano nelle case.",
    "Comprate una corda da Mortude a Paws (verso 379,619, bottega aperta dalle 7 alle 19: chiedete «corda», 5 monete) e procuratevi un calderone: ce ne sono per esempio a Britain (369,377) e a Buccaneer's Den (563,610), ma prenderli in città è un furto; nei sotterranei nessuno li reclama. È pesante. Con progetti, calderone e corda nella compagnia il passo è fatto."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2119-2170 (use_balloon_plans); src/converse/B002_Mortude.u6s:26-33, 108-125 (NEW 284); mappa/web/dati/oggetti_0.json, oggetti_1.json (calderoni); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2424-2449 (furto in superficie); mappa/web/dati/personaggi.json (PNG 101)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_balloon_plans); src/converse/B002_Mortude.u6s:26-33, 108-125 (NEW 284); mappa/web/dati/oggetti_0.json, oggetti_1.json (calderoni); scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/actor.lua:2424-2449 (furto in superficie); mappa/web/dati/personaggi.json (PNG 101)"
  },
  "mongolfiera/montata": {
   "dove": {
@@ -1533,7 +1533,7 @@
    "Usate i progetti di mongolfiera mentre la compagnia porta involucro, navicella, calderone e corda: il pallone viene montato all'istante.",
    "Con involucro di seta, navicella, calderone e corda nella compagnia, usate (Usa) i progetti di mongolfiera: i quattro pezzi spariscono e la mongolfiera compare a terra accanto a voi («Fatto!»). Raccoglietela (pesa molto) oppure, all'aperto, usatela subito per gonfiarla e salirvi."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2119-2170 (pezzi mancanti, rimozione, nuova mongolfiera 420 a terra), 2176-2240"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_balloon_plans: pezzi mancanti, rimozione, nuova mongolfiera 420 a terra; use_balloon)"
  },
  "mongolfiera/in_volo": {
   "dove": {
@@ -1549,7 +1549,7 @@
    "Usate la mongolfiera in superficie o nella Terra dei Gargoyle per gonfiarla, poi usatela di nuovo per salire a bordo: andrà dove soffia il vento.",
    "All'aperto (nei sotterranei non funziona) usate la mongolfiera: si gonfia. Usatela ancora, con tutta la compagnia, per salire a bordo. Il pallone segue il vento: senza vento non si muove e l'incantesimo Muta vento (quarto cerchio) ne cambia la direzione. Per scendere usatelo di nuovo accanto alla terraferma."
   ],
-  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:2176-2194 (non nei sotterranei), 2236-2300 (gonfia, sale, scende accanto alla terra); scummvm-it/engines/ultima/nuvie/core/player.cpp:312-325 (il vento)"
+  "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_balloon: non nei sotterranei; gonfia, sale, scende accanto alla terra); scummvm-it/engines/ultima/nuvie/core/player.cpp:312-325 (il vento)"
  },
  "sacra_missione/bolesh": {
   "dove": {
@@ -1579,7 +1579,7 @@
   "indizi": [
    "La sacra missione si riceve in un tempio fra le montagne, dove può arrivare solo chi vola.",
    "Il Tempio della Singolarità è nella valle chiusa dalle montagne a nord della città dei gargoyle: arrivateci in mongolfiera, aprite l'ingresso sbarrato da campi magici e parlate all'Altare.",
-   "Gonfiate la mongolfiera nella Terra dei Gargoyle (portatela fin lì sgonfia) e lasciatevi portare dal vento, aiutandovi con Muta vento, fino alla valle davanti al tempio (127,56). All'ingresso ci sono un campo soporifero, un campo protettivo e un campo di fuoco (127,54-52): quello protettivo si toglie solo con Dissolvi campo, e conviene dissolvere anche gli altri. Dentro parlate all'Altare della Singolarità (128,48)."
+   "Gonfiate la mongolfiera nella Terra dei Gargoyle (portatela fin lì sgonfia) e lasciatevi portare dal vento, aiutandovi con Muta vento, fino alla valle davanti al tempio (127,56). All'ingresso ci sono un campo del sonno, un campo protettivo e un campo di fuoco (127,54-52): quello protettivo si toglie solo con Dissolvi campo, e conviene dissolvere anche gli altri. Dentro parlate all'Altare della Singolarità (128,48)."
   ],
   "fonte": "src/converse/B101_Singularity.u6s:6 (SETF 0 a ogni conversazione); src/converse/B066_Bolesh.u6s:73-86; src/converse/B067_Caretaker.u6s:29-44; mappa/web/dati/oggetti_5.json (altare 128,48; campi 127,52-54); mappa/web/dati/luoghi.json (Temple of Singularity); percorso ricalcolato su ul6/MAP: a piedi la valle non si raggiunge, in volo (MOVETYPE_U6_AIR_LOW) sì"
  },
@@ -1613,7 +1613,7 @@
    "Dal Santuario del Controllo, a ovest del tempio, scendete nelle catacombe: in fondo c'è la statua di Mondain. Parlatele.",
    "Dal Santuario del Controllo (67,44 nella Terra dei Gargoyle) scendete nella stanza delle leve: il corridoio a nord è chiuso da sette saracinesche e da un campo elettrico. Ogni leva apre o chiude una saracinesca, e più leve comandano la stessa: tirate una volta sola le leve a 65,43, 66,41, 65,41, 68,41, 65,44, 69,42 e 69,41 (una per saracinesca), poi usate il congegno a ovest (65,40) per spegnere il campo; non toccate quello a est (69,40), che ne accende un altro. In fondo c'è la statua di Mondain (67,11): parlatele, chiedete «controllo» e ripetete il mantra: «un»."
   ],
-  "fonte": "src/converse/B090_Mondain.u6s:6-23, 35-56, 73-115 (SETF 0 alla fine); scummvm-it/engines/ultima/nuvie/core/events.cpp:668-676 (si parla alle statue); mappa/web/dati/oggetti_4.json (Statua di Mondain 67,11,4); ul6/LZDNGBLK (saracinesche nei vani 67,28-40 di qualità 27-21, leve 268 di qualità 21-27 a 65-69,41-45, campo elettrico nel vano 67,26 di qualità 106, congegni 65,40 q106 e 69,40 q107); u6_usecode.cpp:651-712 (use_switch); mappa/web/dati/luoghi.json (Shrine of Control)"
+  "fonte": "src/converse/B090_Mondain.u6s:6-23, 35-56, 73-115 (SETF 0 alla fine); scummvm-it/engines/ultima/nuvie/core/events.cpp:668-676 (si parla alle statue); mappa/web/dati/oggetti_4.json (Statua di Mondain 67,11,4); ul6/LZDNGBLK (saracinesche nei vani 67,28-40 di qualità 27-21, leve 268 di qualità 21-27 a 65-69,41-45, campo elettrico nel vano 67,26 di qualità 106, congegni 65,40 q106 e 69,40 q107); u6_usecode.cpp (use_switch); mappa/web/dati/luoghi.json (Shrine of Control)"
  },
  "sacra_missione/passione": {
   "dove": {
@@ -1645,7 +1645,7 @@
    "Dal Santuario della Diligenza, a sud del tempio, scendete nelle catacombe: c'è la statua di Exodus. Parlatele.",
    "Dal Santuario della Diligenza (108,220 nella Terra dei Gargoyle) scendete: arrivate in una stanzetta chiusa da porte a chiave, che si aprono con i grimaldelli (Budo li vende). Andate a sud per le porte di 107,222 e 107,232, poi a ovest per quella di 104,235; subito a sud, a 103,237, una porta segreta (guardatela da vicino) nasconde la scala a pioli (103,239) che sale al terzo livello. A ovest c'è la statua di Exodus (83,219), chiusa fra pilastri e campi protettivi: le si parla anche da fuori. Chiedete «diligenza» e ripetete il mantra: «us»."
   ],
-  "fonte": "src/converse/B092_Exodus.u6s:34, 71-82, 95-111 (SETF 0 alla fine); mappa/web/dati/oggetti_3.json (Statua di Exodus 83,219,3 fra pilastri e campi protettivi); ul6/LZDNGBLK (porte 297 a chiave, fotogramma 9, qualità 0, a 107,222 e 107,232; porta segreta 334 a 103,237,4); u6_usecode.cpp:1907-1924 (i grimaldelli aprono le porte di qualità 0); mappa/web/dati/luoghi.json (Shrine of Diligence); mappa/web/dati/ingressi.json (santuario_diligenza)"
+  "fonte": "src/converse/B092_Exodus.u6s:34, 71-82, 95-111 (SETF 0 alla fine); mappa/web/dati/oggetti_3.json (Statua di Exodus 83,219,3 fra pilastri e campi protettivi); ul6/LZDNGBLK (porte 297 a chiave, fotogramma 9, qualità 0, a 107,222 e 107,232; porta segreta 334 a 103,237,4); u6_usecode.cpp (use_key: i grimaldelli aprono le porte di qualità 0); mappa/web/dati/luoghi.json (Shrine of Diligence); mappa/web/dati/ingressi.json (santuario_diligenza)"
  },
  "sacra_missione/mantra": {
   "dove": {
@@ -1817,7 +1817,7 @@
    "ore": null
   },
   "indizi": [
-   "L'ultima pergamena vi riporta da dove siete partiti: fra le belve di pietra del castello.",
+   "L'ultima pergamena vi riporta al punto di partenza: fra le belve di pietra del castello.",
    "Frugate nei leoni di pietra del castello di Lord British.",
    "Nel castello di Lord British frugate il leone di pietra a 305,366 (Guarda, stando accanto): dentro c'è l'ultima pergamena, che vi manda alla capanna di Iolo."
   ],
@@ -2189,7 +2189,7 @@
    "Il relitto della nave dei pirati è sul capo a ovest di Serpent's Hold: frugate nella stiva.",
    "Andate al relitto (426,933, sulla costa a ovest di Serpent's Hold) e frugate la nave (Guarda, stando accanto): nella stiva c'è il pezzo di mappa."
   ],
-  "fonte": "mappa/web/dati/oggetti_0.json (nave 426,933 con il pezzo 407); src/converse/B017_Homer.u6s:52-54, 140; mappa/web/dati/luoghi.json (Shipwreck); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1945-1951 (frugare la nave); scummvm-it/engines/ultima/nuvie/core/events.cpp:1068-1086, 1114-1117 (Guarda fruga da una casella)"
+  "fonte": "mappa/web/dati/oggetti_0.json (nave 426,933 con il pezzo 407); src/converse/B017_Homer.u6s:52-54, 140; mappa/web/dati/luoghi.json (Shipwreck); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_boat: frugare la nave); scummvm-it/engines/ultima/nuvie/core/events.cpp:1068-1086, 1114-1117 (Guarda fruga da una casella)"
  },
  "mappa_strappata/otto_pezzi": {
   "dove": {
@@ -2253,7 +2253,7 @@
    "L'isola della X è quella della Grotta dei Pirati, a sud-est di Buccaneer's Den: dalle tre pietre contate i passi di Homer e scavate con una pala impugnata.",
    "Sull'isola della Grotta dei Pirati le tre pietre sono a 715-717,818-819: dal centro (716,819) fate 3 passi a sud, 9 a ovest e 12 a sud, fino a 707,834. Impugnate una pala (Budo ne vende) e usatela verso sud: si apre una buca a 707,835, l'unico punto della superficie dove scavare porta da qualche parte. Entrate nella buca."
   ],
-  "fonte": "src/converse/B017_Homer.u6s:248-258; mappa/web/dati/oggetti_0.json (pietre 716,818 / 715,819 / 717,819); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1353-1366 (pala impugnata), 1419-1445 (solo 707,835 in superficie); mappa/web/dati/luoghi.json (Pirate Cave)"
+  "fonte": "src/converse/B017_Homer.u6s:248-258; mappa/web/dati/oggetti_0.json (pietre 716,818 / 715,819 / 717,819); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_shovel: la pala impugnata; in superficie solo a 707,835); mappa/web/dati/luoghi.json (Pirate Cave)"
  },
  "mappa_strappata/tomba": {
   "dove": {
@@ -2269,7 +2269,7 @@
    "Nella grotta dove vi porta la buca, poco più a nord, c'è la lapide del Capitano Hawkins.",
    "Dalla buca arrivate a 179,211 del primo livello sotterraneo: proseguite una decina di passi a nord fino alla lapide di Hawkins (179,201, «Qui giace il Capitano Hawkins»)."
   ],
-  "fonte": "mappa/web/dati/oggetti_1.json (lapide 179,201,1, testo 114); mappa/web/dati/libri.json (114); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1427-1445 (la buca porta a 179,211,1)"
+  "fonte": "mappa/web/dati/oggetti_1.json (lapide 179,201,1, testo 114); mappa/web/dati/libri.json (114); scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_shovel: la buca porta a 179,211,1)"
  },
  "mappa_strappata/tesoro": {
   "dove": {
@@ -2573,7 +2573,7 @@
    "Procuratevi uno scudo curvo, una pepita d'oro e una gemma: lo scudo curvo lo vende Max a Britain, le gemme Budo a Buccaneer's Den.",
    "Vi servono uno scudo curvo (Max, armaiolo di Britain verso 348,378, 20 monete; bottega aperta dalle 6 alle 12 e dalle 14 alle 17), una pepita d'oro (nei forzieri, oppure scavando con la pala nei sotterranei) e una gemma (Budo, Buccaneer's Den). Teneteli nella compagnia dopo essere entrati nell'Ordine."
   ],
-  "fonte": "src/converse/B053_Gherick.u6s:95-120; src/converse/A018_Max.u6s:35-44, 328-333 (Scudo curvo, 20 monete); src/converse/B016_Budo.u6s:103-126; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp:1456-1474 (pepite scavando); mappa/web/dati/personaggi.json (PNG 18)"
+  "fonte": "src/converse/B053_Gherick.u6s:95-120; src/converse/A018_Max.u6s:35-44, 328-333 (Scudo curvo, 20 monete); src/converse/B016_Budo.u6s:103-126; scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_shovel: pepite scavando); mappa/web/dati/personaggi.json (PNG 18)"
  },
  "scudo_serpente/scudo": {
   "dove": {
@@ -2685,7 +2685,7 @@
    "Lazeena, la cantastorie della Taverna del Cinghiale Blu di Britain, canta in rima: chiedetele il nome e fatevi cantare le sue rime.",
    "Alla Taverna del Cinghiale Blu, nella parte orientale di Britain (verso 382,402; dalle 10 all'una, poi dorme), chiedete a Lazeena «nome», poi «rima»: canta del suo Artegal, partito per il Santuario della Compassione e mai tornato."
   ],
-  "fonte": "mod/converse/A019_Lazeena.u6s:30 (SETF 0); mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/A019_Lazeena.u6s:25, 38 (parole); traduzione/dialoghi.po:4642, 4672 («nome», «rima»); mappa/web/dati/personaggi.json (agenda di Lazeena)"
+  "fonte": "mod/converse/A019_Lazeena.u6s:30 (SETF 0); mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/A019_Lazeena.u6s:25, 38 (parole); traduzione/dialoghi.po:4647, 4677 («nome», «rima»); mappa/web/dati/personaggi.json (agenda di Lazeena)"
  },
  "colomba_di_cove/artegal": {
   "dove": {
@@ -2701,7 +2701,7 @@
    "A Cove, nella casa dove l'infermiera Sasha cura i superstiti della spedizione al Santuario della Compassione, un uomo coperto di cicatrici non dice il suo nome: parlategli di Lazeena.",
    "Nella casa di cura sul lato est di Cove (570,364) parlate con l'uomo coperto di cicatrici, che sullo schermo è «persona che dorme», e dite «Lazeena» (o «Colomba»): per un istante ritrova la memoria. Si chiama Artegal, e vi chiede di dire alla sua Colomba che è vivo. Se non trovate il letto, chiedete «Lazeena» all'infermiera Sasha."
   ],
-  "fonte": "mod/converse/B024_Artegal.u6s:46 (SETF 1); mod/converse/B024_Artegal.u6s:21 (parole); traduzione/dialoghi.po:35131 («Lazeena», «Colomba»); mappa/web/dati/personaggi.json (Artegal a 570,364, senza agenda)"
+  "fonte": "mod/converse/B024_Artegal.u6s:46 (SETF 1); mod/converse/B024_Artegal.u6s:21 (parole); traduzione/dialoghi.po:35136 («Lazeena», «Colomba»); mappa/web/dati/personaggi.json (Artegal a 570,364, senza agenda)"
  },
  "colomba_di_cove/sollievo": {
   "dove": {
@@ -2717,7 +2717,7 @@
    "Tornate da Lazeena alla Taverna del Cinghiale Blu e parlatele di Artegal.",
    "Dopo aver parlato con Artegal, a Cove, chiedete a Lazeena «Artegal» alla Taverna del Cinghiale Blu (dalle 10 all'una): le dite che è vivo, e lei canta una strofa di sollievo. Il karma sale di 5, la prima volta."
   ],
-  "fonte": "mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/A019_Lazeena.u6s:56 (parole); traduzione/dialoghi.po:4714 («Artegal»); mappa/web/dati/personaggi.json (agenda di Lazeena)"
+  "fonte": "mod/converse/A019_Lazeena.u6s:121 (SETF 1; ADDKARMA 5 a 120); mod/converse/A019_Lazeena.u6s:56 (parole); traduzione/dialoghi.po:4719 («Artegal»); mappa/web/dati/personaggi.json (agenda di Lazeena)"
  },
  "troppo_tardi/artigiano": {
   "dove": {
@@ -2733,7 +2733,7 @@
    "Con la lingua dei gargoyle e l'Amuleto della Sottomissione addosso, parlate con l'artigiano gargoyle che si aggira a nord delle stanze di Draxinusom.",
    "Studiato il vocabolario gargoyle e con l'Amuleto della Sottomissione addosso all'Avatar, andate dall'artigiano (verso 112,132 nella Terra dei Gargoyle, a nord delle stanze di Draxinusom; sveglio dalle 10 alle 18) e parlategli: vi dice che la salvezza è arrivata troppo tardi. Chiedetegli del suo «dolore» e dell'«aiuto» che non crede gli darete."
   ],
-  "fonte": "mod/converse/B073_Goodscrafter.u6s:53 (SETF 0); mod/converse/B073_Goodscrafter.u6s:80, 91 (parole); traduzione/dialoghi.po:47595, 47615 («dolore», «aiuto»); mappa/web/dati/personaggi.json (agenda di Artigiano); mod/converse/B073_Goodscrafter.u6s:25 (parla solo con la lingua e l'amuleto addosso all'Avatar)"
+  "fonte": "mod/converse/B073_Goodscrafter.u6s:53 (SETF 0); mod/converse/B073_Goodscrafter.u6s:80, 91 (parole); traduzione/dialoghi.po:47600, 47620 («dolore», «aiuto»); mappa/web/dati/personaggi.json (agenda di Artigiano); mod/converse/B073_Goodscrafter.u6s:25 (parla solo con la lingua e l'amuleto addosso all'Avatar)"
  },
  "troppo_tardi/statue": {
   "dove": {
@@ -2749,7 +2749,7 @@
    "Ascoltate le statue di Mondain, Minax ed Exodus, in fondo alle catacombe del Controllo, della Passione e della Diligenza: secondo l'armaiolo gargoyle, è lì che l'artigiano dovrebbe andare.",
    "Le tre statue stanno in fondo alle catacombe sotto i santuari del Controllo (a ovest), della Passione (a est) e della Diligenza (a sud) della Terra dei Gargoyle: la strada è negli indizi della sacra missione. Basta parlare con ciascuna, anche solo per congedarsi. L'armaiolo gargoyle ve ne parla se gli chiedete dell'«artigiano» e poi del «disonore»."
   ],
-  "fonte": "src/converse/B090_Mondain.u6s:114 (SETF 0); src/converse/B091_Minax.u6s:113 (SETF 0); src/converse/B092_Exodus.u6s:111 (SETF 0); mod/converse/B075_Weaponsmith.u6s:76, 87 (parole); traduzione/dialoghi.po:48170, 48190 («artigiano», «disonore»); mod/converse/B075_Weaponsmith.u6s:76, 87, 104, 106, 116 (l'armaiolo manda l'artigiano alle catacombe dei tre principi)"
+  "fonte": "src/converse/B090_Mondain.u6s:114 (SETF 0); src/converse/B091_Minax.u6s:113 (SETF 0); src/converse/B092_Exodus.u6s:111 (SETF 0); mod/converse/B075_Weaponsmith.u6s:76, 87 (parole); traduzione/dialoghi.po:48175, 48195 («artigiano», «disonore»); mod/converse/B075_Weaponsmith.u6s:76, 87, 104, 106, 116 (l'armaiolo manda l'artigiano alle catacombe dei tre principi)"
  },
  "troppo_tardi/al_lavoro": {
   "dove": {
@@ -2765,7 +2765,7 @@
    "Tornate dall'artigiano gargoyle e raccontategli che cosa vi hanno insegnato le tre statue.",
    "Dopo aver ascoltato le tre statue, parlate con l'artigiano (lingua gargoyle, Amuleto della Sottomissione addosso all'Avatar; dalle 10 alle 18) e dite «controllo», «passione» o «diligenza»: gli raccontate la lezione dei tre principi, e torna al lavoro. Il karma sale di 5, la prima volta."
   ],
-  "fonte": "mod/converse/B073_Goodscrafter.u6s:167 (SETF 1; ADDKARMA 5 a 166); mod/converse/B073_Goodscrafter.u6s:59 (parole); traduzione/dialoghi.po:47565 («controllo», «passione», «diligenza»); mappa/web/dati/personaggi.json (agenda di Artigiano)"
+  "fonte": "mod/converse/B073_Goodscrafter.u6s:167 (SETF 1; ADDKARMA 5 a 166); mod/converse/B073_Goodscrafter.u6s:59 (parole); traduzione/dialoghi.po:47570 («controllo», «passione», «diligenza»); mappa/web/dati/personaggi.json (agenda di Artigiano)"
  },
  "fiori_per_beyvin/fiori": {
   "dove": {
@@ -2781,7 +2781,7 @@
    "Manrel, il falegname di Moonglow, chiede a chi va a trovare il cugino Beyvin di lasciare dei fiori sulla sua tomba: chiedetegli di Beyvin.",
    "Parlate con Manrel, nella parte sud-orientale di Moonglow (nella sua bottega dalle 9 alle 11 e dalle 16 alle 21, alla Taverna della Bottiglia Blu dalle 11 alle 16, verso 929,530): chiedetegli di Beyvin (o della cripta, della chiave) e rispondete sì a entrambe le domande. Vi dà la chiave della cripta di Beyvin e un mazzo di fiori da lasciare sulla tomba; se portate troppo peso, tornate più tardi."
   ],
-  "fonte": "mod/converse/A040_Manrel.u6s:126 (SETF 7); mod/converse/A040_Manrel.u6s:64 (parole); traduzione/dialoghi.po:10325 («Beyvin», «cripta», «chiave»); mappa/web/dati/personaggi.json (agenda di Manrel)"
+  "fonte": "mod/converse/A040_Manrel.u6s:126 (SETF 7); mod/converse/A040_Manrel.u6s:64 (parole); traduzione/dialoghi.po:10330 («Beyvin», «cripta», «chiave»); mappa/web/dati/personaggi.json (agenda di Manrel)"
  },
  "fiori_per_beyvin/grazie": {
   "dove": {
@@ -2794,10 +2794,10 @@
   },
   "indizi": [
    "Il cugino vorrà sapere se i fiori sono arrivati: la vostra parola non gli basterà.",
-   "Lasciate i fiori sulla tomba di Beyvin e tornate da Manrel: per ringraziarvi vorrà una prova che nella tomba ci siete stati davvero.",
+   "Lasciate i fiori sulla tomba di Beyvin e tornate da Manrel: per ringraziarvi vorrà una prova che l'abbiate vista davvero.",
    "Posate il mazzo di fiori sulla tomba di Beyvin, nella sua cripta sotto Moonglow, e prendete la Runa dell'Onestà, che è fra le sue ossa. Poi, senza mazzi di fiori nella compagnia, tornate da Manrel (dalle 9 alle 21) con la runa (può portarla chiunque della compagnia): chiedetegli dei «fiori» (o di «Beyvin») e rispondete sì. La runa gli basta come prova, e vi ringrazia. Il karma sale di 2, la prima volta. Senza la runa dice soltanto che lo spera; con dei fiori nella compagnia vi chiede di lasciarli sulla tomba."
   ],
-  "fonte": "mod/converse/A040_Manrel.u6s:153 (SETF 1; ADDKARMA 2 a 154); mod/converse/A040_Manrel.u6s:64, 67 (parole); traduzione/dialoghi.po:10325, 10330 («fiori», «Beyvin»); mappa/web/dati/personaggi.json (agenda di Manrel); mappa/web/dati/oggetti_2.json (la Runa dell'Onestà 242 fra le ossa a 219,147,2)"
+  "fonte": "mod/converse/A040_Manrel.u6s:153 (SETF 1; ADDKARMA 2 a 154); mod/converse/A040_Manrel.u6s:64, 67 (parole); traduzione/dialoghi.po:10330, 10335 («fiori», «Beyvin»); mappa/web/dati/personaggi.json (agenda di Manrel); mappa/web/dati/oggetti_2.json (la Runa dell'Onestà 242 fra le ossa a 219,147,2)"
  },
  "carta_di_nathaniel/sylaina": {
   "dove": {
@@ -2813,7 +2813,7 @@
    "Sylaina Moorehead, vedova del pirata Nathaniel, vive in una casetta sulla spiaggia a nord-ovest di Empath Abbey: chiedetele del medaglione.",
    "Andate da Sylaina (verso 84,179, a nord-ovest di Empath Abbey, dalle 11 a mezzanotte: dopo è con il trovatore Sionnach, e con lui accanto non vi dà retta) e chiedetele «medaglione» o «mappa»: degli zingari le rubarono un medaglione d'oro con dentro un pezzo di carta nautica."
   ],
-  "fonte": "mod/converse/B048_Sylaina.u6s:26 (SETF 0); mod/converse/B048_Sylaina.u6s:80, 92 (parole); traduzione/dialoghi.po:41083, 41113 («medaglione», «mappa»); mappa/web/dati/personaggi.json (agenda di Sylaina); src/converse/B048_Sylaina.u6s:7-10 (con Sionnach accanto, NPCNEARBY 179); mappa/web/dati/personaggi.json (agenda di Sionnach, PNG 179)"
+  "fonte": "mod/converse/B048_Sylaina.u6s:26 (SETF 0); mod/converse/B048_Sylaina.u6s:80, 92 (parole); traduzione/dialoghi.po:41088, 41118 («medaglione», «mappa»); mappa/web/dati/personaggi.json (agenda di Sylaina); src/converse/B048_Sylaina.u6s:7-10 (con Sionnach accanto, NPCNEARBY 179); mappa/web/dati/personaggi.json (agenda di Sionnach, PNG 179)"
  },
  "carta_di_nathaniel/tesoro": {
   "dove": {
@@ -2845,7 +2845,7 @@
    "Tornate da Sylaina con la tavola d'argento del tesoro e parlatele del tesoro.",
    "Con la tavola d'argento del tesoro nella compagnia (o dopo aver riportato il mantello a Homer), chiedete a Sylaina «tesoro» (o «mappa», «pirata»; dalle 11 a mezzanotte): le raccontate dove portava la carta di Nathaniel. Il karma sale di 5, la prima volta. Poi vi chiede se volete darle una parte dell'oro: è un dono libero, lo paga l'Avatar e non cambia il karma."
   ],
-  "fonte": "mod/converse/B048_Sylaina.u6s:139 (SETF 1; ADDKARMA 5 a 140); mod/converse/B048_Sylaina.u6s:92, 106 (parole); traduzione/dialoghi.po:41113, 41133 («tesoro», «mappa», «pirata»); mappa/web/dati/personaggi.json (agenda di Sylaina)"
+  "fonte": "mod/converse/B048_Sylaina.u6s:139 (SETF 1; ADDKARMA 5 a 140); mod/converse/B048_Sylaina.u6s:92, 106 (parole); traduzione/dialoghi.po:41118, 41138 («tesoro», «mappa», «pirata»); mappa/web/dati/personaggi.json (agenda di Sylaina)"
  },
  "demone_del_deserto/de_hugh": {
   "dove": {
@@ -2861,7 +2861,7 @@
    "Parlate con il barone de Hugh a Serpent's Hold e chiedetegli del suo esercito.",
    "A Serpent's Hold parlate con de Hugh (dalle 10 alle 23: fino alle 13 verso 589,931, dalle 13 alle 15 verso 547,934, poi verso 556,938) e chiedetegli dell'«esercito»: con i suoi uomini vuole uccidere il potente demone Sin'Vraal, nel deserto all'estremità nord-orientale di Britannia."
   ],
-  "fonte": "mod/converse/B058_de_Hugh.u6s:15 (SETF 0); mod/converse/B058_de_Hugh.u6s:46 (parole); traduzione/dialoghi.po:43581 («esercito»); mappa/web/dati/personaggi.json (agenda di de Hugh)"
+  "fonte": "mod/converse/B058_de_Hugh.u6s:15 (SETF 0); mod/converse/B058_de_Hugh.u6s:46 (parole); traduzione/dialoghi.po:43586 («esercito»); mappa/web/dati/personaggi.json (agenda di de Hugh)"
  },
  "demone_del_deserto/sin_vraal": {
   "dove": {
@@ -2877,7 +2877,7 @@
    "Sin'Vraal vive in una capanna nella regione arida a sud del Santuario del Sacrificio: andate a trovarlo e chiedetegli il nome.",
    "Andate alla capanna di Sin'Vraal, una settantina di passi a sud del Santuario del Sacrificio (811,241; dalle 9 alle 19, poi dorme), e chiedetegli «nome»: è un gargoyle che non sa volare, fuggito dal suo popolo. Solo dopo che vi ha detto il suo nome potrete raccontarlo a de Hugh."
   ],
-  "fonte": "src/converse/B042_Sin_Vraal.u6s:13 (SETF 0); src/converse/B042_Sin_Vraal.u6s:10 (parole); traduzione/dialoghi.po:39573 («nome»); mappa/web/dati/personaggi.json (agenda di Sin'Vraal); mappa/web/dati/luoghi.json (Santuario del Sacrificio)"
+  "fonte": "src/converse/B042_Sin_Vraal.u6s:13 (SETF 0); src/converse/B042_Sin_Vraal.u6s:10 (parole); traduzione/dialoghi.po:39578 («nome»); mappa/web/dati/personaggi.json (agenda di Sin'Vraal); mappa/web/dati/luoghi.json (Santuario del Sacrificio)"
  },
  "demone_del_deserto/rinuncia": {
   "dove": {
@@ -2893,7 +2893,7 @@
    "Tornate da de Hugh e parlategli di Sin'Vraal.",
    "Dopo aver chiesto il nome a Sin'Vraal, dite a de Hugh «demone» (o «Sin'Vraal», «uccidere»; dalle 10 alle 23): gli raccontate chi è davvero il gargoyle del deserto, e il barone rinuncia alla caccia. Il karma sale di 2, la prima volta. Poi Koranada, se gli chiedete del «coraggio», ve ne parla."
   ],
-  "fonte": "mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126); mod/converse/B058_de_Hugh.u6s:55 (parole); traduzione/dialoghi.po:43596 («demone», «Sin'Vraal», «uccidere»); mappa/web/dati/personaggi.json (agenda di de Hugh)"
+  "fonte": "mod/converse/B058_de_Hugh.u6s:125 (SETF 1; ADDKARMA 2 a 126); mod/converse/B058_de_Hugh.u6s:55 (parole); traduzione/dialoghi.po:43601 («demone», «Sin'Vraal», «uccidere»); mappa/web/dati/personaggi.json (agenda di de Hugh)"
  },
  "due_sorelle/karina": {
   "dove": {
@@ -2909,7 +2909,7 @@
    "Karina, la figlia di Zoltan, viaggia con gli zingari fra Yew, Trinsic e Britain: chiedetele della sorella.",
    "Gli zingari cambiano posto a mezzogiorno, secondo il giorno della settimana: stanno a Yew (verso 255,167) dal 2º al 4º giorno, a Trinsic (verso 433,739) dal 4º al 6º giorno e a Britain (verso 382,415) dal 6º al 2º giorno della settimana dopo. Il 1º, l'8, il 15 e il 22 di ogni mese sono il 1º giorno della settimana. Chiedete a Karina «nome», poi «sorella»: si chiama Penumbra, e Karina vi chiede se ne avete notizie. Se dite di sì senza averla mai incontrata, Karina se ne accorge, e il karma scende di 2 ogni volta."
   ],
-  "fonte": "mod/converse/B035_Karina.u6s:89 (SETF 0); mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); mod/converse/B035_Karina.u6s:21, 43 (parole); traduzione/dialoghi.po:37525, 37575 («nome», «sorella»); mappa/web/dati/personaggi.json (agenda di Karina); mappa/web/assets/comune.js (U6.Agenda: la regola del gioco col giorno della settimana)"
+  "fonte": "mod/converse/B035_Karina.u6s:89 (SETF 0); mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); mod/converse/B035_Karina.u6s:21, 43 (parole); traduzione/dialoghi.po:37530, 37580 («nome», «sorella»); mappa/web/dati/personaggi.json (agenda di Karina); mappa/web/assets/comune.js (U6.Agenda: la regola del gioco col giorno della settimana)"
  },
  "due_sorelle/penumbra": {
   "dove": {
@@ -2925,7 +2925,7 @@
    "La sorella di Karina è Penumbra, l'indovina di Moonglow: parlatele di Karina.",
    "A Moonglow parlate con Penumbra (verso 922,502; dalle 8 alle 20) e dite «Karina» (o «sorella»): vi affida un saluto per lei."
   ],
-  "fonte": "mod/converse/A041_Penumbra.u6s:82 (SETF 4); mod/converse/A041_Penumbra.u6s:79 (parole); traduzione/dialoghi.po:10609 («Karina», «sorella»); mappa/web/dati/personaggi.json (agenda di Penumbra)"
+  "fonte": "mod/converse/A041_Penumbra.u6s:82 (SETF 4); mod/converse/A041_Penumbra.u6s:79 (parole); traduzione/dialoghi.po:10614 («Karina», «sorella»); mappa/web/dati/personaggi.json (agenda di Penumbra)"
  },
  "due_sorelle/saluto": {
   "dove": {
@@ -2941,7 +2941,7 @@
    "Tornate da Karina e portatele il saluto di Penumbra.",
    "Gli zingari cambiano posto a mezzogiorno, secondo il giorno della settimana: stanno a Yew (verso 255,167) dal 2º al 4º giorno, a Trinsic (verso 433,739) dal 4º al 6º giorno e a Britain (verso 382,415) dal 6º al 2º giorno della settimana dopo. Il 1º, l'8, il 15 e il 22 di ogni mese sono il 1º giorno della settimana. Chiedete a Karina «sorella» (o «Penumbra») e rispondete sì: riceve il saluto della sorella. Il karma sale di 2, la prima volta."
   ],
-  "fonte": "mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); mod/converse/B035_Karina.u6s:43, 46 (parole); traduzione/dialoghi.po:37575, 37580 («sorella», «Penumbra»); mappa/web/dati/personaggi.json (agenda di Karina); mappa/web/assets/comune.js (U6.Agenda: la regola del gioco col giorno della settimana)"
+  "fonte": "mod/converse/B035_Karina.u6s:114 (SETF 1; ADDKARMA 2 a 113); mod/converse/B035_Karina.u6s:43, 46 (parole); traduzione/dialoghi.po:37580, 37585 («sorella», «Penumbra»); mappa/web/dati/personaggi.json (agenda di Karina); mappa/web/assets/comune.js (U6.Agenda: la regola del gioco col giorno della settimana)"
  },
  "silenzio_matt/promessa": {
   "dove": {
@@ -2957,7 +2957,7 @@
    "Anya, la locandiera del Cinghiale Blu, vorrebbe che il marito Matt sentisse suonare la figlia: chiedetele di Matt e del suo desiderio, e promettetele di provarci.",
    "Alla Taverna del Cinghiale Blu, nella parte orientale di Britain, parlate con Anya mentre lavora (dalle 8 all'una di notte; nella sua ora libera non dà retta): chiedete «marito» o «Matt», poi «desiderio» (o «sordo», «silenzio») e rispondete sì. Il no costa 5 di karma, ma la domanda si può rifare."
   ],
-  "fonte": "src/converse/A015_Anya.u6s:9-15, 42-61, 152-164; mod/converse/A015_Anya.u6s:29, 81, 92, 201 (L005: SETF 1 al sì); traduzione/dialoghi.po:3332, 3352 («marito», «Matt», «desiderio», «sordo», «silenzio»); mappa/web/dati/personaggi.json (agenda di Anya)"
+  "fonte": "src/converse/A015_Anya.u6s:9-15, 42-61, 152-164; mod/converse/A015_Anya.u6s:29, 81, 92, 201 (L005: SETF 1 al sì); traduzione/dialoghi.po:3337, 3357 («marito», «Matt», «desiderio», «sordo», «silenzio»); mappa/web/dati/personaggi.json (agenda di Anya)"
  },
  "silenzio_matt/tiberius": {
   "dove": {
@@ -2973,7 +2973,7 @@
    "Chiedete a Tiberius, il guaritore di Britain, di Matt o della sua sordità.",
    "Cercate Tiberius: dalle 9 alle 18 nella sua bottega, a nord della Taverna del Cinghiale Blu (verso 362,364), dalle 18 alle 21 a cena proprio alla taverna. Chiedetegli «Matt», «sordo» o «udito»: nessun incantesimo ridarà l'udito a Matt, ma vi manda dai bardi del Conservatorio, da Kenneth."
   ],
-  "fonte": "mod/converse/A026_Tiberius.u6s:46, 455 (con il bit 1 di Anya; L100: SETF 2 di Anya); traduzione/dialoghi.po:6433 («Matt», «sordo», «udito»); mod/converse/A015_Anya.u6s:205 (L005: «di giorno nella sua bottega, qui a nord; la sera viene a cena da noi»); mappa/web/dati/personaggi.json (agenda di Tiberius)"
+  "fonte": "mod/converse/A026_Tiberius.u6s:46, 455 (con il bit 1 di Anya; L100: SETF 2 di Anya); traduzione/dialoghi.po:6438 («Matt», «sordo», «udito»); mod/converse/A015_Anya.u6s:205 (L005: «di giorno nella sua bottega, qui a nord; la sera viene a cena da noi»); mappa/web/dati/personaggi.json (agenda di Tiberius)"
  },
  "silenzio_matt/kenneth": {
   "dove": {
@@ -2989,7 +2989,7 @@
    "Al Conservatorio chiedete di Matt a Kenneth, il maestro di Ariana.",
    "Al Conservatorio, a nord-ovest del centro di Britain, parlate con Kenneth (lì dalle 7 alle 19; dalle 19 alle 21 cena al castello) e chiedetegli «Matt» o «sordo»: vi spiega come far sentire la musica attraverso il legno del clavicembalo, e che a suonare deve essere Ariana."
   ],
-  "fonte": "mod/converse/A011_Kenneth.u6s:21, 114 (con il bit 2 di Anya; L100: SETF 3 di Anya); traduzione/dialoghi.po:2514 («Matt», «sordo»); mappa/web/dati/personaggi.json (agenda di Kenneth)"
+  "fonte": "mod/converse/A011_Kenneth.u6s:21, 114 (con il bit 2 di Anya; L100: SETF 3 di Anya); traduzione/dialoghi.po:2519 («Matt», «sordo»); mappa/web/dati/personaggi.json (agenda di Kenneth)"
  },
  "silenzio_matt/coraggio": {
   "dove": {
@@ -3005,7 +3005,7 @@
    "Parlate con Ariana: vi chiederà se può farcela. Incoraggiatela.",
    "Parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21): appena vi saluta vi parla di suo padre (oppure chiedete «papà» o «Matt»). Rispondete sì: se è già al lavoro alla taverna suona subito, altrimenti suonerà la sera. Se dite no non perdete nulla, e ve lo richiede la volta dopo."
   ],
-  "fonte": "mod/converse/A013_Ariana.u6s:47, 79, 176, 193 (L150: con il bit 3 di Anya ne parla dopo il saluto, o con le parole di L250; L201: al lavoro suona subito; SETF 1 al sì); traduzione/dialoghi.po:2963 («papà», «Matt»); mappa/web/dati/personaggi.json (agenda di Ariana)"
+  "fonte": "mod/converse/A013_Ariana.u6s:47, 79, 176, 193 (L150: con il bit 3 di Anya ne parla dopo il saluto, o con le parole di L250; L201: al lavoro suona subito; SETF 1 al sì); traduzione/dialoghi.po:2968 («papà», «Matt»); mappa/web/dati/personaggi.json (agenda di Ariana)"
  },
  "silenzio_matt/musica": {
   "dove": {
@@ -3053,7 +3053,7 @@
    "Quando non vi serve più, riportate la Runa dell'Onore a Lord Whitsaber.",
    "Con la Runa dell'Onore nella compagnia (può portarla chiunque della compagnia), parlate con Lord Whitsaber a Trinsic (sveglio dalle 9 alle 19; la mattina accanto al piedistallo, verso 410,739), chiedete «runa» o «restituire» e rispondete sì. La tiene in casa e ve la ripresta se gliela chiedete. Il karma sale di 5 la prima volta."
   ],
-  "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s:81, 84, 161-215 (L190; L200: DELETE dal portatore, OBJINPARTY, NEW; SETF 4 e ADDKARMA 5 la prima volta; L220 la ripresta); traduzione/dialoghi.po:20638, 20643 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Whitsaber)"
+  "fonte": "src/converse/A076_Whitsaber.u6s:114-118; mod/converse/A076_Whitsaber.u6s:81, 84, 161-215 (L190; L200: DELETE dal portatore, OBJINPARTY, NEW; SETF 4 e ADDKARMA 5 la prima volta; L220 la ripresta); traduzione/dialoghi.po:20643, 20648 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Whitsaber)"
  },
  "rune_restituite/compassione": {
   "dove": {
@@ -3069,6 +3069,6 @@
    "Quando non vi serve più, riportate la Runa della Compassione ad Ariana.",
    "Con la Runa della Compassione nella compagnia (può portarla chiunque della compagnia), parlate con Ariana (al Conservatorio dalle 8 alle 19, alla Taverna del Cinghiale Blu dalle 19 alle 21), chiedete «runa» o «restituire» e rispondete sì. Ve la ripresta se vi serve ancora. Il karma sale di 5 la prima volta."
   ],
-  "fonte": "mod/converse/A013_Ariana.u6s:73, 76, 120, 248-275 (L003: con la runa data, bit 6, e nella compagnia; L230: DELETE dal portatore, OBJINPARTY, NEW; SETF 2 e ADDKARMA 5 la prima volta; L240 la ripresta); traduzione/dialoghi.po:2953, 2958 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Ariana)"
+  "fonte": "mod/converse/A013_Ariana.u6s:73, 76, 120, 248-275 (L003: con la runa data, bit 6, e nella compagnia; L230: DELETE dal portatore, OBJINPARTY, NEW; SETF 2 e ADDKARMA 5 la prima volta; L240 la ripresta); traduzione/dialoghi.po:2958, 2963 («runa», «restituire»); mappa/web/dati/personaggi.json (agenda di Ariana)"
  }
 }

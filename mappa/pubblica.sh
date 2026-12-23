@@ -49,7 +49,8 @@ if [ "$ALTRO" = si ] && [ ! -f "$DEST/api.php" ] && [ ! -f "$DEST/.sito-u6" ]; t
 fi
 # senza tessere (o con una parte sola) in mappa/web/ quelle gia' pubblicate non si cancellano
 TESSERE=7166
-N_TESSERE="$(find "$QUI/web/tessere/" -name '*.png' 2>/dev/null | wc -l)"
+# senza la cartella find fallisce, e con pipefail lo script morirebbe qui senza dire niente: vale come zero tessere
+N_TESSERE="$({ find "$QUI/web/tessere/" -name '*.png' 2>/dev/null || true; } | wc -l)"
 PROTEGGI=()
 TESSERE_SENZA_CANCELLARE=no
 if [ "$N_TESSERE" -lt "$TESSERE" ]; then
@@ -78,6 +79,7 @@ for c in privato tessere; do
 done
 rsync -rltp --delete --chmod=D2755,F644 "${PROTEGGI[@]}" \
     --include='/privato/.htaccess' --exclude='/privato/*' --exclude='/.htaccess.locale' --exclude='/.sito-u6' \
+    --exclude='/dati/versione.json' \
     "$QUI/web/" "$DEST/"
 for c in "${COLLEGATE[@]}"; do
     if [ "$c" = privato ]; then
@@ -94,6 +96,17 @@ fi
 echo "sito di Ultima VI in italiano: pubblicato da mappa/pubblica.sh (non togliere: e' il segno che la cartella e' nostra)" \
     > "$DEST/.sito-u6"
 chmod 644 "$DEST/.sito-u6"
+# il numero della versione per il piede delle pagine: {"versione", "commit", "pubblicato"} da tools/versione.py (VERSIONE
+# in cima al progetto). Non viene da mappa/web/: si riscrive a ogni pubblicazione, e rsync non lo cancella
+if VERSIONE_JSON="$(python3 "$QUI/../tools/versione.py" --json)"; then
+    mkdir -p "$DEST/dati"
+    printf '%s\n' "$VERSIONE_JSON" > "$DEST/dati/.versione.json.nuovo"
+    chmod 644 "$DEST/dati/.versione.json.nuovo"
+    mv -f "$DEST/dati/.versione.json.nuovo" "$DEST/dati/versione.json"
+else
+    rm -f "$DEST/dati/versione.json"    # meglio nessun numero che quello di prima
+    echo "pubblica.sh: non so il numero della versione (file VERSIONE): il sito non lo mostrera'" >&2
+fi
 # le regole del server di chi pubblica (password, percorsi): non tracciate, prendono il posto del .htaccess neutro
 if [ -f "$QUI/web/.htaccess.locale" ]; then
     install -m 644 "$QUI/web/.htaccess.locale" "$DEST/.htaccess"
@@ -102,4 +115,4 @@ chmod 2755 "$DEST"
 mkdir -p "$DEST/privato/appunti"
 chmod 2750 "$DEST/privato"
 chmod 2770 "$DEST/privato/appunti"
-echo "pubblicata in $DEST ($(find "$DEST/tessere/" -name '*.png' 2>/dev/null | wc -l) tessere)"
+echo "pubblicata in $DEST ($({ find "$DEST/tessere/" -name '*.png' 2>/dev/null || true; } | wc -l) tessere)"

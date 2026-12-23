@@ -1,0 +1,38 @@
+name: Errore di traduzione
+description: Una frase sbagliata, rimasta in inglese, tronca o fuori tono, nel gioco o nel manuale
+title: "Traduzione: "
+labels: ["traduzione"]
+body:
+  - type: input
+    id: dove
+    attributes:
+      label: Dove
+      description: Il personaggio (e la parola chiave chiesta), oppure il libro, il cartello, l'oggetto, la scena, il menu.
+      placeholder: "Kenneth, a Britain, alla parola «composizione»"
+    validations:
+      required: true
+  - type: textarea
+    id: frase
+    attributes:
+      label: La frase com'è adesso
+      description: Copiata com'è, anche solo la parte sbagliata.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Che cosa dovrebbe dire
+      description: Una proposta, o perché non va.
+  - type: textarea
+    id: schermata
+    attributes:
+      label: Una schermata
+      description: Alt+S in gioco la salva; si trova nella pagina Archivio del sito. Trascinala qui.
+  - type: input
+    id: versione
+    attributes:
+      label: Versione
+      description: Il numero in fondo alle pagine del sito, o nel file VERSIONE.
+      placeholder: "0.10.0"
+    validations:
+      required: true

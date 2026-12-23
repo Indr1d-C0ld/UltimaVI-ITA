@@ -496,10 +496,10 @@ def legge_salvataggio(b, slot_sv):
     return slot_b is None or slot_sv is None or slot_b == slot_sv
 
 
-def calcola_albero(righe):
+def trova_padri(righe):
     """Per le righe di rami di una partita (dizionari con id, s, r, n_primo, n_ultimo, gm_inizio, gm_fine, gm_caricato,
-    reale_inizio, origine, salvataggi, slot, motore): {id: (padre, abbandonato, taglio_n, taglio_gm)} secondo le regole
-    dell'intestazione. I salvataggi delle righe gia' viste stanno in un indice per minuto di gioco, e il padre per tempo
+    reale_inizio, origine, salvataggi, slot, motore), secondo le regole dell'intestazione: (le righe in ordine di inizio,
+    {id: riga}, {id: id del padre}, {id: taglio che impone al padre, ('n', primo abbandonato) o ('gm', G)}). I salvataggi delle righe gia' viste stanno in un indice per minuto di gioco, e il padre per tempo
     di gioco si cerca a ritroso fermandosi al primo che va bene: il costo cresce di poco con le righe e i salvataggi."""
     ordine = sorted(righe, key=lambda x: (x['reale_inizio'] or '', x['id']))
     per_id = {b['id']: b for b in ordine}
@@ -564,6 +564,26 @@ def calcola_albero(righe):
             n_sv, gm_sv, slot_sv = (list(sv) + [None, None, None])[:3]
             if intero(n_sv) is not None and gm_sv is not None:
                 salvati.setdefault(gm_sv, []).append((i, n_sv, slot_sv, b))
+    return ordine, per_id, padre, taglio
+
+
+def tagli_della_storia(righe):
+    """Fin dove la storia della partita passa in ogni riga di rami: {id: taglio}, solo per le righe della catena dalla punta
+    alla radice (le altre sono abbandonate per intero); il taglio e' None (tutta), ('n', primo progressivo abbandonato) o
+    ('gm', ultimo minuto della storia). Come rami.abbandonato, ma anche quando dopo il taglio il registro non ha nessun
+    evento: il diario puo' avere righe che il registro non ha (onda 3, Cronista.rivedi_annullate())."""
+    ordine, per_id, padre, taglio = trova_padri(righe)
+    esito, cur, dal_figlio = {}, (ordine[-1] if ordine else None), None
+    while cur is not None and cur['id'] not in esito:
+        esito[cur['id']] = dal_figlio
+        dal_figlio = taglio.get(cur['id'])
+        cur = per_id.get(padre.get(cur['id']))
+    return esito
+
+
+def calcola_albero(righe):
+    """Per le righe di rami di una partita: {id: (padre, abbandonato, taglio_n, taglio_gm)} (vedi trova_padri())."""
+    ordine, per_id, padre, taglio = trova_padri(righe)
     esito = {b['id']: (padre.get(b['id']), 1, None, None) for b in ordine}
     cur, dal_figlio, visti = (ordine[-1] if ordine else None), None, set()
     while cur is not None and cur['id'] not in visti:
@@ -1277,9 +1297,13 @@ class Registro:
             for c in self.rami_sr.get((x['s'], x['r']), []):
                 if c['id'] == i:
                     c.update(padre=padre, abbandonato=ab, taglio_n=tn, taglio_gm=tg)
-        # le conversazioni della partita (F5.6b) prendono i segni nuovi, come gli eventi
+        # le conversazioni della partita (F5.6b) prendono i segni nuovi, come gli eventi; e (onda 3) il cronista rivede
+        # le righe del diario, i passi e i traguardi della partita (Cronista.rivedi_annullate(), dopo il giro)
         if albero:
             segni_conversazioni(self.db, partita)
+            da_rivedere = getattr(self.cr, 'da_rivedere', None)
+            if isinstance(da_rivedere, set):
+                da_rivedere.add(partita)
         # gli aggregati della F5.6: con forza gli eventi sono arrivati da un'altra partita o dall'archivio (tutto da
         # rifare); se no, la storia cambia solo se qualche segno e' cambiato davvero
         if forza:

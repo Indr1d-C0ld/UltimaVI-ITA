@@ -35,14 +35,14 @@
   // stanno 12 caratteri, N:views/spell_view.cpp:292); gli altri incantesimi hanno nel libro il nome intero.
   var NOMI_BREVI = {
     'Detect Trap': 'Riv. trapp.', 'Dispel Magic': 'Diss. magia', 'Magic Arrow': 'Freccia mag.',
-    'Unlock Magic': 'Sblocco mag.', 'Dispel Field': 'Diss. campo', 'Fireball': 'P. di fuoco', 'Magic Lock': 'Blocco mag.',
-    'Mass Awaken': 'Risv. di m.', 'Mass Sleep': 'Sonno di m.', 'Peer': 'Sg. lontano', 'Repel Undead': 'Scaccia n.m.',
-    'Fire Field': 'C. di fuoco', 'Locate': 'Localizzaz.', 'Mass Dispel': 'Diss. di m.', 'Poison Field': 'C. velenoso',
-    'Sleep Field': 'C. del sonno', 'Energy Field': "C. d'energia", 'Insect Swarm': 'Sciame ins.',
-    'Seance': 'Seduta spir.', 'X-ray': 'V. a raggi X', 'Flame Wind': 'V. di fiamme', 'Mass Protect': 'Prot. di m.',
-    'Poison Wind': 'V. velenoso', 'Chain Bolt': 'Cat. fulmini', 'Energy Wind': "V. d'energia",
-    'Gate Travel': 'Viagg. port.', 'Mass Curse': 'Maled. di m.', 'Mass Invisibility': 'Invis. di m.',
-    'Wizard Eye': 'Occhio mago', 'Death Wind': 'V. di morte', 'Mass Charm': 'Ammal. di m.', 'Mass Kill': 'Morte di m.',
+    'Unlock Magic': 'Sblocco mag.', 'Dispel Field': 'Diss. campo', 'Fireball': 'Palla fuoco', 'Magic Lock': 'Blocco mag.',
+    'Mass Awaken': 'Risv. massa', 'Mass Sleep': 'Sonno massa', 'Peer': 'Sg. lontano', 'Repel Undead': 'Scacc. morti',
+    'Fire Field': 'Campo fuoco', 'Locate': 'Localizzaz.', 'Mass Dispel': 'Diss. massa', 'Poison Field': 'Campo velen.',
+    'Sleep Field': 'Campo sonno', 'Energy Field': 'Campo energ.', 'Insect Swarm': 'Sciame ins.',
+    'Seance': 'Seduta spir.', 'X-ray': 'V. a raggi X', 'Flame Wind': 'Vento fiamme', 'Mass Protect': 'Prot. massa',
+    'Poison Wind': 'Vento velen.', 'Chain Bolt': 'Cat. fulmini', 'Energy Wind': 'Vento energ.',
+    'Gate Travel': 'Viagg. port.', 'Mass Curse': 'Maled. massa', 'Mass Invisibility': 'Invis. massa',
+    'Wizard Eye': 'Occhio mago', 'Death Wind': 'Vento morte', 'Mass Charm': 'Ammal. massa', 'Mass Kill': 'Morte massa',
     'Summon': 'Evoc. demon.'
   };
 

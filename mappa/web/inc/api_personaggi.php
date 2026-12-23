@@ -20,7 +20,9 @@
  *               ma prima il recinto del castello di Lord British, come l'album (genera_album.py) e la pagina
  *   caricati    chi un caricamento ha portato in memoria senza riga di diario (memoria 'senza_riga'): {n, reale,
  *               gioco}, la data dell'ultima riga scritta prima (quando il diario ha visto il salvataggio)
- *   passi       i passi di missione compiuti nel gruppo: {quest, passo, reale}
+ *   passi       i passi di missione compiuti nel gruppo: {quest, passo, reale, escluso} (escluso 1: chiuso da un'altra
+ *               strada, non compiuto)
+ *   uccisi      (onda 3) i PNG uccisi in questa storia e non riportati in vita, dal registro; [] senza
  *   spunte      i passi spuntati a mano (appunti.sqlite, tipo 'passo') nel gruppo: {chiave, reale}
  *   schermate   le schermate del gruppo (tabella schermate della F5.3, la scrive il cronista): {id, reale, gioco, x, y,
  *               z, compagnia}, le 2000 piu' recenti; null se la cronaca non ha ancora la tabella
@@ -112,7 +114,7 @@ function pers_flag(mixed $prec): ?array
 }
 
 $risposta = ['partite' => [], 'partita' => 0, 'avatar' => null, 'conosciuti' => [], 'compagni' => [], 'meditati' => [],
-    'flag' => null, 'stato' => null, 'incontri' => [], 'caricati' => [], 'passi' => [], 'spunte' => [], 'schermate' => null];
+    'flag' => null, 'stato' => null, 'incontri' => [], 'caricati' => [], 'passi' => [], 'uccisi' => [], 'spunte' => [], 'schermate' => null];
 $ids = [];
 try {
     $cr = cronaca();
@@ -158,7 +160,8 @@ try {
 
     // il primo incontro di ogni PNG: il rif dell'evento e' il suo numero
     $in = segnaposti($ids);
-    $st = $cr->prepare("SELECT rif, reale, gioco, x, y, z FROM eventi WHERE partita IN ($in) AND tipo = 'incontro' AND rif IS NOT NULL ORDER BY id");
+    $st = $cr->prepare("SELECT rif, reale, gioco, x, y, z FROM eventi WHERE partita IN ($in) AND tipo = 'incontro' AND rif IS NOT NULL"
+        . senza_annullate($cr) . ' ORDER BY id');
     $st->execute($ids);
     $visti = [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $e) {
@@ -197,9 +200,27 @@ try {
         }
     }
 
-    $st = $cr->prepare("SELECT quest, passo, MIN(reale) AS reale FROM passi WHERE partita IN ($in) GROUP BY quest, passo");
+    $st = $cr->prepare("SELECT quest, passo, MIN(reale) AS reale, "
+        . (in_array('escluso', colonne($cr, 'passi'), true) ? 'MIN(escluso)' : '0') . " AS escluso FROM passi WHERE partita IN ($in) GROUP BY quest, passo");
     $st->execute($ids);
     $risposta['passi'] = $st->fetchAll(PDO::FETCH_ASSOC);
+
+    // onda 3 (campo.md 15): chi e' stato ucciso in questa storia (il cubo, png_uccisi, da chiunque) e non e' stato
+    // riportato in vita: la Mappa non lo disegna piu'
+    if (con_cubo($cr)) {
+        $st = $cr->prepare("SELECT metrica, k1, k2, SUM(n) AS n FROM conteggi WHERE partita IN ($in) AND ambito = 'partita' AND lettura = 'storia'"
+            . " AND metrica IN ('png_uccisi', 'resurrezioni') GROUP BY metrica, k1, k2");
+        $st->execute($ids);
+        $volte = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $uccisione = $r['metrica'] === 'png_uccisi';
+            $n = (string)$r[$uccisione ? 'k1' : 'k2'];
+            if (preg_match('/^[0-9]+$/D', $n)) {
+                $volte[$n] = ($volte[$n] ?? 0) + ($uccisione ? 1 : -1) * (int)$r['n'];
+            }
+        }
+        $risposta['uccisi'] = array_map('intval', array_keys(array_filter($volte, fn(int $v): bool => $v > 0)));
+    }
 
     // le schermate (F5.3): le colonne che servono a dire chi c'e' (dove e quando, e la compagnia)
     $campi = campi($cr, 'schermate', ['id', 'reale', 'gioco', 'x', 'y', 'z', 'compagnia'], ['id', 'partita', 'x', 'y', 'z', 'gioco']);

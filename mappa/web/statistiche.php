@@ -85,7 +85,7 @@ testata('statistiche');
         <li><a id="esporta-csv" href="api.php?azione=esporta&amp;formato=csv" download>I numeri in CSV</a>
           <span class="nota-grigia">statistiche e conteggi, con le intestazioni in italiano</span></li>
         <li><a id="esporta-json" href="api.php?azione=esporta&amp;formato=json" download>Tutto in JSON</a>
-          <span class="nota-grigia">anche sessioni, battaglie, primati, traguardi e passi delle missioni</span></li>
+          <span class="nota-grigia">anche sessioni, battaglie, record, traguardi e passi delle missioni</span></li>
         <li><a id="esporta-cronaca" href="cronaca_avatar.php">La Cronaca dell'Avatar</a>
           <span class="nota-grigia">una pagina da stampare</span></li>
       </ul>

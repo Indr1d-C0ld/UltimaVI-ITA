@@ -89,7 +89,7 @@
   var base = chiesta === null || isNaN(chiesta) ? {} : { partita: chiesta };
   api('statistiche', base).then(function (r) {
     var partita = r.partita, carriera = partita === 0, p = { partita: partita };
-    var metriche = 'uccisioni,incantesimi,danni_fatti,oro_speso,oro_ricevuto,dialoghi,letture,pasti,bevute,morti,cadute,resurrezioni';
+    var metriche = 'uccisioni,pacifici,incantesimi,danni_fatti,oro_speso,oro_ricevuto,dialoghi,letture,pasti,bevute,morti,cadute,resurrezioni';
     return Promise.all([r, api('conteggi', { partita: partita, metriche: metriche, lettura: 'storia' }).catch(function () { return { metriche: {} }; }),
       api('record', p).catch(function () { return {}; }), api('battaglie', { partita: partita, lettura: 'storia', limite: 2000 }).catch(function () { return { battaglie: [] }; }),
       carriera ? null : api('cronaca_sintesi', p).catch(function () { return null; }),
@@ -138,7 +138,7 @@
       esc(conta(st.giorni, 'giorno', 'giorni')) + ' in Britannia' +
       (typeof r.karma === 'number' ? ' · karma ' + r.karma + ', ' + esc(fascia(r.karma)) : '') + '</p></div></header>';
     // in breve
-    var uc = (c.uccisioni || []).filter(function (x) { return diCompagnia(x.k2); });
+    var uc = U6.senzaPacifici((c.uccisioni || []).filter(function (x) { return diCompagnia(x.k2); }), c.pacifici);
     var sommaN = function (rr, campo) { return (rr || []).reduce(function (a, x) { return a + (+x[campo || 'n'] || 0); }, 0); };
     var stimate = r.uccisioni_stimate || {}, conStime = typeof st.uccisioni_stimate === 'number' || Object.keys(stimate).length > 0;
     // i nemici abbattuti: dal cubo, piu' nella carriera quelli stimati
@@ -218,7 +218,7 @@
     // i primati della partita (o di sempre, nella carriera)
     var lista = carriera ? rec.sempre : rec.partita;
     if ((lista || []).length) {
-      html += sezione(carriera ? 'I primati di sempre' : 'I primati', tabella(['Primato', 'Valore', 'Quando'], lista.filter(function (x) { return TITOLI_RECORD[x.record]; }).map(function (x) {
+      html += sezione(carriera ? 'I record di sempre' : 'I record', tabella(['Record', 'Valore', 'Quando'], lista.filter(function (x) { return TITOLI_RECORD[x.record]; }).map(function (x) {
         var tr = TITOLI_RECORD[x.record];
         var v = tr[1] === 's' ? durata(x.valore) : tr[1] === 'min' ? minuti(x.valore) : !tr[2] ? tr[1] + ' ' + numero(x.valore) : conta(x.valore, tr[1], tr[2]);
         var d = x.dettaglio || {};

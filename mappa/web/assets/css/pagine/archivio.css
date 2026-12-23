@@ -5,8 +5,8 @@
    e misure in pixel di gioco (--px). Niente centrature del browser davanti ai caratteri del gioco: colonne larghe un
    numero intero di pixel di gioco, file flex allineate a sinistra. Guida: mappa/studio/COMPONENTI.md. */
 
-/* la pagina e' piu' larga delle altre: il monitor a 3x (960 px) e la scheda accanto */
-.sezione-archivio { --largo-pagina: 1440px; }
+/* la galleria nella colonna di tutte le pagine; il visore aperto la allarga: il monitor a 3x (960 px) e la scheda accanto */
+.sezione-archivio:has(#visore:not([hidden])) { --largo-pagina: 1440px; }
 
 .schede-archivio { margin: 0 0 calc(8 * var(--px)); }
 .pannello:focus-visible { outline-offset: calc(4 * var(--px)); }

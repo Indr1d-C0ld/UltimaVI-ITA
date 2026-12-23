@@ -69,6 +69,43 @@
     return (+m[2]) + ' ' + (MESI[+m[1] - 1] || ('mese ' + m[1])) + ' ' + (+m[3]) + t;
   }
 
+  // --- conti e barre (onda 3, sito.md proposta 4 e difetto 8) --------------------------------------------------------
+  // Un conto «n/soglia» si scrive in un modo solo su tutto il sito: misuraConto() da' la forma breve e quella per
+  // esteso (in ore per le condizioni a tempo, come i Traguardi), contoBarra() la barra con il conto accanto. Il conto ha
+  // una larghezza fissa, --cifre caratteri di 8 pixel di gioco (il carattere dei numeri e' monospazio): chi fa un elenco
+  // la mette sull'elenco (cifre(brevi): i caratteri del conto piu' lungo), cosi' le barre finiscono tutte allo stesso
+  // punto e il conto e' allineato a destra a pixel interi
+  var ORE_STAT = { secondi_totali: 3600, sessione_max: 3600, secondi_di_gioco: 3600, minuti_sotto: 60, minuti_notte: 60 };
+  function misuraConto(c, n, max) {
+    c = c || {};
+    var min = +c.min, u = c.tipo === 'stat' ? ORE_STAT[c.nome] || 0 :
+      c.tipo === 'carriera' && c.fatto === 'ore' ? (!(min > 0) ? 0 : max === min * 3600 ? 3600 : max === min * 60 ? 60 : 1) : 0;
+    if (!u) return [n + '/' + max, n + ' su ' + max];
+    var a = Math.floor(n / u), b = Math.round(max / u);
+    return [a + '/' + b + ' ore', a + (a === 1 ? ' ora' : ' ore') + ' su ' + b];
+  }
+  function contoBarra(n, max, etichetta, misura) {
+    var m = misura || misuraConto(null, n, max), pc = max ? Math.min(100, 100 * n / max) : 0;
+    return '<span class="riga-barra"><span class="barra-conto" role="progressbar" aria-valuemin="0" aria-valuemax="' + max +
+      '" aria-valuenow="' + n + '" aria-valuetext="' + esc(m[1]) + '" aria-label="' + esc(etichetta) + '"><span style="--parte:' +
+      (Math.round(pc * 100) / 100) + '"></span></span><span class="numero conto-riga" aria-hidden="true">' + esc(m[0]) + '</span></span>';
+  }
+  // Onda 3 (campo.md 12): i nemici abbattuti sono le uccisioni della compagnia meno quelle di chi non era un nemico (la
+  // metrica 'pacifici' del cubo, stesse chiavi: specie e chi). Un cronista di prima non la scrive, e non si toglie niente
+  function senzaPacifici(uccisioni, pacifici) {
+    var via = {};
+    (pacifici || []).forEach(function (x) { var k = x.k1 + '|' + x.k2; via[k] = (via[k] || 0) + (+x.n || 0); });
+    return (uccisioni || []).map(function (x) {
+      var k = x.k1 + '|' + x.k2, meno = Math.min(+x.n || 0, via[k] || 0), y = {};
+      if (!meno) return x;
+      via[k] -= meno;
+      Object.keys(x).forEach(function (c) { y[c] = x[c]; });
+      y.n = x.n - meno;
+      return y;
+    }).filter(function (x) { return x.n > 0; });
+  }
+  function cifre(brevi) { return (brevi || []).reduce(function (x, b) { return Math.max(x, String(b).length); }, 1); }
+
   function tagDaTesto(s) {
     var visti = {};
     return String(s || '').split(',').map(function (t) { return t.trim().toLowerCase().replace(/^#/, ''); })
@@ -706,7 +743,8 @@
     if (ok) {
       (r.conosciuti || []).concat(r.compagni || [], r.meditati || []).forEach(function (n) { noti[n] = true; });
       (Array.isArray(r.flag) ? r.flag : []).forEach(function (x, n) { if (x & 1) noti[n] = true; });
-      (r.passi || []).forEach(function (p) { fatti[p.quest + '/' + p.passo] = true; quest[p.quest] = true; });
+      // un passo escluso (chiuso da un'altra strada) non e' compiuto e non apre la sua missione
+      (r.passi || []).forEach(function (p) { if (+p.escluso) return; fatti[p.quest + '/' + p.passo] = true; quest[p.quest] = true; });
       (r.spunte || []).forEach(function (s) { fatti[s.chiave] = true; quest[String(s.chiave).split('/')[0]] = true; });
     }
     var partita = ok ? (r.partite || []).filter(function (x) { return x.id === r.partita; })[0] : null;
@@ -1123,9 +1161,12 @@
   // 1280 la riga di data restava orfana con 600 px vuoti). Nella testata compatta (la Mappa) le etichette ci sono quando
   // entrano (classe con-etichette, che alza la barra: base.css). Quando le classi cambiano, l'evento u6:testata dice
   // alle pagine che l'altezza della testata puo' essere cambiata (la Mappa ridimensiona la carta).
+  // Onda 3 (sito.md proposta 1): sopra i pulsanti ci sono i nomi delle famiglie e la sezione aperta ha sempre il suo
+  // nome, quindi le etichette delle altre si tolgono prima del cielo: l'ordine e' l'etichetta delle Preferenze, le
+  // etichette delle sezioni, il cielo, gli stacchi, la data. Sul telefono i nomi della barra in basso (nomiTelefono).
   function adattaTestata() {
     var r = document.documentElement, prima = r.className, barra = document.querySelector('.barra-comandi'), fascia = document.querySelector('.fascia');
-    var passi = ['senza-cielo', 'barra-stretta', 'senza-etichetta-preferenze', 'senza-etichette', 'senza-data'];
+    var passi = ['senza-etichetta-preferenze', 'senza-etichette', 'senza-cielo', 'barra-stretta', 'senza-data'];
     var trabocca = function () { return barra.scrollWidth > barra.clientWidth + 1; };
     passi.concat('senza-motto', 'con-etichette').forEach(function (c) { r.classList.remove(c); });
     if (fascia && fascia.scrollWidth > fascia.clientWidth + 1) r.classList.add('senza-motto');
@@ -1137,7 +1178,7 @@
       } else {
         if (telefono) passi = ['senza-cielo', 'senza-data'];
         for (var i = 0; i < passi.length && trabocca(); i++) r.classList.add(passi[i]);
-        // quel che si e' tolto per primo torna, se adesso c'e' posto
+        // quel che si e' tolto per primo torna, se adesso c'e' posto (stretti gli stacchi, il cielo puo' rientrare)
         ['senza-cielo', 'barra-stretta'].forEach(function (c) {
           if (!r.classList.contains(c) || r.classList.contains('senza-data')) return;
           r.classList.remove(c);
@@ -1145,7 +1186,83 @@
         });
       }
     }
+    nomiTelefono();
     if (r.className !== prima) document.dispatchEvent(new CustomEvent('u6:testata'));
+  }
+
+  // I nomi sotto i pulsanti della barra del telefono, a pixel interi: ciascuno centrato sotto il suo pulsante e, se due si
+  // toccano, allargati il minimo che serve (i nomi che si toccherebbero diventano un gruppo, messo dove i suoi nomi
+  // starebbero in media, dentro la barra), con almeno quattro pixel di gioco fra l'uno e l'altro. Se in una riga non
+  // entrano (390 px con la scala 2x: «Personaggi» e' largo 68 pixel di gioco), su due righe sfalsate (classe
+  // nomi-sfalsati, la barra si alza di una riga); se nemmeno cosi', resta il nome della sezione aperta (nomi-stretti)
+  function disponi(v, largo, stacco) {
+    var gruppi = [];
+    v.forEach(function (x) {
+      gruppi.push({ voci: [x] });
+      for (;;) {
+        var g = gruppi[gruppi.length - 1], p = gruppi[gruppi.length - 2], off = 0, somma = 0;
+        g.voci.forEach(function (y) { somma += y.x - off; off += y.w + stacco; });
+        g.largo = off - stacco;
+        g.pos = Math.max(0, Math.min(largo - g.largo, somma / g.voci.length));
+        if (p && p.pos + p.largo + stacco > g.pos) { p.voci = p.voci.concat(g.voci); gruppi.pop(); continue; }
+        break;
+      }
+    });
+    if (gruppi.some(function (g) { return g.largo > largo; })) return false;
+    gruppi.forEach(function (g) { var off = 0; g.voci.forEach(function (y) { y.pos = g.pos + off; off += y.w + stacco; }); });
+    return true;
+  }
+  function nomiTelefono() {
+    var r = document.documentElement, barra = document.querySelector('.barra-telefono > .gruppo');
+    var voci = barra ? barra.querySelectorAll('.comando') : [];
+    r.classList.remove('nomi-stretti', 'nomi-sfalsati');
+    if (!voci.length || !window.matchMedia(TELEFONO).matches) return;
+    var px = pixel(), d = densita(), stacco = 4 * px, br = barra.getBoundingClientRect(), v = [];
+    voci.forEach(function (c) {
+      var e = c.querySelector('.etichetta'), p = c.querySelector('.pulsante');
+      if (!e || !p) return;
+      e.style.marginLeft = '0px';
+      var pr = p.getBoundingClientRect(), w = e.getBoundingClientRect().width;
+      v.push({ e: e, c: c, w: w, x: pr.left - br.left + 10 * px - w / 2 });
+    });
+    var largo = br.width;
+    if (!disponi(v, largo, stacco)) {
+      var pari = v.filter(function (x, i) { return i % 2 === 0; }), dispari = v.filter(function (x, i) { return i % 2 === 1; });
+      if (disponi(pari, largo, stacco) && disponi(dispari, largo, stacco)) r.classList.add('nomi-sfalsati');
+      else { r.classList.add('nomi-stretti'); v.forEach(function (x) { x.pos = x.x; }); }
+    }
+    v.forEach(function (x) {
+      var dentro = x.pos - (x.c.getBoundingClientRect().left - br.left);
+      x.e.style.marginLeft = Math.round(dentro * d) / d + 'px';
+    });
+  }
+
+  // La riga di stato della testata (onda 3, sito.md proposta 1): col puntatore o il fuoco su un pulsante delle sezioni
+  // dice il suo nome e che cosa contiene (data-stato di inc/comune.php), con un fatto vivo dove c'e' (i traguardi
+  // sbloccati, da api.php?azione=vivo); intanto i nomi delle famiglie si nascondono. aria-hidden: per i lettori di
+  // schermo il nome c'e' gia' nel collegamento
+  var fattiVivi = {};
+  document.addEventListener('u6:vivo', function (e) {
+    var c = e.detail && e.detail.cronaca;
+    if (c && typeof c.traguardi === 'number') fattiVivi.traguardi = c.traguardi === 1 ? '1 sbloccato' : c.traguardi + ' sbloccati';
+  });
+  function avviaStato() {
+    var riga = el('riga-stato'), barra = document.querySelector('.barra-comandi');
+    if (!riga || !barra) return;
+    var sopra = null, fuoco = null;
+    var scrivi = function () {
+      var c = sopra || fuoco;
+      if (!c) { riga.textContent = ''; barra.classList.remove('con-stato'); return; }
+      var nome = (c.querySelector('.etichetta') || {}).textContent || c.title || '';
+      var stato = c.getAttribute('data-stato') || '', vivo = fattiVivi[c.getAttribute('data-sezione')];
+      riga.textContent = nome + (stato ? ' · ' + stato : '') + (vivo ? ' · ' + vivo : '');
+      barra.classList.add('con-stato');
+    };
+    var comando = function (t) { var c = t && t.closest ? t.closest('.sezioni .comando, .comando-preferenze') : null; return c && barra.contains(c) ? c : null; };
+    barra.addEventListener('mouseover', function (e) { sopra = comando(e.target); scrivi(); });
+    barra.addEventListener('mouseleave', function () { sopra = null; scrivi(); });
+    barra.addEventListener('focusin', function (e) { fuoco = comando(e.target); scrivi(); });
+    barra.addEventListener('focusout', function () { fuoco = null; scrivi(); });
   }
 
   // Onda 1, D9: il cartiglio «Il primo viaggio», per il sito senza partita (Mappa e Diario): che cosa fara' il sito, come
@@ -1159,6 +1276,73 @@
       '<p>Intanto si possono già aprire il <a href="manuale.php">Manuale</a> (il Compendio e i comandi), gli ' +
       '<a href="incantesimi.php">Incantesimi</a> con i loro reagenti e i <a href="personaggi.php">Personaggi</a>, ' +
       'ancora in sagoma finché non li incontrerete. Sulla Mappa ci sono già luoghi e botteghe.</p>';
+  }
+
+  // Onda 3 (sito.md difetto 6 e proposta 8): nelle pagine lunghe (oltre tre schermate) il pulsante «Vai a…» in basso a
+  // destra apre l'indice dei titoli che si vedono (h2, i capitoli del Diario, le citta' dei Personaggi, i giorni
+  // dell'Archivio) con «Torna su» in cima. L'indice si fa all'apertura: la pagina puo' essere cambiata
+  var TITOLI_INDICE = '.pagina h2, .pagina .titolo-gruppo, .pagina .titolo-capitolo, .pagina .giorno > h3';
+  function avviaIndice() {
+    var p = document.querySelector('.pagina');
+    if (!p || document.documentElement.classList.contains('testata-compatta')) return;
+    var b = document.createElement('button'), m = document.createElement('div'), titoli = [];
+    b.type = 'button'; b.className = 'vai-a'; b.textContent = 'Vai a…'; b.hidden = true;
+    b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
+    m.className = 'menu-tendina'; m.id = 'indice-pagina'; m.hidden = true; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Indice della pagina');
+    document.body.appendChild(b);
+    document.body.appendChild(m);
+    // sugli schermi stretti coprirebbe il testo: compare dopo mezza schermata di scorrimento
+    var misura = function () {
+      var alto = window.innerHeight || 600, sceso = Math.max(p.scrollTop, window.scrollY || 0);
+      var no = Math.max(p.scrollHeight, document.documentElement.scrollHeight) < 3 * alto || (window.innerWidth < 1400 && sceso < alto / 2);
+      if (no !== b.hidden) { b.hidden = no; if (no) chiudi(false); }
+    };
+    var chiudi = function (rimetti) {
+      if (m.hidden) return;
+      m.hidden = true; b.setAttribute('aria-expanded', 'false');
+      if (rimetti) b.focus();
+    };
+    var apri = function () {
+      titoli = Array.prototype.filter.call(document.querySelectorAll(TITOLI_INDICE), function (h) {
+        return h.getClientRects().length && !h.classList.contains('nascosto') && h.textContent.trim();
+      });
+      m.innerHTML = '<button type="button" role="menuitem" data-i="-1">Torna su</button>' + titoli.map(function (h, i) {
+        return '<button type="button" role="menuitem" data-i="' + i + '"' + (h.tagName === 'H2' ? '' : ' class="sotto"') + '>' + esc(h.textContent.trim().replace(/\s+/g, ' ')) + '</button>';
+      }).join('');
+      m.hidden = false; b.setAttribute('aria-expanded', 'true');
+      var r = b.getBoundingClientRect(), q = m.getBoundingClientRect(), d = densita();
+      m.style.left = Math.round(Math.max(4, r.right - q.width) * d) / d + 'px';
+      m.style.top = Math.round(Math.max(4, r.top - q.height - 4) * d) / d + 'px';
+      m.querySelector('button').focus();
+    };
+    b.addEventListener('click', function () { if (m.hidden) apri(); else chiudi(true); });
+    m.addEventListener('click', function (e) {
+      var v = e.target.closest('button'), i = v ? +v.dataset.i : null, h = titoli[i];
+      if (!v) return;
+      chiudi(false);
+      if (i < 0) { p.scrollTo ? p.scrollTo(0, 0) : (p.scrollTop = 0); window.scrollTo(0, 0); h = p.querySelector('h1'); }
+      if (!h) return;
+      if (i >= 0) h.scrollIntoView({ block: 'start' });
+      if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+      h.focus({ preventScroll: true });
+    });
+    m.addEventListener('keydown', function (e) {
+      var v = Array.prototype.slice.call(m.querySelectorAll('button')), i = v.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); chiudi(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); v[(i + (e.key === 'ArrowDown' ? 1 : v.length - 1)) % v.length].focus(); }
+      else if (e.key === 'Tab') chiudi(false);
+    });
+    document.addEventListener('click', function (e) { if (!m.hidden && !m.contains(e.target) && e.target !== b) chiudi(false); });
+    var dentro = p.querySelector('.pagina-interna') || p;
+    if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(misura); }).observe(dentro);
+    window.addEventListener('resize', misura);
+    p.addEventListener('scroll', misura, { passive: true });
+    window.addEventListener('scroll', misura, { passive: true });
+    misura();
+    // il piede (inc/comune.php lo scrive in fondo al documento) va in fondo alla pagina che scorre; dove a scorrere e' un
+    // riquadro interno (il Manuale, il Quaderno, la Biblioteca) toglierebbe posto: li' la versione resta nelle Preferenze
+    var piede = el('piede-sito'), interna = p.querySelector('.pagina-interna');
+    if (piede && interna) { p.appendChild(piede); piede.hidden = false; }
   }
 
   function avviaAltro() {
@@ -1279,6 +1463,8 @@
     avviaSalto();
     avviaAltro();
     avviaPreferenze();
+    avviaStato();
+    avviaIndice();
     adattaTestata();
     var attesa = 0;
     window.addEventListener('resize', function () {
@@ -1317,5 +1503,7 @@
     // F5.2: livello di spoiler, immagini con la versione
     spoiler: spoiler, impostaSpoiler: impostaSpoiler, spoilerPronto: spoilerPronto, immagine: immagine,
     // F6.0: le agende col giorno della settimana (D40); F6.6: le botteghe (D35-D39)
-    Agenda: Agenda, Botteghe: Botteghe };
+    Agenda: Agenda, Botteghe: Botteghe,
+    // onda 3: conti e barre in un solo modo
+    misuraConto: misuraConto, contoBarra: contoBarra, cifre: cifre, senzaPacifici: senzaPacifici };
 }());

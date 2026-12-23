@@ -10,7 +10,8 @@ privato/cronaca.sqlite:
     e dei traguardi generali definiti qui;
   - le statistiche della partita (memoria) e, con telemetria.py, sessioni, serie, calore,
     record e tracce.
-Tutto e' monotono: un passo o un traguardo, una volta registrato, resta.
+Un passo o un traguardo, una volta registrato, resta, salvo che un caricamento annulli il tratto di gioco in cui e'
+successo (onda 3: «I rami nella cronaca», sotto).
 
 Quale partita. Ogni partita e' di un Avatar (l'attore 1 della compagnia) e ha un'impronta: nome,
 motori e ritratti visti, attributi e data di gioco del primo stato, origine (colonna 'impronta'
@@ -43,7 +44,7 @@ mondo, non riaprono niente, e la riga dei rami della partita nuova va dove e' an
 ScummVM di prima) la sa solo dal registro, se e' scritto dopo il 'caricamento' con "nuova":1
 (registro.nuove_per(), lega()). Cosi' una campagna rifatta da capo non finisce dentro quella di
 prima, che altrimenti la radice della partita nuova abbandonerebbe tutta.
-Ogni sessione si apre con una riga 'sessione': «Riprendi il viaggio (motore).», o «Comincia il viaggio (motore).» se il
+Ogni sessione si apre con una riga 'sessione': «Riprendete il viaggio (motore).», o «Cominciate il viaggio (motore).» se il
 suo primo stato e' l'avvio di una partita nuova del motore (inizio_del_viaggio(): "nuova":1 nello stato, nei primi
 SOGLIA_VUOTA minuti dall'AVVIO, e non nello stesso mondo dell'ultimo stato della partita, cioe' la sessione e il ramo:
 una sessione riaperta sulla stessa partita nuova si riprende).
@@ -183,7 +184,7 @@ quasi fatti; nelle missioni aperte i giorni da cui sono ferme e le parole mai ch
 Reazioni (F6.2; PROGETTO_F6.md §3.3, D13 e D19 a). Il mondo si accorge di te: un personaggio che dice una reazione accende
 il suo bit «già detto», e confronta() la riconosce dai flag dello stato, con l'elenco di
 web/dati/reazioni.json (leggi_reazioni(); il file puo' mancare). La riga di diario e' di tipo 'reazione', con rif l'id
-(«R02») e il testo del file, al «tu»; la memoria 'reazioni' ricorda quelle sentite, cosi' un bit del karma che il dialogo
+(«R02») e il testo del file, al «voi»; la memoria 'reazioni' ricorda quelle sentite, cosi' un bit del karma che il dialogo
 spegne e riaccende non scrive una seconda riga, e di due reazioni sullo stesso bit (R09 e R10 di Anya, distinte dal bit 5
 di Ariana: 'solo_se') vale la prima. Dopo un caricamento entrano in memoria senza riga (annota_senza_riga()), come gli
 abitanti; unisci e dividi le portano come gli incontri. I traguardi delle reazioni sono nel catalogo, di tipo 'flag'.
@@ -201,6 +202,21 @@ numero della strofa ('canto'); il cronista, vedendolo, o al bivacco (il contator
 comodita' del canto, quando il gioco dice soltanto «fa musica»), scrive la strofa nella Cronaca: riga 'canto', «Al bivacco Iolo canta:
 «...»», rif il numero del cantore (CantoBivacco.al_bivacco()).
 
+I rami nella cronaca (onda 3, 23/12/2026; campo.md 4). Caricato un salvataggio piu' vecchio, cio' che era venuto dopo non e'
+piu' accaduto. confronta() lo racconta con una riga 'ramo' («Tornate al salvataggio delle 9:04 del 4 luglio 161.», rif
+'gm:MINUTI'); quando il registro rifa' l'albero dei rami, rivedi_annullate() segna con annullata = 1 le righe del diario del
+tratto abbandonato, sposta in passi_annullati e traguardi_annullati i passi e i traguardi che nel mondo di adesso non sono
+piu' veri, e scorda i «ricordi» nati solo li' (luoghi, incontri, oggetti, reazioni, posseduti, punti...: memoria 'nascite',
+ricordi()), cosi' la seconda volta si racconta come la prima. Se il tratto torna nella storia (si ricarica un suo
+salvataggio) torna tutto. Per saperlo, righe, passi, traguardi e nascite tengono il 'mondo' dello stato ('sessione:ramo',
+mondo_di()). Restano i contatori di 'stat' (tutto il vissuto), i traguardi sui contatori del diario, e tutto cio' che
+precede il finale di una partita compiuta. Senza registro non si annulla niente. Un'esclusione ('escluso_se') vale solo per
+una missione cominciata (cominciata()). La memoria 'finale_stato' (fotografia_del_finale()) e' lo stato del finale, per
+l'epilogo del sito. Le condizioni 'chiesto' e 'detto' guardano le conversazioni (conversato()).
+
+La voce (onda 3): a chi gioca il cronista da' del «voi». Le righe di prima, al «tu», si riconoscono ancora; --rivoce le
+riscrive (rivoce()).
+
 Gli appunti del sito si leggono senza fidarsi di nulla: appunti.sqlite e il suo schema sono di Apache (vedi MAX_APPUNTI
 e leggi_appunti()): mai aperti come database sul disco, ma copiati sotto il lucchetto condiviso di SQLite e aperti in
 memoria, in sola lettura, con lo schema controllato (niente viste ne' trigger, tabelle vere con le colonne note), un
@@ -215,9 +231,11 @@ gioca.sh sparisce si ferma da se' quando il gioco lascia il lucchetto della sua 
 l'ultimo stato scritto. Mentre gira tiene il battito in privato/cronista.stato (Battito) e scrive cio' che dice anche
 in privato/cronista.log (RegistroCronista): il formato e' in LEGGIMI.md.
 
-uso: cronista.py [--sito CARTELLA_WEB] [--una-volta | --richieste | --ricalcola-statistiche] [--gioco DIR] [--da-gioca]
+uso: cronista.py [--sito CARTELLA_WEB] [--una-volta | --richieste | --ricalcola-statistiche | --rivoce] [--gioco DIR]
+                 [--da-gioca]
 """
 import argparse
+import difflib
 import fcntl
 import json
 import math
@@ -293,6 +311,40 @@ def flag_di(s):
         return []
 
 
+def testo_del_passo(q, pa, testo):
+    """Quale testo del catalogo racconta una riga 'quest' del passo pa: 'testo' (compiuto) o 'escluso_testo' (la strada
+    diversa). La riga puo' essere di un catalogo di prima (al «tu», prima dell'onda 3): se nessuno dei due e' quello
+    scritto, vale il piu' somigliante."""
+    escluso, compiuto = pa.get('escluso_testo'), pa.get('testo')
+    if not isinstance(escluso, str) or not escluso:
+        return 'testo'
+    coda = testo.replace(GIA, '')
+    titolo = '%s: ' % q.get('titolo')
+    coda = coda[len(titolo):] if coda.startswith(titolo) else coda.split(': ', 1)[-1]
+    if coda == compiuto:
+        return 'testo'
+    if coda == escluso:
+        return 'escluso_testo'
+
+    def somiglia(x):
+        return difflib.SequenceMatcher(None, coda, x, autojunk=False).ratio()
+    return 'escluso_testo' if somiglia(escluso) > somiglia(compiuto or '') else 'testo'
+
+
+def fotografia_del_finale(s):
+    """La memoria 'finale_stato': i flag di dialogo (esadecimale, come in vivo.json), i membri della compagnia, il karma, la
+    data e l'ora di gioco e l'istante reale dello stato in cui il Codex torna nel Vortice."""
+    return {'flag': bytes(flag_di(s)).hex(), 'membri': [m['n'] for m in s.get('compagnia') or [] if 'n' in m],
+            'karma': intero(s.get('karma')), 'data': s.get('data'), 'ora': s.get('ora'), 'reale': adesso()}
+
+
+def mondo_di(s):
+    """Il mondo del motore di uno stato come lo tengono righe, passi e traguardi ('sessione:ramo', registro.mondo()), o
+    None se lo stato non lo dice (una ScummVM di prima): onda 3, per sapere quali righe un caricamento annulla."""
+    m = registro.mondo(s) if s else None
+    return '%s:%d' % m if m else None
+
+
 def bit_acceso(flag, n, b):
     return 0 <= n < len(flag) and bool(flag[n] & (1 << b))
 
@@ -316,6 +368,10 @@ PORTALI_ROSSI = [(0x383, 0x1f3, 0), (0x3a7, 0x106, 0), (0x1b3, 0x18b, 0), (0x1f7
 # lascia uscendo dalla sua zona: le citta' sono molto piu' larghe del disco (il castello di Britain
 # sta a 71 caselle dal centro), e due citta' distano almeno 126 caselle
 ZONA_CITTA, ZONA_LUOGO = 80, 20
+# i luoghi in cui si arriva solo scendendoci (onda 3, campo.md 6): il punto di luoghi.json e' in cima alla scala, dentro
+# un'altra citta', e passarci accanto non e' arrivarci. Le Fogne: la scala a pioli del torrione del castello di Lord British,
+# a sette passi dal bancone delle pozioni. {'en' di luoghi.json: id dell'ingresso (ingressi.json)}
+LUOGHI_DI_SOTTO = {'Sewers': 'fogne'}
 FINE_SESSIONE = 120       # secondi senza stato nuovo: la sessione e' finita
 # ... ma se il gioco e' ancora aperto (tiene il lucchetto della sua cartella: Cronista.gioco_aperto()) il motore puo' tacere
 # a lungo senza che si smetta di giocare: il menu di ScummVM (Ctrl+F5), i dialoghi avviati dagli script, certi effetti
@@ -330,14 +386,37 @@ SALTO_PORTALE = 3.0       # secondi reali al piu' fra due stati per riconoscere 
 TOLLERANZA = 2            # abitanti conosciuti di scarto fra uno stato e la sua partita
 RITRATTI = 12             # ritratti dell'Avatar: 'ritratto' e' l'indice 0-11 (assets/u6/ritratti/avatar-N.png)
 AZIONI = ('nuova', 'unisci', 'dividi')
-# le righe 'sessione' che aprono una sessione (apri_sessione()): «Riprendi il viaggio (motore).», e «Comincia il viaggio
-# (motore).» se il primo stato della sessione e' l'avvio di una partita nuova del motore (inizio_del_viaggio()). Chi
-# conta o accoppia le sessioni dal diario (dividi(), migra()) le riconosce tutte e due dall'inizio (APRE_SESSIONE)
-T_RIPRENDI, T_COMINCIA = 'Riprendi il viaggio (%s).', 'Comincia il viaggio (%s).'
-APRE_SESSIONE = ('Riprendi', 'Comincia il viaggio')
-# righe del diario da cui dividi() ricostruisce i contatori
-T_CADE, T_RISORGE = "L'Avatar cade.", 'Lord British ti riporta in vita.'
-T_ROSSO, T_LUNARE = 'Un portale rosso ti porta lontano.', 'Attraversi un portale lunare.'
+# La voce (onda 3, contenuti.md 4 e 5): a chi gioca il cronista da' del «voi», come il gioco e il resto del sito. Le righe
+# scritte prima sono al «tu» e restano nel database finche' non si lancia --rivoce (Cronista.rivoce()): chi riconosce una
+# riga dal suo testo accetta le due forme, la nuova per prima. Le righe 'sessione' che aprono una sessione
+# (apri_sessione()): «Riprendete il viaggio (motore).», e «Cominciate il viaggio (motore).» se il primo stato della
+# sessione e' l'avvio di una partita nuova del motore (inizio_del_viaggio()). Chi conta o accoppia le sessioni dal diario
+# (dividi(), migra(), telemetria.migra()) le riconosce dall'inizio (APRE_SESSIONE, CHIUDE_SESSIONE)
+T_RIPRENDI, T_COMINCIA = 'Riprendete il viaggio (%s).', 'Cominciate il viaggio (%s).'
+T_CHIUDE = 'Chiudete il gioco dopo %s.'
+APRE_SESSIONE, CHIUDE_SESSIONE = telemetria.APRE_SESSIONE, telemetria.CHIUDE_SESSIONE
+# righe del diario da cui dividi() ricostruisce i contatori: quella che si scrive, e tutte quelle che si riconoscono
+T_CADE, T_RISORGE = "L'Avatar cade.", 'Lord British vi riporta in vita.'
+T_ROSSO, T_LUNARE = 'Un portale rosso vi porta lontano.', 'Attraversate un portale lunare.'
+RISORGE = (T_RISORGE, 'Lord British ti riporta in vita.')
+ROSSO, LUNARE = (T_ROSSO, 'Un portale rosso ti porta lontano.'), (T_LUNARE, 'Attraversi un portale lunare.')
+PRIMA_VOLTA = aggregati.PRIMA_VOLTA           # «Arrivate per la prima volta», «Arrivi per la prima volta»
+KARMA_SALE = ('Il vostro karma sale', 'Il tuo karma sale')
+SCENDE, SALE = ('Scendete ', 'Scendi '), ('Salite ', 'Sali ')
+# --rivoce: per tipo di riga, l'inizio di prima e quello di adesso (il resto della riga non cambia)
+VOCE_DI_PRIMA = {
+    'sessione': (('Riprendi il viaggio', 'Riprendete il viaggio'), ('Comincia il viaggio', 'Cominciate il viaggio'),
+                 ('Chiudi il gioco', 'Chiudete il gioco')),
+    'morte': ((RISORGE[1], T_RISORGE),),
+    'viaggio': ((ROSSO[1], T_ROSSO), (LUNARE[1], T_LUNARE)),
+    'livello': (('Scendi ', 'Scendete '), ('Risali ', 'Risalite ')),
+    'luogo': (('Arrivi ', 'Arrivate '),),
+    'karma': (('Il tuo karma ', 'Il vostro karma '),),
+    'incontro': (('Conosci ', 'Conoscete '),),
+    'gargoyle': (('Ora comprendi ', 'Ora comprendete '),),
+    'veicolo': (('Sali ', 'Salite '), ('Torni a terra', 'Tornate a terra')),
+    'oggetto': (('Ottieni: ', 'Ottenete: '),),
+}
 T_CADUTO = ' cade in battaglia.'
 # contatori della memoria ('stat'). Unendo due partite quelli di STAT_SOMMA si sommano, quelli di
 # STAT_DERIVATE si ricalcolano e tutti gli altri (compagni_max, livello_max, karma_max, giorni,
@@ -375,6 +454,10 @@ CONTATORI_MOTORE = tuple('passi_' + m for m in MEZZI) + ('hic', 'secondi_combatt
 CONTATORI = (STAT_SOMMA - {'caricamenti'} - set(CONTATORI_MOTORE)) | {'karma_calo_max', 'sessione_max'}
 MAX_AIUTI = 50               # istanti ricordati in cui una partita ha mostrato un trucco vero (impronta 'aiuti_reale')
 GIA = ' (già compiuto prima del diario)'      # api.php riconosce il testo: non va cambiato
+# onda 3 (campo.md 4, proposta d5): le righe che un caricamento non annulla mai (rivedi_annullate()): quelle del
+# giocare (sessioni, resoconti, record, schermate, la nascita della partita) e la riga 'ramo' che racconta il caricamento
+NON_ANNULLABILI = ('sessione', 'resoconto', 'record', 'schermata', 'partita', 'ramo', 'finale')
+VICINO_REALE = 2          # secondi: la riga di un passo o di un traguardo e' scritta con lui; e fra uno stato e la sua riga
 # Traguardi nuovi (web/dati/traguardi_nuovi.json): si valutano i gruppi 1-5 non sospesi (dalla F5.6 anche il 4, 'cavalca',
 # e il 5, 'conteggio' sul cubo degli aggregati); quelli con 'carriera' valgono su tutte le partite e si registrano con
 # partita = 0
@@ -417,11 +500,11 @@ SQLITE_CONDIVISO, SQLITE_CONDIVISO_LUNGO = SQLITE_PENDING + 2, 510
 # le condizioni che dentro un 'tutte' si possono contare per la barra di avanzamento ('2 su 3'): quelle che si
 # accumulano; le altre (luogo, compagnia, veicolo, karma, 'non'...) valgono per un momento e la barra ballerebbe
 CUMULABILI = {'flag', 'oggetto', 'oggetti', 'quantita', 'collezione', 'posseduti', 'profondita', 'stat',
-              'livello_personaggio', 'traguardo', 'punti', 'traversata', 'conteggio'}
+              'livello_personaggio', 'traguardo', 'punti', 'traversata', 'conteggio', 'chiesto', 'detto'}
 # con del tempo di gioco che il diario non ha visto (memoria 'tempo_non_visto', vedi l'intestazione) le condizioni sulla
 # storia vista dal diario sono solo un limite inferiore (incerta()): i tipi qui sotto e le statistiche di 'stat' tranne
 # quelle che si leggono dallo stato (i giorni dalla data, il finale, gli abitanti conosciuti dai flag di dialogo)
-STORIA = {'traguardo', 'traguardi', 'posseduti', 'punti', 'profondita', 'traversata', 'conteggio'}
+STORIA = {'traguardo', 'traguardi', 'posseduti', 'punti', 'profondita', 'traversata', 'conteggio', 'chiesto', 'detto'}
 STAT_DELLO_STATO = {'giorni', 'finale', 'png_conosciuti'}
 MAX_NON_VISTO = 20        # tratti di tempo non visto che la memoria ricorda (ne basta uno a cambiare le cose)
 # Il diario in gioco (F5.7, proposta 28 di PROGETTO_F5.md; il formato, per il motore, in studio/TELEMETRIA.md §9): un
@@ -462,11 +545,18 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS partite (id INTEGER PRIMARY KEY AUTOINCREMENT, avatar TEXT NOT NULL,
     motore TEXT, inizio TEXT NOT NULL, ultimo TEXT NOT NULL, impronta TEXT, unita_in INTEGER);
 CREATE TABLE IF NOT EXISTS eventi (id INTEGER PRIMARY KEY AUTOINCREMENT, partita INTEGER NOT NULL,
-    reale TEXT NOT NULL, gioco TEXT, tipo TEXT NOT NULL, testo TEXT NOT NULL, x INTEGER, y INTEGER, z INTEGER, rif TEXT);
+    reale TEXT NOT NULL, gioco TEXT, tipo TEXT NOT NULL, testo TEXT NOT NULL, x INTEGER, y INTEGER, z INTEGER, rif TEXT,
+    mondo TEXT, annullata INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS traguardi (partita INTEGER NOT NULL, traguardo TEXT NOT NULL, reale TEXT NOT NULL,
-    gioco TEXT, PRIMARY KEY (partita, traguardo));
+    gioco TEXT, mondo TEXT, PRIMARY KEY (partita, traguardo));
 CREATE TABLE IF NOT EXISTS passi (partita INTEGER NOT NULL, quest TEXT NOT NULL, passo TEXT NOT NULL,
-    reale TEXT NOT NULL, gioco TEXT, escluso INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (partita, quest, passo));
+    reale TEXT NOT NULL, gioco TEXT, escluso INTEGER NOT NULL DEFAULT 0, mondo TEXT, PRIMARY KEY (partita, quest, passo));
+CREATE TABLE IF NOT EXISTS passi_annullati (partita INTEGER NOT NULL, quest TEXT NOT NULL, passo TEXT NOT NULL,
+    reale TEXT NOT NULL, gioco TEXT, escluso INTEGER NOT NULL DEFAULT 0, mondo TEXT, annullato_reale TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS passi_annullati_partita ON passi_annullati (partita, quest, passo);
+CREATE TABLE IF NOT EXISTS traguardi_annullati (partita INTEGER NOT NULL, traguardo TEXT NOT NULL, reale TEXT NOT NULL,
+    gioco TEXT, aiuti INTEGER NOT NULL DEFAULT 0, mondo TEXT, annullato_reale TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS traguardi_annullati_partita ON traguardi_annullati (partita, traguardo);
 CREATE TABLE IF NOT EXISTS memoria (partita INTEGER NOT NULL, chiave TEXT NOT NULL, valore TEXT NOT NULL,
     PRIMARY KEY (partita, chiave));
 CREATE TABLE IF NOT EXISTS richieste_eseguite (id INTEGER PRIMARY KEY, eseguita TEXT NOT NULL, esito TEXT NOT NULL,
@@ -792,6 +882,92 @@ def unione(a, b):
     return tutti
 
 
+# onda 3: i ricordi, cio' che la partita ha fatto o visto almeno una volta (la memoria che dice «per la prima volta»), uno
+# per uno: ('luoghi', 'Britain'), ('conosciuti', 5), ('coppie', 151, 0), ('profondita', 'deceit', 2)... Di ognuno la
+# memoria 'nascite' tiene quando e' nato (il mondo del motore, il tempo di gioco e quello reale), cosi' un caricamento
+# che annulla quel tratto lo fa scordare (Cronista.rivedi_ricordi()) e la seconda volta torna a essere la prima
+ELENCHI_RICORDI = ('luoghi', 'conosciuti', 'oggetti', 'reazioni', 'incantesimi', 'compagni', 'meditati', 'rossi', 'lunari',
+                   'discese_shamino', 'libro')
+MAX_NASCITE = 6           # nascite ricordate per ricordo (una per tratto in cui e' nato, le ultime)
+# le righe del diario che dicono quando e' nato un ricordo, per le partite di prima dell'onda 3 (semina_nascite())
+RIGHE_DEI_RICORDI = {'luogo': ('luoghi',), 'incontro': ('conosciuti',), 'oggetto': ('oggetti', 'obj'), 'reazione': ('reazioni',)}
+
+
+def ricordi(mem):
+    """I ricordi della memoria di una partita, come insieme di tuple."""
+    r = {(k, v) for k in ELENCHI_RICORDI for v in mem.get(k) or [] if isinstance(v, (int, str))}
+    r |= {('traversate', x[0], x[1]) for x in mem.get('traversate') or [] if isinstance(x, list) and len(x) == 2}
+    pos = mem.get('posseduti') or {}
+    r |= {('obj', o) for o in pos.get('obj') or []}
+    r |= {('coppie', x[0], x[1]) for x in pos.get('coppie') or [] if isinstance(x, list) and len(x) == 2}
+    r |= {('punti', k, i) for k, v in (mem.get('punti') or {}).items() for i in v}
+    r |= {('profondita', k, z) for k, v in (mem.get('profondita') or {}).items() if intero(v) for z in range(1, v + 1)}
+    return r
+
+
+def ricordo_di(k):
+    """Il ricordo di una chiave di 'nascite' (la sua tupla in JSON), o None se la chiave non si legge."""
+    try:
+        r = json.loads(k)
+    except ValueError:
+        return None
+    return tuple(r) if isinstance(r, list) and len(r) >= 2 and all(isinstance(x, (int, str)) for x in r) else None
+
+
+def ricorda(mem, r):
+    """Il ricordo r torna nella memoria."""
+    k = r[0]
+    if k == 'profondita':
+        mem[k][r[1]] = max(mem[k].get(r[1], 0), r[2])
+        return
+    if k == 'punti':
+        mem[k][r[1]] = sorted(set(mem[k].get(r[1], [])) | {r[2]})
+        return
+    lista = mem['posseduti'][k] if k in ('obj', 'coppie') else mem.setdefault(k, [])
+    v = r[1] if len(r) == 2 else [r[1], r[2]]
+    if v not in lista:
+        lista.append(v)
+
+
+def scorda(mem, r):
+    """Il ricordo r esce dalla memoria."""
+    k = r[0]
+    if k == 'profondita':
+        if mem[k].get(r[1], 0) >= r[2]:
+            mem[k][r[1]] = r[2] - 1
+            if r[2] <= 1:
+                del mem[k][r[1]]
+        return
+    if k == 'punti':
+        mem[k][r[1]] = [i for i in mem[k].get(r[1], []) if i != r[2]]
+        if not mem[k][r[1]]:
+            del mem[k][r[1]]
+        return
+    lista = mem['posseduti'][k] if k in ('obj', 'coppie') else mem.get(k) or []
+    v = r[1] if len(r) == 2 else [r[1], r[2]]
+    while v in lista:
+        lista.remove(v)
+
+
+def conosciuti_vissuti(conosciuti, nascite):
+    """Gli abitanti che la partita ha conosciuto in tutto il vissuto, anche nei tratti annullati: e' con questi che si
+    riconosce a quale partita va uno stato (un salvataggio di un tratto annullato e' sempre suo)."""
+    tutti = {n for n in conosciuti or [] if isinstance(n, int)}
+    for k in nascite or {}:
+        r = ricordo_di(k)
+        if r and r[0] == 'conosciuti' and intero(r[1]) is not None:
+            tutti.add(r[1])
+    return tutti
+
+
+def fondi_nascite(ma, mb):
+    """Le nascite di due partite che si uniscono: insieme quelle dello stesso ricordo; un ricordo che una delle due ha senza
+    sapere da quando resta senza nascite (non si scorda mai)."""
+    na, nb = ma.get('nascite') or {}, mb.get('nascite') or {}
+    senza = {scrivi_json(list(r)) for m, n in ((ma, na), (mb, nb)) for r in ricordi(m) if scrivi_json(list(r)) not in n}
+    return {k: ((na.get(k) or []) + (nb.get(k) or []))[-MAX_NASCITE:] for k in set(na) | set(nb) if k not in senza}
+
+
 def ricalcola_derivate(mem, abitanti):
     """Le statistiche che discendono dalla memoria (luoghi, livelli visti, abitanti conosciuti)."""
     st, luoghi = mem.setdefault('stat', {}), set(mem.get('luoghi') or [])
@@ -842,6 +1018,8 @@ def fondi_memorie(ma, mb, prec_da_a, abitanti):
     pa, pb = ma.get('posseduti') or {}, mb.get('posseduti') or {}
     f['posseduti'] = {'obj': unione(pb.get('obj'), pa.get('obj')), 'coppie': unione(pb.get('coppie'), pa.get('coppie'))}
     f['avanzamento'] = {}            # si ricalcola (avanzamento_di())
+    f['nascite'] = fondi_nascite(ma, mb)                                 # onda 3: i ricordi e i caricamenti
+    f['finale_stato'] = mb.get('finale_stato') or ma.get('finale_stato')     # onda 3: la fotografia del finale
     if 'voci' in ma or 'voci' in mb:     # onda 2: le voci di taverna dei due, un giorno una volta (vale B)
         f['voci'] = diario_extra.fondi_voci(ma.get('voci'), mb.get('voci'))
     f['notte_reale'] = max(ma.get('notte_reale') or '', mb.get('notte_reale') or '') or None
@@ -909,7 +1087,7 @@ def contatori_dagli_eventi(eventi, taglio, reale_taglio):
         if tipo == 'sessione' and testo.startswith(APRE_SESSIONE):
             p['sessioni'] += 1
             aperta = (eid, secondi(reale))
-        elif tipo == 'sessione' and testo.startswith('Chiudi') and aperta:
+        elif tipo == 'sessione' and testo.startswith(CHIUDE_SESSIONE) and aperta:
             (id0, t0), t1 = aperta, secondi(reale)
             aperta = None
             if t0 is None or t1 is None or t1 < t0:
@@ -923,14 +1101,14 @@ def contatori_dagli_eventi(eventi, taglio, reale_taglio):
         elif tipo == 'morte':
             if testo == T_CADE:
                 p['morti'] += 1
-            elif testo == T_RISORGE:
+            elif testo in RISORGE:
                 p['resurrezioni'] += 1
             elif testo.endswith(T_CADUTO):
                 p['compagni_caduti'] += 1
         elif tipo == 'viaggio':
-            if testo == T_ROSSO:
+            if testo in ROSSO:
                 p['portali_rossi'] += 1
-            elif testo == T_LUNARE:
+            elif testo in LUNARE:
                 p['portali_lunari'] += 1
     return parti
 
@@ -1033,6 +1211,14 @@ class Cronista:
         self.errore_appunti = None   # l'ultimo motivo per cui gli appunti non si leggevano (detto una volta)
         self.occupati = (None, 0)    # la firma degli appunti trovati occupati e fino a quando non riprovare
         self.eseguite = {r[0] for r in self.db.execute('SELECT id FROM richieste_eseguite')}
+        # onda 3: le partite il cui albero dei rami e' cambiato (registro.ricalcola_rami()) e quelle i cui passi e
+        # traguardi aspettano di essere la corrente (rivedi_annullate()); all'avvio tutte, una volta. annullate_gen cresce
+        # a ogni riga che cambia segno (il diario in gioco si ricompone)
+        self.da_rivedere = {r[0] for r in self.db.execute('SELECT id FROM partite WHERE unita_in IS NULL')}
+        self.passi_da_rivedere = set()
+        self.annullate_gen = 0
+        self.dette = None         # (partita, quando, {npc: (parole chiave, testo)}): le conversazioni lette (conversato())
+        self.nascite, self.ricordati = {}, set()     # della partita corrente (carica_memoria(), segui_ricordi())
         self.completa_partite()
         self.carica_carriera()
         self.archivio = archivio.Archivio(self)    # le schermate dell'arrivo (archivio.py): dopo luoghi e partite
@@ -1057,12 +1243,22 @@ class Cronista:
         # i passi «esclusi» (escluso_se del catalogo: valuta_catalogo())
         if 'escluso' not in {r[1] for r in self.db.execute('PRAGMA table_info(passi)')}:
             self.db.execute('ALTER TABLE passi ADD COLUMN escluso INTEGER NOT NULL DEFAULT 0')
+        # onda 3: il mondo del motore ('sessione:ramo') di righe, passi e traguardi, e le righe annullate da un caricamento
+        # (rivedi_annullate())
+        for tabella, nuove in (('eventi', (('mondo', 'TEXT'), ('annullata', 'INTEGER NOT NULL DEFAULT 0'))),
+                               ('passi', (('mondo', 'TEXT'),)), ('traguardi', (('mondo', 'TEXT'),))):
+            ci_sono = {r[1] for r in self.db.execute('PRAGMA table_info(%s)' % tabella)}
+            for nome, tipo in nuove:
+                if nome not in ci_sono:
+                    self.db.execute('ALTER TABLE %s ADD COLUMN %s %s' % (tabella, nome, tipo))
+        self.ritira_esclusioni_orfane()
         for pid, avatar, motore, inizio in self.db.execute(
                 'SELECT id, avatar, motore, inizio FROM partite WHERE impronta IS NULL').fetchall():
             motori = [motore] if motore else []
             for (testo,) in self.db.execute("SELECT testo FROM eventi WHERE partita=? AND tipo='sessione' "
-                                            "AND (testo LIKE 'Riprendi%' OR testo LIKE 'Comincia il viaggio%') "
                                             "ORDER BY id", (pid,)):
+                if not testo.startswith(APRE_SESSIONE):
+                    continue
                 m = testo[testo.rfind('(') + 1:].rstrip('.)') if '(' in testo else ''
                 if m and m != '?' and m not in motori:
                     motori.append(m)
@@ -1181,6 +1377,35 @@ class Cronista:
                                                    (pid,)).fetchone() is not None
 
     # ----- memoria persistente della partita ------------------------------------------------
+    def rivoce(self):
+        """--rivoce (onda 3): le righe del diario scritte al «tu» diventano quelle che il cronista scriverebbe oggi, al
+        «voi». Le righe fisse cambiano l'inizio (VOCE_DI_PRIMA); quelle di un passo, di una reazione e di un traguardo si
+        ricompongono dal catalogo di oggi con il loro rif (un rif che il catalogo non ha piu' resta com'e'). Cambia solo il
+        testo: id, date, luoghi, rif e segni restano, e una seconda volta non trova niente. Il bardo non si tocca (canta
+        in «noi»). Restituisce {tipo: righe cambiate}."""
+        passi = {'%s/%s' % (q['id'], pa['id']): (q, pa) for q in self.catalogo.get('quest', []) for pa in q.get('passi', [])}
+        titoli = {t['id']: t['titolo'] for t in self.traguardi + self.traguardi_carriera}
+        reazioni = {r['id']: r['diario'] for r in self.reazioni}
+        cambiate, quale = {}, {}
+        for eid, tipo, testo, rif in self.db.execute('SELECT id, tipo, testo, rif FROM eventi ORDER BY id').fetchall():
+            nuovo, segno = testo, GIA if GIA in testo else ''
+            if tipo in VOCE_DI_PRIMA:
+                prima, adesso_ = next((c for c in VOCE_DI_PRIMA[tipo] if testo.startswith(c[0])), ('', ''))
+                nuovo = adesso_ + testo[len(prima):]
+            elif tipo == 'quest' and rif in passi:
+                q, pa = passi[rif]
+                if (rif, testo) not in quale:
+                    quale[(rif, testo)] = testo_del_passo(q, pa, testo)
+                nuovo = '%s: %s%s' % (q['titolo'], pa[quale[(rif, testo)]], segno)
+            elif tipo == 'traguardo' and rif in titoli:
+                nuovo = frase('Traguardo sbloccato: %s%s' % (titoli[rif], segno))
+            elif tipo == 'reazione' and rif in reazioni:
+                nuovo = reazioni[rif]
+            if nuovo != testo:
+                self.db.execute('UPDATE eventi SET testo=? WHERE id=?', (nuovo, eid))
+                cambiate[tipo] = cambiate.get(tipo, 0) + 1
+        return cambiate
+
     def memoria_di(self, pid, chiave=None):
         """La memoria salvata di una partita qualsiasi (tutta, o una sola chiave)."""
         if chiave is not None:
@@ -1201,11 +1426,15 @@ class Cronista:
         # riscrive da se', quando cambia
         v = self.mem.pop('valutati', None)
         self.mai_valutati, self.valutati_ok = mai_valutati(v, self.valutabili), v == self.valutabili
+        nascite = self.mem.pop('nascite', None)      # onda 3, come 'valutati': la riscrive segui_ricordi(), quando cambia
         completa_memoria(self.mem)
+        self.nascite = nascite if isinstance(nascite, dict) else self.semina_nascite()
+        self.ricordati = ricordi(self.mem)
         self.mem['stat'].pop('inizio_minuti', None)     # vecchia origine dei giorni, non serve piu'
-        self.sbloccati = {r[0] for r in self.db.execute('SELECT traguardo FROM traguardi WHERE partita=?', (self.partita,))}
-        self.fatti = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=?', (self.partita,)))
-        self.esclusi = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=? AND escluso=1', (self.partita,)))
+        self.leggi_fatti()
+        self.dette = None
+        if self.partita in getattr(self, 'passi_da_rivedere', ()):
+            self.da_rivedere.add(self.partita)      # onda 3: i suoi passi aspettavano che fosse la corrente
         self.finita = self.ha_finale(self.partita)
         self.carriera_cache = None
         self.prec = self.mem['prec']
@@ -1220,6 +1449,12 @@ class Cronista:
             # corrente): la si chiude adesso, all'istante dell'ultimo stato visto
             if time.time() - sess['ultimo'] > FINE_SESSIONE:
                 self.chiudi_sessione()
+
+    def leggi_fatti(self):
+        """Traguardi e passi (con gli esclusi) della partita corrente, dal database."""
+        self.sbloccati = {r[0] for r in self.db.execute('SELECT traguardo FROM traguardi WHERE partita=?', (self.partita,))}
+        self.fatti = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=?', (self.partita,)))
+        self.esclusi = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=? AND escluso=1', (self.partita,)))
 
     def carica_impronta(self):
         r = self.db.execute('SELECT avatar, impronta FROM partite WHERE id=?', (self.partita,)).fetchone()
@@ -1263,7 +1498,7 @@ class Cronista:
 
     def K(self):
         """K della partita corrente: gli abitanti che ricorda come conosciuti."""
-        return set(self.mem['conosciuti']) & self.abitanti
+        return conosciuti_vissuti(self.mem['conosciuti'], self.nascite) & self.abitanti
 
     def scegli_partita(self, s, mt=None):
         """La partita dello stato, scritto a mt (le regole sono nell'intestazione del modulo)."""
@@ -1376,7 +1611,8 @@ class Cronista:
                 K = self.K()
             else:
                 if c['K'] is None:
-                    c['K'] = set(self.memoria_di(c['id'], 'conosciuti') or []) & self.abitanti
+                    c['K'] = conosciuti_vissuti(self.memoria_di(c['id'], 'conosciuti'),
+                                                self.memoria_di(c['id'], 'nascite')) & self.abitanti
                 K = c['K']
             a, b = len(M - K), len(K - M)
             if min(a, b) <= TOLLERANZA:
@@ -1459,7 +1695,7 @@ class Cronista:
         # riga della sessione, calore e record (gli annunci dei record battuti vengono prima della chiusura)
         self.telemetria_sicura(self.tel.chiudi, self.sessione_id, durata, ultimo, self.prec)
         if self.prec:
-            self.evento(self.prec, 'sessione', 'Chiudi il gioco dopo %s.' % durata_it(durata), pos=False,
+            self.evento(self.prec, 'sessione', T_CHIUDE % durata_it(durata), pos=False,
                         reale=istante(ultimo))
         self.stat('secondi_di_gioco', somma=durata)
         self.stat('secondi_totali', valore=self.stat('secondi_di_gioco'))
@@ -1480,7 +1716,7 @@ class Cronista:
             return
         durata = max(0, int(sess['ultimo'] - sess['inizio']))
         if mem.get('prec'):
-            self.evento(mem['prec'], 'sessione', 'Chiudi il gioco dopo %s.' % durata_it(durata), pos=False,
+            self.evento(mem['prec'], 'sessione', T_CHIUDE % durata_it(durata), pos=False,
                         reale=istante(sess['ultimo']), partita=pid)
         st = mem.setdefault('stat', {})
         st['secondi_di_gioco'] = st.get('secondi_di_gioco', 0) + durata
@@ -1787,17 +2023,17 @@ class Cronista:
         """Passi o traguardi di 'da' passano ad 'a'; quelli che 'a' ha gia' restano suoi, con la data
         piu' vecchia fra le due."""
         cond = ' AND '.join('%s=?' % k for k in chiavi)
-        righe = self.db.execute('SELECT %s, reale, gioco FROM %s WHERE partita=?' % (', '.join(chiavi), tabella),
+        righe = self.db.execute('SELECT %s, reale, gioco, mondo FROM %s WHERE partita=?' % (', '.join(chiavi), tabella),
                                 (da,)).fetchall()
         for r in righe:
-            k, reale, gioco = tuple(r[:-2]), r[-2], r[-1]
+            k, reale, gioco, mondo = tuple(r[:-3]), r[-3], r[-2], r[-1]
             gia = self.db.execute('SELECT reale FROM %s WHERE partita=? AND %s' % (tabella, cond), (a,) + k).fetchone()
             if gia is None:
                 self.db.execute('UPDATE %s SET partita=? WHERE partita=? AND %s' % (tabella, cond), (a, da) + k)
                 continue
             if reale < gia[0]:
-                self.db.execute('UPDATE %s SET reale=?, gioco=? WHERE partita=? AND %s' % (tabella, cond),
-                                (reale, gioco, a) + k)
+                self.db.execute('UPDATE %s SET reale=?, gioco=?, mondo=? WHERE partita=? AND %s' % (tabella, cond),
+                                (reale, gioco, mondo, a) + k)
                 if tabella == 'traguardi':       # F5.6: il segno degli aiuti e' quello del traguardo piu' vecchio
                     self.db.execute('UPDATE traguardi SET aiuti=(SELECT aiuti FROM traguardi WHERE partita=? AND %s) '
                                     'WHERE partita=? AND %s' % (cond, cond), (da,) + k + (a,) + k)
@@ -1835,6 +2071,8 @@ class Cronista:
         self.resoconto.unisci(A, B)      # e i resoconti delle sessioni
         n_pa = self.sposta_fondendo('passi', ('quest', 'passo'), A, B)
         n_tr = self.sposta_fondendo('traguardi', ('traguardo',), A, B)
+        for tabella in ('passi_annullati', 'traguardi_annullati'):     # onda 3: e quelli annullati da un caricamento
+            self.db.execute('UPDATE %s SET partita=? WHERE partita=?' % tabella, (B, A))
         fusa = fondi_memorie(ma, mb, (a['ultimo'], A) > (b['ultimo'], B), self.abitanti)
         fusa['tempo_non_visto'] = [x for m, altra, ma_altra in ((ma, B, mb), (mb, A, ma))
                                    for x in m.get('tempo_non_visto') or []
@@ -1912,8 +2150,8 @@ class Cronista:
             if not all(intero(v) is not None for v in (x, y, z)):
                 continue
             s = {'x': x, 'y': y, 'z': z}
-            if tipo == 'viaggio' and testo in (T_ROSSO, T_LUNARE):
-                i, lista = (indice_rosso(s), rossi) if testo == T_ROSSO else (indice_pietra(s, pietre), lunari)
+            if tipo == 'viaggio' and testo in ROSSO + LUNARE:
+                i, lista = (indice_rosso(s), rossi) if testo in ROSSO else (indice_pietra(s, pietre), lunari)
                 if i is not None and i not in lista:
                     lista.append(i)
                 disc = None
@@ -2001,6 +2239,8 @@ class Cronista:
         n_ev = self.db.execute('UPDATE eventi SET partita=? WHERE partita=? AND id>=?', (A2, A, eid)).rowcount
         n_pa = self.db.execute('UPDATE passi SET partita=? WHERE partita=? AND reale>=?', (A2, A, e_reale)).rowcount
         n_tr = self.db.execute('UPDATE traguardi SET partita=? WHERE partita=? AND reale>=?', (A2, A, e_reale)).rowcount
+        for tabella in ('passi_annullati', 'traguardi_annullati'):     # onda 3: e quelli annullati da un caricamento
+            self.db.execute('UPDATE %s SET partita=? WHERE partita=? AND reale>=?' % tabella, (A2, A, e_reale))
         self.tel.dividi(A, A2, e_reale, e_gioco, intero((ma.get('sessione') or {}).get('id')) if corrente else None)
         self.registro.dividi(A, A2, e_reale, corrente)      # eventi e rami del registro, per istante
         self.conv.dividi(A, A2, e_reale)                    # F5.6b: le conversazioni, per istante di fine
@@ -2035,6 +2275,11 @@ class Cronista:
         mb['oggetti'] = sorted(set(mb['oggetti']) | oggetti
                                | (set(ma.get('oggetti') or []) if (prec or {}).get('inventario') is None else set()))
         mb['caduti'] = list(ma.get('caduti') or [])
+        # onda 3: la fotografia del finale va con la riga del finale; le nascite dei ricordi si riseminano dal diario
+        finale_dopo = any(x[2] == 'finale' for x in dopo)
+        mb['finale_stato'] = ma.get('finale_stato') if finale_dopo else None
+        ma['finale_stato'] = None if finale_dopo else ma.get('finale_stato')
+        ma['nascite'] = mb['nascite'] = None
         mb['reazioni'] = unione(mb['reazioni'], [r for r in unione(ma.get('reazioni'), sorted(reazioni)) if r in reazioni])
         mb['senza_riga'] = silenti_dopo
         if isinstance(ma.get('registro'), dict):         # F5.6: A' e' storia di A, seguita dal registro come lei
@@ -2144,7 +2389,8 @@ class Cronista:
         # F5.6b: le conversazioni arrivate, nella loro transazione, dopo la coda (le righe di rami dei loro rami ci sono
         # gia'); un errore lascia i file dove sono, e si riprova al giro dopo
         try:
-            self.conv.giro(ultimo)
+            if self.conv.giro(ultimo) or self.da_rivedere:
+                self.dette = None            # onda 3: una conversazione nuova, o un caricamento che ne abbandona (conversato())
         except Exception as e:
             self.db.rollback()
             self.conv.dimentica()
@@ -2311,8 +2557,42 @@ class Cronista:
     def evento(self, s, tipo, testo, rif=None, pos=True, reale=None, partita=None):
         gioco = gioco_di(s)
         x, y, z = (s.get('x'), s.get('y'), s.get('z')) if (s and pos) else (None, None, None)
-        self.db.execute('INSERT INTO eventi (partita, reale, gioco, tipo, testo, x, y, z, rif) VALUES (?,?,?,?,?,?,?,?,?)',
-                        (self.partita if partita is None else partita, reale or adesso(), gioco, tipo, testo, x, y, z, rif))
+        self.db.execute('INSERT INTO eventi (partita, reale, gioco, tipo, testo, x, y, z, rif, mondo) '
+                        'VALUES (?,?,?,?,?,?,?,?,?,?)', (self.partita if partita is None else partita, reale or adesso(),
+                                                       gioco, tipo, testo, x, y, z, rif, mondo_di(s)))
+
+    def registra_passo(self, quest, passo, gioco, s, escluso=0):
+        """Un passo nella tabella passi, con il mondo dello stato (onda 3: rivedi_annullate())."""
+        self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco, escluso, mondo) VALUES (?,?,?,?,?,?,?)',
+                        (self.partita, quest, passo, adesso(), gioco, escluso, mondo_di(s)))
+
+    def cominciata(self, q):
+        """La missione q della partita corrente ha almeno un passo compiuto che non e' escluso (onda 3): solo allora le
+        sue esclusioni ('escluso_se') valgono, e solo allora e' aperta."""
+        return any((q['id'], pa['id']) in self.fatti and (q['id'], pa['id']) not in self.esclusi
+                   for pa in q.get('passi', []))
+
+    def ritira_esclusioni_orfane(self, pid=None):
+        """Onda 3 (codice-onda2.md, rilievo 1): le esclusioni di una missione che non ha nessun passo compiuto non valgono.
+        Quelle registrate prima della correzione (una «strada diversa» che apriva e raccontava una missione mai
+        cominciata: Michael ucciso senza aver visto lo spettro) si tolgono, con le loro righe del diario: si
+        registreranno, con una riga nuova, se e quando la missione comincia. Di tutte le partite (all'avvio, da migra())
+        o di una sola. Restituisce quanti passi ha tolto."""
+        cond, arg = ('partita=?', (pid,)) if pid is not None else ('1=1', ())
+        orfane = self.db.execute('SELECT partita, quest FROM passi WHERE %s GROUP BY partita, quest HAVING MIN(escluso)=1'
+                                 % cond, arg).fetchall()
+        tolti = 0
+        for partita, quest in orfane:
+            for (passo,) in self.db.execute('SELECT passo FROM passi WHERE partita=? AND quest=? AND escluso=1',
+                                            (partita, quest)).fetchall():
+                self.db.execute("DELETE FROM eventi WHERE partita=? AND tipo='quest' AND rif=?",
+                                (partita, '%s/%s' % (quest, passo)))
+                tolti += 1
+            self.db.execute('DELETE FROM passi WHERE partita=? AND quest=? AND escluso=1', (partita, quest))
+            if partita == getattr(self, 'partita', None):
+                self.fatti = {f for f in self.fatti if f[0] != quest or f not in self.esclusi}
+                self.esclusi = {f for f in self.esclusi if f[0] != quest}
+        return tolti
 
     def annota_senza_riga(self, tipo, rif):
         """Un abitante ('incontro') o un oggetto chiave ('oggetto') che un caricamento porta in memoria
@@ -2342,7 +2622,7 @@ class Cronista:
         t = c.get('tipo')
         # un conteggio del registro e' anche un limite inferiore se il registro non ha seguito tutta la partita
         # (una ScummVM senza registro o con il registro spento: aggregati.registro_parziale(), METRICHE.md §4)
-        if t == 'conteggio' and self.agg.registro_parziale():
+        if t in ('conteggio', 'chiesto', 'detto') and self.agg.registro_parziale():
             return True
         if not self.mem.get('tempo_non_visto'):
             return False
@@ -2443,8 +2723,36 @@ class Cronista:
             return self.agg.conteggio(c, carriera) >= c.get('min', 1)
         if t == 'cavalca':
             return cavalieri(s) >= c.get('min', 1)
+        # onda 3 (contenuti.md 8 e proposta 4): le conversazioni registrate (conversato()), per le battute senza un bit:
+        # 'chiesto', una domanda a cui ha risposto quella parola chiave del copione; 'detto', una frase che il gioco ha
+        # scritto (il PNG o il narratore, mai cio' che ha scritto il giocatore)
+        if t == 'chiesto':
+            chieste = self.conversato(c['npc'])[0]
+            return any(registro.per_cercare(k) in chieste for k in (c['chiavi'] if isinstance(c['chiavi'], list) else [c['chiavi']]))
+        if t == 'detto':
+            return registro.per_cercare(c['testo']) in self.conversato(c['npc'])[1]
         # 'altro' (non verificabile dallo stato)
         return False
+
+    def conversato(self, npc):
+        """Le conversazioni della partita corrente con un interlocutore (registro.interlocutore(): le guardie sono lo
+        script 202, i fuochi fatui il 201) nella storia, cioe' non in un tratto abbandonato: (le parole chiave dei copioni
+        che hanno risposto a una domanda, il testo del gioco, tutti e due come li cerca registro.per_cercare()). Si leggono
+        dalla tabella solo quando arriva una conversazione, cambia l'albero dei rami o cambia la partita (giro_registro(),
+        carica_memoria()) e al piu' tardi dopo LETTURA_SITO secondi; mai a ogni stato."""
+        if self.dette is None or self.dette[0] != self.partita or time.monotonic() - self.dette[1] > LETTURA_SITO:
+            self.dette = (self.partita, time.monotonic(), {})
+        per_png = self.dette[2]
+        if npc not in per_png:
+            chiavi, testi = set(), []
+            for kk, righe in self.db.execute('SELECT chiavi, righe FROM conversazioni WHERE partita=? AND abbandonata=0 AND '
+                                             'COALESCE(script, npc)=? ORDER BY id', (self.partita, npc)):
+                for lista in registro.carica(kk, []):
+                    chiavi |= {registro.per_cercare(k.strip()) for k in lista.split(',')} if isinstance(lista, str) else set()
+                testi += [r['testo'] for r in registro.carica(righe, []) if isinstance(r, dict) and r.get('chi') != 'avatar'
+                          and isinstance(r.get('testo'), str)]
+            per_png[npc] = (chiavi - {''}, registro.per_cercare('\n'.join(testi)))
+        return per_png[npc]
 
     def posseduti_n(self, c):
         """(quanti dell'elenco della condizione 'posseduti' la partita ha avuto, quanti sono in tutto). Degli oggetti
@@ -2654,16 +2962,24 @@ class Cronista:
 
     # ----- confronto fra due stati --------------------------------------------------------
     def luogo_vicino(self, s):
-        """Il luogo nel cui disco si trova lo stato: e' li' che si 'arriva'."""
+        """Il luogo nel cui disco si trova lo stato: e' li' che si 'arriva' (salvo i LUOGHI_DI_SOTTO: luogo_di_sotto())."""
         migliore, dist = None, 1e9
         for l in self.luoghi:
-            if l['z'] != s['z']:
+            if l['z'] != s['z'] or l['en'] in LUOGHI_DI_SOTTO:
                 continue
             r = 28 if l['en'] in CITTA else 8
             d = math.hypot(l['x'] - s['x'], l['y'] - s['y'])
             if d <= r and d < dist:
                 migliore, dist = l, d
         return migliore
+
+    def luogo_di_sotto(self, s):
+        """Il luogo dei LUOGHI_DI_SOTTO in cui la discesa in corso ha portato (segui_livelli()), o None."""
+        disc = self.mem.get('discesa') if self.mem else None
+        if not isinstance(disc, dict) or not 1 <= s['z'] <= 4:
+            return None
+        return next((self.per_en[en] for en, ing in LUOGHI_DI_SOTTO.items() if ing == disc.get('ingresso')
+                     and en in self.per_en), None)
 
     def zona(self, s, en=None):
         """Il luogo nella cui zona si trova lo stato (solo quello di nome 'en', se c'e'). Fra piu'
@@ -2672,7 +2988,7 @@ class Cronista:
         Capanna di Iolo e a 70 da Yew si e' alla Capanna."""
         migliore, dist = None, 1e9
         for l in self.luoghi:
-            if l['z'] != s['z'] or (en and l['en'] != en):
+            if l['z'] != s['z'] or (en and l['en'] != en) or (not en and l['en'] in LUOGHI_DI_SOTTO):
                 continue
             d = math.hypot(l['x'] - s['x'], l['y'] - s['y']) / (ZONA_CITTA if l['en'] in CITTA else ZONA_LUOGO)
             if d <= 1 and d < dist:
@@ -2767,6 +3083,19 @@ class Cronista:
         if caricato and p:
             # F5.6: le uccisioni stimate oltre il punto caricato escono dalla storia (aggregati.caricato())
             self.telemetria_sicura(self.agg.caricato, s)
+            # onda 3 (campo.md 4, proposta d5): il caricamento si racconta con una riga 'ramo' (rif 'gm:MINUTI', il punto
+            # caricato): a meta' sessione sempre, all'inizio di una sessione solo se il tempo di gioco torna indietro
+            # rispetto all'ultimo stato visto (si riprende da un salvataggio piu' vecchio). Le righe del futuro
+            # abbandonato le segna poi rivedi_annullate(), quando il registro ha l'albero dei rami. Non per la partita
+            # nuova del motore, che non viene da un salvataggio
+            m, mp = minuti_di_gioco(s), minuti_di_gioco(p)
+            indietro = 0 < m < mp
+            if m and not registro.da_nuova(s) and (indietro or not nuova_sessione and car is not None
+                                                   and car_p is not None and car != car_p):
+                data, ora = giorno_e_ora(gioco_di(s))
+                if data and ora:
+                    self.evento(s, 'ramo', 'Tornate al salvataggio %s del %s.'
+                                % (("dell'" if ora.startswith('1:') else 'delle ') + ora, data), 'gm:%d' % m)
         # la compagnia com'e' nello stato: ci sono tutti i membri, anche
         # quelli lontani o su un altro livello, quindi chi manca l'ha lasciata davvero
         s['_membri'] = [m['n'] for m in s['compagnia'] if 'n' in m]
@@ -2792,11 +3121,11 @@ class Cronista:
         castello = not caricato and self.al_castello(s, p)
         if not caricato and s['z'] != p.get('z') and not (morti or castello):
             if s['z'] == 0:
-                self.evento(s, 'livello', 'Risali in superficie.')
+                self.evento(s, 'livello', 'Risalite in superficie.')
             elif s['z'] > p['z'] or s['z'] == 5:
-                self.evento(s, 'livello', 'Scendi %s.' % LIVELLI[s['z']])
+                self.evento(s, 'livello', 'Scendete %s.' % LIVELLI[s['z']])
             else:
-                self.evento(s, 'livello', 'Risali al livello %d dei sotterranei.' % s['z'])
+                self.evento(s, 'livello', 'Risalite al livello %d dei sotterranei.' % s['z'])
         self.salto = self.segui_livelli(s, p, caricato)
         # compagnia. Chi sparisce dall'elenco e' caduto se lo stato lo mette fra i 'caduti' (morti
         # ma ancora legati alla compagnia, la resurrezione li riporta) o, senza quel
@@ -2882,7 +3211,9 @@ class Cronista:
         # centro senza "arrivare" di nuovo a Britain, dalla Biblioteca al Lycaeum idem. Dopo un
         # caricamento il luogo entra in memoria senza riga: ci si e', non ci si e' arrivati. La riga
         # viene dopo livello, portale e resurrezione, che portano li'
-        l = self.luogo_vicino(s)
+        # onda 3: in un luogo di sotto (le Fogne) si arriva scendendoci, e ci si resta finche' si e' sotto o vicino alla scala
+        l = sotto = self.luogo_di_sotto(s)
+        l = l or self.luogo_vicino(s)
         dentro = p.get('_dentro')
         if dentro is None:           # stato precedente scritto da una versione che ricordava un luogo solo
             dentro = [p['_luogo']] if p.get('_luogo') else []
@@ -2891,7 +3222,7 @@ class Cronista:
             if nuovo:
                 self.mem['luoghi'].append(l['en'])
             if not caricato:
-                self.evento(s, 'luogo', frase(('Arrivi per la prima volta %s' if nuovo else 'Arrivi %s') % arrivo(l)),
+                self.evento(s, 'luogo', frase(('Arrivate per la prima volta %s' if nuovo else 'Arrivate %s') % arrivo(l)),
                             l['en'])
         elif not l and caricato:
             # al primo stato della partita, o dopo un caricamento, si e' gia' nel luogo della cui zona si e' (il gioco
@@ -2901,7 +3232,7 @@ class Cronista:
             z = self.zona(s)
             if z and z['en'] not in self.mem['luoghi']:
                 self.mem['luoghi'].append(z['en'])
-        s['_dentro'] = [en for en in dentro if (not l or en != l['en']) and self.zona(s, en)] + ([l['en']] if l else [])
+        s['_dentro'] = [en for en in dentro if (not l or en != l['en']) and (self.zona(s, en) or sotto)] + ([l['en']] if l else [])
         # caricamenti: il contatore e' del motore, uno solo per tutte le partite, quindi
         # lo si confronta con l'ultimo stato visto da questo cronista, di qualunque partita. Un calo e'
         # un motore ripartito, e cosi' il primo stato di una sessione nuova con il cronista appena
@@ -2926,10 +3257,13 @@ class Cronista:
             self.mem['finale_motore'] = s.get('motore')
             self.evento(s, 'finale', 'Il Codex torna nel Vortice: la missione in Britannia è compiuta.')
             self.finita = True
+            # onda 3 (contenuti.md 11): la fotografia del finale, per l'epilogo del sito (inc/api_epilogo.php): un
+            # salvataggio caricato dopo cambia 'prec', non questa
+            self.mem['finale_stato'] = fotografia_del_finale(s)
         # karma a fasce
         f, fp = min(s.get('karma', 0) // 20, 4), min(p.get('karma', 0) // 20, 4) if p else None
         if not caricato and f != fp:
-            self.evento(s, 'karma', ('Il tuo karma sale: %s.' if f > fp else 'Il tuo karma scende: %s.') % FASCE[f])
+            self.evento(s, 'karma', ('Il vostro karma sale: %s.' if f > fp else 'Il vostro karma scende: %s.') % FASCE[f])
         # abitanti conosciuti (bit 0 dei flag di dialogo): contano solo i personaggi con un nome;
         # santuari, statue, Singolarita' e simili si accendono il bit da soli. Dopo un caricamento
         # entrano in memoria senza riga: il salvataggio li conosceva gia'
@@ -2941,14 +3275,20 @@ class Cronista:
                     if p:
                         self.annota_senza_riga('incontro', n)
                 elif n < len(flag_p) and not flag_p[n] & 1:
+                    # onda 3 (campo.md 30): un compagno di viaggio non si «conosce»: Dupre, Shamino e Iolo sono con
+                    # l'Avatar dall'inizio, e il loro bit si accende alla prima parola. Contano fra i conosciuti, senza riga
+                    if n in s['_membri'] or n in self.mem['compagni']:
+                        self.annota_senza_riga('incontro', n)
+                        self.incontri_nuovi += 1
+                        continue
                     # il luogo della cui zona si e' dentro, non l'ultimo visitato
-                    posto = self.zona(s)
+                    posto = self.luogo_di_sotto(s) or self.zona(s)
                     dove = ' ' + arrivo(posto) if posto else ''
-                    self.evento(s, 'incontro', frase('Conosci %s%s' % (self.nome_png(n), dove)), str(n))
+                    self.evento(s, 'incontro', frase('Conoscete %s%s' % (self.nome_png(n), dove)), str(n))
                     self.incontri_nuovi += 1
         self.stat('png_conosciuti', valore=sum(1 for n in self.mem['conosciuti'] if n in self.abitanti))
         # F6.2: le reazioni (il mondo si accorge di te, dati/reazioni.json; PROGETTO_F6.md §3.3). Il bit «già detto» di
-        # chi parla, acceso adesso, dice una reazione sentita: la riga di diario e' quella del file, al «tu», col posto
+        # chi parla, acceso adesso, dice una reazione sentita: la riga di diario e' quella del file, al «voi», col posto
         # dell'Avatar. Una riga sola per reazione (la memoria 'reazioni'), anche quando il bit si spegne e si riaccende
         # (il karma basso, che il dialogo rispegne a 50 e a 30) e quando un'altra reazione sullo stesso bit e' gia' stata
         # sentita (R09 e R10). Dopo un caricamento, o con il bit gia' acceso nello stato precedente (un cronista di prima
@@ -2969,13 +3309,13 @@ class Cronista:
                     self.evento(s, 'reazione', r['diario'], r['id'])
         # lingua gargoyle
         if not caricato and s.get('gargoyle') and not p.get('gargoyle'):
-            self.evento(s, 'gargoyle', 'Ora comprendi la lingua dei gargoyle.')
+            self.evento(s, 'gargoyle', 'Ora comprendete la lingua dei gargoyle.')
         # veicoli
         if not caricato and s.get('veicolo', 0) != p.get('veicolo', 0):
             if s.get('veicolo'):
-                self.evento(s, 'veicolo', 'Sali %s.' % VEICOLI.get(s['veicolo'], 'su un mezzo'))
+                self.evento(s, 'veicolo', 'Salite %s.' % VEICOLI.get(s['veicolo'], 'su un mezzo'))
             else:
-                self.evento(s, 'veicolo', 'Torni a terra.')
+                self.evento(s, 'veicolo', 'Tornate a terra.')
         # oggetti chiave (dopo un caricamento, in memoria senza riga); le rune dei dialoghi della F6.1 anche dai flag
         # (RUNE_DAI_FLAG)
         chiave = oggetti_chiave_di(s)
@@ -2984,7 +3324,7 @@ class Cronista:
                 if o not in self.mem['oggetti']:
                     self.mem['oggetti'].append(o)
                     if not caricato:
-                        self.evento(s, 'oggetto', frase('Ottieni: %s' % self.nome_oggetto(o)), str(o))
+                        self.evento(s, 'oggetto', frase('Ottenete: %s' % self.nome_oggetto(o)), str(o))
                     elif p:
                         self.annota_senza_riga('oggetto', o)
         # giorni trascorsi dall'inizio del gioco (una data illeggibile o anteriore non tocca il conto).
@@ -3000,6 +3340,7 @@ class Cronista:
         self.stat('livelli_' + str(s['z']), valore=1)
         self.stat('livelli_visti', valore=sum(1 for z in range(6) if self.stat('livelli_' + str(z))))
         self.statistiche_nuove(s, p, caricato)
+        self.segui_ricordi(s)
         return caricato
 
     # ----- F5.2: livelli, statistiche nuove, tempo ---------------------------------------------
@@ -3200,8 +3541,13 @@ class Cronista:
         # Un passo che non puo' piu' accadere (una scelta, una scorciatoia: la sua 'escluso_se' e' vera) si registra
         # «escluso» (passi.escluso = 1): conta come fatto per la missione, e la sua riga e' 'escluso_testo', se c'e'. Se
         # poi la sua condizione diventa vera, il passo passa a compiuto con la riga di sempre (sessione MISSIONI,
-        # onda 1 dell'audit del 15/12/2026)
+        # onda 1 dell'audit del 15/12/2026). Onda 3 (codice-onda2.md, rilievo 1): un'esclusione vale solo per una
+        # missione gia' cominciata, cioe' con almeno un passo compiuto che non e' escluso (cominciata()), contando anche
+        # i passi compiuti in questo stesso campione: prima si guardano le condizioni di tutti i passi della missione,
+        # poi le esclusioni. Uccidere Michael senza aver mai visto lo spettro di Quenton non apre «Uno spettro senza
+        # voce» e non ne racconta nulla; se poi la missione comincia, l'esclusione si registra in quel momento
         for q in self.catalogo.get('quest', []):
+            da_escludere = []
             for pa in q.get('passi', []):
                 chiave = (q['id'], pa['id'])
                 escluso = chiave in self.esclusi
@@ -3210,27 +3556,38 @@ class Cronista:
                 segno = GIA if mai_p and '%s/%s' % chiave in mai_p else gia
                 if self.valuta_passo(q, pa, s):
                     if escluso:
-                        self.db.execute('UPDATE passi SET escluso=0, reale=?, gioco=? WHERE partita=? AND quest=? AND passo=?',
-                                        (adesso(), gioco, self.partita) + chiave)
+                        self.db.execute('UPDATE passi SET escluso=0, reale=?, gioco=?, mondo=? WHERE partita=? AND quest=? '
+                                        'AND passo=?', (adesso(), gioco, mondo_di(s), self.partita) + chiave)
                         self.esclusi.discard(chiave)
                     else:
-                        self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco) VALUES (?,?,?,?,?)',
-                                        (self.partita, q['id'], pa['id'], adesso(), gioco))
+                        self.registra_passo(q['id'], pa['id'], gioco, s)
                         self.fatti.add(chiave)
                     self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['testo'], segno), q['id'] + '/' + pa['id'])
-                elif not escluso and 'escluso_se' in pa and self.valuta_escluso(q, pa, s):
-                    self.db.execute('INSERT INTO passi (partita, quest, passo, reale, gioco, escluso) VALUES (?,?,?,?,?,1)',
-                                    (self.partita, q['id'], pa['id'], adesso(), gioco))
-                    self.fatti.add(chiave)
-                    self.esclusi.add(chiave)
-                    if pa.get('escluso_testo'):
-                        self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['escluso_testo'], segno),
-                                    q['id'] + '/' + pa['id'])
+                elif not escluso and 'escluso_se' in pa:
+                    da_escludere.append((pa, chiave, segno))
+            if not da_escludere or not self.cominciata(q):
+                continue
+            for pa, chiave, segno in da_escludere:
+                if not self.valuta_escluso(q, pa, s):
+                    continue
+                self.registra_passo(q['id'], pa['id'], gioco, s, escluso=1)
+                self.fatti.add(chiave)
+                self.esclusi.add(chiave)
+                if pa.get('escluso_testo'):
+                    self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['escluso_testo'], segno),
+                                q['id'] + '/' + pa['id'])
         # chi dipende da altri traguardi ('traguardo', 'traguardi') si rivaluta finche' ne sbloccano di nuovi,
         # cosi' scatta nello stesso campione di cio' che lo rende vero (e con lo stesso segno)
         nuovi = self.valuta_traguardi(self.traguardi, s, gia, gioco)
         while nuovi and self.dipendenti:
             nuovi = self.valuta_traguardi(self.dipendenti, s, gia, gioco)
+        # di norma il ramo di un caricamento aspetta nella coda questo stato (registro.decidi()) e i rami si rivedono dopo.
+        # Se lo stato ha tardato piu' di registro.ATTESA secondi (il gioco o il computer fermi subito dopo il
+        # caricamento), il ramo c'e' gia' e si e' rivisto tutto col mondo di prima: si ripassa in questo giro, col mondo
+        # caricato e con i «gia' compiuto» appena scritti (rivedi_annullate(), unisci_ripetuti())
+        mondo = registro.mondo(s) if gia else None
+        if mondo and self.registro.righe_di(*mondo):
+            self.da_rivedere.add(self.partita)
         if not self.valutati_ok:
             self.scrivi_memoria(self.partita, {'valutati': self.valutabili})
             self.mai_valutati, self.valutati_ok = (set(), set()), True
@@ -3240,8 +3597,8 @@ class Cronista:
         for t in self.traguardi_carriera:
             if t['id'] in self.sbloccati_carriera or not self.valuta(t, s, carriera=True):
                 continue
-            self.db.execute('INSERT INTO traguardi (partita, traguardo, reale, gioco, aiuti) VALUES (0,?,?,?,?)',
-                            (t['id'], adesso(), gioco, self.aiuti_ora()))
+            self.db.execute('INSERT INTO traguardi (partita, traguardo, reale, gioco, aiuti, mondo) VALUES (0,?,?,?,?,?)',
+                            (t['id'], adesso(), gioco, self.aiuti_ora(), mondo_di(s)))
             self.sbloccati_carriera.add(t['id'])
             self.evento(s, 'traguardo', frase('Traguardo sbloccato: %s%s' % (t['titolo'], GIA if t['id'] in self.mai_carriera
                                                                              else '')), t['id'])
@@ -3318,8 +3675,8 @@ class Cronista:
         for t in lista:
             if t['id'] in self.sbloccati or not self.valuta(t, s):
                 continue
-            self.db.execute('INSERT INTO traguardi (partita, traguardo, reale, gioco, aiuti) VALUES (?,?,?,?,?)',
-                            (self.partita, t['id'], adesso(), gioco, self.aiuti_ora()))
+            self.db.execute('INSERT INTO traguardi (partita, traguardo, reale, gioco, aiuti, mondo) VALUES (?,?,?,?,?,?)',
+                            (self.partita, t['id'], adesso(), gioco, self.aiuti_ora(), mondo_di(s)))
             self.sbloccati.add(t['id'])
             segno = GIA if t['id'] in self.mai_valutati[0] else '' if del_diario(t['condizione']) else gia
             self.evento(s, 'traguardo', frase('Traguardo sbloccato: %s%s' % (t['titolo'], segno)), t['id'])
@@ -3327,11 +3684,404 @@ class Cronista:
             n += 1
         return n
 
+    # ----- onda 3: i ricordi e quando sono nati ------------------------------------------------------------------------
+    def semina_nascite(self):
+        """Le nascite di una partita che non le ha (di prima dell'onda 3, o appena divisa), da cio' che il suo diario
+        dice: la riga della prima volta di un luogo, di un incontro, di un oggetto chiave, di una reazione. I ricordi
+        senza una riga restano senza nascita: non si scordano."""
+        ci_sono, nascite = ricordi(self.mem), {}
+        segni = ','.join('?' * len(RIGHE_DEI_RICORDI))
+        for tipo, testo, rif, gioco, reale, mondo in self.db.execute(
+                'SELECT tipo, testo, rif, gioco, reale, mondo FROM eventi WHERE partita=? AND rif IS NOT NULL AND tipo IN (%s) '
+                'ORDER BY id' % segni, (self.partita,) + tuple(RIGHE_DEI_RICORDI)):
+            if tipo == 'luogo' and not testo.startswith(PRIMA_VOLTA):
+                continue
+            for k in RIGHE_DEI_RICORDI[tipo]:
+                r = (k, int(rif) if tipo in ('incontro', 'oggetto') and str(rif).isdigit() else rif)
+                if r in ci_sono:
+                    nascite.setdefault(scrivi_json(list(r)), []).append([mondo, gioco, reale])
+        return {k: v[-MAX_NASCITE:] for k, v in nascite.items()}
+
+    def segui_ricordi(self, s):
+        """Dopo il confronto: i ricordi nati in questo stato, con il loro mondo, nella memoria 'nascite'."""
+        adesso_ci_sono = ricordi(self.mem)
+        nuovi = adesso_ci_sono - self.ricordati
+        self.ricordati = adesso_ci_sono
+        if nuovi or 'nascite' not in self.scritti:
+            ora, gioco, mondo = adesso(), gioco_di(s), mondo_di(s)
+            for r in nuovi:
+                k = scrivi_json(list(r))
+                self.nascite[k] = (self.nascite.get(k) or [])[1 - MAX_NASCITE:] + [[mondo or '', gioco, ora]]
+            self.scrivi_memoria(self.partita, {'nascite': self.nascite})
+
+    def rivedi_ricordi(self, pid, segno, mondo_da_reale, s, congelato):
+        """I ricordi della partita corrente (rivedi_annullate()): quelli nati solo in tratti abbandonati, e che lo stato di
+        adesso non mostra, si scordano (la seconda volta il diario li raccontera' come la prima); quelli di un tratto che
+        torna nella storia tornano. Quelli che lo stato mostra rinascono nel suo mondo: il salvataggio li aveva."""
+        ci_sono, mostra = ricordi(self.mem), ricordi(self.memoria_da_stato(s))
+        cambiati = False
+        for k, nascite in list(self.nascite.items()):
+            r = ricordo_di(k)
+            if r is None or not isinstance(nascite, list):
+                continue
+            for n in nascite:
+                if n[0] is None:
+                    n[0] = mondo_da_reale(n[2], n[1])
+            c_e = r in ci_sono
+            valido = any(not segno(m, g, x) for m, g, x in nascite) or \
+                c_e and congelato is not None and any(x <= congelato for _, _, x in nascite)
+            if not valido and r in mostra:
+                self.nascite[k] = nascite[1 - MAX_NASCITE:] + [[mondo_di(s) or '', gioco_di(s), adesso()]]
+                valido = True
+            if valido != c_e:
+                (ricorda if valido else scorda)(self.mem, r)
+                cambiati = True
+        if cambiati:
+            ricalcola_derivate(self.mem, self.abitanti)
+            self.salva_memoria()
+        self.ricordati = ricordi(self.mem)
+        self.scrivi_memoria(pid, {'nascite': self.nascite})
+
+    # ----- onda 3: i rami nella cronaca (campo.md 4 e proposta d5) -----------------------------------------------------
+    def rivedi_annullate_tutte(self):
+        """Le partite il cui albero dei rami e' cambiato (registro.ricalcola_rami() le mette in self.da_rivedere; all'avvio
+        tutte): ciascuna si rivede nella sua transazione (rivedi_annullate()). Un errore disfa solo quella e si riprova al
+        giro dopo, senza fermare il diario (salvo il database occupato, che fa scartare il giro come sempre)."""
+        for pid in sorted(self.da_rivedere):
+            try:
+                if self.db.in_transaction:
+                    self.db.commit()
+                self.rivedi_annullate(pid)
+                self.db.commit()
+                self.da_rivedere.discard(pid)
+            except sqlite3.OperationalError:
+                self.db.rollback()
+                self.leggi_fatti() if self.partita is not None else None
+                raise
+            except Exception:
+                traceback.print_exc()
+                self.db.rollback()
+                if self.partita is not None:
+                    self.leggi_fatti()
+                self.da_rivedere.discard(pid)    # lo stesso errore tornerebbe a ogni giro: si riprova al prossimo avvio
+
+    def segni_dei_rami(self, pid):
+        """Una funzione (mondo, gioco, reale) -> 1 se cio' che e' stato scritto in quel punto e' in un tratto
+        abbandonato della partita (l'albero dei rami del registro: registro.tagli_della_storia()), 0 se e' nella storia o non lo si sa; e
+        una funzione (reale, gm) -> il mondo ('s:r') della riga di rami in cui cade un istante (per le righe scritte
+        prima dell'onda 3, senza mondo), None se non lo si sa ancora, '' se non lo si sapra' mai; e una funzione
+        (mondo, reale) -> il punto caricato (minuti di gioco) da cui e' nato quel tratto, None se non lo si sa."""
+        rami = registro.rami_per_ramo(self.db, pid)
+        ordine = sorted((x for v in rami.values() for x in v), key=lambda x: (x['reale_inizio'] or '', x['id']))
+        storia = registro.tagli_della_storia(ordine)
+        fine = max((x['reale_fine'] or '' for x in ordine), default='')
+        inizio = ordine[0]['reale_inizio'] if ordine else None
+        salvataggi, per_mondo = {}, {}
+        limiti = [(secondi(x['reale_inizio']), secondi(x['reale_fine']) or 0, x) for x in ordine]
+
+        def reale_evento(s, n):
+            if (s, n) not in salvataggi:
+                r = self.db.execute('SELECT reale FROM telemetria WHERE s=? AND n=?', (s, n)).fetchone()
+                salvataggi[(s, n)] = r[0] if r else None
+            return salvataggi[(s, n)]
+
+        def riga(mondo, reale):
+            if mondo not in per_mondo:
+                s, _, r = mondo.rpartition(':') if isinstance(mondo, str) else ('', '', '')
+                per_mondo[mondo] = s, rami.get((s, int(r))) if r.isdigit() else None
+            s, righe = per_mondo[mondo]
+            if not righe:
+                return s, None
+            x = righe[0]
+            for y in righe[1:]:          # un ramo spezzato fra due righe (nuova, dividi): quella cominciata prima
+                if (y['reale_inizio'] or '') <= (reale or '') and (y['reale_inizio'] or '') >= (x['reale_inizio'] or ''):
+                    x = y
+            return s, x
+
+        def punto(mondo, reale):
+            x = riga(mondo, reale)[1]
+            return x['gm_caricato'] if x else None
+
+        def segno(mondo, gioco, reale):
+            s, x = riga(mondo, reale)
+            if x is None:
+                return 0
+            if x['id'] not in storia:
+                return 1
+            if storia[x['id']] is None:
+                return 0
+            tipo, v = storia[x['id']]
+            gm = minuti_del_gioco(gioco) or None
+            if tipo == 'gm':
+                return 1 if gm is not None and gm > v else 0
+            if tipo == 'n':
+                # abbandonato dal salvataggio caricato in poi: dopo il suo minuto di gioco, o nello stesso minuto dopo il
+                # suo istante
+                sv = next((y for y in x['salvataggi'] if isinstance(y, list) and y and y[0] == v - 1), None)
+                G = sv[1] if sv and len(sv) > 1 and intero(sv[1]) is not None else None
+                if G is not None and gm is not None and gm != G:
+                    return 1 if gm > G else 0
+                rs = reale_evento(s, v - 1)
+                if secondi(rs) is not None and secondi(reale) is not None:     # con lo scarto fra lo stato e la sua riga
+                    return 1 if secondi(reale) > secondi(rs) + VICINO_REALE else 0
+            return 0
+
+        def mondo_da_reale(reale, gioco):
+            if not ordine or not isinstance(reale, str) or reale < (inizio or ''):
+                return ''
+            if reale > fine:
+                return None              # il registro non e' ancora arrivato fin qui
+            t = secondi(reale)
+            gm = minuti_del_gioco(gioco) or None
+            prima = [(b, x) for a, b, x in limiti if a is not None and a <= t + 2]
+            for b, x in reversed(prima[-2:]):
+                g0, g1 = x['gm_inizio'], x['gm_fine'] if x['gm_fine'] is not None else x['gm_inizio']
+                dentro = gm is None or g0 is None or g0 - 1 <= gm <= (g1 if g1 is not None else g0) + 1
+                if dentro and (x is prima[-1][1] or b + 10 >= t):
+                    return '%s:%d' % (x['s'], x['r'])
+            return ''
+        return segno, mondo_da_reale, punto
+
+    def completa_mondi(self, pid, mondo_da_reale):
+        """Il mondo delle righe, dei passi e dei traguardi della partita scritti prima dell'onda 3 (dal tempo reale e dal
+        tempo di gioco: mondo_da_reale()), una volta: '' dove non lo si sapra' mai."""
+        for tabella, chiave in (('eventi', 'id'), ('passi', 'rowid'), ('traguardi', 'rowid'),
+                                ('passi_annullati', 'rowid'), ('traguardi_annullati', 'rowid')):
+            for k, reale, gioco in self.db.execute('SELECT %s, reale, gioco FROM %s WHERE partita=? AND mondo IS NULL'
+                                                   % (chiave, tabella), (pid,)).fetchall():
+                m = mondo_da_reale(reale, gioco)
+                if m is not None:
+                    self.db.execute('UPDATE %s SET mondo=? WHERE %s=?' % (tabella, chiave), (m, k))
+
+    def rivedi_annullate(self, pid):
+        """Onda 3 (campo.md, rilievo 4): dopo il caricamento di un salvataggio piu' vecchio cio' che era venuto dopo non e'
+        piu' accaduto. Dall'albero dei rami del registro (registro.py, «I rami e la storia»):
+          - i passi e i traguardi registrati in un tratto abbandonato che nel mondo di adesso non sono piu' veri (lo stato
+            della partita corrente) passano in passi_annullati e traguardi_annullati: non contano piu' per missioni e
+            traguardi, e tornano veri quando ridiventano veri. Restano quelli ancora veri (una statistica, un flag che il
+            salvataggio ha gia'), quelli sui contatori del diario (sessioni, caricamenti: del_diario()) e quelli di
+            carriera. Un passo escluso resta solo se la sua missione e' ancora cominciata;
+          - quelli annullati il cui tratto torna nella storia (si ricarica un salvataggio di quel tratto) tornano com'erano,
+            al posto di una registrazione fatta nel frattempo al campione del caricamento (la sua riga «gia' compiuto»
+            se ne va). Anche quando il salvataggio e' nato prima del diario e il registro non sa di che tratto e'
+            (unisci_ripetuti());
+          - le righe del diario di un tratto abbandonato hanno annullata = 1 (tranne NON_ANNULLABILI, e la riga di un passo
+            o di un traguardo che resta), e 0 quando il tratto torna nella storia: il sito le mostra in grigio, il diario in
+            gioco le salta.
+        Prima di passi e traguardi si rivedono i ricordi (rivedi_ricordi()): un incontro, un luogo, un oggetto del tratto
+        annullato si possono raccontare di nuovo come la prima volta. Una partita arrivata al finale e' compiuta: cio' che
+        e' stato scritto fino alla riga del finale non cambia piu', qualunque salvataggio si carichi dopo.
+        Ricordi, passi e traguardi si rivedono solo per la partita corrente con uno stato (serve il mondo di adesso); per
+        le altre le sole righe, e il resto quando diventano la corrente (passi_da_rivedere)."""
+        segno, mondo_da_reale, punto = self.segni_dei_rami(pid)
+        self.completa_mondi(pid, mondo_da_reale)
+        ora = adesso()
+        congelato = self.db.execute("SELECT MAX(reale) FROM eventi WHERE partita=? AND tipo='finale'", (pid,)).fetchone()[0]
+        if pid == self.partita and isinstance(self.prec, dict):
+            self.passi_da_rivedere.discard(pid)
+            self.rivedi_ricordi(pid, segno, mondo_da_reale, self.prec, congelato)
+            self.rivedi_passi(pid, segno, self.prec, ora, congelato)
+            self.rivedi_traguardi(pid, segno, self.prec, ora, congelato)
+            self.leggi_fatti()
+        else:
+            self.passi_da_rivedere.add(pid)
+        self.unisci_ripetuti(pid, punto, congelato)      # di ogni partita: non serve il mondo di adesso
+        # le righe: la riga che registra un passo o un traguardo che resta non si annulla
+        restano = {}
+        for tabella, campi, tipo in (('passi', "quest || '/' || passo", 'quest'), ('traguardi', 'traguardo', 'traguardo')):
+            for rif, reale, gioco in self.db.execute('SELECT %s, reale, gioco FROM %s WHERE partita=?' % (campi, tabella),
+                                                     (pid,)):
+                restano.setdefault((tipo, rif), []).append((secondi(reale), gioco))
+        cambiate = 0
+        segni = ','.join('?' * len(NON_ANNULLABILI))
+        for eid, tipo, rif, reale, gioco, mondo, ann in self.db.execute(
+                'SELECT id, tipo, rif, reale, gioco, mondo, annullata FROM eventi WHERE partita=? AND tipo NOT IN (%s)'
+                % segni, (pid,) + NON_ANNULLABILI).fetchall():
+            if congelato is not None and reale <= congelato:
+                continue
+            nuovo = segno(mondo, gioco, reale)
+            if nuovo and (tipo, rif) in restano:
+                t = secondi(reale)
+                if any(g == gioco and r is not None and t is not None and abs(r - t) <= VICINO_REALE
+                       for r, g in restano[(tipo, rif)]):
+                    nuovo = 0
+            if nuovo != ann:
+                self.db.execute('UPDATE eventi SET annullata=? WHERE id=?', (nuovo, eid))
+                cambiate += 1
+        if cambiate:
+            self.annullate_gen += 1
+        return cambiate
+
+    def rivedi_passi(self, pid, segno, s, ora, congelato):
+        """I passi della partita corrente (rivedi_annullate()): prima i compiuti, poi gli esclusi (che valgono solo per una
+        missione ancora cominciata), poi quelli annullati che tornano nella storia."""
+        indice = {(q['id'], pa['id']): (q, pa) for q in self.catalogo.get('quest', []) for pa in q.get('passi', [])}
+        colonne = 'quest, passo, reale, gioco, escluso, mondo'
+        for escluso in (0, 1):
+            self.leggi_fatti()
+            for quest, passo, reale, gioco, esc, mondo in self.db.execute(
+                    'SELECT %s FROM passi WHERE partita=? AND escluso=?' % colonne, (pid, escluso)).fetchall():
+                if not segno(mondo, gioco, reale) or congelato is not None and reale <= congelato:
+                    continue
+                q, pa = indice.get((quest, passo), (None, None))
+                if q is not None:
+                    if not escluso and self.valuta_passo(q, pa, s):
+                        continue             # ancora vero nel mondo caricato
+                    if escluso and self.cominciata(q) and self.valuta_escluso(q, pa, s):
+                        continue
+                self.db.execute('INSERT INTO passi_annullati (partita, %s, annullato_reale) VALUES (?,?,?,?,?,?,?,?)'
+                                % colonne, (pid, quest, passo, reale, gioco, esc, mondo, ora))
+                self.db.execute('DELETE FROM passi WHERE partita=? AND quest=? AND passo=?', (pid, quest, passo))
+                self.fatti.discard((quest, passo))
+                self.esclusi.discard((quest, passo))
+        for rid, quest, passo, reale, gioco, esc, mondo in self.db.execute(
+                'SELECT rowid, %s FROM passi_annullati WHERE partita=? ORDER BY reale, rowid' % colonne, (pid,)).fetchall():
+            if segno(mondo, gioco, reale):
+                continue
+            ora_c = self.db.execute('SELECT reale, gioco, mondo FROM passi WHERE partita=? AND quest=? AND passo=?',
+                                    (pid, quest, passo)).fetchone()
+            if ora_c is not None and not self.sostituibile('quest', '%s/%s' % (quest, passo), ora_c, segno, pid):
+                self.db.execute('DELETE FROM passi_annullati WHERE rowid=?', (rid,))
+                continue
+            self.db.execute('DELETE FROM passi WHERE partita=? AND quest=? AND passo=?', (pid, quest, passo))
+            self.db.execute('INSERT INTO passi (partita, %s) VALUES (?,?,?,?,?,?,?)' % colonne,
+                            (pid, quest, passo, reale, gioco, esc, mondo))
+            self.db.execute('DELETE FROM passi_annullati WHERE rowid=?', (rid,))
+
+    def sostituibile(self, tipo, rif, ora_c, segno, pid):
+        """La registrazione di adesso (reale, gioco, mondo) di un passo o di un traguardo puo' lasciare il posto a quella
+        annullata che torna nella storia: se e' anche lei in un tratto abbandonato, o se e' quella «gia' compiuto»
+        scritta al campione del caricamento, di cui allora si toglie la riga (era un doppione della riga che torna)."""
+        reale, gioco, mondo = ora_c
+        if segno(mondo, gioco, reale):
+            return True
+        t = secondi(reale)
+        doppioni = [eid for eid, testo, r in self.db.execute('SELECT id, testo, reale FROM eventi WHERE partita=? AND '
+                                                             'tipo=? AND rif=? AND gioco IS ?', (pid, tipo, rif, gioco))
+                    if GIA in testo and t is not None and secondi(r) is not None and abs(secondi(r) - t) <= VICINO_REALE]
+        for eid in doppioni:
+            self.db.execute('DELETE FROM eventi WHERE id=?', (eid,))
+        return bool(doppioni)
+
+    def rivedi_traguardi(self, pid, segno, s, ora, congelato):
+        """I traguardi della partita corrente (rivedi_annullate()), come i passi; quelli sui contatori del diario
+        (del_diario(): sessioni, caricamenti, tempo) sono del giocatore e restano."""
+        per_id = {t['id']: t for t in self.traguardi}
+        colonne = 'traguardo, reale, gioco, aiuti, mondo'
+        ancora = True
+        while ancora:                # chi dipende da un altro traguardo ('traguardo', 'traguardi') si rivede dopo di lui
+            ancora = False
+            for traguardo, reale, gioco, aiuti, mondo in self.db.execute(
+                    'SELECT %s FROM traguardi WHERE partita=?' % colonne, (pid,)).fetchall():
+                if not segno(mondo, gioco, reale) or congelato is not None and reale <= congelato:
+                    continue
+                t = per_id.get(traguardo)
+                if t is None or del_diario(t.get('condizione') or {}) or self.valuta(t, s):
+                    continue
+                self.db.execute('INSERT INTO traguardi_annullati (partita, %s, annullato_reale) VALUES (?,?,?,?,?,?,?)'
+                                % colonne, (pid, traguardo, reale, gioco, aiuti, mondo, ora))
+                self.db.execute('DELETE FROM traguardi WHERE partita=? AND traguardo=?', (pid, traguardo))
+                self.sbloccati.discard(traguardo)
+                ancora = True
+        for rid, traguardo, reale, gioco, aiuti, mondo in self.db.execute(
+                'SELECT rowid, %s FROM traguardi_annullati WHERE partita=? ORDER BY reale, rowid' % colonne,
+                (pid,)).fetchall():
+            if segno(mondo, gioco, reale):
+                continue
+            ora_c = self.db.execute('SELECT reale, gioco, mondo FROM traguardi WHERE partita=? AND traguardo=?',
+                                    (pid, traguardo)).fetchone()
+            if ora_c is not None and not self.sostituibile('traguardo', traguardo, ora_c, segno, pid):
+                self.db.execute('DELETE FROM traguardi_annullati WHERE rowid=?', (rid,))
+                continue
+            self.db.execute('DELETE FROM traguardi WHERE partita=? AND traguardo=?', (pid, traguardo))
+            self.db.execute('INSERT INTO traguardi (partita, %s) VALUES (?,?,?,?,?,?)' % colonne,
+                            (pid, traguardo, reale, gioco, aiuti, mondo))
+            self.db.execute('DELETE FROM traguardi_annullati WHERE rowid=?', (rid,))
+
+    def unisci_ripetuti(self, pid, punto, congelato):
+        """Un salvataggio nato prima del diario (una partita importata, il sito aggiunto dopo) non ha nel registro l'evento
+        che lo ha scritto: ogni suo caricamento e' un ramo a se', senza un padre comune, e cio' che portava gia' con se' si
+        registrava da capo ogni volta, lasciando un doppione fra gli annullati (23/12/2026). Due registrazioni «gia'
+        compiuto» dello stesso passo o traguardo in due tratti nati caricando lo stesso punto della storia sono la stessa:
+        resta la prima, con la sua data e la sua riga, valida se lo e' una delle due; le altre se ne vanno, con le loro
+        righe (non quelle che il giocatore ha annotato: 'evento:ID'). Un passo escluso senza riga si riconosce dal minuto di
+        gioco. Cio' che e' successo davvero in un tratto abbandonato (una riga senza GIA) non si tocca."""
+        gruppi = {}
+        for tab, chiave, altra, tipo in (('passi', "quest || '/' || passo", 'escluso', 'quest'),
+                                         ('traguardi', 'traguardo', 'aiuti', 'traguardo')):
+            for fonte in (tab + '_annullati', tab):
+                for rid, rif, reale, gioco, mondo, x in self.db.execute(
+                        'SELECT rowid, %s, reale, gioco, mondo, %s FROM %s WHERE partita=? ORDER BY reale, rowid'
+                        % (chiave, altra, fonte), (pid,)).fetchall():
+                    if (tipo, rif) in gruppi or fonte != tab:     # le valide contano solo accanto a un'annullata
+                        if congelato is None or reale > congelato:
+                            gruppi.setdefault((tipo, rif), []).append((fonte, rid, reale, gioco, mondo, x))
+        gruppi = {k: v for k, v in gruppi.items() if len(v) > 1}
+        if not gruppi:
+            return
+        righe = {}
+        for eid, tipo, rif, testo, reale, gioco, mondo in self.db.execute(
+                "SELECT id, tipo, rif, testo, reale, gioco, mondo FROM eventi WHERE partita=? AND tipo IN ('quest', "
+                "'traguardo')", (pid,)):
+            if (tipo, rif) in gruppi:
+                righe.setdefault((tipo, rif), []).append((eid, testo, secondi(reale), gioco, mondo))
+        unioni, via = [], []             # (la registrazione che resta, le ripetute); le righe del diario delle ripetute
+        for (tipo, rif), voci in gruppi.items():
+            uguali = {}
+            for v in voci:
+                fonte, rid, reale, gioco, mondo, x = v
+                t = secondi(reale)
+                sue = [(eid, testo) for eid, testo, r, g, m in righe.get((tipo, rif), ())
+                       if (g, m) == (gioco, mondo) and r is not None and t is not None and abs(r - t) <= VICINO_REALE]
+                if sue and all(GIA in testo for _, testo in sue):
+                    G = punto(mondo, reale)
+                    da = ('punto', G) if G is not None else ('gioco', gioco)
+                elif not sue and tipo == 'quest' and x:
+                    da = ('gioco', gioco)
+                else:
+                    continue
+                uguali.setdefault((da, x if tipo == 'quest' else None), []).append((v, [eid for eid, _ in sue]))
+            for doppie in uguali.values():
+                if len(doppie) > 1:
+                    resta = min(doppie, key=lambda d: (minuti_del_gioco(d[0][3]) or 0, d[0][2], d[1]))
+                    unioni.append((resta[0], [d[0] for d in doppie if d is not resta]))
+                    via += [eid for d in doppie if d is not resta for eid in d[1] if eid not in resta[1]]
+        if not unioni:
+            return
+        try:
+            annotate = self.righe_annotate() if via else set()
+        except AppuntiIlleggibili as e:          # non si sa quali righe sono annotate: si riprova alla prossima revisione
+            print('cronista: appunti del sito illeggibili per ora (%s): i doppioni del diario restano' % e, file=sys.stderr)
+            return
+        for resta, ripetute in unioni:
+            for fonte, rid, *_ in ripetute:
+                self.db.execute('DELETE FROM %s WHERE rowid=?' % fonte, (rid,))
+            fonte, rid = resta[:2]
+            if fonte.endswith('_annullati') and any(not d[0].endswith('_annullati') for d in ripetute):
+                tab = fonte[:-len('_annullati')]
+                colonne = 'partita, quest, passo, reale, gioco, escluso, mondo' if tab == 'passi' else \
+                    'partita, traguardo, reale, gioco, aiuti, mondo'
+                self.db.execute('INSERT INTO %s (%s) SELECT %s FROM %s WHERE rowid=?' % (tab, colonne, colonne, fonte), (rid,))
+                self.db.execute('DELETE FROM %s WHERE rowid=?' % fonte, (rid,))
+        self.db.executemany('DELETE FROM eventi WHERE id=?', [(eid,) for eid in via if eid not in annotate])
+        self.annullate_gen += 1
+
+    def righe_annotate(self):
+        """Gli id delle righe del diario che il giocatore ha annotato dal sito (appunti con rif 'evento:ID').
+        AppuntiIlleggibili se non si possono leggere adesso."""
+        def leggi(db):
+            if not ha_tabella(db, 'appunti'):
+                return set()
+            return {int(r[7:]) for r, in db.execute("SELECT rif FROM appunti WHERE rif LIKE 'evento:%'")
+                    if isinstance(r, str) and r[7:].isdigit()}
+        return self.leggi_appunti(leggi) or set()
+
     # ----- ciclo -----------------------------------------------------------------------
     def giro(self):
         """Un giro: richieste, schermate, coda del registro e lo stato (giro_dello_stato()); poi, se e' andato a buon
         fine, il canto al bivacco (CantoBivacco, F6.7) e il diario in gioco (DiarioGioco), anche a gioco fermo."""
         self.giro_dello_stato()
+        self.rivedi_annullate_tutte()      # onda 3: i rami nella cronaca, dopo lo stato (il mondo caricato e' gia' qui)
         self.canto.giro()
         self.diario.giro()
 
@@ -3615,15 +4365,19 @@ class DiarioGioco:
         avatar, ultimo = self.cr.db.execute('SELECT avatar, (SELECT MAX(id) FROM eventi WHERE partita=?) FROM partite '
                                             'WHERE id=?', (pid, pid)).fetchone() or (None, None)
         passi = frozenset('%s/%s' % f for f in self.cr.fatti) if pid == self.cr.partita else None
-        chiave = (pid, avatar, ultimo, len(self.cr.eseguite), passi, self.firma_appunti, self.spoiler, self.firma_indizi,
+        esclusi = frozenset('%s/%s' % f for f in self.cr.esclusi) if pid == self.cr.partita else None
+        # onda 3: le righe annullate da un caricamento (rivedi_annullate()) cambiano senza righe nuove
+        chiave = (pid, avatar, ultimo, len(self.cr.eseguite), passi, esclusi, self.cr.annullate_gen, self.firma_appunti,
+                  self.spoiler, self.firma_indizi,
                   diario_extra.firma(self.cr, pid, self.spoiler))     # onda 2: voce di oggi, quasi fatti, parole
         firma = self.firma_file()
         if chiave == self.chiave and firma is not None and firma == self.firma:
             return
         if passi is None:
-            passi = frozenset('%s/%s' % r for r in self.cr.db.execute('SELECT quest, passo FROM passi WHERE partita=?',
-                                                                       (pid,)))
-        dati = self.componi(pid, avatar, passi).encode('latin-1')
+            righe = self.cr.db.execute('SELECT quest, passo, escluso FROM passi WHERE partita=?', (pid,)).fetchall()
+            passi = frozenset('%s/%s' % r[:2] for r in righe)
+            esclusi = frozenset('%s/%s' % r[:2] for r in righe if r[2])
+        dati = self.componi(pid, avatar, passi, esclusi).encode('latin-1')
         if not self.letto:
             self.letto = True
             self.scritto = self.leggi_file()
@@ -3663,10 +4417,12 @@ class DiarioGioco:
         return gruppo
 
     def cronaca(self, pid):
-        """Le ultime RIGHE_CRONACA righe significative della partita, dalla piu' vecchia: [(gioco, testo)]."""
+        """Le ultime RIGHE_CRONACA righe significative della partita, dalla piu' vecchia: [(gioco, testo)]. Onda 3: senza
+        le righe annullate da un caricamento (annullata = 1: la pergamena non sa scriverle in grigio); la riga 'ramo'
+        («Tornate al salvataggio delle 9:04…») dice che cosa e' successo."""
         segni = ','.join('?' * len(NON_NEL_DIARIO))
         righe = self.cr.db.execute(
-            'SELECT gioco, testo FROM eventi WHERE partita=? AND tipo NOT IN (%s) AND instr(testo, ?) = 0 '
+            'SELECT gioco, testo FROM eventi WHERE partita=? AND tipo NOT IN (%s) AND instr(testo, ?) = 0 AND annullata=0 '
             'ORDER BY id DESC LIMIT ?' % segni, (pid,) + NON_NEL_DIARIO + (GIA.strip(), RIGHE_CRONACA)).fetchall()
         return righe[::-1]
 
@@ -3678,12 +4434,16 @@ class DiarioGioco:
             return testi[0].strip()
         return None
 
-    def missioni(self, pid, passi):
+    def missioni(self, pid, passi, esclusi=frozenset()):
         """Le missioni aperte con il loro prossimo passo, come «Cosa fare adesso» del sito (missioniAperte() di
         diario.js): fatti i passi del cronista e le spunte del sito; aperte quelle cominciate e non compiute, piu' la prima
-        missione principale, aperta dall'inizio. ([(missione, passo, fatti, tutti)], quante non ancora cominciate)."""
+        missione principale, aperta dall'inizio. Onda 3: cominciata vuol dire con almeno un passo fatto che non e' solo
+        escluso (esclusi: i passi «per un'altra strada», 'missione/passo'): una missione con soli passi esclusi non e'
+        aperta (codice-onda2.md, rilievo 1). ([(missione, passo, fatti, tutti)], quante non ancora cominciate)."""
         gruppo = self.gruppo(pid)
-        fatti = set(passi) | {k for p, k in self.spunte if p in gruppo}
+        spuntati = {k for p, k in self.spunte if p in gruppo}
+        fatti = set(passi) | spuntati
+        veri = (set(passi) - set(esclusi)) | spuntati
         catalogo = [q for q in self.cr.catalogo.get('quest', []) if isinstance(q, dict) and isinstance(q.get('passi'), list)
                     and q['passi'] and all(isinstance(p, dict) for p in q['passi'])]
         catalogo.sort(key=ordine_missione)
@@ -3694,13 +4454,13 @@ class DiarioGioco:
             if all(fatto):
                 continue           # compiuta
             prossimo = q['passi'][fatto.index(False)]
-            if any(fatto) or q is prima:
+            if any(('%s/%s' % (q.get('id'), p.get('id'))) in veri for p in q['passi']) or q is prima:
                 aperte.append((q, prossimo, sum(fatto), len(fatto)))
             else:
                 nuove += 1
         return aperte, nuove
 
-    def componi(self, pid, avatar, passi):
+    def componi(self, pid, avatar, passi, esclusi=frozenset()):
         """Il testo del diario (TELEMETRIA.md §9): righe di al piu' LARGHEZZA_DIARIO caratteri, con \\n in fondo."""
         righe = []
 
@@ -3729,7 +4489,7 @@ class DiarioGioco:
         livello = self.spoiler
         if livello == 0:
             paragrafo('Con lo spoiler «Nessuno» il diario non dice dove andare né chi cercare.')
-        aperte, nuove = self.missioni(pid, passi)
+        aperte, nuove = self.missioni(pid, passi, esclusi)
         note = diario_extra.NoteMissioni(self.cr, pid, livello, self.indizi)   # onda 2: missioni ferme, parole mai chieste
         if not aperte:
             paragrafo('Nessuna missione aperta: le avete compiute tutte.' if self.cr.catalogo.get('quest') else
@@ -3742,8 +4502,11 @@ class DiarioGioco:
                          '(da cominciare)')
             for t in note.ferma(q, fatti):
                 paragrafo(t)
-            if livello == 2 and isinstance(passo.get('testo'), str):
-                paragrafo('Prossimo passo: %s' % passo['testo'])
+            # onda 3 (contenuti.md, rilievo 3): non il testo del passo, al passato («Hai parlato con…»), ma che cosa
+            # fare, all'imperativo e al voi, dal campo 'da_fare' del catalogo; senza, la riga non c'e'
+            da_fare = passo.get('da_fare')
+            if livello == 2 and isinstance(da_fare, str) and da_fare.strip():
+                paragrafo('Che cosa fare: %s' % da_fare.strip())
             if livello >= 1:
                 indizio = (self.indizio('%s/%s' % (q.get('id'), passo.get('id'))) or
                            'Per questo passo il diario non ha ancora un indizio.')
@@ -4055,7 +4818,7 @@ def soggetti_della_condizione(c, fuori=None, luogo=None, insieme=False):
             soggetti_della_condizione(x, fuori, luogo, insieme)
     elif isinstance(c, dict) and c.get('tipo') != 'non':
         t = c.get('tipo')
-        if t in ('flag', 'compagnia') and intero(c.get('npc')) is not None:
+        if t in ('flag', 'compagnia', 'chiesto', 'detto') and intero(c.get('npc')) is not None:
             fuori.add('png:%d' % c['npc'])
         elif t in ('oggetto', 'posseduti', 'oggetti'):
             o = c.get('obj')
@@ -4277,7 +5040,7 @@ class CantoBivacco:
         r = cr.db.execute("SELECT id, reale FROM eventi WHERE partita=? AND tipo='canto' ORDER BY id DESC LIMIT 1",
                           (pid,)).fetchone()
         dal, reale_dal = (r[0], r[1]) if r else (0, '')
-        righe = cr.db.execute('SELECT id, tipo, testo, rif, gioco, x, y, z FROM eventi WHERE partita=? AND id>? '
+        righe = cr.db.execute('SELECT id, tipo, testo, rif, gioco, x, y, z FROM eventi WHERE partita=? AND id>? AND annullata=0 '
                               'ORDER BY id DESC LIMIT ?', (pid, dal, MAX_RIGHE_FINESTRA)).fetchall()
         cantate = set(m['cantate'])
         fuori = []
@@ -4311,8 +5074,7 @@ class CantoBivacco:
             pa = next((pa for pa in (q or {}).get('passi') or [] if isinstance(pa, dict)
                        and '%s/%s' % (q.get('id'), pa.get('id')) == rif), None)
             # un passo «escluso» (la strada diversa: valuta_catalogo()) non e' una gesta
-            if pa and isinstance(pa.get('escluso_testo'), str) and q and isinstance(q.get('titolo'), str) \
-                    and testo.startswith('%s: %s' % (q['titolo'], pa['escluso_testo'])):
+            if pa and q and isinstance(q.get('titolo'), str) and testo_del_passo(q, pa, testo) == 'escluso_testo':
                 return None
             if q and isinstance(q.get('titolo'), str):
                 return fatta('missione', 'quest:' + rif, {'titolo': q['titolo']},
@@ -4334,7 +5096,7 @@ class CantoBivacco:
             nome = cr.nome_oggetto(int(rif))
             return fatta('oggetto', 'oggetto:' + rif, {'oggetto': art + ('' if art.endswith("'") else ' ') + nome},
                          valore - PRIORITA_CANTO['oggetto'], ['obj:' + rif])
-        if tipo == 'luogo' and testo.startswith('Arrivi per la prima volta') and rif in cr.per_en:
+        if tipo == 'luogo' and testo.startswith(PRIMA_VOLTA) and rif in cr.per_en:
             l = cr.per_en[rif]
             nome, arrivo, plurale = luogo_cantato(l)
             prio = 20 if str(l.get('nome', '')).startswith('Santuario') else 15 if rif in CITTA else \
@@ -4355,7 +5117,7 @@ class CantoBivacco:
                          soggetti=['png:' + rif])
         if tipo == 'viaggio' and None not in (x, y, z):
             return fatta('portale', 'portale:%d,%d,%d' % (x, y, z))
-        if tipo == 'karma' and testo.startswith('Il tuo karma sale'):
+        if tipo == 'karma' and testo.startswith(KARMA_SALE):
             return fatta('karma', 'karma:' + testo.split(':')[-1].strip(' .'))
         if tipo == 'livello_personaggio':
             # il bardo non canta di se': i suoi livelli no (come le sue reazioni, il suo arrivo, l'incontro con lui)
@@ -4365,7 +5127,7 @@ class CantoBivacco:
                 return fatta('crescita', 'crescita:%s:%d' % (rif, lv), {'nome': mm.group(1), 'livello': numero_it(lv)},
                              soggetti=['grado:%d' % lv, 'grado:%s:%d' % (rif, lv)])
             return None
-        if tipo == 'livello' and testo.startswith('Scendi ') and None not in (x, y, z):
+        if tipo == 'livello' and testo.startswith(SCENDE) and None not in (x, y, z):
             return fatta('discesa', 'discesa:%d:%d:%d' % (z, x // 32, y // 32), soggetti=['livello:%d' % z])
         if tipo == 'gargoyle':
             return fatta('gargoyle', 'gargoyle', soggetti=['gargoyle'])
@@ -4373,9 +5135,11 @@ class CantoBivacco:
             if int(rif) == cantore:
                 return None
             return fatta('incontro', 'incontro:' + rif, {'nome': cr.nome_png(int(rif))}, soggetti=['png:' + rif])
-        if tipo == 'veicolo' and testo.startswith('Sali ') and testo.endswith('.'):
-            obj = next((o for o, v in VEICOLI.items() if v == testo[5:-1]), None)
-            return fatta('veicolo', 'veicolo:' + testo, {'mezzo': testo[5:-1]},
+        if tipo == 'veicolo' and testo.startswith(SALE) and testo.endswith('.'):
+            mezzo = testo.split(' ', 1)[1][:-1]
+            obj = next((o for o, v in VEICOLI.items() if v == mezzo), None)
+            # la chiave resta quella delle righe al «tu»: la memoria delle imprese cantate la ricorda cosi'
+            return fatta('veicolo', 'veicolo:Sali %s.' % mezzo, {'mezzo': mezzo},
                          soggetti=['veicolo:%d' % obj] if obj else ())
         return None
 
@@ -4758,6 +5522,8 @@ REQUISITI = {
     'carriera': ({}, {'min': _num}),
     'conteggio': ({}, {'min': _num}),
     'cavalca': ({}, {'min': _num}),
+    'chiesto': ({'npc': _int, 'chiavi': lambda v: _testo(v) or isinstance(v, list) and bool(v) and all(_testo(x) for x in v)}, {}),
+    'detto': ({'npc': _int, 'testo': lambda v: _testo(v) and len(v.strip()) >= 4}, {}),
     'altro': ({}, {}),
 }
 
@@ -5112,53 +5878,57 @@ def completa_memoria(mem):
     return mem
 
 
-def T(id_, titolo, descrizione, condizione, segreto=False, categoria='viaggio'):
+def T(id_, titolo, descrizione, condizione, segreto=False, categoria='viaggio', spoiler=0):
+    # onda 3 (sessione CONTENUTI, contenuti.md 16 e 24): il livello di spoiler della carta, come nel catalogo e nei
+    # traguardi nuovi, subito dopo 'segreto'; testi al voi e senza un genere per l'Avatar
     return {'id': id_, 'titolo': titolo, 'descrizione': descrizione, 'condizione': condizione,
-            'segreto': segreto, 'categoria': categoria, 'fonte': 'cronista.py'}
+            'segreto': segreto, 'spoiler': spoiler, 'categoria': categoria, 'fonte': 'cronista.py'}
 
 
 RUNE = list(range(242, 250))
 # traguardi che non dipendono dai dialoghi: viaggi, crescita, virtu', meccaniche
 # (il karma al massimo e' karma_99 del catalogo)
 TRAGUARDI_GENERALI = [
-    T('g_primi_passi', 'Il ritorno', 'Rimetti piede in Britannia.', {'tipo': 'stat', 'nome': 'sessioni', 'min': 1}),
-    T('g_camminatore', 'Viandante', 'Percorri mille passi.', {'tipo': 'stat', 'nome': 'passi', 'min': 1000}),
-    T('g_pellegrino', 'Pellegrino instancabile', 'Percorri diecimila passi.', {'tipo': 'stat', 'nome': 'passi', 'min': 10000}),
-    T('g_citta_3', 'Uomo di mondo', 'Visita tre città.', {'tipo': 'stat', 'nome': 'citta_visitate', 'min': 3}),
-    T('g_citta_tutte', 'Tutte le strade di Britannia', 'Visita tutte le dodici città.', {'tipo': 'stat', 'nome': 'citta_visitate', 'min': 12}),
-    T('g_dungeon_1', 'Nel buio', 'Scendi per la prima volta sotto terra.', {'tipo': 'stat', 'nome': 'livelli_1', 'min': 1}),
-    T('g_profondo', 'Il cuore della terra', 'Raggiungi il quarto livello dei sotterranei.', {'tipo': 'livello', 'z': 4}),
-    T('g_dungeon_tutti', 'Esploratore delle profondità', 'Entra in tutti e sette i grandi sotterranei.', {'tipo': 'stat', 'nome': 'dungeon_visitati', 'min': 7}),
-    T('g_gargoyle', "Dall'altra parte del mondo", 'Metti piede nella Terra dei Gargoyle.', {'tipo': 'livello', 'z': 5}),
-    T('g_lingua', 'Parlare con il nemico', 'Impara la lingua dei gargoyle.', {'tipo': 'gargoyle'}, categoria='virtù'),
-    T('g_nave', 'Capitano', 'Sali a bordo di una nave.', {'tipo': 'veicolo', 'obj': 412}),
-    T('g_mongolfiera', 'Più in alto dei gabbiani', 'Vola in mongolfiera.', {'tipo': 'veicolo', 'obj': 423}),
-    T('g_zattera', 'Alla deriva', 'Naviga su una zattera.', {'tipo': 'veicolo', 'obj': 415}, segreto=True),
-    T('g_png_10', 'Volti nuovi', 'Conosci dieci abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 10}, categoria='incontri'),
-    T('g_png_50', 'Tutti ti conoscono', 'Conosci cinquanta abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 50}, categoria='incontri'),
-    T('g_png_100', 'Amico di tutti', 'Conosci cento abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 100}, categoria='incontri'),
+    T('g_primi_passi', 'Il ritorno', 'Rimettete piede in Britannia.', {'tipo': 'stat', 'nome': 'sessioni', 'min': 1}),
+    T('g_camminatore', 'Viandante', 'Percorrete mille passi.', {'tipo': 'stat', 'nome': 'passi', 'min': 1000}),
+    T('g_pellegrino', 'Pellegrino instancabile', 'Percorrete diecimila passi.', {'tipo': 'stat', 'nome': 'passi', 'min': 10000}),
+    T('g_citta_3', 'Giramondo', 'Visitate tre città.', {'tipo': 'stat', 'nome': 'citta_visitate', 'min': 3}),
+    T('g_citta_tutte', 'Tutte le strade di Britannia', 'Visitate tutte e dodici le città.', {'tipo': 'stat', 'nome': 'citta_visitate', 'min': 12}),
+    T('g_dungeon_1', 'Nel buio', 'Scendete per la prima volta sotto terra.', {'tipo': 'stat', 'nome': 'livelli_1', 'min': 1}),
+    T('g_profondo', 'Il cuore della terra', 'Raggiungete il quarto livello dei sotterranei.', {'tipo': 'livello', 'z': 4}),
+    T('g_dungeon_tutti', 'Esploratore delle profondità', 'Entrate in tutti e sette i grandi sotterranei.', {'tipo': 'stat', 'nome': 'dungeon_visitati', 'min': 7}),
+    T('g_gargoyle', "Dall'altra parte del mondo", 'Mettete piede nella Terra dei Gargoyle.', {'tipo': 'livello', 'z': 5},
+      spoiler=1),
+    T('g_lingua', 'Parlare con il nemico', 'Imparate la lingua dei gargoyle.', {'tipo': 'gargoyle'}, categoria='virtù', spoiler=1),
+    T('g_nave', 'Capitano', 'Salite a bordo di una nave.', {'tipo': 'veicolo', 'obj': 412}),
+    T('g_mongolfiera', 'Più in alto dei gabbiani', 'Volate in mongolfiera.', {'tipo': 'veicolo', 'obj': 423}),
+    T('g_zattera', 'Alla deriva', 'Navigate su una zattera.', {'tipo': 'veicolo', 'obj': 415}, segreto=True),
+    T('g_png_10', 'Volti nuovi', 'Conoscete dieci abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 10}, categoria='incontri'),
+    T('g_png_50', 'Tutti vi conoscono', 'Conoscete cinquanta abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 50}, categoria='incontri'),
+    T('g_png_100', 'Di casa in tutta Britannia', 'Conoscete cento abitanti di Britannia.', {'tipo': 'stat', 'nome': 'png_conosciuti', 'min': 100}, categoria='incontri'),
     # compagni_max conta i membri della compagnia, Avatar compreso (al massimo otto)
-    T('g_compagnia_6', 'Una piccola armata', "Viaggia in una compagnia di sei: l'Avatar e cinque compagni.", {'tipo': 'stat', 'nome': 'compagni_max', 'min': 6}, categoria='incontri'),
-    T('g_compagnia_8', 'La compagnia al completo', "Riempi la compagnia: l'Avatar e sette compagni, il massimo possibile.", {'tipo': 'stat', 'nome': 'compagni_max', 'min': 8}, categoria='incontri'),
-    T('g_livello_4', 'Fama crescente', 'Un membro della compagnia raggiunge il quarto livello.', {'tipo': 'stat', 'nome': 'livello_max', 'min': 4}, categoria='crescita'),
-    T('g_livello_8', 'Leggenda vivente', "Raggiungi l'ottavo livello.", {'tipo': 'stat', 'nome': 'livello_max', 'min': 8}, categoria='crescita'),
-    T('g_karma_basso', "Sulla via dell'ombra", 'Lascia precipitare il karma nella fascia più bassa.', {'tipo': 'karma_max', 'valore': 19}, segreto=True, categoria='virtù'),
-    T('g_morte', 'Non è che un sonno', 'Cadi in battaglia e torna in vita.', {'tipo': 'stat', 'nome': 'morti', 'min': 1}, segreto=True, categoria='crescita'),
-    T('g_morte_5', 'Cliente abituale di Lord British', 'Torna dalla morte cinque volte.', {'tipo': 'stat', 'nome': 'morti', 'min': 5}, segreto=True, categoria='crescita'),
-    T('g_giorni_7', 'Una settimana in Britannia', 'Resta in Britannia sette giorni di gioco.', {'tipo': 'stat', 'nome': 'giorni', 'min': 7}),
-    T('g_giorni_28', 'Un mese di viaggio', 'Resta in Britannia ventotto giorni di gioco.', {'tipo': 'stat', 'nome': 'giorni', 'min': 28}),
+    T('g_compagnia_6', 'Una piccola armata', "Viaggiate in una compagnia di sei: l'Avatar e cinque compagni.", {'tipo': 'stat', 'nome': 'compagni_max', 'min': 6}, categoria='incontri'),
+    T('g_compagnia_8', 'La compagnia al completo', "Riempite la compagnia: l'Avatar e sette compagni, il massimo possibile.", {'tipo': 'stat', 'nome': 'compagni_max', 'min': 8}, categoria='incontri'),
+    T('g_livello_4', 'Fama crescente', 'Portate un membro della compagnia al quarto livello.', {'tipo': 'stat', 'nome': 'livello_max', 'min': 4}, categoria='crescita'),
+    T('g_livello_8', 'Leggenda vivente', "Portate un membro della compagnia all'ottavo livello.", {'tipo': 'stat', 'nome': 'livello_max', 'min': 8}, categoria='crescita'),
+    T('g_karma_basso', "Sulla via dell'ombra", 'Lasciate precipitare il karma nella fascia più bassa.', {'tipo': 'karma_max', 'valore': 19}, segreto=True, categoria='virtù'),
+    T('g_morte', 'Non è che un sonno', 'Cadete in battaglia e tornate in vita.', {'tipo': 'stat', 'nome': 'morti', 'min': 1}, segreto=True, categoria='crescita'),
+    T('g_morte_5', 'Cliente abituale di Lord British', 'Tornate dalla morte cinque volte.', {'tipo': 'stat', 'nome': 'morti', 'min': 5}, segreto=True, categoria='crescita'),
+    T('g_giorni_7', 'Una settimana in Britannia', 'Restate in Britannia sette giorni di gioco.', {'tipo': 'stat', 'nome': 'giorni', 'min': 7}),
+    T('g_giorni_28', 'Un mese di viaggio', 'Restate in Britannia ventotto giorni di gioco.', {'tipo': 'stat', 'nome': 'giorni', 'min': 28}),
     # F6.1 (PROGETTO_F6.md §3.2, D10 a): le rune possedute almeno una volta, perche' quelle dell'Onore e della
     # Compassione si restituiscono; gli id restano, e chi li aveva li tiene. Anche la prima: chi prende l'Onore e
     # la riporta fra due letture dello stato la conta dai flag (RUNE_DAI_FLAG), e «Metà del cammino» a 1/4 con «La prima runa»
     # ancora da sbloccare non tornerebbe (collaudo dell'8/10)
-    T('g_runa_1', 'La prima runa', 'Ottieni una delle otto rune delle virtù.', {'tipo': 'posseduti', 'obj': RUNE, 'min': 1}, categoria='virtù'),
-    T('g_rune_4', 'Metà del cammino', 'Ottieni quattro rune delle virtù.', {'tipo': 'posseduti', 'obj': RUNE, 'min': 4}, categoria='virtù'),
-    T('g_rune_8', 'Le otto rune', 'Ottieni tutte le otto rune delle virtù (non serve averle con te tutte insieme).',
+    T('g_runa_1', 'La prima runa', 'Ottenete una delle otto rune delle virtù.', {'tipo': 'posseduti', 'obj': RUNE, 'min': 1}, categoria='virtù'),
+    T('g_rune_4', 'Metà del cammino', 'Ottenete quattro rune delle virtù.', {'tipo': 'posseduti', 'obj': RUNE, 'min': 4}, categoria='virtù'),
+    T('g_rune_8', 'Le otto rune', 'Ottenete tutte e otto le rune delle virtù (non serve averle con voi tutte insieme).',
       {'tipo': 'posseduti', 'obj': RUNE, 'min': 8}, categoria='virtù'),
-    T('g_libro_magia', 'Apprendista', 'Possiedi un libro di magia.', {'tipo': 'oggetto', 'obj': 57}, categoria='crescita'),
+    T('g_libro_magia', 'Apprendista', 'Possedete un libro di magia.', {'tipo': 'oggetto', 'obj': 57}, categoria='crescita'),
     # il Codex pesa 0 e non si raccoglie: il traguardo e' leggerlo (look_sign, qualita' 128: evento «lettura» obj 59, testo
     # 127 di libri.json), non tenerlo (audit del 15/12/2026, sessione MISSIONI)
-    T('g_codex', 'Il Codex della Saggezza Suprema', 'Leggi il Codex.', {'tipo': 'conteggio', 'metrica': 'letture', 'k1': [59], 'min': 1}, segreto=True, categoria='virtù'),
+    T('g_codex', 'Il Codex della Saggezza Suprema', 'Leggete il Codex.', {'tipo': 'conteggio', 'metrica': 'letture', 'k1': [59], 'min': 1}, segreto=True, categoria='virtù',
+      spoiler=1),
 ]
 
 
@@ -5171,6 +5941,9 @@ def main():
     ap.add_argument('--scrivi-generali', metavar='FILE', help='scrive i traguardi generali in JSON (per il sito) ed esce')
     ap.add_argument('--ricalcola-statistiche', action='store_true',
                     help='rifa\' da capo cubo, battaglie e record del motore dagli eventi grezzi (F5.6) ed esce')
+    ap.add_argument('--rivoce', action='store_true',
+                    help='riscrive al «voi» le righe del diario scritte al «tu» dai cronisti di prima dell\'onda 3 (prima ne '
+                         'fa una copia, privato/cronaca.prima-del-voi.sqlite) ed esce')
     ap.add_argument('--gioco', metavar='CARTELLA',
                     help='la cartella del gioco di cui gioca.sh tiene il lucchetto: dice se il gioco e\' ancora aperto')
     ap.add_argument('--da-gioca', action='store_true',
@@ -5184,7 +5957,7 @@ def main():
         return 0
     os.umask(0o027)                  # il sito (il gruppo di privato/) legge la cronaca, non la scrive
     privato = os.path.join(a.sito, 'privato')
-    ciclo = not (a.ricalcola_statistiche or a.richieste or a.una_volta)
+    ciclo = not (a.ricalcola_statistiche or a.richieste or a.una_volta or a.rivoce)
     # il cronista che gira col gioco dice tutto anche in privato/cronista.log (lanciato da un'icona nessuno legge il
     # terminale) e il suo stato in privato/cronista.stato (Battito): il sito li mostra
     if ciclo:
@@ -5216,8 +5989,9 @@ def main():
             break
         except OSError:
             pass
-        if a.ricalcola_statistiche:
-            print('cronista: un altro cronista e\' al lavoro su questo sito: fermalo prima di ricalcolare', file=sys.stderr)
+        if a.ricalcola_statistiche or a.rivoce:
+            print('cronista: un altro cronista e\' al lavoro su questo sito: fermalo prima di %s'
+                  % ('ricalcolare' if a.ricalcola_statistiche else 'riscrivere le righe'), file=sys.stderr)
             return 1
         if not ciclo:
             print('cronista: un altro cronista (processo %s) e\' al lavoro su questo sito: fa lui' % chi_tiene(percorso_blocco),
@@ -5268,6 +6042,19 @@ def main():
               % (len(fatte), time.monotonic() - t0, ('; lasciate com\'erano (archivio illeggibile): %s'
                                                       % ', '.join(map(str, saltate))) if saltate else ''))
         return 0
+    if a.rivoce:
+        copia = os.path.join(privato, 'cronaca.prima-del-voi.sqlite')
+        if not os.path.lexists(copia):       # la prima volta: la cronaca com'era, prima di toccarla
+            os.close(os.open(copia, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600))
+            altra = sqlite3.connect(copia)
+            c.db.backup(altra)
+            altra.close()
+        cambiate = c.rivoce()
+        c.db.commit()
+        print('cronista: %s al «voi»%s; la cronaca di prima e\' in %s'
+              % (conta_it(sum(cambiate.values()), 'riga riscritta', 'righe riscritte'),
+                 ' (%s)' % ', '.join('%s %d' % x for x in sorted(cambiate.items())) if cambiate else '', copia))
+        return 0
     if a.richieste:
         c.applica_richieste()
         return 0
@@ -5275,6 +6062,7 @@ def main():
         c.mtime = 0                  # il giro di prova legge lo stato che c'e', anche se non e' nuovo
         c.giro()
         c.giro_registro()            # i rami nuovi che aspettavano lo stato appena letto
+        c.rivedi_annullate_tutte()
         c.tel.scarica()              # il calore del giro nella tabella: il prossimo giro e' di un altro processo
         c.db.commit()
         return 0
@@ -5337,6 +6125,7 @@ def main():
             traceback.print_exc()
         # e gli ultimi segmenti del registro: nessuno stato verra' piu' a dire la partita di un ramo nuovo
         c.giro_registro(ultimo=True)
+        c.rivedi_annullate_tutte()
         c.chiudi_sessione()
         c.db.commit()
         c.archivia_finite()

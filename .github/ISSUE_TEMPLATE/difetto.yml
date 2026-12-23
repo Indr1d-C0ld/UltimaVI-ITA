@@ -1,0 +1,57 @@
+name: Difetto
+description: Qualcosa non funziona, nel gioco, nel sito, nell'installazione o negli strumenti
+title: "Difetto: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Che parte
+      options:
+        - Il gioco (ScummVM italiana)
+        - Il sito, compagno di viaggio
+        - Il diario, le missioni o i traguardi (cronista)
+        - Installazione e aggiornamento
+        - Gli strumenti di traduzione
+        - Non lo so
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Che cosa hai fatto
+      description: I passi per rivederlo, uno per riga. Per il gioco, dove eri e con chi.
+    validations:
+      required: true
+  - type: textarea
+    id: esito
+    attributes:
+      label: Che cosa è successo, e che cosa ti aspettavi
+    validations:
+      required: true
+  - type: textarea
+    id: messaggio
+    attributes:
+      label: Il messaggio d'errore, intero
+      description: Quello del terminale. Per il cronista le ultime righe di sito/privato/cronista.log. Prima di incollare togli nomi e percorsi tuoi.
+      render: text
+  - type: input
+    id: versione
+    attributes:
+      label: Versione
+      description: Il numero in fondo alle pagine del sito, o nel file VERSIONE; se puoi anche «git log -1 --oneline».
+      placeholder: "0.10.0"
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      description: La distribuzione e, se riguarda il sito, il browser.
+      placeholder: "Debian 13, Firefox 140"
+  - type: checkboxes
+    id: originale
+    attributes:
+      label: L'originale
+      options:
+        - label: C'è anche nell'Ultima VI originale in inglese (se lo sai)

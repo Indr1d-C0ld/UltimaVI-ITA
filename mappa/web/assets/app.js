@@ -185,6 +185,25 @@
     var k = fig.chiave + ':' + (bordo || 0);
     return urlTele[k] || (urlTele[k] = tela(fig, bordo).toDataURL('image/png'));
   }
+  // Onda 3 (S1; sito.md difetto 11): la stessa figura in sei grigi della tavolozza (00 1b 19 17 14 0f, per luminosita'), per
+  // il segno dell'Avatar a gioco spento: prima era un filter: grayscale con opacita', colori fuori tavolozza
+  var GRIGI_FERMO = [[24, 0x00], [64, 0x45], [104, 0x65], [150, 0x86], [205, 0xba], [256, 0xff]];
+  function urlTelaGrigia(fig, bordo) {
+    var k = fig.chiave + ':' + (bordo || 0) + ':grigia';
+    if (urlTele[k]) return urlTele[k];
+    var da = tela(fig, bordo), c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = da.width; c.height = da.height;
+    g.drawImage(da, 0, 0);
+    var d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      if (!p[i + 3]) continue;
+      var luce = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2], j = 0;
+      while (luce >= GRIGI_FERMO[j][0] && j < GRIGI_FERMO.length - 1) j++;
+      p[i] = p[i + 1] = p[i + 2] = GRIGI_FERMO[j][1];
+    }
+    g.putImageData(d, 0, 0);
+    return (urlTele[k] = c.toDataURL('image/png'));
+  }
   // posa una figura su un canvas: (cx, cy) l'angolo in alto a sinistra della casella (0, 0), S pixel dello schermo per
   // pixel della tessera
   function posa(ctx, fig, bordo, cx, cy, S) {
@@ -574,7 +593,7 @@
   // velo della mappa esplorata le copre come i luoghi. I dati arrivano la prima volta che lo strato si accende; la
   // partita (api.php?azione=personaggi: chi si e' incontrato, i passi) si rilegge al piu' una volta al minuto
   var stratoBotteghe = L.layerGroup();
-  var bott = { dati: null, ctx: U6.Botteghe.contesto(null), promessa: null, partita: null, letta: 0, firma: '', conosciuti: '' };
+  var bott = { dati: null, ctx: U6.Botteghe.contesto(null), promessa: null, partita: null, letta: 0, firma: '', conosciuti: '', uccisi: {}, firmaMorti: '[]' };
   function caricaBotteghe() {
     if (!bott.promessa) {
       bott.promessa = json('botteghe').then(function (d) { bott.dati = d && Array.isArray(d.botteghe) ? d : { botteghe: [] }; },
@@ -592,6 +611,11 @@
         bott.ctx = U6.Botteghe.contesto(r && !r.errore && Array.isArray(r.partite) ? r : null);
         if (prima.partita !== bott.ctx.partita || JSON.stringify(r && r.conosciuti) !== bott.conosciuti) { bott.firma = ''; vicini.firma = ''; }
         bott.conosciuti = JSON.stringify(r && r.conosciuti);
+        // onda 3 (campo.md 15): chi la partita ha visto morire non si disegna piu' (gli oggetti raccolti restano: il
+        // registro non dice quali sono)
+        var morti = {}, firmaMorti = JSON.stringify((r && r.uccisi) || []);
+        ((r && r.uccisi) || []).forEach(function (n) { morti[n] = true; });
+        if (firmaMorti !== bott.firmaMorti) { bott.firmaMorti = firmaMorti; bott.uccisi = morti; ridisegna(stratoPng, false); }
       }, function () { /* resta la partita di prima */ });
     }
     return bott.partita;
@@ -649,7 +673,7 @@
     var h = '<h3>' + esc(vista === 'anonima' ? '???' : b.nome) + '</h3><div>' +
       esc((vista !== 'anonima' && b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + ' · ' + (qui ? qui.nome : b.citta)) + '</div>';
     if (vista === 'anonima') {
-      return h + '<div>' + esc(testoBottega(b, a, q, l)) + '</div><div><small>Non l\'hai ancora incontrato: il listino si vede quando lo conosci ' +
+      return h + '<div>' + esc(testoBottega(b, a, q, l)) + '</div><div><small>Non l\'avete ancora incontrato: il listino si vede quando lo conoscete ' +
         '(livello di spoiler «Nessuno»).</small></div>' + rigaPosizione(d.x, d.y, d.z);
     }
     h += '<div>' + esc(testoBottega(b, a, q, l)) + '</div>';
@@ -857,7 +881,7 @@
     }
     return fuori.sort(function (a, c) { return a.y - c.y || a.x - c.x; });
   }
-  function pngVisibile(v) { return !velato(v.x, v.y); }
+  function pngVisibile(v) { return !velato(v.x, v.y) && !(v.p && bott.uccisi[v.p.id]); }
   // la figura di un PNG: la sua tessera se sprite.json ne da' una propria (png), se no quella del suo oggetto
   function figuraPng(p) {
     var t = SPRITE.png[p.id];
@@ -1382,7 +1406,7 @@
       }
       return '';
     }, function () {
-      return 'La nota non è stata salvata: errore di collegamento. Riprova.';
+      return 'La nota non è stata salvata: errore di collegamento. Riprovate.';
     }).then(function (errore) {
       if (apertura !== aperturaNota) { if (errore) alert(errore); return; }   // intanto si e' aperta un'altra nota
       pulsante.disabled = false;
@@ -1583,7 +1607,7 @@
   function iconaVivo(fig, pt, bordo, classe) {
     var w = (16 * fig.w + 2 * bordo) * pt, h = (16 * fig.h + 2 * bordo) * pt;
     return L.divIcon({ className: 'segno-sprite ' + classe, iconSize: [w, h],
-      iconAnchor: [(bordo - 16 * fig.x0 + 8) * pt, (bordo - 16 * fig.y0 + 8) * pt], html: '<img alt="" src="' + urlTela(fig, bordo) + '">' });
+      iconAnchor: [(bordo - 16 * fig.x0 + 8) * pt, (bordo - 16 * fig.y0 + 8) * pt], html: '<img alt="" src="' + (/avatar-fermo/.test(classe) ? urlTelaGrigia : urlTela)(fig, bordo) + '">' });
   }
   function popupAvatar() {
     var v = +stato.veicolo || 0;
@@ -2152,7 +2176,7 @@
     presenza: { rampa: 'ambra', nome: 'presenza', misura: durata, vuoto: 'nessuna presenza registrata',
       conta: 'Il tempo passato in ogni zona.' },
     cadute: { rampa: 'fuoco', nome: '', misura: function (v) { return v + (v === 1 ? ' caduta' : ' cadute'); }, vuoto: 'nessuna caduta registrata',
-      conta: 'Le morti dell\'Avatar e i compagni caduti.' },
+      conta: 'Le cadute dell\'Avatar e dei compagni.' },
     mare: { rampa: 'mare', nome: 'per mare', misura: durata, vuoto: 'nessun viaggio per mare registrato',
       conta: 'Il tempo in nave, in scialuppa o sulla zattera.' },
     cielo: { rampa: 'mare', nome: 'in mongolfiera', misura: durata, vuoto: 'nessun volo registrato',
@@ -2169,7 +2193,7 @@
   var TIPI_EVENTO = {
     sessione: ['Sessione', 890], luogo: ['Luogo', 614], livello: ['Profondità', 630], incontro: ['Incontro', 402],
     compagnia: ['Compagnia', 384], livello_personaggio: ['Crescita', 527], karma: ['Karma', 872], oggetto: ['Oggetto', 623],
-    quest: ['Missione', 691], traguardo: ['Traguardo', 592], morte: ['Morte', 892], finale: ['Finale', 570],
+    quest: ['Missione', 691], traguardo: ['Traguardo', 592], morte: ['Caduta', 892], finale: ['Finale', 570],
     veicolo: ['Viaggio', 688], viaggio: ['Portale', 605], gargoyle: ['Lingue', 691], partita: ['Partita', 409],
     record: ['Record', 527], schermata: ['Schermata', 678],
     reazione: ['Voci', 403]  // F6.2: come in diario.js, il mondo si accorge di te

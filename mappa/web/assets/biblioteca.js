@@ -76,7 +76,7 @@
   }
   function rigaSpoiler(l, testi) {
     return '<p class="nota-grigia riga-spoiler">Livello di spoiler: <strong>' + NOMI_SPOILER[l] + '</strong>. ' + esc(testi[l]) +
-      ' <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>';
+      ' <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Si cambia nelle Preferenze</button></p>';
   }
   function intestazione(titolo, tessera, righe) {
     return '<header class="testata-documento"><span class="sigillo-libro" aria-hidden="true">' + U6.tesseraHtml(tessera) + '</span><div><h1>' +

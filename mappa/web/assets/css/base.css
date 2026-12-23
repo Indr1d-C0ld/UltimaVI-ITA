@@ -98,7 +98,8 @@
      tessera sia il pixel intero dello schermo piu' vicino a 1 px CSS, cioe' circa 16 px come il testo di lettura
      accanto, a ogni scala (con --px 2 e' .5) */
   --s-mezza: .5;
-  --largo-pagina: 1100px;                 /* la colonna del contenuto (.pagina-interna) */
+  --largo-pagina: 1280px;                 /* la colonna del contenuto (.pagina-interna): una sola per tutte le pagine (onda 3,
+                                             sito.md difetto 4), cosi' il titolo non salta da una pagina all'altra */
 
   /* la testata e lo schermo; --alto-barra e' la barra fissa in basso del telefono: va sommata a tutto cio' che e'
      ancorato in basso (e --basso-cornice, la cornice sotto, dove c'e') */
@@ -137,7 +138,7 @@
   --basso-cornice: 0px;
   --cornice: 0px;
 }
-:root.testata-piena.senza-etichette { --alto-comandi: calc(38 * var(--px)); }
+/* onda 3: senza le etichette resta l'altezza di prima, perche' il nome della sezione aperta resta sotto il suo pulsante */
 /* la Mappa quando le etichette entrano (U6.adattaTestata, onda 1 D10): la barra si alza quanto un'etichetta */
 :root.testata-compatta.con-etichette { --alto-comandi: calc(37 * var(--px)); }
 
@@ -151,7 +152,7 @@
    sarebbe 2,5), almeno uno */
 @media (max-width: 700px) {
   :root { --px-cornice: max(var(--pixel-schermo), round(calc(var(--px) / 2), var(--pixel-schermo)));
-    --alto-comandi: calc(14 * var(--px)); --alto-barra: calc(28 * var(--px) + env(safe-area-inset-bottom, 0px)); }
+    --alto-comandi: calc(14 * var(--px)); --alto-barra: calc(38 * var(--px) + env(safe-area-inset-bottom, 0px)); }
   :root.testata-compatta { --alto-comandi: calc(26 * var(--px)); }
 }
 
@@ -264,21 +265,37 @@ img { max-width: 100%; }
   padding: calc(2 * var(--px)) calc(8 * var(--px)) calc(20 * var(--px)); }
 .pagina h1 { margin-top: calc(2 * var(--px)); }
 
-/* la barra dei comandi: riga di data sopra i pulsanti, come nel gioco, e il cielo a destra */
+/* la barra dei comandi (onda 3, sito.md proposta 1): sopra i pulsanti i nomi delle tre famiglie (o, al passaggio, la
+   riga di stato), sotto il nome della sezione aperta; a destra la riga di data sopra il cielo, come nel gioco; le
+   Preferenze all'altezza dei pulsanti delle sezioni (sito.md difetto 14) */
 .barra-comandi { position: relative; height: var(--alto-comandi); margin: var(--cornice) var(--cornice) 0;
   padding: 0 calc(6 * var(--px)); display: grid; column-gap: calc(8 * var(--px)); row-gap: calc(2 * var(--px));
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   grid-template-rows: var(--interlinea) auto;
-  grid-template-areas: "prima data dopo cielo pref" "prima nav dopo cielo pref";
+  grid-template-areas: "prima stato dopo data ." "prima nav dopo cielo pref";
   align-items: start; white-space: nowrap; }
+/* la riga di stato: il nome della sezione sotto il puntatore (o col fuoco) e che cosa contiene; intanto i nomi delle
+   famiglie, sopra i loro pulsanti, si nascondono */
+.riga-stato { grid-area: stato; margin: 0; min-width: 0; overflow: hidden; text-overflow: clip;
+  font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--parola-chiave); }
+.riga-stato:empty { visibility: hidden; }
+.barra-comandi .gruppo { position: relative; }
+.barra-comandi .gruppo[data-nome]::before { content: attr(data-nome); position: absolute; left: var(--px);
+  bottom: calc(100% + 2 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--spento);
+  white-space: nowrap; pointer-events: none; }
+.barra-comandi.con-stato .gruppo[data-nome]::before { visibility: hidden; }
+/* il nome della sezione aperta resta sotto il suo pulsante anche quando le altre etichette non entrano: fuori dal
+   flusso, cosi' non sposta i pulsanti accanto */
+.barra-comandi .comando[aria-current="page"] { position: relative; }
 .testata-prima { grid-area: prima; display: flex; align-items: center; gap: calc(4 * var(--px)); align-self: center; }
 .testata-dopo { grid-area: dopo; display: flex; align-items: center; gap: calc(6 * var(--px)); min-width: 0; align-self: center; }
 .riga-data { grid-area: data; margin: 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); white-space: pre;
   color: var(--inchiostro); }
 .riga-data.spento { color: var(--spento); }
+.barra-comandi > .riga-data { justify-self: end; }   /* sopra il cielo; sulla Mappa sta nella colonna, a sinistra */
 .sezioni { grid-area: nav; display: flex; align-items: flex-start; gap: calc(12 * var(--px)); }
 .cielo { grid-area: cielo; display: block; width: calc(144 * var(--px)); height: calc(20 * var(--px));
-  image-rendering: pixelated; align-self: center; }
+  image-rendering: pixelated; align-self: start; }
 .comando-preferenze { grid-area: pref; }
 .gruppo { display: flex; align-items: flex-start; gap: calc(6 * var(--px)); margin: 0; padding: 0; list-style: none; }
 /* le voci sono flex e non blocchi: il pulsante in una riga di testo prenderebbe l'altezza della riga di lettura, e
@@ -305,12 +322,15 @@ img { max-width: 100%; }
 :root.testata-compatta .riga-data { --alto-voce: var(--interlinea); }
 :root.testata-compatta .cielo { --alto-voce: calc(20 * var(--px)); }
 
-/* quando non c'e' posto (U6.adattaTestata): prima il cielo, poi l'etichetta delle preferenze, poi quelle delle
-   sezioni, poi gli stacchi (barra-stretta, qui sotto), poi la data */
+/* quando non c'e' posto (U6.adattaTestata; onda 3): prima l'etichetta delle preferenze, poi quelle delle sezioni (resta
+   quella della sezione aperta), poi il cielo, poi gli stacchi (barra-stretta, qui sotto), poi la data */
 :root.senza-cielo .cielo, :root.senza-data .riga-data { display: none; }
-:root.testata-compatta:not(.con-etichette) .comando .etichetta, :root.senza-etichette .barra-comandi .comando .etichetta,
+:root.testata-compatta:not(.con-etichette) .barra-comandi .comando .etichetta,
+:root.senza-etichette .barra-comandi .comando:not([aria-current="page"]) .etichetta,
 :root.senza-etichetta-preferenze .comando-preferenze .etichetta {
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+:root.testata-piena.senza-etichette .barra-comandi .comando[aria-current="page"] .etichetta { position: absolute; left: 0;
+  top: calc(24 * var(--px)); color: var(--inchiostro-scena); }
 /* e se ancora non entra (con la scala 3x e le sette sezioni di oggi, fra 701 e 860 px circa), prima di togliere la
    data si stringono gli stacchi: fra le colonne della barra (restano anche intorno a quelle vuote), fra i gruppi e
    fra i pulsanti, come nella testata compatta */
@@ -319,8 +339,9 @@ img { max-width: 100%; }
 :root.barra-stretta .barra-comandi .gruppo { gap: calc(2 * var(--px)); }
 @media (max-height: 560px) and (min-width: 701px) {
   :root.testata-piena .fascia { display: none; }
-  :root.testata-piena .barra-comandi .comando .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px;
-    overflow: hidden; clip-path: inset(50%); }
+  :root.testata-piena .barra-comandi .comando .etichetta,
+  :root.testata-piena.senza-etichette .barra-comandi .comando[aria-current="page"] .etichetta { position: absolute; width: 1px;
+    height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* Lo zoom del browser al 200% e al 400% (1280x800 diventa 640x400 e 320x200), o uno schermo molto basso: testata e
    cornice fisse lasciavano alla pagina 224 px su 400 e 24 su 200 (onda 1, D6; WCAG 1.4.10). Sotto i 500 px d'altezza
@@ -400,7 +421,7 @@ img { max-width: 100%; }
   :root.testata-piena .barra-comandi { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 100%;
     grid-template-areas: "data dopo cielo"; align-items: center; }
   :root.testata-compatta .barra-comandi { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "prima dopo"; }
-  .barra-comandi .sezioni, .barra-comandi .comando-preferenze { display: none; }
+  .barra-comandi .sezioni, .barra-comandi .comando-preferenze, .barra-comandi .riga-stato { display: none; }
   :root.testata-compatta .riga-data, :root.testata-compatta .cielo { display: none; }
   /* il cielo sul telefono sta a pixel di cornice (1x, come il logo): a 2x non entra accanto alla data */
   .cielo { width: calc(144 * var(--px-cornice)); height: calc(20 * var(--px-cornice)); }
@@ -414,8 +435,16 @@ img { max-width: 100%; }
   .barra-telefono > .gruppo { --voce: round(down, calc(100% / var(--voci, 5)), var(--px)); justify-content: flex-start; gap: 0;
     padding: calc(4 * var(--px)) 0 0 max(0px, round(down, calc((100% - var(--voci, 5) * var(--voce)) / 2), var(--px))); }
   .barra-telefono > .gruppo > li { flex: 0 0 var(--voce); min-width: 0; }
-  .barra-telefono > .gruppo .comando { margin-left: max(0px, round(down, calc((100% - 21 * var(--px)) / 2), var(--px))); }
-  .barra-telefono > .gruppo .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  /* onda 3 (sito.md difetto 1): il nome sotto ogni pulsante. Il pulsante e' centrato nella colonna dalla regola di
+     .comando > .pulsante; il nome lo mette comune.js (U6.adattaTestata) a pixel interi sotto il pulsante, anche piu'
+     largo della colonna; se due nomi si toccano (telefoni stretti, scala 3x) resta solo quello della sezione aperta */
+  .barra-telefono > .gruppo .comando { display: flex; width: 100%; }
+  .barra-telefono > .gruppo .etichetta { align-self: flex-start; padding: 0; white-space: nowrap; }
+  :root.nomi-sfalsati { --alto-barra: calc(48 * var(--px) + env(safe-area-inset-bottom, 0px)); }
+  :root.nomi-sfalsati .barra-telefono > .gruppo > li:nth-child(even) .etichetta { margin-top: calc(10 * var(--px)); }
+  :root.nomi-stretti .barra-telefono > .gruppo .comando:not([aria-current="page"], [data-scelto]) .etichetta {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .barra-telefono > .gruppo .comando:is([aria-current="page"], [data-scelto]) .etichetta { color: var(--inchiostro-scena); }
 }
 /* Il rotolo e' largo 128 pixel di gioco, a destra sopra "altro". Con la scala 3x sul telefono non entra (375 px sono
    125 pixel di gioco): allora e' largo quanto lo schermo meno un pixel di gioco per lato (--largo-altro, arrotondato al
@@ -555,7 +584,7 @@ button.pulsante { font: inherit; color: inherit; text-shadow: none; }
   background-position: right calc(4 * var(--px)) top 50%, right calc(5 * var(--px)) top calc(50% + var(--px)),
     right calc(6 * var(--px)) top calc(50% + 2 * var(--px)); }
 :where(select) option { background: var(--carta); color: var(--inchiostro); }
-:where(input[type="search"])::-webkit-search-cancel-button { filter: grayscale(1); }
+:where(input[type="search"])::-webkit-search-cancel-button { appearance: none; }   /* la crocetta blu del browser: Esc svuota il campo */
 /* il cursore (l'ora della Mappa): un binario come la barra di fiamma vuota, orlo e vuoto, e un pomello quadrato
    come i pulsanti del gioco, faccia salmone 40 con la luce 80 in alto e a destra, il buio 47 a sinistra e in basso e
    l'ombra 06 verso sud-ovest */
@@ -669,6 +698,25 @@ details.scheda > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativ
 .avvisi { position: fixed; z-index: 2000; right: calc(var(--cornice) + 4 * var(--px));
   bottom: calc(var(--basso-cornice) + var(--alto-barra) + 4 * var(--px)); display: flex; flex-direction: column;
   align-items: stretch; gap: calc(4 * var(--px)); width: min(calc(180 * var(--px)), calc(100vw - 24px)); pointer-events: none; }
+/* una tendina di comandi sopra la pagina, a pixel interi (onda 3): le azioni di una riga del Diario (diario.js) e «Vai
+   a…» delle pagine lunghe (U6, avviaIndice). La posizione la mette lo script */
+.menu-tendina { position: fixed; z-index: calc(var(--z-testata) + 2); display: grid; padding: calc(2 * var(--px)) 0;
+  min-width: calc(110 * var(--px)); max-width: calc(100vw - 8 * var(--px)); max-height: 70vh; overflow-y: auto; background: var(--carta-2);
+  box-shadow: 0 0 0 var(--px) var(--orlo), calc(-1 * var(--px)) calc(2 * var(--px)) 0 var(--px) var(--c06); }
+.menu-tendina > :is(a, button) { display: block; margin: 0; padding: var(--px) calc(6 * var(--px)); text-align: left;
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); text-decoration: none;
+  background: none; box-shadow: none; text-shadow: none; overflow-wrap: anywhere; }
+.menu-tendina > :is(a, button):is(:hover, :focus-visible) { color: var(--carta); background: var(--fuoco); outline: none; }
+.menu-tendina > button::first-letter { color: inherit; }
+.menu-tendina > .sotto { padding-left: calc(14 * var(--px)); font-family: var(--f-lettura); font-size: .9375rem; }
+.menu-tendina > .stacco { margin-top: calc(2 * var(--px)); background: linear-gradient(var(--filo), var(--filo)) 0 0 / 100% var(--px) no-repeat; }
+/* «Vai a…», in basso a destra nelle pagine lunghe (sito.md difetto 6) */
+.vai-a { position: fixed; z-index: 900; right: calc(var(--cornice) + 8 * var(--px));
+  bottom: calc(var(--basso-cornice) + var(--alto-barra) + 4 * var(--px)); }
+/* il piede delle pagine: il nome del sito e la versione del progetto */
+.piede-sito { max-width: var(--largo-pagina); margin: 0 auto; padding: calc(4 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px)); color: var(--spento);
+  margin-left: max(0px, round(down, calc((100% - var(--largo-pagina)) / 2), var(--px)));
+  font-size: .875rem; line-height: 1.5rem; }
 /* il cronista che non risponde a gioco acceso (cielo.js, onda 1): una riga ferma in basso a sinistra, che resta finche'
    il cronista non torna o il gioco non si chiude */
 .avviso-cronista { position: fixed; z-index: 1900; left: calc(var(--cornice) + 4 * var(--px));
@@ -696,6 +744,16 @@ details.scheda > summary { font: var(--corpo)/var(--interlinea) var(--f-narrativ
   box-shadow: 0 0 0 100vmax var(--vuoto-barra); }
 .barra-avanzamento.piccola, .barra-fiamma.piccola { height: calc(6 * var(--px));
   background: linear-gradient(var(--c35) 0 var(--px), var(--c37) 0 calc(2 * var(--px)), var(--c39) 0 calc(3 * var(--px)), var(--c3b) 0 100%); }
+
+/* onda 3 (sito.md proposta 4): la barra con il conto accanto (U6.contoBarra), uguale in ogni pagina. Il conto e' largo
+   --cifre caratteri di 8 pixel di gioco (lo mette l'elenco): le barre di un elenco finiscono tutte allo stesso punto */
+.riga-barra { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cifre, 5) * 8 * var(--px)); align-items: center;
+  column-gap: calc(4 * var(--px)); }
+.barra-conto { position: relative; display: block; overflow: hidden; height: calc(6 * var(--px)); border: var(--px) solid var(--orlo);
+  background: linear-gradient(var(--c35) 0 var(--px), var(--c37) 0 calc(2 * var(--px)), var(--c39) 0 calc(3 * var(--px)), var(--c3b) 0 100%); }
+.barra-conto > span { display: block; height: 100%; max-width: 100%; box-shadow: 0 0 0 100vmax var(--vuoto-barra);
+  width: calc(var(--parte, 0) * 1%); width: round(down, calc(var(--parte, 0) * 1%), var(--px)); }
+.riga-barra > .conto-riga { text-align: right; white-space: nowrap; color: var(--inchiostro); }
 
 /* ---------------------------------------------------------------------------------------------------------------
    13. Sigilli ed etichette: i tag come sigilli di ceralacca (04 con luce 0c e buio 2d, testo pergamena 7,14:1),
@@ -787,7 +845,7 @@ button.tag, a.tag { cursor: var(--img-puntatore, url(../u6/puntatori/00-2x.png))
     --alto-testata: 0px !important; --cornice: 0px !important; --basso-cornice: 0px !important; --alto-barra: 0px !important;
   }
   html, body { height: auto; overflow: visible; background: none; color: var(--inchiostro); }
-  .testata, .schermo, .barra-telefono, .altro, .avvisi, .salta, dialog, .cielo { display: none !important; }
+  .testata, .schermo, .barra-telefono, .altro, .avvisi, .salta, dialog, .cielo, .menu-tendina, .vai-a { display: none !important; }
   .pagina { position: static; overflow: visible; }
   .rotolo::before, .cartiglio::before, .vellum::before { display: none; }
   .rotolo, .cartiglio, .vellum { padding: 4pt 0; }

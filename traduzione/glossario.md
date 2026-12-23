@@ -11,6 +11,11 @@ Fissato nel pilota F1 (Lord British, Geoffrey). Ogni scelta vale per tutto il gi
 - L'Avatar può essere uomo o donna: niente aggettivi o participi riferiti
   all'Avatar che ne fissino il genere (*"potete prendere"*, non *"siete libero"*).
 - `$G` resta *milord/milady* (lo genera il motore).
+- La stessa voce vale nel sito e nel diario di gioco: a chi gioca si dà sempre del
+  **voi**, come fanno il gioco, i suoi personaggi e il manuale. Il tu resta solo dentro
+  le citazioni (il narratore delle scene di Origin, i personaggi che si danno del tu fra
+  loro, le canzoni) e nei testi che scrive il giocatore; il bardo canta in «noi». Lo
+  controlla `mappa/strumenti/voce.py controlla` (dentro `controlla_traguardi.py`).
 
 ## Lettere accentate
 
@@ -89,7 +94,7 @@ si scrive **E'**, come si faceva sui computer dell'epoca.
 | taverne e locande | tradotte alla lettera: Blue Boar Tavern → Taverna del Cinghiale Blu, Blue Bottle Tavern → Taverna della Bottiglia Blu, Slaughtered Lamb → Agnello Sgozzato, Cat's Lair → Tana del Gatto, Wayfarer's Inn → Locanda del Viandante |
 | navi | tradotte alla lettera (Golden Hind → Cerva d'Oro, Fallen Virgin → Vergine Caduta) |
 | libri citati | Lost Art of Ballooning → L'arte perduta della mongolfiera, Almanac of Good Advice → Almanacco dei buoni consigli, Lost Book of Mantras → Il libro perduto dei mantra |
-| Deep Forest, Dagger Isle, Loch Lake, Spiritwood | Foresta Profonda, Isola del Pugnale, Loch Lake, Spiritwood |
+| Deep Forest, Dagger Isle, Loch Lake, Spiritwood | Foresta Profonda, Isola del Pugnale, Loch Lake, Bosco degli Spiriti |
 | King's Way (strada) | Via del Re |
 | Mondain, Minax, Exodus, Dr. Cat, Iolo, Dupre, Shamino | invariati |
 | gold, gold coins | oro, monete d'oro |

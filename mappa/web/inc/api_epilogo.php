@@ -26,7 +26,8 @@
  *             dati/epiloghi.json la cui condizione 'mostra' e' vera (o tutte, con lo spoiler «Tutto», le altre con
  *             esito 'mai'), ciascuna con la prima variante vera: {id, titolo, luogo, ritratto, scena, esito, testo}
  *
- * Le condizioni di epiloghi.json (epi_vero()): flag {npc, bit} (i flag dei dialoghi dell'ultimo stato), passo e escluso
+ * Le condizioni di epiloghi.json (epi_vero()): flag {npc, bit} (i flag dei dialoghi allo stato del finale o, senza, dell'
+ * ultimo), passo e escluso
  * {id: "quest/passo"}, traguardo {id}, compagno {npc} (stato nella compagnia almeno una volta), compagnia {npc} (nella
  * compagnia all'ultimo stato), caduto {npc} (caduto in battaglia almeno una volta), morto {npc} (caduto e mai rialzato),
  * conosciuto {npc}, posseduto {obj}, reazione {id}, karma_min/karma_max {valore}, gargoyle_min {valore}, caduti_min
@@ -261,13 +262,20 @@ try {
     }
 
     $m = memorie($cr, [$viva], ['oggetti', 'meditati', 'compagni', 'conosciuti', 'reazioni', 'prec', 'caduti', 'stat',
-        'uccisioni_stimate'])[$viva] ?? [];
+        'uccisioni_stimate', 'finale_stato'])[$viva] ?? [];
+    // lo stato da cui leggere i flag, i membri e il karma: a finale visto quello di allora (onda 3: 'finale_stato', che
+    // il cronista scrive con la riga del finale; contenuti.md 11), non l'ultimo, perche' dopo il finale si puo' tornare a
+    // giocare un salvataggio di prima. Le partite finite prima dell'onda 3 non l'hanno: resta 'prec'
     $prec = is_array($m['prec'] ?? null) ? $m['prec'] : null;
+    $al_finale = $fin && is_array($m['finale_stato'] ?? null) ? $m['finale_stato'] : null;
+    if ($al_finale) {
+        $prec = ['flag' => $al_finale['flag'] ?? null, '_membri' => $al_finale['membri'] ?? null, 'karma' => $al_finale['karma'] ?? null];
+    }
     $stat = mappa_numeri($m['stat'] ?? null);
 
     // il karma: al finale l'ultimo della serie fino alla riga del finale, se no l'ultimo; senza serie, l'ultimo stato
-    $karma = null;
-    if ($ids && campi($cr, 'serie', ['valore'], ['partita', 'metrica', 'valore', 'reale'])) {
+    $karma = $al_finale && is_int($prec['karma']) ? $prec['karma'] : null;
+    if ($karma === null && $ids && campi($cr, 'serie', ['valore'], ['partita', 'metrica', 'valore', 'reale'])) {
         $st = $cr->prepare("SELECT valore FROM serie WHERE partita IN ($in) AND metrica = 'karma'"
             . ($fin ? ' AND reale <= ?' : '') . ' ORDER BY reale DESC, rowid DESC LIMIT 1');
         $st->execute($fin ? [...$ids, $fin['reale']] : $ids);
@@ -335,7 +343,7 @@ try {
     [$nomi, $sonoGargoyle] = epi_personaggi();
     $caduti = [];
     $st = $cr->prepare("SELECT rif, testo FROM eventi WHERE partita IN ($in) AND tipo = 'morte' AND rif IS NOT NULL"
-        . ($fin ? ' AND reale <= ?' : '') . ' ORDER BY id');
+        . senza_annullate($cr) . ($fin ? ' AND reale <= ?' : '') . ' ORDER BY id');
     $st->execute($fin ? [...$ids, $fin['reale']] : $ids);
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
         if (!preg_match('/^[0-9]+$/', (string)$r['rif']) || !str_ends_with((string)$r['testo'], EPI_CADUTO)) {

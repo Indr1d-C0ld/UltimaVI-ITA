@@ -36,6 +36,8 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 | `ritratti.py` | ritratti sostitutivi: `applica` (valida i caricati e riscrive PORTRAIT.A/B/Z di `build/ul6` dagli originali di `ul6/`), `ripristina`, `valida`; tiene lo storico |
 | `salvataggi.py` | indice dei salvataggi di ScummVM (`salvataggi.py indicizza`, sola lettura), `privato/salvataggi/indice.json`; sotto terra il luogo è il sotterraneo (F6.3, classe `Sotterranei`): l'ingresso di `dati/ingressi.json` da cui si arriva a piedi con meno passi, per esempio «Fogne di Britain» |
 | `strumenti/controlla_traguardi.py` | controlla `web/dati/traguardi_nuovi.json` (255 traguardi: i 246 della F5.2 e i 9 delle botteghe della F6.6, `studio/traguardi_verificati.md` §7.1) e `ingressi.json` |
+| `strumenti/voce.py` | la voce verso chi gioca, il «voi» (onda 3): `proponi` scrive in un TSV la conversione dal tu al voi dei testi dei dati, da rileggere; `diff` la mostra, `applica` la scrive, `controlla` segnala il tu fuori dalle citazioni (lo lancia anche `controlla_traguardi.py`) |
+| `strumenti/riallinea_citazioni.py` | dopo un ritocco a `mod/converse` o a `dialoghi.po` porta le citazioni «file:riga» dei dati alla riga dove quel testo sta adesso, confrontando con git; il suo controllo (dentro `controlla_virtu.py`) vuole `u6_usecode.cpp` citato per nome di funzione |
 | `strumenti/controlla_virtu.py` | onda 2: controlla `web/dati/virtu.json` e `web/dati/epiloghi.json` (missioni, passi, traguardi e reazioni che esistono, condizioni, segnaposto, le battute citate parola per parola da `dialoghi.po` alla riga della fonte, il «voi») e prova l'azione `epilogo` di `api.php` con `servi.sh` su un sito usa e getta (`--senza-server` per saltarla) |
 | `strumenti/banco_cronista.py` | banco di prova del cronista: il cronista vero su siti usa e getta (cartelle temporanee) con stati, segmenti del registro e richieste finti, e i dati del sito (catalogo, indizi, reazioni, traguardi, ingressi, album) riscontrati coi listati; gruppi `storiche`, da `F6.1` a `F6.7` (con `F6.3b`), `F6.9`, `F6.10`, `F6.11`, `audit` e `onda1` (le correzioni dell'audit del 15/12/2026: lanciatori, battito, contatori, sospensione, passi esclusi...) |
 | `pubblica.sh` | copia `web/` nella cartella del sito (`U6_SITO`, di serie `sito/` nel progetto) senza toccare `privato/` |
@@ -47,7 +49,8 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 
 - **ScummVM** scrive `vivo.json` ogni secondo (`engines/ultima/nuvie/misc/live_state.cpp`),
   se la variabile `U6_LIVE_STATE` indica il file; si spegne da *Gameplay Options → Show position
-  on web map*. Scrive anche il segnale di finale prima della sequenza conclusiva.
+  on web map*. Scrive anche il segnale di finale prima della sequenza conclusiva. Dall'onda 3 `gioca.sh` le dà una
+  configurazione e una cartella di salvataggi sue, in `U6_DATI` (`~/.local/share/ultima6-ita`; `tools/README.md`).
 - **Cronista**: una sola istanza (lucchetto in `privato/`), avviata e fermata da `gioca.sh`.
   Registra con data reale e data di gioco; tutto è monotono (un passo o un traguardo resta).
   Le condizioni del catalogo (`web/dati/catalogo.json`) hanno i tipi elencati in `vero()`; la loro forma si
@@ -150,6 +153,33 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   resoconto e strofa del bardo) e i passi chiusi da **un'altra strada** barrati col loro ricordo (`escluso_se` ed
   `escluso_testo` del catalogo: 41 passi, fra scorciatoie e occasioni perdute come Michael ucciso prima del
   confronto).
+- **La cronaca del Diario** (onda 3): ogni riga dice la data «in Britannia» e l'ora «reale»; le sue azioni stanno in un menu
+  (tre punti a destra). Si disegna a pagine di 300 righe («Mostra le righe precedenti») e una riga nuova entra nel suo
+  capitolo senza ridisegnare il resto: con 60.000 righe il primo disegno passa da minuti a 4 secondi. Le righe di un
+  tratto annullato da un caricamento (`eventi.annullata`, che `azione=cronaca` manda in `annullate`) sono grigie, con
+  «annullata», e si possono nascondere; «Tornate al salvataggio delle…» è il tipo `ramo` (filtro «Rami»). Un passo
+  escluso non conta né fra i compiuti né fra quelli da fare, qui, nei Personaggi e nelle Virtù, e da solo non apre la sua
+  missione. Con «Tutto» il prossimo passo è «Che cosa fare» (`da_fare` del catalogo); luogo e sintesi delle missioni
+  crescono a strati (`strati`).
+- **I rami nella cronaca** (onda 3, 23/12/2026): caricato un salvataggio più vecchio, il cronista scrive la riga `ramo`
+  («Tornate al salvataggio delle 9:04 del 4 luglio 161.», rif `gm:MINUTI`), segna `eventi.annullata = 1` sulle righe del
+  futuro abbandonato e sposta in `passi_annullati` e `traguardi_annullati` ciò che nel mondo caricato non è più vero;
+  scorda anche gli incontri, i luoghi e gli oggetti nati solo lì (memoria `nascite`), che si raccontano di nuovo come la
+  prima volta. Ricaricato un salvataggio di quel tratto, torna tutto. Con salvataggi nati prima del diario (una partita
+  importata) il registro non sa di che tratto sono: passi e traguardi «già compiuto» riscritti a ogni caricamento dello
+  stesso punto si uniscono alla prima registrazione, con la sua data e la sua riga (`unisci_ripetuti()`; una riga
+  annotata dal giocatore non si toglie). Se dopo un caricamento lo stato tarda più di
+  20 secondi (il gioco fermo) e il registro entra prima, la revisione ripassa quando lo stato arriva. L'albero è quello del registro
+  (`registro.tagli_della_storia()`): senza registro non si annulla niente. Restano i contatori (tutto il vissuto), i
+  traguardi di sessioni e ore, e ciò che precede il finale di una partita compiuta. Il diario nel gioco salta le righe
+  annullate. Una «strada diversa» (`escluso_se`) vale solo se la missione ha già un passo compiuto.
+- **La voce del cronista** (onda 3): le righe danno del «voi». Quelle già scritte al «tu» si riconoscono ancora; per
+  riscriverle, a gioco chiuso, `python3 cronista.py --rivoce` (la prima volta copia la cronaca in
+  `privato/cronaca.prima-del-voi.sqlite`).
+- **Fogne, compagni, pacifici** (onda 3): alle Fogne si arriva scendendo, non passando accanto alla scala nel castello
+  (`LUOGHI_DI_SOTTO`); chi è già nella compagnia non si «conosce»; uccidere chi non era un nemico e non aveva attaccato è
+  un'`aggressione`, non una vittoria, e sta nella metrica `pacifici` (`studio/METRICHE.md`). Il karma non cambia:
+  l'originale lo toglie solo se intervengono le guardie (`actor.lua`, `activate_city_guards()`).
 - **Il canto al bivacco** (F6.7, 14/10/2026; D29, D30): il cronista compone una strofa sulle ultime imprese della
   partita (al più due, scelte per importanza, mai ripetute, mai le sconfitte né ciò che la Cronaca non racconta) e la
   scrive in `privato/canto_bivacco.txt` (righe di 17 caratteri, ISO-8859-1, 640; formato in §10 di
@@ -178,7 +208,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   personaggi notano le imprese dell'Avatar con una battuta detta una volta sola (Lord British le otto rune e la lingua
   gargoyle, Geoffrey la meditazione all'altare, le città la loro runa…), e Lord British e Geoffrey richiamano chi ha il
   karma basso. Chi parla accende un bit «già detto» del suo byte dei flag. `web/dati/reazioni.json` dice per ogni
-  reazione chi la dice, il bit, l'argomento, il riassunto, la riga di diario al «tu» e la battuta tradotta; R09 e R10
+  reazione chi la dice, il bit, l'argomento, il riassunto, la riga di diario al «voi» e la battuta tradotta; R09 e R10
   di Anya stanno sullo stesso bit e le distingue il bit 5 di Ariana (`solo_se`); per il karma `si_rispegne` è il karma
   a cui il dialogo spegne di nuovo il bit (50 per Lord British, 30 per Geoffrey). Il cronista (`leggi_reazioni()`,
   `reazioni_di()`, in `confronta()`) riconosce una reazione dal bit che si accende e scrive una
@@ -196,7 +226,7 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   Michael). I compagni parlano solo quando li si interroga: Dupre di Beh Lem nella compagnia, Iolo della lingua
   gargoyle, Shamino del fuoco fatuo con cui si è parlato (il bit 0 dello slot fisso 201), e tutti e
   tre del karma sotto 40 (il bit si rispegne a 50); Chuckles del cavallo Smith e del karma sotto 20 (il bit si
-  rispegne a 30). Ora `web/dati/reazioni.json` ha 33 reazioni in 32 voci, gli Annali dicono «Voci su di te» su 32,
+  rispegne a 30). Ora `web/dati/reazioni.json` ha 33 reazioni in 32 voci, gli Annali dicono «Voci su di voi» su 32,
   e nel catalogo c'è il quarto traguardo, «Skara Brae ricorda Quenton» (124 traguardi). Il cronista non cambia per
   le reazioni: legge `reazioni.json`.
 - **Le reazioni della seconda metà** (lotto R4, onda 2 dell'audit del 15/12/2026): quindici battute, una volta sola,
@@ -227,6 +257,14 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   di Sylaina vale con la tavola d'argento 389 nella compagnia o col mantello consegnato a Homer, come il dialogo.
   L'album conta dieci bit in più (310 coppie), e presenta ogni PNG come nella partita nuova: `genera_album.py` salta il
   ramo di un `IF` sul bit del PNG stesso, così l'artigiano gargoyle non si presenta già «tornato al lavoro».
+- **I dati dell'onda 3** (22/12/2026). In `catalogo.json` ogni passo ha due testi: `testo`, al passato, per quando è
+  fatto, e `da_fare`, all'imperativo, per quando è il prossimo (diario di gioco e «Cosa fare adesso»). Tredici missioni
+  hanno la sintesi a strati: `luogo` e `sintesi` sono sicuri appena la missione comincia, `strati` aggiunge frasi (o
+  cambia il luogo) quando il passo `dopo` è fatto, `luogo_tutto` e `sintesi_tutto` valgono con lo spoiler «Tutto». Ogni
+  traguardo, anche del catalogo e fra i generali, ha `spoiler`: 0 niente, 1 un luogo o un fatto (con «Prudente» si vede
+  solo il titolo), 2 di più (con «Prudente» non si vede). I traguardi del catalogo sono 140: fra i
+  nuovi, sei tappe della storia, tre per le quindici reazioni della seconda metà del gioco e cinque battute che nessun
+  bit registra (condizioni `chiesto` e `detto`, dalle conversazioni). A chi gioca si dà del voi (`traduzione/glossario.md`, «Registro»).
 - **I difetti dell'originale corretti nella F6.5** (9/10/2026; `studio/PROGETTO_F6.md` §3.7): le cinque consegne che
   nell'originale lasciavano l'oggetto in una borsa (Sandy, Ephemerides, Pridgarm, Homer, Morchella) ora lo prendono anche da
   lì, e danno il premio solo se l'oggetto è passato; i sei guaritori fanno pagare la resurrezione anche a chi ha le
@@ -278,14 +316,15 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
   pergamena al cambio di fascia (mai durante un dialogo).
 - **Il cammino delle virtù e l'epilogo** (onda 2 dell'audit del 15/12/2026): la sezione «Virtù» (`web/virtu.php`,
   `assets/virtu.js`, `assets/css/pagine/virtu.css`) disegna due cerchi come il Libro dei Cerchi dei gargoyle: Verità,
-  Amore e Coraggio con le otto virtù di Britannia, e Controllo, Passione e Diligenza con le otto dei gargoyle; ogni parte
-  si accende quanto la sua virtù è compiuta, con le missioni, i passi, le rune, i santuari, i mantra, i traguardi, le
+  Amore e Coraggio con le otto virtù di Britannia, e Controllo, Passione e Diligenza con le otto dei gargoyle (coperto,
+  senza nomi, finché la partita non arriva fra loro); dall'onda 3 sono pixel art, una tela a pixel di gioco col retino a
+  quarti; ogni parte si accende quanto la sua virtù è compiuta, con le missioni, i passi, le rune, i santuari, i mantra, i traguardi, le
   «ombre» e il karma che `web/dati/virtu.json` le assegna (il karma dal cubo, metrica `karma`, per causa e per
   personaggio). Sotto, l'epilogo «Che ne è stato di Britannia»: una scheda per ogni filo della storia (Matt e Ariana, le
   rune restituite, Lazeena e Artegal, Quenton, Sin'Vraal e de Hugh, Homer, Elad, Karina, Beh Lem, l'artigiano, i
   gargoyle caduti, il karma, i compagni caduti…), con le varianti di `web/dati/epiloghi.json` (condizione → testo, e una
   battuta del gioco citata da `dialoghi.po`). Le valuta `web/inc/api_epilogo.php` (azione `epilogo` di `api.php`) su ciò
-  che il cronista già scrive: flag dei dialoghi dell'ultimo stato, passi (anche «esclusi»), traguardi, oggetti, compagni,
+  che il cronista già scrive: flag dei dialoghi dello stato al finale (memoria `finale_stato`, onda 3; senza, l'ultimo), passi (anche «esclusi»), traguardi, oggetti, compagni,
   caduti (le righe «… cade in battaglia.» e la memoria `caduti`), il karma della serie alla riga del finale, i gargoyle
   abbattuti dalla compagnia (cubo `uccisioni` 362-363, `png_uccisi`). I testi partono dal server solo a finale visto, o
   in anteprima chiesta con lo spoiler «Tutto»; l'epilogo entra anche nella «Cronaca dell'Avatar» stampabile
@@ -319,46 +358,33 @@ sta in un repository pubblico (`README.md` in cima, «Licenza e diritti»); rest
 
 `web/dati/catalogo.json` (missioni e traguardi dai dialoghi e dal motore) è frutto della lettura
 completa dei listati: nasce dai file di `ricerca/` fusi e verificati (vedi `ricerca/revisione.md`);
-va ritoccato a mano, non rigenerato. Fanno eccezione le voci della F6.1 (Matt e le rune), delle reazioni (F6.2 e
-F6.3) e dei fili (F6.4), e le fonti delle consegne corrette nella F6.5, che si scrivono dai listati veri di
-`mod/converse` e da `traduzione/dialoghi.po`, con le righe citate. Questi quattro generatori stanno negli appunti di
-lavoro locali (`studio/_lavoro/`), che non sono nel repository (e `dati_f64.py` oggi non si compila: un apostrofo in
-una stringa); senza, `catalogo.json`, `indizi.json` e `reazioni.json` si ritoccano a mano:
+va ritoccato a mano, non rigenerato. Lo stesso per `indizi.json` e `reazioni.json`. Fanno eccezione le **fonti** (il
+campo `fonte`: le righe citate di `mod/converse`, `src/converse` e `traduzione/dialoghi.po`) e le **battute** delle
+reazioni, per le voci delle fasi F6.1-F6.5 e del lotto R4 dell'onda 2: le tengono al passo i generatori di
+[`strumenti/fasi/`](strumenti/fasi/LEGGIMI.md), da rilanciare dopo ogni ritocco ai listati o al `.po` (le voci nuove
+spostano le righe citate), poi l'album:
 
-    python3 studio/_lavoro/f6/prove/f61/cronista/dati_f61.py --scrivi   # F6.1: catalogo.json e indizi.json
-    python3 studio/_lavoro/f6/prove/f62/sito/dati_f62.py --scrivi       # F6.2 e F6.3: reazioni.json, i traguardi
-                                                                         # delle reazioni nel catalogo, l'indizio di otto_rune
-    python3 studio/_lavoro/f6/prove/f64/sito/dati_f64.py --scrivi       # F6.4: le sei missioni, i loro 17 indizi,
-                                                                         # «Fili ricuciti» e «Un cuore grande»
-    python3 studio/_lavoro/f6/prove/f65/registri/dati_f65.py --scrivi   # F6.5: le fonti di 25 voci del catalogo e
-                                                                         # degli indizi (le cinque consegne, righe spostate)
-    python3 strumenti/genera_album.py                                    # l'album toglie i bit di reazioni.json
+    python3 strumenti/fasi/tutti.py             # controlla: esce con 1 se una citazione è vecchia
+    python3 strumenti/fasi/tutti.py --scrivi    # aggiorna catalogo.json, indizi.json e reazioni.json
+    python3 strumenti/genera_album.py           # l'album toglie i bit di reazioni.json
 
-Senza `--scrivi` i quattro generatori dicono che cosa cambierebbe e rispondono «già così» se non c'è nulla da fare. Vanno
-rilanciati dopo ogni ritocco ai listati delle quattro fasi o al `.po` (le voci nuove spostano le righe citate), poi
-l'album; i quattro si possono lanciare in qualunque ordine. `dati_f65.py` cerca ogni
-riga citata nel listato col suo contenuto, si ferma se un listato delle cinque consegne non ha più la forma della F6.5
-(`DELETE` dal portatore, controllo, premio dopo) o se nel sito compare una frase vietata, come la consegna che lascia
-l'oggetto nella borsa o la resurrezione gratis.
+Su un clone vogliono prima `python3 ../tools/u6it.py extract` (i listati dell'originale, dal gioco in `ul6/`). I testi, le
+condizioni e i livelli di spoiler non li toccano: quelli si correggono nei JSON. Se una condizione del sito non è più
+quella dei listati avvisano, e se una voce manca si fermano. `dati_f65.py` si ferma anche se un listato delle cinque
+consegne non ha più la forma della F6.5 (`DELETE` dal portatore, controllo, premio dopo) o se nel sito compare una frase
+vietata, come la consegna che lascia l'oggetto nella borsa o la resurrezione gratis; `dati_f64.py` se una parola che un
+indizio fa scrivere non risponde alle chiavi italiane del `.po`.
 
 Anche tre righe del Manuale (`manuale/scummvm.json`: `consegne-borsa`, `qualita-oggetti`, `resurrezione`) citano righe
 dei listati e del motore: dopo un ritocco a quei listati, a
 `scummvm-it/engines/ultima/nuvie/core/converse_interpret.cpp` o ad `actors/actor.cpp` vanno riviste, poi
-`strumenti/genera_manuale.py`. `dati_f64.py` mette una missione
-solo se i listati accendono tutti i suoi bit, controlla che le parole che un indizio fa scrivere rispondano alle chiavi
-italiane del `.po` (se no si ferma) e confronta i suoi bit con gli elenchi dei dialoghi della F6.4
-(`studio/_lavoro/f6/prove/f64/dialoghi-a/elenco.json`, `dialoghi-b/elenco.json`). Un `dati_f63.py` non c'è: `dati_f62.py` scrive le reazioni di tutti e tre i lotti. Si allinea agli elenchi
-dei dialoghi della F6.2 e della F6.3 (`studio/_lavoro/f6/prove/f62/dialoghi/elenco.json` e
-`studio/_lavoro/f6/prove/f63/dialoghi/elenco.json`, uniti; a parità di reazione vale l'ultimo; `--elenco` per altri).
-Controlla bit, soglie del karma, le rune che Lord British conta e i passi del catalogo, e si ferma se un argomento,
-una riga di diario o un riassunto sono al «voi». Un traguardo che non ha ancora le sue reazioni nei listati non lo
-scrive; dalla F6.3 ci sono tutti e quattro.
+`strumenti/genera_manuale.py`.
 
 **Le botteghe** (F6.6). `strumenti/genera_botteghe.py` legge i listati (`mod/converse` prima di `src/converse`),
 `traduzione/dialoghi.po`, `ul6/SAVEGAME` e `ul6/TILEFLAG` (la scorta dei PNG e i pesi) e, da `web/dati/`,
 `personaggi.json` (nomi e agende), `nomi_oggetti.json`, `incantesimi.json`, `album.json` (la città), `luoghi.json` e
 `catalogo.json` (i passi citati dalle correzioni). Quindi l'ordine, dopo una build che tocca un dialogo, è:
-`genera_dati.py`, gli eventuali `dati_f6x.py --scrivi`, `genera_album.py`, poi `genera_botteghe.py --controlla`. Il
+`genera_dati.py`, `fasi/tutti.py --scrivi`, `genera_album.py`, poi `genera_botteghe.py --controlla`. Il
 controllo dice i listati cambiati da quando il file è stato scritto (ognuno ha la sua impronta), le correzioni a mano
 che citano righe cambiate (da rileggere, poi `--impronte`) e le voci che cambierebbero; esce con 0 solo se tutto
 torna. Una correzione che non trova più la sua voce ferma lo strumento anche senza `--controlla`, e non scrive nulla.
@@ -375,8 +401,8 @@ altrove per confrontare.
     python3 strumenti/banco_cronista.py --elenco           # gruppi e prove
     python3 strumenti/banco_cronista.py --cronista ALTRO/cronista.py --web COPIA_DEL_SITO --tieni
 
-Sono 121 prove in sedici gruppi (90 fino al dicembre 2026): `storiche`, `F6.1`, `F6.2`, `F6.3`, `F6.3b`, `F6.4`, `F6.5`,
-`F6.6`, `F6.7`, `F6.9`, `F6.10`, `F6.11`, `audit`, `onda1`, `onda2` e `diario`; i primi dodici sono (l'archivio delle schermate, le conversazioni e le parole mai chieste, i resoconti di sessione con i
+Sono 135 prove in diciassette gruppi (90 fino al dicembre 2026): `storiche`, `F6.1`, `F6.2`, `F6.3`, `F6.3b`, `F6.4`, `F6.5`,
+`F6.6`, `F6.7`, `F6.9`, `F6.10`, `F6.11`, `audit`, `onda1`, `onda2`, `diario` e `onda3`; i primi dodici sono (l'archivio delle schermate, le conversazioni e le parole mai chieste, i resoconti di sessione con i
 bollettini, l'albo dei record). Lavora solo in una cartella temporanea (`--radice` per sceglierla, `--tieni` per non
 cancellarla): non tocca il sito pubblicato né la configurazione di ScummVM. Una riga per prova, col dettaglio dei
 controlli che non tornano, e in fondo il conto per gruppo. Legge anche `build/ul6` (o `ul6`) per i sotterranei e lancia
@@ -406,17 +432,29 @@ oppure le parti una per una:
                                        # mbstring, pdo_sqlite e gd che mancano li estrae in scummvm-dipendenze/php/)
     ./gioca.sh                         # il solo gioco col cronista
 
-Senza Apache non c'è la password di `.htaccess`.
+Così il sito risponde solo da questo computer (127.0.0.1); per la rete di casa, «Sicurezza».
 
 Nel browser (onda 1 del 15/12/2026): senza nessuna partita Mappa e Diario mostrano il cartiglio «Il primo viaggio»
 (come si parte, che cosa serve già); la Mappa si apre sull'ultima posizione nota della compagnia, con «Dal vivo» acceso
 di serie e il segno dell'Avatar grigio a gioco spento. A scheda nascosta le pagine non interrogano il server, a gioco
 spento lo fanno ogni 15 s. A gioco acceso, se il cronista non dà segni di vita (`privato/cronista.stato`, letto con
 `api.php?azione=salute`, al più una volta al minuto), un avviso in basso a sinistra lo dice.
+Dall'onda 3 (22/12/2026), a gioco acceso ogni pagina annuncia un traguardo sbloccato o un passo compiuto (`cronaca.novita` di
+`api.php?azione=vivo`; si spegne nelle Preferenze); il piede delle pagine e le Preferenze dicono la versione del progetto
+(`dati/versione.json`, scritto da `pubblica.sh`). `servi.sh` manda JS, CSS, JSON, pagine e risposte di `api.php` compressi: la
+Mappa alla prima visita pesa 0,8 MB invece di 2.
+La voce del sito è il «voi» ovunque; le regole della voce e i nomi delle cose sono in `studio/COMPONENTI.md` («La voce e i
+nomi»).
 
 ## Sicurezza
 
-- Con Apache tutto il sito è dietro Basic Auth (`web/.htaccess`); `privato/` e `inc/` negano ogni accesso diretto.
+- `privato/` e `inc/` negano ogni accesso diretto: con `servi.sh` li ferma l'instradatore (`inc/instrada.php`), con
+  Apache i `.htaccess`. Il `web/.htaccess` del repository non chiede una password: chi pubblica il sito con Apache mette
+  le sue regole (Basic Auth, percorsi) in `web/.htaccess.locale`, che git ignora e `pubblica.sh` copia al posto
+  dell'altro.
+- `servi.sh` ascolta solo su 127.0.0.1 e non ha una password: non va aperto alla rete di casa. Per leggere il sito da un
+  altro dispositivo serve un server web vero (Apache) con una password in `.htaccess.locale`. Un nome del server diverso
+  da `localhost` riceve 421; quelli in più si dichiarano con `U6_HOST=nome1,nome2`, letta da `inc/sicurezza.php`.
 - `api.php` accetta scritture solo con l'intestazione `X-Richiesta: u6mappa` (difesa CSRF),
   valida ogni campo, e legge la cronaca in sola lettura.
 - CSP restrittiva: script solo dal sito, nessuna risorsa esterna.

@@ -155,7 +155,7 @@ La parte (a) è confermata (`apriModulo`, `app.js:294`; azione `vivo`, `api.php:
 - la pagina **non può leggere** `privato/`, che ha `Require all denied` (`web/privato/.htaccess`), e
   `appunto_salva` scrive, non legge. Serve un'azione di sola lettura nuova in `api.php`, sul modello di
   `vivo`;
-- PHP non può cancellare quei file: `privato/` è `randolph:www-data` in 2750 e solo `privato/appunti/`
+- PHP non può cancellare quei file: `privato/` è `utente:www-data` in 2750 e solo `privato/appunti/`
   è scrivibile da Apache (verificato su `privato/` nella cartella del sito, `U6_SITO`, di serie `sito/`). Contro i doppioni c'è già un
   meccanismo: per le annotazioni del diario `appunto_salva` cerca un appunto con lo stesso `rif` prima
   di inserirlo (`api.php:177-190`, prefisso `evento:`). Va esteso a un prefisso `segnalibro:`.

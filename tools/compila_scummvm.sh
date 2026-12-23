@@ -9,6 +9,8 @@
 #   tools/compila_scummvm.sh --configura  rifa' anche ./configure
 #
 # Poi: python3 tools/ultima_dat.py   (rifa' scummvm-it/dati/ultima.dat con i nostri Lua)
+# Alla fine scrive l'impronta della patch con cui e' compilato il binario (tools/stato_scummvm.sh scrivi).
+# Dopo un aggiornamento del progetto conviene tools/aggiorna.sh, che rimette la patch e ricompila solo se serve.
 set -e
 # pwd -P: il percorso vero, sempre lo stesso, anche lanciando da un collegamento (config.mk lo ricorda)
 QUI="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -73,3 +75,6 @@ if [ "${1:-}" = --configura ] || ! grep -qF -- "--with-sdl-prefix=$DIP " config.
 fi
 make -j"$(nproc)"
 ls -l scummvm
+# l'impronta: con quale patch e' compilato il binario (gioca.sh la confronta con tools/scummvm-it.patch e avvisa se
+# la patch e' cambiata dopo; tools/aggiorna.sh la usa per sapere se ricompilare)
+"$QUI/tools/stato_scummvm.sh" scrivi || echo "compila_scummvm.sh: impronta non scritta (gioca.sh avvisera')" >&2

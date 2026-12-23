@@ -13,7 +13,6 @@
    F5.6B: §7 la compagnia di adesso e la scelta della vista, §8 le conversazioni, §9 la scheda della compagnia, che
    vale anche sulla Mappa (index.php carica questo foglio per lei: le sue classi sono nomi che la Mappa non usa). */
 
-.sezione-personaggi .pagina-interna { --largo-pagina: 1480px; }
 /* le righe di testo corrente restano leggibili anche nella colonna larga */
 .stato-album, .livello-spoiler, .nota-barre { max-width: 52rem; }
 
@@ -32,6 +31,11 @@
 .bosco-scena img { display: block; flex: none; max-width: none; height: calc(200 * var(--px)); image-rendering: pixelated; }
 .bosco-scena img:first-child { width: calc(320 * var(--px)); }
 .bosco-scena img:last-child { width: calc(191 * var(--px)); }
+
+/* onda 3 (sito.md difetto 5): piu' lo schermo e' basso, meno righe della scena: a 1280x800 si vede la compagnia, a 960x540
+   (la tela di riferimento a meta') la scena e' un fregio col carro */
+@media (max-height: 900px) { .bosco { --scena-da: 58; --scena-alto: 100; } }
+@media (max-height: 640px) { .bosco { --scena-da: 72; --scena-alto: 56; } }
 
 .riga-titolo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(4 * var(--px)) calc(10 * var(--px)); }
 .riga-titolo h1 { margin-bottom: calc(2 * var(--px)); }
@@ -432,7 +436,7 @@ mark.cercata { background-color: var(--carta-2); box-shadow: 0 0 0 var(--px) var
    6. Il telefono: il bosco piu' basso (dal tetto del carro alle ruote), la ricerca larga, le barre in colonne strette
    --------------------------------------------------------------------------------------------------------------- */
 @media (max-width: 700px) {
-  .bosco { --scena-da: 40; --scena-alto: 120; }
+  .bosco { --scena-da: 60; --scena-alto: 90; }
   .scelta-partita { flex: 1 1 100%; }
   /* la scheda larga quanto lo schermo, meno quattro px per parte: la vista ci entra al pixel di gioco pieno */
   .scheda-personaggio { width: calc(100vw - 8px); max-width: calc(100vw - 8px); }   /* il browser la terrebbe a 100% - 2em */
@@ -461,3 +465,9 @@ mark.cercata { background-color: var(--carta-2); box-shadow: 0 0 0 var(--px) var
 /* Onda 1, D16: il conto accanto alle barre in una colonna di larghezza fissa (sette caratteri di Pergamena, «152/180»),
    allineato a destra: le barre di un elenco finiscono tutte allo stesso punto invece di accorciarsi col conto */
 .barra-album .conto-barra, .barra-compagno .numero { min-width: calc(7 * 8 * var(--px)); text-align: right; }
+
+/* onda 3: un passo chiuso da un'altra strada, nella scheda (come nel Diario) */
+.passi > li.altra-strada s, .segno-strada { color: var(--spento); }
+.segno-strada { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+/* onda 3 (sito.md difetto 15): in stampa solo chi si e' incontrato, e le citta' che ne hanno */
+@media print { .voce-album.ignota, .gruppo-album:not(:has(.voce-album:not(.ignota))) { display: none !important; } }

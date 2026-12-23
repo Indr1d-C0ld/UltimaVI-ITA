@@ -207,7 +207,7 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
       <div id="voce-esplorata" hidden>
         <label class="interruttore"><input type="checkbox" id="strato-esplorata" aria-controls="opzioni-esplorata" aria-describedby="esplorata-perche"><span class="pallino" data-colore="esplorata" aria-hidden="true"></span>Mappa esplorata</label>
         <div id="opzioni-esplorata" class="opzioni-strato">
-          <p id="esplorata-perche" class="nota-grigia"><span id="esplorata-perche-testo"></span> <button type="button" class="come-link" data-apri-preferenze>Cambialo nelle Preferenze</button></p>
+          <p id="esplorata-perche" class="nota-grigia"><span id="esplorata-perche-testo"></span> <button type="button" class="come-link" data-apri-preferenze>Si cambia nelle Preferenze</button></p>
           <p id="esplorata-stato" class="nota-grigia" aria-live="polite"></p>
         </div>
       </div>

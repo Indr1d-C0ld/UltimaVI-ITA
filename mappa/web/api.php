@@ -177,7 +177,7 @@ function guasto_cronaca(Throwable $e): never
  * l'attesa torna da se'). Se manca la cartella privato/appunti (la crea pubblica.sh) o il guasto non passa da se'
  * (guasto_passeggero()) riprovare non serve, e lo si dice.
  */
-function appunti_guasti(string $errore = 'appunti momentaneamente illeggibili: riprova fra poco', ?Throwable $e = null): never
+function appunti_guasti(string $errore = 'appunti momentaneamente illeggibili: riprovate fra poco', ?Throwable $e = null): never
 {
     if (!is_dir(dirname(DB_APPUNTI))) {
         rispondi(503, ['errore' => 'manca la cartella degli appunti (privato/appunti, la crea pubblica.sh)', 'riprova' => false]);
@@ -214,7 +214,7 @@ function leggi_appunti(callable $leggi, mixed $vuota): mixed
 set_exception_handler(function (Throwable $e): void {
     error_log('api.php: ' . $e::class . ': ' . $e->getMessage() . ' (' . $e->getFile() . ':' . $e->getLine() . ')');
     if ($e instanceof PDOException) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     rispondi(500, ['errore' => 'errore interno']);
 });
@@ -313,6 +313,15 @@ function colonne(PDO $cr, string $tabella): array
 function con_unite(PDO $cr): bool
 {
     return in_array('unita_in', colonne($cr, 'partite'), true);
+}
+
+/**
+ * Onda 3: la condizione SQL che lascia fuori le righe del diario annullate da un caricamento (eventi.annullata del
+ * cronista); vuota se la cronaca non ha ancora la colonna.
+ */
+function senza_annullate(PDO $cr): string
+{
+    return in_array('annullata', colonne($cr, 'eventi'), true) ? ' AND annullata = 0' : '';
 }
 
 /** Partita unita -> partita in cui e' stata unita (solo quelle unite). */
@@ -1184,7 +1193,7 @@ function serie_di(PDO $cr, array $ids, string $metrica, ?string $chiave, int $qu
 // degli incantesimi), colore (le pozioni), luogo (luoghi.json), testo (libri.json), sigla (una parola fissa del
 // registro), numero (resta com'e')
 const CHIAVI_METRICHE = [
-    'uccisioni' => ['obj', 'chi'], 'png_uccisi' => ['attore', 'chi'], 'morti_altre' => ['obj', 'chi'], 'navi_perdute' => ['origine', ''],
+    'uccisioni' => ['obj', 'chi'], 'pacifici' => ['obj', 'chi'], 'png_uccisi' => ['attore', 'chi'], 'morti_altre' => ['obj', 'chi'], 'navi_perdute' => ['origine', ''],
     'morti' => ['sigla', 'chi'], 'cadute' => ['attore', 'chi'], 'resurrezioni' => ['sigla', 'attore'], 'colpi' => ['sigla', 'chi'],
     'colpi_arma' => ['obj', 'sigla'], 'colpi_255' => ['obj', 'chi'], 'colpi_oggetti' => ['obj', 'chi'], 'danni_fatti' => ['mezzo', 'chi'],
     'danni_subiti' => ['origine', 'attore'], 'modo_combattimento' => ['sigla', ''], 'incantesimi' => ['inc', 'chi'],
@@ -1207,8 +1216,8 @@ const SIGLE = ['colpito' => 'a segno', 'sfiorato' => 'sfiorato', 'mancato' => 'm
     'libro_vuoto' => 'libro vuoto', 'non_nel_libro' => 'non nel libro', 'pm' => 'punti magia', 'citta' => 'città',
     'chiusa_a_chiave' => 'chiusa a chiave', 'chiuso_a_chiave' => 'chiuso a chiave', 'lord_british' => 'Lord British',
     'morte_avatar' => 'con l\'Avatar', 'guaritore' => 'guaritore', 'menu_iolo' => 'menu di Iolo', 'iolo_oggetti' => 'Iolo: oggetti',
-    'iolo_flag' => 'Iolo: flag', 'iolo_attributi' => 'Iolo: attributi', 'iolo_karma' => 'Iolo: karma', 'modo_trucchi' => 'modo trucchi',
-    'lancio_illimitato' => 'lancio illimitato', 'dio' => 'modalità dio', 'manuale' => 'a mano', 'auto' => 'automatico',
+    'iolo_flag' => 'Iolo: storia', 'iolo_attributi' => 'Iolo: attributi', 'iolo_karma' => 'Iolo: karma', 'modo_trucchi' => 'modo trucchi',
+    'lancio_illimitato' => 'lancio illimitato', 'dio' => 'invulnerabilità', 'manuale' => 'a mano', 'auto' => 'automatico',
     'nuova' => 'partita nuova', 'primo' => 'prima lettura', 'ritorno' => 'tempo indietro', 'colto' => 'colto', 'riuscito' => 'riuscito',
     'resa' => 'resa', 'resistenza' => 'resistenza', 'blu' => 'lunare', 'rosso' => 'rosso'];
 
@@ -1903,6 +1912,11 @@ function scheda_compagnia(array $stato): array
  * di telemetria.py: id, partita viva, inizio) e l'ultimo punto salvato della sua partita, cioe' l'ultimo evento
  * 'salvataggio' o 'caricamento' del registro (dopo un caricamento cio' che si e' fatto da allora non e' salvato). null
  * se la cronaca non si legge in un quarto di secondo: lo stato dal vivo non aspetta un cronista che scrive.
+ * Onda 3 (sito.md proposte 1 e 2): anche senza sessione aperta, della partita giocata per ultima,
+ * - traguardi: quanti ne ha sbloccati (la riga di stato della testata);
+ * - novita: le ultime cinque righe 'traguardo' e 'quest' della cronaca (id, tipo, testo, rif, escluso: 1 per un passo
+ *   chiuso da un'altra strada), con cui avvisi.js dice «Traguardo sbloccato» e «Passo compiuto» quando ne arriva una
+ *   nuova mentre il sito e' aperto. Sono cose gia' accadute: non anticipano niente a nessun livello di spoiler.
  */
 function cronaca_per_avvisi(): ?array
 {
@@ -1913,24 +1927,55 @@ function cronaca_per_avvisi(): ?array
         $cr = new PDO('sqlite:' . DB_CRONACA, null, null,
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY]);
         $cr->exec('PRAGMA busy_timeout = 250');
-        $vuota = ['sessione' => null, 'partita' => null, 'sessione_inizio' => null, 'ultimo_salvataggio' => null];
-        if (!campi($cr, 'sessioni', ['id'], ['partita', 'inizio', 'fine'])) {
-            return $vuota;
+        $esito = ['sessione' => null, 'partita' => null, 'sessione_inizio' => null, 'ultimo_salvataggio' => null,
+            'traguardi' => null, 'novita' => []];
+        $s = campi($cr, 'sessioni', ['id'], ['partita', 'inizio', 'fine'])
+            ? $cr->query('SELECT id, partita, inizio FROM sessioni WHERE fine IS NULL ORDER BY inizio DESC, id DESC LIMIT 1')
+                ->fetch(PDO::FETCH_ASSOC) : false;
+        $partita = $s ? (int)$s['partita'] : 0;
+        if (!$partita && colonne($cr, 'partite')) {
+            $partita = (int)$cr->query('SELECT id FROM partite' . (con_unite($cr) ? ' WHERE unita_in IS NULL' : '')
+                . ' ORDER BY ultimo DESC, id DESC LIMIT 1')->fetchColumn();
         }
-        $s = $cr->query('SELECT id, partita, inizio FROM sessioni WHERE fine IS NULL ORDER BY inizio DESC, id DESC LIMIT 1')
-            ->fetch(PDO::FETCH_ASSOC);
-        if (!$s) {
-            return $vuota;
+        if (!$partita) {
+            return $esito;
         }
-        [$viva, $ids] = gruppo($cr, (int)$s['partita']);
-        $salvato = null;
-        if (con_telemetria($cr)) {
-            $st = $cr->prepare('SELECT MAX(reale) FROM telemetria WHERE partita IN (' . segnaposti($ids)
-                . ") AND tipo IN ('salvataggio', 'caricamento')");
+        [$viva, $ids] = gruppo($cr, $partita);
+        $in = segnaposti($ids);
+        if ($s) {
+            $salvato = null;
+            if (con_telemetria($cr)) {
+                $st = $cr->prepare('SELECT MAX(reale) FROM telemetria WHERE partita IN (' . $in
+                    . ") AND tipo IN ('salvataggio', 'caricamento')");
+                $st->execute($ids);
+                $salvato = $st->fetchColumn() ?: null;
+            }
+            $esito = array_merge($esito, ['sessione' => (int)$s['id'], 'partita' => $viva, 'sessione_inizio' => $s['inizio'],
+                'ultimo_salvataggio' => $salvato]);
+        }
+        if (in_array('traguardo', colonne($cr, 'traguardi'), true)) {
+            $st = $cr->prepare('SELECT COUNT(*) FROM traguardi WHERE partita IN (' . $in . ')');
             $st->execute($ids);
-            $salvato = $st->fetchColumn() ?: null;
+            $esito['traguardi'] = (int)$st->fetchColumn();
         }
-        return ['sessione' => (int)$s['id'], 'partita' => $viva, 'sessione_inizio' => $s['inizio'], 'ultimo_salvataggio' => $salvato];
+        if (colonne($cr, 'eventi')) {
+            $st = $cr->prepare('SELECT id, tipo, testo, rif FROM eventi WHERE partita IN (' . $in
+                . ") AND tipo IN ('traguardo', 'quest') ORDER BY id DESC LIMIT 5");
+            $st->execute($ids);
+            $passi = in_array('escluso', colonne($cr, 'passi'), true)
+                ? $cr->prepare('SELECT MAX(escluso) FROM passi WHERE partita IN (' . $in . ') AND quest = ? AND passo = ?') : null;
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $e) {
+                $e['id'] = (int)$e['id'];
+                $e['escluso'] = 0;
+                if ($passi && $e['tipo'] === 'quest' && str_contains((string)$e['rif'], '/')) {
+                    [$q, $p] = explode('/', (string)$e['rif'], 2);
+                    $passi->execute(array_merge($ids, [$q, $p]));
+                    $e['escluso'] = (int)$passi->fetchColumn();
+                }
+                $esito['novita'][] = $e;
+            }
+        }
+        return $esito;
     } catch (PDOException $e) {
         return null;
     }
@@ -2431,7 +2476,7 @@ case 'partita_richiesta':
         $st->execute([$id, $cosa, $partita, $altra, $evento, $adesso]);
         $pdo->exec('COMMIT');
     } catch (PDOException $e) {
-        appunti_guasti('cronaca o appunti momentaneamente illeggibili: riprova fra poco', $e);
+        appunti_guasti('cronaca o appunti momentaneamente illeggibili: riprovate fra poco', $e);
     }
     rispondi(200, ['id' => $id]);
 
@@ -2512,7 +2557,7 @@ case 'cronaca_righe':
                 . ' ORDER BY ultimo DESC, id DESC LIMIT 1')->fetchColumn();
         }
         $st = $pdo->prepare('SELECT id, reale, gioco, tipo, testo, x, y, z, rif FROM eventi WHERE partita = ? AND id > ?'
-            . ' ORDER BY id DESC LIMIT ' . ($ultimi + 1));
+            . senza_annullate($pdo) . ' ORDER BY id DESC LIMIT ' . ($ultimi + 1));
         $st->execute([$partita, $dopo]);
         $eventi = $st->fetchAll(PDO::FETCH_ASSOC);
         $altri = count($eventi) > $ultimi;
@@ -2568,6 +2613,14 @@ case 'cronaca_sintesi':
             $eventi = $st->fetchAll(PDO::FETCH_ASSOC);
             $altri = $limite !== null && count($eventi) > $limite;
             $risposta += ['eventi' => $altri ? array_slice($eventi, 0, $limite) : $eventi, 'altri' => $altri];
+            // onda 3: le righe annullate della partita (eventi.annullata: raccontano un tratto di gioco cancellato da un
+            // caricamento), tutte, anche quelle gia' mandate: il cronista ricalcola il segno quando l'albero dei rami
+            // cambia. Una cronaca di prima non ha la colonna, e il campo manca
+            if (in_array('annullata', colonne($pdo, 'eventi'), true)) {
+                $st = $pdo->prepare('SELECT id FROM eventi WHERE partita = ? AND annullata = 1 ORDER BY id');
+                $st->execute([$partita]);
+                $risposta['annullate'] = array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+            }
         }
         // 'ereditato': la sua riga del diario dice «già compiuto prima del diario». Il cronista l'ha trovato
         // gia' vero al primo stato di una partita che non aveva visto cominciare (un salvataggio avanzato,
@@ -2843,7 +2896,7 @@ case 'reazioni':
         $ids = lista_testi((memorie($cr, [$partita], ['reazioni'])[$partita] ?? [])['reazioni'] ?? null);
         // la prima riga di ogni reazione (SQLite: le colonne nude di un MIN() sono quelle della sua riga)
         $st = $cr->prepare("SELECT rif, MIN(id) AS id, reale, gioco, x, y, z FROM eventi WHERE partita = ? AND tipo = 'reazione'"
-            . ' AND rif IS NOT NULL GROUP BY rif ORDER BY MIN(id)');
+            . ' AND rif IS NOT NULL' . senza_annullate($cr) . ' GROUP BY rif ORDER BY MIN(id)');
         $st->execute([$partita]);
         $righe = [];
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
@@ -3292,7 +3345,7 @@ case 'confronto':
                 $sessioni = $st->fetchAll(PDO::FETCH_NUM);
             }
             $secondi = array_sum(array_map(fn($s) => (int)$s[2], $sessioni)) ?: (int)($stat['secondi_di_gioco'] ?? 0);
-            $cubo = $col_registro ? cubo($cr, $ids, $lettura, ['uccisioni', 'incantesimi', 'oro_speso', 'oro_ricevuto', 'dialoghi', 'letture',
+            $cubo = $col_registro ? cubo($cr, $ids, $lettura, ['uccisioni', 'pacifici', 'incantesimi', 'oro_speso', 'oro_ricevuto', 'dialoghi', 'letture',
                 'morti', 'cadute']) : [];
             // uccisioni e incantesimi della sola compagnia (METRICHE.md §2: k2 di sole cifre, la nave compresa); una
             // metrica senza righe e' zero, se la partita ha il registro
@@ -3343,7 +3396,8 @@ case 'confronto':
                     'karma' => $karma ? $karma[count($karma) - 1][2] : null,
                     'karma_max' => $stat['karma_max'] ?? null, 'oro' => $oro ? $oro[count($oro) - 1][2] : null, 'oro_max' => $oro_max,
                     'esperienza' => $esp ? $esp[count($esp) - 1][2] : null, 'livello' => $liv ? $liv[count($liv) - 1][2] : null,
-                    'uccisioni' => $col_registro ? $somma_n('uccisioni', true) : (isset($mem['uccisioni_stimate']) ? (int)array_sum($stimate) : null),
+                    // onda 3: senza chi non era un nemico (pacifici)
+                    'uccisioni' => $col_registro ? max(0, $somma_n('uccisioni', true) - (int)$somma_n('pacifici', true)) : (isset($mem['uccisioni_stimate']) ? (int)array_sum($stimate) : null),
                     'uccisioni_stima' => $col_registro ? $stima_di('uccisioni') : 1,
                     'uccisioni_stimate' => (int)array_sum($stimate),
                     'incantesimi' => $somma_n('incantesimi', true), 'dialoghi' => $somma_n('dialoghi'),
@@ -3514,7 +3568,7 @@ case 'impostazioni':
             $st = db()->prepare("INSERT OR REPLACE INTO impostazioni (chiave, valore) VALUES ('spoiler', ?)");
             $st->execute([(string)(int)$v]);
         } catch (PDOException $e) {
-            appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+            appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
         }
         rispondi(200, ['ok' => true]);
     }
@@ -3766,7 +3820,7 @@ case 'condividi':
         }
         $pdo->exec('COMMIT');
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     rispondi(200, voce_condivisione($c));
 
@@ -3778,7 +3832,7 @@ case 'revoca':
         $st = db()->prepare('UPDATE condivisioni SET revocata = ? WHERE id = ? AND revocata IS NULL');
         $st->execute([$adesso, $id]);
     } catch (PDOException $e) {
-        appunti_guasti('appunti momentaneamente non scrivibili: riprova fra poco', $e);
+        appunti_guasti('appunti momentaneamente non scrivibili: riprovate fra poco', $e);
     }
     rispondi(200, ['revocate' => $st->rowCount()]);
 

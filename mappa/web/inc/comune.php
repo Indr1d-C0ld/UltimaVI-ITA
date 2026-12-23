@@ -15,34 +15,44 @@ u6_controlla_host();
 u6_intestazioni(U6_CSP_PAGINE);
 
 /*
- * Le nove sezioni in tre gruppi, come le famiglie dei pulsanti del gioco (PROGETTO_F5.md 5.4).
+ * Le sezioni in tre gruppi, come le famiglie dei pulsanti del gioco (PROGETTO_F5.md 5.4).
  * 'tessera' e' il numero della tessera (tessere.png, e nel foglio ridotto icone.png), 'famiglia' il colore del
- * pulsante. Le sezioni con 'pronta' => false non esistono ancora (fasi F5.2 e F5.3): si mostrano da sole appena
- * il loro file c'e'; chi le scrive puo' togliere il segno.
+ * pulsante. Le sezioni con 'pronta' => false si mostrano solo se il loro file c'e'.
+ * 'stato' (onda 3, sito.md proposta 1): che cosa c'e' nella sezione, in poche parole; la riga di stato della testata lo
+ * scrive accanto al nome quando il puntatore o il fuoco passano sul pulsante (comune.js aggiunge un fatto vivo, dove c'e').
  */
 const GRUPPI = ['viaggio' => 'Il viaggio', 'compagnia' => 'La compagnia', 'biblioteca' => 'La biblioteca'];
 const SEZIONI = [
-    'mappa' => ['file' => 'index.php', 'nome' => 'Mappa', 'tessera' => 693, 'famiglia' => 'salmone', 'gruppo' => 'viaggio'],
-    'diario' => ['file' => 'diario.php', 'nome' => 'Diario', 'tessera' => 691, 'famiglia' => 'salmone', 'gruppo' => 'viaggio'],
-    'quaderno' => ['file' => 'quaderno.php', 'nome' => 'Quaderno', 'tessera' => 689, 'famiglia' => 'salmone', 'gruppo' => 'viaggio'],
+    'mappa' => ['file' => 'index.php', 'nome' => 'Mappa', 'tessera' => 693, 'famiglia' => 'salmone', 'gruppo' => 'viaggio',
+        'stato' => 'Britannia e la compagnia, dal vivo'],
+    'diario' => ['file' => 'diario.php', 'nome' => 'Diario', 'tessera' => 691, 'famiglia' => 'salmone', 'gruppo' => 'viaggio',
+        'stato' => 'la cronaca del viaggio e le missioni'],
+    'quaderno' => ['file' => 'quaderno.php', 'nome' => 'Quaderno', 'tessera' => 689, 'famiglia' => 'salmone', 'gruppo' => 'viaggio',
+        'stato' => 'i vostri appunti e i disegni'],
     'personaggi' => ['file' => 'personaggi.php', 'nome' => 'Personaggi', 'tessera' => 385, 'famiglia' => 'magenta',
-        'gruppo' => 'compagnia'],
-    'traguardi' => ['file' => 'traguardi.php', 'nome' => 'Traguardi', 'tessera' => 592, 'famiglia' => 'magenta', 'gruppo' => 'compagnia'],
+        'gruppo' => 'compagnia', 'stato' => 'chi avete incontrato in Britannia'],
+    'traguardi' => ['file' => 'traguardi.php', 'nome' => 'Traguardi', 'tessera' => 592, 'famiglia' => 'magenta', 'gruppo' => 'compagnia',
+        'stato' => 'le imprese del viaggio'],
     'statistiche' => ['file' => 'statistiche.php', 'nome' => 'Annali', 'tessera' => 861, 'famiglia' => 'magenta',
-        'gruppo' => 'compagnia', 'pronta' => false],
+        'gruppo' => 'compagnia', 'pronta' => false, 'stato' => 'i numeri del viaggio'],
     // onda 2 (audit del 15/12/2026): il cammino delle virtu' e l'epilogo «Che ne e' stato di Britannia»; la tessera e' la
     // Runa della Spiritualita', la virtu' che li somma tutti (virtu.php)
     'virtu' => ['file' => 'virtu.php', 'nome' => 'Virtù', 'tessera' => 878, 'famiglia' => 'magenta', 'gruppo' => 'compagnia',
-        'pronta' => false],
-    'manuale' => ['file' => 'manuale.php', 'nome' => 'Manuale', 'tessera' => 570, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
-    'incantesimi' => ['file' => 'incantesimi.php', 'nome' => 'Incantesimi', 'tessera' => 568, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
+        'pronta' => false, 'stato' => 'il cammino delle virtù e l\'epilogo'],
+    'manuale' => ['file' => 'manuale.php', 'nome' => 'Manuale', 'tessera' => 570, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
+        'stato' => 'il Compendio e i comandi del gioco'],
+    'incantesimi' => ['file' => 'incantesimi.php', 'nome' => 'Incantesimi', 'tessera' => 568, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
+        'stato' => 'gli otto cerchi e i loro reagenti'],
     // onda 2: la Biblioteca dell'Avatar, i testi letti, il taccuino dei mantra e il canzoniere (biblioteca.php)
     'biblioteca' => ['file' => 'biblioteca.php', 'nome' => 'Biblioteca', 'tessera' => 690, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
-        'pronta' => false],
-    'archivio' => ['file' => 'archivio.php', 'nome' => 'Archivio', 'tessera' => 678, 'famiglia' => 'blu', 'gruppo' => 'biblioteca'],
+        'pronta' => false, 'stato' => 'i testi letti, i mantra e i canti'],
+    'archivio' => ['file' => 'archivio.php', 'nome' => 'Archivio', 'tessera' => 678, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
+        'stato' => 'le partite, i salvataggi e le schermate'],
 ];
-// sul telefono: quattro pulsanti fissi in basso piu' "altro"; il terzo e' Personaggi quando c'e', se no Traguardi (D11)
-const TELEFONO = ['mappa', 'diario', ['personaggi', 'traguardi'], 'quaderno'];
+// sul telefono: tre pulsanti fissi in basso piu' "altro", tutti col nome sotto (onda 3, sito.md difetto 1); il terzo e'
+// Personaggi quando c'e', se no Traguardi (D11). Il Quaderno e' nel rotolo "altro": con cinque voci i nomi non entrano
+// in 390 px (comune.js, se anche quattro non entrano, lascia il nome della sola sezione aperta)
+const TELEFONO = ['mappa', 'diario', ['personaggi', 'traguardi']];
 // pagine con la testata compatta: niente fascia nera, etichette solo per i lettori di schermo e nel suggerimento
 const COMPATTE = ['mappa'];
 // pagine che mettono la riga di data e il cielo dal vivo nel proprio contenuto (la Mappa, nella colonna delle viste,
@@ -200,12 +210,14 @@ function tessera_html(int $n, string $titolo = '', string $classi = ''): string
     return '<span class="' . $c . '" data-tessera="' . $n . '"' . $stile . $aria . ($pos ? '' : ' title="tessera ' . $n . ' non disponibile"') . '></span>';
 }
 
-/** Un pulsante della barra dei comandi: il quadrato con la tessera e sotto l'etichetta. */
+/** Un pulsante della barra dei comandi: il quadrato con la tessera e sotto l'etichetta; data-stato per la riga di stato. */
 function comando_html(string $chiave, array $s, string $attiva): string
 {
     $scelta = $chiave === $attiva;
     return '<a class="comando" href="' . $s['file'] . '"' . ($scelta ? ' aria-current="page"' : '') . ' title="'
-        . htmlspecialchars($s['nome']) . '"><span class="pulsante" data-famiglia="' . $s['famiglia'] . '">'
+        . htmlspecialchars($s['nome']) . '" data-sezione="' . $chiave . '"'
+        . (isset($s['stato']) ? ' data-stato="' . htmlspecialchars($s['stato']) . '"' : '')
+        . '><span class="pulsante" data-famiglia="' . $s['famiglia'] . '">'
         . tessera_html($s['tessera']) . '</span><span class="etichetta">' . htmlspecialchars($s['nome']) . '</span></a>';
 }
 
@@ -218,7 +230,8 @@ function gruppi_html(string $attiva, string $classe): string
         if (!$voci) {
             continue;
         }
-        $html .= '<ul class="' . $classe . '" aria-label="' . htmlspecialchars($nome) . '">';
+        // data-nome: il nome della famiglia scritto sopra i suoi pulsanti (base.css, onda 3)
+        $html .= '<ul class="' . $classe . '" aria-label="' . htmlspecialchars($nome) . '" data-nome="' . htmlspecialchars($nome) . '">';
         foreach ($voci as $chiave => $s) {
             $html .= '<li>' . comando_html($chiave, $s, $attiva) . '</li>';
         }
@@ -287,10 +300,15 @@ function testata(string $attiva, string $dopo = '', array $css = [], string $pri
         echo '    <div class="testata-prima">', $prima, "</div>\n";
     }
     // la riga di data del gioco (" 7-04-0161", command_bar.cpp): la scrive cielo.js dallo stato dal vivo; le pagine
-    // di CIELO_NELLA_PAGINA la mettono loro, col cielo
+    // di CIELO_NELLA_PAGINA la mettono loro, col cielo. Onda 3 (sito.md proposta 1): sopra il cielo, a destra, come nel
+    // gioco; sopra i pulsanti ci sono i nomi delle famiglie, e al passaggio la riga di stato (comune.js) col nome della
+    // sezione e che cosa contiene
     $cieloQui = !in_array($attiva, CIELO_NELLA_PAGINA, true);
     if ($cieloQui) {
         echo "    <p class=\"riga-data\" id=\"riga-data\" hidden></p>\n";
+    }
+    if (!$compatta) {
+        echo "    <p class=\"riga-stato\" id=\"riga-stato\" aria-hidden=\"true\"></p>\n";
     }
     echo "    <nav id=\"sezioni\" class=\"sezioni\" aria-label=\"Sezioni\">", gruppi_html($attiva, 'gruppo'), "</nav>\n";
     if ($dopo !== '') {
@@ -299,7 +317,8 @@ function testata(string $attiva, string $dopo = '', array $css = [], string $pri
     if ($cieloQui) {
         echo "    <canvas id=\"cielo\" class=\"cielo\" width=\"144\" height=\"20\" role=\"img\" aria-label=\"Il cielo di Britannia\" hidden></canvas>\n";
     }
-    echo '    <button type="button" class="comando comando-preferenze" data-apri-preferenze aria-haspopup="dialog" title="Preferenze">',
+    echo '    <button type="button" class="comando comando-preferenze" data-apri-preferenze aria-haspopup="dialog" title="Preferenze"',
+        ' data-stato="lo spoiler, il fondo, la scala dei pixel, gli avvisi">',
         '<span class="pulsante" data-famiglia="salmone">', tessera_html(TESSERA_PREFERENZE), '</span>',
         "<span class=\"etichetta\">Preferenze</span></button>\n",
         "  </div>\n</header>\n";
@@ -363,11 +382,15 @@ function pannello_preferenze(): string
         'salute' => 'veleno o salute bassa nella compagnia',
         'salvataggio' => 'mezz\'ora dall\'ultimo salvataggio',
         'sessione' => 'due ore di gioco, poi ogni ora in più',
+        // onda 3 (sito.md proposta 2)
+        'traguardi' => 'un traguardo sbloccato o un passo di missione compiuto',
     ];
     $voci_avvisi = '';
     foreach ($tipi as $v => $nome) {
         $voci_avvisi .= '<label class="interruttore"><input type="checkbox" name="avvisi-tipo" value="' . $v . '"> ' . $nome . '</label>';
     }
+    $versione = versione_html();
+    $versione = $versione !== '' ? '<p class="nota-grigia">Britannia, compagno di viaggio · ' . $versione . '</p>' : '';
     $lune = is_file(__DIR__ . '/../assets/lune.js') ? ' data-lune="' . htmlspecialchars(con_versione('assets/lune.js')) . '"' : '';
     return <<<HTML
 <dialog id="preferenze" class="preferenze" aria-labelledby="titolo-preferenze">
@@ -411,6 +434,7 @@ function pannello_preferenze(): string
       <p class="nota-grigia">Un avviso arriva solo quando qualcosa cambia mentre il sito è aperto, mai all'apertura; per le
         eclissi nessuno. Valgono per questo browser; le notifiche le concede il browser, una volta.</p>
     </fieldset>
+    {$versione}
     <p class="pulsanti"><button value="chiudi">Chiudi</button></p>
   </form>
 </dialog>
@@ -418,9 +442,35 @@ function pannello_preferenze(): string
 HTML;
 }
 
+/**
+ * La versione del progetto (onda 3): dati/versione.json, che mappa/pubblica.sh scrive nel sito pubblicato, dal file
+ * VERSIONE del progetto: {versione, commit, pubblicato}. Senza (mappa/web servita com'e') o rovinata: null, e niente numero.
+ * @return array{versione:string, commit:?string}|null
+ */
+function versione_progetto(): ?array
+{
+    $j = json_decode((string)@file_get_contents(__DIR__ . '/../dati/versione.json'), true);
+    $v = is_array($j) && is_string($j['versione'] ?? null) ? $j['versione'] : '';
+    if (!preg_match('/^\d+(?:\.\d+){1,3}$/D', $v)) {
+        return null;
+    }
+    $c = $j['commit'] ?? null;
+    return ['versione' => $v, 'commit' => is_string($c) && preg_match('/^[0-9a-f]{7,40}$/D', $c) ? $c : null];
+}
+
+/** Il numero di versione come HTML, col commit nel suggerimento; '' se non si sa. */
+function versione_html(): string
+{
+    $v = versione_progetto();
+    return $v === null ? '' : '<span' . ($v['commit'] !== null ? ' title="commit ' . $v['commit'] . '"' : '') . '>versione ' . $v['versione'] . '</span>';
+}
+
 /** Chiude la pagina caricando gli script indicati (percorsi relativi a web/). */
 function piede(array $script = []): void
 {
+    // il piede: comune.js lo sposta in fondo alle pagine che scorrono; la versione e' anche in fondo alle Preferenze
+    $versione = versione_html();
+    echo '<footer id="piede-sito" class="piede-sito" hidden>Britannia, compagno di viaggio', $versione !== '' ? ' · ' . $versione : '', "</footer>\n";
     echo barra_telefono(sezione_attiva()), pannello_preferenze();
     // comune.js e' gia' nella testa; il cielo della testata e gli avvisi (F5.6B, proposta 25, che ascoltano il cielo)
     // sono di tutte le pagine

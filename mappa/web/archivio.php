@@ -40,8 +40,9 @@ testata('archivio');
 <?php endforeach; ?>
           </select></label>
           <label class="campo-filtro" title="Un compagno che era nella compagnia"><span class="etichetta-campo">Compagno</span> <select name="compagno"><option value="">Chiunque</option></select></label>
-          <label class="campo-filtro"><span class="etichetta-campo">Dal giorno</span> <input name="da" type="date"></label>
-          <label class="campo-filtro"><span class="etichetta-campo">Al giorno</span> <input name="a" type="date"></label>
+          <!-- onda 3 (sito.md difetto 13): campi di testo in stile gioco (giorno/mese/anno), non il calendario del browser -->
+          <label class="campo-filtro" title="Giorno/mese/anno della vita reale"><span class="etichetta-campo">Dal giorno</span> <input name="da" inputmode="numeric" placeholder="22/12/2026" maxlength="10"></label>
+          <label class="campo-filtro" title="Giorno/mese/anno della vita reale"><span class="etichetta-campo">Al giorno</span> <input name="a" inputmode="numeric" placeholder="22/12/2026" maxlength="10"></label>
           <!-- il periodo di gioco, nella forma della riga di data del gioco (mese-giorno-anno) -->
           <label class="campo-filtro" title="Mese-giorno-anno, come la data del gioco: 7-04-0161 è il 4 luglio 161"><span class="etichetta-campo">In gioco dal</span>
             <input name="gioco_da" inputmode="numeric" placeholder="7-04-0161" pattern="\d{1,2}-\d{1,2}-\d{1,4}" maxlength="10"></label>
@@ -85,7 +86,7 @@ testata('archivio');
           <section class="annotazione scheda" aria-labelledby="t-annotazione">
             <h3 id="t-annotazione">Annotazione</h3>
             <label class="nascosto" for="nota-testo">Testo dell'annotazione</label>
-            <textarea id="nota-testo" rows="4" maxlength="50000" placeholder="Che cosa succede qui? Scrivi pure #tag nel testo."></textarea>
+            <textarea id="nota-testo" rows="4" maxlength="50000" placeholder="Che cosa succede qui? Scrivete pure #tag nel testo."></textarea>
             <label class="campo-riga"><span class="etichetta-campo">Tag</span>
               <input id="nota-tag" maxlength="300" placeholder="separati da virgole" list="tag-noti"></label>
             <p class="piede-nota"><span id="stato-nota" class="stato-nota nota-grigia" role="status"></span>
@@ -95,12 +96,12 @@ testata('archivio');
           <section class="condividi scheda" aria-labelledby="t-condividi">
             <h3 id="t-condividi">Condividere</h3>
             <div id="avviso-ritratto" class="avviso-ritratto" hidden>
-              <p><?= tessera_html(385) ?> <strong id="titolo-ritratto">Qui c'è un tuo ritratto personale.</strong>
+              <p><?= tessera_html(385) ?> <strong id="titolo-ritratto">Qui c'è un vostro ritratto personale.</strong>
                 <span id="spiega-ritratto"></span> Condividendola, chiunque abbia il collegamento lo vedrà.</p>
             </div>
             <div id="senza-collegamento">
-              <p class="nota-grigia">Un collegamento pubblico mostra solo questa immagine e, se vuoi, la didascalia: niente
-                mappa, niente diario, niente date. Lo puoi revocare quando vuoi.</p>
+              <p class="nota-grigia">Un collegamento pubblico mostra solo questa immagine e, se volete, la didascalia: niente
+                mappa, niente diario, niente date. Lo potete revocare quando volete.</p>
               <label class="campo-riga"><span class="etichetta-campo">Didascalia</span>
                 <input id="didascalia" maxlength="200" placeholder="facoltativa"></label>
               <label class="interruttore"><input type="checkbox" id="con-didascalia"> Mostra la didascalia sotto l'immagine</label>
@@ -138,7 +139,7 @@ testata('archivio');
     </section>
 
     <section id="pannello-salvataggi" class="pannello" role="tabpanel" aria-labelledby="scheda-salvataggi" hidden>
-      <p class="nota-grigia spiega-salvataggi">I salvataggi di ScummVM, che si caricano dal gioco. Scegli due carte per
+      <p class="nota-grigia spiega-salvataggi">I salvataggi di ScummVM, che si caricano dal gioco. Scegliete due carte per
         confrontarle.</p>
       <p id="stato-salvataggi" class="nota-grigia" role="status"></p>
       <section id="confronto" class="confronto cartiglio" aria-labelledby="t-confronto" hidden>

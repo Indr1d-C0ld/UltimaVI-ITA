@@ -77,7 +77,7 @@ Nel progetto non è stato toccato nulla, salvo l'uovo di Shubin, fatto in parall
 | `W:` | `mappa/web/` (il sito) |
 | `src/`, `mod/` | i listati dei dialoghi originali e quelli modificati (`src/converse/`, `mod/converse/`) |
 | `f6/` | `mappa/studio/_lavoro/f6/` (le cinque ricerche e le due critiche) |
-| `scratch` | `/tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/` |
+| `scratch` | una cartella provvisoria, fuori dal progetto |
 
 Impegno, come nella F5 (`mappa/studio/PROGETTO_F5.md:1083`): **S** = una sessione di lavoro, **M** = da due a quattro, **L** = più di quattro. Nella roadmap (§5) ogni passo ha anche il numero di sessioni, minimo e massimo.
 

@@ -21,17 +21,19 @@ testata('personaggi');
 ?>
 <div class="pagina" role="main">
   <div class="pagina-interna" id="pagina-personaggi"<?= $conArchivio ? ' data-archivio="1"' : '' ?>>
-    <figure class="bosco">
-      <div class="bosco-scena"><img src="assets/u6/scene/woods-00.png" width="320" height="200" alt=""><img
-        src="assets/u6/scene/woods-01.png" width="191" height="200" alt=""></div>
-      <figcaption class="nascosto">Un sentiero nel bosco, d'estate, porta al carro dai colori vivaci della zingara.</figcaption>
-    </figure>
-
+    <!-- onda 3 (sito.md difetto 5): il titolo prima della scena, come nelle altre pagine: a 960x540 la prima schermata era
+         tutta bosco -->
     <div class="riga-titolo">
       <h1 id="titolo-personaggi">Personaggi</h1>
       <label id="scelta-partita" class="scelta-partita" hidden><span class="etichetta-campo">Partita</span> <select id="partita"></select></label>
     </div>
     <p id="stato-album" class="nota-grigia stato-album" role="status" aria-live="polite"></p>
+
+    <figure class="bosco">
+      <div class="bosco-scena"><img src="assets/u6/scene/woods-00.png" width="320" height="200" alt=""><img
+        src="assets/u6/scene/woods-01.png" width="191" height="200" alt=""></div>
+      <figcaption class="nascosto">Un sentiero nel bosco, d'estate, porta al carro dai colori vivaci della zingara.</figcaption>
+    </figure>
 
     <!-- la compagnia di adesso (lo stato dal vivo, cielo.js): un clic apre la scheda della compagnia -->
     <section id="compagnia-adesso" class="compagnia-adesso" aria-labelledby="titolo-compagnia-adesso" hidden>
@@ -41,7 +43,7 @@ testata('personaggi');
     </section>
 
     <section id="barre" class="barre-album" aria-labelledby="titolo-barre" aria-busy="true">
-      <h2 id="titolo-barre">Chi hai conosciuto</h2>
+      <h2 id="titolo-barre">Chi avete conosciuto</h2>
       <p class="caricamento" role="status"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</p>
     </section>
 
@@ -75,7 +77,7 @@ testata('personaggi');
       <div class="comandi-album">
         <div class="scelte-in-riga filtri-album">
           <label class="interruttore"><input type="checkbox" id="solo-compagni"> Solo i compagni</label>
-          <label class="interruttore" id="riga-da-dirti"><input type="checkbox" id="da-dirti"> Solo chi ha qualcosa da dirti</label>
+          <label class="interruttore" id="riga-da-dirti"><input type="checkbox" id="da-dirti"> Solo chi ha qualcosa da dirvi</label>
           <!-- compare quando il registro delle conversazioni ha almeno una parola letta e mai chiesta -->
           <label class="interruttore" id="riga-mai-chieste" hidden><input type="checkbox" id="mai-chieste"> Solo chi ha parole mai chieste</label>
         </div>
@@ -84,7 +86,7 @@ testata('personaggi');
       </div>
       <!-- il livello di spoiler globale (D19, scelto nelle Preferenze): personaggi.js scrive che cosa mostra -->
       <p class="nota-grigia livello-spoiler"><span id="livello-spoiler"></span>
-        <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>
+        <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Si cambia nelle Preferenze</button></p>
       <div id="album" class="album" aria-busy="true">
         <p class="caricamento" role="status"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</p>
       </div>

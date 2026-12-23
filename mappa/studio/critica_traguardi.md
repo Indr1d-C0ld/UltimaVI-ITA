@@ -181,7 +181,7 @@ Proposta: `{"tipo":"conteggio","metrica":"uccisioni","k1":[368,352],"min":10}`, 
 - Le tabelle `appunti` e `disegni` **non hanno la colonna `partita`** (`api.php:34-46`). Un traguardo per partita
   basato su di esse scatta subito in ogni partita nuova: sono traguardi di carriera (vedi lacuna L1).
 - Il Quaderno va filtrato con `tipo = 'quaderno'` (`api.php:17`: `mappa`, `quaderno`, `diario`).
-- Il cronista gira come randolph e il file è di www-data con permessi 0644, quindi la sola lettura funziona.
+- Il cronista gira come l'utente che gioca e il file è di www-data con permessi 0644, quindi la sola lettura funziona.
   Va però fatta al più una volta al minuto, non a ogni giro.
 
 ### 2.12 «Il mondo non si fa il giro» vale per le navi, non è dimostrato per la mongolfiera

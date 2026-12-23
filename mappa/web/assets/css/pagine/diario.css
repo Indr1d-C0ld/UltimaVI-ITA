@@ -13,9 +13,6 @@
 /* ---------------------------------------------------------------------------------------------------------------
    Titolo, scelta della partita, statistiche
    --------------------------------------------------------------------------------------------------------------- */
-/* le righe di cronaca in U6 Pergamena chiedono larghezza: il Diario arriva ai 1280 px del progetto (40 tessere,
-   estetica.md 6.2) invece dei 1100 di serie (base.css centra la colonna con un margine arrotondato al pixel di gioco) */
-.sezione-diario .pagina-interna { --largo-pagina: 1280px; }
 /* titolo e tendina allineati in basso, non sulla linea di base: la linea di base della tendina e' quella del carattere
    di lettura, frazionaria, e con la scala 1x metteva la riga (e tutto quel che segue) a mezzo pixel */
 .riga-titolo { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
@@ -175,6 +172,29 @@
   text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
 .azioni-evento a:hover, .azioni-evento .come-link:hover, .azioni-evento a:focus-visible, .azioni-evento .come-link:focus-visible {
   color: var(--parola-chiave); }
+/* onda 3 (sito.md difetti 2 e 9): una sola riga grigia sotto il testo. Le date dicono che cosa sono («in Britannia»,
+   «reale»); la nota, se c'e', si apre da qui */
+.etichetta-data { font-family: var(--f-narrativa); }
+.date-evento .nota-evento { color: var(--spento); text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
+.date-evento .nota-evento:hover, .date-evento .nota-evento:focus-visible { color: var(--parola-chiave); }
+/* il pulsante delle azioni: tre punti di 2x2 pixel di gioco in un quadrato di 16, in alto a destra nella riga; il testo
+   gli lascia il posto. Grigio, rosso al passaggio */
+.evento { position: relative; }
+.evento .testo-evento, .evento .carta-resoconto { margin-right: calc(18 * var(--px)); }
+.apri-azioni { --punto: var(--spento); position: absolute; right: 0; top: calc(2 * var(--px)); width: calc(16 * var(--px));
+  height: calc(16 * var(--px)); background:
+    linear-gradient(var(--punto), var(--punto)) calc(3 * var(--px)) calc(6 * var(--px)) / calc(2 * var(--px)) calc(2 * var(--px)) no-repeat,
+    linear-gradient(var(--punto), var(--punto)) calc(7 * var(--px)) calc(6 * var(--px)) / calc(2 * var(--px)) calc(2 * var(--px)) no-repeat,
+    linear-gradient(var(--punto), var(--punto)) calc(11 * var(--px)) calc(6 * var(--px)) / calc(2 * var(--px)) calc(2 * var(--px)) no-repeat; }
+.apri-azioni:hover, .apri-azioni:focus-visible, .apri-azioni[aria-expanded="true"] { --punto: var(--parola-chiave); background-color: var(--carta-2); }
+/* una riga di un tratto annullato da un caricamento (il cronista: eventi.annullata): grigia, col suo bollo */
+.evento-annullato .testo-evento, .evento-annullato .testo-evento a.parola-chiave { color: var(--spento); }
+.evento-ramo .testo-evento { color: var(--inchiostro-scena); }
+.scelta-annullate { margin: 0 0 calc(6 * var(--px)); font-size: .9375rem; line-height: 1.5rem; }
+/* la pagina della cronaca finisce con «Mostra le righe precedenti» quando ce ne sono altre */
+.altre-righe { list-style: none; margin: calc(6 * var(--px)) 0 0; padding-top: calc(4 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 0 / 100% var(--px) no-repeat; }
+
 /* nomi di luoghi e persone: parole chiave in 04 (0c a lume di candela), sottolineate a puntini di un pixel */
 .testo-evento a.parola-chiave { text-decoration: none;
   background: linear-gradient(90deg, currentColor 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
@@ -229,7 +249,7 @@
 .titolo-cosa:focus { outline: none; }
 .titolo-cosa:focus-visible { outline: var(--px) dashed var(--fuoco); outline-offset: var(--px); }
 .titolo-cosa a { text-decoration-thickness: var(--px); text-underline-offset: var(--px); }
-.conto-cosa, .dove-cosa, .fonte-cosa { color: var(--spento); }
+.conto-cosa, .dove-cosa { color: var(--spento); }
 .passo-cosa .etichetta-passo { font-style: italic; color: var(--spento); }
 /* gli indizi uno dopo l'altro, dal vago all'esplicito, numerati nel carattere di lettura */
 .indizi { margin: 0 0 calc(2 * var(--px)); padding: 0 0 0 1.5em; font-size: .9375rem; line-height: round(1.5rem, var(--pixel-schermo)); }
@@ -329,6 +349,9 @@
   .sezione-diario .pagina-interna { padding-left: calc(2 * var(--px)); padding-right: calc(2 * var(--px)); }
   .finestra-messaggi { padding-left: calc(10 * var(--px)); padding-right: calc(12 * var(--px)); }
   .evento { display: flow-root; }
+  /* le due date con le etichette non entrano in una riga coi caratteri a 8 pixel: qui passano alla lettura */
+  .date-evento { font: .875rem/1.5rem var(--f-lettura); }
+  .etichetta-data { font-family: inherit; }
   .icona-evento { float: left; margin: 0 calc(3 * var(--px)) 0 0; }
   /* lo stesso per le voci di «Cosa fare adesso» e per i bollettini dei resoconti */
   .voce-adesso, .bollettino { display: flow-root; }
@@ -356,7 +379,7 @@
    --------------------------------------------------------------------------------------------------------------- */
 @media print {
   .statistiche { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--colonna-stat) * var(--px))), 1fr)); }
-  .azioni-evento, .finestra-messaggi .prompt, .filtri, .livello-spoiler, .azioni-partita, .scelta-partita,
+  .azioni-evento, .apri-azioni, .altre-righe, .scelta-annullate, .finestra-messaggi .prompt, .filtri, .livello-spoiler, .azioni-partita, .scelta-partita,
   .pannello-partite:not([open]), .azioni-cosa, .apri-resoconto-riga { display: none !important; }
   .voce-partita.mostrata { background-color: transparent; }
 }

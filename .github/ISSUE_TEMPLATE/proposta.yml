@@ -1,0 +1,27 @@
+name: Proposta
+description: Un'idea per il gioco, il sito o gli strumenti
+title: "Proposta: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Che cosa manca, o che cosa è scomodo
+      description: La situazione in cui te ne sei accorto.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Che cosa cambieresti
+    validations:
+      required: true
+  - type: dropdown
+    id: fedelta
+    attributes:
+      label: Cambia il gioco com'era nell'originale?
+      description: Le aggiunte al gioco sono Comodità che si spengono, e la modalità purista le spegne tutte.
+      options:
+        - "No"
+        - Sì, come Comodità che si può spegnere
+        - Non lo so

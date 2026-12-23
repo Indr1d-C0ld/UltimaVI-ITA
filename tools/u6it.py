@@ -22,6 +22,7 @@ import u6conv
 import u6lib
 import u6lzw
 import u6po
+import versione
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIG = os.path.join(ROOT, 'ul6')
@@ -735,6 +736,13 @@ def cmd_build(args):
     files, warn = build_all(charset)
     msg, cut = scummvm_tables(charset)
     gui = scummvm_gui_table()
+    # il numero della versione (VERSIONE in cima al progetto) va in U6IT.VER: U6IT.TXT non cambia mai, perche' il suo
+    # md5 e' la chiave con cui la ScummVM italiana riconosce la versione italiana
+    try:
+        numero = versione.leggi()
+    except versione.ErroreVersione as e:
+        numero = None
+        warn = list(warn) + ['%s: la build non avra\' U6IT.VER' % e]
 
     dest = os.path.realpath(args.out)
     if os.path.exists(dest):
@@ -761,6 +769,9 @@ def cmd_build(args):
         # marcatore con cui la ScummVM di scummvm-it/ riconosce la variante italiana,
         # e le tabelle dei testi del motore
         shutil.copy(os.path.join(ROOT, 'tools', 'u6it.txt'), os.path.join(nuova, 'U6IT.TXT'))
+        if numero:
+            with open(os.path.join(nuova, 'U6IT.VER'), 'w', encoding='ascii') as f:
+                f.write(numero + '\n')
         for name, table in (('u6it_msg.tab', msg), ('u6it_cut.tab', cut), ('u6it_gui.tab', gui)):
             with open(os.path.join(nuova, name), 'w', encoding='latin-1') as f:
                 f.write(dump_table(table))

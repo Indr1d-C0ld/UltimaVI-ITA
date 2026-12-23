@@ -164,7 +164,7 @@
     if (livello === spoilerScritto) return;
     spoilerScritto = livello;
     el('livello-spoiler').innerHTML = 'Livello di spoiler: <strong>' + NOMI_SPOILER[livello] + '</strong>. ' + [
-      'I segreti e i traguardi che anticipano luoghi o fatti della storia non si vedono finché non li sblocchi.',
+      'I segreti e i traguardi che anticipano luoghi o fatti della storia non si vedono finché non li sbloccate.',
       'I segreti restano coperti, e dei traguardi che anticipano luoghi o fatti della storia si vede solo il titolo.',
       'Si vedono anche i segreti e ogni descrizione.'][livello];
   }
@@ -176,8 +176,8 @@
       segreti + (segreti === 1 ? ' è segreto' : ' sono segreti') + ' e ' + anticipi + (anticipi === 1 ? ' anticipa' : ' anticipano') +
         ' luoghi o fatti della storia';
     return (uno ? 'Un traguardo di questa scelta non si vede: ' : n + ' traguardi di questa scelta non si vedono: ') + perche +
-      ', e il livello di spoiler è «' + NOMI_SPOILER[livello] + '». ' + (uno ? 'Si mostrerà quando lo sbloccherai.' :
-      'Si mostreranno quando li sbloccherai.');
+      ', e il livello di spoiler è «' + NOMI_SPOILER[livello] + '». ' + (uno ? 'Si mostrerà quando lo sbloccherete.' :
+      'Si mostreranno quando li sbloccherete.');
   }
 
   // la tessera della medaglia: quella del traguardo (campo tessera del catalogo) se e' nel foglio ridotto, se no quella
@@ -222,22 +222,11 @@
     max = Math.floor(+max);
     return { n: Math.max(0, Math.min(max, Math.floor(+n || 0))), max: max, etichetta: etichetta };
   }
-  // le statistiche di tempo si contano in secondi o minuti, ma si leggono in ore: «8/10 ore», non «30000/36000»
-  var ORE = { secondi_totali: 3600, sessione_max: 3600, secondi_di_gioco: 3600, minuti_sotto: 60, minuti_notte: 60 };
-  // le ore di carriera ({"tipo":"carriera","fatto":"ore","min":10}): la soglia dell'avanzamento dice l'unita' in cui
-  // il cronista le conta (10 ore, 600 minuti o 36000 secondi)
-  function unitaOre(c, max) {
-    var min = +c.min;
-    return !(min > 0) ? 0 : max === min * 3600 ? 3600 : max === min * 60 ? 60 : 1;
-  }
+  // le statistiche di tempo (in secondi o minuti) si leggono in ore, «8/10 ore», e le ore di carriera nell'unita' della
+  // soglia: lo fa U6.misuraConto (comune.js), come prima faceva questa pagina da sola
   // il numero accanto alla barra e come lo si legge: [breve, per esteso]
-  function leggiMisura(t, q) {
-    var c = t.condizione || {};
-    var d = c.tipo === 'stat' ? ORE[c.nome] : c.tipo === 'carriera' && c.fatto === 'ore' ? unitaOre(c, q.max) : 0;
-    if (!d) return [q.n + '/' + q.max, q.n + ' su ' + q.max];
-    var n = Math.floor(q.n / d), max = Math.round(q.max / d);
-    return [n + '/' + max + ' ore', n + (n === 1 ? ' ora' : ' ore') + ' su ' + max];
-  }
+  // onda 3: la regola e' una sola per tutto il sito (U6.misuraConto, comune.js)
+  function leggiMisura(t, q) { return U6.misuraConto(t.condizione, q.n, q.max); }
   // il numero breve come HTML: nella carta piu' stretta va a capo dopo la barra obliqua (traguardi.css, .contatore)
   function numeroBarra(breve) {
     return esc(breve).replace('/', '/<wbr>');
@@ -282,7 +271,7 @@
   // il cronista (colonna 'aiuti' dei traguardi, F5.6: anche per quelli di carriera, che prendono il segno della partita
   // in cui scattano); con una cronaca di prima, per i traguardi della partita, l'istante del primo aiuto (se non si sa,
   // tutti). Mai sulle spunte a mano
-  var SPIEGA_AIUTI = 'sbloccato in una partita con aiuti (un trucco vero: modalità dio, lancio illimitato, il menu di Iolo che crea oggetti o cambia flag e attributi)';
+  var SPIEGA_AIUTI = 'sbloccato in una partita con aiuti (un trucco vero: invulnerabilità, incantesimi illimitati, il menu di Iolo che crea oggetti o cambia la storia e gli attributi)';
   function conAiuti(t, s) {
     if (!s || s.manuale) return false;
     if (typeof s.aiuti === 'number') return s.aiuti === 1;
@@ -341,7 +330,7 @@
     var segnati = tutti.filter(function (t) { return conAiuti(t, sblocco(t)); }).length;
     if (aiuti.si) {
       html += '<p class="nota-grigia nota-aiuti">Partita con aiuti: ' + (segnati === 1 ? 'un traguardo porta' : segnati === 0 ?
-        'nessun traguardo porta ancora' : segnati + ' traguardi portano') + ' il segno «con aiuti», e i suoi primati non entrano fra quelli di sempre.</p>';
+        'nessun traguardo porta ancora' : segnati + ' traguardi portano') + ' il segno «con aiuti», e i suoi record non entrano fra quelli di sempre.</p>';
     } else if (segnati) {
       html += '<p class="nota-grigia nota-aiuti">' + (segnati === 1 ? 'Un traguardo di carriera porta' : segnati + ' traguardi di carriera portano') +
         ' il segno «con aiuti»: ' + (segnati === 1 ? 'è scattato' : 'sono scattati') + ' in una partita con aiuti.</p>';
@@ -395,8 +384,8 @@
       var q = nascosto ? null : progresso(t);
       var titolo = nascosto ? '<span class="testo-rune" aria-hidden="true">' + esc(U6.rune('Segreto')) + '</span>' +
         '<span class="nascosto">Traguardo segreto</span>' : esc(t.titolo);
-      var descrizione = nascosto ? 'Si rivelerà quando lo sbloccherai.' : velata ?
-        'Anticipa un luogo o un fatto della storia: la descrizione si legge quando lo sblocchi, o con lo spoiler «Tutto».' :
+      var descrizione = nascosto ? 'Si rivelerà quando lo sbloccherete.' : velata ?
+        'Anticipa un luogo o un fatto della storia: la descrizione si legge quando lo sbloccate, o con lo spoiler «Tutto».' :
         esc(t.descrizione || '');
       // nel documento prima il testo (il titolo e' quello che si cerca), poi la medaglia; la griglia li rimette in fila
       return '<article id="t-' + esc(t.id) + '" tabindex="-1" class="traguardo ' + (s ? 'sbloccato cartiglio' : 'da-sbloccare') + (t.segreto && !s ? ' segreto' : '') +
@@ -458,11 +447,14 @@
   function quasiFatti(livello) {
     var voci = candidatiQuasi(livello), box = el('quasi-fatti');
     box.hidden = !voci.length;
-    riscrivi('lista-quasi', voci.map(function (v) {
-      var detto = leggiMisura(v.t, v.q), c = infoCategoria(catDi[v.t.id]);
+    // onda 3 (sito.md difetto 8): la barra e il conto del componente comune (U6.contoBarra), come nel Diario
+    var misure = voci.map(function (v) { return leggiMisura(v.t, v.q); });
+    el('lista-quasi').style.setProperty('--cifre', U6.cifre(misure.map(function (m) { return m[0]; })));
+    riscrivi('lista-quasi', voci.map(function (v, i) {
+      var c = infoCategoria(catDi[v.t.id]);
       return '<li><a href="#t=' + encodeURIComponent(v.t.id) + '" data-id="' + esc(v.t.id) + '" class="voce-quasi">' +
         U6.tesseraHtml(c.tessera, 0.5) + '<span class="titolo-quasi">' + esc(v.t.titolo) + '</span></a>' +
-        barra(v.q.n, v.q.max, v.t.titolo, true, false, detto[1]) + '<span class="numero">' + numeroBarra(detto[0]) + '</span></li>';
+        U6.contoBarra(v.q.n, v.q.max, v.t.titolo, misure[i]) + '</li>';
     }).join(''));
   }
 

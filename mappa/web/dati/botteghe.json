@@ -1146,7 +1146,7 @@
      "prezzo": 10,
      "al_pezzo": true,
      "fonte": "src/converse/A030_Terri.u6s:99-121",
-     "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dice «cento corone per ogni pietra d'oro», e il conto torna: una pepita pesa un decimo di pietra (ul6/TILEFLAG, oggetto 89).",
+     "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dà «cento corone piene per ogni pietra di peso d'oro», e il conto torna: una pepita pesa un decimo di pietra.",
      "mano": true
     }
    ],
@@ -5485,23 +5485,23 @@
       ]
      ],
      "fonte": "src/converse/B011_Dr__Cat.u6s:62-65,583-620",
-     "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («posa qualcosa, così puoi portare l'oro»)",
+     "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («Posate un po' di roba… così potrete portare dell'oro!»)",
      "prezzo_max": 200,
      "prezzo_min": 50,
      "una_volta": true,
      "missione": "libro_snilwit/venduto",
      "scopre": "libro_snilwit/libro",
      "spoiler": 1,
-     "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perle porta anche «gioca» (prima basta «sfida»).",
+     "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perline porta anche «gioca» (prima basta «sfida»).",
      "mano": true
     },
     {
      "tipo": "gioco",
      "paga": "avatar",
      "fonte": "src/converse/B011_Dr__Cat.u6s:51-57,62-65,434-469,555-568",
-     "nome": "il gioco delle perle (Nim)",
+     "nome": "il gioco delle perline (Nim)",
      "prezzo_max": 50,
-     "descrizione": "Dieci perle; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
+     "descrizione": "Dieci perline; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
      "mano": true
     }
    ],
@@ -5509,12 +5509,12 @@
    "chiude_se": {
     "png": 136,
     "raggio": 5,
-    "testo": "chiuso se Taynith gli è vicina: «abbiamo molto di cui parlare»; secondo l'agenda accade la sera del 5º giorno della settimana (e in ScummVM, finché non segue il giorno della settimana, ogni sera)",
+    "testo": "chiuso se Taynith gli è vicina: «Io e Taynith abbiamo molte cose da dirci»; secondo l'agenda accade la sera del 5º giorno della settimana",
     "fonte": "src/converse/B011_Dr__Cat.u6s:6-9"
    },
    "note": [
     {
-     "testo": "Il gioco delle perle: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perle ne prende 2 e vince sempre.",
+     "testo": "Il gioco delle perline: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perline ne prende 2 e vince sempre.",
      "spoiler": 2,
      "fonte": "src/converse/B011_Dr__Cat.u6s:463,482,537-543,565-568"
     }
@@ -6748,7 +6748,7 @@
      "paga": "avatar",
      "fonte": "mod/converse/B035_Karina.u6s:124-139",
      "nome": "un consiglio",
-     "descrizione": "Una moneta: «è stata un'idea di mio padre».",
+     "descrizione": "Una moneta: «L'idea è stata di mio padre!».",
      "mano": true
     }
    ],
@@ -7006,7 +7006,7 @@
      "missione": "mappa_strappata/pezzo_402",
      "scopre": "mappa_strappata/homer",
      "spoiler": 1,
-     "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («ti faccio il favore di tenerla io»). Al terzo no non la vende più.",
+     "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («la mappa ve la tengo io, finché non avete posto»). Al terzo no non la vende più.",
      "mano": true
     },
     {
@@ -7828,7 +7828,7 @@
      "paga": "avatar",
      "fonte": "src/converse/B081_Mandrake.u6s:182-209",
      "nome": "per le canzoni",
-     "descrizione": "«Canto meglio con la pancia piena»: si dà quanto si vuole.",
+     "descrizione": "«Canto meglio se ho la pancia piena, e l'otre pure»: si dà quanto si vuole.",
      "mano": true
     },
     {
@@ -8090,7 +8090,7 @@
   },
   {
    "id": "charlotte_lana",
-   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «non vedo lana».",
+   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «Chiedo perdono, ma non vedo alcuna lana!».",
    "stato": "corretto nella versione italiana",
    "png": [
     95
@@ -8147,7 +8147,7 @@
  "assenti": [
   {
    "cosa": "addestratori",
-   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari delle virtù e Loubet, gratis.",
+   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari dei santuari e Loubet, gratis.",
    "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6; src/converse/B093_Honesty.u6s:111-113; src/converse/B059_Loubet.u6s:39",
    "spoiler": 0
   },

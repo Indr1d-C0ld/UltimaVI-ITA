@@ -213,7 +213,7 @@ solo se `party->is_in_vehicle()` (riga 119). Serve quindi aggiungere `"obj"` a o
 
 `{"tipo":"sito","tabella":"appunti","min":10}`: conteggi dal Quaderno e dalla Mappa
 (`privato/appunti.sqlite`, tabelle `appunti` e `disegni`, `web/api.php:34-46`) e dal diario (`eventi` e
-`partite` di `cronaca.sqlite`, `cronista.py:51-54`). Il cronista gira come randolph e può aprirli in sola
+`partite` di `cronaca.sqlite`, `cronista.py:51-54`). Il cronista gira come l'utente che gioca e può aprirli in sola
 lettura.
 
 ---

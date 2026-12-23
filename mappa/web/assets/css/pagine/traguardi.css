@@ -21,6 +21,8 @@
 .avatar-di-pietra { --scena-da: 14; --scena-alto: 118; flex: none; margin: 0; overflow: hidden; max-width: 100%;
   width: calc(322 * var(--px)); height: calc((var(--scena-alto) + 2) * var(--px));
   border: var(--px) solid var(--orlo); box-shadow: calc(-1 * var(--px)) var(--px) 0 var(--c06); background: var(--c00); }
+/* onda 3: sugli schermi bassi meno righe, perche' le carte comincino nella prima schermata */
+@media (max-height: 640px) { .avatar-di-pietra { --scena-da: 24; --scena-alto: 76; } }
 .avatar-di-pietra img { display: block; max-width: none; width: calc(320 * var(--px)); height: calc(200 * var(--px));
   margin-top: calc(-1 * var(--scena-da) * var(--px));
   margin-left: min(0px, calc(50% - 160 * var(--px)));
@@ -278,7 +280,7 @@
 .quasi-fatti { margin: 0 0 calc(10 * var(--px)); }
 .quasi-fatti h2 { margin: 0 0 calc(3 * var(--px)); }
 .lista-quasi { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(3 * var(--px)) calc(8 * var(--px));
-  grid-template-columns: minmax(0, max-content) minmax(calc(40 * var(--px)), calc(90 * var(--px))) max-content; align-items: center; }
+  grid-template-columns: minmax(0, max-content) minmax(calc(80 * var(--px)), calc(140 * var(--px))); align-items: center; }
 .lista-quasi li { display: contents; }
 .voce-quasi { display: flex; align-items: center; gap: calc(3 * var(--px)); min-width: 0; }
 .voce-quasi > .tessera { flex: none; }
@@ -286,10 +288,13 @@
 .lista-quasi .numero { color: var(--spento); }
 @container pagina (max-width: 40em) {
   /* sotto i 320 pixel di gioco (il telefono): il titolo sopra, la barra e il numero sotto */
-  .lista-quasi { grid-template-columns: minmax(0, 1fr) max-content; }
+  .lista-quasi { grid-template-columns: minmax(0, 1fr); }
   .lista-quasi .voce-quasi { grid-column: 1 / -1; }
 }
 .cerca-traguardi { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: 0; }
 #cerca-traguardi { width: min(calc(150 * var(--px)), 60vw); }
 .conta-ricerca { flex-basis: 100%; margin: 0; }
 .conta-ricerca:empty { display: none; }
+
+/* onda 3 (sito.md difetto 15): in stampa solo i traguardi sbloccati (39 pagine diventavano un catalogo) */
+@media print { .traguardo:not(.sbloccato), .quasi-fatti { display: none !important; } }

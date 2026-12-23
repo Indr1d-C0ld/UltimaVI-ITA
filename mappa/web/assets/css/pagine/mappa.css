@@ -183,6 +183,9 @@ body.con-lune .colonna .cielo { cursor: var(--img-puntatore, url(../../u6/puntat
 .fila-comandi { display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)) calc(2 * var(--px)); }
 .comandi-mappa .comando { cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
 .comandi-mappa .comando[hidden] { display: none; }
+/* onda 3 (sito.md difetto 7): sui monitor larghi la testata mostra le etichette (con-etichette) e le accendeva anche qui,
+   dove si toccavano e spostavano i pulsanti; il nome del comando lo dice la didascalia sotto */
+.comandi-mappa .comando .etichetta { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 .comandi-mappa .comando > .pulsante { margin: 0 0 calc(3 * var(--px)) var(--px); }
 .interruttore-gioco:hover > .pulsante { --faccia: var(--luce); }
 .interruttore-gioco:has(input:checked) > .pulsante, .comandi-mappa [aria-pressed="true"] > .pulsante,
@@ -674,8 +677,8 @@ body.pannello-chiuso .pannello-strumento { right: calc(2 * var(--px)); }
   #mappa { right: 0; bottom: 0; }
 }
 
-/* Onda 1, D8: il segno dell'Avatar a gioco spento, l'ultima posizione nota, in grigio (con il titolo che lo dice) */
-.segno-sprite.avatar-fermo > img { filter: grayscale(1); opacity: .85; }
+/* Onda 1, D8: il segno dell'Avatar a gioco spento, l'ultima posizione nota, e' in grigio (con il titolo che lo dice): lo
+   disegna app.js nei grigi della tavolozza (urlTelaGrigia, onda 3), senza filtri */
 
 /* Onda 1, D9: la prima visita. Il cartiglio «Il primo viaggio» sulla carta, in alto, a destra dei pulsanti dello zoom;
    e senza nessuno stato del gioco la barra del karma e la riga «nessuno stato» non si mostrano (restano al loro posto,

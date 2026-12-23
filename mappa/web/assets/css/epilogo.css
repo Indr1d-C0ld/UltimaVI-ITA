@@ -23,7 +23,8 @@
 .scheda-epilogo.esito-chiuso { border-left: calc(3 * var(--px)) solid var(--nota-oro); }
 .scheda-epilogo.esito-lasciato { border-left: calc(3 * var(--px)) dashed var(--spento); }
 .scheda-epilogo.esito-amaro { border-left: calc(3 * var(--px)) solid var(--parola-chiave); }
-.scheda-epilogo.esito-mai { opacity: .85; border-style: dashed; }
+.scheda-epilogo.esito-mai { border-style: dashed; }
+.scheda-epilogo.esito-mai :is(p, h3) { color: var(--spento); }   /* spenta con un colore della tavolozza, non con opacity (onda 3) */
 .ritratto-epilogo { flex: none; width: calc(56 * var(--px) / 2 * 1.5); height: auto; image-rendering: pixelated;
   border: var(--px) solid var(--orlo); background: var(--c00); }
 .scheda-epilogo > .scena-scheda-epilogo { flex: none; width: calc(100 * var(--px)); }

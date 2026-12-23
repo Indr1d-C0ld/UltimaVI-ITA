@@ -1,0 +1,19 @@
+# Fine riga: LF ovunque, anche su un clone fatto da Windows (gli script di shell col CR non partono)
+* text=auto eol=lf
+
+# mai toccati: la patch si applica byte per byte, e i binari si dicono anche se git li riconosce da sé
+tools/scummvm-it.patch -text
+*.png    binary
+*.jpg    binary
+*.gif    binary
+*.ico    binary
+*.ttf    binary
+*.otf    binary
+*.woff   binary
+*.woff2  binary
+*.gz     binary
+*.sqlite binary
+
+# per le statistiche dei linguaggi su GitHub: codice d'altri, e dati generati
+mappa/web/assets/leaflet/** linguist-vendored
+mappa/web/dati/*.json linguist-generated

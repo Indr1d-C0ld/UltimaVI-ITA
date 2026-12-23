@@ -4,7 +4,7 @@ Grazie dell'aiuto. Il progetto è in italiano: documenti, commenti nel codice, m
 
 ## Segnalare un errore
 
-Apri una segnalazione su GitHub (Issues). Per un **errore di traduzione** scrivi:
+Apri una segnalazione su GitHub (Issues): c'è un modulo per ciascun caso. Per un **errore di traduzione** scrivi:
 
 - dove: il personaggio (e la parola chiave che hai chiesto), oppure il libro, il cartello, l'oggetto, la scena, il
   menu;
@@ -12,7 +12,7 @@ Apri una segnalazione su GitHub (Issues). Per un **errore di traduzione** scrivi
 - se puoi, una schermata: Alt+S in gioco la salva, e la trovi nell'Archivio del sito (`sito/privato/schermate/`).
 
 Per un **difetto** del gioco, del sito o degli strumenti: che cosa hai fatto, che cosa è successo, che cosa ti
-aspettavi; il messaggio d'errore intero; la versione (`git log -1 --oneline`). Per il sito servono anche la pagina
+aspettavi; il messaggio d'errore intero; la versione (il file `VERSIONE`, o `git log -1 --oneline`). Per il sito servono anche la pagina
 e il browser.
 
 Se il difetto c'è anche nell'Ultima VI originale, dillo: le correzioni dei difetti dell'originale sono raccolte in
@@ -59,7 +59,12 @@ copia in `mod/converse/` con lo stesso nome e lo si modifica lì: prevale sull'o
 python3 tools/u6it.py extract
 ```
 
-`extract` riporta nei cataloghi i testi nuovi del listato. Se il testo inglese di una voce già tradotta cambia,
+```bash
+python3 mappa/strumenti/fasi/tutti.py --scrivi
+```
+
+Il secondo comando rimette a posto le righe dei listati citate dai dati del sito. `extract` riporta nei cataloghi i
+testi nuovi del listato. Se il testo inglese di una voce già tradotta cambia,
 la traduzione vecchia va in `traduzione/dialoghi.po.perse` (e `extract` lo dice): rimettila a mano sulla voce
 nuova. L'interprete dei listati (`tools/u6interp.py`, in [`tools/README.md`](tools/README.md)) fa girare un dialogo
 in un mondo finto e dice che cosa fa: usalo per controllare oro, oggetti e bit.
@@ -73,6 +78,10 @@ hai toccato gli script Lua) e rifai la patch (i file nuovi vanno prima segnati c
 ```bash
 git -C scummvm-it diff > tools/scummvm-it.patch
 ```
+
+`tools/stato_scummvm.sh sorgenti` dice se `scummvm-it/` è proprio v2.9.0 più la patch, o quali file differiscono;
+`tools/controlla_patch.sh` se la patch si applica. `tools/aggiorna.sh` si rifiuta di toccare `scummvm-it/` finché ha
+modifiche che non sono nella patch: per rifare solo il gioco tradotto e il sito c'è `--senza-scummvm`.
 
 Ogni cambiamento che vale solo per Ultima VI deve controllare il gioco, così Martian Dreams e Savage Empire restano
 come in Nuvie; quelli che valgono solo per la versione italiana controllano che le tabelle della traduzione siano
@@ -99,8 +108,25 @@ vogliono il gioco. Se aggiungi uno strumento, aggiungi anche la sua prova (in `t
 - Percorsi, nomi e configurazioni della propria macchina o del proprio server: le regole locali del server web
   vanno in `mappa/web/.htaccess.locale`, che non è tracciato.
 
-Chi pubblica il ramo `pubblico` lancia prima `tools/prima_di_pubblicare.sh`, che ferma la pubblicazione se trova
-questi dati o un commit firmato con un indirizzo email vero (si usa l'indirizzo «noreply» di GitHub).
+`tools/prima_di_pubblicare.sh` ferma questi dati e i commit firmati con un indirizzo email vero (si usa quello
+«noreply» di GitHub). Per farlo girare da sé prima di ogni push:
+
+```bash
+tools/installa_hook.sh
+```
+
+## Pubblicare (per chi mantiene il progetto)
+
+Si lavora su `main`, che resta locale; su GitHub va il ramo `pubblico`, con lo stesso contenuto e la firma noreply.
+Lo fa uno script, che prima controlla tutto e chiede conferma; con `--prova` si ferma ai controlli:
+
+```bash
+tools/pubblica_ramo.sh --prova
+```
+
+Per un rilascio si alza il numero in `VERSIONE`, si scrive il suo capitolo in cima alle versioni di `NOVITA.md`
+(`python3 tools/versione.py --controlla` dice se tornano) e si aggiunge `--rilascio`: tag, release su GitHub con quel
+capitolo come note, la patch e `SHA256SUMS`. I criteri della 1.0 sono in `NOVITA.md`.
 
 ## Licenza
 

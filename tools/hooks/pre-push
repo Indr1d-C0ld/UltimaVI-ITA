@@ -1,0 +1,24 @@
+#!/bin/bash
+# Hook di git prima di ogni push (lo installa tools/installa_hook.sh): ogni ramo o tag che sta per uscire passa da
+# tools/prima_di_pubblicare.sh, che ferma i dati della macchina, gli indirizzi email veri e i file che restano locali.
+# git gli passa sullo standard input una riga per riferimento: <locale> <sha locale> <remoto> <sha remoto>.
+set -uo pipefail
+CIMA="$(git rev-parse --show-toplevel)" || exit 1
+CONTROLLO="$CIMA/tools/prima_di_pubblicare.sh"
+[ -x "$CONTROLLO" ] || { echo "pre-push: manca $CONTROLLO: push fermato" >&2; exit 1; }
+nullo() { [[ "$1" =~ ^0+$ ]]; }
+
+ESITO=0
+while read -r locale sha_locale _ sha_remoto; do
+    nullo "$sha_locale" && continue     # si cancella un ramo remoto: non esce niente
+    COMMIT="$(git rev-parse -q --verify "$sha_locale^{commit}")" || { echo "pre-push: $locale non e' un commit" >&2; exit 1; }
+    # solo i commit nuovi, se quello che c'e' gia' di la' e' conosciuto qui; altrimenti tutti
+    if ! nullo "$sha_remoto" && git rev-parse -q --verify "$sha_remoto^{commit}" >/dev/null; then
+        INTERVALLO="$sha_remoto..$COMMIT"
+    else
+        INTERVALLO="$COMMIT"
+    fi
+    "$CONTROLLO" "$INTERVALLO" >&2 || ESITO=1
+done
+[ "$ESITO" -eq 0 ] || echo "pre-push: push fermato (sopra il motivo). Per scavalcare il controllo: git push --no-verify" >&2
+exit "$ESITO"

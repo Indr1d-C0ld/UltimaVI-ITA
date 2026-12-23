@@ -8,7 +8,7 @@
  * - privato/ e inc/ (in qualunque modo scritti: maiuscole, %70rivato, privato%2f, a/../privato, un collegamento
  *   simbolico che ci porta) e i file e le cartelle nascosti (.htaccess, .htaccess.locale...): 403;
  * - un indirizzo che non e' un file ne' una cartella con la sua pagina: 404 (php -S darebbe index.php con 200);
- * - il resto lo serve php -S com'e' (return false).
+ * - il resto lo serve php -S com'e' (return false); testi, pagine e api.php compressi con gzip se il browser lo accetta.
  * Le cartelle che sono collegamenti simbolici fuori dal sito (le tessere, per esempio) restano servite: il controllo e'
  * sul percorso chiesto, e sul percorso vero solo per non arrivare a privato/ o inc/ per un'altra strada.
  * Con Apache non serve: valgono i .htaccess (e questo file sta in inc/, negata).
@@ -28,6 +28,13 @@ function u6_rifiuta(int $codice, string $testo): bool
     header('Cache-Control: no-store');
     echo $testo, "\n";
     return true;
+}
+
+/** Il browser legge le risposte compresse con gzip, e PHP le sa fare? */
+function u6_gzip(): bool
+{
+    return function_exists('gzencode') && preg_match('/(?:^|,)\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*(?:,|$))[0-9.]+)?\s*(?:,|$)/i',
+        (string)($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '')) === 1;
 }
 
 $radice = realpath((string)($_SERVER['DOCUMENT_ROOT'] ?? ''));
@@ -77,6 +84,9 @@ if (is_dir($vero)) {
     return is_file($vero . '/index.php') ? false : u6_rifiuta(404, 'Non trovato');
 }
 if (strtolower(pathinfo($vero, PATHINFO_EXTENSION)) === 'php') {
+    if (u6_gzip()) {
+        ini_set('zlib.output_compression', '1');          // anche le pagine e api.php; le immagini le mandano gia' compresse
+    }
     return false;                                         // lo esegue php -S, con le intestazioni gia' messe
 }
 // un file statico: lo si manda da qui, perche' php -S, servendolo da se', perderebbe le intestazioni messe sopra
@@ -103,6 +113,21 @@ $se = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? null;
 if (is_string($se) && ($t = strtotime($se)) !== false && $t >= $quando) {
     http_response_code(304);
     return true;
+}
+// onda 3 (sito.md proposta 20): i testi (JS, CSS, JSON...) compressi se il browser li sa leggere: la Mappa alla prima
+// visita passa da 2 MB a circa 0,5, e in rete locale sul telefono si sente. Si comprime a ogni richiesta: sono decine di
+// millisecondi, e dalla seconda visita risponde il 304 qui sopra. PNG, JPEG e WOFF2 sono gia' compressi
+if (u6_gzip() && in_array($estensione, ['css', 'js', 'json', 'svg', 'txt', 'md', 'html'], true) && filesize($vero) > 1024) {
+    $corpo = gzencode((string)file_get_contents($vero), 6);
+    if ($corpo !== false) {
+        header('Content-Encoding: gzip');
+        header('Vary: Accept-Encoding');
+        header('Content-Length: ' . strlen($corpo));
+        if ($metodo === 'GET') {
+            echo $corpo;
+        }
+        return true;
+    }
 }
 header('Content-Length: ' . filesize($vero));
 if ($metodo === 'GET') {

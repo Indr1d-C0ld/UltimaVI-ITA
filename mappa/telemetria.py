@@ -110,6 +110,12 @@ IMPILABILI = frozenset({55, 56, 63, 65, 66, 67, 68, 69, 70, 71, 72, 77, 83, 88, 
 SPECIE_ESPERIENZA = {73: 411, 55: 367, 27: 347, 91: 413, 19: 429, 28: 372, 22: 98, 35: 362, 36: 346}
 
 
+# come cominciano le righe 'sessione' del diario che aprono e chiudono una sessione: al «voi» (onda 3) e, nelle righe di
+# prima, al «tu» (cronista.py: T_RIPRENDI, T_COMINCIA, T_CHIUDE)
+APRE_SESSIONE = ('Riprendete il viaggio', 'Cominciate il viaggio', 'Riprendi', 'Comincia il viaggio')
+CHIUDE_SESSIONE = ('Chiudete', 'Chiudi')
+
+
 # ----- tempo e numeri (li usa anche il cronista) -----------------------------------------------
 def istante(t):
     return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -407,13 +413,13 @@ def migra(db):
     divisioni = divisioni_fatte(db)
     sessioni, aperta = [], None
     for eid, pid, reale, gioco, testo in righe:
-        if testo.startswith(('Riprendi', 'Comincia il viaggio')):     # come cronista.APRE_SESSIONE (F6.3)
+        if testo.startswith(APRE_SESSIONE):
             if aperta:
                 sessioni.append(aperta)
             m = testo[testo.rfind('(') + 1:].rstrip('.)') if '(' in testo else ''
             aperta = {'id_evento': eid, 'partita': pid, 'inizio': reale, 'gioco_inizio': gioco,
                       'motore': m if m and m != '?' else None, 'fine': None, 'gioco_fine': None}
-        elif testo.startswith('Chiudi') and aperta:
+        elif testo.startswith(CHIUDE_SESSIONE) and aperta:
             da = aperta['partita']
             aperta.update(fine=reale, gioco_fine=gioco, partita=pid)
             sessioni.extend(a_cavallo(db, aperta, da, divisioni) if pid != da else [aperta])

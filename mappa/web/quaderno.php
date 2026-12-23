@@ -57,7 +57,7 @@ testata('quaderno');
     <div id="foglio-vuoto" class="foglio-vuoto">
       <img class="illustrazione" src="assets/u6/scene/intro_3-06.png" width="114" height="134" alt="">
       <div class="cartiglio">
-        <p>Scegli un appunto dal catalogo o apri una <strong>nuova pagina</strong>.</p>
+        <p>Scegliete un appunto dal catalogo o aprite una <strong>nuova pagina</strong>.</p>
         <p class="nota-grigia">Nel testo: <code># titolo</code>, <code>**grassetto**</code>, <code>*corsivo*</code>,
           <code>- elenco</code>, <code>#tag</code> e <code>[[Titolo di un altro appunto]]</code> per collegarli.</p>
       </div>
@@ -76,7 +76,7 @@ testata('quaderno');
           <button type="button" data-modo="leggi" aria-pressed="false">Leggi</button>
         </div>
       </div>
-      <textarea name="testo" class="testo-foglio" maxlength="50000" aria-label="Testo" placeholder="Scrivi qui..."></textarea>
+      <textarea name="testo" class="testo-foglio" maxlength="50000" aria-label="Testo" placeholder="Scrivete qui…"></textarea>
       <div id="anteprima" class="anteprima" hidden></div>
       <p class="pulsanti piede-foglio">
         <span id="stato-salvataggio" class="stato-salvataggio"></span>

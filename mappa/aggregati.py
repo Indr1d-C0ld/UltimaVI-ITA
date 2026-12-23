@@ -41,10 +41,11 @@ import registro
 import telemetria
 from telemetria import gioco_da_minuti, intero, minuti_di_gioco
 
-VERSIONE = 2                 # la versione delle regole (METRICHE.md): cambiandola, all'avvio si rifa' tutto
+VERSIONE = 3                 # la versione delle regole (METRICHE.md): cambiandola, all'avvio si rifa' tutto
 # 2 (6 ottobre, correzioni F5.6A): l'oro conta solo con un PNG fuori dalla compagnia e dalla parte della compagnia; le
 # battaglie si allungano solo con eventi di combattimento; le serie dei record ripartono a ogni caricamento; i record
 # di sessione e di partita stanno sull'evento che li ha fatti; gli id delle battaglie restano nei rifacimenti
+# 3 (onda 3, 23/12/2026): la metrica 'pacifici' e l'esito 'aggressione' (chi non era un nemico, METRICHE.md §3.1 e §6)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS conteggi (partita INTEGER NOT NULL, ambito TEXT NOT NULL, sessione INTEGER NOT NULL DEFAULT 0,
     lettura TEXT NOT NULL, metrica TEXT NOT NULL, k1 TEXT NOT NULL DEFAULT '', k2 TEXT NOT NULL DEFAULT '',
@@ -68,6 +69,7 @@ CREATE INDEX IF NOT EXISTS resoconti_partita ON resoconti (partita, sessione);
 """
 LETTURE = ('storia', 'vissuto')
 PAUSA = 30                   # secondi reali fra due eventi di combattimento oltre i quali la battaglia e' finita
+ORA_DI_GIOCO = 60            # minuti: chi ha colpito la compagnia da meno di tanto non e' un pacifico
 RAGGIO = 48                  # caselle dal punto d'inizio entro cui un combattimento e' la stessa battaglia
 VICINO = 3                   # progressivi al piu' fra il pagamento e la merce (acquisti, vendite)
 MAX_EVENTI = 50000           # eventi sommati in un giro (una coda arretrata si smaltisce in piu' giri)
@@ -290,8 +292,9 @@ registra_record()
 # ----- che cosa porta un evento al cubo (METRICHE.md §3) -----------------------------------------------------------------
 class Contesto:
     """Cio' che serve ricordare degli eventi recenti di una sessione del motore: l'ultima uccisione (per l'autore della
-    morte che la segue), il pagamento e l'oggetto dato in attesa della loro contropartita, le note suonate."""
-    __slots__ = ('uccisione', 'oro', 'oggetto', 'note', 'strumento')
+    morte che la segue), il pagamento e l'oggetto dato in attesa della loro contropartita, le note suonate, chi ha
+    attaccato la compagnia (per i 'pacifici')."""
+    __slots__ = ('uccisione', 'oro', 'oggetto', 'note', 'strumento', 'ostili')
 
     def __init__(self):
         self.uccisione = None    # (n, a, chi)
@@ -299,6 +302,14 @@ class Contesto:
         self.oggetto = None      # (n, png, obj)
         self.note = []
         self.strumento = None
+        self.ostili = {}         # attore -> il minuto di gioco dell'ultimo colpo dato alla compagnia
+
+
+def senza_esperienza(d):
+    """La vittima di un'uccisione della compagnia non era un nemico per il gioco: l'esperienza del colpo e' 0, che
+    actor_hit() da' solo per chi non e' ne' malvagio ne' caotico (actor.lua, alignment_is_evil()). Senza il campo non lo si
+    sa. L'originale non tocca il karma per questo: lo tolgono solo le guardie, chiamate da chi grida aiuto."""
+    return d.get('compagno') not in (1, True) and intero(d.get('esp')) == 0 and della_compagnia(chi(d))
 
 
 def contributi(e, ctx, out):
@@ -307,6 +318,13 @@ def contributi(e, ctx, out):
     t, d = e['tipo'], e['d']
     n_ev = intero(e.get('n'))
     out.append(('eventi', t, '', 1, 0, None))
+    if ctx is not None:
+        if t == 'caricamento':
+            ctx.ostili.clear()
+        elif t in ('attacco', 'danno', 'incantesimo'):
+            _, nemico, aggressore = ostilita(e)
+            if aggressore and nemico:
+                ctx.ostili[nemico[0]] = intero(e.get('gm')) or 0
     if t == 'attacco':
         de = positivo(d.get('de'))
         c = chi(d)
@@ -336,6 +354,10 @@ def contributi(e, ctx, out):
             a = intero(d.get('a'))
             if a is not None and 1 <= a <= 202:
                 out.append(('png_uccisi', str(a), c, 1, 0, None))
+            # onda 3: chi non era un nemico e non aveva attaccato la compagnia nell'ultima ora di gioco
+            if senza_esperienza(d) and not (ctx is not None and a in ctx.ostili and
+                                            (intero(e.get('gm')) or 0) - ctx.ostili[a] <= ORA_DI_GIOCO):
+                out.append(('pacifici', k(d.get('as')), c, 1, 0, None))
     elif t == 'stima_uccisione':
         esp = positivo(d.get('esp'))
         out.append(('uccisioni', k(d.get('as')), chi(d), 1, esp, esp))
@@ -589,7 +611,7 @@ class Battaglia:
         self.reale0 = self.reale1 = e['reale']
         self.luogo = None
         self.nemici, self.morti, self.ostili = {}, set(), set()
-        self.uccisi = {}
+        self.uccisi, self.pacifici = {}, {}
         self.danni_fatti = self.danni_subiti = self.cadute = 0
         self.avatar_morto = False
         self.membri = {}
@@ -662,6 +684,9 @@ class Battaglia:
                     sp = k(d.get('as'))
                     self.uccisi[sp] = self.uccisi.get(sp, 0) + 1
                     self.membro(c)['uccisioni'] += 1
+                    if senza_esperienza(d) and a not in self.ostili:
+                        self.pacifici[sp] = self.pacifici.get(sp, 0) + 1
+                        self.membro(c)['pacifici'] = self.membro(c).get('pacifici', 0) + 1
         elif t == 'stima_uccisione':
             sp = k(d.get('as'))
             self.uccisi[sp] = self.uccisi.get(sp, 0) + 1
@@ -683,6 +708,9 @@ class Battaglia:
             return 'sconfitta'
         if self.stima:
             return 'vittoria' if self.uccisi else None
+        # onda 3 (campo.md 12): nessuno ha attaccato la compagnia, e tutti quelli che ha ucciso non erano nemici
+        if not self.ostili and self.pacifici and self.pacifici == self.uccisi:
+            return 'aggressione'
         # i nemici da vincere sono quelli che hanno attaccato la compagnia; se nessuno l'ha fatto (la compagnia ha
         # attaccato qualcuno che non reagisce), quelli colpiti dalla compagnia
         da_vincere = self.ostili or set(self.nemici)
@@ -704,6 +732,8 @@ class Battaglia:
         dett = {'secondi': self.secondi(),
                 'minuti': (self.gm1 - self.gm0) if self.gm0 is not None and self.gm1 is not None else None,
                 'membri': self.membri, 'avatar_morto': self.avatar_morto}
+        if self.pacifici:
+            dett['pacifici'] = self.pacifici
         return (self.partita, self.sessione, self.ramo, 1 if self.tutti_abbandonati else 0, self.reale0, self.reale1,
                 self.gm0, self.gm1, self.x, self.y, self.z, self.luogo,
                 json.dumps(self.nemici_per_specie(), sort_keys=True), json.dumps(self.uccisi, sort_keys=True),
@@ -1960,16 +1990,18 @@ LIVELLI_IT = ('in superficie', 'nei sotterranei (livello 1)', 'nei sotterranei (
               'nei sotterranei (livello 4)', 'nella Terra dei Gargoyle')
 T_CADE, T_CADUTO = "L'Avatar cade.", ' cade in battaglia.'
 GIA = ' (già compiuto prima del diario)'
-PRIMA_VOLTA = 'Arrivi per la prima volta'
+PRIMA_VOLTA = ('Arrivate per la prima volta', 'Arrivi per la prima volta')     # al «voi» (onda 3) e, di prima, al «tu»
 NUOVO_RECORD = 'Nuovo record: '
 MAX_BOLLETTINI = 30          # bollettini nel testo del resoconto (in 'dati' al piu' MAX_BATTAGLIE)
 MAX_BATTAGLIE = 200
 MAX_NOMI = 6                 # nomi in un elenco del testo, poi «e altri N»
 ESITI_IT = {'vittoria': 'Vittoria.', 'ritirata': 'Ritirata: qualche nemico resta in vita.',
-            'sconfitta': "Sconfitta: l'Avatar cade."}
-ESITO_UNA = {'vittoria': 'vinta', 'sconfitta': 'persa', 'ritirata': 'con una ritirata'}    # 'Una battaglia, vinta.'
+            'sconfitta': "Sconfitta: l'Avatar cade.",
+            'aggressione': 'Nessuna vittoria: chi è caduto non era un nemico e non aveva attaccato nessuno.'}
+ESITO_UNA = {'vittoria': 'vinta', 'sconfitta': 'persa', 'ritirata': 'con una ritirata',
+             'aggressione': 'contro chi non aveva attaccato nessuno'}    # 'Una battaglia, vinta.'
 NOMI_ESITI = (('vittoria', 'vittoria', 'vittorie'), ('ritirata', 'ritirata', 'ritirate'),
-              ('sconfitta', 'sconfitta', 'sconfitte'), ('aperta', 'aperta', 'aperte'))
+              ('sconfitta', 'sconfitta', 'sconfitte'), ('aggressione', 'aggressione', 'aggressioni'), ('aperta', 'aperta', 'aperte'))
 
 
 def esiti_it(battaglie):
@@ -2214,8 +2246,11 @@ class Resoconto:
         luoghi, incontri, cadute, livelli, traguardi, passi, record = [], [], {}, {}, [], [], []
         finale = 0
         per_en = {l['en']: l for l in getattr(self.cr, 'luoghi', None) or [] if isinstance(l, dict) and 'en' in l}
-        for tipo, testo, rif in db.execute('SELECT tipo, testo, rif FROM eventi WHERE partita=? AND reale>=? AND reale<=? '
-                                           'ORDER BY id', (pid, inizio, fine)).fetchall():
+        # onda 3: non le righe annullate da un caricamento (Cronista.rivedi_annullate()): una persona conosciuta solo in un
+        # tratto cancellato non e' una conoscenza nuova
+        vive = ' AND annullata=0' if 'annullata' in {c[1] for c in db.execute('PRAGMA table_info(eventi)')} else ''
+        for tipo, testo, rif in db.execute('SELECT tipo, testo, rif FROM eventi WHERE partita=? AND reale>=? AND reale<=?%s '
+                                           'ORDER BY id' % vive, (pid, inizio, fine)).fetchall():
             testo = testo or ''
             if tipo == 'luogo' and testo.startswith(PRIMA_VOLTA) and rif and rif not in [v['en'] for v in luoghi]:
                 luoghi.append({'en': rif, 'nome': (per_en.get(rif) or {}).get('nome') or rif})
@@ -2255,6 +2290,14 @@ class Resoconto:
         # ----- il cubo della sessione: le uccisioni della compagnia (la storia; quelle dei tratti abbandonati a parte)
         storia = [(k1, k2, n, st) for k1, k2, n, _s, st in self.cubo(pid, sid, 'uccisioni', 'storia') if della_compagnia(k2)]
         vissuto = sum(n for _k1, k2, n, _s, _st in self.cubo(pid, sid, 'uccisioni', 'vissuto') if della_compagnia(k2))
+        # onda 3 (campo.md 12): chi non era un nemico ('pacifici', un sottoinsieme delle uccisioni) non e' fra i nemici
+        # abbattuti: si dice a parte
+        pacifici = {}
+        for k1, k2, n, _s, _st in self.cubo(pid, sid, 'pacifici', 'storia'):
+            if della_compagnia(k2):
+                pacifici[(k1, k2)] = pacifici.get((k1, k2), 0) + n
+        vissuto -= sum(n for _k1, k2, n, _s, _st in self.cubo(pid, sid, 'pacifici', 'vissuto') if della_compagnia(k2))
+        storia = [(k1, k2, n - pacifici.get((k1, k2), 0), st) for k1, k2, n, st in storia if n > pacifici.get((k1, k2), 0)]
         per_membro, per_specie, stima = {}, {}, 0
         for k1, k2, n, st in storia:
             per_membro[k2] = per_membro.get(k2, 0) + n
@@ -2267,6 +2310,12 @@ class Resoconto:
                            for m, n in sorted(per_membro.items(), key=lambda x: (-x[1], x[0]))],
             'per_specie': [{'specie': int(k) if cifre(k) else k, 'nome': self.nomi_specie(k)[0 if n == 1 else 1], 'n': n}
                            for k, n in sorted(per_specie.items(), key=lambda x: (-x[1], x[0]))]}
+        senza_motivo = {}
+        for (k1, _k2), n in pacifici.items():
+            senza_motivo[k1] = senza_motivo.get(k1, 0) + n
+        dati['pacifici'] = {'totale': sum(senza_motivo.values()), 'per_specie': [
+            {'specie': int(k) if cifre(k) else k, 'nome': self.nomi_specie(k)[0 if n == 1 else 1], 'n': n}
+            for k, n in sorted(senza_motivo.items(), key=lambda x: (-x[1], x[0]))]}
         # ----- il compagno della sessione (onda 2): fra i compagni (non l'Avatar, non la nave) chi ha abbattuto piu'
         # nemici nella storia della sessione e, a pari merito, chi ha inflitto piu' danni (poi il numero d'attore piu'
         # basso); nessuno se nessun compagno ha colpito
@@ -2343,7 +2392,7 @@ class Resoconto:
         nemici, uccisi, dett = (registro.carica(v, {}) for v in (nemici, uccisi, dett))
         gioco = gioco_da_minuti(gm0) if intero(gm0) is not None and gm0 >= 0 else None
         frasi = []
-        testa = ('Battaglia %s' % self.dove_it(luogo, z)).strip()
+        testa = ('%s %s' % ('Aggressione' if esito == 'aggressione' else 'Battaglia', self.dove_it(luogo, z))).strip()
         if gioco:
             testa += ', %s' % data_it(gioco)
         ordine = lambda d: sorted(((k, n) for k, n in d.items() if intero(n)), key=lambda kv: (-kv[1], kv[0]))
@@ -2354,9 +2403,12 @@ class Resoconto:
         if sec or minuti:
             frasi.append('Dura %s%s.' % (secondi_it(sec), ' (%s di gioco)' % telemetria.tempo_di_gioco_it(minuti)
                                           if minuti else ''))
-        abbattuti = sum(n for _k, n in ordine(uccisi))
-        membri = sorted(((m, (v or {}).get('uccisioni') or 0) for m, v in (dett.get('membri') or {}).items()
-                         if isinstance(v, dict) and v.get('uccisioni')), key=lambda kv: (-kv[1], kv[0]))
+        # onda 3: chi non era un nemico si dice a parte, non fra i nemici abbattuti
+        pacifici = dett.get('pacifici') if isinstance(dett.get('pacifici'), dict) else {}
+        abbattuti = sum(n for _k, n in ordine(uccisi)) - sum(n for _k, n in ordine(pacifici))
+        membri = sorted(((m, n) for m, n in ((m, (v.get('uccisioni') or 0) - (v.get('pacifici') or 0))
+                                             for m, v in (dett.get('membri') or {}).items() if isinstance(v, dict)) if n > 0),
+                        key=lambda kv: (-kv[1], kv[0]))
         verbi = []
         if abbattuti:
             v = 'abbatte %s' % ('un nemico' if abbattuti == 1 else '%d nemici' % abbattuti)
@@ -2365,6 +2417,11 @@ class Resoconto:
             elif membri:
                 v += ' (%s)' % ', '.join('%s %d' % (self.membro_it(m, nomi, avatar), n) for m, n in membri)
             verbi.append(v)
+        if pacifici:
+            autori = [self.membro_it(m, nomi, avatar) for m, v in sorted((dett.get('membri') or {}).items())
+                      if isinstance(v, dict) and v.get('pacifici')]
+            verbi.append('uccide senza motivo %s%s' % (elenco_it([self.specie_it(k, n) for k, n in ordine(pacifici)]),
+                                                       ' (%s)' % ', '.join(autori) if autori else ''))
         if df:
             verbi.append('infligge %s' % numero_it(df, 'danno', 'danni'))
         if ds:
@@ -2439,6 +2496,9 @@ class Resoconto:
             elif u['per_membro']:
                 f += '; %s' % ', '.join('%s %d' % (v['nome'], v['n']) for v in u['per_membro'])
             frasi.append(f + '.')
+        if (d.get('pacifici') or {}).get('totale'):
+            frasi.append('Uccisi senza motivo: %s.' % elenco_it([self.specie_it(v['specie'], v['n'])
+                                                                  for v in d['pacifici']['per_specie']], MAX_NOMI))
         if u['abbandonate']:
             if u['totale']:
                 frasi.append(('Un altro nemico abbattuto' if u['abbandonate'] == 1 else 'Altri %d nemici abbattuti'

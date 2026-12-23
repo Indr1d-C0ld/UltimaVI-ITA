@@ -20,7 +20,7 @@ testata('virtu', '', [con_versione('assets/css/epilogo.css')]);
         <select id="partita"></select>
       </div>
       <p class="nota-grigia livello-spoiler"><span id="livello-spoiler"></span>
-        <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>
+        <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Si cambia nelle Preferenze</button></p>
     </div>
     <p id="invito-epilogo" class="invito-epilogo" hidden></p>
 

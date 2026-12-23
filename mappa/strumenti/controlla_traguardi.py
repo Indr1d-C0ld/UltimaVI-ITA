@@ -19,7 +19,10 @@ Riscontra il file con il contratto F5.2 (punti A e B) e con studio/traguardi_ver
   - ingressi.json: campi, arrivi uguali alla traduzione del motore, reti simmetriche, arrivi di ingressi diversi
     lontani fra loro (il riconoscimento non e' ambiguo) e, se ci sono i file del gioco, aperture vere in ul6/, con
     la scala in salita dell'arrivo che riporta proprio sull'apertura (e' la risalita delle traversate);
-  - impilabili.json: la lista di ObjManager::is_stackable, che comprende quella di genera_dati.stackable().
+  - impilabili.json: la lista di ObjManager::is_stackable, che comprende quella di genera_dati.stackable();
+  - onda 3 (22/12/2026): il campo spoiler (0, 1 o 2) anche su ogni traguardo del catalogo e dei generali, e la voce:
+    nessun tu rivolto al giocatore fuori dalle citazioni nei dati del sito (voce.py controlla); il campo da_fare
+    su ogni passo, e strati della sintesi che nominano passi del catalogo.
 Esce con 1 se qualcosa non torna. Uso: controlla_traguardi.py [cartella del sito, di serie mappa/web]
 """
 import collections
@@ -30,6 +33,9 @@ import re
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voce  # noqa: E402  (la voce del «voi», qui accanto)
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(QUI, '..', 'web')
@@ -123,6 +129,8 @@ FORME = {
     'carriera': ({'fatto', 'min'}, set()),
     'conteggio': ({'min'}, {'metrica', 'metriche', 'k1', 'k2', 'distinte'}),
     'cavalca': ({'min'}, set()),
+    'chiesto': ({'npc', 'chiavi'}, set()),
+    'detto': ({'npc', 'testo'}, set()),
 }
 
 
@@ -134,6 +142,51 @@ def foglie(c):
         yield from foglie(c['di'])
     else:
         yield c
+
+
+def copioni():
+    """{numero del PNG: (parole chiave italiane, battute italiane)} da traduzione/dialoghi.po, per 'chiesto' e 'detto'."""
+    radice = os.path.join(QUI, '..', '..')
+    sys.path.insert(0, os.path.join(radice, 'tools'))
+    import u6po
+    numero = {}
+    for d in ('src', 'mod'):
+        cartella = os.path.join(radice, d, 'converse')
+        for f in os.listdir(cartella) if os.path.isdir(cartella) else ():
+            if f.endswith('.u6s'):
+                with open(os.path.join(cartella, f), encoding='latin-1') as fh:
+                    m = re.search(r'SIDENT (\d+)', fh.read())
+                numero[f[:-4]] = int(m.group(1))
+    out = {}
+    for (ctx, _), e in u6po.read(os.path.join(radice, 'traduzione', 'dialoghi.po')).items():
+        sid, _, tipo = ctx.partition('|')
+        if sid in numero and tipo in ('', 'parole'):
+            parole, battute = out.setdefault(numero[sid], (set(), []))
+            if tipo:
+                parole.update((e.msgstr or e.msgid).lower().split(','))
+            else:
+                battute += (e.msgstr or e.msgid).replace('@', '').replace('*', '\n').lower().split('\n')
+    return out
+
+
+def controlla_conversazioni(traguardi):
+    """Le condizioni 'chiesto' e 'detto' (onda 3): la parola chiave e la battuta sono davvero nel copione italiano di quel
+    personaggio, la battuta tutta in una riga; se la traduzione cambia, il traguardo non scatterebbe piu'."""
+    usate = [(t['id'], c) for t in traguardi for c in foglie(t['condizione']) if c.get('tipo') in ('chiesto', 'detto')]
+    if not usate:
+        return
+    copione = copioni()
+    if not copione:
+        print('senza src/converse le parole di chiesto e detto non si controllano')
+        return
+    for i, c in usate:
+        parole, battute = copione.get(c.get('npc'), (set(), []))
+        if c['tipo'] == 'chiesto':
+            for k in c['chiavi'] if isinstance(c['chiavi'], list) else [c['chiavi']]:
+                if k.lower() not in parole:
+                    errore('%s: «%s» non e\' una parola chiave del PNG %s' % (i, k, c.get('npc')))
+        elif not any(c['testo'].lower() in b for b in battute):
+            errore('%s: il PNG %s non dice «%s» in una riga sola' % (i, c.get('npc'), c['testo']))
 
 
 def controlla_condizione(t, c, dove, ctx):
@@ -511,6 +564,25 @@ def main():
     if not isinstance(nuovi, list):
         errore('traguardi_nuovi.json: dev\'essere una lista')
         nuovi = []
+    # onda 3: anche le carte del catalogo e i generali dicono quanto anticipano (traguardi_verificati.md 12.3; senza il
+    # campo la pagina le leggerebbe come 0 e con «Nessuno» mostrerebbe la Terra dei Gargoyle o la resa a Draxinusom)
+    for nome, lista in (('catalogo.json', catalogo.get('traguardi', [])), ('traguardi_generali.json', generali)):
+        for t in lista:
+            if not intero(t.get('spoiler'), 0, 2):
+                errore('%s %s: spoiler %r (serve 0, 1 o 2)' % (nome, t.get('id'), t.get('spoiler')))
+    controlla_conversazioni(catalogo.get('traguardi', []) + generali + nuovi)
+    # onda 3: ogni passo dice che cosa fare, e gli strati della sintesi nominano passi che esistono
+    rif = {'%s/%s' % (q['id'], p['id']) for q in catalogo['quest'] for p in q['passi']}
+    for q in catalogo['quest']:
+        for p in q['passi']:
+            if not isinstance(p.get('da_fare'), str) or not re.fullmatch(r'[A-Z].{8,110}\.', p['da_fare']):
+                errore('catalogo.json %s/%s: da_fare %r (una frase breve, col punto)' % (q['id'], p['id'], p.get('da_fare')))
+        for st in q.get('strati', []):
+            if st.get('dopo') not in rif or not set(st) <= {'dopo', 'sintesi', 'luogo'} or len(st) < 2:
+                errore('catalogo.json %s: strato non valido %r' % (q['id'], st))
+    # onda 3: a chi gioca si da' del voi (voce.py); il tu resta solo nelle citazioni
+    for nome, chiave, forme, testo in voce.controlla(web, stampa=False):
+        errore('%s %s: tu rivolto al giocatore (%s): %s' % (nome, chiave, ', '.join(forme), testo))
 
     vecchi = catalogo['traguardi'] + generali
     id_vecchi = {t['id'] for t in vecchi} | {q['id'] for q in catalogo['quest']}

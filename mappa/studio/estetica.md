@@ -19,7 +19,7 @@ Materiale prodotto in questo studio (niente è stato toccato nel progetto):
 | `strumenti/genera_webfont.py` | generatore dei webfont (proposto per `mappa/strumenti/`) |
 | `strumenti/ritagli.py` | generatore delle immagini derivate (proposto per `mappa/strumenti/estrai_grafica.py`) |
 
-Il prototipo si apre direttamente dal disco: `file:///tmp/claude-1000/-data-claude/0c665520-4fc6-41a0-8f00-409c09282667/scratchpad/studio/prototipo/index.html`.
+Il prototipo era una pagina provvisoria, aperta direttamente dal disco: non è nel repository.
 
 ---
 

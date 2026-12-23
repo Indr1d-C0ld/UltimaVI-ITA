@@ -2,324 +2,349 @@
  {
   "id": "g_primi_passi",
   "titolo": "Il ritorno",
-  "descrizione": "Rimetti piede in Britannia.",
+  "descrizione": "Rimettete piede in Britannia.",
   "condizione": {
    "tipo": "stat",
    "nome": "sessioni",
    "min": 1
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_camminatore",
   "titolo": "Viandante",
-  "descrizione": "Percorri mille passi.",
+  "descrizione": "Percorrete mille passi.",
   "condizione": {
    "tipo": "stat",
    "nome": "passi",
    "min": 1000
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_pellegrino",
   "titolo": "Pellegrino instancabile",
-  "descrizione": "Percorri diecimila passi.",
+  "descrizione": "Percorrete diecimila passi.",
   "condizione": {
    "tipo": "stat",
    "nome": "passi",
    "min": 10000
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_citta_3",
-  "titolo": "Uomo di mondo",
-  "descrizione": "Visita tre città.",
+  "titolo": "Giramondo",
+  "descrizione": "Visitate tre città.",
   "condizione": {
    "tipo": "stat",
    "nome": "citta_visitate",
    "min": 3
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_citta_tutte",
   "titolo": "Tutte le strade di Britannia",
-  "descrizione": "Visita tutte le dodici città.",
+  "descrizione": "Visitate tutte e dodici le città.",
   "condizione": {
    "tipo": "stat",
    "nome": "citta_visitate",
    "min": 12
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_dungeon_1",
   "titolo": "Nel buio",
-  "descrizione": "Scendi per la prima volta sotto terra.",
+  "descrizione": "Scendete per la prima volta sotto terra.",
   "condizione": {
    "tipo": "stat",
    "nome": "livelli_1",
    "min": 1
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_profondo",
   "titolo": "Il cuore della terra",
-  "descrizione": "Raggiungi il quarto livello dei sotterranei.",
+  "descrizione": "Raggiungete il quarto livello dei sotterranei.",
   "condizione": {
    "tipo": "livello",
    "z": 4
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_dungeon_tutti",
   "titolo": "Esploratore delle profondità",
-  "descrizione": "Entra in tutti e sette i grandi sotterranei.",
+  "descrizione": "Entrate in tutti e sette i grandi sotterranei.",
   "condizione": {
    "tipo": "stat",
    "nome": "dungeon_visitati",
    "min": 7
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_gargoyle",
   "titolo": "Dall'altra parte del mondo",
-  "descrizione": "Metti piede nella Terra dei Gargoyle.",
+  "descrizione": "Mettete piede nella Terra dei Gargoyle.",
   "condizione": {
    "tipo": "livello",
    "z": 5
   },
   "segreto": false,
+  "spoiler": 1,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_lingua",
   "titolo": "Parlare con il nemico",
-  "descrizione": "Impara la lingua dei gargoyle.",
+  "descrizione": "Imparate la lingua dei gargoyle.",
   "condizione": {
    "tipo": "gargoyle"
   },
   "segreto": false,
+  "spoiler": 1,
   "categoria": "virtù",
   "fonte": "cronista.py"
  },
  {
   "id": "g_nave",
   "titolo": "Capitano",
-  "descrizione": "Sali a bordo di una nave.",
+  "descrizione": "Salite a bordo di una nave.",
   "condizione": {
    "tipo": "veicolo",
    "obj": 412
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_mongolfiera",
   "titolo": "Più in alto dei gabbiani",
-  "descrizione": "Vola in mongolfiera.",
+  "descrizione": "Volate in mongolfiera.",
   "condizione": {
    "tipo": "veicolo",
    "obj": 423
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_zattera",
   "titolo": "Alla deriva",
-  "descrizione": "Naviga su una zattera.",
+  "descrizione": "Navigate su una zattera.",
   "condizione": {
    "tipo": "veicolo",
    "obj": 415
   },
   "segreto": true,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_png_10",
   "titolo": "Volti nuovi",
-  "descrizione": "Conosci dieci abitanti di Britannia.",
+  "descrizione": "Conoscete dieci abitanti di Britannia.",
   "condizione": {
    "tipo": "stat",
    "nome": "png_conosciuti",
    "min": 10
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "incontri",
   "fonte": "cronista.py"
  },
  {
   "id": "g_png_50",
-  "titolo": "Tutti ti conoscono",
-  "descrizione": "Conosci cinquanta abitanti di Britannia.",
+  "titolo": "Tutti vi conoscono",
+  "descrizione": "Conoscete cinquanta abitanti di Britannia.",
   "condizione": {
    "tipo": "stat",
    "nome": "png_conosciuti",
    "min": 50
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "incontri",
   "fonte": "cronista.py"
  },
  {
   "id": "g_png_100",
-  "titolo": "Amico di tutti",
-  "descrizione": "Conosci cento abitanti di Britannia.",
+  "titolo": "Di casa in tutta Britannia",
+  "descrizione": "Conoscete cento abitanti di Britannia.",
   "condizione": {
    "tipo": "stat",
    "nome": "png_conosciuti",
    "min": 100
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "incontri",
   "fonte": "cronista.py"
  },
  {
   "id": "g_compagnia_6",
   "titolo": "Una piccola armata",
-  "descrizione": "Viaggia in una compagnia di sei: l'Avatar e cinque compagni.",
+  "descrizione": "Viaggiate in una compagnia di sei: l'Avatar e cinque compagni.",
   "condizione": {
    "tipo": "stat",
    "nome": "compagni_max",
    "min": 6
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "incontri",
   "fonte": "cronista.py"
  },
  {
   "id": "g_compagnia_8",
   "titolo": "La compagnia al completo",
-  "descrizione": "Riempi la compagnia: l'Avatar e sette compagni, il massimo possibile.",
+  "descrizione": "Riempite la compagnia: l'Avatar e sette compagni, il massimo possibile.",
   "condizione": {
    "tipo": "stat",
    "nome": "compagni_max",
    "min": 8
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "incontri",
   "fonte": "cronista.py"
  },
  {
   "id": "g_livello_4",
   "titolo": "Fama crescente",
-  "descrizione": "Un membro della compagnia raggiunge il quarto livello.",
+  "descrizione": "Portate un membro della compagnia al quarto livello.",
   "condizione": {
    "tipo": "stat",
    "nome": "livello_max",
    "min": 4
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "crescita",
   "fonte": "cronista.py"
  },
  {
   "id": "g_livello_8",
   "titolo": "Leggenda vivente",
-  "descrizione": "Raggiungi l'ottavo livello.",
+  "descrizione": "Portate un membro della compagnia all'ottavo livello.",
   "condizione": {
    "tipo": "stat",
    "nome": "livello_max",
    "min": 8
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "crescita",
   "fonte": "cronista.py"
  },
  {
   "id": "g_karma_basso",
   "titolo": "Sulla via dell'ombra",
-  "descrizione": "Lascia precipitare il karma nella fascia più bassa.",
+  "descrizione": "Lasciate precipitare il karma nella fascia più bassa.",
   "condizione": {
    "tipo": "karma_max",
    "valore": 19
   },
   "segreto": true,
+  "spoiler": 0,
   "categoria": "virtù",
   "fonte": "cronista.py"
  },
  {
   "id": "g_morte",
   "titolo": "Non è che un sonno",
-  "descrizione": "Cadi in battaglia e torna in vita.",
+  "descrizione": "Cadete in battaglia e tornate in vita.",
   "condizione": {
    "tipo": "stat",
    "nome": "morti",
    "min": 1
   },
   "segreto": true,
+  "spoiler": 0,
   "categoria": "crescita",
   "fonte": "cronista.py"
  },
  {
   "id": "g_morte_5",
   "titolo": "Cliente abituale di Lord British",
-  "descrizione": "Torna dalla morte cinque volte.",
+  "descrizione": "Tornate dalla morte cinque volte.",
   "condizione": {
    "tipo": "stat",
    "nome": "morti",
    "min": 5
   },
   "segreto": true,
+  "spoiler": 0,
   "categoria": "crescita",
   "fonte": "cronista.py"
  },
  {
   "id": "g_giorni_7",
   "titolo": "Una settimana in Britannia",
-  "descrizione": "Resta in Britannia sette giorni di gioco.",
+  "descrizione": "Restate in Britannia sette giorni di gioco.",
   "condizione": {
    "tipo": "stat",
    "nome": "giorni",
    "min": 7
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_giorni_28",
   "titolo": "Un mese di viaggio",
-  "descrizione": "Resta in Britannia ventotto giorni di gioco.",
+  "descrizione": "Restate in Britannia ventotto giorni di gioco.",
   "condizione": {
    "tipo": "stat",
    "nome": "giorni",
    "min": 28
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "viaggio",
   "fonte": "cronista.py"
  },
  {
   "id": "g_runa_1",
   "titolo": "La prima runa",
-  "descrizione": "Ottieni una delle otto rune delle virtù.",
+  "descrizione": "Ottenete una delle otto rune delle virtù.",
   "condizione": {
    "tipo": "posseduti",
    "obj": [
@@ -335,13 +360,14 @@
    "min": 1
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "virtù",
   "fonte": "cronista.py"
  },
  {
   "id": "g_rune_4",
   "titolo": "Metà del cammino",
-  "descrizione": "Ottieni quattro rune delle virtù.",
+  "descrizione": "Ottenete quattro rune delle virtù.",
   "condizione": {
    "tipo": "posseduti",
    "obj": [
@@ -357,13 +383,14 @@
    "min": 4
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "virtù",
   "fonte": "cronista.py"
  },
  {
   "id": "g_rune_8",
   "titolo": "Le otto rune",
-  "descrizione": "Ottieni tutte le otto rune delle virtù (non serve averle con te tutte insieme).",
+  "descrizione": "Ottenete tutte e otto le rune delle virtù (non serve averle con voi tutte insieme).",
   "condizione": {
    "tipo": "posseduti",
    "obj": [
@@ -379,25 +406,27 @@
    "min": 8
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "virtù",
   "fonte": "cronista.py"
  },
  {
   "id": "g_libro_magia",
   "titolo": "Apprendista",
-  "descrizione": "Possiedi un libro di magia.",
+  "descrizione": "Possedete un libro di magia.",
   "condizione": {
    "tipo": "oggetto",
    "obj": 57
   },
   "segreto": false,
+  "spoiler": 0,
   "categoria": "crescita",
   "fonte": "cronista.py"
  },
  {
   "id": "g_codex",
   "titolo": "Il Codex della Saggezza Suprema",
-  "descrizione": "Leggi il Codex.",
+  "descrizione": "Leggete il Codex.",
   "condizione": {
    "tipo": "conteggio",
    "metrica": "letture",
@@ -407,6 +436,7 @@
    "min": 1
   },
   "segreto": true,
+  "spoiler": 1,
   "categoria": "virtù",
   "fonte": "cronista.py"
  }

@@ -77,4 +77,4 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 
 ## Poi
 
-    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (121 prove): deve dire «tutto ok»
+    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (135 prove): deve dire «tutto ok»

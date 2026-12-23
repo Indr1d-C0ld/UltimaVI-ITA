@@ -6,11 +6,14 @@ I dati, senza server:
   - virtu.json: missioni, passi e traguardi che esistono nel catalogo e nei traguardi; principi di ogni virtu' fra quelli
     del suo cerchio, e ogni insieme di principi (le sette parti e l'anello) usato una volta sola; colori, rune (242-249,
     tessere 872-879), santuari 0-7 tutti diversi; le condizioni 'svela' coi tipi che assets/virtu.js conosce;
+    il karma dei dialoghi: ogni PNG il cui listato lo cambia sta in una virtu' e una sola, e nessun altro;
   - epiloghi.json: id unici; condizioni coi tipi e i campi di api_epilogo.php (flag con npc 0-255 e bit 0-7, passi e
     traguardi e reazioni che esistono...); esiti noti; l'ultima variante senza condizione (cosi' una scheda mostrata ha
     sempre un testo) salvo le schede di una variante sola; segnaposto noti; ogni 'voce' citata davvero, parola per
     parola, in traduzione/dialoghi.po o narrazione.po (senza le @ delle parole chiave), alla riga della 'fonte'; i file
     citati nelle fonti che esistono; niente «tu» nei testi (il sito da' del voi).
+  - reazioni.json: ogni 'battuta' e' quella di dialoghi.po, parola per parola;
+  - catalogo.json e indizi.json: le citazioni di dialoghi.po e di u6_usecode.cpp (riallinea_citazioni.controlla).
 L'API, con un server vero (mappa/servi.sh su una porta libera) su un sito usa e getta con una cronaca finta: la partita
 senza finale non manda l'epilogo (nemmeno con anteprima=1 sotto «Tutto»); con «Tutto» e anteprima=1 lo manda, con le
 strade non prese; a finale visto le varianti attese di ogni scheda (la bugia ad Ariana, la promessa di Homer tradita,
@@ -30,6 +33,9 @@ import tempfile
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import riallinea_citazioni  # noqa: E402  (le citazioni «file:riga», qui accanto)
+
 QUI = os.path.dirname(os.path.abspath(__file__))
 MAPPA = os.path.dirname(QUI)
 WEB = os.path.join(MAPPA, 'web')
@@ -42,6 +48,7 @@ TIPI_EPI = {'flag': ('npc', 'bit'), 'passo': ('id',), 'escluso': ('id',), 'tragu
 TIPI_SVELA = {'passo', 'una', 'tutte'}
 ESITI = {'chiuso', 'lasciato', 'amaro'}
 SEGNAPOSTO = {'avatar', 'karma', 'fascia', 'gargoyle', 'gargoyle_nomi', 'caduti', 'caduti_n', 'morti_ora', 'morti'}
+IOLO = 4             # il suo karma e' quello del menu dei bari (mod/converse/A004_Iolo.u6s): in nessuna virtu'
 ERRORI = []
 
 
@@ -120,6 +127,64 @@ def controlla_virtu():
         errore('virtu.json: le rune devono essere 242-249 e i santuari 0-7, ognuno una volta')
 
 
+def controlla_karma():
+    """Il karma dei dialoghi: ogni personaggio il cui listato (mod/ sopra src/) cambia il karma sta in una virtu' e una
+    sola, e nessuno che non lo cambia: la sua voce varrebbe sempre 0."""
+    listati = {}
+    for d in ('src', 'mod'):
+        cartella = os.path.join(RADICE, d, 'converse')
+        for f in os.listdir(cartella) if os.path.isdir(cartella) else ():
+            if f.endswith('.u6s'):
+                listati[f] = os.path.join(cartella, f)
+    if not os.path.isdir(os.path.join(RADICE, 'src', 'converse')):
+        print('controlla_virtu.py: senza src/converse il karma dei dialoghi non si controlla')
+        return
+    cambiano = {}
+    for f, p in listati.items():
+        with open(p, encoding='latin-1') as fh:
+            t = fh.read()
+        if re.search(r'^\s*(?:ADD|SUB)KARMA\b', t, re.M):
+            cambiano[int(re.search(r'SIDENT (\d+)', t).group(1))] = f
+    cambiano.pop(IOLO, None)
+    visti = {}
+    for ce in carica('virtu.json')['cerchi']:
+        for x in ce['virtu'] + ce['principi'] + [ce['centro']]:
+            for n in (x.get('karma') or {}).get('png', []):
+                dove = '%s/%s' % (ce['id'], x.get('id', 'centro'))
+                if n in visti:
+                    errore('virtu.json: il karma del PNG %d sta in due virtu\' (%s e %s)' % (n, visti[n], dove))
+                visti[n] = dove
+                if n not in cambiano:
+                    errore('virtu.json %s: il PNG %d non cambia mai il karma nei dialoghi' % (dove, n))
+    for n in sorted(set(cambiano) - set(visti)):
+        errore('virtu.json: %s cambia il karma (PNG %d) e non sta in nessuna virtu\'' % (cambiano[n], n))
+
+
+def controlla_battute():
+    """Le 'battuta' di reazioni.json sono quelle di dialoghi.po, parola per parola: il testo senza @, *, a capo e
+    vocativo ($G), con Avatar per $P. Sono composte da una o piu' voci dello script del personaggio, nell'ordine."""
+    def nudo(t):
+        t = t.replace('\\n', ' ').replace('\\"', '"').replace('@', '').replace('*', ' ').replace(', $G', '').replace('$P', 'Avatar')
+        return re.sub(r'\s+', ' ', t).strip()
+    per_script, ctx = {}, None
+    with open(os.path.join(RADICE, 'traduzione', 'dialoghi.po'), encoding='utf-8') as f:
+        for r in f:
+            if r.startswith('msgctxt "'):
+                ctx = r[9:].rstrip('\n')[:-1]
+            elif r.startswith('msgstr "') and ctx and '|' not in ctx:
+                per_script.setdefault(ctx, []).append(nudo(r[8:].rstrip('\n')[:-1]))
+    for x in (_r['reazioni'] if isinstance(_r, dict) else _r):
+        sid = re.search(r'converse/(\w+)\.u6s', x['fonte']).group(1)
+        resta = nudo(x['battuta'])
+        voci = sorted((v for v in per_script.get(sid, []) if len(v) > 3), key=len, reverse=True)
+        while resta:
+            v = next((v for v in voci if resta.startswith(v)), None)
+            if v is None:
+                errore('reazioni.json %s: battuta diversa da dialoghi.po (%s): %r' % (x['id'], sid, resta[:90]))
+                break
+            resta = resta[len(v):].strip()
+
+
 def testo_po():
     righe = []
     for nome in ('dialoghi.po', 'narrazione.po'):
@@ -176,7 +241,14 @@ def controlla_epiloghi():
             controlla_condizione(s['mostra'], dove + ' mostra')
         if 'mai' in s:
             controlla_testo(s['mai'], dove + ' mai')
+        # i numeri di riga interi (non come sottostringhe: 366 non e' 3662), e solo quelli di dialoghi.po
+        citate = set()
+        for m in re.finditer(r'dialoghi\.po:(' + riallinea_citazioni.RIGHE + ')', s.get('fonte', '')):
+            citate |= riallinea_citazioni.numeri(m.group(1))
         var = s.get('varianti') or []
+        dette = {r for v in var if v.get('voce') for n, r, t in po if n == 'dialoghi.po' and v['voce'] in t}
+        for r in sorted(citate - dette):
+            errore('%s: la fonte cita dialoghi.po:%d, che non e\' la riga di nessuna voce della scheda' % (dove, r))
         if not var:
             errore('%s: nessuna variante' % dove)
         for i, v in enumerate(var):
@@ -194,7 +266,7 @@ def controlla_epiloghi():
                 righe = [(n, r) for n, r, t in po if v['voce'] in t]
                 if not righe:
                     errore('%s: la voce non e\' nei cataloghi: %r' % (d, v['voce']))
-                elif not any(n == 'narrazione.po' or 'dialoghi.po:' in s['fonte'] and str(r) in s['fonte'] for n, r in righe):
+                elif not any(n == 'narrazione.po' or r in citate for n, r in righe):
                     errore('%s: la riga della voce (dialoghi.po:%s) non e\' nella fonte' % (d, righe[0][1]))
         if var and 'se' in var[-1] and len(var) > 1:
             errore('%s: l\'ultima variante ha una condizione: la scheda puo\' restare senza testo' % dove)
@@ -251,6 +323,8 @@ def cronaca_finta(percorso, finale, escluso=True):
     if escluso:
         db.execute("INSERT INTO passi VALUES (1, 'runa_compassione', 'permesso', '2026-12-15T11:00:00Z', NULL, 1)")
     db.execute("INSERT INTO traguardi VALUES (1, 'bugia_ariana', '2026-12-15T11:00:00Z', NULL, 0)")
+    # il mantello rifiutato una volta e poi promesso: Homer rifa' la domanda (mod/converse/B017_Homer.u6s, L006)
+    db.execute("INSERT INTO traguardi VALUES (1, 'parola_non_data', '2026-12-15T11:00:00Z', NULL, 0)")
     ev = 'INSERT INTO eventi (partita, reale, gioco, tipo, testo, rif) VALUES (1, ?, ?, ?, ?, ?)'
     db.execute(ev, ('2026-12-15T11:10:00Z', None, 'morte', 'Iolo cade in battaglia.', '4'))
     db.execute(ev, ('2026-12-15T11:20:00Z', None, 'morte', 'Beh Lem cade in battaglia.', '164'))
@@ -337,6 +411,9 @@ def controlla_api():
                   'gargoyle_con_nome': 'amaro', 'karma': 'chiuso', 'caduti': 'amaro'}
         for k, esito in attese.items():
             verifica('la scheda %s doveva essere %s, e\' %s' % (k, esito, schede.get(k, {}).get('esito')), schede.get(k, {}).get('esito') == esito)
+        verifica('chi rifiuta il mantello e poi lo promette non e\' «chi non ha voluto promettere»',
+                 'Avevate promesso a Homer' in schede['homer']['testo'])
+        verifica('Anya sa della bugia (R10 sentita)', 'Anya l\'ha saputo' in schede['runa_ariana']['testo'])
         verifica('con «Prudente» niente strade non prese', not any(s['esito'] == 'mai' for s in schede.values()))
         verifica('i fili mai presi (Lazeena) non ci sono', 'lazeena' not in schede)
         verifica('il karma dell\'epilogo e\' quello del finale (70)', r['epilogo']['numeri']['karma'] == 70 and '70' in schede['karma']['testo'])
@@ -363,7 +440,10 @@ def controlla_api():
 
 def main():
     controlla_virtu()
+    controlla_karma()
     controlla_epiloghi()
+    controlla_battute()
+    riallinea_citazioni.controlla(errore)
     if '--senza-server' not in sys.argv[1:]:
         controlla_api()
     if ERRORI:

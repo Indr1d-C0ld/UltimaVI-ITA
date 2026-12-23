@@ -8,7 +8,7 @@
     "chiude_se": {
      "png": 136,
      "raggio": 5,
-     "testo": "chiuso se Taynith gli è vicina: «abbiamo molto di cui parlare»; secondo l'agenda accade la sera del 5º giorno della settimana (e in ScummVM, finché non segue il giorno della settimana, ogni sera)",
+     "testo": "chiuso se Taynith gli è vicina: «Io e Taynith abbiamo molte cose da dirci»; secondo l'agenda accade la sera del 5º giorno della settimana",
      "fonte": "src/converse/B011_Dr__Cat.u6s:6-9"
     },
     "fonte": "src/converse/B011_Dr__Cat.u6s:6-9",
@@ -24,7 +24,7 @@
      "imposta": {
       "nome": "libro di Snilwit (strategia dei giochi da tavolo)",
       "prezzo": null,
-      "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («posa qualcosa, così puoi portare l'oro»)",
+      "formula": "le monete che chi vende può ancora portare dopo aver dato il libro, arrotondate per difetto alla decina: al più 200; sotto 50 non lo compra («Posate un po' di roba… così potrete portare dell'oro!»)",
       "prezzo_max": 200,
       "prezzo_min": 50,
       "paga": null,
@@ -32,7 +32,7 @@
       "missione": "libro_snilwit/venduto",
       "scopre": "libro_snilwit/libro",
       "spoiler": 1,
-      "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perle porta anche «gioca» (prima basta «sfida»)."
+      "nota": "Il solo prezzo che dipende dal peso. Venduto il libro, al gioco delle perline porta anche «gioca» (prima basta «sfida»)."
      },
      "fonte": "src/converse/B011_Dr__Cat.u6s:62-65,583-620",
      "perche": "il prezzo non e' fisso: dipende da quanto peso chi vende puo' ancora portare",
@@ -45,10 +45,10 @@
      },
      "imposta": {
       "tipo": "gioco",
-      "nome": "il gioco delle perle (Nim)",
+      "nome": "il gioco delle perline (Nim)",
       "paga": "avatar",
       "prezzo_max": 50,
-      "descrizione": "Dieci perle; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
+      "descrizione": "Dieci perline; a turno se ne prendono da una a tre, e vince chi prende l'ultima. Lo si chiede con «sfida». Si può scommettere: si perde la posta o la si vince. Al più 50 monete, finché non lo si è battuto due volte, l'ultima con una posta; da allora quanto si vuole.",
       "condizione": null,
       "missione": null,
       "scopre": null,
@@ -71,7 +71,7 @@
    ],
    "note": [
     {
-     "testo": "Il gioco delle perle: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perle ne prende 2 e vince sempre.",
+     "testo": "Il gioco delle perline: quando si può puntare quanto si vuole, con una posta Dr Cat comincia per primo, dalle dieci perline ne prende 2 e vince sempre.",
      "spoiler": 2,
      "fonte": "src/converse/B011_Dr__Cat.u6s:463,482,537-543,565-568",
      "impronta": "bf6546149ab3"
@@ -183,7 +183,7 @@
       "missione": "mappa_strappata/pezzo_402",
       "scopre": "mappa_strappata/homer",
       "spoiler": 1,
-      "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («ti faccio il favore di tenerla io»). Al terzo no non la vende più."
+      "nota": "Prende l'oro prima di guardare se si può portare la mappa: se no si tiene la mappa e anche le monete («la mappa ve la tengo io, finché non avete posto»). Al terzo no non la vende più."
      },
      "fonte": "src/converse/B039_Arturos.u6s:211-266",
      "perche": "contrattazione: 100, poi 75, poi 50 (e al terzo no non vende piu')",
@@ -442,7 +442,7 @@
      },
      "imposta": {
       "nome": "un consiglio",
-      "descrizione": "Una moneta: «è stata un'idea di mio padre»."
+      "descrizione": "Una moneta: «L'idea è stata di mio padre!»."
      },
      "fonte": "mod/converse/B035_Karina.u6s:124-139",
      "impronta": "6f1dec05b17d"
@@ -579,7 +579,7 @@
      },
      "imposta": {
       "nome": "per le canzoni",
-      "descrizione": "«Canto meglio con la pancia piena»: si dà quanto si vuole."
+      "descrizione": "«Canto meglio se ho la pancia piena, e l'otre pure»: si dà quanto si vuole."
      },
      "fonte": "src/converse/B081_Mandrake.u6s:182-209",
      "impronta": "c93f178cca2e"
@@ -838,7 +838,7 @@
       "riga": 120
      },
      "imposta": {
-      "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dice «cento corone per ogni pietra d'oro», e il conto torna: una pepita pesa un decimo di pietra (ul6/TILEFLAG, oggetto 89)."
+      "nota": "Cambia tutte le pepite della compagnia, una alla volta. Dà «cento corone piene per ogni pietra di peso d'oro», e il conto torna: una pepita pesa un decimo di pietra."
      },
      "fonte": "src/converse/A030_Terri.u6s:99-121",
      "impronta": "e57d977e20d4"
@@ -915,7 +915,7 @@
   },
   {
    "id": "charlotte_lana",
-   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «non vedo lana».",
+   "testo": "Nell'originale Charlotte comprava la lana solo dall'Avatar: un compagno che la portava si sentiva dire «Chiedo perdono, ma non vedo alcuna lana!».",
    "stato": "corretto nella versione italiana",
    "png": [
     95
@@ -972,7 +972,7 @@
  "assenti": [
   {
    "cosa": "addestratori",
-   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari delle virtù e Loubet, gratis.",
+   "testo": "Nessuno insegna per denaro: forza, destrezza, intelligenza ed esperienza le danno solo gli altari dei santuari e Loubet, gratis.",
    "fonte": "mappa/studio/_lavoro/f6/botteghe.md §2.6; src/converse/B093_Honesty.u6s:111-113; src/converse/B059_Loubet.u6s:39",
    "spoiler": 0
   },

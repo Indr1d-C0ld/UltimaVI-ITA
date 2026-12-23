@@ -18,7 +18,8 @@
   var QUASI = 5, FERME = 4, PAROLE = 3;
   var RINFRESCO = 30000;       // ogni quanto si rilegge api.php?azione=diario_extra anche senza righe nuove
   var MODI = [['sessione', 'per sessione'], ['giorno', 'per giorno di Britannia'], ['nessuno', 'senza capitoli']];
-  var APRE_SESSIONE = /^(Comincia|Riprendi) il viaggio/;
+  // onda 3: le righe del cronista al «voi» («Riprendete il viaggio», «Cominciate il viaggio») e quelle di prima
+  var APRE_SESSIONE = /^(Comincia(te)?|Riprend(i|ete)) il viaggio/;
   // quanto conta una riga per il titolo del capitolo (come PRIORITA_CANTO del cronista, per tipo di riga)
   var PESO = { finale: 100, quest: 80, gargoyle: 75, oggetto: 70, traguardo: 65, reazione: 60, livello: 58, luogo: 55,
     compagnia: 55, viaggio: 50, karma: 45, livello_personaggio: 40, morte: 35, incontro: 30, veicolo: 20, record: 10 };
@@ -71,7 +72,6 @@
       if (livello < 2 && t.segreto) return false;
       return Math.min(2, Math.max(0, Math.floor(+t.spoiler || 0))) <= livello;
     }
-    function misura(n, s) { return s <= 20 ? n + ' su ' + s : Math.floor(100 * n / s) + '%'; }
 
     function htmlVoce(v, conPoi) {
       return '<p class="testo-voce">' + esc(v.testo) + '</p>' + (conPoi && v.chiesta_poi ?
@@ -93,23 +93,26 @@
       if (!box) return;
       if (!dati || !dati.partita) { box.hidden = true; return; }
       var livello = ctx.livello(), oggi = dati.oggi;
-      var voce = oggi ? voceDi(oggi, livello) : null;
+      // la voce di oggi; se oggi nessuno ne ha parlato, l'ultima, col suo giorno (codice-onda2.md 17: prima portava la
+      // data di oggi)
+      var voce = oggi ? voceDi(oggi, livello) : null, giornoVoce = voce ? oggi : null;
       if (!voce && dati.voci && dati.voci.length) {
         var ultima = dati.voci[dati.voci.length - 1];
         voce = ultima.voci && ultima.voci[livello];
+        giornoVoce = voce ? ultima.giorno : null;
       }
       var quasi = (dati.quasi || []).filter(function (t) { return visibile(t, livello); }).slice(0, QUASI);
       var fermi = ferme().slice(0, FERME);
       box.hidden = !voce && !quasi.length && !fermi.length;
-      el('voce-taverna').innerHTML = voce ? htmlVoce(voce, true) + (oggi ? '<p class="nota-grigia quando-voce">' +
-        esc(U6.maiuscola(U6.dataGioco(oggi))) + '</p>' : '') :
+      el('voce-taverna').innerHTML = voce ? htmlVoce(voce, true) + (giornoVoce ? '<p class="nota-grigia quando-voce">' +
+        (giornoVoce === oggi ? 'Oggi, ' : 'In Britannia il ') + esc(U6.dataGioco(giornoVoce)) + '</p>' : '') :
         '<p class="vuoto">Alla taverna, oggi, nessuno ha ancora parlato di voi.</p>';
-      el('quasi-fatti').innerHTML = quasi.length ? '<ol class="elenco-quasi">' + quasi.map(function (t) {
-        var pc = Math.floor(100 * t.n / t.soglia), testo = misura(t.n, t.soglia);
+      // onda 3 (sito.md difetto 8): il conto e la barra come nei Traguardi (U6.contoBarra), «5/6» e non «5 su 6» o «88%»
+      var misure = quasi.map(function (t) { return U6.misuraConto(t.condizione, t.n, t.soglia); });
+      el('quasi-fatti').innerHTML = quasi.length ? '<ol class="elenco-quasi" style="--cifre:' + U6.cifre(misure.map(function (m) { return m[0]; })) +
+        '">' + quasi.map(function (t, i) {
         return '<li class="voce-quasi"><a class="titolo-quasi" href="traguardi.php#t=' + encodeURIComponent(t.id) + '">' + esc(t.titolo) +
-          '</a><span class="avanzamento"><span class="barra-fiamma" role="progressbar" aria-valuenow="' + pc +
-          '" aria-valuemin="0" aria-valuemax="100" aria-valuetext="' + esc(testo) + '" aria-label="' + esc('Avanzamento: ' + t.titolo) +
-          '"><span style="--pieno:' + pc + '"></span></span><span class="numero" aria-hidden="true">' + esc(testo) + '</span></span>' +
+          '</a>' + U6.contoBarra(t.n, t.soglia, 'Avanzamento: ' + t.titolo, misure[i]) +
           (t.carriera ? '<small class="nota-grigia"> per tutte le partite</small>' : '') + '</li>';
       }).join('') + '</ol>' : '<p class="vuoto">Nessun traguardo a metà strada, per ora.</p>';
       el('missioni-ferme').innerHTML = fermi.length ? '<ul class="elenco-ferme">' + fermi.map(function (x) {
@@ -149,7 +152,8 @@
     }
 
     // --- missioni: i passi chiusi da un'altra strada --------------------------------------------------------------
-    var SEGNO_STRADA = '<span class="segno segno-strada" aria-hidden="true">↷</span><span class="nascosto">Un\'altra strada: </span>';
+    // la dicitura «Un'altra strada» si legge una volta sola: e' scritta accanto al ricordo (codice-onda2.md 18)
+    var SEGNO_STRADA = '<span class="segno segno-strada" aria-hidden="true">↷</span>';
     function passoEscluso(q, p, f, livello) {
       var ricordo = typeof p.escluso_testo === 'string' && p.escluso_testo ? p.escluso_testo : '';
       var quando = f.reale ? ' <small class="quando">' + esc(U6.dataReale(f.reale)) + '</small>' : '';
@@ -158,9 +162,6 @@
       return '<li class="altra-strada">' + SEGNO_STRADA + '<span class="testo-passo">' + testo +
         '<span class="ricordo-strada">' + (testo ? ' ' : '') + '<span class="etichetta-strada">Un\'altra strada' +
         (ricordo ? ':' : '.') + '</span>' + (ricordo ? ' ' + esc(ricordo) : '') + '</span>' + quando + '</span></li>';
-    }
-    function esclusi(q, fatti) {
-      return q.passi.filter(function (p) { var f = fatti[q.id + '/' + p.id]; return f && f.escluso; }).length;
     }
     // la classe di una riga della cronaca: una riga 'quest' di un passo escluso e' «un'altra strada»
     var cacheEsclusi = { passi: null, chiavi: {} };
@@ -199,6 +200,7 @@
       return cacheMissioni.per[id];
     }
     function peso(e, ultimaDi) {
+      if (ctx.annullate()[e.id]) return 0;                     // un tratto annullato non da' il titolo a un capitolo
       if (String(e.testo || '').indexOf(GIA) >= 0) return 1;
       var p = PESO[e.tipo] || 0;
       if (e.tipo === 'quest' && e.rif != null) {
@@ -217,7 +219,7 @@
     // i capitoli di tutta la cronaca (non solo delle righe visibili: numeri e titoli non cambiano coi filtri)
     var cacheCap = { chiave: null, capitoli: null };
     function capitoli() {
-      var ev = ctx.eventi(), chiave = [modo, ev.length, ev.length ? ev[ev.length - 1].id : 0, (ctx.passi() || []).length].join(':');
+      var ev = ctx.eventi(), chiave = [modo, ev.length, ev.length ? ev[ev.length - 1].id : 0, (ctx.passi() || []).length, Object.keys(ctx.annullate()).length].join(':');
       if (cacheCap.chiave === chiave) return cacheCap.capitoli;
       var lista = [], cur = null;
       ev.forEach(function (e) {
@@ -272,8 +274,9 @@
 
     // le righe visibili (dalla piu' recente) divise nei loro capitoli, con la testa di ogni capitolo e, dentro, il
     // giorno reale quando cambia (come senza capitoli)
-    function htmlCapitoli(lista, rigaEvento, giornoReale) {
-      var cap = capitoli(), html = [], ultimo = null, ultimoGiorno = '';
+    // senza: il capitolo la cui testa c'e' gia' nella pagina (aggiungi, qui sotto)
+    function htmlCapitoli(lista, rigaEvento, giornoReale, senza) {
+      var cap = capitoli(), html = [], ultimo = senza || null, ultimoGiorno = '';
       lista.forEach(function (e) {
         var c = cap.per[e.id];
         if (c && c !== ultimo) { html.push(htmlTesta(c)); ultimo = c; ultimoGiorno = ''; }
@@ -282,6 +285,30 @@
         html.push(rigaEvento(e));
       });
       return html.join('');
+    }
+
+    // Onda 3 (codice-onda2.md 9): le righe nuove (dalla piu' recente) senza riscrivere la cronaca. Se la piu' vecchia
+    // delle nuove sta nel capitolo in cima alla pagina, di quel capitolo si rifa' solo la testa (titolo, date, epigrafe
+    // possono cambiare) e le righe nuove vanno sotto di lei, sopra quelle che c'erano (il separatore del giorno reale
+    // che c'era si toglie se il giorno e' lo stesso: lo riscrivono le righe nuove); i capitoli nuovi vanno in cima.
+    // false se non si puo' (la cima non e' un capitolo, o le righe nuove cadono in un capitolo piu' vecchio): allora la
+    // pagina ridisegna tutto, come prima
+    function aggiungi(box, nuovi, rigaEvento, giornoReale) {
+      var cap = capitoli(), testa = box.firstElementChild;
+      if (!nuovi.length || !testa || !testa.classList.contains('capitolo')) return false;
+      var n = +String(testa.id).replace('capitolo-', ''), cv = cap.per[nuovi[nuovi.length - 1].id];
+      if (!cv || cv.n < n) return false;
+      var stessi = nuovi.filter(function (e) { return cap.per[e.id] && cap.per[e.id].n === n; });
+      var dopo = nuovi.filter(function (e) { return !cap.per[e.id] || cap.per[e.id].n > n; });
+      if (stessi.length) {
+        var c = cap.per[stessi[0].id], primo = testa.nextElementSibling;
+        if (primo && primo.classList.contains('giorno-reale') && primo.textContent === giornoReale(stessi[stessi.length - 1].reale)) primo.remove();
+        testa.insertAdjacentHTML('afterend', htmlCapitoli(stessi, rigaEvento, giornoReale, c));
+        testa.insertAdjacentHTML('beforebegin', htmlTesta(c));
+        testa.remove();
+      }
+      if (dopo.length) box.insertAdjacentHTML('afterbegin', htmlCapitoli(dopo, rigaEvento, giornoReale));
+      return true;
     }
 
     function disegnaScelta() {
@@ -322,9 +349,9 @@
       ridisegna: function () { disegnaCima(); },
       conCapitoli: function () { return modo !== 'nessuno'; },
       htmlCapitoli: htmlCapitoli,
+      aggiungi: aggiungi,
       noteProssimo: noteProssimo,
       passoEscluso: passoEscluso,
-      esclusi: esclusi,
       classeEvento: classeEvento,
       segnoEvento: segnoEvento
     };

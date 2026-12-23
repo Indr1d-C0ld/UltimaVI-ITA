@@ -1,6 +1,6 @@
 {
   "versione": 1,
-  "nota": "Il cammino delle virtù (onda 2 dell'audit del 15/12/2026): per ogni virtù di Britannia e dei gargoyle, le missioni, i passi, i traguardi e le voci di karma che la riguardano. Lo legge assets/virtu.js; lo controlla strumenti/controlla_virtu.py. Le missioni, i passi e i traguardi sono quelli di catalogo.json, traguardi_generali.json e traguardi_nuovi.json; 'ombre' sono i traguardi che la offendono (non contano per accenderla). Il karma: 'cause' del registro (furto, borseggio, guardie, caduto, specchio) e 'png' (le variazioni di karma dei dialoghi di quel personaggio). Le attribuzioni che non vengono dal gioco ma da una lettura (il karma dei compagni caduti alla Compassione, Glen e Mole all'Amore...) sono scelte nostre; 'perche' le spiega senza svelare niente (si legge a ogni livello di spoiler). 'statua' e 'sillaba' dei principi gargoyle si mostrano solo a passo compiuto (sacra_missione/<id>) o con «Tutto»; 'svela' è la condizione che scopre il cerchio dei gargoyle.",
+  "nota": "Il cammino delle virtù (onda 2 dell'audit del 15/12/2026): per ogni virtù di Britannia e dei gargoyle, le missioni, i passi, i traguardi e le voci di karma che la riguardano. Lo legge assets/virtu.js; lo controlla strumenti/controlla_virtu.py. Le missioni, i passi e i traguardi sono quelli di catalogo.json, traguardi_generali.json e traguardi_nuovi.json; 'ombre' sono i traguardi che la offendono (non contano per accenderla). Il karma: 'cause' del registro (furto, borseggio, guardie, caduto, specchio) e 'png' (le variazioni di karma dei dialoghi di quel personaggio; ogni personaggio il cui listato cambia il karma sta in una virtù e una sola, salvo Iolo, il cui karma è quello del menu dei bari). Le attribuzioni che non vengono dal gioco ma da una lettura (il karma dei compagni caduti alla Compassione, Glen e Mole all'Amore...) sono scelte nostre; 'perche' le spiega senza svelare niente (si legge a ogni livello di spoiler). 'statua' e 'sillaba' dei principi gargoyle si mostrano solo a passo compiuto (sacra_missione/<id>) o con «Tutto»; 'svela' è la condizione che scopre il cerchio dei gargoyle.",
   "cerchi": [
     {
       "id": "britannia",
@@ -101,7 +101,6 @@
             ],
             "png": [
               40,
-              41,
               112,
               147,
               192
@@ -154,7 +153,8 @@
               15,
               19,
               47,
-              123,
+              134,
+              135,
               185,
               193
             ]
@@ -192,6 +192,7 @@
           "karma": {
             "cause": [],
             "png": [
+              157,
               194
             ]
           },
@@ -359,7 +360,6 @@
           "karma": {
             "cause": [],
             "png": [
-              89,
               91,
               198
             ]
@@ -506,7 +506,8 @@
           "colore": "#5555ff",
           "missioni": [],
           "passi": [
-            "sacra_missione/controllo"
+            "sacra_missione/controllo",
+            "terra_gargoyle/valkadesh"
           ],
           "traguardi": [],
           "ombre": [],
@@ -523,7 +524,9 @@
           "passi": [
             "sacra_missione/passione"
           ],
-          "traguardi": [],
+          "traguardi": [
+            "piccolo_amico"
+          ],
           "ombre": [],
           "perche": "«Dalla Passione nasce il Sentimento.»"
         },
@@ -540,9 +543,17 @@
           "passi": [
             "sacra_missione/diligenza"
           ],
-          "traguardi": [],
+          "traguardi": [
+            "terza_pozione"
+          ],
           "ombre": [],
-          "perche": "«Dalla Diligenza nasce la Perseveranza.»"
+          "perche": "«Dalla Diligenza nasce la Perseveranza.»",
+          "karma": {
+            "cause": [],
+            "png": [
+              172
+            ]
+          }
         },
         {
           "id": "equilibrio",
@@ -557,7 +568,9 @@
             "sacra_missione/controllo",
             "sacra_missione/passione"
           ],
-          "traguardi": [],
+          "traguardi": [
+            "due_contadini"
+          ],
           "ombre": [],
           "perche": "«Il Controllo si unisce alla Passione per dare l'Equilibrio.»"
         },
@@ -574,7 +587,9 @@
             "sacra_missione/passione",
             "sacra_missione/diligenza"
           ],
-          "traguardi": [],
+          "traguardi": [
+            "boomerang"
+          ],
           "ombre": [],
           "perche": "«La Passione si unisce alla Diligenza per generare la Realizzazione.»"
         },
@@ -641,7 +656,7 @@
             "g_lingua",
             "resa_onorevole",
             "senza_nome",
-            "due_contadini"
+            "codici_dei_gargoyle"
           ],
           "ombre": [
             "gargoyle_20"

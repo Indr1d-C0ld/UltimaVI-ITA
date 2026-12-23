@@ -106,10 +106,18 @@ nuovo aspetto: basta non sovrascriverle.
 
 ## 2. Le regole (5.1), in breve
 
+**La tela di riferimento è 960×540, 16:9, 256 colori, pixel art** (onda 3, scelta «S1» dell'utente: la regola della veste
+grafica dei progetti, nello spirito, perché il sito è un documento che scorre e non uno schermo fisso). Con la scala
+automatica un pixel di gioco vale 2 px, quindi a 1920×1080 la pagina è una tela di 960×540 pixel di gioco: è lì che si
+disegna e si giudica una pagina nuova, poi a 1280×800 (640×400), a 960×540 px (480×270, dove titolo e primo contenuto
+devono stare nella prima schermata) e sul telefono. I 256 colori sono quelli di U6PAL e nessun altro.
+
 1. **Solo colori della tavolozza**, sempre con l'indice accanto: i token `--cXX` (il nome è l'indice) o i ruoli.
    Se serve un colore che base.css non ha, lo si prende da `assets/u6/tavolozza.json` e si scrive
    `#rrggbb /* XX */`. Niente sfumature: i «gradienti» sono gradini (`linear-gradient` con punti fermi).
-   Niente `opacity` o `rgba` per scurire (il fondo del dialogo usa il retino del gioco, un pixel sì e uno no).
+   Niente `opacity`, `rgba` o `filter` per scurire o spegnere: il retino del gioco (un pixel sì e uno no nel fondo del
+   dialogo; il retino ordinato 4×4 a quarti nei cerchi delle Virtù, `virtu.js`) o la figura ridisegnata nei grigi della
+   tavolozza (le sagome dei Personaggi, l'Avatar fermo sulla Mappa).
 2. **Pixel interi.** Un pixel di gioco è `var(--px)` (di serie 2 px; la preferenza «scala dei pixel» lo cambia).
    Misure delle cose disegnate in multipli di `--px`. Immagini ingrandite solo di fattori interi (`width:
    calc(N * var(--px))` con N la larghezza dell'immagine) e `image-rendering: pixelated`. I caratteri del gioco solo
@@ -120,7 +128,7 @@ nuovo aspetto: basta non sovrascriverle.
    - niente centrature lasciate al browser quando l'avanzo può essere dispari: `margin: auto`, `align-items:
      center`, `justify-content: center | space-around | space-between`, colonne `fr`, `text-align: center` su un
      testo che va a capo. Al loro posto un margine arrotondato, per esempio
-     `margin-left: max(0px, round(down, calc((100% - 1100px) / 2), var(--px)))`, o colonne
+     `margin-left: max(0px, round(down, calc((100% - 1280px) / 2), var(--px)))`, o colonne
      `round(down, calc(100% / 3), var(--px))`;
    - le misure che non sono multipli di `--px` (in rem, in px fissi) si arrotondano al pixel dello schermo,
      `round(1.5rem, var(--pixel-schermo))`, se qualcosa nei font del gioco viene dopo;
@@ -198,7 +206,7 @@ Chi dipinge un fondo diverso dentro un riquadro con cornice cambia `--fondo-corn
 | `--corpo-lettura`, `--interlinea-lettura` | 1,0625 rem (17 px), 1,75 rem (28 px) arrotondato al pixel dello schermo | la lettura segue lo zoom del browser, non `--px` |
 | `--tessera` | 16 × `--px` | una tessera a scala 1 |
 | `--s-mezza` | 0,5 con `--px` 2 (lo scrive comune.js) | la scala della mezza tessera in linea col testo: circa 16 px a ogni scala e densità |
-| `--largo-pagina` | 1100px | la colonna di `.pagina-interna`; una pagina più larga cambia questo (il margine si ricalcola arrotondato) |
+| `--largo-pagina` | 1280px | la colonna di `.pagina-interna`, una sola per tutte le pagine (onda 3: il titolo non salta); solo il visore dell'Archivio, aperto, la allarga |
 
 ### Geometria della pagina
 
@@ -216,20 +224,19 @@ Il telefono è `@media (max-width: 700px)`, come in `app.js`.
 ## 4. La struttura della pagina
 
 - `<html>` porta `testata-piena` o `testata-compatta`, `data-tema`, `data-scala`, `data-leggibile` e, se la barra
-  non entra, nell'ordine `senza-cielo`, `barra-stretta` (gli stacchi fra colonne, gruppi e pulsanti si stringono come
-  nella testata compatta), `senza-etichetta-preferenze`, `senza-etichette`, `senza-data`: le etichette sono l'ultima
-  cosa che si toglie prima della data, e tolte quelle il cielo e gli stacchi tornano se adesso entrano (onda 1, D3 e
-  D10). Nella testata compatta `con-etichette` quando le etichette entrano. Se il motto non entra nella fascia,
+  non entra, nell'ordine `senza-etichetta-preferenze`, `senza-etichette` (resta il nome della sezione aperta, sotto il
+  suo pulsante), `senza-cielo`, `barra-stretta` (gli stacchi fra colonne, gruppi e pulsanti si stringono come nella
+  testata compatta), `senza-data` (onda 3: prima si toglieva il cielo, ma adesso i nomi delle famiglie ci sono sempre). Nella testata compatta `con-etichette` quando le etichette entrano. Se il motto non entra nella fascia,
   `senza-motto`. Le mette `U6.adattaTestata`, che quando cambiano lancia `u6:testata` (l'altezza della testata può
   essere cambiata: la Mappa ridimensiona la carta).
 - `<body>` porta `sezione-<chiave>` (`sezione-diario`, `sezione-manuale`…): un foglio di pagina può partire da lì
   (`.sezione-diario .pagina-interna`). Quindi **nessuna pagina chiama `sezione-<chiave>` un suo componente**: la
   regola varrebbe per tutto il documento, testata e Preferenze comprese (è successo nel Manuale, §8).
-- `.testata` (fissa in alto) contiene `.fascia` (nero, logo) e `.barra-comandi` (griglia: `prima`, `data`, `nav`,
-  `dopo`, `cielo`, `pref`).
+- `.testata` (fissa in alto) contiene `.fascia` (nero, logo) e `.barra-comandi` (griglia su due righe: `prima`, `stato` sopra
+  `nav`, `dopo`, `data` sopra `cielo`, `pref`).
 - `.schermo` è la cornice di fiamme, un elemento solo decorativo fisso dietro la pagina; il suo fondo è `--carta`.
 - `.pagina` è fissa dentro la cornice e **scorre lei**, non il documento. `.pagina-interna` centra il contenuto
-  (`--largo-pagina`, 1100 px al più) con un margine sinistro arrotondato al pixel di gioco, non con `auto`. Il primo
+  (`--largo-pagina`, 1280 px al più) con un margine sinistro arrotondato al pixel di gioco, non con `auto`. Il primo
   `main`/`.pagina` riceve `id="contenuto"` per il collegamento «Vai al contenuto». Ogni pagina ha un solo punto di
   riferimento principale: `<main>` dentro la pagina (Mappa, Manuale, Quaderno) o `<div class="pagina" role="main">`
   (le altre: onda 1, D7). Col fuoco sul body PagGiù, PagSu, le frecce, lo spazio, Inizio e Fine scorrono `.pagina`
@@ -433,7 +440,8 @@ fiamme (anche `details.scheda` con `summary` in Narrativa).
 ```
 
 Piccoli rotoli in basso a destra, sopra la barra del telefono, nel carattere dei messaggi, con l'ankh che gira in
-coda. `.avviso.via` lo nasconde (la pagina lo toglie un momento dopo, come oggi). Ogni avviso è un rotolo: la cornice
+coda. Gli avvisi del gioco li fa `avvisi.js` su ogni pagina (tipi in `TIPI`, voci nelle Preferenze); dall'onda 3 anche
+«Traguardo sbloccato» e «Passo compiuto», dalle ultime righe che `azione=vivo` porta in `cronaca.novita`. `.avviso.via` lo nasconde (la pagina lo toglie un momento dopo, come oggi). Ogni avviso è un rotolo: la cornice
 è quella di `.rotolo` e `U6.cornici` lo misura da solo quando entra nella pagina.
 
 ### Barre di fiamma
@@ -443,6 +451,11 @@ coda. `.avviso.via` lo nasconde (la pagina lo toglie un momento dopo, come oggi)
      aria-label="Destard"><span style="width:40%"></span></div>
 <div class="barra-fiamma piccola">…</div> <span class="numero">640/1000</span>
 ```
+
+**Un conto «n/soglia» si scrive in un modo solo** (onda 3): `U6.contoBarra(n, soglia, etichetta, misura)` dà la barra con il
+conto accanto (`.riga-barra`), `U6.misuraConto(condizione, n, soglia)` il conto breve e quello per esteso («5/6», «5 su 6»;
+in ore per le condizioni a tempo). In un elenco, `--cifre: U6.cifre(brevi)` sull'elenco: le barre finiscono tutte allo
+stesso punto. Lo usano i «Quasi fatti» del Diario e dei Traguardi.
 
 (`.barra-avanzamento` è lo stesso componente.) I gradini della rampa 34-3a, chiari in alto; il contorno `--orlo`; la
 parte vuota `--vuoto-barra`. Il testo «n su soglia» va accanto, in `.numero`.
@@ -512,9 +525,15 @@ font del gioco, non un simbolo Unicode qualunque, e va in inchiostro. Tutto si f
 - **Riga di data** (`#riga-data`): la forma del gioco, `" 7-04-0161"` (con «Vento:» solo quando `vivo.json`
   porterà il campo `vento`, codifica di OBJLIST 0-7 e 255); la data per esteso nel suggerimento e per i lettori di
   schermo. Grigia (`.spento`) se il gioco non è acceso: è l'ultimo stato noto.
-- **Cielo** (`#cielo`): canvas 144×20 ingrandito a pixel interi; lo disegna `cielo.js`.
-- **Telefono**: `.barra-telefono` fissa in basso con Mappa, Diario, Personaggi (se c'è, altrimenti Traguardi),
-  Quaderno e «altro» (freccia magenta 388) che apre il rotolo `#altro` con i tre gruppi e le Preferenze. Le voci
+- **Cielo** (`#cielo`): canvas 144×20 ingrandito a pixel interi; lo disegna `cielo.js`. Sta sotto la riga di data, a destra.
+- **Famiglie e riga di stato** (onda 3): sopra ogni gruppo il suo nome (`data-nome`, `::before`); col puntatore o il fuoco su
+  una sezione la riga (`#riga-stato`) dice il suo nome, che cosa contiene (`'stato'` in `SEZIONI`) e un fatto vivo dove c'è
+  («25 sbloccati»), e i nomi delle famiglie intanto si nascondono. Una sezione nuova porta il suo `'stato'`.
+- **Telefono**: `.barra-telefono` fissa in basso con Mappa, Diario, Personaggi (se c'è, altrimenti Traguardi)
+  e «altro» (freccia magenta 388) che apre il rotolo `#altro` con i tre gruppi e le Preferenze (il Quaderno è lì: con
+  cinque voci i nomi non entravano). Ogni voce ha il nome sotto (onda 3): `nomiTelefono` di comune.js li mette a pixel
+  interi, su due righe sfalsate se in una non entrano (`nomi-sfalsati`), e se nemmeno così lascia quello della sezione
+  aperta (`nomi-stretti`). Le voci
   stanno in colonne di un numero intero di pixel di gioco (`--voci`, lo scrive `barra_telefono()`). Se la riga di
   data e il cielo non entrano insieme (scala 3×), `U6.adattaTestata` toglie il cielo e poi la data, come sul computer.
 - **Fascia nera**: logo e motto. Il motto sta a metà della fascia con un `padding-top` arrotondato al pixel dello
@@ -550,14 +569,14 @@ Che cosa fa oggi ogni pagina (il commento di `pannello_preferenze()` in comune.p
 
 | Pagina | 0 Nessuno | 1 Prudente | 2 Tutto |
 |---|---|---|---|
-| Traguardi | non si vedono i segreti non sbloccati né le carte con `spoiler` 1 o 2: sotto la griglia si dice quante sono e perché; niente barra della profondità sull'ingresso di un sotterraneo se la carta del fondo è nascosta (svelerebbe quanti livelli ha) | i segreti coperti (titolo in rune, «Si rivelerà quando lo sbloccherai»); le carte con `spoiler` 1 col solo titolo, la descrizione velata; quelle con `spoiler` 2 nascoste e contate | tutto, segreti compresi |
-| Diario (missioni) | delle missioni cominciate solo i passi compiuti; anche i passi da spuntare a mano restano coperti e contati fra i nascosti | come Nessuno, ma i passi che il diario non vede da solo si scoprono uno alla volta («mostralo per spuntarlo») | tutte le missioni, anche quelle non cominciate, con ogni passo |
+| Traguardi | non si vedono i segreti non sbloccati né le carte con `spoiler` 1 o 2: sotto la griglia si dice quante sono e perché; niente barra della profondità sull'ingresso di un sotterraneo se la carta del fondo è nascosta (svelerebbe quanti livelli ha) | i segreti coperti (titolo in rune, «Si rivelerà quando lo sbloccherete»); le carte con `spoiler` 1 col solo titolo, la descrizione velata; quelle con `spoiler` 2 nascoste e contate | tutto, segreti compresi |
+| Diario (missioni) | delle missioni cominciate solo i passi compiuti; anche i passi da spuntare a mano restano coperti e contati fra i nascosti | come Nessuno, ma i passi che il diario non vede da solo si scoprono uno alla volta («scopritelo per spuntarlo») | tutte le missioni, anche quelle non cominciate, con ogni passo |
 | Statistiche | il codex e il muro dei ritratti contano ciò che manca, senza nominarlo; nel libro mastro dei mercanti (solo ScummVM) il nome di chi ha una bottega porta al suo listino nel Manuale se il livello mostra quella bottega (F6.8: `U6.Botteghe.vista`, chi sta nel libro mastro si è incontrato) | come Nessuno | ciò che manca si nomina, segreti compresi; i ritratti ignoti si vedono, spenti dal retino; il libro mastro porta al listino anche la bottega con `spoiler` 2 |
 | Mappa | la mappa esplorata (F5.4) vela le zone mai attraversate, ed è sempre accesa; col velo acceso sotto il velo pieno non si disegnano luoghi, personaggi e oggetti, e la ricerca del prompt non trova ciò che vi sta sotto, su nessun livello. Gli strati della cronaca (calore, via percorsa) mostrano solo ciò che si è vissuto | il velo c'è in «Mostra» ma di serie è spento: si accende a scelta, e il browser ricorda la scelta (`accesi.esplorata`); acceso, fa come con Nessuno (decisione del 30 settembre, che sostituisce il contratto F5.4) | come Prudente |
-| Personaggi | chi non si è incontrato è una sagoma (lo sprite spento in 08/16) col nome «???» e il luogo in chiaro, e non si apre; nella scheda delle missioni solo i passi compiuti; il filtro «Solo chi ha qualcosa da dirti» non c'è | come Nessuno, più il filtro «qualcosa da dirti» (segna chi conta per una missione cominciata, senza dire perché) | ogni figurina si vede e si apre, chi non si è incontrato sotto il retino della carta (come il muro degli Annali); ogni passo delle missioni |
+| Personaggi | chi non si è incontrato è una sagoma (lo sprite in cinque grigi della tavolozza) col nome «???» e il luogo in chiaro, e non si apre; nella scheda delle missioni solo i passi compiuti; il filtro «Solo chi ha qualcosa da dirvi» non c'è | come Nessuno, più il filtro «qualcosa da dirvi» (segna chi conta per una missione cominciata, senza dire perché) | ogni figurina si vede e si apre, chi non si è incontrato sotto il retino della carta (come il muro degli Annali); ogni passo delle missioni |
 | Archivio | schermate e salvataggi sono ciò che si è vissuto: il livello non li cambia | | |
 | Virtù (onda 2, `virtu.php`) | dei cerchi e delle schede delle virtù solo ciò che è accaduto (missioni cominciate coi passi compiuti, rune, santuari, traguardi sbloccati, ombre in cui si è caduti, karma); il resto si conta («Ancora da scoprire: …»); il mantra dopo il santuario, la statua e la sillaba gargoyle dopo averla ascoltata; il cerchio dei gargoyle non c'è finché la partita non arriva fra loro (`svela` di `virtu.json`). L'epilogo si apre solo a finale visto: prima i testi non partono nemmeno dal server (`inc/api_epilogo.php`); a finale visto solo i fili presi in mano | come Nessuno, più i titoli dei traguardi non segreti con `spoiler` 0 o 1 ancora da sbloccare, e il cerchio dei gargoyle coperto («Un altro cerchio») | ogni missione, passo, traguardo, mantra, ombra e il cerchio dei gargoyle; l'epilogo anche prima del finale, come anteprima chiesta col pulsante (`anteprima=1`, che il server accetta solo con «Tutto»), con «Le strade non prese» |
-| Manuale, libro «Botteghe» (F6.6, D38 a, D39 a) | per intero solo le botteghe di chi si è incontrato; delle altre l'insegna, il mestiere generico e la città, «???» al posto del nome, niente ore né listino («il listino si vede quando lo conosci»); quelle con `spoiler` 1 di chi non si è incontrato e quella con 2 (Wanda) non ci sono. Delle voci solo quelle senza `spoiler`, le altre contate («si scoprono più avanti»); in «Che cosa non c'è» e nella descrizione dell'insegna niente nomi di chi non si è incontrato, e sopra il loro livello il testo breve; delle prove solo quelle che il livello lascia vedere e che non nominano chi non si vede; niente giri di denaro né difetti dell'originale | ogni bottega tranne quella con `spoiler` 2; le voci con `spoiler` 1 col solo nome, senza prezzo, quelle con 2 nascoste e contate; «Che cosa non c'è» senza i nomi delle botteghe che non si vedono intere, e in breve sopra il suo livello; niente giri di denaro né difetti dell'originale | ogni bottega e ogni voce coi prezzi, i giri di denaro (D39 a) e i difetti dell'originale |
+| Manuale, libro «Botteghe» (F6.6, D38 a, D39 a) | per intero solo le botteghe di chi si è incontrato; delle altre l'insegna, il mestiere generico e la città, «???» al posto del nome, niente ore né listino («il listino si vede quando lo conoscete»); quelle con `spoiler` 1 di chi non si è incontrato e quella con 2 (Wanda) non ci sono. Delle voci solo quelle senza `spoiler`, le altre contate («si scoprono più avanti»); in «Che cosa non c'è» e nella descrizione dell'insegna niente nomi di chi non si è incontrato, e sopra il loro livello il testo breve; delle prove solo quelle che il livello lascia vedere e che non nominano chi non si vede; niente giri di denaro né difetti dell'originale | ogni bottega tranne quella con `spoiler` 2; le voci con `spoiler` 1 col solo nome, senza prezzo, quelle con 2 nascoste e contate; «Che cosa non c'è» senza i nomi delle botteghe che non si vedono intere, e in breve sopra il suo livello; niente giri di denaro né difetti dell'originale | ogni bottega e ogni voce coi prezzi, i giri di denaro (D39 a) e i difetti dell'originale |
 | Mappa, strato «Botteghe» (F6.6) | un segno per ogni bottega che il Manuale mostra, anche di chi non si è incontrato: l'insegna, aperta o chiusa (sotto il retino), nel posto del banco all'ora della carta; nel popup di chi non si è incontrato «???» al posto del nome e niente listino. Le botteghe che il Manuale non mostra non hanno segno; col velo della mappa esplorata acceso, sotto il velo niente segni, come per i luoghi | le prime voci del listino nel popup: quelle con `spoiler` 1 col solo nome («—» al posto del prezzo), le altre contate («E altre N voci») | ogni bottega, ogni voce |
 | Biblioteca (onda 2: testi letti, taccuino dei mantra, canzoniere) | solo i testi letti, i mantra, le sillabe, le parole gargoyle e le canzoni sentiti nelle conversazioni registrate o letti; i mantra delle otto virtù per nome, «???» quelli non ancora noti (noto anche chi lo ha pronunciato a un santuario); il resto contato in tutto; il Mantra della Singolarità solo a passo `sacra_missione/mantra` compiuto | come Nessuno, ma i testi non letti contati per tipo | anche ciò che non si è letto o sentito, spento e segnato «non ancora…»: i testi interi, i mantra con chi li insegna, le canzoni col titolo e chi le canta (le parole vengono dalla partita, non ci sono) |
 
@@ -589,7 +608,27 @@ var livello = U6.spoiler();
 - Una scelta nelle Preferenze vale subito (evento), anche se il server non la salva: il pannello lo dice, e alla
   pagina dopo torna quello del server.
 - Nella pagina, una riga dice il livello in uso e che cosa nasconde, con un pulsante `.come-link` con
-  `data-apri-preferenze` («Cambialo nelle Preferenze»), come nel Diario e nei Traguardi.
+  `data-apri-preferenze` («Si cambia nelle Preferenze»), come nel Diario e nei Traguardi.
+
+### Tendine e «Vai a…» (onda 3)
+
+`.menu-tendina` è una lista di comandi sopra la pagina (`role="menu"`, voci `role="menuitem"`, `.stacco` per un filo sopra,
+`.sotto` per una voce rientrata): la usano le azioni di una riga del Diario (un solo menu per tutte le righe, `apriMenu` di
+diario.js: tre punti a pixel in alto a destra invece di una riga di collegamenti) e **«Vai a…»**, che `comune.js` mette da
+sé in basso a destra nelle pagine oltre le tre schermate, con «Torna su» e i titoli della pagina (`TITOLI_INDICE`). Frecce,
+Invio, Esc; il fuoco torna a chi l'ha aperta. Il **piede** (`#piede-sito`) e le Preferenze dicono la versione del progetto
+(`dati/versione.json`, che scrive `pubblica.sh`; se manca, niente numero).
+
+### La voce e i nomi (onda 3)
+
+Il sito dà del **voi** a chi gioca, come il gioco, i suoi personaggi e il manuale: «Chi avete conosciuto», «Si cambia nelle
+Preferenze», «Riprovate fra poco». Il «tu» resta solo nelle citazioni (le battute, le canzoni) e in ciò che scrive il
+giocatore. I nomi dei comandi restano secchi («Mostra», «Scarica», «Chiudi»). Niente gergo di lavorazione a schermo: fasi
+(F5.2), prove (P8), flag, uova, percorsi dei sorgenti. Un nome solo per ogni cosa: **Annali** (non Statistiche), **record** (non
+primati), **Cadute** (non morti), **Arrivi** le righe della cronaca e *Luoghi visitati* i luoghi distinti, **Un'altra strada** un
+passo escluso; i nomi brevi degli incantesimi sono quelli del libro del gioco (`motore/spellbook` di `scummvm_extra.po`).
+Una data di gioco nei testi è `U6.dataGioco` («6 luglio 161, ore 19:05»); accanto a un'ora reale tutte e due hanno
+l'etichetta («in Britannia», «reale»).
 
 ### Stampa
 
@@ -903,7 +942,7 @@ vanno su più righe, il motto della fascia che non entra.
 
 ## 7. Che cosa NON fare
 
-- Niente colori inventati, `rgba`, `opacity` per i colori, `box-shadow` sfocate, `border-radius`, `linear-gradient`
+- Niente colori inventati, `rgba`, `opacity` o `filter` per i colori, `box-shadow` sfocate, `border-radius`, `linear-gradient`
   morbidi, `text-shadow` sfocate.
 - Niente corpi dei font del gioco diversi da `--corpo`, `--corpo-2`, `--corpo-3` (niente 13, 14, 15, 18, 20 px, né
   `<small>`); niente `line-height: 1` sui font del gioco (usate `--interlinea`); niente grassetto o corsivo sui font

@@ -2295,10 +2295,10 @@ msgid "Map of Britannia"
 msgstr "Carta di Britannia"
 
 #. idem, i gradi del mirino sotto la carta, come il sestante ma senza la virgola, perché stiano nei 20
-#. caratteri anche con due cifre («Lat. 44 N long. 37 O»); in inglese "{" è il segno dei gradi di U6.CH
+#. caratteri anche con due cifre («44 nord, 37 ovest»); in inglese "{" è il segno dei gradi di U6.CH
 msgctxt "motore"
 msgid "%d{%s %d{%s"
-msgstr "Lat. %d %s long. %d %s"
+msgstr "%d %s, %d %s"
 
 #. F6.7, comodità «canto_bardo» (misc/bard_song.cpp; TELEMETRIA.md §10.5): al bivacco, finiti i pasti,
 #. dopo la riga di chi monta di guardia, il bardo (Iolo, se no Gwenno o Leodon) canta la strofa del
@@ -2502,7 +2502,7 @@ msgstr "Barra del karma:"
 #. mirino sta su una pietra lunare segnata; %s è la virtù con la preposizione (msgctxt "motore/moonstone",
 #. «Pietra dell'Onestà»). Dove non sta nella larghezza della carta si scrive la virtù sola (sotto)
 msgctxt "motore"
-msgid "Moonstone %s"
+msgid "Moonstone of %s"
 msgstr "Pietra %s"
 
 #. onda 2, Carta di Britannia: la virtù della pietra lunare sola, quando «Pietra della Spiritualità» non
@@ -2561,3 +2561,140 @@ msgstr "%s mangia %s dallo zaino di %s.\n"
 msgctxt "motore"
 msgid "Thy karma: %s.\n"
 msgstr "Il vostro karma: %s.\n"
+
+#. onda 3, «Riprendi il viaggio» (nuvie.cpp, NuvieEngine::chooseJourney): la domanda che nomina il salvataggio da
+#. cui si riparte (il nome dato al salvataggio, il giorno «22/12/2026» e l'ora «22:39»), in una finestra di ScummVM
+msgctxt "gui"
+msgid "Journey onward from \"%s\",\nsaved on %s at %s?"
+msgstr "Riprendete il viaggio da «%s»,\nsalvato il %s alle %s?"
+
+#. onda 3, «Riprendi il viaggio»: sotto la domanda, che cosa fanno i due pulsanti accanto a «Riprendi» (i
+#. pulsanti di ScummVM sono stretti: nomi corti, spiegati qui)
+msgctxt "gui"
+msgid "Choose: another save. Original: the Original Save."
+msgstr "Scegli: un altro salvataggio. Originale: il Salvataggio Originale."
+
+#. onda 3, «Riprendi il viaggio»: il pulsante che riprende da quel salvataggio (Invio); al più 10 caratteri
+msgctxt "gui/journey"
+msgid "Resume"
+msgstr "Riprendi"
+
+#. onda 3, «Riprendi il viaggio»: il pulsante che apre la finestra «Carica gioco» di ScummVM; al più 10 caratteri
+msgctxt "gui/journey"
+msgid "Choose..."
+msgstr "Scegli..."
+
+#. onda 3, «Riprendi il viaggio»: il pulsante che carica il «Salvataggio Originale», il salvataggio del gioco
+#. DOS; al più 10 caratteri
+msgctxt "gui/journey"
+msgid "Original"
+msgstr "Originale"
+
+#. onda 3 (core/magic.cpp): «Lancia» senza un libro in mano, quando l'Avatar ne ha uno nello zaino (anche «Usa»
+#. sul libro porta qui); non nella modalità purista
+msgctxt "motore"
+msgid "\nNo spellbook is readied: drag it from the pack to a hand.\n\n"
+msgstr "\nNon avete in mano un libro di magia: trascinatelo dallo zaino a una mano.\n\n"
+
+#. onda 3 (core/events.cpp, Events::drop_word_after_talk): la conversazione si è chiusa da sola e il giocatore
+#. scrive ancora una parola, che non diventa una fila di comandi
+msgctxt "motore"
+msgid "\nThe conversation is over.\n\n"
+msgstr "\nLa conversazione è finita.\n\n"
+
+#. onda 3 (core/converse.cpp, Converse::tell_companions_gold): alla fine di una conversazione che ha contato l'oro
+#. dell'Avatar, se è poco e un compagno ne ha di più; %s il nome del compagno
+msgctxt "motore"
+msgid "\n%s carries more gold than you: %u coins.\n"
+msgstr "\n%s ha più oro di voi: %u monete.\n"
+
+#. onda 3: i punti cardinali accanto ai gradi (carta di Britannia, sestante, Localizzazione): per esteso, perché la
+#. O di Ovest accanto a un numero sembrava uno zero («long. 1 O»). Il vento usa ancora le lettere (motore/compass)
+msgctxt "motore/degrees"
+msgid "N"
+msgstr "nord"
+
+msgctxt "motore/degrees"
+msgid "S"
+msgstr "sud"
+
+msgctxt "motore/degrees"
+msgid "E"
+msgstr "est"
+
+msgctxt "motore/degrees"
+msgid "W"
+msgstr "ovest"
+
+#. onda 3 (u6/init.lua, look_obj): il segno dei decimali nei pesi («Pesa 16,4 pietre»)
+msgctxt "motore/decimal"
+msgid "."
+msgstr ","
+
+#. onda 3, le comodità nuove (misc/comforts.cpp, COMODITA.md): etichette, al più 28 caratteri
+msgctxt "gui"
+msgid "Mark the Avatar in combat:"
+msgstr "Segno sull'eroe in lotta:"
+
+msgctxt "gui"
+msgid "16:9 wide screen:"
+msgstr "Schermo largo 16:9:"
+
+#. onda 3, finestra Comodità (menus/comforts_dialog.cpp): la spiegazione della riga scelta, sotto le righe; al più
+#. tre righe di 34 caratteri
+msgctxt "gui"
+msgid "At camp the party never eats garlic or the dragon egg, nor drinks wine."
+msgstr "Al bivacco la compagnia non mangia aglio né uova di drago, e non beve vino."
+
+msgctxt "gui"
+msgid "A door opens with the key of any companion, not only of who tries it."
+msgstr "Una porta si apre con la chiave di un compagno qualsiasi, non solo di chi prova."
+
+msgctxt "gui"
+msgid "A spell that cannot be cast says which reagents are missing."
+msgstr "Un incantesimo che non riesce dice quali reagenti mancano."
+
+msgctxt "gui"
+msgid "The caster also uses the reagents of the companions beside him."
+msgstr "Chi lancia usa anche i reagenti dei compagni che ha accanto."
+
+msgctxt "gui"
+msgid "In conversations a click takes the whole word, with its accents."
+msgstr "Nei dialoghi il clic prende la parola intera, con gli accenti."
+
+msgctxt "gui"
+msgid "Clocks and sundials also tell the date and where the moongates lead."
+msgstr "Orologi e meridiane dicono anche la data e dove portano i portali lunari."
+
+msgctxt "gui"
+msgid "Moongates work in combat mode too: in the original they do not."
+msgstr "I portali lunari funzionano anche in combattimento: nell'originale no."
+
+msgctxt "gui"
+msgid "J reads your journal in the message scroll: the last deeds and the open quests."
+msgstr "J legge il vostro diario nella pergamena: le ultime imprese e le missioni aperte."
+
+msgctxt "gui"
+msgid "W opens the map of Britannia; the crystal ball uses it to choose the place."
+msgstr "W apre la carta di Britannia; con la sfera di cristallo vi si sceglie il luogo."
+
+msgctxt "gui"
+msgid "At camp Iolo, or another bard, sings a verse about your last deeds."
+msgstr "Al bivacco Iolo, o un altro bardo, canta una strofa sulle vostre imprese."
+
+msgctxt "gui"
+msgid "A bar beside the map shows your karma, and a line tells when it changes."
+msgstr "Una barra accanto alla mappa mostra il karma, e una riga dice quando cambia."
+
+msgctxt "gui"
+msgid "In combat mode a golden arrow shows whom you command among the companions."
+msgstr "In combattimento una freccia d'oro indica chi comandate fra i compagni."
+
+msgctxt "gui"
+msgid "A wider map, 20 by 17 squares, and a longer scroll. From the next start of the game."
+msgstr "Mappa più ampia, 20 per 17 caselle, e pergamena più lunga. Dal prossimo avvio."
+
+#. onda 3, finestra Comodità: dopo «Salva», se è cambiato lo schermo largo (nella pergamena)
+msgctxt "motore"
+msgid "\nThe screen will change at the next start of the game.\n\n"
+msgstr "\nLo schermo cambierà al prossimo avvio del gioco.\n\n"

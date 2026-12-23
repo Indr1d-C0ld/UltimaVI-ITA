@@ -11,7 +11,12 @@
    - Prudente: come Nessuno, più i titoli dei traguardi non segreti con spoiler 0 o 1 non ancora sbloccati; il cerchio
      dei gargoyle c'è, coperto, con il solo invito;
    - Tutto: ogni missione, passo, traguardo, mantra e ombra, e il cerchio dei gargoyle intero.
-   Un passo «escluso» (una strada diversa, catalogo escluso_se) conta come compiuto, come nel Diario.
+   Un passo «escluso» (una strada diversa, catalogo escluso_se) non conta: né fra i compiuti né fra quelli da fare
+   (onda 3; codice-onda2.md 2). Si vede solo in una missione cominciata davvero (un passo compiuto non escluso) e non con
+   «Nessuno»: barrato, col ricordo di ciò che è successo (escluso_testo), come nel Diario.
+   I cerchi sono pixel art (onda 3, S1): una tela a pixel di gioco ingrandita di un fattore intero, i colori della
+   tavolozza, la parte compiuta col retino ordinato del gioco (un quarto, metà, tre quarti, pieno) invece delle
+   trasparenze; i nomi sono testo vero sopra la tela, nei caratteri del gioco, a pixel interi.
    L'epilogo: api.php lo manda a finale visto; prima, solo con «Tutto» e dopo il pulsante «anteprima» (che lo chiede
    con anteprima=1). Lo disegna U6.Epilogo (assets/epilogo.js). */
 (function () {
@@ -30,12 +35,11 @@
     199: 'Santuario dell\'Umiltà', 200: 'Altare della Singolarità' };
   // la geometria dei cerchi (viewBox 340×340): i tre principi, l'anello di fuori, e dove scrivere i nomi
   var G = { c: [170, 172], r: 80, fuori: 162, centri: [[170, 128], [128, 200], [212, 200]],
-    // i nomi dei principi nell'anello, sulla retta dal centro al loro cerchio
-    nomiPrincipi: [[170, 26], [50, 254], [290, 254]],
-    // le parti per insieme di principi (indici dei tre cerchi, in ordine): dove va il nome della virtù (vicino al
-    // baricentro della parte, misurato sulla griglia del viewBox)
-    parti: { '0': [170, 90], '1': [97, 218], '2': [243, 218], '0,1': [121, 146], '0,2': [219, 146], '1,2': [170, 236], '0,1,2': [170, 184], '': [170, 318] } };
-  var NS = 'http://www.w3.org/2000/svg';
+    // i nomi dei principi nell'anello (la linea di base): in alto e nei due angoli bassi, fuori dai cerchi
+    nomiPrincipi: [[170, 26], [52, 270], [288, 270]],
+    // le parti per insieme di principi (indici dei tre cerchi, in ordine): dove va il nome della virtù (la linea di base,
+    // nella parte; onda 3: scelti perché i nomi a 8 pixel non si tocchino né a 150 né a 280 pixel di lato)
+    parti: { '0': [170, 92], '1': [88, 232], '2': [252, 232], '0,1': [108, 146], '0,2': [232, 146], '1,2': [170, 256], '0,1,2': [170, 196], '': [170, 318] } };
 
   function api(azione, p) {
     return U6.api(azione, null, p).then(function (d) { if (!d || d.errore) throw d || { errore: 'risposta vuota' }; return d; });
@@ -56,6 +60,10 @@
     return false;
   }
   function missione(id) { return (stato.catalogo.quest || []).filter(function (q) { return q.id === id; })[0]; }
+  // cominciata davvero: almeno un passo compiuto che non sia escluso (un'uccisione non apre una missione mai vista)
+  function cominciata(q) { return !!q && q.passi.some(function (p) { return statoPasso(q.id + '/' + p.id) === 'fatto'; }); }
+  // un passo escluso si mostra (barrato, col ricordo) solo in una missione cominciata e non con «Nessuno»
+  function esclusoVisibile(q, liv) { return liv >= 1 && (liv >= 2 || cominciata(q)); }
   function haTraguardo(id) { return (stato.r.cammino.traguardi || []).indexOf(id) >= 0; }
 
   /* Ciò che una virtù (o un principio, o il centro) ha e che le manca, già filtrato dallo spoiler: le missioni con i loro
@@ -66,14 +74,18 @@
     var missioni = (v.missioni || []).map(function (id) {
       var q = missione(id);
       if (!q) return null;
-      var passi = q.passi.map(function (p) { var k = q.id + '/' + p.id; visti[k] = true; return { k: k, testo: p.testo, stato: statoPasso(k) }; });
-      var n = passi.filter(function (p) { return p.stato !== 'manca'; }).length;
+      var passi = q.passi.map(function (p) { var k = q.id + '/' + p.id; visti[k] = true;
+        return { k: k, testo: p.testo, fare: p.da_fare || p.testo, ricordo: p.escluso_testo || '', stato: statoPasso(k) }; });
+      // il conto: i passi compiuti su quelli che si possono ancora compiere (un passo escluso non e' ne' fatto ne' da fare)
+      var n = passi.filter(function (p) { return p.stato === 'fatto'; }).length;
+      var esclusi = passi.filter(function (p) { return p.stato === 'escluso'; }).length;
       fatti += n;
-      totale += passi.length;
-      var cominciata = n > 0;
-      if (!cominciata && !tutto) { coperti.missioni++; return null; }
-      var mostrati = passi.filter(function (p) { return tutto || p.stato !== 'manca'; });
-      return { titolo: q.titolo, n: n, di: passi.length, passi: mostrati, coperti: passi.length - mostrati.length };
+      totale += passi.length - esclusi;
+      if (!cominciata(q) && !tutto) { coperti.missioni++; return null; }
+      var vediEsclusi = esclusoVisibile(q, liv);
+      var mostrati = passi.filter(function (p) { return p.stato === 'fatto' || (p.stato === 'escluso' ? vediEsclusi : tutto); });
+      var nascosti = passi.filter(function (p) { return p.stato === 'manca' && !tutto; }).length;
+      return { titolo: q.titolo, n: n, di: passi.length - esclusi, esclusi: vediEsclusi ? esclusi : 0, passi: mostrati, coperti: nascosti };
     }).filter(Boolean);
     var sciolti = [];
     (v.passi || []).forEach(function (k) {
@@ -83,9 +95,13 @@
       var p = q && q.passi.filter(function (x) { return x.id === pid; })[0];
       if (!p) return;
       var s = statoPasso(k);
+      if (s === 'escluso') {
+        if (esclusoVisibile(q, liv)) sciolti.push({ k: k, testo: p.testo, ricordo: p.escluso_testo || '', stato: s });
+        return;
+      }
       totale++;
-      if (s !== 'manca') fatti++;
-      if (s !== 'manca' || tutto) sciolti.push({ k: k, testo: p.testo, stato: s }); else coperti.passi++;
+      if (s === 'fatto') fatti++;
+      if (s === 'fatto' || tutto) sciolti.push({ k: k, testo: p.testo, fare: p.da_fare || p.testo, stato: s }); else coperti.passi++;
     });
     var traguardi = [];
     (v.traguardi || []).forEach(function (id) {
@@ -129,70 +145,146 @@
       parte: totale ? fatti / totale : 0 };
   }
 
-  // --- il disegno dei cerchi ---
-  function nodo(nome, attr, figli) {
-    var n = document.createElementNS(NS, nome);
-    Object.keys(attr || {}).forEach(function (k) { n.setAttribute(k, attr[k]); });
-    (figli || []).forEach(function (f) { if (f) n.appendChild(f); });
-    return n;
+  // --- il disegno dei cerchi, a pixel di gioco (onda 3, S1) ---
+  /* Un cerchio delle virtù è una tela di n×n pixel di gioco (n secondo la larghezza: 150-280), ingrandita del pixel di
+     gioco (--px) con image-rendering: pixelated. Ogni pixel dentro l'anello prende il colore della parte in cui cade
+     (l'insieme dei principi che lo contengono) secondo il retino ordinato 4×4 (Bayer): un quarto, metà o tre quarti dei
+     pixel per una virtù cominciata, tutti per una compiuta, nessuno per una mai toccata; gli altri hanno il fondo
+     (--carta-2). I bordi dei cerchi sono un pixel di --orlo. Solo colori della tavolozza (virtu.json e i ruoli di
+     base.css), niente trasparenze. I nomi delle virtù sono pulsanti sopra la tela, nel carattere del gioco a 8 pixel,
+     messi a pixel interi dopo averne misurato la larghezza (centrati dal browser cadrebbero a mezzo pixel). */
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  var ruote = [];
+  function quarti(parte) { return parte <= 0 ? 0 : parte >= 1 ? 4 : Math.max(1, Math.min(3, Math.round(parte * 4))); }
+  function rgb(c) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(c || '').trim());
+    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [0, 0, 0];
   }
-  /* Un cerchio delle virtù: la parte di ogni virtù è un rettangolo colorato ritagliato dai cerchi dei suoi principi
-     (clipPath annidati) e mascherato dagli altri (mask); l'anello di fuori è la virtù senza principi. */
-  function cerchio(ce, idCerchio, coperto) {
-    var principi = ce.principi.map(function (p) { return p.id; }), etichette = [];
-    var svg = nodo('svg', { viewBox: '0 0 340 340', class: 'ruota-virtu', role: 'group', 'aria-label': ce.nome });
-    var defs = nodo('defs');
-    svg.appendChild(defs);
-    G.centri.forEach(function (c, i) {
-      defs.appendChild(nodo('clipPath', { id: idCerchio + '-c' + i }, [nodo('circle', { cx: c[0], cy: c[1], r: G.r })]));
-    });
-    defs.appendChild(nodo('clipPath', { id: idCerchio + '-fuori' }, [nodo('circle', { cx: G.c[0], cy: G.c[1], r: G.fuori })]));
-    // il fondo dell'anello
-    svg.appendChild(nodo('circle', { cx: G.c[0], cy: G.c[1], r: G.fuori, class: 'anello-ruota' }));
-    ce.virtu.forEach(function (v, vi) {
-      var dentro = v.principi.map(function (p) { return principi.indexOf(p); }).sort();
-      var fuori = [0, 1, 2].filter(function (i) { return dentro.indexOf(i) < 0; });
-      var b = coperto ? { parte: 0, fatti: 0, totale: 0 } : bilancio(v);
-      var mid = idCerchio + '-m' + vi;
-      defs.appendChild(nodo('mask', { id: mid }, [nodo('rect', { x: 0, y: 0, width: 340, height: 340, fill: 'white' })].concat(fuori.map(function (i) {
-        return nodo('circle', { cx: G.centri[i][0], cy: G.centri[i][1], r: G.r, fill: 'black' });
-      }))));
-      var forma = nodo('rect', { x: 0, y: 0, width: 340, height: 340, mask: 'url(#' + mid + ')', fill: v.colore,
-        'fill-opacity': (coperto ? 0.08 : 0.12 + 0.88 * b.parte).toFixed(3), class: 'parte-virtu' });
-      var g = forma;
-      (dentro.length ? dentro : ['fuori']).forEach(function (i) {
-        g = nodo('g', { 'clip-path': 'url(#' + idCerchio + (i === 'fuori' ? '-fuori' : '-c' + i) + ')' }, [g]);
-      });
-      var pos = G.parti[dentro.join(',')];
-      var etichetta = coperto ? null : nodo('g', { class: 'nome-virtu' + (b.parte >= 1 ? ' compiuta' : ''), tabindex: '0', role: 'link',
-        'data-virtu': v.id, 'aria-label': v.nome + ': ' + Math.round(b.parte * 100) + ' per cento' }, [
-        nodo('text', { x: pos[0], y: pos[1], 'text-anchor': 'middle' }),
-        nodo('text', { x: pos[0], y: pos[1] + 11, 'text-anchor': 'middle', class: 'conto-virtu' })]);
-      if (etichetta) {
-        etichetta.childNodes[0].textContent = v.nome;
-        etichetta.childNodes[1].textContent = b.totale ? b.fatti + '/' + b.totale : '';
+  function ruolo(nome) { return rgb(getComputedStyle(document.documentElement).getPropertyValue(nome)); }
+
+  // la tela: n pixel di gioco di lato
+  function pittura(tela, ce, coperto, n, parti) {
+    var s = n / 340, ctx = tela.getContext('2d');
+    tela.width = n; tela.height = n;
+    var img = ctx.createImageData(n, n), d = img.data, fondo = ruolo('--carta-2'), orlo = ruolo('--orlo');
+    var cx = G.c[0] * s, cy = G.c[1] * s, R = G.fuori * s, r = G.r * s;
+    var centri = G.centri.map(function (c) { return [c[0] * s, c[1] * s]; });
+    var dentro = function (x, y, X, Y, raggio) { var dx = x + 0.5 - X, dy = y + 0.5 - Y; return dx * dx + dy * dy <= raggio * raggio; };
+    var nell = function (x, y, i) { return i < 0 ? dentro(x, y, cx, cy, R) : dentro(x, y, centri[i][0], centri[i][1], r); };
+    // sul bordo di un cerchio: dentro, con un vicino fuori
+    var bordo = function (x, y, i) { return nell(x, y, i) && (!nell(x - 1, y, i) || !nell(x + 1, y, i) || !nell(x, y - 1, i) || !nell(x, y + 1, i)); };
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (!nell(x, y, -1)) continue;                         // fuori: trasparente, la pagina sotto
+        var c = fondo;
+        if (bordo(x, y, -1) || bordo(x, y, 0) || bordo(x, y, 1) || bordo(x, y, 2)) c = orlo;
+        else if (!coperto) {
+          var k = [0, 1, 2].filter(function (i) { return nell(x, y, i); }).join(','), p = parti[k];
+          if (p && BAYER[(y % 4) * 4 + (x % 4)] < p.livello * 4) c = p.colore;
+        }
+        var o = (y * n + x) * 4;
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
       }
-      // i colori prima, i nomi alla fine (sopra i bordi): un rettangolo mascherato prende i clic anche dove non si vede
-      svg.appendChild(nodo('g', { class: 'virtu-' + v.id, 'data-virtu': v.id }, [g]));
-      if (etichetta) etichette.push(etichetta);
-    });
-    // i bordi dei tre cerchi e i nomi dei principi
-    G.centri.forEach(function (c, i) {
-      svg.appendChild(nodo('circle', { cx: c[0], cy: c[1], r: G.r, class: 'bordo-principio' }));
-      var t = nodo('text', { x: G.nomiPrincipi[i][0], y: G.nomiPrincipi[i][1], 'text-anchor': 'middle', class: 'nome-principio' });
-      t.textContent = ce.principi[i].nome;
-      svg.appendChild(t);
-    });
-    etichette.forEach(function (e) { svg.appendChild(e); });
-    return svg;
+    }
+    ctx.putImageData(img, 0, 0);
   }
+
+  // un'etichetta a pixel interi: centrata su x (pixel di gioco), dentro la tela
+  function piazza(e, x, y, n, px) {
+    var w = Math.ceil(e.getBoundingClientRect().width / px - 1e-3);
+    e.style.left = Math.max(0, Math.min(n - w, Math.round(x - w / 2))) * px + 'px';
+    e.style.top = Math.max(0, y) * px + 'px';
+  }
+
+  function disegnaRuota(ru) {
+    var px = U6.pixel(), largo = ru.figura.clientWidth;
+    var n = Math.max(150, Math.min(280, Math.floor(largo / px)));
+    ru.n = n;
+    var s = n / 340, box = ru.box, ce = ru.ce;
+    box.style.setProperty('--lato', n);
+    var parti = {}, principi = ce.principi.map(function (p) { return p.id; });
+    box.querySelectorAll('.nome-virtu, .nome-principio').forEach(function (e) { e.remove(); });
+    ce.virtu.forEach(function (v) {
+      var dentro = v.principi.map(function (p) { return principi.indexOf(p); }).sort().join(',');
+      var b = ru.coperto ? null : bilancio(v);
+      if (b) parti[dentro] = { colore: rgb(v.colore), livello: quarti(b.parte) };
+      if (!b) return;
+      var pos = G.parti[dentro];
+      var e = document.createElement('button');
+      e.type = 'button';
+      e.className = 'come-link nome-virtu' + (b.parte >= 1 ? ' compiuta' : '');
+      e.setAttribute('data-virtu', v.id);
+      e.setAttribute('aria-label', v.nome + ': ' + (b.totale ? b.fatti + ' su ' + b.totale : 'niente ancora'));
+      // il conto sotto il nome solo dove c'e' posto (da 220 pixel di lato); sul telefono e' nelle schede qui sotto
+      e.innerHTML = '<span class="riga-nome">' + esc(v.nome) + '</span>' + (b.totale && n >= 220 ? '<span class="riga-conto">' + b.fatti + '/' + b.totale + '</span>' : '');
+      box.appendChild(e);
+      // righe di 10 pixel di gioco: il nome finisce sulla linea di base della parte
+      piazza(e, pos[0] * s, Math.round(pos[1] * s) - 9, n, px);
+      // la riga piu' corta, centrata sotto la piu' lunga a pixel interi
+      var righe = e.querySelectorAll('span'), W = e.getBoundingClientRect().width;
+      righe.forEach(function (r) {
+        var w = r.getBoundingClientRect().width;
+        r.style.marginLeft = Math.round((W - w) / 2 / px) * px + 'px';
+      });
+    });
+    // i nomi dei principi nell'anello, solo a cerchio svelato
+    if (!ru.coperto) {
+      ce.principi.forEach(function (p, i) {
+        var t = document.createElement('span');
+        t.className = 'nome-principio';
+        t.setAttribute('aria-hidden', 'true');
+        t.textContent = p.nome;
+        box.appendChild(t);
+        piazza(t, G.nomiPrincipi[i][0] * s, Math.round(G.nomiPrincipi[i][1] * s) - 8, n, px);
+      });
+    }
+    pittura(ru.tela, ce, ru.coperto, n, parti);
+  }
+
+  function cerchio(ce, idCerchio, coperto, figura) {
+    var box = document.createElement('div');
+    box.className = 'ruota-virtu';
+    box.id = idCerchio;
+    box.setAttribute('role', 'group');
+    // coperto (Prudente, prima dei gargoyle): niente nomi, ne' sulla tela ne' per i lettori di schermo
+    box.setAttribute('aria-label', coperto ? 'Un altro cerchio' : ce.nome);
+    var tela = document.createElement('canvas');
+    tela.className = 'tela-ruota';
+    tela.setAttribute('aria-hidden', 'true');
+    box.appendChild(tela);
+    ruote.push({ ce: ce, coperto: coperto, figura: figura, box: box, tela: tela, n: 0 });
+    return box;
+  }
+  function ridisegnaRuote(soloSeCambia) {
+    var px = U6.pixel();
+    ruote = ruote.filter(function (ru) { return ru.box.isConnected; });
+    ruote.forEach(function (ru) {
+      var n = Math.max(150, Math.min(280, Math.floor(ru.figura.clientWidth / px)));
+      if (!soloSeCambia || n !== ru.n) disegnaRuota(ru);
+    });
+  }
+  if (window.ResizeObserver) {
+    var attesaRuote = 0;
+    new ResizeObserver(function () {
+      cancelAnimationFrame(attesaRuote);
+      attesaRuote = requestAnimationFrame(function () { ridisegnaRuote(true); });
+    }).observe(el('cammino'));
+  }
+  // tema (i colori dei ruoli) e scala dei pixel
+  document.addEventListener('u6:preferenze', function () { ridisegnaRuote(false); });
 
   // --- le schede ---
   function voceStato(s) { return s === 'fatto' ? 'compiuto' : s === 'escluso' ? 'un\'altra strada' : 'da fare'; }
+  // un passo da fare all'imperativo (da_fare del catalogo), uno fatto al passato; un passo escluso (onda 3): barrato, poi «Un'altra strada:» e il ricordo di cio' che e' successo, come nel Diario; la
+  // dicitura si legge una volta sola (codice-onda2.md 18)
   function elencoPassi(passi) {
     return '<ul class="passi-virtu">' + passi.map(function (p) {
-      return '<li class="passo-' + p.stato + '"><span class="segno-passo" aria-hidden="true">' + (p.stato === 'manca' ? '○' : p.stato === 'escluso' ? '↷' : '●') +
-        '</span> ' + esc(p.testo) + ' <span class="nascosto">(' + voceStato(p.stato) + ')</span></li>';
+      if (p.stato === 'escluso') {
+        return '<li class="passo-escluso"><span class="segno-passo" aria-hidden="true">↷</span> <s>' + esc(p.testo) + '</s> ' +
+          '<span class="etichetta-strada">Un\'altra strada' + (p.ricordo ? ':</span> ' + esc(p.ricordo) : '.</span>') + '</li>';
+      }
+      return '<li class="passo-' + p.stato + '"><span class="segno-passo" aria-hidden="true">' + (p.stato === 'manca' ? '○' : '●') +
+        '</span> ' + esc(p.stato === 'manca' ? p.fare : p.testo) + ' <span class="nascosto">(' + voceStato(p.stato) + ')</span></li>';
     }).join('') + '</ul>';
   }
   function coperti(c) {
@@ -205,7 +297,7 @@
   function scheda(v, ce) {
     var b = bilancio(v), tutto = U6.spoiler() >= 2;
     var principi = v.principi.map(function (p) { return ce.principi.filter(function (x) { return x.id === p; })[0].nome; });
-    var testa = '<summary>' + (typeof v.tessera === 'number' ? '<span class="' + (b.runa ? 'runa-accesa' : 'runa-spenta') + '">' + U6.tesseraHtml(v.tessera) + '</span>' : '<span class="pallino-virtu" style="--colore:' + esc(v.colore) + '" aria-hidden="true"></span>') +
+    var testa = '<summary>' + (typeof v.tessera === 'number' ? '<span class="' + (b.runa ? 'runa-accesa' : 'runa-spenta') + '">' + U6.tesseraHtml(v.tessera) + '</span>' : '<span class="tassello-virtu" style="--colore:' + esc(v.colore) + '" aria-hidden="true"></span>') +
       '<span class="titolo-virtu"><strong>' + esc(v.nome) + '</strong> <span class="nota-grigia">' +
       esc(v.sotto !== undefined ? v.sotto : principi.length ? principi.join(' · ') : 'nessun principio') + '</span></span>' +
       '<span class="barra-avanzamento piccola barra-virtu" role="img" aria-label="' + Math.round(b.parte * 100) + ' per cento"><span style="width:' + (b.parte * 100).toFixed(1) + '%"></span></span>' +
@@ -221,7 +313,8 @@
     if (v.statua) fatti.push('<dt>Statua</dt><dd>' + esc(v.statua) + '</dd>');
     if (fatti.length) c += '<dl class="fatti-virtu">' + fatti.join('') + '</dl>';
     b.missioni.forEach(function (m) {
-      c += '<h4>' + esc(m.titolo) + ' <span class="nota-grigia">' + m.n + '/' + m.di + '</span></h4>' + elencoPassi(m.passi) +
+      c += '<h4>' + esc(m.titolo) + ' <span class="nota-grigia">' + m.n + '/' + m.di +
+        (m.esclusi ? ' · ' + esc(plurale(m.esclusi, 'passo', 'passi')) + ' per un\'altra strada' : '') + '</span></h4>' + elencoPassi(m.passi) +
         (m.coperti ? '<p class="nota-grigia">' + esc(plurale(m.coperti, 'passo ancora coperto', 'passi ancora coperti')) + '.</p>' : '');
     });
     if (b.sciolti.length) c += '<h4>Sul cammino</h4>' + elencoPassi(b.sciolti);
@@ -270,7 +363,7 @@
         '<p class="nota-grigia">' + esc(svelato ? ce.sottotitolo : 'Si rivelerà quando il viaggio vi porterà dove lo si conosce.') + '</p>';
       var figura = document.createElement('figure');
       figura.className = 'figura-ruota';
-      figura.appendChild(cerchio(ce, 'r-' + ce.id, !svelato));
+      figura.appendChild(cerchio(ce, 'r-' + ce.id, !svelato, figura));
       if (svelato) figura.insertAdjacentHTML('beforeend', '<figcaption class="nota-grigia">' + esc(ce.spiega) + '</figcaption>');
       fig.appendChild(figura);
       if (svelato) {
@@ -290,19 +383,19 @@
       }
       box.appendChild(fig);
     });
-    // un nome nel cerchio apre la sua scheda
-    box.querySelectorAll('.nome-virtu').forEach(function (n) {
-      var apri = function () {
-        var d = el('virtu-' + n.getAttribute('data-virtu'));
-        if (!d) return;
-        d.open = true;
-        d.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        d.querySelector('summary').focus({ preventScroll: true });
-      };
-      n.addEventListener('click', apri);
-      n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
-    });
+    // la tela e i nomi, a figura nella pagina (si misurano); di nuovo a caratteri caricati (cambiano le larghezze)
+    ridisegnaRuote(false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ridisegnaRuote(false); });
   }
+  // un nome nel cerchio apre la sua scheda (sono pulsanti: Invio e spazio li premono da se')
+  el('cammino').addEventListener('click', function (e) {
+    var n = e.target.closest('.nome-virtu');
+    var d = n && el('virtu-' + n.getAttribute('data-virtu'));
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    d.querySelector('summary').focus({ preventScroll: true });
+  });
 
   function disegnaEpilogo() {
     var box = el('corpo-epilogo'), r = stato.r, liv = U6.spoiler(), invito = el('invito-epilogo');

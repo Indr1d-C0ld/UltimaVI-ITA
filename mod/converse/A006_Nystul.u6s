@@ -67,15 +67,22 @@ L000:
     BYE
 L001:
 ; Onda 2 dell'audit del 15/12/2026 (lotto R4): bit 2 R35, la profezia letta da Mariah (bit 6 di Mariah), una volta
-;   sola, prima di R07 e con la stessa chiusa; dalla visita dopo torna R07.
+;   sola, prima di R07 e con la stessa chiusa.
+; Onda 3 (22/12/2026, analisi-2026-12-22/codice-onda2.md rilievo 3): dopo R35 non torna piu' R07 ("If any can unravel
+;   that strange tongue": il libro e' gia' letto), che vale solo finche' il bit 6 di Mariah e' spento; con la profezia
+;   letta e R35 gia' detta Nystul dice solo la chiusa.
     IF d3:33 d3:6 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
     TEXT "\"So Mariah hath read the book at last. A prophecy of the end of their world, and the blame laid at thy feet!\"\n*\n\"I have studied magic all my life and never heard the like. Have a care, $P: a frightened people is a dangerous one.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
     SETF d3:235 EVAL d3:2 EVAL
     BYE
     ENDIF
-    IF d3:33 d3:7 FLAG EVAL
+    IF d3:33 d3:7 FLAG d3:33 d3:6 FLAG d3:0 EQ LAND EVAL
     TEXT "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
     SETF d3:235 EVAL d3:1 EVAL
+    BYE
+    ENDIF
+    IF d3:33 d3:6 FLAG EVAL
+    TEXT "\"There is naught else I can help thee with at this time.\"\n"
     BYE
     ENDIF
     TEXT "\"Hast thou gone to the Lycaeum and shown Mariah the book? 'Tis most important.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"

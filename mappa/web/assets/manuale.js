@@ -119,7 +119,7 @@
     });
     html.push('<header class="testata-documento testata-quiz"><img class="codex" src="assets/u6/scene/end-02.png" width="57" height="41" alt="">' +
       '<div><h1>Le domande del Compendio</h1><p class="nota-grigia">All\'inizio del gioco Lord British, ' +
-      'e più avanti Mariah al Lycaeum e Selganor a Minoc, controllano che tu abbia letto il Compendio. Il gioco accetta la risposta ' +
+      'e più avanti Mariah al Lycaeum e Selganor a Minoc, controllano che abbiate letto il Compendio. Il gioco accetta la risposta ' +
       'se comincia con uno dei prefissi indicati (valgono anche le parole inglesi).</p>' +
       '<label class="interruttore nota-grigia"><input type="checkbox" id="rivela-risposte"> Mostra le risposte</label></div></header>');
     ordine.forEach(function (chi) {
@@ -407,7 +407,7 @@
       '</div></header>';
     // (la Mappa mostra comunque aperta o chiusa anche chi non si e' incontrato, col retino: qui non si dice che le ore
     // non si vedono)
-    if (anonima) return h + '<p class="nota-grigia">Non l\'hai ancora incontrato: il listino si vede quando lo conosci.</p></article>';
+    if (anonima) return h + '<p class="nota-grigia">Non l\'avete ancora incontrato: il listino si vede quando lo conoscete.</p></article>';
     var o = oreAlBanco(b), comp = B.testoCompagnia(b, trovaPng, function (n) { return !(l === 2 || bott.ctx.noto(n)); });
     h += '<p class="ore-bottega"><strong>Al banco</strong> ' + esc(o) + '.' +
       (comp ? ' ' + esc(U6.maiuscola(comp)) + '.' : '') + '</p>';
@@ -577,10 +577,10 @@
       '<div><h1>Botteghe</h1><p class="nota-grigia">' + esc(INTESTAZIONI.botteghe) + '</p>' +
       '<p class="nota-grigia">' + esc(partita + spesa) + '</p>' +
       '<p class="nota-grigia livello-botteghe">Livello di spoiler: <strong>' + NOMI_SPOILER[l] + '</strong>. ' + esc([
-        'Si vedono le botteghe di chi hai già incontrato; delle altre l\'insegna e la città. Le voci legate a una missione si scoprono col passo compiuto.',
+        'Si vedono le botteghe di chi avete già incontrato; delle altre l\'insegna e la città. Le voci legate a una missione si scoprono col passo compiuto.',
         'Si vedono le botteghe ordinarie; le voci legate a una missione col solo nome finché non compi il passo, e le sorprese nascoste e contate.',
         'Si vede ogni bottega e ogni voce, anche i giri di denaro.'][l]) +
-      ' <button type="button" class="come-link" data-apri-preferenze>Cambialo nelle Preferenze</button></p></div></header>';
+      ' <button type="button" class="come-link" data-apri-preferenze>Si cambia nelle Preferenze</button></p></div></header>';
   }
   function filtriBotteghe(visibili) {
     var ins = {}, citta = {};

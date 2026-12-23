@@ -2,7 +2,7 @@
 
 Traduzione italiana completa di **Ultima VI: The False Prophet** (Origin Systems, 1990), che si gioca con una
 ScummVM modificata. Accanto al gioco c'è un **compagno di viaggio**, un sito che segue la partita dal vivo: mappa di
-Britannia con la posizione della compagnia, diario scritto da solo e diviso in capitoli, 38 missioni, 411 traguardi,
+Britannia con la posizione della compagnia, diario scritto da solo e diviso in capitoli, 38 missioni, 425 traguardi,
 album dei personaggi, il cammino delle virtù con l'epilogo «Che ne è stato di Britannia», la biblioteca dei testi letti,
 manuale e Compendio tradotti, bestiario, incantesimi e statistiche.
 
@@ -29,8 +29,13 @@ manuale e Compendio tradotti, bestiario, incantesimi e statistiche.
     compagni, anche contati nel libro di magia, che dice quali reagenti mancano;
   - carta di Britannia (W) con le pietre lunari spostate e quella a cui portano ora i portali;
   - diario nel gioco (J) con le missioni aperte, i traguardi quasi fatti e l'ultimo canto del bardo;
-  - il bardo che al bivacco canta le vostre imprese, la barra del karma e altre.
-- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 107 file): riconosce la versione italiana, usa le
+  - il bardo che al bivacco canta le vostre imprese, la barra del karma, un segno sull'eroe in combattimento e altre;
+  - **schermo largo 16:9** (spento di serie): la mappa a tutta altezza, 20 caselle per 17, e la pergamena più lunga.
+- **«Riprendi il viaggio» riprende davvero**: propone l'ultimo salvataggio con nome, giorno e ora, e lascia sceglierne
+  un altro o quello originale.
+- **Uno schermo a modo**: il 4:3 di un tempo, nitido e centrato, alla grandezza della finestra o a schermo intero
+  (Alt+Invio, o `./gioca.sh --fullscreen`); le Opzioni video restano da una volta all'altra.
+- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 116 file): riconosce la versione italiana, usa le
   tabelle della traduzione, scrive lo stato della partita e un registro degli eventi per il sito, in modo atomico
   anche a disco pieno.
 
@@ -61,7 +66,7 @@ valgono per tutto il sito: «Nessuno», «Prudente» (di serie: i passi da compi
 |---|---|
 | **Mappa** | tutta Britannia, sotterranei compresi, aperta dove sta la compagnia, che si muove dal vivo; chi è vicino adesso secondo le agende, il velo della notte secondo l'ora di gioco, la via dell'ultima sessione, un ankh dove avete preso ogni traguardo; botteghe, orari dei personaggi, libri e cartelli; appunti e disegni sopra la carta |
 | **Diario di viaggio** | la cronaca della partita, scritta dagli eventi del gioco (dialoghi, oggetti, bivacchi, sotterranei) e divisa in capitoli, con il resoconto di ogni sessione e la strofa del bardo; 38 missioni in 192 passi, le strade diverse che avete preso al posto di quelle previste, i traguardi quasi fatti, le missioni ferme, le domande mai fatte ai personaggi e ogni giorno una voce di taverna |
-| **Traguardi** | 411 traguardi in 15 categorie (missioni, viaggi, sotterranei, incontri, virtù, magia, combattimento e bestiario, segreti, sfide…), con i quasi fatti in cima, la ricerca e le otto rune delle virtù |
+| **Traguardi** | 425 traguardi in 15 categorie (missioni, viaggi, sotterranei, incontri, virtù, magia, combattimento e bestiario, segreti, sfide…), con i quasi fatti in cima, la ricerca e le otto rune delle virtù |
 | **Virtù** | il cammino delle virtù: i cerchi di Britannia (Verità, Amore, Coraggio e le otto virtù) e dei gargoyle (Controllo, Passione, Diligenza), che si colorano con rune, santuari, mantra, missioni e karma; a finale visto, l'epilogo «Che ne è stato di Britannia», una scheda per ogni filo annodato o lasciato |
 | **Personaggi** | l'album dei 186 abitanti di Britannia, che si svela man mano che li si incontra: per ciascuno agenda, primo incontro, missioni e conversazioni; la scheda di ogni compagno |
 | **Manuale** | sei libri su uno scaffale: il Compendio tradotto pagina per pagina con la scansione dell'originale (e l'inglese a fronte, se si vuole), il manuale d'uso, il bestiario, le domande del Compendio, «La ScummVM italiana» e il listino delle 83 botteghe |
@@ -82,7 +87,7 @@ valgono per tutto il sito: «Nessuno», «Prudente» (di serie: i passi da compi
 | ![La Biblioteca dei testi letti](docs/immagini/sito-biblioteca.png) | ![Il taccuino dei mantra](docs/immagini/sito-taccuino.png) |
 | Biblioteca: i testi letti, scaffale per luogo | Il taccuino dei mantra sentiti |
 | ![Gli Annali: i compagni e la nemesi](docs/immagini/sito-annali-compagni.png) | ![La pagina Traguardi](docs/immagini/sito-traguardi.png) |
-| Annali: ogni compagno con la sua nemesi | Traguardi: 411 in 15 categorie |
+| Annali: ogni compagno con la sua nemesi | Traguardi: 425 in 15 categorie |
 
 | | |
 |---|---|
@@ -122,6 +127,17 @@ Serve Linux su x86_64: Debian 13 (dove è provato) o una sua derivata, perché l
    ```bash
    cd ultima6
    ```
+
+**In un comando.** Da qui in poi fa tutto `tools/prepara.sh`: prende il gioco dalla cartella dove GOG l'ha installato
+(o dall'installatore, con `innoextract`), scarica e compila ScummVM con la patch, costruisce il gioco tradotto e il
+sito. I passi già fatti si saltano, quindi se si ferma si risolve ciò che dice e lo si rilancia. Se il gioco è già in
+`ul6/`, senza `--gioco`:
+
+```bash
+tools/prepara.sh --gioco "/percorso/della/cartella/di/Ultima VI"
+```
+
+Poi si gioca (passo 5). I passi da 1 a 4 sono quello che fa lo script, per chi vuole farli a mano:
 
 1. **Il gioco originale** in `ul6/`: la versione 4.5 inglese per DOS, quella venduta da GOG. Dall'installatore di
    GOG i file si tirano fuori con `innoextract` (o si prendono dalla cartella dove GOG ha installato il gioco):
@@ -187,6 +203,9 @@ Serve Linux su x86_64: Debian 13 (dove è provato) o una sua derivata, perché l
    browser. Le parti si possono anche avviare separatamente: `mappa/servi.sh 8090` per il solo sito, `./gioca.sh` per
    il solo gioco (il cronista scrive il diario anche a sito spento).
 
+   Salvataggi e impostazioni di questa ScummVM stanno in una cartella loro, `~/.local/share/ultima6-ita/` (un'altra:
+   `U6_DATI=cartella ./gioca.sh`). Al primo avvio vi si copiano i salvataggi di prima, che restano anche dov'erano.
+
 6. Se vuoi, crea un collegamento sul desktop e nel menu dei giochi, con la sua icona (l'ankh d'oro col
    tricolore). Lancia `avvia.sh` in un terminale; `--togli` lo rimuove.
 
@@ -199,26 +218,36 @@ I dettagli sono in [`tools/README.md`](tools/README.md) (traduzione, build, Scum
 
 ### Dopo un aggiornamento
 
-Dopo un `git pull`:
+Un comando solo, a gioco chiuso:
 
 ```bash
-python3 tools/u6it.py build
+tools/aggiorna.sh --pull
 ```
+
+Fa `git pull`, ricompila ScummVM solo se la patch è cambiata (toglie quella di prima e mette la nuova), poi rifà il
+gioco tradotto e il sito. Senza `--pull` lavora su ciò che c'è già; con `--copia` mette prima da parte la partita. Se
+in `scummvm-it/` ci sono modifiche tue si ferma senza toccarle. Il numero della versione è nel file
+[`VERSIONE`](VERSIONE), e che cosa cambia per chi gioca in [`NOVITA.md`](NOVITA.md).
+
+### La partita in un archivio
+
+Per tenere una copia della partita, o portarla su un altro computer (a gioco chiuso):
 
 ```bash
-mappa/pubblica.sh
+python3 tools/partita.py esporta
 ```
 
-Se è cambiata la patch (`tools/scummvm-it.patch`), `scummvm-it/` va riportata alla 2.9.0 di serie, la patch
-riapplicata, e ScummVM ricompilata:
-
-```bash
-git -C scummvm-it checkout -- . && git -C scummvm-it clean -fd
-```
+L'archivio finisce in `~/.local/share/ultima6-ita/copie/` (o dove dici tu: una cartella o un nome dopo `esporta`) e
+contiene la cronaca, gli appunti, le preferenze, i ritratti, le schermate (non con
+`--senza-schermate`) e i salvataggi. È una cosa privata: non metterlo in una segnalazione. Sull'altro computer, dopo
+`tools/prepara.sh`:
 
 ```bash
-git -C scummvm-it apply ../tools/scummvm-it.patch && tools/compila_scummvm.sh && python3 tools/ultima_dat.py
+python3 tools/partita.py importa u6-partita-2026-12-23_101500.tar.gz
 ```
+
+Se lì c'è già una partita si rifiuta; con `--sostituisci` la mette al suo posto, dopo aver messo fra le copie
+quella di prima. `python3 tools/partita.py elenca` mostra le copie, e con un archivio che cosa c'è dentro.
 
 ### Problemi frequenti
 
@@ -228,6 +257,8 @@ git -C scummvm-it apply ../tools/scummvm-it.patch && tools/compila_scummvm.sh &&
 - **ScummVM non riconosce il gioco, o parte in inglese**: serve la ScummVM di `scummvm-it/`, lanciata da
   `./gioca.sh` o `./avvia.sh`. Quella di sistema non conosce la versione italiana. Se manca qualcosa, `gioca.sh` dice
   quale passo rifare (`build/ul6`, il binario, `ultima.dat`).
+- **«La ScummVM italiana è compilata con un'altra patch»**: il progetto è stato aggiornato ma ScummVM no. Lancia
+  `tools/aggiorna.sh`.
 - **`tools/compila_scummvm.sh` si ferma**: il messaggio dice il rimedio (un programma da installare, la patch non
   applicata, una libreria di sistema mancante). Dopo un aggiornamento di Debian che cambia le librerie: cancella
   `scummvm-dipendenze/` e rilancialo.
@@ -245,7 +276,8 @@ git -C scummvm-it apply ../tools/scummvm-it.patch && tools/compila_scummvm.sh &&
 
 ### Segnalare un errore di traduzione
 
-Apri una segnalazione su GitHub (Issues) con: il personaggio (o il libro, l'oggetto, la scena), la frase com'è nel
+Apri una [segnalazione](https://github.com/Indr1d-C0ld/UltimaVI-ITA/issues/new/choose) su GitHub: c'è un modulo per gli
+errori di traduzione, uno per i difetti e uno per le proposte. Servono la versione (in `VERSIONE`), il personaggio (o il libro, l'oggetto, la scena), la frase com'è nel
 gioco, che cosa dovrebbe dire e, se puoi, una schermata. Alt+S in gioco salva una schermata, che finisce
 nell'Archivio del sito (`sito/privato/schermate/`).
 
@@ -265,6 +297,7 @@ riprova in gioco. Le regole (segnaposto, lunghezze, parole chiave) sono in [`too
 | `mappa/` | il sito (`web/`, con le tessere della Mappa), il cronista, i generatori dei dati, il manuale tradotto e gli studi di progetto (`studio/`; gli appunti di lavoro delle fasi restano fuori dal repository) |
 | `docs/immagini/` | le schermate di questa pagina |
 | `CONTRIBUTING.md` | come correggere una voce, rifare la patch, proporre una modifica |
+| `VERSIONE`, `NOVITA.md` | il numero della versione, e che cosa cambia per chi gioca |
 
 ## Collaudi
 
@@ -278,20 +311,24 @@ tools/collauda.sh
 Controlla, in ordine: sintassi dei `.py`, dei `.json` e degli script di shell; i cataloghi `.po` e la qualità dei
 dialoghi (`tools/qa.py`: segnaposto, parole chiave, nomi che coincidono con le voci del motore, genere dell'Avatar);
 la build finta, l'interprete dei listati, i 200 listati ricostruiti byte per byte e la rilocazione dei testi;
-traguardi, botteghe, biblioteca, virtù ed epilogo; infine il banco del cronista: 121 prove sul cronista vero, su
+traguardi, botteghe, biblioteca, virtù ed epilogo; infine il banco del cronista: 135 prove sul cronista vero, su
 siti usa e getta.
 
 `--senza-banco` salta il banco (il pezzo più lungo); `--statici` fa solo i controlli che non vogliono il gioco.
-Gli stessi collaudi uno per uno sono in [`tools/README.md`](tools/README.md), «Collaudi». Prima di pubblicare il
-ramo pubblico, `tools/prima_di_pubblicare.sh` controlla che non ci siano dati della macchina di chi sviluppa.
+Gli stessi collaudi uno per uno sono in [`tools/README.md`](tools/README.md), «Collaudi».
+
+Su GitHub girano da soli a ogni push e a ogni proposta (`.github/workflows/collaudi.yml`): i collaudi statici, la prova
+che la patch si applichi a ScummVM 2.9.0 (`tools/controlla_patch.sh`) e `tools/prima_di_pubblicare.sh`, che ferma i dati
+della macchina di chi sviluppa.
 
 ## Stato
 
 La traduzione è completa e il motore compila. A dicembre 2026 un audit di tutte le parti ha portato due giri di
-lavoro: le correzioni (motore, cronista, sito, testi, missioni, strumenti) e le aggiunte che danno profondità al
-viaggio (diario a capitoli, cammino delle virtù ed epilogo, biblioteca, mappa viva, reazioni nella seconda metà,
-aggiunte nel gioco). Tutti i collaudi passano, e il gioco è stato provato davvero su uno schermo virtuale:
-introduzione, creazione del personaggio, dialoghi, carta, diario, salvataggi, uscita.
+lavoro, e una prova sul campo il terzo, la 0.10.0 ([`NOVITA.md`](NOVITA.md)): le correzioni (motore, cronista, sito,
+testi, missioni, strumenti) e le aggiunte che danno profondità al viaggio (diario a capitoli, cammino delle virtù ed
+epilogo, biblioteca, mappa viva, reazioni nella seconda metà, aggiunte nel gioco). Tutti i collaudi passano, e il
+gioco è stato provato davvero su uno schermo virtuale: introduzione, creazione del personaggio, dialoghi, carta,
+diario, salvataggi, uscita.
 
 Mancano una partita intera giocata dall'inizio alla fine, che vedrà la seconda metà (reazioni nuove, epilogo), e la
 prova a schermo di ciò che solo una persona può giudicare, come il suono
@@ -307,4 +344,9 @@ titolari (Electronic Arts). Il repository ne contiene estratti, traduzioni e sca
 lavoro di una traduzione amatoriale, non a scopo di lucro: la licenza GPL non si applica a loro e non sostituisce
 il gioco. Se sei titolare dei diritti e vuoi che qualcosa venga tolto, apri una segnalazione.
 
-Il font URW Bookman usato dal sito ha la sua licenza (`mappa/web/assets/u6/font/LICENZA-URW-Bookman.txt`).
+Il font URW Bookman usato dal sito ha la sua licenza (`mappa/web/assets/u6/font/LICENZA-URW-Bookman.txt`), e così
+Leaflet, la libreria della Mappa (`mappa/web/assets/leaflet/LICENSE`, BSD-2).
+
+La prima pagina del Compendio (`mappa/manuale/scansioni/p-01.png`) viene da una scansione di
+[replacementdocs.com](http://www.replacementdocs.com), che ringraziamo. Il bollino del sito ne copriva un angolo: qui è
+tolto, e il pezzo di cornice che stava sotto è ricostruito, non originale.

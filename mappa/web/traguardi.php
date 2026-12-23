@@ -63,7 +63,7 @@ testata('traguardi');
         <!-- il livello di spoiler globale (D19, scelto nelle Preferenze) al posto dell'interruttore «Rivela i segreti»:
              traguardi.js scrive che cosa nasconde; il pulsante resta lo stesso (chiuse le Preferenze, il fuoco torna li') -->
         <p class="nota-grigia livello-spoiler"><span id="livello-spoiler"></span>
-          <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>
+          <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Si cambia nelle Preferenze</button></p>
       </div>
 
       <div id="griglia" class="griglia-traguardi">

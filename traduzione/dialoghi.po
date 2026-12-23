@@ -184,7 +184,7 @@ msgstr "\"Sì? Ditemi pure.\""
 
 msgctxt "A003_Shamino"
 msgid "\n\n\"So the wisps can speak! All my years in the woods, and I never heard one say a word. I'll not pass through Spiritwood the same way again.\""
-msgstr "\n\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\""
+msgstr "\n\n\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più il Bosco degli Spiriti con gli stessi occhi.\""
 
 msgctxt "A003_Shamino"
 msgid "\n\n\"I keep thinking about that prophecy. To them, we're the ones who came and stole the holiest thing they had.\"*\n\n\"I'm not saying they're right. I'm saying I'd like to understand them before we have to fight them.\""
@@ -210,7 +210,7 @@ msgstr "nome,name"
 #. risposta a: name
 msgctxt "A003_Shamino"
 msgid "\"Shamino Salle' Dacil.\""
-msgstr "\"Shamino Salle' Dacil.\""
+msgstr "\"Shamino Sallé Dacil.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A003_Shamino|parole"
@@ -240,7 +240,7 @@ msgstr "bosc,espl,wood,expl"
 #. risposta a: wood,expl
 msgctxt "A003_Shamino"
 msgid "\"I prefer the Deep @Forest.\"\n*\n\"Spiritwood isn't as dense, and it has those strange @wisps everywhere.\""
-msgstr "\"Preferisco la @Foresta Profonda.\"\n*\n\"Spiritwood non è altrettanto fitta, ed è piena di quegli strani @fuochi fatui.\""
+msgstr "\"Preferisco la @Foresta Profonda.\"\n*\n\"Il Bosco degli Spiriti non è altrettanto fitto, ed è pieno di quegli strani @fuochi fatui.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A003_Shamino|parole"
@@ -978,7 +978,7 @@ msgstr "\"Vedo che avete smarrito la chiave del castello.\"\n*\n\"Eccovene un'al
 
 msgctxt "A005_Lord_British"
 msgid "\"All eight runes of virtue, found again! Not since the Codex was recovered have they answered to a single hand. Britannia hath not forgotten.\"*\n\n"
-msgstr "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"*\n\n"
+msgstr "\"Tutte e otto le rune delle virtù, ritrovate! Dai giorni in cui fu recuperato il Codex nessuno le aveva più riunite. Britannia non ha dimenticato.\"*\n\n"
 
 msgctxt "A005_Lord_British"
 msgid "\"I am told thou canst now speak the tongue of the gargoyles. Learn what thou canst of them: we know so little of our foe.\"*\n\n"
@@ -1637,6 +1637,11 @@ msgstr "\"Dunque Mariah ha letto il libro, finalmente. Una profezia sulla fine d
 msgctxt "A006_Nystul"
 msgid "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
 msgstr "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
+
+#. risposta a: n
+msgctxt "A006_Nystul"
+msgid "\"There is naught else I can help thee with at this time.\"\n"
+msgstr "\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
 
 #. risposta a: n
 msgctxt "A006_Nystul"
@@ -11805,7 +11810,7 @@ msgstr "sham,rami,rang"
 #. risposta a: sham,rang
 msgctxt "A045_Stelnar"
 msgid "\"Shamino and I travelled the Spiritwood together for a time.\""
-msgstr "\"Io e Shamino abbiamo percorso insieme lo Spiritwood per un certo tempo.\""
+msgstr "\"Io e Shamino abbiamo percorso insieme il Bosco degli Spiriti per un certo tempo.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A045_Stelnar|parole"
@@ -11830,7 +11835,7 @@ msgstr "\"Odio tutti i mostri. Sono un flagello sulla faccia di Britannia!\""
 #. risposta a: mons,slay
 msgctxt "A045_Stelnar"
 msgid "\n\n\"For the past year I've been killing @wisps and the like in Spiritwood.\""
-msgstr "\n\n\"Nell'ultimo anno ho fatto strage di @fuochi fatui e simili nello Spiritwood.\""
+msgstr "\n\n\"Nell'ultimo anno ho fatto strage di @fuochi fatui e simili nel Bosco degli Spiriti.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A045_Stelnar|parole"
@@ -23249,11 +23254,11 @@ msgstr ""
 
 msgctxt "A084_Stivius"
 msgid "\"Yeah. Ok. Yeah.\""
-msgstr "\"Sì. Ok. Sì.\""
+msgstr "\"Sì. Bene. Sì.\""
 
 msgctxt "A084_Stivius"
 msgid "\nHe looks you up and down and then claps his hands together. \"Yeah. Ok. Yeah.\"\n"
-msgstr "\nVi squadra da capo a piedi, poi batte le mani. \"Sì. Ok. Sì.\"\n"
+msgstr "\nVi squadra da capo a piedi, poi batte le mani. \"Sì. Bene. Sì.\"\n"
 
 msgctxt "A084_Stivius"
 msgid "\"Back for some more wine?\"\n"
@@ -23265,7 +23270,7 @@ msgstr "\n\"In che posso servirvi?\"\n"
 
 msgctxt "A084_Stivius"
 msgid "\n\"Yeah. Ok. Yeah.\" He will not meet your eyes.*\n\n\"That night... I'd had a few. I said gargoyles 'cause everybody said gargoyles. Yeah.\"\n"
-msgstr "\n\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi.*\n\n\"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n"
+msgstr "\n\"Sì. Bene. Sì.\" Non riesce a guardarvi negli occhi.*\n\n\"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"\n"
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A084_Stivius|parole"
@@ -27393,7 +27398,7 @@ msgstr "\"Salve, $P. Che piacere rivedervi.\""
 
 msgctxt "A094_Conor"
 msgid "\n\nHe looks a little embarrassed.*\n\n\"Lord Antonio tells me you gave him my name, as the humblest man in town. I am sure there are many here humbler than I.\""
-msgstr "\n\nSembra un po' imbarazzato.*\n\n\"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\""
+msgstr "\n\nSembra un po' imbarazzato.*\n\n\"Lord Antonio mi ha detto che per lui l'uomo più umile del paese sono io, e che il mio nome gliel'avete fatto voi. Sono certo che qui ce ne sono tanti più umili di me.\""
 
 msgctxt "A094_Conor"
 msgid "\n"
@@ -36789,7 +36794,7 @@ msgstr "\"Chiedetelo quando zbarchiamo, ja?\""
 #. risposta a: *
 msgctxt "B032_Gorn"
 msgid "\"Ok, if that's vat you vant. Maybe I'll zee you later.\"\n*\n\"You keep all zis stuff meanwhile, ya?\"\n"
-msgstr "\"Ok, se è questo che folete. Forse ci federemo più tardi.\"\n*\n\"Foi intanto tenete tutta questa roba, ja?\"\n"
+msgstr "\"Fa pene, se è questo che folete. Forse ci federemo più tardi.\"\n*\n\"Foi intanto tenete tutta questa roba, ja?\"\n"
 
 #. Voce di tabella (le prime 4 lettere servono anche da parola chiave)
 msgctxt "B032_Gorn|tabella"

@@ -44,7 +44,7 @@ testata('diario');
       <summary><span class="pulsante" data-famiglia="grigio"><?= tessera_html(409) ?></span><span class="titolo-pannello">Partite</span>
         <small id="riassunto-partite" class="riassunto-partite"></small></summary>
       <p class="nota-grigia">Il cronista riconosce una partita dal nome dell'Avatar, dal ritratto e dalle persone che ha
-        conosciuto; caratteristiche e primo giorno di gioco li registra soltanto. Se sbaglia, correggilo da qui: le
+        conosciuto; caratteristiche e primo giorno di gioco li registra soltanto. Se sbaglia, correggetelo da qui: le
         richieste le applica il cronista mentre gira, cioè a gioco aperto, oppure subito con il comando
         <code>python3 mappa/cronista.py --richieste</code>.</p>
       <ul id="elenco-partite" class="elenco-partite"></ul>
@@ -58,6 +58,8 @@ testata('diario');
         <div id="filtro-eventi" class="filtri" role="group" aria-label="Tipi di evento da mostrare"></div>
         <!-- onda 2: come dividere la cronaca in capitoli (diario_extra.js) -->
         <p id="scelta-capitoli" class="scelta-capitoli nota-grigia" role="group" aria-label="Capitoli della cronaca"></p>
+        <!-- onda 3: le righe di un tratto annullato da un caricamento (grigie, o nascoste da qui); c'e' solo se ce ne sono -->
+        <p id="scelta-annullate" class="scelta-annullate" hidden></p>
         <!-- la finestra dei messaggi del gioco: pergamena e inchiostro 48. In alto, accanto agli eventi piu' recenti,
              il prompt ">" con l'ankh che gira, che e' la ricerca: si scrive dopo il ">" e l'ankh segue il testo -->
         <div class="rotolo finestra-messaggi">
@@ -79,7 +81,7 @@ testata('diario');
                passi non ancora compiuti»: diario.js scrive che cosa mostra delle missioni e degli indizi; il pulsante
                resta lo stesso (chiuse le Preferenze, il fuoco torna li') -->
           <p class="nota-grigia livello-spoiler"><span id="livello-spoiler"></span>
-            <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Cambialo nelle Preferenze</button></p>
+            <button type="button" class="come-link" data-apri-preferenze aria-haspopup="dialog">Si cambia nelle Preferenze</button></p>
           <!-- lo scrive diario.js: «Adesso» dallo stato dal vivo (chi e' al suo posto a quest'ora, i luoghi vicini),
                poi il prossimo passo di ogni missione aperta con l'indizio -->
           <div id="adesso" class="vellum pannello-adesso">

@@ -183,7 +183,7 @@
       headers: { 'Content-Type': 'image/png', 'X-Richiesta': 'u6mappa' }
     }).then(function (r) {
       return r.json().catch(function () { return { errore: 'risposta illeggibile del server (' + r.status + ')' }; });
-    }, function () { return { errore: 'il server non risponde: riprova' }; });
+    }, function () { return { errore: 'il server non risponde: riprovate' }; });
   }
 
   // --- il foglio del dialogo -------------------------------------------------------------------------------------
@@ -242,9 +242,9 @@
     d.innerHTML =
       '<form method="dialog">' +
       '<h2 id="' + id + '-titolo">Ritratto personale' + (nome ? ': ' + esc(nome) : '') + '</h2>' +
-      '<p class="nota-grigia">Scegli un\'immagine: ritagli il volto e il sito la porta nei colori del gioco. ' +
-      'Entra nel gioco al prossimo avvio, e si torna all\'originale quando vuoi. Resta ' +
-      'privata: l\'Archivio ti avvisa se una schermata da condividere la mostra, anche dopo che l\'hai cambiata o ' +
+      '<p class="nota-grigia">Scegliete un\'immagine: ritagliate il volto e il sito la porta nei colori del gioco. ' +
+      'Entra nel gioco al prossimo avvio, e si torna all\'originale quando volete. Resta ' +
+      'privata: l\'Archivio vi avvisa se una schermata da condividere la mostra, anche dopo che l\'avete cambiata o ' +
       'tolta (per questo una sua copia resta nella parte privata del sito).</p>' +
       '<p class="scegli-file"><button type="button" class="apri-file">Scegli un\'immagine…</button> ' +
       '<input type="file" class="nascosto" accept="image/*" tabindex="-1" aria-hidden="true"></p>' +
@@ -266,7 +266,7 @@
       'aria-label="Anteprima del ritratto personale, nei colori del gioco"></canvas>' +
       '<figcaption>Personale</figcaption></figure>' +
       '</div></div>' +
-      '<p class="nota-grigia ritratto-aiuto" id="' + id + '-aiuto">Trascina il riquadro sul volto; la rotella o il ' +
+      '<p class="nota-grigia ritratto-aiuto" id="' + id + '-aiuto">Trascinate il riquadro sul volto; la rotella o il ' +
       'cursore ne cambiano la misura. Da tastiera, sul ritaglio: le frecce lo spostano, + e − lo stringono e lo ' +
       'allargano.</p></div>' +
       '<p class="caricamento" role="status" hidden><span class="ankh-gira" aria-hidden="true"></span> Un momento…</p>' +
@@ -398,7 +398,7 @@
         $('.apri-file').textContent = 'Scegli un\'altra immagine…';
         misura();
       }, function (e) {
-        mostraErrore(/tavolozza/.test(e && e.message) ? 'La tavolozza del gioco non si carica: riprova.' :
+        mostraErrore(/tavolozza/.test(e && e.message) ? 'La tavolozza del gioco non si carica: riprovate.' :
           'Il browser non sa leggere questo file: serve un\'immagine (PNG, JPEG, GIF, WebP…).');
       });
     };
@@ -482,7 +482,7 @@
       anteprima.toBlob(function (blob) {
         if (!blob) {
           attesa.hidden = true; conferma.disabled = false; inviando = false;
-          mostraErrore('Il ritratto non si prepara: riprova.');
+          mostraErrore('Il ritratto non si prepara: riprovate.');
           return;
         }
         manda(chiave, blob).then(function (r) {

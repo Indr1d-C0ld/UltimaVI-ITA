@@ -1,6 +1,6 @@
 {
  "versione": 1,
- "nota": "Il mondo si accorge di te (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Lo scrive mappa/studio/_lavoro/f6/prove/f62/sito/dati_f62.py dai listati di mod/converse. Il lotto R4 (la seconda metà del gioco: la profezia, la sacra missione, i santuari dei compagni, le catacombe, Sin'Vraal, Beh Lem dal padre, la Lente di Britannia, la pietra lunare) dall'onda 2 dell'audit del 15/12/2026, che lo scrive con mappa/studio/_lavoro/onda2/dati_r4.py.",
+ "nota": "Il mondo si accorge di voi (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Fonti e battute le scrive mappa/strumenti/fasi/dati_f62.py dai listati di mod/converse. Il lotto R4 (la seconda metà del gioco: la profezia, la sacra missione, i santuari dei compagni, le catacombe, Sin'Vraal, Beh Lem dal padre, la Lente di Britannia, la pietra lunare) dall'onda 2 dell'audit del 15/12/2026, che le scrive con mappa/strumenti/fasi/dati_r4.py.",
  "voci": 47,
  "reazioni": [
   {
@@ -15,7 +15,7 @@
    "argomento": "delle otto rune ritrovate",
    "riassunto": "Lord British loda chi ha ritrovato tutte e otto le rune delle virtù.",
    "diario": "Lord British saluta le otto rune ritrovate.",
-   "battuta": "\"Tutte e otto le rune delle virtù, ritrovate! Da quando fu recuperato il Codex non avevano più risposto a una sola mano. Britannia non ha dimenticato.\"",
+   "battuta": "\"Tutte e otto le rune delle virtù, ritrovate! Dai giorni in cui fu recuperato il Codex nessuno le aveva più riunite. Britannia non ha dimenticato.\"",
    "fonte": "mod/converse/A005_Lord_British.u6s:114-121 (IF che lo salta col bit «già detto» acceso, IF :117 con il resto della condizione; SETF 1 a :119; JUMP L900)"
   },
   {
@@ -28,8 +28,8 @@
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/lingua",
    "argomento": "della lingua dei gargoyle",
-   "riassunto": "Lord British viene a sapere che hai imparato la lingua dei gargoyle.",
-   "diario": "Lord British sa che parli la lingua dei gargoyle.",
+   "riassunto": "Lord British viene a sapere che avete imparato la lingua dei gargoyle.",
+   "diario": "Lord British sa che parlate la lingua dei gargoyle.",
    "battuta": "\"Mi dicono che ora sapete parlare la lingua dei gargoyle. Imparate da loro quanto potete: sappiamo così poco del nostro nemico.\"",
    "fonte": "mod/converse/A005_Lord_British.u6s:123-127 (IF condizione e guardia «già detto»; SETF 2 a :125; JUMP L900)"
   },
@@ -42,9 +42,9 @@
    "tipo": "karma",
    "stato_di": "giocatore",
    "passo": null,
-   "argomento": "delle voci sulle tue azioni",
-   "riassunto": "Quando il tuo karma scende sotto 40, Lord British ti richiama: il popolo guarda all'Avatar.",
-   "diario": "Lord British ti rimprovera: a corte giungono voci sulle tue azioni.",
+   "argomento": "delle voci sulle vostre azioni",
+   "riassunto": "Quando il vostro karma scende sotto 40, Lord British vi richiama: il popolo guarda all'Avatar.",
+   "diario": "Lord British vi rimprovera: a corte giungono voci sulle vostre azioni.",
    "battuta": "\"A questa corte giungono voci inquietanti sulle vostre azioni. Il popolo guarda all'Avatar: non dategli motivo di dubitare.\"",
    "soglia": 40,
    "si_rispegne": 50,
@@ -59,9 +59,9 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "santuari/santuario_1",
-   "argomento": "della tua meditazione all'altare della Compassione",
-   "riassunto": "Geoffrey viene a sapere che hai meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.",
-   "diario": "Geoffrey sa che hai meditato all'altare della Compassione.",
+   "argomento": "della vostra meditazione all'altare della Compassione",
+   "riassunto": "Geoffrey viene a sapere che avete meditato all'altare della Compassione, dove i suoi uomini non erano riusciti.",
+   "diario": "Geoffrey sa che avete meditato all'altare della Compassione.",
    "battuta": "\"Avatar! Mi giunge notizia che avete meditato presso l'altare della Compassione, sotto il naso dei gargoyle. Dieci dei miei uomini migliori non ci sono riusciti.\" \"I superstiti di Cove saranno lieti di saperlo.\"",
    "fonte": "mod/converse/A007_Geoffrey.u6s:49-53 (IF condizione e guardia «già detto»; SETF 1 a :51; BYE)"
   },
@@ -74,9 +74,9 @@
    "tipo": "compagnia",
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/beh_lem",
-   "argomento": "di Beh Lem, il gargoyle che viaggia con te",
-   "riassunto": "Geoffrey reagisce alla vista di un gargoyle nella tua compagnia.",
-   "diario": "Geoffrey vede Beh Lem nella tua compagnia.",
+   "argomento": "di Beh Lem, il gargoyle che viaggia con voi",
+   "riassunto": "Geoffrey reagisce alla vista di un gargoyle nella vostra compagnia.",
+   "diario": "Geoffrey vede Beh Lem nella vostra compagnia.",
    "battuta": "Alla vista di Beh Lem porta di scatto la mano alla spada. \"Un gargoyle?! Al vostro fianco?\" Abbassa piano la mano. \"Se cammina con voi, Avatar, mi fiderò del vostro giudizio. Ma le mie guardie lo terranno d'occhio.\"",
    "fonte": "mod/converse/A007_Geoffrey.u6s:54-58 (IF condizione e guardia «già detto»; SETF 2 a :56; BYE)"
   },
@@ -89,9 +89,9 @@
    "tipo": "karma",
    "stato_di": "giocatore",
    "passo": null,
-   "argomento": "delle tue azioni, da rimediare",
-   "riassunto": "Quando il tuo karma scende sotto 20, Geoffrey te lo fa notare.",
-   "diario": "Geoffrey non finge di non vedere: ti chiede di rimediare alle tue azioni.",
+   "argomento": "delle vostre azioni, da rimediare",
+   "riassunto": "Quando il vostro karma scende sotto 20, Geoffrey ve lo fa notare.",
+   "diario": "Geoffrey non finge di non vedere: vi chiede di rimediare alle vostre azioni.",
    "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
    "soglia": 20,
    "si_rispegne": 30,
@@ -106,12 +106,12 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "libro_profezie/prima_lettura",
-   "argomento": "del libro che hai portato a Mariah",
-   "riassunto": "Nystul viene a sapere che hai portato a Mariah il libro da decifrare.",
-   "diario": "Nystul sa che hai portato il libro a Mariah.",
+   "argomento": "del libro che avete portato a Mariah",
+   "riassunto": "Nystul viene a sapere che avete portato a Mariah il libro da decifrare.",
+   "diario": "Nystul sa che avete portato il libro a Mariah.",
    "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
    "sempre": true,
-   "fonte": "mod/converse/A006_Nystul.u6s:76-80 (IF condizione, detta sempre; SETF 1 a :78; BYE)"
+   "fonte": "mod/converse/A006_Nystul.u6s:79-83 (IF condizione, detta sempre; SETF 1 a :81; BYE)"
   },
   {
    "id": "R08",
@@ -123,10 +123,10 @@
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/lingua",
    "argomento": "della lingua dei gargoyle",
-   "riassunto": "Mariah, che studia le lingue antiche, viene a sapere che parli la lingua dei gargoyle.",
-   "diario": "Mariah vorrebbe imparare da te la lingua dei gargoyle.",
+   "riassunto": "Mariah, che studia le lingue antiche, viene a sapere che parlate la lingua dei gargoyle.",
+   "diario": "Mariah vorrebbe imparare da voi la lingua dei gargoyle.",
    "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
-   "fonte": "mod/converse/A033_Mariah.u6s:11-15 (IF condizione e guardia «già detto»; SETF 1 a :13)"
+   "fonte": "mod/converse/A033_Mariah.u6s:11-15 (IF condizione e guardia «già detto»; SETF 1 a :13; JUMP L900)"
   },
   {
    "id": "R09",
@@ -137,9 +137,9 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "runa_compassione/runa",
-   "argomento": "della runa che Ariana ti ha prestato",
-   "riassunto": "Anya parla della runa che sua figlia ti ha prestato.",
-   "diario": "Anya sa che Ariana ti ha prestato la sua runa.",
+   "argomento": "della runa che Ariana vi ha prestato",
+   "riassunto": "Anya parla della runa che sua figlia vi ha prestato.",
+   "diario": "Anya sa che Ariana vi ha prestato la sua runa.",
    "battuta": "\"Ariana mi ha detto di avervi prestato la sua runa. Da allora non parla d'altro: la sua runa, nelle mani dell'Avatar!\"",
    "solo_se": [
     {
@@ -160,9 +160,9 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "runa_compassione/runa",
-   "argomento": "della bugia che hai detto ad Ariana",
-   "riassunto": "Anya viene a sapere come hai avuto la runa di sua figlia.",
-   "diario": "Anya sa della bugia che hai detto ad Ariana.",
+   "argomento": "della bugia che avete detto ad Ariana",
+   "riassunto": "Anya viene a sapere come avete avuto la runa di sua figlia.",
+   "diario": "Anya sa della bugia che avete detto ad Ariana.",
    "battuta": "Il suo sorriso si spegne quando vi vede. \"Ariana dice che le avete raccontato che vi avevo dato il permesso di prendere la runa. Io non ve l'ho mai dato.\" \"Credevo che l'onestà vi stesse più a cuore.\"",
    "solo_se": [
     {
@@ -183,8 +183,8 @@
    "tipo": "compagnia",
    "stato_di": "giocatore",
    "passo": "sherry/si_unisce",
-   "argomento": "di Sherry, la topolina che viaggia con te",
-   "riassunto": "Cullen il fornaio si accorge della topolina che viaggia con te.",
+   "argomento": "di Sherry, la topolina che viaggia con voi",
+   "riassunto": "Cullen il fornaio si accorge della topolina che viaggia con voi.",
    "diario": "Cullen scopre Sherry nel suo forno, e per stavolta chiude un occhio.",
    "battuta": "Vede Sherry e resta di sasso. \"Un topo? Nel mio forno?!\" Guarda meglio. \"Un momento... non è la piccola amica di Lord British?\" \"E va bene, per stavolta. Ma che tenga i baffi lontani dal mio impasto!\"",
    "fonte": "mod/converse/A025_Cullen.u6s:36-40 (IF condizione e guardia «già detto»; SETF 1 a :39)"
@@ -230,7 +230,7 @@
    "passo": "runa_giustizia/runa",
    "argomento": "della runa trovata sotto la pianta",
    "riassunto": "Boskin, dalla sua cella, viene a sapere che il suo nascondiglio è stato trovato.",
-   "diario": "Boskin sa che hai trovato la runa sotto la pianta.",
+   "diario": "Boskin sa che avete trovato la runa sotto la pianta.",
    "battuta": "Sogghigna dietro le sbarre. \"Allora l'avete trovata, sotto la pianta! E mo', pe' tirarmi fuori de qua...\"",
    "fonte": "mod/converse/A060_Boskin.u6s:45-49 (IF condizione e guardia «già detto»; SETF 2 a :48)"
   },
@@ -244,8 +244,8 @@
    "stato_di": "giocatore",
    "passo": "runa_sacrificio/gilda",
    "argomento": "della gilda degli artigiani",
-   "riassunto": "Gwenno viene a sapere che fai parte della gilda degli artigiani di Minoc.",
-   "diario": "Gwenno sa che ora fai parte della gilda di Selganor.",
+   "riassunto": "Gwenno viene a sapere che fate parte della gilda degli artigiani di Minoc.",
+   "diario": "Gwenno sa che ora fate parte della gilda di Selganor.",
    "battuta": "\"Ora fate parte della gilda a pieno titolo! Allora l'avete imparata, 'Pietre'. Iolo non la smetterà più di vantarsene.\"",
    "fonte": "mod/converse/A066_Gwenno.u6s:14-18 (IF condizione e guardia «già detto»; SETF 1 a :17)"
   },
@@ -258,10 +258,10 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "runa_umilta/runa",
-   "argomento": "di ciò che hai detto di lui a Lord Antonio",
-   "riassunto": "Conor viene a sapere che cosa hai detto di lui a Lord Antonio.",
-   "diario": "Conor sa che l'hai indicato a Lord Antonio come l'uomo più umile del paese.",
-   "battuta": "Sembra un po' imbarazzato. \"Lord Antonio mi ha detto che gli avete fatto il mio nome, come dell'uomo più umile del paese. Sono certo che qui ce ne sono tanti più umili di me.\"",
+   "argomento": "di ciò che avete detto di lui a Lord Antonio",
+   "riassunto": "Conor viene a sapere che cosa avete detto di lui a Lord Antonio.",
+   "diario": "Conor sa che l'avete indicato a Lord Antonio come l'uomo più umile del paese.",
+   "battuta": "Sembra un po' imbarazzato. \"Lord Antonio mi ha detto che per lui l'uomo più umile del paese sono io, e che il mio nome gliel'avete fatto voi. Sono certo che qui ce ne sono tanti più umili di me.\"",
    "fonte": "mod/converse/A094_Conor.u6s:20-24 (IF condizione e guardia «già detto»; SETF 1 a :23)"
   },
   {
@@ -291,7 +291,7 @@
    "passo": "runa_onesta/runa",
    "argomento": "della Runa dell'Onestà e di Beyvin",
    "riassunto": "Lord Aganar riconosce la runa che aveva affidato a un vecchio amico.",
-   "diario": "Aganar apprende da te la morte di Beyvin.",
+   "diario": "Aganar apprende da voi la morte di Beyvin.",
    "battuta": "Gli mostrate la Runa dell'Onestà. Per un lungo momento non dice nulla. \"Quella pietra l'avevo affidata a Beyvin. Finché era vivo, non se ne sarebbe mai separato.\" \"Dunque se n'è andato, e io non ne sapevo niente. Riposa in pace, vecchio amico. Custoditela bene, Avatar: è quello che lui avrebbe voluto.\"",
    "fonte": "mod/converse/A039_Aganar.u6s:22-26 (IF condizione e guardia «già detto»; SETF 1 a :25)"
   },
@@ -304,11 +304,11 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "santuari/santuario_1",
-   "argomento": "della tua meditazione all'altare della Compassione",
-   "riassunto": "Gertan, ferito a Cove, viene a sapere della tua meditazione all'altare della Compassione.",
-   "diario": "Gertan sa che hai recitato il mantra all'altare dove caddero i suoi uomini.",
+   "argomento": "della vostra meditazione all'altare della Compassione",
+   "riassunto": "Gertan, ferito a Cove, viene a sapere della vostra meditazione all'altare della Compassione.",
+   "diario": "Gertan sa che avete recitato il mantra all'altare dove caddero i suoi uomini.",
    "battuta": "Si solleva a fatica su un gomito. \"Avete recitato il mantra proprio all'altare dove caddero i miei uomini? Allora non sono caduti invano.\"",
-   "fonte": "mod/converse/B025_Gertan.u6s:21-26 (IF condizione e guardia «già detto»; SETF 1 a :24)"
+   "fonte": "mod/converse/B025_Gertan.u6s:21-26 (IF condizione e guardia «già detto»; SETF 1 a :24; JUMP L001)"
   },
   {
    "id": "R18",
@@ -320,8 +320,8 @@
    "stato_di": "giocatore",
    "passo": "fantasma_quenton/pace",
    "argomento": "di suo padre, che ha trovato pace",
-   "riassunto": "Marney ascolta da te le ultime parole di suo padre.",
-   "diario": "A Skara Brae, Marney sa chi ha ucciso suo padre.",
+   "riassunto": "Marney ascolta da voi le ultime parole di suo padre.",
+   "diario": "Marney ha avuto da voi le ultime parole di suo padre, e sa chi lo ha ucciso.",
    "battuta": "Le riferite le ultime parole di suo padre: ha trovato pace, e vi ha chiesto di vegliare su di lei. Resta a lungo in silenzio. \"Dicono che sia stato Michael. Michael, che mi sorrideva così...\" Si asciuga gli occhi. \"Stanotte ho sognato mio padre: rammendava le reti e canticchiava. Grazie.\"",
    "fonte": "mod/converse/A089_Marney.u6s:39-42 (IF condizione e guardia «già detto»; SETF 2 a :41)"
   },
@@ -397,7 +397,7 @@
    "argomento": "di quella notte",
    "riassunto": "Stivius, il testimone di quella notte, torna su ciò che aveva detto.",
    "diario": "Stivius ammette che dei gargoyle parlava perché ne parlavano tutti.",
-   "battuta": "\"Sì. Ok. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
+   "battuta": "\"Sì. Bene. Sì.\" Non riesce a guardarvi negli occhi. \"Quella notte... avevo bevuto un po'. Ho detto gargoyle perché tutti dicevano gargoyle. Sì.\"",
    "fonte": "mod/converse/A084_Stivius.u6s:33-37 (IF condizione e guardia «già detto»; SETF 1 a :36)"
   },
   {
@@ -409,9 +409,9 @@
    "tipo": "compagnia",
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/beh_lem",
-   "argomento": "di Beh Lem, il gargoyle che viaggia con te",
+   "argomento": "di Beh Lem, il gargoyle che viaggia con voi",
    "riassunto": "Dupre dice la sua sul gargoyle che viaggia con la compagnia.",
-   "diario": "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con te.",
+   "diario": "Dupre dorme con un occhio aperto da quando Beh Lem viaggia con voi.",
    "battuta": "\"Giusto perché lo sappiate: finché c'è il nostro amico gargoyle, dormo con un occhio aperto.\" \"...Anche se, lo ammetto, porta la sua parte del carico.\"",
    "fonte": "mod/converse/A002_Dupre.u6s:19-24 (IF condizione e guardia «già detto»; SETF 1 a :22; JUMP L000)"
   },
@@ -425,7 +425,7 @@
    "stato_di": "giocatore",
    "passo": null,
    "argomento": "di come la gente guarda la compagnia",
-   "riassunto": "Quando il tuo karma scende sotto 40, Dupre se ne accorge.",
+   "riassunto": "Quando il vostro karma scende sotto 40, Dupre se ne accorge.",
    "diario": "Dupre non è contento di come la gente guarda la compagnia.",
    "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
    "soglia": 40,
@@ -444,8 +444,8 @@
    "missione": "fuochi_fatui",
    "argomento": "dei fuochi fatui",
    "riassunto": "Shamino si stupisce che i fuochi fatui parlino.",
-   "diario": "Shamino sa che hai parlato con un fuoco fatuo.",
-   "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più Spiritwood con gli stessi occhi.\"",
+   "diario": "Shamino sa che avete parlato con un fuoco fatuo.",
+   "battuta": "\"Dunque i fuochi fatui parlano! Tanti anni nei boschi, e non ne avevo mai sentito uno dire una parola. Non attraverserò più il Bosco degli Spiriti con gli stessi occhi.\"",
    "fonte": "mod/converse/A003_Shamino.u6s:21-26 (IF condizione e guardia «già detto»; SETF 1 a :24; JUMP L000)"
   },
   {
@@ -458,9 +458,9 @@
    "stato_di": "giocatore",
    "passo": null,
    "argomento": "delle bestie che evitano la compagnia",
-   "riassunto": "Quando il tuo karma scende sotto 40, Shamino lo legge nella foresta.",
+   "riassunto": "Quando il vostro karma scende sotto 40, Shamino lo legge nella foresta.",
    "diario": "Shamino nota che le bestie della foresta evitano la compagnia.",
-   "battuta": "\"Ora le bestie della foresta ci evitano. Loro capiscono, amico mio, anche quando noi facciamo finta di niente.\"",
+   "battuta": "\"Ora le bestie della foresta ci evitano. Loro capiscono, credetemi, anche quando noi facciamo finta di niente.\"",
    "soglia": 40,
    "si_rispegne": 50,
    "fonte": "mod/converse/A003_Shamino.u6s:43-47 (IF condizione e guardia «già detto»; SETF 2 a :46); :18-19 CLEARF 2 col karma a 50 o piu'"
@@ -475,7 +475,7 @@
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/lingua",
    "argomento": "della lingua dei gargoyle",
-   "riassunto": "Iolo si interessa alla lingua dei gargoyle che hai imparato.",
+   "riassunto": "Iolo si interessa alla lingua dei gargoyle che avete imparato.",
    "diario": "Iolo prova a mettere in musica la lingua dei gargoyle.",
    "battuta": "\"Sapete, sto provando a mettere in musica qualche parola della loro lingua. Il gargoyle ha un bel ritmo, se non vi danno fastidio i ringhi.\"",
    "fonte": "mod/converse/A004_Iolo.u6s:19-24 (IF condizione e guardia «già detto»; SETF 1 a :22; JUMP L000)"
@@ -490,7 +490,7 @@
    "stato_di": "giocatore",
    "passo": null,
    "argomento": "di una canzone poco lusinghiera",
-   "riassunto": "Quando il tuo karma scende sotto 40, Iolo ne sente cantare.",
+   "riassunto": "Quando il vostro karma scende sotto 40, Iolo ne sente cantare.",
    "diario": "Iolo ha sentito un menestrello cantare male della compagnia.",
    "battuta": "\"Nell'ultima città ho sentito un menestrello cantare di noi, e non era una canzone lusinghiera. Non mi era mai capitato.\"",
    "soglia": 40,
@@ -521,9 +521,9 @@
    "tipo": "karma",
    "stato_di": "giocatore",
    "passo": null,
-   "argomento": "della tua aureola",
-   "riassunto": "Quando il tuo karma scende sotto 20, Chuckles ne fa una filastrocca.",
-   "diario": "Chuckles canta una filastrocca sulla tua virtù perduta.",
+   "argomento": "della vostra aureola",
+   "riassunto": "Quando il vostro karma scende sotto 20, Chuckles ne fa una filastrocca.",
+   "diario": "Chuckles canta una filastrocca sulla vostra virtù perduta.",
    "battuta": "\"Ehi oh, trallallà, l'aureola se ne va! La virtù è andata a fondo, e ride il furfante giocondo!\"",
    "soglia": 20,
    "si_rispegne": 30,
@@ -539,8 +539,8 @@
    "stato_di": "giocatore",
    "passo": "libro_profezie/traduzione",
    "argomento": "della profezia del Falso Profeta",
-   "riassunto": "Lord British viene a sapere della profezia che ti chiama Falso Profeta, e non ti crede malvagio.",
-   "diario": "Lord British sa della profezia dei gargoyle, e non dubita di te.",
+   "riassunto": "Lord British viene a sapere della profezia che vi chiama Falso Profeta, e non vi crede malvagio.",
+   "diario": "Lord British sa della profezia dei gargoyle, e non dubita di voi.",
    "battuta": "\"Mariah mi ha scritto del libro che le avete portato. Dunque i gargoyle vi chiamano il loro Falso Profeta, e vorrebbero la vostra vita per salvare il loro mondo.\" \"Io vi conosco, e so che in voi non c'è malvagità. Eppure mi chiedo quale torto credano di aver subito.\"",
    "fonte": "mod/converse/A005_Lord_British.u6s:131-135 (IF condizione e guardia «già detto»; SETF 4 a :133; JUMP L900)"
   },
@@ -554,8 +554,8 @@
    "stato_di": "giocatore",
    "passo": "sacra_missione/mantra",
    "argomento": "della sacra missione",
-   "riassunto": "Lord British riconosce in te lo sguardo di chi ha cominciato la sacra missione.",
-   "diario": "Lord British ti benedice per la sacra missione.",
+   "riassunto": "Lord British riconosce in voi lo sguardo di chi ha cominciato la sacra missione.",
+   "diario": "Lord British vi benedice per la sacra missione.",
    "battuta": "Vi scruta a lungo in volto. \"Ho visto quello sguardo una volta sola: il giorno in cui partiste per l'Abisso, in cerca del Codex. Andate con la mia benedizione, ovunque vi porti la vostra missione.\"",
    "fonte": "mod/converse/A005_Lord_British.u6s:136-140 (IF condizione e guardia «già detto»; SETF 6 a :138; JUMP L900)"
   },
@@ -569,10 +569,10 @@
    "stato_di": "giocatore",
    "passo": "libro_profezie/traduzione",
    "argomento": "della profezia letta da Mariah",
-   "riassunto": "Nystul viene a sapere che Mariah ha letto la profezia, e ti mette in guardia.",
-   "diario": "Nystul ti mette in guardia: un popolo spaventato è un popolo pericoloso.",
+   "riassunto": "Nystul viene a sapere che Mariah ha letto la profezia, e vi mette in guardia.",
+   "diario": "Nystul vi mette in guardia: un popolo spaventato è un popolo pericoloso.",
    "battuta": "\"Dunque Mariah ha letto il libro, finalmente. Una profezia sulla fine del loro mondo, e la colpa gettata ai vostri piedi!\" \"Studio la magia da tutta la vita, e non ho mai sentito niente di simile. State in guardia, Avatar: un popolo spaventato è un popolo pericoloso.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
-   "fonte": "mod/converse/A006_Nystul.u6s:71-75 (IF condizione e guardia «già detto»; SETF 2 a :73; BYE)"
+   "fonte": "mod/converse/A006_Nystul.u6s:74-78 (IF condizione e guardia «già detto»; SETF 2 a :76; BYE)"
   },
   {
    "id": "R36",
@@ -583,9 +583,9 @@
    "tipo": "impresa",
    "stato_di": "giocatore",
    "passo": "libro_profezie/traduzione",
-   "argomento": "della profezia che vuole la tua morte",
-   "riassunto": "Geoffrey viene a sapere della profezia dei gargoyle e si schiera con te.",
-   "diario": "Geoffrey sa della profezia: chi vuole la tua vita dovrà vedersela con lui.",
+   "argomento": "della profezia che vuole la vostra morte",
+   "riassunto": "Geoffrey viene a sapere della profezia dei gargoyle e si schiera con voi.",
+   "diario": "Geoffrey sa della profezia: chi vuole la vostra vita dovrà vedersela con lui.",
    "battuta": "\"Avatar, ho saputo che cosa dice di voi quel libro dei gargoyle: che solo la vostra morte può salvare la loro razza.\" \"Che vengano pure. Qualunque gargoyle voglia la vostra vita dovrà prima vedersela con me.\"",
    "fonte": "mod/converse/A007_Geoffrey.u6s:60-64 (IF condizione e guardia «già detto»; SETF 4 a :62; BYE)"
   },
@@ -599,7 +599,7 @@
    "stato_di": "giocatore",
    "passo": "libro_profezie/traduzione",
    "argomento": "della profezia del Falso Profeta",
-   "riassunto": "Iolo commenta la profezia che ti dà la parte del cattivo.",
+   "riassunto": "Iolo commenta la profezia che vi dà la parte del cattivo.",
    "diario": "Iolo scriverà la versione vera della profezia.",
    "battuta": "\"Una profezia che vi dà la parte del cattivo! Ho cantato cento ballate con dentro un falso profeta, e non avrei mai pensato di viaggiarci insieme.\" \"Non preoccupatevi: la versione vera la scriverò io. Qualcuno dovrà pur farlo.\"",
    "fonte": "mod/converse/A004_Iolo.u6s:30-35 (IF condizione e guardia «già detto»; SETF 3 a :33; JUMP L000)"
@@ -614,7 +614,7 @@
    "stato_di": "giocatore",
    "passo": "santuari/santuario_1",
    "argomento": "del Santuario della Compassione",
-   "riassunto": "Iolo, il bardo, parla della Compassione dopo la tua meditazione al suo santuario.",
+   "riassunto": "Iolo, il bardo, parla della Compassione dopo la vostra meditazione al suo santuario.",
    "diario": "Iolo parla della Compassione, la virtù del bardo.",
    "battuta": "\"Dunque avete meditato al Santuario della Compassione. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\" \"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\"",
    "fonte": "mod/converse/A004_Iolo.u6s:36-41 (IF condizione e guardia «già detto»; SETF 4 a :39; JUMP L000)"
@@ -629,7 +629,7 @@
    "stato_di": "giocatore",
    "passo": "troppo_tardi/statue",
    "argomento": "delle tre statue delle catacombe",
-   "riassunto": "Iolo ripensa ai vecchi nemici dell'Avatar dopo che hai ascoltato le tre statue delle catacombe.",
+   "riassunto": "Iolo ripensa ai vecchi nemici dell'Avatar dopo che avete ascoltato le tre statue delle catacombe.",
    "diario": "Iolo dovrà riscrivere le sue canzoni su Mondain, Minax ed Exodus.",
    "battuta": "\"Mondain, Minax ed Exodus. Ho passato la vita intera a cantare quanto fossero malvagi.\" \"E ora, giù in quelle catacombe, parlano come vecchi maestri. Mi toccherà riscrivere metà delle mie canzoni.\"",
    "fonte": "mod/converse/A004_Iolo.u6s:42-47 (IF condizione e guardia «già detto»; SETF 5 a :45; JUMP L000)"
@@ -659,8 +659,8 @@
    "stato_di": "giocatore",
    "passo": "santuari/santuario_6",
    "argomento": "del Santuario della Spiritualità",
-   "riassunto": "Shamino, il ranger, parla della Spiritualità dopo la tua meditazione al suo santuario.",
-   "diario": "Shamino dorme meglio da quando hai meditato al Santuario della Spiritualità.",
+   "riassunto": "Shamino, il ranger, parla della Spiritualità dopo la vostra meditazione al suo santuario.",
+   "diario": "Shamino dorme meglio da quando avete meditato al Santuario della Spiritualità.",
    "battuta": "\"Da quando avete pronunciato il mantra al Santuario della Spiritualità, dormo come non dormivo da anni.\" \"Strano. I santuari non mi hanno mai detto molto: lo spirito l'ho sempre trovato più facilmente sotto gli alberi.\"",
    "fonte": "mod/converse/A003_Shamino.u6s:37-42 (IF condizione e guardia «già detto»; SETF 4 a :40; JUMP L000)"
   },
@@ -674,8 +674,8 @@
    "stato_di": "giocatore",
    "passo": "libro_profezie/traduzione",
    "argomento": "del sacrificio del falso profeta",
-   "riassunto": "Dupre scherza sulla profezia, ma non lascerà che ti sacrifichino.",
-   "diario": "Dupre proporrebbe ai gargoyle un cinghiale arrosto al posto tuo.",
+   "riassunto": "Dupre scherza sulla profezia, ma non lascerà che vi sacrifichino.",
+   "diario": "Dupre proporrebbe ai gargoyle un cinghiale arrosto al posto vostro.",
    "battuta": "\"'Solo il sacrificio del falso profeta', eh? Ho un'idea migliore: sacrifichino un bel cinghiale arrosto, e ce lo dividiamo tutti.\" \"...No? Be', nessuno vi sacrificherà finché riesco ancora a sollevare una spada.\"",
    "fonte": "mod/converse/A002_Dupre.u6s:29-34 (IF condizione e guardia «già detto»; SETF 3 a :32; JUMP L000)"
   },
@@ -689,7 +689,7 @@
    "stato_di": "giocatore",
    "passo": "santuari/santuario_5",
    "argomento": "del Santuario dell'Onore",
-   "riassunto": "Dupre, il paladino, parla dell'Onore dopo la tua meditazione al suo santuario.",
+   "riassunto": "Dupre, il paladino, parla dell'Onore dopo la vostra meditazione al suo santuario.",
    "diario": "Dupre parla dell'Onore, la prima lezione che gli hanno insegnato.",
    "battuta": "\"Il Santuario dell'Onore... sono contento che lì abbiate pronunciato il mantra. L'onore è stata la prima cosa che mi hanno insegnato, prima ancora di darmi una spada.\" \"Certi giorni penso che fosse la lezione più difficile.\"",
    "fonte": "mod/converse/A002_Dupre.u6s:35-40 (IF condizione e guardia «già detto»; SETF 4 a :38; JUMP L000)"
@@ -704,7 +704,7 @@
    "stato_di": "giocatore",
    "passo": "libro_profezie/sin_vraal",
    "argomento": "di Sin'Vraal",
-   "riassunto": "Mariah viene a sapere che hai trovato Sin'Vraal, il gargoyle del deserto.",
+   "riassunto": "Mariah viene a sapere che avete trovato Sin'Vraal, il gargoyle del deserto.",
    "diario": "Mariah offrirebbe a Sin'Vraal una sedia accanto alla sua, al Lycaeum.",
    "battuta": "Si sporge verso di voi, impaziente. \"Avete trovato Sin'Vraal, nel deserto! Da quando vi ho letto quella profezia non ho pensato quasi ad altro.\" \"Se mai volesse venire al Lycaeum, avrà una sedia accanto alla mia, gargoyle o no.\"",
    "fonte": "mod/converse/A033_Mariah.u6s:18-21 (IF condizione e guardia «già detto»; SETF 2 a :20)"
@@ -719,8 +719,8 @@
    "stato_di": "giocatore",
    "passo": "terra_gargoyle/beh_lem",
    "argomento": "di suo figlio Beh Lem",
-   "riassunto": "Valkadesh vede suo figlio Beh Lem nella tua compagnia.",
-   "diario": "Valkadesh ti affida suo figlio Beh Lem.",
+   "riassunto": "Valkadesh vede suo figlio Beh Lem nella vostra compagnia.",
+   "diario": "Valkadesh vi affida suo figlio Beh Lem.",
    "battuta": "Valkadesh si volta verso Beh Lem, e il suo viso severo si addolcisce. \"Vedere mio figlio al vostro fianco!\" \"Confidare che abbia scelto bene i suoi compagni. Chiedervi di vegliare su di lui.\"",
    "fonte": "mod/converse/B070_Valkadesh.u6s:58-62 (IF condizione e guardia «già detto»; SETF 1 a :61)"
   },

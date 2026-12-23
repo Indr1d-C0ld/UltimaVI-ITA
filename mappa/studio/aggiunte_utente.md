@@ -24,7 +24,7 @@ Verifiche fatte sul codice:
   personale per quell'attore, usarlo al posto della voce LZW di PORTRAIT.A/B/Z.
 - Portale: carica immagine -> anteprima gia' ridotta a 56x64 nella tavolozza U6 (conversione nel browser con
   canvas: ridimensionamento + colore piu' vicino o dithering) -> conferma. L'upload lo scrive www-data in
-  privato/appunti/ritratti/; il cronista (randolph) lo valida (PNG 56x64, apertura con O_NOFOLLOW) e lo copia
+  privato/appunti/ritratti/; il cronista (l'utente che gioca) lo valida (PNG 56x64, apertura con O_NOFOLLOW) e lo copia
   in privato/ritratti/ da cui legge il gioco. Sempre facoltativo e reversibile (ripristina originale).
 - Attenzione da dire all'utente: foto di persone reali restano private, mai condivise in automatico.
 

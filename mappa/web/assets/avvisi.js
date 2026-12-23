@@ -14,6 +14,10 @@
      salvataggio  l'ultimo punto salvato (salvataggio o caricamento nel registro: api.php, campo cronaca) ha piu' di
                   mezz'ora, a gioco acceso
      sessione     la sessione aperta compie due ore, poi ogni ora in piu'
+     traguardi    onda 3 (sito.md proposta 2): un traguardo sbloccato o un passo di missione compiuto, appena il cronista
+                  lo scrive (api.php, campo cronaca.novita: le ultime righe 'traguardo' e 'quest'); col collegamento alla
+                  carta fra i Traguardi o alla riga del Diario. Sono cose fatte: niente da coprire a nessun livello di
+                  spoiler; un passo chiuso da un'altra strada non si annuncia
    Mai un avviso d'eclissi (la lancia il giocatore). Ogni avviso nasce dal confronto fra due stati: il primo che la
    pagina vede e' solo il punto di partenza, quindi niente avvisi all'apertura; passando da una pagina all'altra
    nella stessa scheda il punto di partenza e' l'ultimo stato visto (sessionStorage, se e' di meno di 90 secondi fa).
@@ -29,7 +33,7 @@
   if (!U6) return;
   var el = U6.el, esc = U6.esc;
 
-  var TIPI = ['trono', 'portale', 'riposo', 'salute', 'salvataggio', 'sessione'];
+  var TIPI = ['trono', 'portale', 'riposo', 'salute', 'salvataggio', 'sessione', 'traguardi'];
   var DI_SERIE = { pagina: true, notifiche: false, spenti: [], meta: null };
   // il recinto del fossato del castello di Lord British (genera_album.py, personaggi.js RECINTO)
   var CASTELLO = { x0: 281, y0: 336, x1: 333, y1: 391, z: 0 };
@@ -109,7 +113,27 @@
       var ore = Math.floor((adesso - inizio) / 3600000);
       if (ore < SESSIONE_VECCHIA) c.sessione = { id: cr.sessione, ore: ore >= PRIMA_ORA_SESSIONE ? ore : 0 };
     }
+    // le ultime righe di traguardi e missioni: l'id piu' alto, e le righe (al confronto si annunciano quelle piu' nuove)
+    if (cr && Array.isArray(cr.novita)) {
+      var voci = cr.novita.filter(function (v) { return v && typeof v.id === 'number'; });
+      c.novita = { ultimo: voci.reduce(function (m, v) { return Math.max(m, v.id); }, 0), voci: voci };
+    }
     return c;
+  }
+  // «Traguardo sbloccato: Le otto rune.» -> «Le otto rune»; «La Runa dell'Umilta': Hai indicato...» -> [missione, passo]
+  function novita(prima, ora) {
+    if (!prima || !ora || !(ora.ultimo > prima.ultimo)) return [];
+    return ora.voci.filter(function (v) { return v.id > prima.ultimo; }).sort(function (a, b) { return a.id - b.id; }).map(function (v) {
+      var t = String(v.testo || '').replace(/\s*\(già compiuto prima del diario\)/, '');
+      if (v.tipo === 'traguardo') {
+        return { tipo: 'traguardi', titolo: 'Traguardo sbloccato', testo: t.replace(/^Traguardo sbloccato:\s*/, '').replace(/\.$/, ''),
+          href: 'traguardi.php#t=' + encodeURIComponent(String(v.rif || '')), collegamento: 'fra i Traguardi' };
+      }
+      if (v.tipo !== 'quest' || +v.escluso) return null;
+      var i = t.indexOf(': ');
+      return { tipo: 'traguardi', titolo: 'Passo compiuto' + (i > 0 ? ': ' + t.slice(0, i) : ''), testo: i > 0 ? t.slice(i + 2) : t,
+        href: 'diario.php#evento=' + v.id, collegamento: 'nel Diario' };
+    }).filter(Boolean);
   }
 
   // --- i cambiamenti --------------------------------------------------------------------------------------------------
@@ -153,6 +177,8 @@
       avvisi.push({ tipo: 'sessione', titolo: 'Giocate da ' + ora.sessione.ore + ' ore',
         testo: 'Una pausa? Britannia vi aspetta dove l\'avete lasciata.' });
     }
+    // al piu' tre per volta (un caricamento che porta molte righe insieme non riempie lo schermo)
+    if (acceso('traguardi', p)) novita(prima.novita, ora.novita).slice(-3).forEach(function (a) { avvisi.push(a); });
     return avvisi;
   }
   function elenco(v) { return v.length > 1 ? v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1] : v[0] || ''; }
@@ -215,7 +241,14 @@
     d.appendChild(t);
     d.appendChild(document.createElement('br'));
     d.appendChild(document.createTextNode(a.testo));
-    d.addEventListener('click', function () { togli(d); });
+    if (a.href) {
+      var l = document.createElement('a');
+      l.href = a.href;
+      l.textContent = a.collegamento || 'apri';
+      d.appendChild(document.createTextNode(' · '));
+      d.appendChild(l);
+    }
+    d.addEventListener('click', function (e) { if (!e.target.closest('a')) togli(d); });
     var vecchi = c.querySelectorAll('.avviso-gioco');
     for (var i = 0; i <= vecchi.length - MAX_AVVISI; i++) togli(vecchi[i]);
     c.appendChild(d);
@@ -235,13 +268,15 @@
   }
   function notifica(a) {
     // due schede del sito vedono lo stesso cambiamento: la notifica la manda la prima
-    var inviati = U6.leggi('avvisi.inviati', {}) || {}, adesso = Date.now();
-    if (inviati[a.tipo] && adesso - inviati[a.tipo] < DOPPIONE) return;
-    inviati[a.tipo] = adesso;
+    // (per i traguardi la chiave e' la riga, non il tipo: due traguardi nello stesso minuto sono due notifiche)
+    var inviati = U6.leggi('avvisi.inviati', {}) || {}, adesso = Date.now(), chiave = a.href || a.tipo;
+    if (inviati[chiave] && adesso - inviati[chiave] < DOPPIONE) return;
+    Object.keys(inviati).forEach(function (k) { if (adesso - inviati[k] >= DOPPIONE) delete inviati[k]; });
+    inviati[chiave] = adesso;
     U6.scrivi('avvisi.inviati', inviati);
     try {
-      var n = new Notification(a.titolo, { body: a.testo, tag: 'u6-' + a.tipo, lang: 'it', icon: 'assets/icona.png' });
-      n.onclick = function () { window.focus(); n.close(); };
+      var n = new Notification(a.titolo, { body: a.testo, tag: 'u6-' + (a.href || a.tipo), lang: 'it', icon: 'assets/icona.png' });
+      n.onclick = function () { window.focus(); if (a.href) location.href = a.href; n.close(); };
     } catch (e) { /* un browser che vuole il service worker per le notifiche: restano quelle nella pagina */ }
   }
 

@@ -1,0 +1,460 @@
+{
+ "descrizione": "F6.4, dialoghi seconda meta' (agente dialoghi-b, 9/10/2026): quattro dei sei fili sciolti (i fiori di Manrel, la carta di Nathaniel, il demone del deserto, le due sorelle) e le varianti di Lenora e Boskin dopo R13 e R14. Generato da f6/prove/f64/dialoghi-b/elenco_f64b.py dai listati di mod/converse e da testi_f64b.py (le traduzioni sono quelle di traduzione/dialoghi.po).",
+ "regole": "Karma nuovo una volta sola, dietro un bit che non si spegne; l'unica penalita' nuova e' -2 a ogni bugia a Karina (D23 a). Oggetti solo letti (OBJINPARTY), oro dall'Avatar. Niente IF annidati. Parole chiave nuove: «kari,sist» di Penumbra, «trea,teso» di Sylaina. Tutti i bit nuovi liberi prima (bit_prima.txt) e usati solo da questi listati dopo (bit_dopo.txt). Le varianti di Lenora e Boskin non sono reazioni: niente bit, karma o righe di diario.",
+ "fili": [
+  {
+   "id": "fiori_per_beyvin",
+   "titolo": "I fiori per Beyvin",
+   "decisioni": "D20 a, D22 a, D23 a",
+   "fonte_progetto": "mappa/studio/PROGETTO_F6.md par. 3.4; mappa/studio/_lavoro/f6/fili.md par. 4.3",
+   "listati": [
+    "mod/converse/A040_Manrel.u6s"
+   ],
+   "png": [
+    {
+     "nome": "Manrel",
+     "npc": 40,
+     "citta": "Moonglow"
+    }
+   ],
+   "bit_accesi": [
+    {
+     "npc": 40,
+     "bit": 1,
+     "riga": "mod/converse/A040_Manrel.u6s:153",
+     "stato_di": "giocatore",
+     "significato": "Manrel ha avuto la prova che i fiori sono arrivati alla tomba di Beyvin; il karma (+2) e' dato"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 40,
+     "bit": 7,
+     "significato": "fiori affidati (originale, src/converse/A040_Manrel.u6s:113)"
+    }
+   ],
+   "oggetti_letti": [
+    {
+     "obj": 139,
+     "nome": "fiori",
+     "uso": "nella compagnia (anche in una borsa nell'originale): nessuna domanda, nessuna penalita'"
+    },
+    {
+     "obj": 242,
+     "nome": "Runa dell'Onesta'",
+     "uso": "nella compagnia: la prova della visita alla tomba"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 2,
+     "quando": "una volta sola, al si' con la runa",
+     "riga": "mod/converse/A040_Manrel.u6s:154"
+    }
+   ],
+   "parole_nuove": [],
+   "come_si_arriva": "con il bit 7 (fiori affidati), la parola «fiori» (flow) o il ramo della cripta («beyvin», «cripta», «chiave», «porta», «serratura») portano a L002 (mod/converse/A040_Manrel.u6s:4)",
+   "condizioni": [
+    {
+     "caso": "bit 1 gia' acceso",
+     "esito": "solo il grazie",
+     "battuta": {
+      "riga": "mod/converse/A040_Manrel.u6s:131",
+      "en": "\"Thank you again for the flowers you left for Beyvin.\"",
+      "it": "\"Grazie ancora per i fiori che avete lasciato a Beyvin.\""
+     }
+    },
+    {
+     "caso": "fiori (139) nella compagnia",
+     "esito": "nessuna domanda, nessun karma",
+     "condizione_listato": "IF d3:139 d3:0 OBJINPARTY d4:32769 NE EVAL",
+     "battuta": {
+      "riga": "mod/converse/A040_Manrel.u6s:135",
+      "en": "\"I see you still have flowers with you. Leave them at his tomb when you can; that's all I ask.\"",
+      "it": "\"Vedo che avete ancora dei fiori con voi. Lasciateli sulla sua tomba quando potete: è tutto ciò che vi chiedo.\""
+     }
+    },
+    {
+     "caso": "senza fiori: la domanda (dopo la riga originale «Spero che abbiate avuto modo di portare i fiori.»)",
+     "battuta": {
+      "riga": "mod/converse/A040_Manrel.u6s:140",
+      "en": "\n\n\"Did you leave them at his tomb?\" ",
+      "it": "\n\n\"Li avete lasciati sulla sua tomba?\" "
+     }
+    },
+    {
+     "caso": "no",
+     "esito": "nessun karma",
+     "battuta": {
+      "riga": "mod/converse/A040_Manrel.u6s:144",
+      "en": "\"When you go, leave them for me. That's all I ask.\"",
+      "it": "\"Quando ci andrete, lasciateli per me. E' tutto ciò che vi chiedo.\""
+     }
+    },
+    {
+     "caso": "si', con la Runa dell'Onesta' (242) nella compagnia",
+     "esito": "SETF 1, +2 una volta sola",
+     "condizione_listato": "IF d3:242 d3:0 OBJINPARTY d4:32769 NE EVAL",
+     "battute": [
+      {
+       "riga": "mod/converse/A040_Manrel.u6s:150",
+       "en": "\"Then you've seen him...\"",
+       "it": "\"Allora l'avete visto...\""
+      },
+      {
+       "riga": "mod/converse/A040_Manrel.u6s:152",
+       "en": "\n\n\"He'd have liked daffodils better, but thank you.\"",
+       "it": "\n\n\"Avrebbe preferito i narcisi, ma grazie.\""
+      }
+     ]
+    },
+    {
+     "caso": "si', senza la runa",
+     "esito": "nessun karma, la domanda torna la volta dopo",
+     "battuta": {
+      "riga": "mod/converse/A040_Manrel.u6s:157",
+      "en": "\"I hope so.\"",
+      "it": "\"Lo spero.\""
+     }
+    }
+   ],
+   "per_il_sito": "passo con il bit 1 di Manrel (40). Gli indizi NON nominano la runa ne' la cripta prima del passo runa_onesta/runa (PROGETTO_F6.md par. 3.4; critica_fedelta.md, «Nota per gli indizi di Manrel»): «portategli una prova di essere stati nella tomba di Beyvin»; il resto solo con lo spoiler a «Tutto». Il dialogo non nomina la runa."
+  },
+  {
+   "id": "carta_di_nathaniel",
+   "titolo": "La carta di Nathaniel",
+   "decisioni": "D20 a, D23 a, D24 a",
+   "fonte_progetto": "PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.4",
+   "listati": [
+    "mod/converse/B048_Sylaina.u6s"
+   ],
+   "png": [
+    {
+     "nome": "Sylaina",
+     "npc": 147,
+     "citta": "vicino a Empath Abbey (84,179 dalle 11; con Sionnach, 179, dalla mezzanotte alle 3 non parla)"
+    }
+   ],
+   "bit_accesi": [
+    {
+     "npc": 147,
+     "bit": 1,
+     "riga": "mod/converse/B048_Sylaina.u6s:139",
+     "stato_di": "giocatore",
+     "significato": "Sylaina sa dove portava la carta di Nathaniel; il karma (+5) e' dato"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 116,
+     "bit": 4,
+     "significato": "Homer ha avuto il mantello di tempesta (src/converse/B017_Homer.u6s:187)"
+    },
+    {
+     "npc": 179,
+     "uso": "NPCNEARBY, originale: con Sionnach accanto lei congeda"
+    }
+   ],
+   "oggetti_letti": [
+    {
+     "obj": 389,
+     "nome": "tavola d'argento",
+     "uso": "nella compagnia: tesoro trovato"
+    }
+   ],
+   "tesoro_trovato": {
+    "condizione_listato": "IF d4:389 d3:0 OBJINPARTY d4:32769 NE d3:116 d3:4 FLAG LOR EVAL",
+    "righe": "mod/converse/B048_Sylaina.u6s:102, 112",
+    "come_nel_catalogo": "i passi mappa_strappata/tesoro (389) e mappa_strappata/mantello (bit 4 di Homer)",
+    "nota": "il mantello di tempesta (81) nella compagnia NON conta: nel mondo ce ne sono altri due (un cassettone a 233,131,0 a nord di Yew, W:dati/oggetti_0.json; un cadavere a 180,211,4, oggetti_4.json), e la battuta svelerebbe il tesoro a chi non l'ha trovato"
+   },
+   "karma": [
+    {
+     "quanto": 5,
+     "quando": "una volta sola, alla verita'",
+     "riga": "mod/converse/B048_Sylaina.u6s:140"
+    }
+   ],
+   "oro": "il dono lo paga l'Avatar (attore 1: OBJCOUNT, DELETE, NEW a Sylaina), quanto si vuole, senza karma (D24 a); col bit 1 lo si puo' rifare a «tesoro»",
+   "parole_nuove": [
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:106",
+     "en": "trea,teso",
+     "it": "teso,trea"
+    }
+   ],
+   "come_si_arriva": "«pirata», «mappa», «carta» (dopo la sua risposta di sempre) o «tesoro», col tesoro trovato e il bit 1 spento: la verita' a L009 (mod/converse/B048_Sylaina.u6s:132), poi il dono a L010",
+   "battute": [
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:113",
+     "en": "\"Treasure? What treasure?\"",
+     "it": "\"Un tesoro? Quale tesoro?\""
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:134",
+     "en": "\n\nYou tell her where her husband's chart led: to Captain Hawkins' buried treasure.",
+     "it": "\n\nLe raccontate dove portava la carta di suo marito: al tesoro sepolto del Capitano Hawkins."
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:136",
+     "en": "\n\n\"So the old scoundrel told me the truth, for once.\" She laughs, then her eyes mist over.",
+     "it": "\n\n\"Allora quel vecchio furfante, una volta tanto, mi aveva detto la verità.\" Ride, poi le si velano gli occhi."
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:138",
+     "en": "\n\n\"Sionnach says I should stop living on memories. Perhaps he's right.\"",
+     "it": "\n\n\"Sionnach dice che dovrei smettere di vivere di ricordi. Forse ha ragione.\""
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:144",
+     "en": "\n\nDo you give her a share of the gold? ",
+     "it": "\n\nLe date una parte dell'oro? "
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:153",
+     "en": "\nHow much do you give her? ",
+     "it": "\nQuanto oro le date? "
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:156",
+     "en": "You don't have that much.",
+     "it": "Non avete tutto quel denaro."
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:164",
+     "en": "\"Thank you, $G. I'll buy myself a new locket.\"",
+     "it": "\"Grazie, $G. Mi comprerò un medaglione nuovo.\""
+    },
+    {
+     "riga": "mod/converse/B048_Sylaina.u6s:96",
+     "en": "\"Fancy that: Nathaniel's old chart really did lead to a treasure. Thank you for telling me, $G.\"",
+     "it": "\"Pensate un po': la vecchia carta di Nathaniel portava davvero a un tesoro. Grazie di avermelo detto, $G.\""
+    }
+   ],
+   "per_il_sito": "passo con il bit 1 di Sylaina (147); il tesoro come nel catalogo (389 o bit 4 di Homer). Con Sionnach accanto Sylaina non parla: l'indizio dica di cercarla di giorno (f6/fili.md:169). La parola «tesoro» basta, anche «pirata» o «mappa»."
+  },
+  {
+   "id": "demone_del_deserto",
+   "titolo": "Il demone del deserto",
+   "decisioni": "D20 a, D21 a, D23 a",
+   "fonte_progetto": "PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.5; revisione L6",
+   "listati": [
+    "mod/converse/B058_de_Hugh.u6s",
+    "mod/converse/B060_Koranada.u6s"
+   ],
+   "png": [
+    {
+     "nome": "de Hugh",
+     "npc": 157,
+     "citta": "Serpent's Hold"
+    },
+    {
+     "nome": "Koranada",
+     "npc": 159,
+     "citta": "Serpent's Hold"
+    }
+   ],
+   "bit_accesi": [
+    {
+     "npc": 157,
+     "bit": 1,
+     "riga": "mod/converse/B058_de_Hugh.u6s:125",
+     "stato_di": "mondo",
+     "significato": "de Hugh ha rinunciato alla caccia (lo stato del mondo; nello stesso bit il karma dato)"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 141,
+     "bit": 0,
+     "significato": "Sin'Vraal conosciuto: gli si e' chiesto il nome (src/converse/B042_Sin_Vraal.u6s:10-13)",
+     "riga": "mod/converse/B058_de_Hugh.u6s:62"
+    },
+    {
+     "npc": 157,
+     "bit": 1,
+     "chi_legge": "Koranada",
+     "riga": "mod/converse/B060_Koranada.u6s:61"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 2,
+     "quando": "una volta sola, alla rinuncia",
+     "riga": "mod/converse/B058_de_Hugh.u6s:126"
+    }
+   ],
+   "parole_nuove": [],
+   "come_si_arriva": "a de Hugh «demone», «uccidere», «sin'vraal» (dopo la sua risposta di sempre), con il bit 0 di Sin'Vraal: L002 (mod/converse/B058_de_Hugh.u6s:118); poi «esercito» e «demone» dicono la rinuncia. A Koranada «coraggio» o «valore» col bit 1 di de Hugh",
+   "battute": [
+    {
+     "riga": "mod/converse/B058_de_Hugh.u6s:120",
+     "en": "\n\nYou tell him of Sin'Vraal: a gargoyle who cannot fly, who fled a life of slavery among his own kind and lives alone in the desert.",
+     "it": "\n\nGli raccontate di Sin'Vraal: un gargoyle che non sa volare, fuggito da una vita da schiavo fra i suoi simili, che vive solo nel deserto."
+    },
+    {
+     "riga": "mod/converse/B058_de_Hugh.u6s:122",
+     "en": "\n\n\"A runaway slave, alone among the anthills...\" He falls silent for a long while.",
+     "it": "\n\n\"Uno schiavo fuggiasco, solo fra i formicai...\" Resta a lungo in silenzio."
+    },
+    {
+     "riga": "mod/converse/B058_de_Hugh.u6s:124",
+     "en": "\n\n\"And I would have marched an army against him, to make my name. There is no glory in that. I shall find another deed worthy of note.\"",
+     "it": "\n\n\"E io avrei guidato un esercito contro di lui, per farmi un nome. Non c'è gloria in questo. Troverò un'altra impresa degna di nota.\""
+    },
+    {
+     "riga": "mod/converse/B058_de_Hugh.u6s:50",
+     "en": "\"I have given up the hunt. My blade needs a worthier foe.\"",
+     "it": "\"Ho rinunciato alla caccia. La mia spada merita un nemico più degno.\""
+    },
+    {
+     "riga": "mod/converse/B060_Koranada.u6s:62",
+     "en": "\"I hear from de Hugh that he has given up his hunt for the gargoyle of the desert. To stay one's hand can take more courage than to strike.\"",
+     "it": "\"Mi dice de Hugh che ha rinunciato alla caccia al gargoyle del deserto. Trattenere la mano può richiedere più coraggio che colpire.\""
+    },
+    {
+     "riga": "mod/converse/B060_Koranada.u6s:64",
+     "en": "\n\n\"Perhaps he has begun to learn.\"",
+     "it": "\n\n\"Forse ha cominciato a imparare.\""
+    }
+   ],
+   "per_il_sito": "passi col bit 0 di Sin'Vraal (141) e col bit 1 di de Hugh (157). Chi parla con Sin'Vraal senza chiedergli il nome non accende il bit 0: l'indizio lo dica (f6/fili.md:197). La narrazione racconta che Sin'Vraal non sa volare ed era schiavo: lo dice lui a «libero» e «gente» (src/converse/B042_Sin_Vraal.u6s:19-35); la condizione resta il solo bit 0, come deciso."
+  },
+  {
+   "id": "due_sorelle",
+   "titolo": "Le due sorelle",
+   "decisioni": "D20 a, D23 a",
+   "fonte_progetto": "PROGETTO_F6.md par. 3.4; f6/fili.md par. 4.6",
+   "listati": [
+    "mod/converse/A041_Penumbra.u6s",
+    "mod/converse/B035_Karina.u6s"
+   ],
+   "png": [
+    {
+     "nome": "Penumbra",
+     "npc": 41,
+     "citta": "Moonglow"
+    },
+    {
+     "nome": "Karina",
+     "npc": 134,
+     "citta": "zingara: Yew, Trinsic o Britain secondo il giorno (W:dati/personaggi.json, voce 134)"
+    }
+   ],
+   "bit_accesi": [
+    {
+     "npc": 41,
+     "bit": 4,
+     "riga": "mod/converse/A041_Penumbra.u6s:82",
+     "stato_di": "giocatore",
+     "significato": "Penumbra ha affidato all'Avatar un saluto per Karina"
+    },
+    {
+     "npc": 134,
+     "bit": 1,
+     "riga": "mod/converse/B035_Karina.u6s:114",
+     "stato_di": "giocatore",
+     "significato": "Karina ha ricevuto il saluto; il karma (+2) e' dato"
+    }
+   ],
+   "bit_letti": [
+    {
+     "npc": 41,
+     "bit": 0,
+     "significato": "Penumbra incontrata (acceso al primo colloquio): la prova contro la bugia"
+    },
+    {
+     "npc": 41,
+     "bit": 4,
+     "chi_legge": "Karina",
+     "riga": "mod/converse/B035_Karina.u6s:109"
+    }
+   ],
+   "karma": [
+    {
+     "quanto": 2,
+     "quando": "una volta sola, al saluto riferito",
+     "riga": "mod/converse/B035_Karina.u6s:113"
+    },
+    {
+     "quanto": -2,
+     "quando": "a ogni «si'» senza aver mai incontrato Penumbra",
+     "riga": "mod/converse/B035_Karina.u6s:122"
+    }
+   ],
+   "parole_nuove": [
+    {
+     "riga": "mod/converse/A041_Penumbra.u6s:79",
+     "en": "kari,sist",
+     "it": "kari,sore,sist"
+    }
+   ],
+   "come_si_arriva": "a Penumbra «karina» o «sorella»; a Karina «sorella» o «penumbra», poi «si'» ad «Avete sue notizie?»",
+   "battute": [
+    {
+     "riga": "mod/converse/A041_Penumbra.u6s:81",
+     "en": "\"Karina... I see her dancing in my visions. Tell her I am well, and that I think of her.\"",
+     "it": "\"Karina... La vedo danzare nelle mie visioni. Ditele che sto bene, e che penso a lei.\""
+    },
+    {
+     "riga": "mod/converse/B035_Karina.u6s:110",
+     "en": "\nYou give her Penumbra's message: she is well, and she thinks of her sister.",
+     "it": "\nLe riferite il messaggio di Penumbra: sta bene, e pensa a lei."
+    },
+    {
+     "riga": "mod/converse/B035_Karina.u6s:112",
+     "en": "\n\n\"She thinks of me...\" Her eyes fill with tears, and she throws her arms around you. \"Thank you! Now I know she hasn't forgotten me.\"",
+     "it": "\n\n\"Pensa a me...\" Le si riempiono gli occhi di lacrime, e vi getta le braccia al collo. \"Grazie! Adesso so che non mi ha dimenticata.\""
+    },
+    {
+     "riga": "mod/converse/B035_Karina.u6s:121",
+     "en": "\nShe looks at you, hurt. \"You haven't even met her, have you?\"",
+     "it": "\nVi guarda, ferita. \"Voi non l'avete nemmeno incontrata, vero?\""
+    }
+   ],
+   "casi_di_karina": [
+    "bit 4 di Penumbra e bit 1 di Karina spento: il saluto, +2, SETF 1",
+    "bit 0 di Penumbra (anche col saluto gia' riferito): la risposta di sempre, niente karma",
+    "senza il bit 0 di Penumbra: -2 a ogni bugia"
+   ],
+   "per_il_sito": "passi col bit 4 di Penumbra (41) e il bit 1 di Karina (134); l'agenda di Karina col giorno (§3.8). Il bit 4 di Penumbra non e' un contatore: entra nell'album (genera_album.py lo prende da se')."
+  }
+ ],
+ "dopo_la_reazione": [
+  {
+   "listato": "mod/converse/A059_Lenora.u6s",
+   "reazione": "R13",
+   "parole": "rele,deal,let,free,trad,swap,allo,go,out",
+   "parole_it": "libe,rila,patt,acco,scam,camb,usci,fuor,...",
+   "condizione": "bit 2 di Lenora (59)",
+   "riga": "mod/converse/A059_Lenora.u6s:85",
+   "en": "\"Free the thief? Never! The rune is found again, and he shall answer for his crime all the same.\"",
+   "it": "\"Liberare il ladro? Mai! La runa è ritrovata, ma lui risponderà comunque del suo crimine.\"",
+   "nota": "al posto di «Meglio che resti perduta» (decisione dell'utente del 9/10/2026, PROGETTO_F6.md par. 7)"
+  },
+  {
+   "listato": "mod/converse/A060_Boskin.u6s",
+   "reazione": "R14",
+   "parole": "know,lie,lyin,fals,fool",
+   "parole_it": "bugi,ment,fals,frot,ball,...",
+   "condizione": "bit 2 di Boskin (60)",
+   "riga": "mod/converse/A060_Boskin.u6s:92",
+   "en": "\n\n\"Anyway, you've got the rune now. Just don't go givin' it back to them pompous blighters, eh?\"",
+   "it": "\n\n\"Tanto, mo' la runa ce l'avete voi. Basta che nun la ridate a 'sti palloni gonfiati, eh?\"",
+   "nota": "dopo le due righe originali della confessione; niente patto (L002), quindi niente bit 1 ne' il nascondiglio"
+  },
+  {
+   "listato": "mod/converse/A060_Boskin.u6s",
+   "reazione": "R14",
+   "parole": "rele,let,free,go,allo,set,home",
+   "parole_it": "libe,anda,casa,rila,...",
+   "condizione": "bit 2 di Boskin (60)",
+   "riga": "mod/converse/A060_Boskin.u6s:106",
+   "en": "\"Let me go? With the rune already in your 'ands, I ain't got nothin' left to bargain with.\"\n\n\"Put in a good word for me with 'Er Ladyship, will you, $G?\"",
+   "it": "\"Lasciamme andà? Co' la runa già in mano vostra, nun c'ho più niente da barattà.\" \"Mettete 'na bona parola pe' me co' Sua Signoria, eh, $G?\"",
+   "nota": "niente domanda (L003): niente -5 di karma per una runa che l'Avatar ha gia', ne' il nascondiglio ridetto"
+  }
+ ],
+ "album": "genera_album.py aggiunge Manrel 1, Penumbra 4, Karina 1, Sylaina 1, de Hugh 1 (da 300 coppie a 305 per questo lavoro; 310 con l'altro agente dei dialoghi)",
+ "righe_spostate": "il commento in testa sposta le righe di tutti gli otto listati; fra quelle citate dal sito: R13 di Lenora (SETF 2 a mod/converse/A059_Lenora.u6s:29) e R14 di Boskin (SETF 2 a mod/converse/A060_Boskin.u6s:48): dati_f62.py --scrivi le rilegge (alle 10:37 reazioni.json e catalogo.json le avevano gia')"
+}

@@ -130,12 +130,24 @@
 
   // -------------------------------------------------------------------------------------------------------- filtri
   var f = el('filtri');
+  // «22/12/2026» -> «2026-12-22»; null se non e' un giorno del calendario
+  function giornoReale(v) {
+    var m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})$/.exec(v);
+    if (!m) return null;
+    var a = +m[3] < 100 ? 2000 + +m[3] : +m[3], d = new Date(a, +m[2] - 1, +m[1]);
+    if (d.getFullYear() !== a || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[1]) return null;
+    return a + '-' + String(+m[2]).padStart(2, '0') + '-' + String(+m[1]).padStart(2, '0');
+  }
   function parametri() {
     var p = { pagina: pagina };
     ['q', 'partita', 'luogo', 'z', 'compagno'].forEach(function (k) { if (f[k].value) p[k] = f[k].value.trim(); });
     // i giorni scelti sono quelli di chi guarda: si mandano come istanti (da mezzanotte a mezzanotte, ora locale)
-    if (f.da.value) { var da = new Date(f.da.value + 'T00:00:00'); if (!isNaN(da)) p.da = da.toISOString(); }
-    if (f.a.value) { var a = new Date(f.a.value + 'T23:59:59'); if (!isNaN(a)) p.a = a.toISOString(); }
+    // Si scrivono giorno/mese/anno (anche con - o ., e l'anno in due cifre); uno scritto male non si manda
+    ['da', 'a'].forEach(function (k) {
+      var v = f[k].value.trim(), d = giornoReale(v);
+      f[k].setAttribute('aria-invalid', String(!!v && !d));
+      if (d) p[k] = new Date(d + (k === 'da' ? 'T00:00:00' : 'T23:59:59')).toISOString();
+    });
     // i giorni di Britannia come la riga di data del gioco (mese-giorno-anno); uno scritto male non si manda
     ['gioco_da', 'gioco_a'].forEach(function (k) {
       var v = f[k].value.trim(), ok = !v || /^\d{1,2}-\d{1,2}-\d{1,4}$/.test(v);
@@ -186,7 +198,7 @@
   f.addEventListener('submit', function (e) { e.preventDefault(); pagina = 1; caricaGalleria(); });
   f.addEventListener('change', function (e) {
     if (e.target === f.q) return;
-    if ((e.target === f.gioco_da || e.target === f.gioco_a) && !parametri()[e.target.name] && e.target.value.trim()) return;
+    if ([f.da, f.a, f.gioco_da, f.gioco_a].indexOf(e.target) >= 0 && !parametri()[e.target.name] && e.target.value.trim()) return;
     pagina = 1;
     caricaGalleria();
   });
@@ -253,7 +265,7 @@
     // un archivio ancora vuoto non ha niente da filtrare
     f.hidden = !dati.archivio || (!dati.scelte.partite.length && !filtriAttivi());
     if (!dati.archivio || (!lista.length && !filtriAttivi())) {
-      g.innerHTML = '<div class="vuoto-archivio cartiglio"><p>Ancora nessuna schermata. Giocando (<code>gioca.sh</code>), premi <kbd>Alt+S</kbd>: ' +
+      g.innerHTML = '<div class="vuoto-archivio cartiglio"><p>Ancora nessuna schermata. Giocando (<code>./avvia.sh</code>), premete <kbd>Alt+S</kbd>: ' +
         'il cronista le porta qui da sole, ' +
         'con il luogo, l\'ora di Britannia e la compagnia di quel momento.</p></div>';
       ordine = [];
@@ -446,7 +458,7 @@
       // aperta dall'indirizzo (Personaggi, il Diario) e non nella pagina mostrata: si carica la pagina della galleria
       // che la contiene, cosi' «Precedente» e «Successiva» partono da lei
       if (ordine.indexOf(id) < 0 && dati && dati.archivio) return caricaGalleria(id);
-    }).catch(function () { if (n === aperta) avviso('Il visore non risponde', 'riprova fra poco'); });
+    }).catch(function () { if (n === aperta) avviso('Il visore non risponde', 'riprovate fra poco'); });
   }
 
   function chiudi() {
@@ -549,7 +561,7 @@
         aggiornaFotogramma(s.id, { id: n.id, testo: testo, tag: tag });
       });
     }).catch(function (e) {
-      if (s === scelta) { notaSporca = true; statoNota('Non salvata: ' + e.message + '. Riprovo quando scrivi ancora.', 'errore'); }
+      if (s === scelta) { notaSporca = true; statoNota('Non salvata: ' + e.message + '. Si riprova quando scrivete ancora.', 'errore'); }
     });
     return codaNota;
   }
@@ -589,10 +601,10 @@
     el('avviso-ritratto').hidden = !conferma;
     // su una schermata normalizzata il cronista l'ha trovato pixel per pixel (o l'ha messo per prudenza, quando non si
     // sa quali ritratti c'erano allo scatto); su una tenuta com'era non puo' guardare
-    el('titolo-ritratto').textContent = !s.normalizzata ? (s.ritratto_personale ? 'Qui potrebbe esserci un tuo ritratto personale.' :
-      'Il cronista non ha potuto controllare questa schermata.') : 'Qui c\'è (o potrebbe esserci) un tuo ritratto personale.';
+    el('titolo-ritratto').textContent = !s.normalizzata ? (s.ritratto_personale ? 'Qui potrebbe esserci un vostro ritratto personale.' :
+      'Il cronista non ha potuto controllare questa schermata.') : 'Qui c\'è (o potrebbe esserci) un vostro ritratto personale.';
     el('spiega-ritratto').textContent = s.normalizzata ? '' : 'È la finestra com\'era, con un filtro: non si può confrontare pixel ' +
-      'per pixel con i tuoi ritratti personali. Guardala prima di condividerla.';
+      'per pixel con i vostri ritratti personali. Guardatela prima di condividerla.';
     el('testo-conferma').textContent = s.ritratto_personale ? 'Lo so: contiene (o può contenere) un mio ritratto personale e ' +
       'voglio condividerla lo stesso' : 'L\'ho guardata: non mostra niente che non voglio condividere';
     el('senza-collegamento').hidden = !!c;
@@ -603,7 +615,7 @@
     revocaArmata(false);
     el('crea-collegamento').textContent = sospesa ? 'Riattiva il collegamento' : 'Crea il collegamento';
     statoCondivisione(sospesa ? 'Il collegamento creato prima che il cronista segnasse questa schermata è sospeso: risponde ' +
-      '«non trovata». Se vuoi che torni a funzionare, con lo stesso indirizzo, conferma qui sopra.' : '');
+      '«non trovata». Se volete che torni a funzionare, con lo stesso indirizzo, confermate qui sopra.' : '');
     if (c) {
       el('collegamento').value = c.url;
       el('didascalia-attiva').value = c.didascalia;
@@ -678,7 +690,7 @@
     var b = this, s = scelta, fuoco = document.activeElement === b;
     if (!b.dataset.armata) {
       revocaArmata(true);
-      statoCondivisione('Premi ancora per revocare: chi ha il collegamento non vedrà più niente.');
+      statoCondivisione('Premete ancora per revocare: chi ha il collegamento non vedrà più niente.');
       return;
     }
     revocaArmata(false);

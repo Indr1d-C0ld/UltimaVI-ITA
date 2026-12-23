@@ -1,0 +1,95 @@
+{
+ "nota": "Le cinque voci del sito com'erano prima della F6.1: dati_f61.py ne prende la fonte e vi aggiunge le righe nuove.",
+ "catalogo": {
+  "missione_avatar/otto_rune": {
+   "id": "otto_rune",
+   "testo": "Hai riunito le otto rune delle virtù.",
+   "condizione": {
+    "tipo": "oggetti",
+    "obj": [
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249
+    ],
+    "min": 8
+   },
+   "fonte": "src/converse/A013_Ariana.u6s:121; src/converse/A064_Selganor.u6s:165; src/converse/A092_Antonio.u6s:107; le altre cinque sono oggetti della mappa (mappa/web/dati/oggetti_0.json, mappa/web/dati/oggetti_2.json)"
+  },
+  "runa_onore/runa": {
+   "id": "runa",
+   "testo": "Hai preso la Runa dell'Onore dal piedistallo.",
+   "condizione": {
+    "tipo": "oggetto",
+    "obj": 247
+   },
+   "fonte": "mappa/web/dati/oggetti_0.json (411,739,0); src/converse/A076_Whitsaber.u6s:63"
+  },
+  "conservatorio": {
+   "id": "conservatorio",
+   "titolo": "Amici del Conservatorio",
+   "descrizione": "Conosci i bardi Kenneth e Nan e la loro allieva Ariana.",
+   "categoria": "incontri",
+   "segreto": false,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 11,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 12,
+      "bit": 0
+     },
+     {
+      "tipo": "flag",
+      "npc": 13,
+      "bit": 0
+     }
+    ]
+   },
+   "fonte": "mod/converse/A011_Kenneth.u6s:9; src/converse/A012_Nan.u6s:12; src/converse/A013_Ariana.u6s:14"
+  }
+ },
+ "indizi": {
+  "missione_avatar/otto_rune": {
+   "dove": {
+    "luogo": null,
+    "x": null,
+    "y": null,
+    "z": null,
+    "png": null,
+    "ore": null
+   },
+   "indizi": [
+    "Ogni città delle otto virtù custodisce la propria runa: andate a cercarle una per una.",
+    "Lord British consiglia di chiedere ai capi di ciascuna città. Le rune sono a Moonglow (Onestà), Britain (Compassione), Jhelom (Valore), Yew (Giustizia), Minoc (Sacrificio), Trinsic (Onore), Skara Brae (Spiritualità) e New Magincia (Umiltà).",
+    "Onestà: fra le ossa di Beyvin, nella sua cripta sotto Moonglow (la chiave l'ha il cugino Manrel). Compassione: la piccola Ariana a Britain, con il permesso della madre Anya. Valore: nella tana di topo della Spada e Barile a Jhelom, dove passa solo la topolina Sherry. Giustizia: sotto una pianta all'Agnello Sgozzato di Yew, come confessa il ladro Boskin. Sacrificio: Selganor a Minoc, a chi entra nella gilda degli artigiani. Onore: sul piedistallo al centro di Trinsic. Spiritualità: nella cassa del corredo di Marney a Skara Brae. Umiltà: Lord Antonio a New Magincia, a chi gli sa dire chi è la persona più umile."
+   ],
+   "fonte": "src/converse/A005_Lord_British.u6s:162-164; src/converse/A040_Manrel.u6s:108-113; mappa/web/dati/oggetti_2.json (219,147,2); src/converse/A013_Ariana.u6s:115-121; mappa/web/dati/oggetti_0.json (157,843; 237,156; 411,739; forziere a 81,493); src/converse/A064_Selganor.u6s:165; src/converse/A092_Antonio.u6s:101-107"
+  },
+  "runa_onore/runa": {
+   "dove": {
+    "luogo": "Trinsic",
+    "x": 411,
+    "y": 739,
+    "z": 0,
+    "png": null,
+    "ore": null
+   },
+   "indizi": [
+    "Nessuno la sorveglia: la città si fida dell'onore di chi la prende.",
+    "Prendete la runa dal piedistallo: a Trinsic nessuno lo considera un furto.",
+    "Al centro di Trinsic prendete (Prendi) la Runa dell'Onore dal piedistallo: si può prendere liberamente, senza perdere karma. Secondo Lord Whitsaber, la cosa onorevole è restituirla quando non vi servirà più."
+   ],
+   "fonte": "ul6/LZOBJBLK (runa 247 a 411,739,0, stato 1 = si può prendere); src/converse/A076_Whitsaber.u6s:110-118"
+  }
+ }
+}
