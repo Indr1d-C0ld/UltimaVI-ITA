@@ -727,3 +727,48 @@ body.senza-stato .striscia-karma, body.senza-stato .sotto-compagnia { visibility
 .nome-vicino { overflow-wrap: anywhere; color: var(--parola-chiave); text-decoration: underline; }
 .dove-vicino { color: var(--spento); font-size: .9375rem; text-decoration: none; }
 .scheda-vicino { flex: none; }
+
+/* onda 4, «Come ci arrivo» (assets/strade.js): il campo della meta, le mete proposte (come «Chi è vicino»), la strada a
+   tappe; sulla carta i numeri delle tappe su cartellini di pergamena 31, quello scelto e l'arrivo d'oro 36 */
+#strada-cerca { display: block; width: 100%; margin: calc(2 * var(--px)) 0 calc(4 * var(--px)); }
+.scelte-strada h3:first-child { margin-top: calc(2 * var(--px)); }
+#strada-esito:focus { outline: none; }
+.meta-strada { display: flex; align-items: center; gap: calc(4 * var(--px)); }
+.meta-strada h3 { margin: 0; overflow-wrap: anywhere; }
+.meta-strada .tessera, .meta-strada .figura-ridotta { flex: none; }
+.esito-strada, .arrivo-strada { margin: calc(3 * var(--px)) 0; }
+.avviso-strada { margin: calc(3 * var(--px)) 0; padding-left: calc(4 * var(--px)); border-left: calc(2 * var(--px)) solid var(--c0c); }
+.tappe { margin: calc(3 * var(--px)) 0; padding-left: calc(12 * var(--px)); }
+.tappe li { margin: calc(2 * var(--px)) 0; }
+.tappe li::marker { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.tappe button { display: inline-block; vertical-align: top; text-align: left; text-decoration: none; color: inherit; }
+.tappe button:hover, .tappe button:focus-visible, .tappe .scelta button { color: var(--parola-chiave); text-decoration: underline; }
+.azioni-strada { display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)); margin: calc(5 * var(--px)) 0 calc(2 * var(--px)); }
+/* sul telefono, con una meta scelta: un foglio basso sopra il cassetto, e la strada nella parte di carta che resta */
+@media (max-width: 640px) {
+  .pannello-strumento.con-strada, body.pannello-chiuso .pannello-strumento.con-strada { top: auto; bottom: calc(var(--alto-barra) + var(--alto-cassetto) + 4 * var(--px)); max-height: 40dvh; }
+}
+.segno-tappa { width: 0; height: 0; }
+.segno-tappa > span { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; min-width: calc(11 * var(--px)); padding: var(--px) calc(2 * var(--px));
+  border: var(--px) solid var(--c00); background: var(--c31); color: var(--c00); text-align: center;
+  font: var(--corpo)/calc(8 * var(--px)) var(--f-narrativa); cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.segno-tappa.scelta > span, .segno-arrivo > span { background: var(--c36); }
+.segno-arrivo > span { padding: var(--px); line-height: 0; }
+
+/* onda 4, le insegne da vicino (strade.js): il nome della bottega e il suo orario accanto alla porta, dal lato della
+   strada; i nomi delle stanze in mezzo alla stanza, nel colore della pergamena. Contorno nero come i nomi dei luoghi */
+.insegna-porta, .insegna-stanza { width: 0; height: 0; }
+.testo-insegna { position: absolute; width: max-content; white-space: nowrap; display: flex; flex-direction: column; font: var(--corpo)/calc(9 * var(--px)) var(--f-narrativa); text-align: center;
+  text-shadow: calc(-1 * var(--px)) 0 0 var(--c00), var(--px) 0 0 var(--c00), 0 calc(-1 * var(--px)) 0 var(--c00), 0 var(--px) 0 var(--c00),
+    calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--c00), var(--px) calc(-1 * var(--px)) 0 var(--c00),
+    calc(-1 * var(--px)) var(--px) 0 var(--c00), var(--px) var(--px) 0 var(--c00); }
+.insegna-porta .testo-insegna { top: var(--cella); left: 0; transform: translateX(-50%); cursor: var(--img-puntatore, url(../../u6/puntatori/00-2x.png)) 2 2, pointer; }
+.insegna-porta .nome-insegna { color: var(--c36); }
+.insegna-porta .ore-insegna { color: var(--c0f); }
+.insegna-porta .ore-insegna.chiusa { color: var(--c07); }
+.insegna-stanza { pointer-events: none; }
+.insegna-stanza .testo-insegna { transform: translate(-50%, -50%); color: var(--c31); }
+.punta-porta { display: block; width: calc(5 * var(--px)); height: calc(3 * var(--px)); margin: calc(5 * var(--px)) calc(5 * var(--px)) calc(6 * var(--px));
+  background: linear-gradient(var(--c36), var(--c36)) 50% 0 / var(--px) var(--px) no-repeat,
+    linear-gradient(var(--c36), var(--c36)) 50% var(--px) / calc(3 * var(--px)) var(--px) no-repeat,
+    linear-gradient(var(--c36), var(--c36)) 0 calc(2 * var(--px)) / calc(5 * var(--px)) var(--px) no-repeat; }

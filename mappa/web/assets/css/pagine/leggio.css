@@ -1,0 +1,148 @@
+/* Il leggio (leggio.php, onda 4): la pagina per il telefono o il tablet accanto allo schermo del gioco. Nata per 540x960
+   in verticale: testa, carta, compagnia, pannelli da scorrere, voci in basso. In orizzontale la carta e la compagnia
+   stanno a sinistra e il resto a destra. La pagina non scorre mai tutta insieme: scorrono i pannelli, di lato col
+   pollice, e dentro ognuno il suo testo. Bersagli per il dito di almeno 48 px. Solo colori della tavolozza e pixel
+   interi (base.css, mappa/studio/COMPONENTI.md). */
+body.leggio { display: grid; height: 100vh; height: 100dvh; overflow: hidden; background: var(--carta);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  grid-template: "testa" auto "carta" minmax(calc(80 * var(--px)), 36%) "compagnia" auto "pannelli" minmax(0, 1fr) "voci" auto / minmax(0, 1fr);
+  --corpo-leggio: 1.25rem; --riga-leggio: round(1.75rem, var(--pixel-schermo));
+  font-size: var(--corpo-leggio); line-height: var(--riga-leggio); overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent; }
+.leggio p, .leggio h2, .leggio h3, .leggio ul, .leggio ol { margin: 0; }
+.leggio ul, .leggio ol { padding: 0; list-style: none; }
+.leggio .nota-grigia, .leggio .da-chiedere { font-size: calc(.85 * var(--corpo-leggio)); line-height: round(calc(.86 * var(--riga-leggio)), var(--pixel-schermo)); }
+
+/* --- in alto: il luogo e l'ora si leggono da lontano --- */
+.testa-leggio { grid-area: testa; display: grid; grid-template: "luogo ora" auto "dove dove" auto "astri astri" auto / minmax(0, 1fr) auto;
+  column-gap: calc(6 * var(--px)); padding: calc(4 * var(--px)) calc(6 * var(--px)) 0; }
+.luogo, .ora { font: var(--corpo-2)/calc(20 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.luogo { grid-area: luogo; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ora { grid-area: ora; font-family: var(--f-pergamena); color: var(--inchiostro); }
+[data-stato="fermo"] .ora { color: var(--spento); }
+.dove { grid-area: dove; font-size: 1.0625rem; line-height: round(1.5rem, var(--pixel-schermo)); color: var(--spento); }
+.astri { grid-area: astri; display: flex; justify-content: space-between; align-items: flex-end; }
+.volta { display: block; width: calc(144 * var(--px)); height: calc(20 * var(--px)); image-rendering: pixelated; }
+.due-lune { display: flex; gap: calc(4 * var(--px)); }
+
+/* --- la carta --- */
+.carta-leggio { grid-area: carta; position: relative; overflow: hidden; background: var(--c00);
+  border: solid var(--orlo); border-width: var(--px) 0; }
+#carta { display: block; width: 100%; height: 100%; }
+.nomi-carta { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.nomi-carta span { position: absolute; white-space: nowrap; color: var(--c36); font: var(--corpo)/var(--interlinea) var(--f-narrativa);
+  text-shadow: calc(-1 * var(--px)) 0 0 var(--c00), var(--px) 0 0 var(--c00), 0 calc(-1 * var(--px)) 0 var(--c00), 0 var(--px) 0 var(--c00),
+    calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--c00), var(--px) calc(-1 * var(--px)) 0 var(--c00),
+    calc(-1 * var(--px)) var(--px) 0 var(--c00), var(--px) var(--px) 0 var(--c00); }
+.fermo { position: absolute; left: 0; right: 0; top: 0; padding: calc(2 * var(--px)) calc(6 * var(--px)); background: var(--c00); color: var(--c31);
+  font-size: 1.0625rem; line-height: round(1.5rem, var(--pixel-schermo)); }
+.fermo a { color: var(--c36); }
+.ingrandimento { position: absolute; right: 0; bottom: 0; display: flex; }
+.ingrandimento .comando { padding: calc(4 * var(--px)); min-width: 48px; min-height: 48px; }
+/* il + e il - a pixel interi, senza tessera: nel gioco non ci sono */
+.segno-piu::before, .segno-piu::after, .segno-meno::before { content: ""; position: absolute; background: var(--c3e);
+  left: calc(5 * var(--px)); top: calc(9 * var(--px)); width: calc(10 * var(--px)); height: calc(2 * var(--px)); }
+.segno-piu::after { left: calc(9 * var(--px)); top: calc(5 * var(--px)); width: calc(2 * var(--px)); height: calc(10 * var(--px)); }
+.ingrandimento .comando:disabled > .pulsante { --faccia: var(--c14); --luce: var(--c13); --buio: var(--c16); }
+
+/* --- la compagnia: figura, nome, barra e punti vita --- */
+.compagnia-leggio { grid-area: compagnia; padding: calc(4 * var(--px)) calc(4 * var(--px)) calc(2 * var(--px)); }
+#compagnia { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(84 * var(--px)), 1fr)); gap: calc(2 * var(--px)) calc(4 * var(--px)); }
+#compagnia > li { display: grid; grid-template: "figura nome nome" calc(10 * var(--px)) "figura barra pf" calc(12 * var(--px)) / calc(16 * var(--px)) minmax(0, 1fr) auto;
+  column-gap: calc(3 * var(--px)); align-items: center; }
+.figura { grid-area: figura; width: calc(16 * var(--px)); height: calc(16 * var(--px)); image-rendering: pixelated;
+  background: var(--img-sprite) calc(-1 * var(--x) * var(--px)) calc(-1 * var(--y) * var(--px)) / calc(256 * var(--px)) auto no-repeat; }
+.figura[data-foglio="1"] { background-image: var(--img-icone); }
+#compagnia .nome { grid-area: nome; overflow: hidden; white-space: nowrap; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+/* i nomi di piu' di sette lettere (Seggallion, o quello che avete scelto) non entrano col carattere del gioco */
+#compagnia .nome.lungo { font: 1.0625rem/var(--interlinea) var(--f-lettura); text-overflow: ellipsis; }
+#compagnia .barra-fiamma { grid-area: barra; }
+#compagnia .pf { grid-area: pf; min-width: calc(24 * var(--px)); text-align: right; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+#compagnia [data-salute="veleno"] :is(.nome, .pf) { color: var(--c6d); }
+#compagnia [data-salute="critica"] :is(.nome, .pf) { color: var(--c04); }
+:root[data-tema="candela"] #compagnia [data-salute="veleno"] :is(.nome, .pf) { color: var(--c0a); }
+:root[data-tema="candela"] #compagnia [data-salute="critica"] :is(.nome, .pf) { color: var(--c0c); }
+
+/* --- i pannelli --- */
+.pannelli { grid-area: pannelli; display: flex; min-height: 0; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overscroll-behavior: contain; border-top: var(--px) solid var(--filo); }
+.pannelli::-webkit-scrollbar { display: none; }
+.pannello { flex: 0 0 100%; min-width: 0; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; overscroll-behavior-y: contain;
+  padding: calc(4 * var(--px)) calc(6 * var(--px)) calc(8 * var(--px)); overflow-wrap: anywhere; }
+.pannello:focus-visible { outline-offset: calc(-1 * var(--px)); }
+.pannello h2 { margin-bottom: calc(4 * var(--px)); padding-bottom: calc(3 * var(--px)); }
+.pannello h3 { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro); }
+.missioni > li, .novita > li, .persone > li { padding: calc(4 * var(--px)) 0; border-bottom: var(--px) dotted var(--filo); }
+:is(.missioni, .novita, .persone) > li:last-child { border-bottom: 0; }
+.leggio .missioni p { margin-top: calc(2 * var(--px)); }
+.qui-vicino { display: flex; align-items: center; gap: calc(4 * var(--px)); padding: calc(2 * var(--px)) calc(3 * var(--px)); background: var(--carta-2);
+  color: var(--parola-chiave); font-weight: 700; }
+.indizio { color: var(--spento); }
+.conto-missione { color: var(--spento); font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.persone > li, .persona, .novita > li { display: flex; gap: calc(5 * var(--px)); align-items: flex-start; }
+:is(.persone > li, .persona, .novita > li) > div { flex: 1; min-width: 0; }
+.persone img { flex: none; width: 56px; height: 64px; image-rendering: pixelated; }
+.senza-ritratto { flex: none; }
+.leggio .da-chiedere { margin-top: calc(3 * var(--px)); color: var(--spento); }
+.parole { display: flex; flex-wrap: wrap; gap: calc(3 * var(--px)); }
+.leggio .parole { margin-top: calc(2 * var(--px)); }
+.leggio .parole + .nota-grigia { margin-top: calc(4 * var(--px)); }
+/* le parole nel rosso con cui il gioco le evidenzia; con la persona davanti, al doppio finche' ci stanno: si leggono dalla
+   tastiera (fino a cinque; su uno schermo piccolo fino a due) */
+.parole > li { padding: calc(2 * var(--px)) calc(4 * var(--px)); background: var(--carta-2); border: var(--px) solid var(--filo); color: var(--parola-chiave);
+  font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+.parlando:not([data-quante="tante"]) .parole > li { font: var(--corpo-2)/calc(20 * var(--px)) var(--f-pergamena); }
+.parlando .persona h3 { font: var(--corpo-2)/calc(20 * var(--px)) var(--f-narrativa); color: var(--inchiostro-scena); }
+.pannello .scelta { display: flex; width: 100%; min-height: 52px; align-items: center; padding: calc(2 * var(--px)) 0; }
+.pannello .scelta .etichetta { align-self: center; margin: 0; white-space: normal; text-align: left; }
+.pannello .scelta[data-scelto] .etichetta { color: var(--parola-chiave); }
+.leggio .nota-spoiler, .leggio #veglia-stato, #pannello-leggio .corpo > p { margin: calc(2 * var(--px)) 0 calc(5 * var(--px)); }
+
+/* --- le voci in basso, larghe quanto il pollice --- */
+.voci-leggio { grid-area: voci; display: flex; background: var(--carta-2); border-top: var(--px) solid var(--filo); }
+.voci-leggio .comando { position: relative; flex: 1 1 0; min-width: 0; min-height: 56px; padding: calc(3 * var(--px)) 0 calc(2 * var(--px)); }
+.voci-leggio .etichetta { max-width: 100%; }
+.voci-leggio [data-scelto] .etichetta { color: var(--parola-chiave); }
+.voci-leggio .conto { position: absolute; left: 50%; top: 0; margin-left: calc(8 * var(--px)); min-width: calc(12 * var(--px)); padding: 0 calc(2 * var(--px));
+  background: var(--c04); color: var(--c31); text-align: center; font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+/* quanti sono vicini e' un conto, non un avviso: pergamena e non rosso */
+.voci-leggio [data-vai="vicini"] .conto { background: var(--carta); color: var(--inchiostro); box-shadow: 0 0 0 var(--px) var(--filo); top: var(--px); }
+
+/* --- un traguardo o un passo nuovo: un cartiglio in alto, che si chiude toccandolo --- */
+.leggio .annuncio { position: fixed; z-index: 20; left: calc(4 * var(--px)); right: calc(4 * var(--px)); top: calc(4 * var(--px) + env(safe-area-inset-top, 0px));
+  max-width: 540px; margin: 0 auto; text-align: left; text-decoration: none; color: var(--inchiostro); }
+.annuncio .cartiglio { display: flex; gap: calc(5 * var(--px)); align-items: center; min-height: calc(48 * var(--px)); font: 700 1.25rem/round(1.75rem, var(--pixel-schermo)) var(--f-lettura); }
+
+/* il filmato di un pixel che tiene acceso lo schermo (leggio.js) */
+.filmato-veglia { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* --- lo schermo piccolo, contato in pixel di gioco e non dello schermo (li conta leggio.js, misura()) --- */
+[data-stretto] .parlando[data-quante="alcune"] .parole > li, [data-stretto] .parlando .persona h3 { font: var(--corpo)/var(--interlinea) var(--f-pergamena); }
+[data-stretto] .parlando .persona h3 { font-family: var(--f-narrativa); }
+/* stretto: la compagnia senza figure e la carta piu' bassa; delle cinque voci si legge solo quella scelta */
+body.leggio[data-stretto] { grid-template-rows: auto minmax(calc(70 * var(--px)), 28%) auto minmax(0, 1fr) auto; }
+[data-stretto] .compagnia-leggio { padding-inline: calc(6 * var(--px)); }
+[data-stretto] #compagnia { grid-template-columns: repeat(auto-fill, minmax(calc(58 * var(--px)), 1fr)); }
+[data-stretto] #compagnia > li { grid-template: "nome nome" calc(10 * var(--px)) "barra pf" calc(12 * var(--px)) / minmax(0, 1fr) auto; }
+[data-stretto] #compagnia .figura { display: none; }
+[data-stretto] .voci-leggio .etichetta { display: none; }
+[data-stretto] .voci-leggio [data-scelto] { flex: 0 0 calc(52 * var(--px)); }
+[data-stretto] .voci-leggio [data-scelto] .etichetta { display: block; }
+/* --- in orizzontale: la carta e la compagnia a sinistra, il resto a destra --- */
+@media (min-aspect-ratio: 1/1) {
+  body.leggio, body.leggio[data-stretto] { grid-template: "carta testa" auto "carta pannelli" minmax(0, 1fr) "compagnia pannelli" auto "compagnia voci" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .carta-leggio { border-width: 0 var(--px) var(--px) 0; }
+  .compagnia-leggio { border-right: var(--px) solid var(--orlo); }
+}
+/* basso, come un telefono coricato: niente cielo, e delle voci solo i pulsanti */
+[data-basso] .astri { display: none; }
+[data-basso] .voci-leggio .etichetta, [data-basso] .voci-leggio [data-scelto] .etichetta { display: none; }
+[data-basso] .voci-leggio .comando, [data-basso] .voci-leggio [data-scelto] { flex: 1 1 0; min-height: 52px; }
+/* un tablet: i testi un po' piu' grandi, si legge da piu' lontano */
+@media (min-width: 720px) and (min-height: 600px) {
+  body.leggio { --corpo-leggio: 1.375rem; --riga-leggio: round(2rem, var(--pixel-schermo)); }
+  .parlando .persona img { width: 112px; height: 128px; }
+}
+/* «Più grande»: cresce il testo da leggere, e la carta gli lascia posto. I caratteri del gioco restano a pixel interi */
+body.leggio[data-grande] { --corpo-leggio: 1.625rem; --riga-leggio: round(2.25rem, var(--pixel-schermo)); }
+@media (max-aspect-ratio: 1/1) { body.leggio[data-grande] { grid-template-rows: auto minmax(calc(70 * var(--px)), 22%) auto minmax(0, 1fr) auto; } }

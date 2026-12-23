@@ -8,6 +8,10 @@
      con il ricordo di cio' che e' successo (escluso_testo), non come un buco; «Cosa fare adesso» lo salta gia'.
    - In «Cosa fare adesso», per ogni missione aperta: da quanti giorni e' ferma e le parole mai chieste alla persona
      del passo dopo, quando il livello di spoiler (e l'indizio gia' mostrato) la lascia nominare.
+   - Onda 4, la storia: in cima il pannello coi capitoli della trama che il cronista ha chiuso (mappa/storia.py): numero
+     (l'ordine in cui si sono chiusi), titolo, epigrafe dal gioco, racconto delle strade prese. La storia fa da cornice, le
+     sessioni stanno dentro: la cronaca si puo' dividere anche «per capitoli della storia», e dentro ogni capitolo della
+     storia si leggono i capitoli di sessione.
    Tutto rispetta il livello di spoiler globale: con «Nessuno» niente persone ne' passi non visti; le parole delle voci
    le avete sentite voi. diario.js crea il modulo con U6.DiarioExtra(ctx) e lo chiama in pochi punti. */
 (function () {
@@ -17,11 +21,13 @@
   var FERMA = 2;               // giorni di gioco senza passi dopo i quali una missione e' «ferma» (come il cronista)
   var QUASI = 5, FERME = 4, PAROLE = 3;
   var RINFRESCO = 30000;       // ogni quanto si rilegge api.php?azione=diario_extra anche senza righe nuove
-  var MODI = [['sessione', 'per sessione'], ['giorno', 'per giorno di Britannia'], ['nessuno', 'senza capitoli']];
+  var MODI = [['sessione', 'per sessione'], ['storia', 'per capitoli della storia'], ['giorno', 'per giorno di Britannia'],
+    ['nessuno', 'senza capitoli']];
+  var CHIUDE_CAPITOLO = /^Si chiude un capitolo:\s*/;    // storia.TESTO del cronista (riga 'capitolo', rif 'id/strade')
   // onda 3: le righe del cronista al «voi» («Riprendete il viaggio», «Cominciate il viaggio») e quelle di prima
   var APRE_SESSIONE = /^(Comincia(te)?|Riprend(i|ete)) il viaggio/;
   // quanto conta una riga per il titolo del capitolo (come PRIORITA_CANTO del cronista, per tipo di riga)
-  var PESO = { finale: 100, quest: 80, gargoyle: 75, oggetto: 70, traguardo: 65, reazione: 60, livello: 58, luogo: 55,
+  var PESO = { finale: 100, capitolo: 95, quest: 80, gargoyle: 75, oggetto: 70, traguardo: 65, reazione: 60, livello: 58, luogo: 55,
     compagnia: 55, viaggio: 50, karma: 45, livello_personaggio: 40, morte: 35, incontro: 30, veicolo: 20, record: 10 };
   var GIA = '(già compiuto prima del diario)';
   var T_VOCE = 402, T_QUASI = 527, T_FERMA = 691;
@@ -56,13 +62,15 @@
       inVolo = true;
       U6.api('diario_extra', null, { partita: partita }).then(function (r) {
         if (!r || r.errore || r.partita !== ctx.partita()) return;
-        var prima = JSON.stringify(dati && [dati.voci, dati.oggi]);
+        var prima = JSON.stringify(dati && [dati.voci, dati.oggi]), storiaPrima = JSON.stringify(dati && dati.storia);
         dati = r;
         letti = { partita: partita, ultimo: ultimo, quando: Date.now() };
         disegnaCima();
         ctx.ridisegnaAdesso();
         // le voci dei capitoli per giorno arrivano dopo la cronaca
         if (modo === 'giorno' && JSON.stringify([dati.voci, dati.oggi]) !== prima) ctx.disegnaCronaca();
+        // e le epigrafi dei capitoli della storia
+        if (modo === 'storia' && JSON.stringify(dati.storia) !== storiaPrima) ctx.disegnaCronaca();
       }).catch(function () { /* al prossimo giro */ }).then(function () { inVolo = false; });
     }
 
@@ -88,7 +96,78 @@
         .sort(function (a, b) { return b.giorni - a.giorni; });
     }
 
+    // --- la storia (onda 4) -------------------------------------------------------------------------------------
+    function romano(n) {
+      var r = '';
+      [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].forEach(function (x) { while (n >= x[0]) { r += x[1]; n -= x[0]; } });
+      return r;
+    }
+    function htmlEpigrafe(c) {
+      var e = c && c.epigrafe;
+      return e && e.testo ? '<blockquote class="epigrafe">«' + esc(e.testo) + '»<cite>' + esc(e.chi) + '</cite></blockquote>' : '';
+    }
+    // di che cosa manca si dice quanto concede il livello di spoiler: con «Nessuno» che la storia continua, con
+    // «Prudente» quanti capitoli, con «Tutto» i titoli e che cosa li chiude (che solo allora arrivano dal server)
+    function htmlResto(s, livello) {
+      if (!s.continua) return '<p class="resto-storia">La storia è tutta scritta.</p>';
+      if (livello === 2 && s.aperti.length) {
+        return '<div class="resto-storia"><h3 class="titolo-resto">Ancora da scrivere</h3><ul class="capitoli-aperti">' + s.aperti.map(function (c) {
+          return '<li><strong>' + esc(c.titolo) + '.</strong> ' + esc(c.da_fare) + '</li>';
+        }).join('') + '</ul></div>';
+      }
+      if (livello === 0 || s.restano === null) {
+        return '<p class="resto-storia">' + (s.chiusi.length ? 'Il resto è ancora da scrivere.' : 'La storia è ancora tutta da scrivere.') + '</p>';
+      }
+      return '<p class="resto-storia">' + (s.restano === 1 ? 'Un capitolo è ancora da scrivere.' :
+        (s.chiusi.length ? 'Altri ' + s.restano : 'I suoi ' + s.restano) + ' capitoli sono ancora da scrivere.') + '</p>';
+    }
+    var storiaScritta = null, rilettureSpoiler = 0;
+    function disegnaStoria() {
+      var box = el('la-storia'), s = dati && dati.partita ? dati.storia : null, livello = ctx.livello();
+      if (!box) return;
+      box.hidden = !s;
+      if (!s) { storiaScritta = null; return; }
+      // il livello e' appena cambiato e la risposta e' ancora quella di prima: si rilegge (il server puo' non averlo gia'
+      // salvato: al piu' tre volte, poi al prossimo giro)
+      if (s.spoiler === livello) rilettureSpoiler = 0;
+      else if (rilettureSpoiler < 3) { rilettureSpoiler++; setTimeout(function () { carica(true); }, 700); }
+      var chiave = JSON.stringify([dati.partita, s, livello]);
+      if (chiave === storiaScritta) return;
+      // al ridisegno restano aperti quelli che erano aperti; al primo, l'ultimo capitolo chiuso
+      var aperti = {}, prima = storiaScritta !== null, c = el('capitoli-storia');
+      c.querySelectorAll('details[open]').forEach(function (d) { aperti[d.id] = true; });
+      var noti = {};
+      c.querySelectorAll('details').forEach(function (d) { noti[d.id] = true; });
+      storiaScritta = chiave;
+      var ultimo = s.chiusi.length - 1;
+      c.innerHTML = (s.chiusi.length ? '<ol class="elenco-storia">' + s.chiusi.map(function (x, i) {
+        var id = 'storia-' + x.id, apri = aperti[id] || (i === ultimo && (!prima || !noti[id]));
+        var quando = x.gioco ? 'Chiuso il ' + U6.dataGioco(String(x.gioco).split(' ')[0]) + (x.reale ? ' · giocato il ' + U6.dataReale(x.reale).split(',')[0] : '') :
+          'Chiuso prima che il diario lo raccontasse';
+        return '<li><details class="capitolo-storia" id="' + esc(id) + '"' + (apri ? ' open' : '') + '><summary data-chiave="' + esc(id) + '">' +
+          '<span class="numero-storia">' + romano(i + 1) + '</span><h3 class="titolo-storia">' + esc(x.titolo) + '</h3></summary>' +
+          '<div class="corpo-storia">' + htmlEpigrafe(x) + '<p class="racconto-storia">' + esc(x.racconto) + '</p>' +
+          '<p class="nota-grigia date-storia">' + esc(quando) + (x.traguardo ? ' · traguardo <a href="traguardi.php#t=' +
+            encodeURIComponent(x.traguardo.id) + '">' + esc(x.traguardo.titolo) + '</a>' : '') + '</p></div></details></li>';
+      }).join('') + '</ol>' : '') + htmlResto(s, livello);
+      if (!prima) vaiAlCapitolo();
+    }
+    // «#storia-le_otto_rune» (dalla riga della cronaca, o da un indirizzo salvato) apre quel capitolo
+    function vaiAlCapitolo() {
+      var m = /^#(storia-[a-z0-9_]+)$/.exec(location.hash), d = m && el(m[1]);
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ block: 'start' });
+      d.querySelector('summary').focus({ preventScroll: true });
+    }
+    window.addEventListener('hashchange', vaiAlCapitolo);
+    document.addEventListener('click', function (e) {          // lo stesso capitolo una seconda volta: l'ancora non cambia
+      var a = e.target.closest && e.target.closest('a[href^="#storia-"]');
+      if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); vaiAlCapitolo(); }
+    });
+
     function disegnaCima() {
+      disegnaStoria();
       var box = el('in-cima');
       if (!box) return;
       if (!dati || !dati.partita) { box.hidden = true; return; }
@@ -182,6 +261,7 @@
     function testoTitolo(e) {
       var t = String(e.testo || '').replace(GIA, '').trim();
       if (e.tipo === 'traguardo') t = t.replace(/^Traguardo sbloccato:\s*/, '');
+      else if (e.tipo === 'capitolo') t = t.replace(CHIUDE_CAPITOLO, '');
       else if (e.tipo === 'quest') t = t.split(': ')[0];
       t = t.replace(/[.\s]+$/, '');
       if (t.length > 72) t = t.slice(0, 72).replace(/\s+\S*$/, '') + '…';
@@ -217,20 +297,31 @@
     }
 
     // i capitoli di tutta la cronaca (non solo delle righe visibili: numeri e titoli non cambiano coi filtri)
-    var cacheCap = { chiave: null, capitoli: null };
-    function capitoli() {
-      var ev = ctx.eventi(), chiave = [modo, ev.length, ev.length ? ev[ev.length - 1].id : 0, (ctx.passi() || []).length, Object.keys(ctx.annullate()).length].join(':');
+    // Onda 4: il modo 'storia' chiude un capitolo alla sua riga 'capitolo' (con le righe dello stesso istante che la
+    // seguono: il suo traguardo); le righe dopo l'ultimo capitolo chiuso sono quello che si sta scrivendo. Un capitolo gia'
+    // chiuso prima del diario, o annullato da un caricamento, non divide niente
+    var caches = {};
+    function capitoli(come) {
+      var modo_ = come || modo, cacheCap = caches[modo_] || { chiave: null };
+      var ev = ctx.eventi(), chiave = [modo_, ev.length, ev.length ? ev[ev.length - 1].id : 0, (ctx.passi() || []).length, Object.keys(ctx.annullate()).length].join(':');
       if (cacheCap.chiave === chiave) return cacheCap.capitoli;
-      var lista = [], cur = null;
+      var lista = [], cur = null, visti = {}, quanti = 0;
       ev.forEach(function (e) {
         var nuovo;
-        if (modo === 'sessione') nuovo = !cur || (e.tipo === 'sessione' && APRE_SESSIONE.test(String(e.testo)) && cur.eventi.some(function (x) {
+        if (modo_ === 'storia') {
+          var chiude = e.tipo === 'capitolo' && !ctx.annullate()[e.id] && String(e.testo).indexOf(GIA) < 0 ? String(e.rif).split('/')[0] : null;
+          if (e.tipo === 'capitolo' && !ctx.annullate()[e.id] && !visti[String(e.rif).split('/')[0]]) { visti[String(e.rif).split('/')[0]] = true; quanti++; }
+          else chiude = null;                                  // lo stesso capitolo due volte (due partite unite): la prima
+          nuovo = !cur || (cur.chiuso && (chiude || !(e.tipo === 'traguardo' && e.gioco === cur.chiuso.gioco &&
+            Math.abs(new Date(e.reale) - new Date(cur.chiuso.reale)) <= 2000)));
+        } else if (modo_ === 'sessione') nuovo = !cur || (e.tipo === 'sessione' && APRE_SESSIONE.test(String(e.testo)) && cur.eventi.some(function (x) {
           return x.tipo !== 'partita';
         }));
         else { var g = giornoDi(e.gioco); nuovo = !cur || (g && g !== cur.giorno); }
         if (nuovo) { cur = { n: lista.length + 1, eventi: [], giorno: giornoDi(e.gioco) }; lista.push(cur); }
         if (!cur.giorno) cur.giorno = giornoDi(e.gioco);
         cur.eventi.push(e);
+        if (chiude) { cur.chiuso = e; cur.storia = chiude; cur.numero = quanti; }
       });
       var per = {}, ultimaDi = {};
       ev.forEach(function (e) { if (e.tipo === 'quest' && e.rif != null) ultimaDi[String(e.rif).split('/')[0]] = e.id; });
@@ -243,14 +334,14 @@
           var s = strofa(e);
           if (s) c.strofa = s;
         });
-        c.titolo = mp > 0 && migliore ? testoTitolo(migliore) : null;
+        c.titolo = modo_ === 'storia' ? (c.chiuso ? testoTitolo(c.chiuso) : null) : mp > 0 && migliore ? testoTitolo(migliore) : null;
         var giorni = c.eventi.map(function (e) { return giornoDi(e.gioco); }).filter(Boolean);
         c.dal = giorni[0] || null;
         c.al = giorni[giorni.length - 1] || null;
         c.reale = c.eventi[0].reale;
       });
-      cacheCap = { chiave: chiave, capitoli: { lista: lista, per: per } };
-      return cacheCap.capitoli;
+      caches[modo_] = { chiave: chiave, capitoli: { lista: lista, per: per } };
+      return caches[modo_].capitoli;
     }
 
     function dateCapitolo(c) {
@@ -259,7 +350,18 @@
       if (c.reale && modo === 'sessione') parti.push('giocato il ' + U6.dataReale(c.reale).split(',')[0]);
       return parti.join(' · ');
     }
+    // la testa di un capitolo della storia: il numero e' quello del pannello, l'epigrafe la stessa
+    function htmlTestaStoria(c) {
+      var x = (dati && dati.storia && dati.storia.chiusi || []).filter(function (y) { return y.id === c.storia; })[0];
+      var finita = !!(dati && dati.storia && !dati.storia.continua);       // tutti i capitoli chiusi: cio' che viene dopo
+      return '<li class="capitolo capitolo-della-storia" id="capitolo-' + c.n + '"><header class="testa-capitolo">' +
+        '<p class="numero-capitolo">' + (c.chiuso ? 'Capitolo ' + romano(c.numero) + ' della storia' : finita ? 'Dopo la storia' : 'La storia continua') + '</p>' +
+        '<h3 class="titolo-capitolo">' + (c.chiuso ? '<a href="#storia-' + esc(c.storia) + '">' + esc(c.titolo) + '</a>' :
+          finita ? 'Il viaggio continua' : 'Il capitolo che state scrivendo') + '</h3>' +
+        '<p class="date-capitolo nota-grigia">' + esc(dateCapitolo(c)) + '</p>' + htmlEpigrafe(x) + '</header></li>';
+    }
     function htmlTesta(c) {
+      if (modo === 'storia') return htmlTestaStoria(c);
       var livello = ctx.livello(), voce = modo === 'giorno' && c.giorno ? voceDi(c.giorno, livello) : null;
       var titolo = c.titolo || (modo === 'giorno' && c.giorno ? U6.maiuscola(U6.dataGioco(c.giorno)) : 'Un capitolo senza imprese');
       return '<li class="capitolo" id="capitolo-' + c.n + '"><header class="testa-capitolo">' +
@@ -277,9 +379,17 @@
     // senza: il capitolo la cui testa c'e' gia' nella pagina (aggiungi, qui sotto)
     function htmlCapitoli(lista, rigaEvento, giornoReale, senza) {
       var cap = capitoli(), html = [], ultimo = senza || null, ultimoGiorno = '';
+      var dentro = modo === 'storia' ? capitoli('sessione') : null, ultimaDentro = null;
       lista.forEach(function (e) {
         var c = cap.per[e.id];
-        if (c && c !== ultimo) { html.push(htmlTesta(c)); ultimo = c; ultimoGiorno = ''; }
+        if (c && c !== ultimo) { html.push(htmlTesta(c)); ultimo = c; ultimoGiorno = ''; ultimaDentro = null; }
+        // la storia e' la cornice: dentro, le sessioni coi loro titoli
+        var d = dentro && dentro.per[e.id];
+        if (d && d !== ultimaDentro) {
+          html.push('<li class="sessione-dentro">Sessione ' + d.n + (d.titolo ? ': <span class="titolo-sessione">' + esc(d.titolo) + '</span>' : '') + '</li>');
+          ultimaDentro = d;
+          ultimoGiorno = '';
+        }
         var g = giornoReale(e.reale);
         if (g !== ultimoGiorno) { html.push('<li class="giorno-reale">' + esc(g) + '</li>'); ultimoGiorno = g; }
         html.push(rigaEvento(e));
@@ -295,6 +405,7 @@
     // pagina ridisegna tutto, come prima
     function aggiungi(box, nuovi, rigaEvento, giornoReale) {
       var cap = capitoli(), testa = box.firstElementChild;
+      if (modo === 'storia') return false;        // un capitolo della storia ha dentro le sessioni: si ridisegna
       if (!nuovi.length || !testa || !testa.classList.contains('capitolo')) return false;
       var n = +String(testa.id).replace('capitolo-', ''), cv = cap.per[nuovi[nuovi.length - 1].id];
       if (!cv || cv.n < n) return false;

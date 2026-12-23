@@ -15,6 +15,18 @@
     amaro: 'Chiuso con amarezza',
     mai: 'Strada non presa'
   };
+  // la compagnia al Codex (onda 4): chi c'era, ognuno col suo ritratto e una sua battuta, e chi mancava
+  function elencoNomi(n) { return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1]; }
+  function compagnia(c) {
+    if (!c) return '';
+    var riga = function (inizio, nomi) { return nomi && nomi.length ? '<p class="mancavano-epilogo">' + inizio + ': ' + esc(elencoNomi(nomi)) + '.</p>' : ''; };
+    return (c.presenti && c.presenti.length ? '<ul class="compagnia-epilogo">' + c.presenti.map(function (m) {
+      return '<li><img class="ritratto-epilogo" src="assets/u6/ritratti/' + String(m.n).padStart(3, '0') + '.png" width="56" height="64" alt="">' +
+        '<div><strong>' + esc(m.nome) + '</strong>' + (m.voce ? '<q>' + esc(m.voce) + '</q>' : '') + '</div></li>';
+    }).join('') + '</ul>' : '') +
+      riga('Chi aveva viaggiato con voi, e quel giorno mancava', c.mancavano) +
+      riga('Chi è caduto lungo la strada, e non si è rialzato', c.caduti);
+  }
   // una scheda: i fili nell'ordine del file (la storia), le strade non prese in fondo (html())
   function scheda(s, opz) {
     var h = 'h3';
@@ -25,10 +37,10 @@
       '.png" width="320" height="200" alt="">' : '';
     var voce = s.voce ? '<blockquote class="voce-epilogo"><p>«' + esc(s.voce.replace(/^"|"$/g, '')) + '»</p>' +
       (s.chi ? '<footer>' + esc(s.chi) + '</footer>' : '') + '</blockquote>' : '';
-    return '<article class="scheda-epilogo esito-' + esc(s.esito) + '" id="filo-' + esc(s.id) + '">' + ritratto +
+    return '<article class="scheda-epilogo esito-' + esc(s.esito) + (s.compagnia ? ' con-compagnia' : '') + '" id="filo-' + esc(s.id) + '">' + ritratto +
       '<div class="corpo-scheda-epilogo"><' + h + '>' + esc(s.titolo) + '</' + h + '>' +
       '<p class="luogo-epilogo">' + (s.luogo ? esc(s.luogo) + ' · ' : '') + '<span class="esito-epilogo">' + esc(ESITI[s.esito] || s.esito) +
-      '</span></p><p>' + esc(s.testo) + '</p>' + voce + '</div></article>';
+      '</span></p><p>' + esc(s.testo) + '</p>' + compagnia(s.compagnia) + voce + '</div></article>';
   }
   function html(ep, opzioni) {
     var opz = opzioni || {};

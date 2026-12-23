@@ -6,17 +6,42 @@
 #   nascosti (403), risponde 404 agli indirizzi che non esistono, 421 a un nome del server (Host) diverso da
 #   localhost, 127.0.0.1 e [::1] (altri nomi: U6_HOST=nome1,nome2), e manda le intestazioni di sicurezza.
 # - Quattro processi (PHP_CLI_SERVER_WORKERS, di serie 4): una richiesta lenta non ferma lo stato dal vivo.
+# - Con --rete apre alla rete di casa, in sola lettura e con una chiave, la sola pagina del leggio (leggio.php), per il
+#   telefono o il tablet accanto allo schermo: servi.sh --rete, o servi.sh 8091 --rete=192.168.x.y per scegliere
+#   l'indirizzo. PHP resta comunque su 127.0.0.1: alla rete risponde il portiere mappa/rete.py (LEGGIMI, «Sicurezza»).
+#   Se il sito e' gia' acceso su quella porta apre soltanto la rete. Ctrl+C chiude tutto cio' che si e' aperto qui.
 # - I moduli di PHP che al sistema mancano (mbstring, pdo_sqlite, gd) si prendono dai pacchetti di Debian,
 #   scaricati con «apt-get download» ed estratti in scummvm-dipendenze/php/ con le loro librerie (libonig5, libgd3):
 #   niente si installa nel sistema. Prima di partire si controlla che i moduli si carichino davvero.
 set -e
 QUI="$(cd "$(dirname "$0")/.." && pwd)"
 SITO="${U6_SITO:-$QUI/sito}"
-PORTA="${1:-${U6_PORTA:-8090}}"
+PORTA='' RETE='' INDIRIZZO=''
+for a in "$@"; do
+    case "$a" in
+        --rete) RETE=si ;;
+        --rete=*) RETE=si; INDIRIZZO="${a#--rete=}" ;;
+        *) [ -z "$PORTA" ] || { echo "servi.sh: uso: servi.sh [PORTA] [--rete[=INDIRIZZO]]" >&2; exit 1; }
+           PORTA="$a" ;;
+    esac
+done
+PORTA="${PORTA:-${U6_PORTA:-8090}}"
 DIP="$QUI/scummvm-dipendenze/php"
 command -v php >/dev/null || { echo "servi.sh: manca PHP (sudo apt install php-cli php-mbstring php-sqlite3 php-gd)" >&2; exit 1; }
 [[ "$PORTA" =~ ^[0-9]{1,5}$ ]] || { echo "servi.sh: porta non valida: $PORTA" >&2; exit 1; }
 [ -d "$SITO" ] || { echo "servi.sh: manca $SITO (prima mappa/pubblica.sh)" >&2; exit 1; }
+portiere() { python3 "$QUI/mappa/rete.py" --sito "$PORTA" --indirizzo "$INDIRIZZO" "$@"; }
+if [ -n "$RETE" ]; then
+    command -v python3 >/dev/null || { echo "servi.sh: --rete vuole python3" >&2; exit 1; }
+    ESITO=0
+    portiere --controlla || ESITO=$?
+    case "$ESITO" in
+        0) echo "servi.sh: il sito risponde gia' su http://127.0.0.1:$PORTA/: apro soltanto la rete"
+           exec python3 "$QUI/mappa/rete.py" --sito "$PORTA" --indirizzo "$INDIRIZZO" --padre "$PPID" ;;
+        3) ;;                                   # il sito e' spento: lo si accende qui sotto
+        *) exit 1 ;;                            # l'indirizzo non va, o la porta e' di un altro: l'ha gia' detto
+    esac
+fi
 VER="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')"
 EST="$(php -r 'echo ini_get("extension_dir");')"
 
@@ -68,4 +93,35 @@ if ! grep -qix gd <<<"$MODULI"; then
 fi
 
 export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-4}"
-exec php "${ARG[@]}" -S "127.0.0.1:$PORTA" -t "$SITO" "$INSTRADA"
+[ -n "$RETE" ] || exec php "${ARG[@]}" -S "127.0.0.1:$PORTA" -t "$SITO" "$INSTRADA"
+
+# con --rete: PHP su 127.0.0.1 come sempre, e davanti alla rete il portiere. Se uno dei due finisce, finisce tutto
+SERVER='' PORTIERE=''
+spegni() {
+    trap - INT TERM HUP EXIT
+    # «|| true»: con set -e un kill a chi e' gia' morto finirebbe qui la funzione, e PHP resterebbe acceso
+    [ -z "$PORTIERE" ] || kill "$PORTIERE" 2>/dev/null || true
+    [ -z "$SERVER" ] || kill "$SERVER" 2>/dev/null || true
+    wait || true
+}
+trap 'spegni; exit 130' INT
+trap 'spegni; exit 143' TERM HUP
+trap spegni EXIT
+# setpriv: PHP finisce anche se servi.sh muore di colpo (kill -9), senza passare da spegni. Il portiere guarda --padre
+COLPO=(env)
+setpriv --pdeathsig TERM true 2>/dev/null && COLPO=(setpriv --pdeathsig TERM)
+# il telefono chiede ogni due secondi: le righe delle richieste riuscite farebbero scorrere via il codice e la chiave
+"${COLPO[@]}" php "${ARG[@]}" -S "127.0.0.1:$PORTA" -t "$SITO" "$INSTRADA" 2> >(grep --line-buffered -vE ' (Accepted|Closing|\[[23][0-9]{2}\]: .*)$' >&2) &
+SERVER=$!
+for ((i = 0; i < 50; i++)); do
+    ESITO=0
+    portiere --controlla || ESITO=$?
+    [ "$ESITO" = 3 ] && kill -0 "$SERVER" 2>/dev/null || break
+    sleep 0.1
+done
+[ "$ESITO" = 0 ] || { echo "servi.sh: il sito non parte: la rete resta chiusa" >&2; exit 1; }
+python3 "$QUI/mappa/rete.py" --sito "$PORTA" --indirizzo "$INDIRIZZO" --padre $$ &
+PORTIERE=$!
+ESITO=0
+wait -n || ESITO=$?
+exit "$ESITO"

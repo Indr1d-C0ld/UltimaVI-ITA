@@ -1,6 +1,6 @@
 # I generatori delle fasi
 
-Le missioni, gli indizi, i traguardi e le reazioni aggiunti nelle fasi F6.1-F6.5 e nell'onda 2 citano nel campo
+Le missioni, gli indizi, i traguardi e le reazioni aggiunti nelle fasi F6.1-F6.5 e nelle onde 2 e 4 citano nel campo
 `fonte` le righe dei listati (`mod/converse/`, `src/converse/`) e di `traduzione/dialoghi.po` da cui vengono; le
 reazioni portano anche la `battuta` in italiano. Basta ritoccare un dialogo e le righe si spostano. Questi script le
 cercano nei file di oggi e le rimettono a posto in `mappa/web/dati/` (`catalogo.json`, `indizi.json`,
@@ -25,6 +25,7 @@ Una nota «; esclusione: …» in fondo a una fonte resta dov'è. La regola è i
 | `dati_f64.py` | le sei missioni dei fili sciolti, «Fili ricuciti», «Un cuore grande» |
 | `dati_f65.py` | le consegne corrette: le fonti di 25 voci |
 | `dati_r4.py` | le 15 reazioni del lotto R4 (seconda metà del gioco) |
+| `dati_r5.py` | le 9 reazioni del lotto R5 (onda 4: i cinque compagni ai loro santuari, il Cubo, le lenti, l'amuleto, la mongolfiera) |
 
 In `ingressi/` ci sono gli elenchi delle reazioni e dei fili scritti nei dialoghi, con cui gli script si confrontano, e
 le cinque voci com'erano prima della F6.1.

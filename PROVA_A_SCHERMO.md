@@ -75,6 +75,44 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 - [ ] Statistiche, Traguardi, Personaggi e Archivio (le schermate di Alt+S, i salvataggi) si riempiono.
 - [ ] Il Manuale: il libro «La ScummVM italiana» e «Botteghe» si leggono.
 
+## 8. Il leggio sul telefono
+
+Provato in Chromium alle misure di un telefono e di un tablet, e attraverso la rete solo da questo computer: con un telefono
+vero mai. Serve un telefono (o un tablet) sulla stessa rete di casa.
+
+    ./avvia.sh --rete       # come ./avvia.sh, e in più il codice QR nel terminale
+
+- [ ] Il terminale mostra il codice QR intero, l'indirizzo e la chiave, e avverte che il collegamento è in chiaro.
+- [ ] La fotocamera del telefono legge il codice e apre il Leggio; nell'indirizzo la chiave non c'è più. Se il codice non si
+      legge (temi del terminale, caratteri con le righe staccate), si entra scrivendo indirizzo e chiave.
+- [ ] Se non si collega: è il firewall? Annotare che cosa dice il telefono.
+- [ ] Muovendo la compagnia, la carta del telefono la segue entro due o tre secondi; l'ora, il cielo e i punti vita cambiano.
+- [ ] Parlando con qualcuno il telefono passa da solo a «Parole», col ritratto e le parole mai chieste; chiusa la
+      conversazione torna dov'era. Se hai appena toccato lo schermo non si sposta.
+- [ ] Un traguardo o un passo nuovo compare in alto sul telefono, e nella voce «Novità».
+- [ ] I pannelli si scorrono di lato col pollice e in su e in giù; i pulsanti si prendono bene; si legge a un metro di distanza,
+      anche con «Più grande» e «A lume di candela».
+- [ ] **Lo schermo resta acceso** per dieci minuti senza toccarlo, dopo averlo toccato una volta? Annotare telefono e browser:
+      su Android con Chrome dovrebbe, su iPhone no (la pagina lo dice).
+- [ ] Girando il telefono, la carta e la compagnia vanno a sinistra e i pannelli a destra.
+- [ ] Un secondo dispositivo entra con lo stesso codice, e tutti e due si aggiornano.
+- [ ] Chiusi il gioco e `avvia.sh` (Ctrl+C), il telefono dice che il computer non risponde. Al nuovo avvio il telefono di prima
+      vuole la chiave nuova.
+- [ ] Lo stesso chiudendo la finestra del terminale con la X: il telefono dice che il computer non risponde, e un nuovo
+      `./avvia.sh --rete` parte senza dire che la porta è occupata.
+
+## 9. Il gioco, dicembre 2026 (carta, diario, salvataggi, gamepad)
+
+- [ ] Dopo aver giocato con `./gioca.sh`, salvare, chiudere e riprendere: la pergamena dice «L'ultima volta…» con il posto e i
+      fatti giusti. (Provato in una partita di pochi minuti, mai in una lunga.)
+- [ ] W, e di nuovo W in una città: i nomi si leggono, le botteghe sono al loro posto, nessuna stanza segreta scoperta.
+- [ ] Parlare con qualcuno e premere Tab: le parole da chiedere e quelle già chieste. Poi J, parti «Colloquio» e «Parole».
+- [ ] Le stesse cose col mouse: un libro aperto con un clic resta aperto; nel foglio di Tab un clic su una parola la chiede.
+- [ ] F11, qualche passo, F12: si torna indietro. S: il nome proposto è quello del posto.
+- [ ] **Un gamepad vero** (provato solo uno finto): la croce cammina, X usa, Y parla, il dorsale sinistro guarda, il grilletto
+      destro comincia e finisce il combattimento, Start apre il menu. Annotare il modello.
+- [ ] Avvio a schermo intero e ritorno alla finestra con Alt+Invio: la finestra ha la misura di prima.
+
 ## Poi
 
-    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (135 prove): deve dire «tutto ok»
+    tools/collauda.sh     # tutti i collaudi, banco del cronista compreso (153 prove): deve dire «tutto ok»

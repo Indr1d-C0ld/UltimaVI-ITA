@@ -11,6 +11,13 @@
  * porta; «*» ammette tutto): per esempio U6_HOST=mappa.casa mappa/servi.sh. Con Apache il controllo vale solo se
  * U6_HOST c'e' (SetEnv U6_HOST mappa.example.org nel .htaccess.locale o nel vhost): li' e' Apache a scegliere il sito
  * dal nome, e la Basic Auth con HTTPS lega gia' le credenziali all'origine.
+ *
+ * La rete di casa (onda 4). Con servi.sh --rete la pagina del leggio si legge anche dal telefono, ma non da questo
+ * server: dalla rete risponde il portiere mappa/rete.py, che vuole la chiave, lascia passare solo la lista chiusa del
+ * leggio e chiede qui con l'intestazione X-U6-Rete. Quell'intestazione puo' solo togliere: con lei il sito risponde
+ * soltanto a GET e HEAD e soltanto ai percorsi di u6_rete_ammesso(), e lo conferma con X-U6-Rete: sola-lettura, senza la
+ * quale il portiere non inoltra niente (un sito pubblicato prima di queste regole). E' la seconda difesa: se il portiere
+ * sbagliasse, da qui non uscirebbe altro.
  */
 declare(strict_types=1);
 
@@ -62,6 +69,46 @@ if (!function_exists('u6_controlla_host')) {
             header('Cache-Control: no-store');
             echo "Nome del server non ammesso (Host). Aprite il sito da http://127.0.0.1 o http://localhost, "
                 . "o aggiungete il nome con la variabile U6_HOST (mappa/servi.sh).\n";
+            exit;
+        }
+    }
+
+    /** La richiesta viene dalla rete di casa, attraverso il portiere (mappa/rete.py)? */
+    function u6_da_rete(): bool
+    {
+        return isset($_SERVER['HTTP_X_U6_RETE']);
+    }
+
+    /**
+     * Il percorso (con la sua domanda) e' fra quelli del leggio? La stessa lista chiusa di mappa/rete.py (STATICI, PAGINA,
+     * DATI): mappa/strumenti/prova_rete.py controlla che le due non divergano.
+     */
+    function u6_rete_ammesso(string $uri): bool
+    {
+        return $uri === '/leggio.php' || $uri === '/api.php?azione=leggio' || preg_match('~^/(?:'
+            . 'assets/(?:comune|cielo|lune|leggio)\.js|'
+            . 'assets/css/(?:base|pagine/(?:leggio|astronomo))\.css|'
+            . 'assets/(?:icona|rune)\.png|'
+            . 'assets/u6/[a-z0-9]{1,20}\.png|'
+            . 'assets/u6/font/[a-z0-9-]{1,40}\.woff2|'
+            . 'assets/u6/puntatori/[0-9]{2}(?:-2x)?\.png|'
+            . 'assets/u6/ritratti/(?:[0-9]{3}|avatar-[0-9]{1,2})\.png|'
+            . 'tessere/[0-5]/[0-6]/[0-9]{1,2}/[0-9]{1,2}\.png)(?:\?v=[0-9a-z]{1,16})?$~D', $uri) === 1;
+    }
+
+    /** Dalla rete: 403 e fine per tutto cio' che non e' leggere il leggio; altrimenti la conferma (vedi in testa). */
+    function u6_controlla_rete(): void
+    {
+        if (!u6_da_rete()) {
+            return;
+        }
+        header('X-U6-Rete: sola-lettura');
+        if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)
+            || !u6_rete_ammesso((string)($_SERVER['REQUEST_URI'] ?? ''))) {
+            http_response_code(403);
+            header('Content-Type: text/plain; charset=utf-8');
+            header('Cache-Control: no-store');
+            echo "Dalla rete si legge soltanto il leggio.\n";
             exit;
         }
     }

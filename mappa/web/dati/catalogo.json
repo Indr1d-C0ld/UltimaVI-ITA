@@ -217,7 +217,7 @@
       ]
      },
      "escluso_testo": "Avete portato il libro a Mariah senza passare da Nystul.",
-     "fonte": "src/converse/A006_Nystul.u6s:10; esclusione: mod/converse/A033_Mariah.u6s:100, 107-108 (Mariah ha letto il libro: il libro lo porta Iolo dall'inizio, A006_Nystul.u6s:19)"
+     "fonte": "src/converse/A006_Nystul.u6s:10; esclusione: mod/converse/A033_Mariah.u6s:109, 116-117 (Mariah ha letto il libro: il libro lo porta Iolo dall'inizio, A006_Nystul.u6s:19)"
     },
     {
      "id": "pietra_nera",
@@ -650,11 +650,11 @@
    "ordine": 8,
    "luogo": "Minoc",
    "sintesi": "Lady Isabella ha affidato la Runa del Sacrificio a Selganor, maestro della gilda degli artigiani, che la presta solo ai membri.",
-   "sintesi_tutto": "Lady Isabella ha affidato la Runa del Sacrificio a Selganor, maestro della gilda degli artigiani, che la presta solo ai membri. Per entrare nella gilda bisogna farsi costruire da Julia un flauto di Pan e saperci suonare «Pietre», la melodia che conosce Gwenno.",
+   "sintesi_tutto": "Lady Isabella ha affidato la Runa del Sacrificio a Selganor, maestro della gilda degli artigiani, che la presta solo ai membri. Per entrare nella gilda bisogna farsi costruire da Julia un flauto di Pan e sapere le note di «Pietre», la melodia che conosce Gwenno.",
    "strati": [
     {
      "dopo": "runa_sacrificio/requisiti",
-     "sintesi": "Per entrare nella gilda bisogna farsi costruire da Julia un flauto di Pan e saperci suonare «Pietre», la melodia che conosce Gwenno."
+     "sintesi": "Per entrare nella gilda bisogna farsi costruire da Julia un flauto di Pan e sapere le note di «Pietre», la melodia che conosce Gwenno."
     }
    ],
    "passi": [
@@ -797,8 +797,8 @@
     },
     {
      "id": "gilda",
-     "testo": "Avete suonato «Pietre» a Selganor e la gilda degli artigiani vi ha accolto.",
-     "da_fare": "Imparate «Pietre» da Gwenno e suonatela a Selganor.",
+     "testo": "Avete detto a Selganor le note di «Pietre», e la gilda degli artigiani vi ha accolto.",
+     "da_fare": "Imparate le note di «Pietre» da Gwenno e ditele a Selganor, col flauto di Pan nello zaino.",
      "condizione": {
       "tipo": "flag",
       "npc": 64,
@@ -1374,7 +1374,7 @@
        }
       ]
      },
-     "fonte": "src/converse/A033_Mariah.u6s:85; mod/converse/A033_Mariah.u6s:100, 107-108 (L004, la lettura con le due metà della tavola: dall'audit del 15/12/2026 accende anche il bit 7, e il bit 6 «profezia letta»)"
+     "fonte": "src/converse/A033_Mariah.u6s:85; mod/converse/A033_Mariah.u6s:109, 116-117 (L004, la lettura con le due metà della tavola: dall'audit del 15/12/2026 accende anche il bit 7, e il bit 6 «profezia letta»)"
     },
     {
      "id": "frammento",
@@ -1395,7 +1395,7 @@
       "npc": 33,
       "bit": 6
      },
-     "fonte": "mod/converse/A033_Mariah.u6s:52-70, 80-95, 106-109 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah)"
+     "fonte": "mod/converse/A033_Mariah.u6s:61-79, 89-104, 115-118 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah)"
     },
     {
      "id": "sin_vraal",
@@ -1479,7 +1479,7 @@
       "tipo": "oggetto",
       "obj": 62
      },
-     "escluso_testo": "Avete varcato la porta della cantina dei ciclopi senza la chiave di Papà.",
+     "escluso_testo": "Avete varcato la porta della cantina dei ciclopi senza che Papà vi desse la chiave.",
      "fonte": "mod/converse/B044_Papa.u6s:129-140 (F5.7: la chiave solo se Papà ce l'ha ancora; il bit 2 = pesce consegnato)"
     },
     {
@@ -3842,7 +3842,7 @@
     "tipo": "missione",
     "id": "prime_piste"
    },
-   "fonte": "tutti i passi della missione prime_piste: src/converse/A006_Nystul.u6s:10; esclusione: mod/converse/A033_Mariah.u6s:100, 107-108 (Mariah ha letto il libro: il libro lo porta Iolo dall'inizio, A006_Nystul.u6s:19) (capitolo della storia, onda 3)"
+   "fonte": "tutti i passi della missione prime_piste: src/converse/A006_Nystul.u6s:10; esclusione: mod/converse/A033_Mariah.u6s:109, 116-117 (Mariah ha letto il libro: il libro lo porta Iolo dall'inizio, A006_Nystul.u6s:19) (capitolo della storia, onda 3)"
   },
   {
    "id": "le_otto_pietre",
@@ -3869,7 +3869,7 @@
     "npc": 33,
     "bit": 6
    },
-   "fonte": "mod/converse/A033_Mariah.u6s:52-70, 80-95, 106-109 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah) (capitolo della storia, onda 3)"
+   "fonte": "mod/converse/A033_Mariah.u6s:61-79, 89-104, 115-118 (L004: SETF 6, «profezia letta», audit del 15/12/2026; prima il passo scattava entrando in biblioteca coi tre oggetti, anche senza Mariah) (capitolo della storia, onda 3)"
   },
   {
    "id": "in_fondo_alla_cantina",
@@ -3922,6 +3922,54 @@
     ]
    },
    "fonte": "scummvm-it/engines/ultima/nuvie/usecode/u6_usecode.cpp (use_balloon_plans) (capitolo della storia, onda 3)"
+  },
+  {
+   "id": "l_altro_popolo",
+   "titolo": "L'altro popolo",
+   "descrizione": "Imparate la lingua dei gargoyle e portate l'Amuleto della Sottomissione.",
+   "categoria": "missioni",
+   "segreto": false,
+   "spoiler": 2,
+   "condizione": {
+    "tipo": "passo",
+    "id": "missione_avatar/tra_i_gargoyle"
+   },
+   "fonte": "il passo missione_avatar/tra_i_gargoyle, che chiude il capitolo «L'altro popolo» (dati/capitoli.json, onda 4)"
+  },
+  {
+   "id": "gli_strumenti_del_codex",
+   "titolo": "Tutto per il Codex",
+   "descrizione": "Mettete insieme il Cubo del Vortice, le due lenti e le otto pietre lunari.",
+   "categoria": "missioni",
+   "segreto": false,
+   "spoiler": 2,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "passo",
+      "id": "missione_avatar/strumenti"
+     },
+     {
+      "tipo": "missione",
+      "id": "pietre_lunari"
+     }
+    ]
+   },
+   "fonte": "il passo missione_avatar/strumenti e la missione pietre_lunari (le pietre anche in momenti diversi: chi ne posa una non la perde), che chiudono il capitolo «Gli strumenti del Codex» (dati/capitoli.json, onda 4)"
+  },
+  {
+   "id": "storia_intera",
+   "titolo": "La storia intera",
+   "descrizione": "Chiudete tutti i capitoli della storia in una sola partita.",
+   "categoria": "missioni",
+   "segreto": false,
+   "spoiler": 1,
+   "condizione": {
+    "tipo": "capitoli",
+    "min": 9
+   },
+   "fonte": "i nove capitoli di dati/capitoli.json (mappa/storia.py, onda 4)"
   },
   {
    "id": "portale_rosso",
@@ -5226,7 +5274,7 @@
      }
     ]
    },
-   "fonte": "mod/converse/A005_Lord_British.u6s:119 (R01: SETF 1); mod/converse/A005_Lord_British.u6s:125 (R02: SETF 2); mod/converse/A007_Geoffrey.u6s:51 (R04: SETF 1); mod/converse/A006_Nystul.u6s:81 (R07: SETF 1); mod/converse/A033_Mariah.u6s:13 (R08: SETF 1); mod/converse/A015_Anya.u6s:50 (R09: SETF 6); mod/converse/A015_Anya.u6s:45 (R10: SETF 6); mod/converse/A025_Cullen.u6s:39 (R11: SETF 1); mod/converse/A044_Nomaan.u6s:31 (R12: SETF 1); mod/converse/A059_Lenora.u6s:29 (R13: SETF 2); mod/converse/A060_Boskin.u6s:48 (R14: SETF 2); mod/converse/A066_Gwenno.u6s:17 (R15: SETF 1); mod/converse/A094_Conor.u6s:23 (R16: SETF 1); mod/converse/A089_Marney.u6s:36 (R17: SETF 1); mod/converse/A039_Aganar.u6s:25 (R31: SETF 1); mod/converse/B025_Gertan.u6s:24 (R32: SETF 1); mappa/web/dati/reazioni.json (F6.2, R01, R02, R04, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R31, R32)"
+   "fonte": "mod/converse/A005_Lord_British.u6s:119 (R01: SETF 1); mod/converse/A005_Lord_British.u6s:125 (R02: SETF 2); mod/converse/A007_Geoffrey.u6s:51 (R04: SETF 1); mod/converse/A006_Nystul.u6s:88 (R07: SETF 1); mod/converse/A033_Mariah.u6s:13 (R08: SETF 1); mod/converse/A015_Anya.u6s:50 (R09: SETF 6); mod/converse/A015_Anya.u6s:45 (R10: SETF 6); mod/converse/A025_Cullen.u6s:39 (R11: SETF 1); mod/converse/A044_Nomaan.u6s:31 (R12: SETF 1); mod/converse/A059_Lenora.u6s:29 (R13: SETF 2); mod/converse/A060_Boskin.u6s:48 (R14: SETF 2); mod/converse/A066_Gwenno.u6s:17 (R15: SETF 1); mod/converse/A094_Conor.u6s:23 (R16: SETF 1); mod/converse/A089_Marney.u6s:36 (R17: SETF 1); mod/converse/A039_Aganar.u6s:25 (R31: SETF 1); mod/converse/B025_Gertan.u6s:24 (R32: SETF 1); mappa/web/dati/reazioni.json (F6.2, R01, R02, R04, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R31, R32)"
   },
   {
    "id": "skara_brae_ricorda",
@@ -5314,7 +5362,7 @@
      }
     ]
    },
-   "fonte": "mod/converse/A005_Lord_British.u6s:143 (R03: SETF 3); mod/converse/A007_Geoffrey.u6s:67 (R06: SETF 3); mod/converse/A002_Dupre.u6s:44 (R27: SETF 2); mod/converse/A003_Shamino.u6s:46 (R29: SETF 2); mod/converse/A004_Iolo.u6s:51 (R28: SETF 2); mod/converse/A010_Chuckles.u6s:27 (R30: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R03, R06, R27, R29, R28, R30)"
+   "fonte": "mod/converse/A005_Lord_British.u6s:143 (R03: SETF 3); mod/converse/A007_Geoffrey.u6s:75 (R06: SETF 3); mod/converse/A002_Dupre.u6s:52 (R27: SETF 2); mod/converse/A003_Shamino.u6s:54 (R29: SETF 2); mod/converse/A004_Iolo.u6s:59 (R28: SETF 2); mod/converse/A010_Chuckles.u6s:27 (R30: SETF 1); mappa/web/dati/reazioni.json (F6.2 e F6.3, R03, R06, R27, R29, R28, R30)"
   },
   {
    "id": "un_gargoyle_a_corte",
@@ -6579,7 +6627,275 @@
      }
     ]
    },
-   "fonte": "mod/converse/A005_Lord_British.u6s:136-140 (R40: bit 6); mod/converse/A004_Iolo.u6s:42-47 (R44: bit 5); mod/converse/A033_Mariah.u6s:18-21 (R45: bit 2); mod/converse/B070_Valkadesh.u6s:58-62 (R46: bit 1); mod/converse/B071_Lensmaker.u6s:37-41 (R47: bit 3); mod/converse/B025_Gertan.u6s:30-34 (R48: bit 2); mappa/web/dati/reazioni.json (lotto R4)"
+   "fonte": "mod/converse/A005_Lord_British.u6s:136-140 (R40: bit 6); mod/converse/A004_Iolo.u6s:42-47 (R44: bit 5); mod/converse/A033_Mariah.u6s:18-22 (R45: bit 2); mod/converse/B070_Valkadesh.u6s:58-62 (R46: bit 1); mod/converse/B071_Lensmaker.u6s:37-41 (R47: bit 3); mod/converse/B025_Gertan.u6s:30-34 (R48: bit 2); mappa/web/dati/reazioni.json (lotto R4)"
+  },
+  {
+   "id": "e_invece_parlano",
+   "titolo": "E invece parlano",
+   "descrizione": "Tornate da Iolo, da Shamino e da Chuckles dopo aver sentito parlare chi non dovrebbe saperlo fare.",
+   "categoria": "incontri",
+   "segreto": false,
+   "spoiler": 1,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 4,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 3,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 10,
+      "bit": 2
+     }
+    ]
+   },
+   "fonte": "mod/converse/A004_Iolo.u6s:22 (R25: SETF 1); mod/converse/A003_Shamino.u6s:24 (R26: SETF 1); mod/converse/A010_Chuckles.u6s:21 (R33: SETF 2); mappa/web/dati/reazioni.json (onda 4, R25, R26, R33)"
+  },
+  {
+   "id": "ognuno_al_suo_santuario",
+   "titolo": "Ognuno al suo santuario",
+   "descrizione": "Dopo ogni meditazione andate a trovare il compagno di quella virtù, prima di completare il giro degli otto santuari, e sentite che cosa ve ne dice.",
+   "categoria": "incontri",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 33,
+      "bit": 3
+     },
+     {
+      "tipo": "flag",
+      "npc": 4,
+      "bit": 4
+     },
+     {
+      "tipo": "flag",
+      "npc": 7,
+      "bit": 5
+     },
+     {
+      "tipo": "flag",
+      "npc": 62,
+      "bit": 1
+     },
+     {
+      "tipo": "flag",
+      "npc": 67,
+      "bit": 2
+     },
+     {
+      "tipo": "flag",
+      "npc": 2,
+      "bit": 4
+     },
+     {
+      "tipo": "flag",
+      "npc": 3,
+      "bit": 4
+     },
+     {
+      "tipo": "flag",
+      "npc": 97,
+      "bit": 1
+     }
+    ]
+   },
+   "fonte": "mod/converse/A033_Mariah.u6s:27-30 (R49: bit 3); mod/converse/A004_Iolo.u6s:36-41 (R41: bit 4); mod/converse/A007_Geoffrey.u6s:68-72 (R50: bit 5); mod/converse/A062_Jaana.u6s:57-61 (R51: bit 1); mod/converse/A067_Julia.u6s:49-53 (R52: bit 2); mod/converse/A002_Dupre.u6s:35-40 (R42: bit 4); mod/converse/A003_Shamino.u6s:37-42 (R43: bit 4); mod/converse/A097_Katrina.u6s:59-63 (R53: bit 1); mappa/web/dati/reazioni.json (lotti R4 e R5)"
+  },
+  {
+   "id": "quattro_meraviglie",
+   "titolo": "Quattro meraviglie",
+   "descrizione": "Sentite Nystul, Shamino, Dupre e Iolo davanti al Cubo del Vortice, alle due lenti, all'Amuleto della Sottomissione e alla mongolfiera.",
+   "categoria": "incontri",
+   "segreto": false,
+   "spoiler": 2,
+   "condizione": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "flag",
+      "npc": 6,
+      "bit": 3
+     },
+     {
+      "tipo": "flag",
+      "npc": 3,
+      "bit": 5
+     },
+     {
+      "tipo": "flag",
+      "npc": 2,
+      "bit": 5
+     },
+     {
+      "tipo": "flag",
+      "npc": 4,
+      "bit": 6
+     }
+    ]
+   },
+   "fonte": "mod/converse/A006_Nystul.u6s:81-85 (R54: bit 3); mod/converse/A003_Shamino.u6s:45-50 (R55: bit 5); mod/converse/A002_Dupre.u6s:43-48 (R56: bit 5); mod/converse/A004_Iolo.u6s:50-55 (R57: bit 6); mappa/web/dati/reazioni.json (lotto R5)"
+  },
+  {
+   "id": "nozze_di_beth",
+   "titolo": "Le cinque nozze di Beth",
+   "descrizione": "Leggete a Britain le lapidi di Beth e dei suoi cinque mariti.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "letture",
+    "k1": [
+     255
+    ],
+    "k2": [
+     89,
+     90,
+     91,
+     92,
+     93,
+     94
+    ],
+    "distinte": true,
+    "min": 6
+   },
+   "fonte": "mappa/web/dati/libri.json 89-94; mappa/web/dati/biblioteca.json (collezione «Le cinque nozze di Beth»)"
+  },
+  {
+   "id": "galleria_di_britannia",
+   "titolo": "La Galleria",
+   "descrizione": "Fermatevi a guardare tutti e dieci i dipinti di Britannia, a cominciare dal regio museo.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "letture",
+    "k1": [
+     143
+    ],
+    "k2": [
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104
+    ],
+    "distinte": true,
+    "min": 10
+   },
+   "fonte": "mappa/web/dati/libri.json 95-104; mappa/web/dati/biblioteca.json (collezione «La Galleria»)"
+  },
+  {
+   "id": "cripte_di_moonglow",
+   "titolo": "Le Cripte di Moonglow",
+   "descrizione": "Leggete i nomi delle nove cripte sotto Moonglow.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "letture",
+    "k1": [
+     332
+    ],
+    "k2": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "distinte": true,
+    "min": 9
+   },
+   "fonte": "mappa/web/dati/libri.json 13-21; mappa/web/dati/biblioteca.json (collezione «Le Cripte di Moonglow»)"
+  },
+  {
+   "id": "vie_di_britannia",
+   "titolo": "Le vie di Britannia",
+   "descrizione": "Leggete le insegne in rune di tutte e sette le vie che hanno un nome.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "letture",
+    "k1": [
+     332
+    ],
+    "k2": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     43,
+     44
+    ],
+    "distinte": true,
+    "min": 7
+   },
+   "fonte": "mappa/web/dati/libri.json 36-40, 43 e 44; mappa/web/dati/biblioteca.json (collezione «Le vie di Britannia»)"
+  },
+  {
+   "id": "bibliotecario_del_lycaeum",
+   "titolo": "Il bibliotecario dell'Avatar",
+   "descrizione": "Leggete tutti i diciannove libri della biblioteca del Lycaeum.",
+   "categoria": "curiosita",
+   "segreto": false,
+   "spoiler": 0,
+   "condizione": {
+    "tipo": "conteggio",
+    "metrica": "letture",
+    "k1": [
+     151
+    ],
+    "k2": [
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76
+    ],
+    "distinte": true,
+    "min": 19
+   },
+   "fonte": "mappa/web/dati/libri.json 58-76; mappa/web/dati/biblioteca.json (collezione «Gli scaffali del Lycaeum»)"
   },
   {
    "id": "il_signor_naso",
@@ -6621,7 +6937,7 @@
     "npc": 4,
     "testo": "Avevi promesso di non raccontarlo MAI a nessuno"
    },
-   "fonte": "mod/converse/A004_Iolo.u6s:133-140 (onda 3: una battuta che nessun bit registra, dalle conversazioni)"
+   "fonte": "mod/converse/A004_Iolo.u6s:141-148 (onda 3: una battuta che nessun bit registra, dalle conversazioni)"
   },
   {
    "id": "il_veterano",

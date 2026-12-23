@@ -1,0 +1,692 @@
+{
+ "versione": 1,
+ "nota": "I capitoli della storia (onda 4): la trama principale in nove capitoli, chiusi dal cronista (mappa/storia.py) quando 'chiude' e' vera, in qualunque ordine; il numero di un capitolo e' il suo posto nell'ordine in cui si sono chiusi. 'racconto' e' una lista di pezzi: una stringa c'e' sempre, una lista e' una scelta fra strade diverse (vale la prima con 'se' vera; una senza 'se' vale per tutte le altre; se nessuna e' vera il pezzo non c'e'), e la riga del diario ne ricorda gli id. 'quando' dice il momento in cui 'se' si guarda: senza, la chiusura del capitolo; un passo del catalogo, quando quel passo si e' compiuto (la topolina prima della runa); 'sempre', un fatto che non dipende dal momento. Di un momento che il diario non ha visto la scelta si tace. 'epigrafe' e' alla lettera un testo del gioco, alla riga di 'fonte' (controlla_capitoli.py; --scrivi la riallinea). 'da_fare' si mostra solo con lo spoiler «Tutto», per un capitolo ancora aperto.",
+ "capitoli": [
+  {
+   "id": "il_ritorno",
+   "titolo": "Il ritorno",
+   "da_fare": "Fatevi riconoscere da Lord British.",
+   "chiude": {
+    "tipo": "passo",
+    "id": "missione_avatar/udienza"
+   },
+   "traguardo": "vero_avatar",
+   "epigrafe": {
+    "testo": "Che gioia rivedervi. Molto è accaduto da quando lasciaste il nostro reame.",
+    "chi": "Lord British",
+    "fonte": "traduzione/dialoghi.po:917 (A005_Lord_British)",
+    "npc": 5
+   },
+   "racconto": [
+    "È cominciato con un portale rosso e un altare di pietra. I gargoyle vi volevano in sacrificio; Dupre, Shamino e Iolo sono arrivati prima del pugnale, e nella fuga Iolo ha portato via il libro del sacerdote.",
+    "Nel suo castello Lord British vi ha riconosciuto dalle risposte sul Compendio e vi ha raccontato il resto: i gargoyle risalgono dai sotterranei e assaltano i santuari delle otto virtù.",
+    [
+     {
+      "id": "tre_amici",
+      "se": {
+       "tipo": "tutte",
+       "di": [
+        {
+         "tipo": "compagnia",
+         "npc": 2
+        },
+        {
+         "tipo": "compagnia",
+         "npc": 3
+        },
+        {
+         "tipo": "compagnia",
+         "npc": 4
+        }
+       ]
+      },
+      "testo": "Davanti al trono i tre amici di sempre erano ancora al vostro fianco."
+     },
+     {
+      "id": "non_tutti",
+      "testo": "Davanti al trono, però, dei tre amici di sempre non c'erano già più tutti."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "le_prime_piste",
+   "titolo": "Le prime piste",
+   "da_fare": "Seguite le piste che partono dal castello: il libro, la pietra nera, i feriti di Cove.",
+   "chiude": {
+    "tipo": "missione",
+    "id": "prime_piste"
+   },
+   "traguardo": "sulle_prime_piste",
+   "epigrafe": {
+    "testo": "Mandai una compagnia di dieci uomini a strappare ai gargoyle il Santuario della Compassione.",
+    "chi": "Sir Geoffrey",
+    "fonte": "traduzione/dialoghi.po:1692 (A007_Geoffrey)",
+    "npc": 7
+   },
+   "racconto": [
+    [
+     {
+      "id": "con_nystul",
+      "se": {
+       "tipo": "passo",
+       "id": "prime_piste/nystul"
+      },
+      "quando": "sempre",
+      "testo": "Il libro del sacerdote è scritto in una lingua che nemmeno Nystul conosce: portatelo a Mariah, vi ha detto, al Lycaeum."
+     },
+     {
+      "id": "senza_nystul",
+      "se": {
+       "tipo": "passo",
+       "id": "prime_piste/nystul",
+       "escluso": true
+      },
+      "quando": "sempre",
+      "testo": "Il libro del sacerdote è scritto in una lingua che a corte nessuno conosce. L'avete portato a Mariah, al Lycaeum, senza passare da Nystul."
+     }
+    ],
+    "Della pietra nera Lord British vi ha insegnato l'uso: posata nel punto giusto, apre portali verso molte destinazioni.",
+    [
+     {
+      "id": "con_geoffrey",
+      "se": {
+       "tipo": "passo",
+       "id": "prime_piste/geoffrey"
+      },
+      "quando": "sempre",
+      "testo": "Sir Geoffrey vi ha indicato Cove, dove si curano gli uomini che aveva spedito al Santuario della Compassione."
+     },
+     {
+      "id": "senza_geoffrey",
+      "se": {
+       "tipo": "passo",
+       "id": "prime_piste/geoffrey",
+       "escluso": true
+      },
+      "quando": "sempre",
+      "testo": "La strada di Cove, dove si curano gli uomini spediti al Santuario della Compassione, l'avete trovata senza il consiglio di Sir Geoffrey."
+     }
+    ],
+    "Più di metà di quella compagnia non è tornata."
+   ]
+  },
+  {
+   "id": "le_otto_rune",
+   "titolo": "Le otto rune",
+   "da_fare": "Procuratevi le otto rune delle virtù, una per città.",
+   "chiude": {
+    "tipo": "passo",
+    "id": "missione_avatar/otto_rune"
+   },
+   "traguardo": "g_rune_8",
+   "epigrafe": {
+    "testo": "Quanto alle altre rune, non sono più riunite come quando fu recuperato il Codex.",
+    "chi": "Tholden",
+    "fonte": "traduzione/dialoghi.po:1820 (A008_Tholden)",
+    "npc": 8
+   },
+   "racconto": [
+    "Una runa per città, ciascuna affidata a qualcuno: sono passate tutte e otto dalle vostre mani.",
+    [
+     {
+      "id": "col_permesso",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_compassione/permesso"
+      },
+      "quando": "runa_compassione/runa",
+      "testo": "Ariana vi ha prestato la sua col permesso della madre."
+     },
+     {
+      "id": "senza_permesso",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_compassione/permesso",
+       "escluso": true
+      },
+      "quando": "runa_compassione/runa",
+      "testo": "Per avere quella di Ariana avete parlato di un permesso che nessuno vi aveva dato."
+     }
+    ],
+    [
+     {
+      "id": "con_sherry",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_valore/sherry"
+      },
+      "quando": "runa_valore/runa",
+      "testo": "Per quella di Jhelom, finita nella tana di un ratto, avete portato con voi Sherry, la topolina del castello."
+     },
+     {
+      "id": "senza_sherry",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_valore/sherry",
+       "escluso": true
+      },
+      "quando": "runa_valore/runa",
+      "testo": "Quella di Jhelom, finita nella tana di un ratto, l'avete presa senza l'aiuto di Sherry."
+     }
+    ],
+    [
+     {
+      "id": "nella_gilda",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_sacrificio/gilda"
+      },
+      "quando": "sempre",
+      "testo": "Per quella del Sacrificio avete mostrato un flauto di Pan e detto le note di «Pietre», e la gilda degli artigiani di Minoc vi ha accolto."
+     },
+     {
+      "id": "senza_gilda",
+      "se": {
+       "tipo": "passo",
+       "id": "runa_sacrificio/gilda",
+       "escluso": true
+      },
+      "quando": "sempre",
+      "testo": "Quella del Sacrificio l'avete avuta senza passare dalla gilda degli artigiani."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "i_santuari_liberati",
+   "titolo": "I santuari liberati",
+   "da_fare": "Liberate gli otto santuari, ognuno con la sua runa e il suo mantra.",
+   "chiude": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_0"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_1"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_2"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_3"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_4"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_5"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_6"
+     },
+     {
+      "tipo": "passo",
+      "id": "santuari/liberazione_7"
+     }
+    ]
+   },
+   "traguardo": "otto_parole",
+   "epigrafe": {
+    "testo": "Finora hanno assalito soprattutto i santuari delle otto virtù.",
+    "chi": "Lord British",
+    "fonte": "traduzione/dialoghi.po:953 (A005_Lord_British)",
+    "npc": 5
+   },
+   "racconto": [
+    "Una runa, una parola, e il campo di forza cade: è successo otto volte, in otto santuari. Alla Compassione dieci uomini di Sir Geoffrey non ci erano riusciti.",
+    [
+     {
+      "id": "meditati_tutti",
+      "se": {
+       "tipo": "tutte",
+       "di": [
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_0"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_1"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_2"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_3"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_4"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_5"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_6"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_7"
+        }
+       ]
+      },
+      "testo": "E a ogni altare avete detto il mantra della sua virtù."
+     },
+     {
+      "id": "meditati_alcuni",
+      "se": {
+       "tipo": "una",
+       "di": [
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_0"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_1"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_2"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_3"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_4"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_5"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_6"
+        },
+        {
+         "tipo": "passo",
+         "id": "santuari/santuario_7"
+        }
+       ]
+      },
+      "testo": "A qualche altare avete anche meditato; gli altri aspettano ancora la vostra voce."
+     },
+     {
+      "id": "meditati_nessuno",
+      "testo": "Nessun altare, però, ha ancora sentito la vostra meditazione."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "il_falso_profeta",
+   "titolo": "Il Falso Profeta",
+   "da_fare": "Fatevi leggere da Mariah il libro dei gargoyle.",
+   "chiude": {
+    "tipo": "passo",
+    "id": "libro_profezie/traduzione"
+   },
+   "traguardo": "il_falso_profeta",
+   "epigrafe": {
+    "testo": "Il Libro delle Profezie dice che il Falso Profeta verrà a distruggere la razza gargoyle.",
+    "chi": "Sin'Vraal",
+    "fonte": "traduzione/dialoghi.po:39687 (B042_Sin_Vraal)",
+    "npc": 141
+   },
+   "racconto": [
+    "Con le due metà della tavola d'argento Mariah ha letto il libro. Racconta la fine di un mondo, il loro, e di chi la porta: un falso profeta che ruba il Codex, fa crollare il mondo sotterraneo e torna un'ultima volta con una schiera di guerrieri. Un essere di grande malvagità, dice il libro. Parla di voi.",
+    "E dice che c'è un solo modo per scongiurare la profezia: il vostro sacrificio.",
+    [
+     {
+      "id": "lingua_nota",
+      "se": {
+       "tipo": "passo",
+       "id": "terra_gargoyle/lingua"
+      },
+      "testo": "Quella lingua, ormai, la capivate anche voi."
+     }
+    ],
+    [
+     {
+      "id": "sin_vraal_noto",
+      "se": {
+       "tipo": "passo",
+       "id": "libro_profezie/sin_vraal"
+      },
+      "testo": "Sin'Vraal, il gargoyle del deserto a cui Mariah vi ha mandato, lo conoscevate già."
+     },
+     {
+      "id": "sin_vraal_morto",
+      "se": {
+       "tipo": "passo",
+       "id": "libro_profezie/sin_vraal",
+       "escluso": true
+      },
+      "testo": "Mariah vi ha mandato da Sin'Vraal, il gargoyle del deserto; ma Sin'Vraal era già morto."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "l_altro_popolo",
+   "titolo": "L'altro popolo",
+   "da_fare": "Imparate la lingua dei gargoyle e fatevi dare l'Amuleto della Sottomissione.",
+   "chiude": {
+    "tipo": "passo",
+    "id": "missione_avatar/tra_i_gargoyle"
+   },
+   "traguardo": "l_altro_popolo",
+   "epigrafe": {
+    "testo": "Non sono malvagi, come crede la maggior parte degli umani!",
+    "chi": "Il Capitano John",
+    "fonte": "traduzione/dialoghi.po:50798 (B084_Captain_John)",
+    "npc": 183
+   },
+   "racconto": [
+    "Dall'altra parte del mondo resta una città sola, con il vuoto tutto intorno. Avete imparato la lingua di chi la abita e deposto le armi davanti a Draxinusom: ora portate al collo l'Amuleto della Sottomissione, e chi vi chiama Falso Profeta vi lascia passare.",
+    [
+     {
+      "id": "con_valkadesh",
+      "se": {
+       "tipo": "passo",
+       "id": "terra_gargoyle/valkadesh"
+      },
+      "quando": "terra_gargoyle/amuleto",
+      "testo": "Arrendervi ve l'aveva consigliato Valkadesh, uno studioso."
+     },
+     {
+      "id": "senza_valkadesh",
+      "se": {
+       "tipo": "passo",
+       "id": "terra_gargoyle/valkadesh",
+       "escluso": true
+      },
+      "quando": "terra_gargoyle/amuleto",
+      "testo": "Il consiglio di Valkadesh, lo studioso, non l'avete aspettato."
+     }
+    ],
+    [
+     {
+      "id": "con_beh_lem",
+      "se": {
+       "tipo": "passo",
+       "id": "terra_gargoyle/beh_lem"
+      },
+      "testo": "A farvi da guida c'era Beh Lem, un piccolo gargoyle."
+     }
+    ],
+    [
+     {
+      "id": "dopo_le_armi",
+      "se": {
+       "tipo": "conteggio",
+       "metrica": "uccisioni",
+       "k1": [
+        362,
+        363
+       ],
+       "min": 2
+      },
+      "testo": "Prima di capirli li avete combattuti, e più d'uno non si è rialzato."
+     },
+     {
+      "id": "senza_uccidere",
+      "se": {
+       "tipo": "non",
+       "di": {
+        "tipo": "conteggio",
+        "metrica": "uccisioni",
+        "k1": [
+         362,
+         363
+        ],
+        "min": 1
+       }
+      },
+      "testo": "E nessuno di loro è caduto per mano della vostra compagnia."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "gli_strumenti",
+   "titolo": "Gli strumenti del Codex",
+   "da_fare": "Raccogliete il Cubo del Vortice, le due lenti e le otto pietre lunari.",
+   "chiude": {
+    "tipo": "tutte",
+    "di": [
+     {
+      "tipo": "passo",
+      "id": "missione_avatar/strumenti"
+     },
+     {
+      "tipo": "missione",
+      "id": "pietre_lunari"
+     }
+    ]
+   },
+   "traguardo": "gli_strumenti_del_codex",
+   "epigrafe": {
+    "testo": "Potersi vedere il Vortice da entrambe le parti del mondo!",
+    "chi": "Naxatilor",
+    "fonte": "traduzione/dialoghi.po:46538 (B069_Naxatilor)",
+    "npc": 168
+   },
+   "racconto": [
+    "Il Cubo del Vortice, otto pietre lunari, due lenti: una fatta dai gargoyle, una dagli umani. Cose sparse fra due mondi, tutte passate dalle mani di una sola compagnia.",
+    [
+     {
+      "id": "chiave_del_ciclope",
+      "se": {
+       "tipo": "passo",
+       "id": "cubo_ciclopi/chiave"
+      },
+      "quando": "cubo_ciclopi/cubo",
+      "testo": "Per il Cubo avete portato un pesce a Papà, il ciclope che teneva la chiave della cantina."
+     },
+     {
+      "id": "senza_chiave",
+      "se": {
+       "tipo": "passo",
+       "id": "cubo_ciclopi/chiave",
+       "escluso": true
+      },
+      "quando": "cubo_ciclopi/cubo",
+      "testo": "Il Cubo era nella cantina dei ciclopi: Papà non ve ne ha dato la chiave."
+     }
+    ],
+    [
+     {
+      "id": "spada_di_vetro",
+      "se": {
+       "tipo": "passo",
+       "id": "lenti/lente_britannia"
+      },
+      "quando": "sempre",
+      "testo": "Per la lente degli umani l'astronomo Ephemerides ha fuso una spada di vetro."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "la_singolarita",
+   "titolo": "La Singolarità",
+   "da_fare": "Ricevete la sacra missione all'Altare della Singolarità.",
+   "chiude": {
+    "tipo": "missione",
+    "id": "sacra_missione"
+   },
+   "traguardo": "in_sacra_missione",
+   "epigrafe": {
+    "testo": "I tre principi si fondono a formare la Singolarità.",
+    "chi": "Il Libro dei Cerchi",
+    "fonte": "traduzione/libri.po:563 (libro 110)",
+    "libro": 110
+   },
+   "racconto": [
+    "All'Altare della Singolarità si arriva soltanto in volo, e l'Altare vi ha mandato in fondo a tre catacombe. Là avete ascoltato tre nemici che Britannia conosce bene, Mondain, Minax ed Exodus: per i gargoyle ciascuno incarna un principio, il Controllo, la Passione, la Diligenza.",
+    [
+     {
+      "id": "con_bolesh",
+      "se": {
+       "tipo": "passo",
+       "id": "sacra_missione/bolesh"
+      },
+      "quando": "sacra_missione/tempio",
+      "testo": "Del campo di forza intorno al Codex vi aveva parlato il capitano Bolesh."
+     },
+     {
+      "id": "senza_bolesh",
+      "se": {
+       "tipo": "passo",
+       "id": "sacra_missione/bolesh",
+       "escluso": true
+      },
+      "quando": "sacra_missione/tempio",
+      "testo": "Al capitano Bolesh, che dal Codex era appena tornato, non avevate chiesto niente."
+     }
+    ],
+    "Poi avete pronunciato il Mantra della Singolarità, e la sacra missione è cominciata."
+   ]
+  },
+  {
+   "id": "il_codex",
+   "titolo": "Il Codex",
+   "da_fare": "Rimandate il Codex nel Vortice.",
+   "chiude": {
+    "tipo": "passo",
+    "id": "missione_avatar/finale"
+   },
+   "traguardo": "codex_restituito",
+   "epigrafe": {
+    "testo": "Il libro fu mai davvero nostro, Maestà? Fu scritto per la sola Britannia?",
+    "chi": "L'Avatar a Lord British",
+    "fonte": "traduzione/narrazione.po:899 (END.EXE 0x08acd+5)"
+   },
+   "racconto": [
+    "Fra le due lenti e la luce delle due fiamme il Codex è tornato nel Vortice, là da dove era venuto.",
+    [
+     {
+      "id": "con_beh_lem",
+      "se": {
+       "tipo": "compagnia",
+       "npc": 164
+      },
+      "testo": "Con voi, davanti al Codex, c'era Beh Lem."
+     }
+    ],
+    [
+     {
+      "id": "tre_amici",
+      "se": {
+       "tipo": "tutte",
+       "di": [
+        {
+         "tipo": "compagnia",
+         "npc": 2
+        },
+        {
+         "tipo": "compagnia",
+         "npc": 3
+        },
+        {
+         "tipo": "compagnia",
+         "npc": 4
+        }
+       ]
+      },
+      "testo": "C'erano Dupre, Shamino e Iolo, come la notte dell'altare di pietra."
+     },
+     {
+      "id": "in_solitudine",
+      "se": {
+       "tipo": "non",
+       "di": {
+        "tipo": "una",
+        "di": [
+         {
+          "tipo": "compagnia",
+          "npc": 2
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 3
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 4
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 9
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 62
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 66
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 67
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 97
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 113
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 114
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 131
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 137
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 162
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 164
+         },
+         {
+          "tipo": "compagnia",
+          "npc": 186
+         }
+        ]
+       }
+      },
+      "testo": "Nessuno dei compagni di viaggio era lì a vederlo."
+     }
+    ],
+    "Poi si sono aperti due portali. Lord British e Draxinusom, re dei gargoyle, venivano a chiedervi conto dello stesso libro; hanno alzato ciascuno la propria lente, e il Codex si è aperto nella lingua di ogni regno. Si sono voltati l'uno verso l'altro da amici, senza più odio né paura."
+   ]
+  }
+ ]
+}

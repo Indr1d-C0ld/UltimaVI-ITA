@@ -942,11 +942,13 @@
   // --- immagini dell'interfaccia con la versione --------------------------------------------------------------
   // inc/comune.php scrive gli url con la versione (la data di modifica: il .htaccess da' ai PNG un mese di cache)
   // nello script application/json #u6-immagini; per i fogli sono le variabili --img-<nome>. Nomi: icone, cornice,
-  // rotolo, cartiglio, vellum, puntatore, mirino, rune, mondo, sprite (il foglio degli sprite della Mappa, F5.4).
+  // rotolo, cartiglio, vellum, puntatore, mirino, rune, mondo, sprite (il foglio degli sprite della Mappa, F5.4), coperture
+  // (le caselle senza gli oggetti raccolti).
   // Senza i dati (una pagina fuori da comune.php) l'url semplice.
   var IMMAGINI_DI_SERIE = { icone: 'u6/icone.png', cornice: 'u6/cornice.png', rotolo: 'u6/rotolo.png',
     cartiglio: 'u6/cartiglio.png', vellum: 'u6/vellum.png', puntatore: 'u6/puntatori/00-2x.png', mirino: 'u6/puntatori/01-2x.png',
-    rune: 'rune.png', mondo: 'u6/mondo.png', sprite: 'u6/sprite.png' };
+    rune: 'rune.png', mondo: 'u6/mondo.png', sprite: 'u6/sprite.png',
+    coperture: 'u6/coperture.png' };
   var IMMAGINI = null;
 
   function immagine(nome) {
@@ -1273,6 +1275,8 @@
       'missioni e traguardi nel Diario, e la Mappa mostra dov\'è la compagnia, dal vivo.</p>' +
       '<p>Per partire avviate il gioco con <code>./avvia.sh</code> nella cartella del progetto, o con il collegamento ' +
       '«Ultima VI in italiano» sul desktop: sito, gioco e cronista partono insieme.</p>' +
+      '<p>Se è la prima volta che andate a Britannia, <a href="guida.php">la guida del pellegrino</a> vi accompagna nel primo ' +
+      'giorno, senza svelare niente: i comandi, la vostra stanza, l\'uscita dal castello, le botteghe.</p>' +
       '<p>Intanto si possono già aprire il <a href="manuale.php">Manuale</a> (il Compendio e i comandi), gli ' +
       '<a href="incantesimi.php">Incantesimi</a> con i loro reagenti e i <a href="personaggi.php">Personaggi</a>, ' +
       'ancora in sagoma finché non li incontrerete. Sulla Mappa ci sono già luoghi e botteghe.</p>';

@@ -2671,10 +2671,6 @@ msgid "Moongates work in combat mode too: in the original they do not."
 msgstr "I portali lunari funzionano anche in combattimento: nell'originale no."
 
 msgctxt "gui"
-msgid "J reads your journal in the message scroll: the last deeds and the open quests."
-msgstr "J legge il vostro diario nella pergamena: le ultime imprese e le missioni aperte."
-
-msgctxt "gui"
 msgid "W opens the map of Britannia; the crystal ball uses it to choose the place."
 msgstr "W apre la carta di Britannia; con la sfera di cristallo vi si sceglie il luogo."
 
@@ -2698,3 +2694,284 @@ msgstr "Mappa più ampia, 20 per 17 caselle, e pergamena più lunga. Dal prossim
 msgctxt "motore"
 msgid "\nThe screen will change at the next start of the game.\n\n"
 msgstr "\nLo schermo cambierà al prossimo avvio del gioco.\n\n"
+
+#. onda 4, carta W: i nomi della carta di stoffa (misc/places.cpp). Restano quelli originali; qui solo i luoghi
+#. che hanno un nome italiano, per il nome proposto dei salvataggi: corti, perche' il nome si legga intero sotto le
+#. figure della finestra di ScummVM
+msgctxt "motore/place"
+msgid "Castle of Lord British"
+msgstr "Castello"
+
+msgctxt "motore/place"
+msgid "Land of the Gargoyles"
+msgstr "Terra gargoyle"
+
+msgctxt "motore/place"
+msgid "Dungeon, level %d"
+msgstr "Sotterraneo %d"
+
+msgctxt "motore/place"
+msgid "Near %s"
+msgstr "Presso %s"
+
+msgctxt "motore/place"
+msgid "Lands of Britannia"
+msgstr "In viaggio"
+
+#. onda 4, vista ravvicinata della citta' (gui/widgets/town_map.cpp): le insegne, in maiuscoletto minuscolo
+msgctxt "motore/shop"
+msgid "Castle"
+msgstr "Castello"
+
+msgctxt "motore/shop"
+msgid "Armourer"
+msgstr "Armaiolo"
+
+msgctxt "motore/shop"
+msgid "Bowyer"
+msgstr "Arcaio"
+
+msgctxt "motore/shop"
+msgid "Tavern"
+msgstr "Taverna"
+
+msgctxt "motore/shop"
+msgid "Vintner"
+msgstr "Vinaio"
+
+msgctxt "motore/shop"
+msgid "Inn"
+msgstr "Locanda"
+
+msgctxt "motore/shop"
+msgid "Healer"
+msgstr "Guaritore"
+
+msgctxt "motore/shop"
+msgid "Mage"
+msgstr "Mago"
+
+msgctxt "motore/shop"
+msgid "Provisioner"
+msgstr "Emporio"
+
+msgctxt "motore/shop"
+msgid "Food"
+msgstr "Viveri"
+
+msgctxt "motore/shop"
+msgid "Weaver"
+msgstr "Tessitore"
+
+msgctxt "motore/shop"
+msgid "Tailor"
+msgstr "Sarto"
+
+msgctxt "motore/shop"
+msgid "Instruments"
+msgstr "Strumenti"
+
+msgctxt "motore/shop"
+msgid "Lumber"
+msgstr "Legname"
+
+msgctxt "motore/shop"
+msgid "Farrier"
+msgstr "Maniscalco"
+
+msgctxt "motore/shop"
+msgid "Stable"
+msgstr "Stalla"
+
+msgctxt "motore/shop"
+msgid "Shipwright"
+msgstr "Maestro d'ascia"
+
+msgctxt "motore/shop"
+msgid "Baskets"
+msgstr "Cestaia"
+
+msgctxt "motore/shop"
+msgid "Undertaker"
+msgstr "Becchino"
+
+msgctxt "motore/shop"
+msgid "Mint"
+msgstr "Zecca"
+
+msgctxt "motore/shop"
+msgid "Seer"
+msgstr "Indovina"
+
+#. onda 4, la riga sotto la vista ravvicinata, e quella gialla sotto la carta di Britannia (carattere minuscolo)
+msgctxt "motore/town map"
+msgid "Door"
+msgstr "Porta"
+
+msgctxt "motore/town map"
+msgid "You are here"
+msgstr "Siete qui"
+
+msgctxt "motore/town map"
+msgid "Arrows: move  Tab: Britannia  W: close"
+msgstr "Frecce: muovere  Tab: Britannia  W: chiudere"
+
+msgctxt "motore/town map"
+msgid "W: %s from near"
+msgstr "W: %s da vicino"
+
+#. onda 4, le quattro comodita' nuove (misc/comforts.cpp): etichette di al piu' 28 caratteri, spiegazioni di al piu' 96
+msgctxt "gui"
+msgid "Read on an open book:"
+msgstr "Lettura a libro aperto:"
+
+msgctxt "gui"
+msgid "Long books, scrolls and your journal open as a book with two pages."
+msgstr "I libri, le pergamene lunghe e il vostro diario si aprono come un libro a due pagine."
+
+msgctxt "gui"
+msgid "Names of the commands:"
+msgstr "Nomi dei comandi:"
+
+msgctxt "gui"
+msgid "With the mouse over an icon, the line of the date tells its name."
+msgstr "Con il mouse su un'icona, la riga della data ne dice il nome."
+
+msgctxt "gui"
+msgid "Signs of ill health:"
+msgstr "Segni della salute:"
+
+msgctxt "gui"
+msgid "A sign beside the hit points tells who is poisoned or near to death."
+msgstr "Un segno accanto ai punti vita dice chi è avvelenato o in fin di vita."
+
+msgctxt "gui"
+msgid "Easy saves:"
+msgstr "Salvataggi comodi:"
+
+msgctxt "gui"
+msgid "A new save gets place and date as its name. F11 saves, F12 loads at once."
+msgstr "Il nome proposto dice luogo e data. F11 salva subito, F12 ricarica."
+
+msgctxt "gui"
+msgid "J reads your journal: deeds, quests, last conversation, words to ask."
+msgstr "J apre il vostro diario: imprese, missioni, ultimo colloquio, parole da chiedere."
+
+#. onda 4, il libro aperto (gui/widgets/book_panel.cpp): sotto le pagine, in maiuscoletto minuscolo
+msgctxt "motore/book"
+msgid "Page %d of %d"
+msgstr "Pagina %d di %d"
+
+msgctxt "motore/book"
+msgid "Esc: close"
+msgstr "Esc: chiudere"
+
+msgctxt "motore/book"
+msgid "Click: ask  Esc: close"
+msgstr "Clic: chiedere  Esc: chiudere"
+
+msgctxt "motore/book"
+msgid "Arrows: turn  Esc: close"
+msgstr "Frecce: sfogliare  Esc: chiudere"
+
+msgctxt "motore/book"
+msgid "Arrows: turn  Tab: next part  Esc: close"
+msgstr "Frecce: sfogliare  Tab: altra parte  Esc: chiudere"
+
+#. onda 4, le parti del diario J (misc/journal.cpp): le linguette del libro aperto, poi i titoli nella pergamena
+#. (al piu' 17 caratteri) e «L'ultima volta...» alla ripresa di una partita
+msgctxt "motore/book"
+msgid "Journal"
+msgstr "Diario"
+
+msgctxt "motore/book"
+msgid "Chronicle"
+msgstr "Cronaca"
+
+msgctxt "motore/book"
+msgid "Quests"
+msgstr "Missioni"
+
+msgctxt "motore/book"
+msgid "Conversation"
+msgstr "Colloquio"
+
+msgctxt "motore/book"
+msgid "Words"
+msgstr "Parole"
+
+msgctxt "motore/book"
+msgid "Song"
+msgstr "Canto"
+
+msgctxt "motore/book"
+msgid "LAST TALK"
+msgstr "ULTIMO COLLOQUIO"
+
+msgctxt "motore/book"
+msgid "WORDS HEARD"
+msgstr "PAROLE SENTITE"
+
+msgctxt "motore/book"
+msgid "Last time..."
+msgstr "L'ultima volta..."
+
+msgctxt "motore/book"
+msgid "While you talk to someone, Tab shows the words of that person."
+msgstr "Mentre parlate con qualcuno, Tab mostra le sue parole."
+
+#. onda 4, l'ultimo colloquio e il taccuino delle parole (misc/talk_notes.cpp)
+msgctxt "motore/book"
+msgid "With %s"
+msgstr "Con %s"
+
+msgctxt "motore/book"
+msgid "You: %s"
+msgstr "Voi: %s"
+
+msgctxt "motore/book"
+msgid "To ask:"
+msgstr "Da chiedere:"
+
+msgctxt "motore/book"
+msgid "Already asked:"
+msgstr "Già chieste:"
+
+msgctxt "motore/book"
+msgid "The wisps"
+msgstr "I fuochi fatui"
+
+msgctxt "motore/book"
+msgid "The guards"
+msgstr "Le guardie"
+
+#. onda 4, salvataggio e caricamento rapidi (nuvie.cpp, comodita' «Salvataggi comodi»): nome dello slot e pergamena
+msgctxt "motore"
+msgid "Quick save: %s"
+msgstr "Rapido: %s"
+
+msgctxt "motore"
+msgid "There is no quick save yet.\n"
+msgstr "Non c'è ancora un salvataggio rapido.\n"
+
+#. due righe sopra la mappa, al massimo venti lettere l'una
+msgctxt "motore"
+msgid "No saving\nwhile you talk."
+msgstr "Non si salva\nmentre parlate."
+
+msgctxt "motore"
+msgid "No loading\nwhile you talk."
+msgstr "Non si carica\nmentre parlate."
+
+msgctxt "motore"
+msgid "First finish\nwhat you are doing."
+msgstr "Finite prima quello\nche state facendo."
+
+#. onda 4, segni accanto ai punti vita (misc/comforts.cpp, comodita' «Segni di cattiva salute»): V come veleno
+msgctxt "motore/health"
+msgid "P"
+msgstr "V"
+
+msgctxt "motore/health"
+msgid "P!"
+msgstr "V!"

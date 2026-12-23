@@ -87,7 +87,7 @@ le rune dei dialoghi anche dai flag: posseduti_n(), RUNE_DAI_FLAG),
 incantesimi [qualita'], uccisioni_stimate {specie: n}, compagni, meditati, rossi,
 lunari, discese_shamino, finale_motore, notte_reale e telemetria. I contatori (CONTATORI) ci sono da subito, a
 0, in ogni partita. La memoria si riscrive solo nelle chiavi cambiate. Due chiavi dicono che cosa il cronista
-ha visto: 'valutati' {traguardi, passi}, cio' che la partita ha gia' valutato (un traguardo nuovo del catalogo,
+ha visto: 'valutati' {traguardi, passi, capitoli}, cio' che la partita ha gia' valutato (un traguardo nuovo del catalogo,
 gia' vero la prima volta, e' 'gia' compiuto prima del diario': valuta_catalogo()), e 'contatori_dal', solo per
 le partite nate prima di F5.2, l'istante da cui contano i contatori nuovi (completa_partite(), all'avvio, che
 per loro ricostruisce anche dal diario profondita', traversate, portali e compagni). Una partita e' arrivata al
@@ -212,7 +212,13 @@ salvataggio) torna tutto. Per saperlo, righe, passi, traguardi e nascite tengono
 mondo_di()). Restano i contatori di 'stat' (tutto il vissuto), i traguardi sui contatori del diario, e tutto cio' che
 precede il finale di una partita compiuta. Senza registro non si annulla niente. Un'esclusione ('escluso_se') vale solo per
 una missione cominciata (cominciata()). La memoria 'finale_stato' (fotografia_del_finale()) e' lo stato del finale, per
-l'epilogo del sito. Le condizioni 'chiesto' e 'detto' guardano le conversazioni (conversato()).
+l'epilogo del sito: flag, membri, karma e, dalla 0.11.0, chi era a terra ('caduti') e chi aveva viaggiato con l'Avatar
+('compagni'), che un caricamento dopo il finale cambierebbe. Le condizioni 'chiesto' e 'detto' guardano le conversazioni (conversato()).
+
+I capitoli della storia (onda 4, storia.py, web/dati/capitoli.json): a ogni stato, dopo i passi e prima dei traguardi,
+Capitoli.valuta() scrive la riga 'capitolo' («Si chiude un capitolo: Le otto rune.», rif 'id/strade prese') di ogni capitolo
+della trama che si chiude; quelli di una partita di prima li scrive all'avvio dal_passato(). La sezione STORIA del diario in gioco, il canto e la condizione 'capitoli' li leggono da li'. Dopo
+il diario in gioco si scrivono altri due file per il motore, «L'ultima volta...» e il taccuino delle parole (storia.py).
 
 La voce (onda 3): a chi gioca il cronista da' del «voi». Le righe di prima, al «tu», si riconoscono ancora; --rivoce le
 riscrive (rivoce()).
@@ -258,6 +264,7 @@ import archivio  # noqa: E402
 import registro  # noqa: E402
 import aggregati  # noqa: E402
 import diario_extra  # noqa: E402
+import storia  # noqa: E402
 from telemetria import adesso, durata_it, frase, gioco_da_minuti, gioco_di, intero, istante, minuti_del_gioco, \
     minuti_di_gioco, secondi  # noqa: E402,F401
 FASCE = ["Via dell'ombra", 'Cammino incerto', 'Viandante onesto', 'Sentiero della Virtù', 'Esemplare di Virtù']
@@ -331,11 +338,15 @@ def testo_del_passo(q, pa, testo):
     return 'escluso_testo' if somiglia(escluso) > somiglia(compiuto or '') else 'testo'
 
 
-def fotografia_del_finale(s):
+def fotografia_del_finale(s, mem):
     """La memoria 'finale_stato': i flag di dialogo (esadecimale, come in vivo.json), i membri della compagnia, il karma, la
-    data e l'ora di gioco e l'istante reale dello stato in cui il Codex torna nel Vortice."""
-    return {'flag': bytes(flag_di(s)).hex(), 'membri': [m['n'] for m in s.get('compagnia') or [] if 'n' in m],
-            'karma': intero(s.get('karma')), 'data': s.get('data'), 'ora': s.get('ora'), 'reale': adesso()}
+    data e l'ora di gioco e l'istante reale dello stato in cui il Codex torna nel Vortice; e dalla memoria di allora chi era
+    a terra ('caduti') e chi aveva viaggiato con l'Avatar ('compagni'), che un salvataggio caricato dopo cambierebbe (dalla
+    0.11.0: una fotografia di prima non li ha)."""
+    membri = [m['n'] for m in s.get('compagnia') or [] if 'n' in m]
+    return {'flag': bytes(flag_di(s)).hex(), 'membri': membri, 'karma': intero(s.get('karma')), 'data': s.get('data'),
+            'ora': s.get('ora'), 'reale': adesso(), 'caduti': sorted(mem.get('caduti') or []),
+            'compagni': sorted(set(mem.get('compagni') or []) | set(membri) - {1})}
 
 
 def mondo_di(s):
@@ -500,11 +511,12 @@ SQLITE_CONDIVISO, SQLITE_CONDIVISO_LUNGO = SQLITE_PENDING + 2, 510
 # le condizioni che dentro un 'tutte' si possono contare per la barra di avanzamento ('2 su 3'): quelle che si
 # accumulano; le altre (luogo, compagnia, veicolo, karma, 'non'...) valgono per un momento e la barra ballerebbe
 CUMULABILI = {'flag', 'oggetto', 'oggetti', 'quantita', 'collezione', 'posseduti', 'profondita', 'stat',
-              'livello_personaggio', 'traguardo', 'punti', 'traversata', 'conteggio', 'chiesto', 'detto'}
+              'livello_personaggio', 'traguardo', 'punti', 'traversata', 'conteggio', 'chiesto', 'detto', 'passo'}
 # con del tempo di gioco che il diario non ha visto (memoria 'tempo_non_visto', vedi l'intestazione) le condizioni sulla
 # storia vista dal diario sono solo un limite inferiore (incerta()): i tipi qui sotto e le statistiche di 'stat' tranne
 # quelle che si leggono dallo stato (i giorni dalla data, il finale, gli abitanti conosciuti dai flag di dialogo)
-STORIA = {'traguardo', 'traguardi', 'posseduti', 'punti', 'profondita', 'traversata', 'conteggio', 'chiesto', 'detto'}
+STORIA = {'traguardo', 'traguardi', 'posseduti', 'punti', 'profondita', 'traversata', 'conteggio', 'chiesto', 'detto', 'passo',
+          'capitoli'}
 STAT_DELLO_STATO = {'giorni', 'finale', 'png_conosciuti'}
 MAX_NON_VISTO = 20        # tratti di tempo non visto che la memoria ricorda (ne basta uno a cambiare le cose)
 # Il diario in gioco (F5.7, proposta 28 di PROGETTO_F5.md; il formato, per il motore, in studio/TELEMETRIA.md §9): un
@@ -1020,6 +1032,11 @@ def fondi_memorie(ma, mb, prec_da_a, abitanti):
     f['avanzamento'] = {}            # si ricalcola (avanzamento_di())
     f['nascite'] = fondi_nascite(ma, mb)                                 # onda 3: i ricordi e i caricamenti
     f['finale_stato'] = mb.get('finale_stato') or ma.get('finale_stato')     # onda 3: la fotografia del finale
+    if isinstance((f['finale_stato'] or {}).get('compagni'), list):
+        # chi ha viaggiato nell'altra parte della storia ha viaggiato con lo stesso Avatar (chi si e' unito solo dopo il finale lo
+        # toglie il sito, dalla sua prima riga)
+        altra = ma if mb.get('finale_stato') else mb
+        f['finale_stato'] = dict(f['finale_stato'], compagni=sorted(set(f['finale_stato']['compagni']) | set(altra.get('compagni') or [])))
     if 'voci' in ma or 'voci' in mb:     # onda 2: le voci di taverna dei due, un giorno una volta (vale B)
         f['voci'] = diario_extra.fondi_voci(ma.get('voci'), mb.get('voci'))
     f['notte_reale'] = max(ma.get('notte_reale') or '', mb.get('notte_reale') or '') or None
@@ -1044,7 +1061,7 @@ def fondi_memorie(ma, mb, prec_da_a, abitanti):
     va, vb = ma.get('valutati'), mb.get('valutati')
     if isinstance(va, dict) or isinstance(vb, dict):
         va, vb = va if isinstance(va, dict) else {}, vb if isinstance(vb, dict) else {}
-        f['valutati'] = {k: sorted(set(va.get(k) or []) | set(vb.get(k) or [])) for k in ('traguardi', 'passi')}
+        f['valutati'] = {k: sorted(set(va.get(k) or []) | set(vb.get(k) or [])) for k in VALUTATI}
     dal = max(ma.get('contatori_dal') or '', mb.get('contatori_dal') or '')
     f.pop('contatori_dal', None)
     if dal:
@@ -1158,6 +1175,10 @@ class Cronista:
         self.valutabili = {'traguardi': sorted(t['id'] for t in self.traguardi),
                            'passi': sorted('%s/%s' % (q['id'], pa['id']) for q in self.catalogo.get('quest', [])
                                            for pa in q.get('passi', []))}
+        # onda 4: i capitoli della storia (storia.py, dati/capitoli.json); il file puo' mancare
+        self.capitoli = storia.Capitoli(self, storia.leggi_capitoli(os.path.join(dati, 'capitoli.json'), difetto_condizione),
+                                        GIA, testo_del_passo)
+        self.valutabili['capitoli'] = sorted(self.capitoli.per_id)
         self.valutabili_carriera = {'traguardi': sorted(t['id'] for t in self.traguardi_carriera)}
         self.ingressi = telemetria.Ingressi(leggi_lista(os.path.join(dati, 'ingressi.json'), 'ingressi'))
         impilabili = [o for o in leggi_lista(os.path.join(dati, 'impilabili.json'), 'impilabili') if intero(o) is not None]
@@ -1170,7 +1191,7 @@ class Cronista:
         self.guasti = self.condizioni_guaste()
         self.sbloccati, self.fatti = set(), set()   # traguardi e passi della partita corrente (in memoria)
         self.esclusi = set()      # i passi della partita corrente registrati «esclusi» (escluso_se), anche in self.fatti
-        self.mai_valutati, self.valutati_ok = (set(), set()), True     # della partita corrente (carica_memoria())
+        self.mai_valutati, self.valutati_ok = mai_valutati(None, {}), True     # della partita corrente (carica_memoria())
         self.carriera_cache, self.carriera_letta = None, 0
         self.sito_cache, self.sito_letto = None, 0
         self.ind_di, self.ind = None, (set(), set())
@@ -1227,6 +1248,9 @@ class Cronista:
         self.agg = aggregati.Aggregati(self)       # il cubo, le battaglie e i record del motore (aggregati.py)
         self.resoconto = aggregati.Resoconto(self)  # il resoconto di ogni sessione e i bollettini (aggregati.py, F5.6b)
         self.diario = DiarioGioco(self)            # il diario in gioco, privato/diario_gioco.txt (F5.7)
+        # onda 4: «L'ultima volta…» e il taccuino delle parole, altri due file che il motore legge (storia.py)
+        self.per_il_motore = (storia.UltimaVolta(self, per_pergamena, a_capo, luogo_cantato, LUOGHI_DI_SOTTO),
+                              storia.Taccuino(self, per_pergamena))
         self.canto = CantoBivacco(self)            # il canto al bivacco, privato/canto_bivacco.txt (F6.7)
         self.voci = diario_extra.Voci(self)        # onda 2: la voce di taverna di ogni giorno di gioco (memoria 'voci')
         self.archivia_finite()
@@ -1283,8 +1307,12 @@ class Cronista:
             catalogo e i traguardi generali ma non i traguardi nuovi, per le altre tutto cio' che si valuta adesso; per la
             carriera (memoria della partita 0) nessuno se non e' mai stata valutata (non ha 'avanzamento'), se no tutti;
           - 'giorni_iniziali', 'tempo_non_visto' e 'visto_fino' (vedi l'intestazione), da impronta e sessioni
-            (tempo_dal_passato())."""
+            (tempo_dal_passato());
+          - i capitoli della storia (onda 4) che i suoi passi hanno gia' chiuso (storia.Capitoli.dal_passato()), se
+            'valutati' non li elenca: anche una partita finita, che non si gioca piu', ha la sua storia."""
         vecchi = {'traguardi': sorted(set(self.valutabili['traguardi']) - self.ids_nuovi), 'passi': self.valutabili['passi']}
+        # nessuna partita senza 'valutati' ha gia' guardato i capitoli della storia (onda 4): quelli chiusi da prima lo dicono
+        tutti = {k: v for k, v in self.valutabili.items() if k != 'capitoli'}
         for (pid,) in self.db.execute('SELECT id FROM partite WHERE unita_in IS NULL').fetchall():
             mem = self.memoria_di(pid)
             if not mem:
@@ -1296,7 +1324,7 @@ class Cronista:
             if not all(k in mem for k in ('giorni_iniziali', 'tempo_non_visto', 'visto_fino')):
                 nuove.update(self.tempo_dal_passato(pid, mem))
             if not isinstance(mem.get('valutati'), dict):
-                nuove['valutati'] = self.valutabili if 'telemetria' in mem else vecchi
+                nuove['valutati'] = tutti if 'telemetria' in mem else vecchi
             m = dict(mem, **nuove)
             m['stat'] = st = dict(mem.get('stat') or {})
             completa_memoria(m)
@@ -1306,6 +1334,9 @@ class Cronista:
             ricalcola_derivate(m, self.abitanti)
             if scrivi_json(st) != scrivi_json(mem.get('stat')):
                 nuove['stat'] = st
+            valutati = nuove.get('valutati') or mem['valutati']
+            if self.capitoli.dal_passato(pid, dict(mem, valutati=valutati)):
+                nuove['valutati'] = dict(valutati, capitoli=self.valutabili['capitoli'])
             if nuove:
                 self.scrivi_memoria(pid, nuove)
         if not isinstance(self.memoria_di(0, 'valutati'), dict):
@@ -1451,10 +1482,11 @@ class Cronista:
                 self.chiudi_sessione()
 
     def leggi_fatti(self):
-        """Traguardi e passi (con gli esclusi) della partita corrente, dal database."""
+        """Traguardi, passi (con gli esclusi) e capitoli chiusi della partita corrente, dal database."""
         self.sbloccati = {r[0] for r in self.db.execute('SELECT traguardo FROM traguardi WHERE partita=?', (self.partita,))}
         self.fatti = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=?', (self.partita,)))
         self.esclusi = set(self.db.execute('SELECT quest, passo FROM passi WHERE partita=? AND escluso=1', (self.partita,)))
+        self.capitoli.leggi()
 
     def carica_impronta(self):
         r = self.db.execute('SELECT avatar, impronta FROM partite WHERE id=?', (self.partita,)).fetchone()
@@ -1752,9 +1784,12 @@ class Cronista:
         self.agg.dimentica()
         self.diario.dimentica()
         self.canto.dimentica()
+        for f in self.per_il_motore:
+            f.dimentica()
+        self.capitoli.chiusi = set()
         self.contatori_visti, self.aiuti_visto, self.motore_seminato = {}, None, False
         self.sbloccati, self.fatti, self.carriera_cache, self.esclusi = set(), set(), None, set()
-        self.mai_valutati, self.valutati_ok = (set(), set()), True
+        self.mai_valutati, self.valutati_ok = mai_valutati(None, {}), True
         self.carica_carriera()
 
     def carica_carriera(self):
@@ -2358,6 +2393,9 @@ class Cronista:
         ricalcola_derivate(mb, self.abitanti)
         self.scrivi_memoria(A, ma)
         self.scrivi_memoria(A2, mb)
+        # onda 4: le righe «gia' compiuto» dei capitoli stanno in fondo al diario e vanno ad A'; ad A tornano quelli che i
+        # suoi passi chiudono
+        self.capitoli.dal_passato(A, dict(ma, valutati=None))
         if corrente:
             self.partita = A2        # la sessione in corso passa ad A' cosi' com'e'
             self.ricarica()
@@ -2731,6 +2769,13 @@ class Cronista:
             return any(registro.per_cercare(k) in chieste for k in (c['chiavi'] if isinstance(c['chiavi'], list) else [c['chiavi']]))
         if t == 'detto':
             return registro.per_cercare(c['testo']) in self.conversato(c['npc'])[1]
+        # onda 4: un passo del catalogo, compiuto davvero o (con 'escluso') registrato «per un'altra strada»; e i capitoli
+        # della storia chiusi (storia.py)
+        if t == 'passo':
+            k = tuple(c['id'].split('/', 1))
+            return k in self.fatti and (k in self.esclusi) == bool(c.get('escluso'))
+        if t == 'capitoli':
+            return len(self.capitoli.chiusi) >= c.get('min', len(self.capitoli.capitoli) or 1)
         # 'altro' (non verificabile dallo stato)
         return False
 
@@ -2917,6 +2962,8 @@ class Cronista:
             n, soglia = self.mem['profondita'].get(c.get('ingresso'), 0), c.get('min')
         elif t == 'traguardi':
             n, soglia = len(self.sbloccati), c.get('min')
+        elif t == 'capitoli':
+            n, soglia = len(self.capitoli.chiusi), c.get('min', len(self.capitoli.capitoli))
         elif t == 'sito':
             n, soglia = self.conta_sito(c.get('tabella')) or 0, c.get('min')
         elif t == 'carriera':
@@ -3259,7 +3306,7 @@ class Cronista:
             self.finita = True
             # onda 3 (contenuti.md 11): la fotografia del finale, per l'epilogo del sito (inc/api_epilogo.php): un
             # salvataggio caricato dopo cambia 'prec', non questa
-            self.mem['finale_stato'] = fotografia_del_finale(s)
+            self.mem['finale_stato'] = fotografia_del_finale(s, self.mem)
         # karma a fasce
         f, fp = min(s.get('karma', 0) // 20, 4), min(p.get('karma', 0) // 20, 4) if p else None
         if not caricato and f != fp:
@@ -3576,6 +3623,8 @@ class Cronista:
                 if pa.get('escluso_testo'):
                     self.evento(s, 'quest', '%s: %s%s' % (q['titolo'], pa['escluso_testo'], segno),
                                 q['id'] + '/' + pa['id'])
+        # onda 4: i capitoli della storia, fatti di passi e missioni (storia.py), prima dei traguardi che li contano
+        self.capitoli.valuta(s, gia, self.mai_valutati[2])
         # chi dipende da altri traguardi ('traguardo', 'traguardi') si rivaluta finche' ne sbloccano di nuovi,
         # cosi' scatta nello stesso campione di cio' che lo rende vero (e con lo stesso segno)
         nuovi = self.valuta_traguardi(self.traguardi, s, gia, gioco)
@@ -3590,7 +3639,7 @@ class Cronista:
             self.da_rivedere.add(self.partita)
         if not self.valutati_ok:
             self.scrivi_memoria(self.partita, {'valutati': self.valutabili})
-            self.mai_valutati, self.valutati_ok = (set(), set()), True
+            self.mai_valutati, self.valutati_ok = mai_valutati(None, {}), True
         # i traguardi di carriera valgono su tutte le partite (partita = 0); la riga va nel diario della
         # partita in cui succede, senza il segno 'gia' compiuto': i loro fatti li ha registrati il diario.
         # Salvo, come sopra, quelli che la carriera non ha mai valutato, gia' veri la prima volta
@@ -3867,7 +3916,8 @@ class Cronista:
             (unisci_ripetuti());
           - le righe del diario di un tratto abbandonato hanno annullata = 1 (tranne NON_ANNULLABILI, e la riga di un passo
             o di un traguardo che resta), e 0 quando il tratto torna nella storia: il sito le mostra in grigio, il diario in
-            gioco le salta.
+            gioco le salta;
+          - un capitolo della storia (onda 4) si riapre con i passi che lo chiudevano (storia.Capitoli.rivedi()).
         Prima di passi e traguardi si rivedono i ricordi (rivedi_ricordi()): un incontro, un luogo, un oggetto del tratto
         annullato si possono raccontare di nuovo come la prima volta. Una partita arrivata al finale e' compiuta: cio' che
         e' stato scritto fino alla riga del finale non cambia piu', qualunque salvataggio si carichi dopo.
@@ -3881,10 +3931,14 @@ class Cronista:
             self.passi_da_rivedere.discard(pid)
             self.rivedi_ricordi(pid, segno, mondo_da_reale, self.prec, congelato)
             self.rivedi_passi(pid, segno, self.prec, ora, congelato)
+            self.leggi_fatti()
+            capitoli = self.capitoli.rivedi(pid, segno, self.prec, congelato)     # onda 4: guardano i passi di adesso
+            self.capitoli.leggi()
             self.rivedi_traguardi(pid, segno, self.prec, ora, congelato)
             self.leggi_fatti()
         else:
             self.passi_da_rivedere.add(pid)
+            capitoli = self.capitoli.rivedi(pid, segno, None, congelato)
         self.unisci_ripetuti(pid, punto, congelato)      # di ogni partita: non serve il mondo di adesso
         # le righe: la riga che registra un passo o un traguardo che resta non si annulla
         restano = {}
@@ -3892,11 +3946,12 @@ class Cronista:
             for rif, reale, gioco in self.db.execute('SELECT %s, reale, gioco FROM %s WHERE partita=?' % (campi, tabella),
                                                      (pid,)):
                 restano.setdefault((tipo, rif), []).append((secondi(reale), gioco))
-        cambiate = 0
-        segni = ','.join('?' * len(NON_ANNULLABILI))
+        cambiate = capitoli
+        ferme = NON_ANNULLABILI + (storia.TIPO,)          # le righe dei capitoli le ha gia' riviste Capitoli.rivedi()
+        segni = ','.join('?' * len(ferme))
         for eid, tipo, rif, reale, gioco, mondo, ann in self.db.execute(
                 'SELECT id, tipo, rif, reale, gioco, mondo, annullata FROM eventi WHERE partita=? AND tipo NOT IN (%s)'
-                % segni, (pid,) + NON_ANNULLABILI).fetchall():
+                % segni, (pid,) + ferme).fetchall():
             if congelato is not None and reale <= congelato:
                 continue
             nuovo = segno(mondo, gioco, reale)
@@ -4084,6 +4139,8 @@ class Cronista:
         self.rivedi_annullate_tutte()      # onda 3: i rami nella cronaca, dopo lo stato (il mondo caricato e' gia' qui)
         self.canto.giro()
         self.diario.giro()
+        for f in self.per_il_motore:       # onda 4, dopo il diario: ne usano le missioni e il livello di spoiler
+            f.giro()
 
     def giro_dello_stato(self):
         try:
@@ -4473,6 +4530,19 @@ class DiarioGioco:
             righe += ['', titolo]
             for t in testi:
                 paragrafo(t)
+        # onda 4 (storia.py): i capitoli della storia gia' chiusi, coi loro titoli; di quelli che restano solo quanti sono,
+        # e a «Nessuno» nemmeno quello
+        capitoli = storia.capitoli_chiusi(self.cr, pid)
+        if self.cr.capitoli.capitoli:
+            righe += ['', 'STORIA']
+            for n, c in enumerate(capitoli, 1):
+                paragrafo('%s. %s' % (storia.romano(n), self.cr.capitoli.per_id[c]['titolo']))
+            restano = len(self.cr.capitoli.capitoli) - len(capitoli)
+            if restano:
+                paragrafo('Il resto è ancora da scrivere.' if capitoli and self.spoiler == 0 else
+                          'La storia è ancora tutta da scrivere.' if self.spoiler == 0 else
+                          'Un capitolo è ancora da scrivere.' if restano == 1 else
+                          '%d capitoli sono ancora da scrivere.' % restano)
         righe += ['', 'CRONACA']
         cronaca = self.cronaca(pid)
         if not cronaca:
@@ -4653,7 +4723,7 @@ IOLO, MUSICISTI = 4, (4, 66, 113)
 # i soggetti di un'impresa che valgono anche fra un canto e l'altro: un oggetto, un passo di missione, un luogo cantati
 # una volta non tornano in un'altra forma (la runa, e poi il passo della missione che la chiede). Quelli dei personaggi
 # ('png:') valgono solo dentro la stessa strofa: Lord British torna in molte imprese diverse
-SOGGETTI_DUREVOLI = ('obj:', 'passo:', 'luogo:')
+SOGGETTI_DUREVOLI = ('obj:', 'passo:', 'luogo:', 'traguardo:')
 REAZIONI_CANTATE = ('impresa', 'lingua')     # i tipi di reazione che sono gesta; 'karma' e 'compagnia' no
 REAZIONI_TACIUTE = {'R10'}   # la bugia ad Ariana: le colpe si tacciono come le sconfitte
 # i traguardi del giocatore piu' che dell'Avatar (ore giocate, tre del mattino...): quelli di carriera, e quelli sui
@@ -4677,9 +4747,9 @@ OGGETTI_CANTO = dict([(o, ('la', 85)) for o in range(242, 250)] + [(o, ('un', 50
                      [(57, ('il', 40)), (59, ('il', 85)), (62, ('il', 85)), (73, ('una', 70)), (74, ("l'", 40)),
                       (87, ('la', 70)), (394, ('la', 85)), (396, ('la', 85))])
 # importanza dei tipi d'impresa (la regola 3 di f6/motore.md §2.5); a parita', la piu' recente
-PRIORITA_CANTO = {'finale': 100, 'missione': 80, 'oggetto': 70, 'gargoyle': 75, 'luogo': 55, 'traguardo': 65,
+PRIORITA_CANTO = {'finale': 100, 'capitolo': 95, 'missione': 80, 'oggetto': 70, 'gargoyle': 75, 'luogo': 55, 'traguardo': 65,
                   'reazione': 60, 'compagnia': 55, 'portale': 50, 'battaglia': 45, 'karma': 45, 'crescita': 40,
-                  'discesa': 35, 'incontro': 30, 'veicolo': 20}
+                  'discesa': 35, 'incontro': 30, 'veicolo': 20}      # 'capitolo': un capitolo della storia (onda 4)
 # I modelli: testo nostro, non di Origin (PROGETTO_F6.md §3.6). Ogni modello e' un distico: il primo verso col posto
 # per il nome (che puo' andare a capo), il secondo fisso, di al piu' LARGHEZZA_DIARIO caratteri, con la sua rima. Due
 # imprese fanno una quartina con la rima al secondo e al quarto verso (ABCB, come le ballate); un'impresa sola un
@@ -4699,6 +4769,10 @@ MODELLI_CANTO = {
                  ('M2', 'Di "{titolo}"', 'canto il valore.', 'ore'),
                  ('M3', '"{titolo}":', 'si apre la via.', 'ia'),
                  ('M4', '"{titolo}",', 'gran giornata!', 'ata')),
+    'capitolo': (('CA1', 'Si chiude "{titolo}"', 'fra mille canti!', 'anti'),
+                 ('CA2', 'Cantiamo "{titolo}"', 'con gran fervore!', 'ore'),
+                 ('CA3', 'Arriva "{titolo}"', 'a compimento!', 'ento'),
+                 ('CA4', '"{titolo}" è storia,', 'è già poesia!', 'ia')),
     'traguardo': (('T1', 'Per "{titolo}"', 'su il bicchiere!', 'ere'),
                   ('T2', '"{titolo}":', 'lode al valore!', 'ore'),
                   ('T3', 'Ecco "{titolo}"', 'per tutti quanti!', 'anti'),
@@ -4827,6 +4901,8 @@ def soggetti_della_condizione(c, fuori=None, luogo=None, insieme=False):
                 fuori.add('obj:%d' % o)
         elif t == 'gargoyle':
             fuori.add('gargoyle')
+        elif t == 'passo' and isinstance(c.get('id'), str) and not c.get('escluso'):
+            fuori.add('passo:' + c['id'])
         elif t == 'stat' and isinstance(c.get('nome'), str):
             fuori.add('stat:' + c['nome'])
             mm = re.match(r'^livelli_(\d)$', c['nome'])
@@ -5051,7 +5127,8 @@ class CantoBivacco:
             if not gm or gm > ora or ora - gm > FINESTRA_CANTO:
                 continue
             imp = self.impresa(tipo, testo, rif, x, y, z, cantore)
-            if imp and imp['chiave'] not in cantate and not cantate.intersection(imp['soggetti']):
+            # un capitolo (onda 4) si canta anche se di qualcuno dei suoi passi si e' gia' cantato
+            if imp and imp['chiave'] not in cantate and (tipo == storia.TIPO or not cantate.intersection(imp['soggetti'])):
                 imp.update(gm=gm, ordine=eid)
                 fuori.append(imp)
         fuori += self.battaglie(pid, ora, reale_dal, cantate)
@@ -5090,7 +5167,12 @@ class CantoBivacco:
                 return None
             return fatta('traguardo', 'traguardo:' + rif, {'titolo': t['titolo']},
                          -15 if t.get('categoria') in CATEGORIE_MINORI else 0,
-                         soggetti_della_condizione(t.get('condizione'), luogo=self.luogo_della_condizione))
+                         soggetti_della_condizione(t.get('condizione'), luogo=self.luogo_della_condizione)
+                         | {'traguardo:' + rif})
+        if tipo == storia.TIPO:
+            c = cr.capitoli.per_id.get(storia.capitolo_del_rif(rif))
+            return fatta('capitolo', 'capitolo:' + c['id'], {'titolo': c['titolo']},
+                         soggetti=self.soggetti_del_capitolo(c)) if c else None
         if tipo == 'oggetto' and rif.isdigit() and int(rif) in OGGETTI_CANTO:
             art, valore = OGGETTI_CANTO[int(rif)]
             nome = cr.nome_oggetto(int(rif))
@@ -5142,6 +5224,21 @@ class CantoBivacco:
             return fatta('veicolo', 'veicolo:Sali %s.' % mezzo, {'mezzo': mezzo},
                          soggetti=['veicolo:%d' % obj] if obj else ())
         return None
+
+    def soggetti_del_capitolo(self, c):
+        """Di che cosa parla un capitolo della storia: i passi che lo chiudono, cio' di cui parlano le loro condizioni e il suo
+        traguardo, perche' la stessa strofa non dica due volte che le otto rune ci sono tutte."""
+        fuori = {'traguardo:' + c['traguardo']} if c['traguardo'] else set()
+        for n in nodi(c['chiude']):
+            if n.get('tipo') == 'missione':
+                fuori |= {'passo:%s/%s' % (n['id'], p) for p in self.cr.missioni.get(n['id'], [])}
+            elif n.get('tipo') == 'passo':
+                quest, passo = n['id'].split('/', 1)
+                pa = next((pa for q in self.cr.catalogo.get('quest', []) if q['id'] == quest for pa in q['passi']
+                           if pa['id'] == passo), None)
+                fuori |= soggetti_della_condizione((pa or {}).get('condizione'), luogo=self.luogo_della_condizione)
+                fuori.add('passo:' + n['id'])
+        return fuori
 
     def luogo_della_condizione(self, x, y, z, r):
         """Il luogo di luoghi.json (il suo 'en') di cui parla una condizione 'luogo' del catalogo: quello nel cui disco
@@ -5524,6 +5621,8 @@ REQUISITI = {
     'cavalca': ({}, {'min': _num}),
     'chiesto': ({'npc': _int, 'chiavi': lambda v: _testo(v) or isinstance(v, list) and bool(v) and all(_testo(x) for x in v)}, {}),
     'detto': ({'npc': _int, 'testo': lambda v: _testo(v) and len(v.strip()) >= 4}, {}),
+    'passo': ({'id': lambda v: _testo(v) and v.count('/') == 1 and all(v.split('/'))}, {'escluso': lambda v: isinstance(v, bool)}),
+    'capitoli': ({}, {'min': _num}),
     'altro': ({}, {}),
 }
 
@@ -5728,12 +5827,15 @@ def conta_it(n, uno, molti):
     return '%d %s' % (n, uno if n == 1 else molti)
 
 
+VALUTATI = ('traguardi', 'passi', 'capitoli')      # le liste della memoria 'valutati' (i capitoli dall'onda 4)
+
+
 def mai_valutati(v, tutti):
-    """(traguardi, passi) di 'tutti' (valutabili, come in Cronista.__init__) che la memoria 'valutati' v non elenca.
-    Senza v (una partita che non ha ancora mai valutato niente) nessuno: valgono le regole di sempre."""
+    """(traguardi, passi, capitoli) di 'tutti' (valutabili, come in Cronista.__init__) che la memoria 'valutati' v non
+    elenca. Senza v (una partita che non ha ancora mai valutato niente) nessuno: valgono le regole di sempre."""
     if not isinstance(v, dict):
-        return set(), set()
-    return tuple(set(tutti.get(k) or []) - set(v.get(k) or []) for k in ('traguardi', 'passi'))
+        return tuple(set() for _ in VALUTATI)
+    return tuple(set(tutti.get(k) or []) - set(v.get(k) or []) for k in VALUTATI)
 
 
 def del_diario(c):

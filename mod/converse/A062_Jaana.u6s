@@ -1,0 +1,157 @@
+; Jaana - CONVERSE.A elemento 62, NPC 62
+; Onda 4 dell'analisi del 22/12/2026 (lotto R5), il mondo si accorge di voi: copia dell'originale con una reazione sola.
+;   bit 1 R51, ha meditato al Santuario della Giustizia, la sua virtu' in Ultima IV (bit 0 di 195, che si azzera
+;     all'ottavo santuario: chi arriva dopo puo' non sentirla), una volta sola, senza karma, oggetti o parole nuove.
+;   Esce a L900, dopo il saluto di ogni ramo (nella compagnia e no) e prima delle domande; la battuta regge anche se
+;     Jaana era presente, e se a meditare e' stata lei ("Who will meditate?").
+    SIDENT 62 "Jaana"
+    SLOOK "the druidess Jaana."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 INPARTY EVAL
+    TEXT "\"I fear I know little that would help in this situation, $G.\""
+    JUMP L900
+    ENDIF
+    IF d3:235 d3:2 FLAG EVAL
+    TEXT "\"Good $T, $G. Hast thou need of my services again?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Ask me to @join and I will, gladly, $G!\""
+    JUMP L900
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Very well. Thou needst but ask...\""
+    JUMP L900
+    ENDANSWER
+    ENDIF
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Good $T, $G! Hast thou fared well in thy travels?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    TEXT "\"Joyous news! Thou must tell me of it sometime.\""
+    JUMP L900
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"Mayhap I could help. Ask me to @join thy band, $G, and gladly I will!\""
+    JUMP L900
+    ENDANSWER
+    ENDIF
+    SETF d3:235 EVAL 0 EVAL
+    TEXT "\"$P! 'Tis a great joy and relief to see thou hast returned to Britannia, $G!\""
+    WAIT
+    TEXT "\n\n"
+    IF 23 VAR EVAL
+    TEXT "She greets your other traveling companions."
+    WAIT
+    TEXT "\n\nEveryone seems pleased to be reunited, albeit under tense circumstances."
+    WAIT
+    TEXT "\n\n"
+    ENDIF
+    TEXT "\"Mayhap I can help thee in thy struggle against the @gargoyles.\""
+    WAIT
+    TEXT "\n\n\"Thou needst but ask and I will gladly @join, $G.\""
+L900:
+    IF d3:195 0 FLAG d3:235 d3:1 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"'Tis a joy to me that the mantra was spoken at the shrine of Justice, $G. The courts of Yew need a great many laws to say what justice is.\"*\n\n\"I have but one: when they are hurt, the wolf and the lamb get the same care from me.\""
+    SETF d3:235 EVAL d3:1 EVAL
+    ENDIF
+L000:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    TEXT "\"Why, my name's Jaana, $G.\""
+    WAIT
+    TEXT "\n\n\"Surely my help in thy previous quests was not so insignificant that thou hast forgotten it!\""
+    JUMP L000
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Since thy last visit to Britannia, I have lived in Yew, blessing crops and tending to sick animals.\""
+    WAIT
+    TEXT "\n\n\"Though I know 'tis unbecoming of a simple druid to do so, I miss the excitement of our quests together!\""
+    IF d3:235 INPARTY EVAL
+    JUMP L000
+    ENDIF
+    WAIT
+    TEXT "\n\n\"I would gladly @join thee, $G, if thou had a use for my skills.\""
+    JUMP L000
+    KEYWORDS "join"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    TEXT "\"Surely I misunderstand thee, $G.\""
+    WAIT
+    TEXT "\n\n\"Am I not already a member of thy band?\""
+    JUMP L000
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:235 JOIN EVAL
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"Gladly, $G!\"\n"
+    SETF d3:235 EVAL d3:2 EVAL
+    BYE
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    TEXT "\"Nay, $G, thou seemst to have enough companions as it is.\""
+    WAIT
+    TEXT "\n\n\"Mayhap if one of them left your band, thou might have more need of me.\""
+    JUMP L000
+    ELSE
+    TEXT "\"Let us discuss such matters ashore.\""
+    WAIT
+    TEXT "\n\n\"I can barely think out here a'sea!\""
+    WAIT
+    TEXT "\n\nFor the first time, you notice that Jaana seems definitely seasick!"
+    JUMP L000
+    ENDIF
+    KEYWORDS "leav"
+    ANSWER
+    DECL 0 VAR
+    ASSIGN d3:235 LEAVE EVAL
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"Whatever thou thinkest best, $G.\"\n*\n\"Thou mayst keep my supplies.\"\n"
+    BYE
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    TEXT "\"Perhaps I misunderstand, $G.\""
+    WAIT
+    TEXT "\n\n\"I cannot leave thy party since I am not in it!\""
+    JUMP L000
+    ELSE
+    TEXT "\"Let us discuss such matters ashore.\""
+    WAIT
+    TEXT "\n\n\"I can barely think out here a'sea!\""
+    WAIT
+    TEXT "\n\nFor the first time, you notice that Jaana seems definitely seasick!"
+    JUMP L000
+    ENDIF
+    KEYWORDS "garg"
+    ANSWER
+    TEXT "\"I know little of the gargoyles, $G, save what rumors I hear.\""
+    WAIT
+    TEXT "\n\n\"But I know that the gargoyles are fierce fighters, and a great threat to the land!\""
+    JUMP L000
+    KEYWORDS "ench,nico"
+    ANSWER
+    TEXT "\"I've heard that Nicodemus the enchanter lives between two rivers.\""
+    JUMP L000
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    TEXT "\"May the virtues guide us in our quest!\"\n"
+    ELSE
+    TEXT "\"Farewell! Return when thou hast more news of thy quest!\"\n"
+    ENDIF
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:0 d3:1 RAND EVAL
+    TEXT "\"Alas, I know nothing of $Z, $G.\""
+    ELSE
+    TEXT "\"Beg pardon?\""
+    ENDIF
+    JUMP L000
+    ENDANSWER

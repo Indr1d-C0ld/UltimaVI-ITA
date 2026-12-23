@@ -1,11 +1,13 @@
 <?php
 // Biblioteca dell'Avatar (onda 2 dell'audit del 15/12/2026, RAPPORTO.md «Profondita'» 9; contenuti.md proposte 5, 10,
-// 13): tre libri sullo scaffale, come nel Manuale. «I testi letti»: i libri, le pergamene, le insegne, le lapidi e i
+// 13): quattro libri sullo scaffale, come nel Manuale. «I testi letti»: i libri, le pergamene, le insegne, le lapidi e i
 // quadri del gioco, leggibili qui solo dopo averli letti in gioco; «Taccuino dei mantra»: i mantra delle virtu', le
 // sillabe dei tre principi e le parole gargoyle, solo quelli sentiti o letti; «Canzoniere»: le canzoni dei
-// personaggi, gli strumenti suonati, le strofe del bardo al bivacco. I dati fissi sono in dati/biblioteca.json
-// (strumenti/genera_biblioteca.py), quelli della partita in api.php?azione=biblioteca (inc/api_biblioteca.php); il
-// testo lo scrive assets/biblioteca.js, che applica il livello di spoiler.
+// personaggi, gli strumenti suonati, le strofe del bardo al bivacco; «Cronologia di Britannia» (onda 4): le ere del
+// mondo, coi libri che le raccontano e le voci di chi se le ricorda, solo dopo averli letti o sentite.
+// I dati fissi sono in dati/biblioteca.json e dati/cronologia.json (strumenti/genera_biblioteca.py), quelli della
+// partita in api.php?azione=biblioteca (inc/api_biblioteca.php, che compone la Cronologia al livello di spoiler
+// salvato); il testo lo scrive assets/biblioteca.js, che applica il livello di spoiler al resto.
 require __DIR__ . '/inc/comune.php';
 
 // i libri: documento => titolo sul dorso, tessera dell'etichetta, pelle della rilegatura (i colori in biblioteca.css)
@@ -13,6 +15,7 @@ const LIBRI_BIBLIOTECA = [
     'testi' => ['I testi letti', 690, 'bruno'],          // il libro
     'taccuino' => ['Taccuino dei mantra', 878, 'blu'],    // la Runa della Spiritualita', che le somma tutte
     'canzoniere' => ['Canzoniere', 697, 'rosso'],          // il liuto
+    'cronologia' => ['Cronologia di Britannia', 861, 'verde'],   // la meridiana
 ];
 
 testata('biblioteca');

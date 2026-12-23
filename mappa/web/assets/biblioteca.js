@@ -1,24 +1,31 @@
-/* Biblioteca dell'Avatar (biblioteca.php; onda 2 dell'audit del 15/12/2026). Tre libri sullo scaffale:
+/* Biblioteca dell'Avatar (biblioteca.php; onda 2 dell'audit del 15/12/2026). Quattro libri sullo scaffale:
    - «I testi letti»: i 128 testi del gioco (dati/libri.json), per luogo o per tipo; ognuno si legge qui solo dopo
      averlo letto in gioco (l'evento 'lettura', il cubo 'letture'), con quante volte e la prima volta dove e quando.
      Le scritte fra < > nel carattere del gioco (U6 Rune: maiuscole runiche, minuscole gargoyle), la traduzione &...&
-     sotto, come nella Mappa.
+     sotto, come nella Mappa. In cima «Le collezioni» (onda 4): le lapidi di Beth, la Galleria, le Cripte, le vie, gli
+     scaffali del Lycaeum, ognuna con le sue caselle (piena: porta al testo; vuota: la sagoma di cio' che manca).
    - «Taccuino dei mantra»: gli otto mantra, le sillabe dei tre principi gargoyle, le parole gargoyle tradotte, i
      mantra falsi e per burla. Si riempie solo con le righe che i personaggi hanno detto nelle conversazioni
      registrate (o con i testi letti), e dice chi li ha insegnati; un mantra pronunciato a un santuario (meditazione,
      campo dissolto) e' noto anche senza averlo sentito.
    - «Canzoniere»: le canzoni e le rime dei personaggi come la partita le ha registrate, «Pietre», gli strumenti
      suonati, le strofe del bardo al bivacco.
+   - «Cronologia di Britannia» (onda 4): le ere nell'ordine della storia, coi libri che le raccontano e le voci di chi
+     se le ricorda, come la partita le ha sentite. Le note sui legami con gli altri Ultima stanno a parte, chiuse.
    Spoiler (COMPONENTI.md §5): con «Nessuno» solo cio' che si e' letto o sentito, il resto contato in tutto; con
    «Prudente» lo stesso, contato per tipo; con «Tutto» anche il resto, spento e segnato «non ancora letto» o «non
    ancora sentito» (delle canzoni non sentite il titolo e chi le canta, non le parole, che vengono dalla partita).
+   Delle collezioni con «Nessuno» si vedono solo quelle cominciate; con «Prudente» tutte, con le caselle vuote mute; con
+   «Tutto» anche il titolo e il luogo di cio' che manca. La Cronologia arriva dall'API gia' passata per lo spoiler (le
+   note solo da «Prudente»): cambiato il livello, la si richiede.
    Dati: dati/biblioteca.json (strumenti/genera_biblioteca.py), dati/libri.json, api.php?azione=biblioteca. */
 (function () {
   'use strict';
   var el = U6.el, esc = U6.esc;
 
   var NOMI_SPOILER = ['Nessuno', 'Prudente', 'Tutto'];
-  var SEGNAPOSTO = { testi: 'Cerca nei testi letti...', taccuino: 'Cerca nel taccuino...', canzoniere: 'Cerca nel canzoniere...' };
+  var SEGNAPOSTO = { testi: 'Cerca nei testi letti...', taccuino: 'Cerca nel taccuino...', canzoniere: 'Cerca nel canzoniere...',
+    cronologia: 'Cerca nella cronologia...' };
   var GIRO = 30000;   // la partita si rilegge ogni 30 secondi a pagina visibile (U6.giro: piu' piano a gioco spento)
 
   // il libro: quello dell'indirizzo (biblioteca.php#taccuino, per i collegamenti dalle altre pagine), se no l'ultimo scelto
@@ -107,6 +114,7 @@
     if (P && P.tabelle && !P.tabelle.cubo && !P.tabelle.telemetria) {
       html.push('<p class="nota-grigia">Questa cronaca non registra ancora le letture (serve il registro degli eventi della ScummVM italiana).</p>');
     }
+    collezioni(q, l, indice, html);
     // i gruppi: per luogo (alfabetico, in fondo i doni e i testi senza luogo) o per tipo (nell'ordine di biblioteca.json)
     var gruppi = {}, ordineGruppi = [];
     visibili.forEach(function (k) {
@@ -147,7 +155,33 @@
       } else html.push('<p class="nota-grigia">' + (mancano === 1 ? 'Resta un testo da leggere' : 'Restano ' + mancano + ' testi da leggere') + ' nel mondo.</p>');
     }
   }
-  function voceTesto(k) {
+  // le collezioni: una carta ciascuna, una casella per pezzo nell'ordine in cui stanno nel mondo
+  function collezioni(q, l, indice, html) {
+    if (q || !(P && P.partita || l === 2)) return;
+    var nasc = 0, carte = (B.collezioni || []).filter(function (c) {
+      var cominciata = c.testi.some(function (k) { return letto(String(k)); });
+      if (!cominciata && l === 0) { nasc++; return false; }
+      return true;
+    }).map(function (c) {
+      var n = c.testi.filter(function (k) { return letto(String(k)); }).length, tot = c.testi.length;
+      return '<li class="collezione' + (n === tot ? ' completa' : '') + '" data-collezione="' + esc(c.id) + '"><h3>' + esc(c.titolo) + '</h3>' +
+        '<p class="nota-grigia">' + esc(c.sotto) + '</p>' +
+        '<p class="conto-collezione"><strong>' + n + '</strong> ' + esc(n === 1 ? c.uno : c.tanti) + ' su ' + tot + (n === tot ? ' · completa' : '') + '</p>' +
+        '<ul class="caselle">' + c.testi.map(function (k) {
+          var v = B.testi[k] || {}, r = letto(String(k)), nome = U6.maiuscola(String(v.titolo || '').toLowerCase());
+          if (!v.runico) nome = v.titolo || '';
+          if (r) return '<li><a class="casella" href="#t' + k + '" data-apri-testo="' + k + '" title="' + esc(nome) + '">' + U6.tesseraHtml(c.tessera, 1, nome) + '</a></li>';
+          var manca = l === 2 ? nome + (v.luogo ? ' (' + v.luogo + ')' : '') + ': non ancora ' + (c.uno === 'libro' ? 'letto' : 'visto') : c.uno + ' da trovare';
+          return '<li><span class="casella vuota" role="img" aria-label="' + esc(manca) + '" title="' + esc(U6.maiuscola(manca)) + '">' + U6.tesseraHtml(c.tessera) + '</span></li>';
+        }).join('') + '</ul></li>';
+    });
+    if (!carte.length && !nasc) return;
+    indice.push('<li><a href="#b-collezioni">Le collezioni</a></li>');
+    html.push('<section class="sezione-collezioni"><h2 id="b-collezioni">Le collezioni</h2>' +
+      (carte.length ? '<ul class="collezioni">' + carte.join('') + '</ul>' : '') +
+      (nasc ? '<p class="nota-grigia">' + (nasc === 1 ? 'Un\'altra collezione comincia' : (carte.length ? 'Altre ' : '') + nasc + ' collezioni cominciano') + ' col primo pezzo che trovate.</p>' : '') + '</section>');
+  }
+  function voceTesto(k, aggiunta) {
     var v = B.testi[k], t = tipoDi(v.tipo), r = letto(k);
     var meta = r ? 'letto ' + volte(r.n) + (r.prima ? ', la prima: ' + quando(r.prima) : '') : 'non ancora letto';
     var dove = ordine === 'tipo' ? (v.dono ? 'ricevuto da qualcuno' : v.luogo || '') : t.uno;
@@ -156,7 +190,7 @@
       '<span class="icona-testo" aria-hidden="true">' + U6.tesseraHtml(t.tessera, 0.5) + '</span>' +
       '<span class="titolo-testo">' + titoloDi(v) + '</span>' +
       '<span class="meta-testo">' + esc([dove, meta].filter(Boolean).join(' · ') + copie) + '</span></summary>' +
-      '<div class="testo-libro">' + testoLibro(L[k] || '') + '</div></details></li>';
+      '<div class="testo-libro">' + testoLibro(L[k] || '') + '</div></details>' + (aggiunta || '') + '</li>';
   }
 
   // --- Taccuino dei mantra ---------------------------------------------------------------------------------------
@@ -320,6 +354,54 @@
     }
     return h + '</li>';
   }
+  // --- Cronologia di Britannia -------------------------------------------------------------------------------------
+  // le note sulla saga: mai in mezzo alle parole del gioco, chiuse, con il gioco e l'anno sulla linguetta
+  function notaSaga(n, id) {
+    return n ? '<details class="nota-saga" data-id="n' + esc(id) + '"><summary>Nella saga: ' + esc(n.gioco) + ' (' + esc(n.anno) + ')</summary><p>' + esc(n.testo) + '</p></details>' : '';
+  }
+  function cronologia(q, l, indice, html) {
+    var C = P && P.cronologia, ere = C && C.ere || [];
+    html.push(intestazione('Cronologia di Britannia', 861, [
+      '<p class="nota-grigia">Le ere del mondo, dalla più lontana: i libri che le raccontano e le voci di chi se le ricorda. Ogni cosa compare qui dopo che l\'avete letta o sentita in gioco.</p>',
+      rigaSpoiler(l, ['Si vede solo ciò che avete letto o sentito, senza le note sulla saga.', 'Si vede solo ciò che avete letto o sentito; le note sulla saga stanno chiuse.',
+        'Si vedono anche le ere e le voci non ancora trovate, spente; delle voci si dice chi le racconta, non le parole.'])]));
+    html.push(senzaPartita());
+    if (guasto && !C) return;
+    var viste = 0;
+    ere.forEach(function (e) {
+      // la risposta puo' essere di un livello piu' alto di quello appena scelto: qui non passa comunque niente di troppo
+      var testi = e.testi.filter(function (k) { return l === 2 || letto(String(k)); });
+      var voci = e.voci.filter(function (v) { return l === 2 || v.volte; });
+      var nota = l ? e.nota : null, note = l ? e.note_testi || {} : {};
+      if (!testi.length && !voci.length) return;
+      if (q) {
+        var tutta = cercato(q, [e.titolo]);
+        testi = testi.filter(function (k) { return tutta || cercato(q, [B.testi[k].titolo, letto(String(k)) || l === 2 ? L[k] || '' : '']); });
+        voci = voci.filter(function (v) { return tutta || cercato(q, [v.nome].concat(v.righe)); });
+        if (!testi.length && !voci.length) return;
+      }
+      viste++;
+      var trovate = testi.filter(function (k) { return letto(String(k)); }).length + voci.filter(function (v) { return v.volte; }).length;
+      var id = idSicuro('era-' + e.id);
+      indice.push('<li><a href="#' + id + '">' + esc(e.titolo) + '</a> <small class="libretto">(' + trovate + ')</small></li>');
+      html.push('<section class="era' + (trovate ? '' : ' non-noto') + '" data-era="' + esc(e.id) + '"><h2 id="' + id + '">' + esc(e.titolo) + '</h2>' + notaSaga(nota, 'e-' + e.id) +
+        (testi.length ? '<ol class="scaffale">' + testi.map(function (k) { return voceTesto(String(k), notaSaga(note[k], 't-' + k)); }).join('') + '</ol>' : '') +
+        (voci.length ? '<ul class="voci-era">' + voci.map(function (v) {
+          // sentita: il luogo e' quello della partita (quando); non sentita: dove sta chi la racconta
+          var chi = '<strong>' + esc(v.nome) + '</strong>', dove = v.luogo ? ', ' + esc(v.luogo) : '';
+          return '<li class="voce-era' + (v.volte ? '' : ' non-noto') + '" data-voce="' + esc(v.id) + '">' +
+            (v.volte ? '<blockquote>' + v.righe.map(function (r) { return esc(r.trim()); }).join('<br>') + '</blockquote><p class="fonte">' + chi + (v.volte > 1 ? ', ' + volte(v.volte) : '') +
+              '<span class="quando"> · ' + esc(quando(v.prima)) + '</span></p>' : '<p class="fonte spento">Non ancora sentita. Chi la racconta: ' + chi + dove + '.</p>') +
+            notaSaga(l ? v.nota : null, 'v-' + v.id) + '</li>';
+        }).join('') + '</ul>' : '') +
+        (l === 1 && !q && e.mancano ? '<p class="nota-grigia">' + (e.mancano === 1 ? 'Qualcun altro, o un altro libro, ha ancora qualcosa da dirne.' : 'Di quest\'era restano ' + e.mancano + ' ricordi da trovare.') + '</p>' : '') + '</section>');
+    });
+    if (!viste) html.push('<p class="vuoto">' + (q ? 'Niente nella cronologia per questa ricerca.' : 'La cronologia è ancora bianca: cominciate dai libri del Lycaeum, o da chi è abbastanza vecchio da ricordare.') + '</p>');
+    if (l < 2 && !q && C && P.partita) {
+      if (C.nascoste.ere) html.push(nascoste(C.nascoste.ere, ['era', 'ere']));
+      if (l === 0 && C.nascoste.note) html.push('<p class="nota-grigia">Le note sui legami con gli altri Ultima si vedono dallo spoiler «Prudente» in su.</p>');
+    }
+  }
   function l2() { return U6.spoiler() === 2; }
   var nomiPng = {}, nomiOggetti = {};
   function nomeOggetto(obj) { var n = nomiOggetti[obj]; return Array.isArray(n) ? n[0] : n || ('oggetto ' + obj); }
@@ -345,6 +427,7 @@
     el('testo-biblioteca').querySelectorAll('details[open][data-id]').forEach(function (d) { aperti[d.dataset.id] = true; });
     if (documento === 'testi') testi(q, l, indice, html);
     else if (documento === 'taccuino') taccuino(q, l, indice, html);
+    else if (documento === 'cronologia') cronologia(q, l, indice, html);
     else canzoniere(q, l, indice, html);
     el('voci-indice').innerHTML = indice.join('') || '<li class="vuoto">Nessuna voce.</li>';
     var t = el('testo-biblioteca');
@@ -410,7 +493,26 @@
     var aperto = el('indice-biblioteca').classList.toggle('indice-aperto');
     this.setAttribute('aria-expanded', aperto ? 'true' : 'false');
   });
-  document.addEventListener('u6:spoiler', disegna);
+  // cambiato lo spoiler si ridisegna subito con cio' che si ha; la Cronologia la compone il server col livello salvato,
+  // che arriva poco dopo: la si richiede finche' non e' quella giusta (al piu' cinque volte)
+  document.addEventListener('u6:spoiler', function () { disegna(); allineaCronologia(5); });
+  function allineaCronologia(volte) {
+    if (!volte || !P || !P.cronologia || P.cronologia.spoiler === U6.spoiler()) return;
+    setTimeout(function () {
+      carica().then(function (cambiata) { if (cambiata) disegna(); allineaCronologia(volte - 1); });
+    }, 300);
+  }
+  // una casella piena di una collezione porta al suo testo, aperto
+  el('testo-biblioteca').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-apri-testo]');
+    if (!a) return;
+    var d = el('testo-biblioteca').querySelector('details[data-id="t' + a.dataset.apriTesto + '"]');
+    if (!d) return;
+    e.preventDefault();
+    d.open = true;
+    d.scrollIntoView({ block: 'center' });
+    d.querySelector('summary').focus({ preventScroll: true });
+  });
 
   Promise.all([U6.dati('biblioteca'), U6.dati('libri'), nomi(), carica(), U6.spoilerPronto()]).then(function (r) {
     B = r[0] || {};

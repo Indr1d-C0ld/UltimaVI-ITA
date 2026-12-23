@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le prove della Biblioteca dell'Avatar (onda 2): i dati fissi e l'azione 'biblioteca' di api.php.
+"""Le prove della Biblioteca dell'Avatar (onde 2 e 4): i dati fissi e l'azione 'biblioteca' di api.php.
 
     python3 mappa/strumenti/prova_biblioteca.py          tutte (esce con 0 solo se passano)
     python3 mappa/strumenti/prova_biblioteca.py --dati   solo i dati (senza PHP)
@@ -14,6 +14,10 @@
    all'ultima ripetizione, gli strumenti, le note, «Pietre», i campi dissolti, le meditazioni, il passo della
    Singolarita', le strofe del bardo; un'altra partita non vede niente della prima; una cronaca senza conversazioni
    risponde lo stesso; senza cronaca, tutto vuoto.
+3. La Cronologia (onda 4): dati/cronologia.json e' quello che il generatore scriverebbe; l'API la compone ai tre livelli
+   di spoiler salvati negli appunti: con «Nessuno» solo cio' che si e' letto o sentito, senza note e senza dire quanto
+   manca per era; con «Prudente» lo stesso, con le note; con «Tutto» ogni era, le voci non sentite senza la battuta. In
+   nessun livello la risposta porta le parole di una voce non sentita.
 Gli schemi delle tabelle si leggono dai sorgenti del cronista (cronista.py, registro.py, aggregati.py) senza importarli.
 """
 import ast
@@ -70,6 +74,22 @@ def prove_dati():
 
 
 # --- 2. l'API -----------------------------------------------------------------------------------------------------
+def prove_dati_cronologia():
+    with open(os.path.join(WEB, 'dati', 'cronologia.json'), encoding='utf-8') as f:
+        scritto = json.load(f)
+    prova(scritto == json.loads(json.dumps(genera_biblioteca.cronologia(), ensure_ascii=False)),
+          'dati/cronologia.json e\' aggiornato (python3 mappa/strumenti/genera_biblioteca.py)')
+    ere = scritto['ere']
+    prova([k for e in ere for k in e['testi'] if 62 <= k <= 66] == [62, 63, 64, 65, 66], 'i libri 62-66 nell\'ordine della storia')
+    npc = {v['npc'] for e in ere for v in e['voci']}
+    prova({150, 86, 83, 163, 162, 136, 35, 189, 190, 191} <= npc, 'Zeke, Yorl, Gideon, Finn, Seggallion, Taynith, Ephemerides e le tre statue')
+    id_voci = [v['id'] for e in ere for v in e['voci']]
+    prova(len(id_voci) == len(set(id_voci)), 'gli id delle voci sono unici')
+    prova(all(e.get('nota') or e.get('note_testi') for e in ere), 'ogni era ha una nota sulla saga')
+    coll = genera_biblioteca.COLLEZIONI
+    prova([c['id'] for c in coll] == ['beth', 'galleria', 'cripte', 'vie', 'lycaeum'], 'le cinque collezioni')
+
+
 def schema(file, nome):
     with open(os.path.join(MAPPA, file), encoding='utf-8') as f:
         albero = ast.parse(f.read())
@@ -151,6 +171,65 @@ def semina(db):
     db.commit()
 
 
+def semina_cronologia(db):
+    """La partita 1: il libro 62, Zeke e la statua di Mondain, le tessere di Taynith; la frase di Yorl la dice l'Avatar."""
+    conteggio(db, 1, 'letture', '151', '62', 1)
+    conv(db, 1, 150, [avatar('mondain'), png('"Fu una brutta faccenda, ma Mondain andava fermato."'), avatar('addio')], '2026-12-16T11:10:00Z')
+    conv(db, 1, 189, [png('Ricordate come fosse ieri la vostra vittoria su Mondain...'),
+                      png('...per frantumare la sua Gemma del Potere.'), png('La statua tace.'), avatar('addio')], '2026-12-16T11:11:00Z', 30, 30, 5)
+    conv(db, 1, 136, [png('"Abisso, Montagne e Gorgo... non riesco a capire che cosa significhi."')], '2026-12-16T11:12:00Z')
+    conv(db, 1, 86, [avatar('Io dico che fu opera di Mondain'), avatar('addio')], '2026-12-16T11:13:00Z')
+    db.commit()
+
+
+def spoiler(radice, livello):
+    db = sqlite3.connect(os.path.join(radice, 'privato', 'appunti', 'appunti.sqlite'), timeout=10)
+    db.execute('CREATE TABLE IF NOT EXISTS impostazioni (chiave TEXT PRIMARY KEY, valore TEXT)')
+    db.execute("DELETE FROM impostazioni WHERE chiave = 'spoiler'")
+    if livello is not None:
+        db.execute("INSERT INTO impostazioni (chiave, valore) VALUES ('spoiler', ?)", (str(livello),))
+    db.commit()
+    db.close()
+
+
+def prove_cronologia(porta, radice):
+    tutte = genera_biblioteca.ERE
+    for livello in (None, 0, 1, 2):
+        spoiler(radice, livello)
+        nome = 'cronologia, spoiler %s' % livello
+        l = 1 if livello is None else livello
+        r = chiedi(porta, '&partita=1')
+        C = r['cronologia']
+        ere = {x['id']: x for x in C['ere']}
+        prova(C['spoiler'] == l, '%s: il livello %d (di serie «Prudente»)' % (nome, l))
+        prova(not {v['id'] for x in tutte for v in x['voci']} & set(r['sentite']), '%s: le sue voci non stanno fra le canzoni' % nome)
+        p = ere.get('prima', {})
+        dette = [v['id'] for v in p.get('voci', []) if v['volte']]
+        prova(dette == ['statua_mondain', 'zeke_battaglia'], '%s: Mondain e Zeke sentiti, Yorl no (la frase era vostra): %s' % (nome, dette))
+        statua = [v for v in p.get('voci', []) if v['id'] == 'statua_mondain']
+        prova(statua and len(statua[0]['righe']) == 2 and statua[0]['nome'] == 'La statua di Mondain', '%s: la statua, due righe su tre' % nome)
+        prova(all(not v['righe'] and v['prima'] is None for x in C['ere'] for v in x['voci'] if not v['volte']),
+              '%s: le voci non sentite senza parole' % nome)
+        note = [x['nota'] for x in C['ere']] + [v['nota'] for x in C['ere'] for v in x['voci']] + [n for x in C['ere'] for n in dict(x['note_testi']).values()]
+        if l < 2:
+            prova(list(ere) == ['prima', 'falso_profeta'], '%s: solo le due ere cominciate: %s' % (nome, list(ere)))
+            prova(all(v['volte'] for x in C['ere'] for v in x['voci']) and p['testi'] == [62] and ere['falso_profeta']['testi'] == [],
+                  '%s: niente voci ne\' libri non trovati' % nome)
+            prova(C['nascoste']['ere'] == len(tutte) - 2, '%s: le altre ere contate, senza nome' % nome)
+        else:
+            prova(list(ere) == [x['id'] for x in tutte] and C['nascoste']['ere'] == 0, '%s: tutte le ere, nell\'ordine' % nome)
+            prova(sum(len(x['voci']) for x in C['ere']) == sum(len(x['voci']) for x in tutte), '%s: tutte le voci' % nome)
+        if l == 0:
+            prova(not any(note) and all(x['mancano'] is None for x in C['ere']) and C['nascoste']['note'] is True, '%s: niente note, niente conti per era' % nome)
+        else:
+            prova(p['nota'] and p['nota']['gioco'] == 'Ultima I', '%s: la nota della Prima Era' % nome)
+            prova(p['mancano'] == 5, '%s: nella Prima Era mancano cinque ricordi: %s' % (nome, p['mancano']))
+        vuota = chiedi(porta, '&partita=2')['cronologia']
+        prova(len(vuota['ere']) == (len(tutte) if l == 2 else 0) and not any(v['volte'] for x in vuota['ere'] for v in x['voci']),
+              '%s: la partita 2 non ha sentito niente' % nome)
+    spoiler(radice, None)
+
+
 def porta_libera():
     for p in range(8582, 8590):
         with socket.socket() as s:
@@ -200,13 +279,15 @@ def prove_api():
         # senza cronaca: tutto vuoto
         r = chiedi(porta)
         prova(r['partita'] == 0 and r['letture'] == {} and r['sentite'] == {}, 'senza cronaca: niente')
+        prova(r['cronologia']['ere'] == [] and r['cronologia']['spoiler'] == 1, 'senza cronaca: la cronologia e\' bianca')
         db = cronaca(os.path.join(radice, 'privato', 'cronaca.sqlite'))
         semina(db)
+        semina_cronologia(db)
         db.close()
         r = chiedi(porta, '&partita=1')
         L, S = r['letture'], r['sentite']
         prova(r['tabelle'] == {'cubo': True, 'telemetria': True, 'conversazioni': True, 'eventi': True}, 'le quattro fonti ci sono')
-        prova(set(L) == {'59', '76', '126'}, 'letture: 59, 76, 126 (il 999 sconosciuto no): %s' % sorted(L))
+        prova(set(L) == {'59', '62', '76', '126'}, 'letture: 59, 62, 76, 126 (il 999 sconosciuto no): %s' % sorted(L))
         prova(L['76']['n'] == 2 and L['76']['prima']['luogo'] == 'Britain' and L['76']['prima']['reale'] == '2026-12-16T10:01:00Z',
               'il 76 letto due volte, la prima a Britain')
         prova(L['76']['prima']['gioco'] is not None, 'la prima lettura ha la data di gioco')
@@ -233,6 +314,7 @@ def prove_api():
         prova(r2['letture'] == {} and r2['sentite'] == {} and r2['strofe'] == [] and r2['singolarita'] is False, 'la partita 2 non vede la 1')
         rc = chiedi(porta, '&partita=0')
         prova('76' in rc['letture'] and 'onesta' in rc['sentite'], 'la carriera vede tutto')
+        prove_cronologia(porta, radice)
         # una cronaca senza la tabella delle conversazioni
         os.remove(os.path.join(radice, 'privato', 'cronaca.sqlite'))
         db = cronaca(os.path.join(radice, 'privato', 'cronaca.sqlite'), conversazioni=False)
@@ -252,6 +334,7 @@ def prove_api():
 
 def main():
     prove_dati()
+    prove_dati_cronologia()
     if '--dati' not in sys.argv[1:]:
         prove_api()
     print('prova_biblioteca: %d prove, %d fallite' % (PROVE, len(FALLITE)))

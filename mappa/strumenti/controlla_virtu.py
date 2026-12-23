@@ -44,10 +44,16 @@ TIPI_EPI = {'flag': ('npc', 'bit'), 'passo': ('id',), 'escluso': ('id',), 'tragu
             'compagnia': ('npc',), 'caduto': ('npc',), 'morto': ('npc',), 'conosciuto': ('npc',), 'posseduto': ('obj',),
             'reazione': ('id',), 'karma_min': ('valore',), 'karma_max': ('valore',), 'gargoyle_min': ('valore',),
             'caduti_min': ('valore',), 'morti_min': ('valore',), 'gargoyle_con_nome': (), 'ancora_morti': (),
+            'compagnia_nota': (), 'da_soli': (), 'mancanti': (), 'mancanti_caduti': (), 'ucciso': ('npc',), 'gargoyle_nessuno': (),
+            'caduti_incerti': (),
             'tutte': ('di',), 'una': ('di',), 'non': ('di',)}
 TIPI_SVELA = {'passo', 'una', 'tutte'}
 ESITI = {'chiuso', 'lasciato', 'amaro'}
 SEGNAPOSTO = {'avatar', 'karma', 'fascia', 'gargoyle', 'gargoyle_nomi', 'caduti', 'caduti_n', 'morti_ora', 'morti'}
+# chi puo' unirsi alla compagnia (JOIN nei listati): ognuno ha la sua battuta nella scheda «La compagnia al Codex»
+COMPAGNI = {2, 3, 4, 9, 62, 66, 67, 97, 113, 114, 131, 137, 162, 164, 186}
+RE_AL_FINALE = {5, 167}      # Lord British e Draxinusom: il finale li mostra, i testi possono darli per vivi
+CERCHI = '110'       # Il Libro dei Cerchi in libri.json
 IOLO = 4             # il suo karma e' quello del menu dei bari (mod/converse/A004_Iolo.u6s): in nessuna virtu'
 ERRORI = []
 
@@ -127,6 +133,41 @@ def controlla_virtu():
         errore('virtu.json: le rune devono essere 242-249 e i santuari 0-7, ognuno una volta')
 
 
+def controlla_perche():
+    """Onda 4: nel cerchio dei gargoyle ogni nodo ha il suo 'perche', con almeno una frase del Libro dei Cerchi citata alla
+    lettera (tutto cio' che sta fra «»), e un 'legame' per ognuna delle voci agganciate e per nessun'altra: la battuta fra
+    «» sta, parola per parola, alla riga della sua 'fonte' e nello script che la fonte dice."""
+    ce = next(c for c in carica('virtu.json')['cerchi'] if c['id'] == 'gargoyle')
+    libri = carica('libri.json')
+    libro = re.sub(r'\s+', ' ', libri.get('libri', libri)[CERCHI])
+    righe = {}
+    for nome in ('dialoghi.po', 'libri.po'):
+        ctx = None
+        with open(os.path.join(RADICE, 'traduzione', nome), encoding='utf-8') as f:
+            for i, r in enumerate(f, 1):
+                if r.startswith('msgctxt "'):
+                    ctx = r[9:].rstrip('\n')[:-1].split('|')[0]
+                righe[nome, i] = (ctx, r.replace('@', '').replace('\\"', '"').replace('\\n', ' '))
+    for x in ce['principi'] + ce['virtu'] + [dict(ce['centro'], id='centro')]:
+        dove = 'virtu.json gargoyle/%s' % x['id']
+        frasi = re.findall(r'«([^»]+)»', x.get('perche', ''))
+        if not frasi or x.get('perche_da') != 'Il Libro dei Cerchi':
+            errore('%s: il perche\' non cita Il Libro dei Cerchi' % dove)
+        for q in frasi:
+            if q not in libro:
+                errore('%s: non e\' nel Libro dei Cerchi (libri.json %s): %r' % (dove, CERCHI, q))
+        voci = set(x.get('missioni', []) + x.get('passi', []) + x.get('traguardi', []))
+        for k in sorted(voci ^ set(x.get('legami', {}))):
+            errore('%s: %s %s' % (dove, k, 'non ha il suo legame' if k in voci else 'ha un legame ma non e\' agganciato'))
+        for k, l in x.get('legami', {}).items():
+            controlla_testo(l['testo'], '%s legame %s' % (dove, k))
+            m = re.fullmatch(r'(?:traduzione/)?(dialoghi|libri)\.po:(\d+) \((\w+(?: \d+)?)\)', l['fonte'])
+            ctx, r = righe.get((m.group(1) + '.po', int(m.group(2))), (None, '')) if m else (None, '')
+            q = re.findall(r'«([^»]+)»', l['testo'])
+            if not m or ctx != m.group(3) or not q or any(y not in r for y in q):
+                errore('%s: il legame %s non e\' alla riga della sua fonte (%s)' % (dove, k, l['fonte']))
+
+
 def controlla_karma():
     """Il karma dei dialoghi: ogni personaggio il cui listato (mod/ sopra src/) cambia il karma sta in una virtu' e una
     sola, e nessuno che non lo cambia: la sua voce varrebbe sempre 0."""
@@ -194,6 +235,31 @@ def testo_po():
     return righe
 
 
+_SCRIPT = {}
+
+
+def script_di(riga):
+    """Il numero del PNG nel cui script sta una riga di dialoghi.po (dal SIDENT del listato)."""
+    if not _SCRIPT:
+        ctx = None
+        with open(os.path.join(RADICE, 'traduzione', 'dialoghi.po'), encoding='utf-8') as f:
+            for i, r in enumerate(f, 1):
+                if r.startswith('msgctxt "'):
+                    ctx = r[9:].rstrip('\n')[:-1].split('|')[0]
+                _SCRIPT[i] = ctx
+    if isinstance(_SCRIPT.get(riga), str):
+        nome = _SCRIPT[riga]
+        n = None
+        for d in ('mod', 'src'):
+            p = os.path.join(RADICE, d, 'converse', nome + '.u6s')
+            if os.path.exists(p):
+                with open(p, encoding='latin-1') as f:
+                    n = int(re.search(r'SIDENT (\d+)', f.read()).group(1))
+                break
+        _SCRIPT[riga] = n
+    return _SCRIPT.get(riga)
+
+
 def controlla_condizione(c, dove):
     if not isinstance(c, dict) or c.get('tipo') not in TIPI_EPI:
         errore('%s: condizione sconosciuta %r' % (dove, c))
@@ -241,12 +307,14 @@ def controlla_epiloghi():
             controlla_condizione(s['mostra'], dove + ' mostra')
         if 'mai' in s:
             controlla_testo(s['mai'], dove + ' mai')
+        controlla_vivi(s, dove, e.get('nomi') or {})
         # i numeri di riga interi (non come sottostringhe: 366 non e' 3662), e solo quelli di dialoghi.po
         citate = set()
         for m in re.finditer(r'dialoghi\.po:(' + riallinea_citazioni.RIGHE + ')', s.get('fonte', '')):
             citate |= riallinea_citazioni.numeri(m.group(1))
         var = s.get('varianti') or []
-        dette = {r for v in var if v.get('voce') for n, r, t in po if n == 'dialoghi.po' and v['voce'] in t}
+        battute = s.get('battute') or []
+        dette = {r for v in var + battute if v.get('voce') for n, r, t in po if n == 'dialoghi.po' and v['voce'] in t}
         for r in sorted(citate - dette):
             errore('%s: la fonte cita dialoghi.po:%d, che non e\' la riga di nessuna voce della scheda' % (dove, r))
         if not var:
@@ -268,6 +336,12 @@ def controlla_epiloghi():
                     errore('%s: la voce non e\' nei cataloghi: %r' % (d, v['voce']))
                 elif not any(n == 'narrazione.po' or r in citate for n, r in righe):
                     errore('%s: la riga della voce (dialoghi.po:%s) non e\' nella fonte' % (d, righe[0][1]))
+        # le battute dei compagni (la compagnia al Codex): una per ognuno, vera, detta nel suo script, alla riga della fonte
+        if battute and {b['npc'] for b in battute} != COMPAGNI or len({b['npc'] for b in battute}) != len(battute):
+            errore('%s: le battute devono essere una per ognuno dei quindici compagni' % dove)
+        for b in battute:
+            if not any(n == 'dialoghi.po' and r in citate and b['voce'] in t and script_di(r) == b['npc'] for n, r, t in po):
+                errore('%s: la battuta di %s non e\' sua, o non e\' alla riga della fonte: %r' % (dove, b['npc'], b['voce']))
         if var and 'se' in var[-1] and len(var) > 1:
             errore('%s: l\'ultima variante ha una condizione: la scheda puo\' restare senza testo' % dove)
         for pezzo in re.findall(r'(?:src|mod)/converse/[A-Za-z0-9_]+\.u6s', s.get('fonte', '')):
@@ -275,9 +349,50 @@ def controlla_epiloghi():
                 errore('%s: la fonte %s non c\'e\'' % (dove, pezzo))
 
 
-def controlla_testo(t, dove):
+def personaggi():
+    return {x['id']: x['nome'] for x in carica('personaggi.json') if isinstance(x.get('id'), int) and x.get('nome')}
+
+
+def controlla_vivi(s, dove, nomi, chi=None):
+    """Revisione dell'onda 4: chi avete ucciso non puo' essere ancora vivo nella sua scheda. Ogni testo che nomina un
+    personaggio dice in 'vivi' chi da' per vivo (anche nessuno: []: e' una scelta di chi lo scrive, non una dimenticanza); se
+    qualcuno c'e', serve il testo 'ucciso' (della variante o della scheda) con {perdita}, che non da' per vivo nessuno di loro."""
+    chi = chi or personaggi()
+    detti = {**chi, **{int(k): re.sub(r"^(il |lo |la |l')", '', v) for k, v in nomi.items()}}
+
+    def nominati(t):
+        return {n for n, x in detti.items() if n not in RE_AL_FINALE and len(x) > 2
+                and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', t)}
+    for k in nomi:
+        if not k.isdigit() or int(k) not in chi:
+            errore('epiloghi.json nomi: %s non e\' un personaggio' % k)
+    insieme = set()
+    for i, v in enumerate([s] + (s.get('varianti') or [])):
+        d = '%s variante %d' % (dove, i) if i else dove
+        vivi = v.get('vivi')
+        if vivi is not None and not (isinstance(vivi, list) and all(isinstance(n, int) and n in chi for n in vivi)):
+            errore('%s: \'vivi\' vuole numeri di personaggi: %r' % (d, vivi))
+            vivi = []
+        insieme |= set(vivi or [])
+        if i and vivi is None and nominati(v.get('testo', '')):
+            errore('%s: nomina %s e non dice in \'vivi\' chi da\' per vivo ([] se nessuno)'
+                   % (d, ', '.join(sorted(detti[n] for n in nominati(v['testo'])))))
+        if i and vivi and not isinstance(v.get('ucciso', s.get('ucciso')), str):
+            errore('%s: da\' per vivo qualcuno e non ha il testo \'ucciso\'' % d)
+        if i and 'ucciso' in v and not vivi:
+            errore('%s: \'ucciso\' senza nessuno in \'vivi\': non si legge mai' % d)
+        if 'ucciso' in v:
+            controlla_testo(v['ucciso'], d + ' ucciso', {'perdita'})
+            if v['ucciso'].count('{perdita}') != 1:
+                errore('%s: \'ucciso\' vuole {perdita}, una volta' % d)
+    if 'vivi' not in s and nominati(s.get('mai', '')) - insieme:
+        errore('%s: \'mai\' nomina %s, che nessuna variante controlla: serve il \'vivi\' della scheda'
+               % (dove, ', '.join(sorted(detti[n] for n in nominati(s['mai']) - insieme))))
+
+
+def controlla_testo(t, dove, altri=()):
     for nome in re.findall(r'\{([a-z_]+)\}', t):
-        if nome not in SEGNAPOSTO:
+        if nome not in SEGNAPOSTO and nome not in altri:
             errore('%s: segnaposto sconosciuto {%s}' % (dove, nome))
     if re.search(r"\b(tu|tuo|tua|tuoi|tue|hai|sei)\b", t, re.I):
         errore('%s: il sito da\' del voi, non del tu: %r' % (dove, t[:80]))
@@ -341,6 +456,254 @@ def cronaca_finta(percorso, finale, escluso=True):
         db.execute(cu, r)
     db.commit()
     db.close()
+
+
+def ritocca(percorso, passi=(), flag=(), via_flag=(), reazioni=(), uccisi=(), mem=None, finale_stato=None, senza_gargoyle=False,
+            traguardi=(), sql=()):
+    """Onda 4: aggiunge alla cronaca finta i fatti di un caso (passi, bit dei dialoghi, reazioni, PNG uccisi, memorie), e la
+    fotografia del finale con quei bit (finale_stato: i membri, il karma se diverso da 70, caduti e compagni se diversi da quelli
+    delle memorie; None toglie il campo, com'erano le fotografie prima della 0.11.0)."""
+    db = sqlite3.connect(percorso)
+    m = {k: json.loads(v) for k, v in db.execute('SELECT chiave, valore FROM memoria WHERE partita = 1')}
+    for n, b in flag:
+        m['prec']['_flag'][n] |= 1 << b
+    for n, b in via_flag:
+        m['prec']['_flag'][n] &= ~(1 << b)
+    m['reazioni'] = m['reazioni'] + list(reazioni)
+    for k, v in (mem or {}).items():
+        if v is None:
+            m.pop(k, None)
+        else:
+            m[k] = v
+    if finale_stato:
+        m['finale_stato'] = dict({'flag': bytes(m['prec']['_flag']).hex(), 'karma': 70, 'data': '7-04-0161', 'ora': '13:00',
+                                  'reale': '2026-12-15T11:40:00Z', 'caduti': m.get('caduti'), 'compagni': m.get('compagni')},
+                                 **finale_stato)
+        m['finale_stato'] = {k: v for k, v in m['finale_stato'].items() if v is not None}
+    for k, v in m.items():
+        db.execute('INSERT OR REPLACE INTO memoria VALUES (1, ?, ?)', (k, json.dumps(v)))
+    db.executemany("DELETE FROM memoria WHERE chiave = ?", [(k,) for k, v in (mem or {}).items() if v is None])
+    for k in passi:
+        q, p = k.split('/')
+        db.execute("INSERT OR IGNORE INTO passi (partita, quest, passo, reale) VALUES (1, ?, ?, '2026-12-15T11:00:00Z')", (q, p))
+    for x in traguardi:
+        db.execute("INSERT OR IGNORE INTO traguardi VALUES (1, ?, '2026-12-15T11:40:00Z', NULL, 0)", (x,))
+    for n in uccisi:
+        db.execute("INSERT INTO conteggi VALUES (1, 'partita', 0, 'storia', 'png_uccisi', ?, '1', 1, 0, NULL, 0)", (str(n),))
+    if senza_gargoyle:
+        db.execute("DELETE FROM conteggi WHERE metrica = 'png_uccisi' OR (metrica = 'uccisioni' AND k2 <> 'x')")
+    for x in sql:
+        db.execute(x)
+    db.commit()
+    db.close()
+
+
+# onda 4: ogni variante delle schede nuove, nell'ordine del file: (i fatti, un pezzo del suo testo). Le schede sono
+# indipendenti: la prima variante di tutte si prova in una cronaca sola, poi la seconda...
+def casi_schede():
+    P = 'caccia_chuckles/pergamena_primo'
+    G, Y, C = 'gilda_ladri/', 'runa_giustizia/', 'cubo_ciclopi/'
+    return {
+        'lenti': [({'passi': ['lenti/lente_britannia', 'lenti/naxatilor'], 'reazioni': ['R47']}, 'ha dovuto ricredersi'),
+                  ({'passi': ['lenti/naxatilor'], 'flag': [(35, 6)]}, 'la sfida, per lui'),
+                  ({'passi': ['lenti/naxatilor']}, 'la coppia non è completa')],
+        'mariah': [({'passi': ['libro_profezie/traduzione'], 'reazioni': ['R45']}, 'ha già pronta una sedia'),
+                   ({'passi': ['libro_profezie/traduzione']}, 'il Falso Profeta è ancora in vita.'),
+                   ({'passi': ['libro_profezie/prima_lettura']}, 'è rimasto muto'),
+                   ({'passi': ['libro_profezie/esame']}, 'la prova di magia')],
+        'giustizia_yew': [({'passi': [Y + 'chiave', Y + 'runa'], 'flag': [(61, 2), (60, 0)]}, 'non è mai tornata al suo posto'),
+                          ({'passi': [Y + 'ladro', Y + 'runa'], 'flag': [(60, 0), (60, 1)]}, 'Avete detto di no'),
+                          ({'passi': [Y + 'ladro', Y + 'runa'], 'flag': [(60, 0)], 'reazioni': ['R13']}, 'se ci sia tornata'),
+                          ({'passi': [Y + 'chiave', Y + 'runa'], 'flag': [(60, 0)]}, 'una parola sola'),
+                          ({'passi': [Y + 'ladro', Y + 'runa'], 'flag': [(60, 0)]}, 'non ha ancora saputo da voi'),
+                          ({'passi': [Y + 'ladro'], 'flag': [(60, 0)]}, 'è rimasta dove Boskin')],
+        'gilda_artigiani': [({'passi': ['runa_sacrificio/gilda'], 'reazioni': ['R15']}, 'Gwenno l\'ha saputo'),
+                            ({'flag': [(64, 6)]}, 'L\'avete trovata.'),
+                            ({'passi': ['runa_sacrificio/requisiti', 'runa_sacrificio/runa']}, 'per un\'altra strada'),
+                            ({'flag': [(64, 7)]}, 'non sono mai arrivate')],
+        'gilda_ladri': [({'passi': [G + 'cintura', G + 'membro'], 'uccisi': [182]}, 'vi ha accolto lo stesso'),
+                        ({'flag': [(115, 7)]}, 'non dovrebbe esistere'),
+                        ({'passi': [G + 'cintura'], 'uccisi': [182]}, 'non vi ha mai accolto'),
+                        ({'passi': [G + 'cintura']}, 'non vi ha mai dato il benvenuto')],
+        'stonegate': [({'passi': [C + 'papa', C + 'chiave'], 'uccisi': [144]}, 'Qualcuno di loro è morto'),
+                      ({'passi': [C + 'chiave', C + 'cubo'], 'flag': [(145, 0)]}, 'va fiero'),
+                      ({'flag': [(143, 0), (143, 2)]}, 'loro lo chiamano soltanto'),
+                      ({'passi': [C + 'cubo'], 'flag': [(143, 0)]}, 'senza il suo permesso'),
+                      ({'flag': [(144, 0)]}, 'tornasse a giocare')],
+        'aeronauta': [({'passi': ['mongolfiera/progetti', 'mongolfiera/in_volo']}, 'è tornata in cielo'),
+                      ({'passi': ['mongolfiera/progetti']}, 'nessuno ha più preso il volo'),
+                      ({'flag': [(129, 0)]}, 'è ancora là sotto')],
+        'serpente': [({'passi': ['scudo_serpente/ordine'], 'flag': [(152, 2)]}, 'risplende tenue'),
+                     ({'flag': [(159, 7)]}, 'vi aspetta ancora')],
+        'mago_di_oz': [({'passi': ['mago_di_oz/consegna']}, 'una storia da leggere'),
+                       ({'passi': ['mago_di_oz/libro']}, 'non è mai arrivata al re')],
+        'chuckles': [({'passi': [P, 'caccia_chuckles/smith'], 'reazioni': ['R33']}, 'piegato in due dalle risate'),
+                     ({'passi': [P, 'caccia_chuckles/smith']}, 'vecchio di anni'),
+                     ({'passi': [P, 'caccia_chuckles/pergamena_leone']}, 'diceva che avevate vinto'),
+                     ({'passi': [P]}, 'ma non l\'ultima')],
+        'torta': [({'flag': [(75, 2), (153, 1)]}, 'a tutti e due'),
+                  ({'passi': ['torta/sandy']}, 'in un abbraccio'),
+                  ({'flag': [(153, 1)]}, 'non sperava più di vedere'),
+                  ({'mem': {'oggetti': [242, 243, 389, 417], 'conosciuti': [13, 75]}}, 'è rimasta una ricetta')],
+        'snilwit': [({'passi': ['libro_snilwit/libro'], 'flag': [(110, 2)]}, 'ha comprato da voi'),
+                    ({'passi': ['libro_snilwit/libro']}, 'lo sogna ancora')],
+        'fuochi_fatui': [({'flag': [(201, 0), (201, 6)]}, 'ora appartiene ai Rklbwm'),
+                         ({'flag': [(201, 0), (201, 3)]}, 'un campione di informazione'),
+                         ({'flag': [(201, 0)]}, 'non ha comprato niente')],
+    }
+
+
+def controlla_onda4(chiedi, cronaca, verifica):
+    """Le schede della seconda tornata: ogni variante, la compagnia al Codex e le varianti del Codex."""
+    def schede():
+        r = chiedi('epilogo')
+        return {s['id']: s for s in (r['epilogo'] or {}).get('schede', [])}
+    dati = {s['id']: s for s in carica('epiloghi.json')['schede']}
+    casi = casi_schede()
+    cronaca_finta(cronaca, finale=True)
+    base = schede()
+    verifica('i fili nuovi mai presi in mano non ci sono: %s' % sorted(set(casi) & set(base)), not set(casi) & set(base))
+    for k, lista_casi in casi.items():
+        var = dati[k]['varianti']
+        verifica('%s: un caso per ogni variante (%d su %d)' % (k, len(lista_casi), len(var)), len(lista_casi) == len(var))
+        esiti = {v['esito'] for v in var}
+        verifica('%s: una variante chiusa e una no' % k, 'chiuso' in esiti and esiti != {'chiuso'})
+    provate = 0
+    for i in range(max(map(len, casi.values()))):
+        giro = {k: c[i] for k, c in casi.items() if i < len(c)}
+        cronaca_finta(cronaca, finale=True)
+        for fatti, _ in giro.values():
+            ritocca(cronaca, **fatti)
+        ora = schede()
+        for k, (_, pezzo) in giro.items():
+            s, v = ora.get(k, {}), dati[k]['varianti'][i]
+            verifica('%s, variante %d: attesa «%s» (%s), arrivata %r (%s)' % (k, i + 1, pezzo, v['esito'], (s.get('testo') or '')[:70],
+                     s.get('esito')), pezzo in s.get('testo', '') and s.get('esito') == v['esito'] and s.get('voce') == v.get('voce'))
+            provate += 1
+
+    # la compagnia al Codex e le varianti del Codex: chi c'era e chi mancava
+    battute = {b['npc']: b['voce'] for b in dati['compagnia']['battute']}
+    REG = {'sessioni': ['s1'], 'senza': 0}
+    REGISTRI = ['CREATE TABLE registri (s TEXT PRIMARY KEY, primo TEXT)', "INSERT INTO registri VALUES ('s1', '2026-12-15T10:00:00Z')"]
+    PULITA = {'senza_gargoyle': True, 'sql': REGISTRI}
+    TUTTI = {'caduti': []}
+    certa = dict(TUTTI, registro=REG, tempo_non_visto=[])
+    # (che cosa, i fatti, un pezzo del testo del Codex, l'esito e un pezzo del testo della compagnia o None, presenti, mancavano, caduti)
+    prove = [
+        ('senza finale_stato non si sa chi ci fosse', {}, 'non ha distrutto nessun popolo', None, None, None, None),
+        ('ricaricato dopo il finale: vale la fotografia', {'mem': {'caduti': [], 'compagni': [2, 4, 97, 164]}, 'finale_stato': {'membri': [1, 2], 'caduti': [4], 'compagni': [2, 4]}},
+         'non ha distrutto nessun popolo', ('amaro', 'non era più quella di prima'), [2], [], ['Iolo']),
+        ('caduto dopo il finale: vale la fotografia', {'mem': {'caduti': [4]}, 'finale_stato': {'membri': [1, 2, 4], 'caduti': [], 'compagni': [2, 4]}},
+         'non ha distrutto nessun popolo', ('chiuso', 'Non mancava nessuno'), [2, 4], [], []),
+        ('fotografia di prima, ricaricato dopo il finale: valgono le righe del diario', {'mem': {'caduti': []}, 'finale_stato': {'membri': [1, 2, 164], 'caduti': None, 'compagni': None}},
+         'fianco a fianco', ('amaro', 'non era più quella di prima'), [2, 164], [], ['Iolo']),
+        ('con Beh Lem', {'mem': TUTTI, 'finale_stato': {'membri': [1, 2, 164]}}, 'fianco a fianco', ('chiuso', 'Non c\'erano tutti'), [2, 164], ['Iolo'], []),
+        ('senza Beh Lem', {'mem': TUTTI, 'finale_stato': {'membri': [1, 2, 4]}}, 'non ha distrutto nessun popolo', ('chiuso', 'Non c\'erano tutti'), [2, 4], ['Beh Lem'], []),
+        ('tutti presenti', {'mem': TUTTI, 'finale_stato': {'membri': [1, 2, 4, 164]}}, 'fianco a fianco', ('chiuso', 'Non mancava nessuno'), [2, 4, 164], [], []),
+        ('da soli', {'mem': TUTTI, 'finale_stato': {'membri': [1]}}, 'Nessun compagno era lì', ('chiuso', 'nessun compagno era con voi'), [], ['Dupre', 'Iolo', 'Beh Lem'], []),
+        ('da soli, con un compagno caduto', {'finale_stato': {'membri': [1]}}, 'Nessun compagno era lì', ('amaro', 'è caduto lungo la strada'), [], ['Dupre', 'Beh Lem'], ['Iolo']),
+        ('membri che non si conoscono', {'mem': TUTTI, 'finale_stato': {'membri': []}}, 'non ha distrutto nessun popolo', None, None, None, None),
+        ('chi si unisce dopo il finale non mancava', {'mem': dict(TUTTI, compagni=[2, 97]), 'finale_stato': {'membri': [1, 2], 'compagni': None},
+         'sql': ["INSERT INTO eventi (partita, reale, tipo, testo, rif) VALUES (1, '2026-12-15T11:50:00Z', 'compagnia', 'Katrina si unisce alla compagnia.', '97')"]},
+         'non ha distrutto nessun popolo', ('chiuso', 'Non mancava nessuno'), [2], [], []),
+        ('col karma più basso', {'mem': TUTTI, 'finale_stato': {'membri': [1, 2], 'karma': 12}}, 'era sceso a 12, fino alla Via', ('chiuso', 'Non c\'erano'), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle ucciso, registro completo', dict(PULITA, mem=certa, finale_stato={'membri': [1, 2]}), 'e mai un lutto', ('chiuso', 'Non c\'erano'), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle ucciso, con Beh Lem', dict(PULITA, mem=certa, finale_stato={'membri': [1, 2, 164]}), 'viaggiava già con voi', ('chiuso', 'Non c\'erano'), [2, 164], ['Iolo'], []),
+        ('nessun gargoyle visto, registro parziale', dict(PULITA, mem=dict(certa, registro=dict(REG, senza=1)), finale_stato={'membri': [1, 2]}), 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle visto, registro spento per un tratto', dict(PULITA, mem=dict(certa, registro=dict(REG, spento=1)), finale_stato={'membri': [1, 2]}), 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle visto, una sessione del motore senza registro', dict(PULITA, mem=dict(certa, registro=dict(REG, sessioni=['s1', 's2'])), finale_stato={'membri': [1, 2]}), 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle visto, tempo di gioco non visto', dict(PULITA, mem=dict(certa, tempo_non_visto=[{'da': 1, 'a': 2, 'reale': '', 'perche': 'salto'}]), finale_stato={'membri': [1, 2]}), 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('nessun gargoyle visto, senza la memoria del registro', dict(PULITA, mem=TUTTI, finale_stato={'membri': [1, 2]}), 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('gargoyle uccisi, registro completo', {'sql': REGISTRI, 'mem': certa, 'finale_stato': {'membri': [1, 2]}}, 'non ha distrutto nessun popolo', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+        ('il traguardo la_mano_tesa basta', dict(senza_gargoyle=True, traguardi=['la_mano_tesa'], mem=TUTTI, finale_stato={'membri': [1, 2]}), 'e mai un lutto', ('chiuso', ''), [2], ['Iolo', 'Beh Lem'], []),
+    ]
+    for cosa, fatti, codex, comp, presenti, mancavano, caduti in prove:
+        cronaca_finta(cronaca, finale=True)
+        ritocca(cronaca, **fatti)
+        ora = schede()
+        verifica('%s: il Codex dice %r' % (cosa, ora['codex']['testo'][-90:]), codex in ora['codex']['testo'] and ora['codex']['esito'] == 'chiuso')
+        c = ora.get('compagnia')
+        if comp is None:
+            verifica('%s: la scheda della compagnia non c\'e\'' % cosa, c is None)
+            continue
+        k = (c or {}).get('compagnia') or {}
+        verifica('%s: la compagnia e\' %r' % (cosa, c), bool(c) and c['esito'] == comp[0] and comp[1] in c['testo']
+                 and [(x['n'], x['voce']) for x in k['presenti']] == [(n, battute[n]) for n in presenti]
+                 and k['mancavano'] == mancavano and k['caduti'] == caduti)
+        verifica('%s: nessun segnaposto rimasto, o vuoto' % cosa, not any(re.search(r'\{|: \.|\(\)', x['testo']) for x in ora.values()))
+    # chi era gia' a terra quando il diario e' cominciato non ha la riga «… cade in battaglia.»: il nome c'e' lo stesso
+    cronaca_finta(cronaca, finale=True)
+    ritocca(cronaca, sql=["DELETE FROM eventi WHERE tipo = 'morte'"], finale_stato={'membri': [1, 2]})
+    testo = schede()['caduti']['testo']
+    verifica('caduti senza la loro riga: %r' % testo, 'mai riportati in vita: Iolo. Caduti lungo la strada, in tutto: Iolo.' in testo)
+    # senza la fotografia, di chi era caduto e adesso e' in piedi non si dice ne' che lo era gia' ne' che non lo era
+    cronaca_finta(cronaca, finale=True)
+    ritocca(cronaca, mem={'caduti': []})
+    s = schede()['caduti']
+    verifica('caduti di cui al finale non si sa: %r' % s['testo'], s['esito'] == 'lasciato' and 'questa cronaca non l\'ha visto' in s['testo']
+             and 'Iolo' in s['testo'] and 'Beh Lem' in s['testo'])
+    # prima del finale la compagnia non si racconta, neanche con i membri noti
+    cronaca_finta(cronaca, finale=False)
+    ritocca(cronaca, finale_stato={'membri': [1, 2, 164]})
+    r = chiedi('epilogo&anteprima=1')
+    verifica('prima del finale, con «Prudente», niente compagnia', r['epilogo'] is None and not any(v in json.dumps(r, ensure_ascii=False) for v in battute.values()))
+    print('controlla_virtu.py: %d varianti delle schede nuove e %d casi della compagnia e del Codex provati nell\'API' % (provate, len(prove)))
+
+
+def controlla_uccisi(chiedi, sito, cronaca, verifica):
+    """Chi avete ucciso non e' ancora vivo nella sua scheda: ogni variante di epiloghi.json diventa una scheda a se', sempre
+    vera, e si uccide uno alla volta ognuno dei personaggi che da' per vivi. Con «Tutto», lo stesso per i testi 'mai'."""
+    vero = os.path.join(sito, 'dati', 'epiloghi.json')
+    with open(vero, encoding='utf-8') as f:
+        intero = json.load(f)
+    chi = {**personaggi(), **{int(k): v for k, v in intero['nomi'].items()}}
+    prova, attesi, mai = [], {}, {}
+    for s in intero['schede']:
+        for i, v in enumerate(s['varianti'], 1):
+            k = '%s_%d' % (s['id'], i)
+            prova.append(dict({'id': k, 'titolo': s['titolo'], 'varianti': [{x: y for x, y in v.items() if x != 'se'}]},
+                              **({'ucciso': s['ucciso']} if 'ucciso' in s else {})))
+            attesi[k] = (v['testo'], set(v.get('vivi') or []))
+        if 'mai' in s:
+            k = s['id'] + '_mai'
+            prova.append(dict(s, id=k, mostra={'tipo': 'gargoyle_min', 'valore': 99999}))
+            mai[k] = set(s.get('vivi') or []).union(*(v.get('vivi') or [] for v in s['varianti']))
+    provati = 0
+
+    def schede():
+        return {x['id']: x for x in chiedi('epilogo')['epilogo']['schede']}
+    try:
+        with open(vero, 'w', encoding='utf-8') as f:
+            json.dump(dict(intero, schede=prova), f)
+        chiedi('impostazioni', {'spoiler': 2})
+        cronaca_finta(cronaca, finale=True)
+        prima = schede()
+        verifica('senza uccisi ci sono tutti i testi', set(prima) == set(attesi) | set(mai))
+        for n in sorted(set().union(*(x for _, x in attesi.values()), *mai.values())):
+            cronaca_finta(cronaca, finale=True)
+            ritocca(cronaca, uccisi=[n])
+            ora = schede()
+            for k, (testo, vivi) in attesi.items():
+                x = ora.get(k) or {}
+                if n in vivi:
+                    provati += 1
+                    verifica('%s, ucciso %s: %r' % (k, chi[n], x), x.get('esito') == 'amaro' and x.get('voce') is None
+                             and 'La vostra compagnia ha ucciso %s.' % chi[n] in x.get('testo', '') and '{' not in x['testo'])
+                elif 'gargoyle' not in k:         # quelle dei gargoyle contano gli uccisi, ed e' giusto che cambino
+                    verifica('%s, ucciso %s, che non c\'entra: %r' % (k, chi[n], x), x == prima[k])
+            for k, vivi in mai.items():
+                provati += n in vivi
+                verifica('%s, ucciso %s' % (k, chi[n]), (k in ora) == (n not in vivi))
+        # ucciso da altri (non dalla compagnia): non c'e' piu', ma non e' opera vostra
+        cronaca_finta(cronaca, finale=True)
+        ritocca(cronaca, sql=["INSERT INTO conteggi VALUES (1, 'partita', 0, 'storia', 'png_uccisi', '116', 'x', 1, 0, NULL, 0)"])
+        testo = schede()['homer_1']['testo']
+        verifica('ucciso da altri: %r' % testo, 'Homer non ha visto la fine del viaggio.' in testo and 'ha ucciso' not in testo)
+    finally:
+        with open(vero, 'w', encoding='utf-8') as f:
+            json.dump(intero, f)
+        chiedi('impostazioni', {'spoiler': 1})
+    print('controlla_virtu.py: %d testi provati con uno dei loro vivi ucciso' % provati)
 
 
 def porta_libera():
@@ -428,6 +791,10 @@ def controlla_api():
         schede = {s['id']: s for s in (r['epilogo'] or {}).get('schede', [])}
         verifica('senza passi.escluso la bugia ad Ariana resta amara', schede.get('runa_ariana', {}).get('esito') == 'amaro')
         verifica('senza passi.escluso Elad resta chiuso', schede.get('elad', {}).get('esito') == 'chiuso')
+        # 4. la seconda tornata (onda 4)
+        controlla_onda4(chiedi, cronaca, verifica)
+        # 5. chi e' stato ucciso (revisione dell'onda 4)
+        controlla_uccisi(chiedi, sito, cronaca, verifica)
     finally:
         if server:
             try:
@@ -440,6 +807,7 @@ def controlla_api():
 
 def main():
     controlla_virtu()
+    controlla_perche()
     controlla_karma()
     controlla_epiloghi()
     controlla_battute()

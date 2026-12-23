@@ -1,4 +1,4 @@
-"""Cio' che i generatori delle fasi (dati_f61.py ... dati_r4.py) hanno in comune: dove sta il progetto, e come le loro
+"""Cio' che i generatori delle fasi (dati_f61.py ... dati_r5.py) hanno in comune: dove sta il progetto, e come le loro
 voci entrano nei dati del sito.
 
 La regola: **i testi li possiede il sito.** Titoli, passi, indizi, riassunti, livelli di spoiler e condizioni si

@@ -1,0 +1,251 @@
+; Julia - CONVERSE.A elemento 67, NPC 67
+; Onda 4 dell'analisi del 22/12/2026 (lotto R5), il mondo si accorge di voi: copia dell'originale con una reazione sola.
+;   bit 2 R52, ha meditato al Santuario del Sacrificio, la sua virtu' in Ultima IV (bit 0 di 196, che si azzera
+;     all'ottavo santuario: chi arriva dopo puo' non sentirla), una volta sola, senza karma, oggetti o parole nuove.
+;   Esce a L900, dopo il saluto di ogni ramo (nella compagnia e no) e prima delle domande; la battuta regge anche se
+;     Julia era presente, e se a meditare e' stata lei ("Who will meditate?"). Nella bottega ha un liuto, un'arpa e un clavicembalo.
+;   Vale anche per chi l'aveva congedata (bit 1: il saluto offeso): il tono burbero regge tutti e due i rami. Con
+;     l'asse di tasso in mano (L002) si parla del flauto, e la reazione aspetta la volta dopo.
+    SIDENT 67 "Julia"
+    SLOOK "a sturdy woman with calloused hands and a loud manner."
+    SCONVERSE
+    WAIT
+    TEXT "\n"
+    IF d3:235 INPARTY EVAL
+    TEXT "\"Aye, and wha' can ye be askin' of me?\""
+    WAIT
+    TEXT "\n\n\"Sure an' I don't think I can be helpin' ya with this!\""
+    JUMP L900
+    ENDIF
+    IF d3:235 1 FLAG d3:0 EQ EVAL
+    JUMP L000
+    ENDIF
+    TEXT "\"Aye, so the great Avatar deigns to return, does he?\""
+    WAIT
+    TEXT "\n\n\"Well, what does "
+    IF 16 VAR EVAL
+    TEXT "her lady"
+    ELSE
+    TEXT "his lord"
+    ENDIF
+    TEXT "ship want now?\""
+    JUMP L900
+L000:
+    IF d3:235 0 FLAG d3:0 EQ EVAL
+    TEXT "\"Well, then the rumors are true!\""
+    WAIT
+    TEXT "\n\n\"'Tis well and good that ye have returned to our land, Avatar!\""
+    JUMP L900
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d4:277 d3:0 OBJINPARTY EVAL
+    TEXT "\"Well met, Avatar. "
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "An' what can I be doin' for ye this $T?\""
+    ELSE
+    JUMP L002
+    ENDIF
+L900:
+    IF d3:196 0 FLAG d3:235 d3:2 FLAG d3:0 EQ LAND EVAL
+    WAIT
+    TEXT "\n\n\"So the altar of Sacrifice has had its mantra at last. Ach, I'll tell ye what I know of sacrifice.\"*\n\n\"Of all the instruments I made, the best I've never kept. They're always the hardest to let go, an' they're the very ones some poor bard needs most.\""
+    SETF d3:235 EVAL d3:2 EVAL
+    ENDIF
+L001:
+    TEXT "\n"
+    ASK
+    KEYWORDS "name"
+    ANSWER
+    IF d3:235 0 FLAG EVAL
+    TEXT "\"Sure and you're goin' daft, $G.\""
+    WAIT
+    TEXT "\n\n\"I be named Julia, same as the last time we met!\""
+    ELSE
+    TEXT "\"Named Julia I am, $G, and pleased to meet ye.\""
+    ENDIF
+    JUMP L001
+    KEYWORDS "job"
+    ANSWER
+    TEXT "\"Instruments I make, the finest in the land.\""
+    WAIT
+    TEXT "\n\n"
+    IF d3:235 INPARTY EVAL
+    TEXT "\"For now, though, I'm followin' ye, and glad to do it!\""
+    ELSE
+    TEXT "\"Not to be immodest, but I'm respected by all the @Guild!\""
+    WAIT
+    TEXT "\n\n\"Ach, but give it all up I would for a life of @adventure like your own...\""
+    ENDIF
+    JUMP L001
+    KEYWORDS "guil"
+    ANSWER
+    TEXT "\"If ye would like to be a member too, go talk to @Selganor.\""
+    JUMP L001
+    KEYWORDS "selg"
+    ANSWER
+    TEXT "\"He's the guildmaster.\""
+    JUMP L001
+    KEYWORDS "pan,pipe"
+    ANSWER
+    TEXT "\"Sent you to me they did? Aye, I can believe that.\""
+    WAIT
+    TEXT "\n\n\"Now the panpipes are a tricky instrument.\""
+    WAIT
+    TEXT "\n\n\"You gotta have the finest wood.\""
+    WAIT
+    TEXT "\n\"If you want to learn how to make pipes, you'll need to bring a yew @board.\""
+    WAIT
+    TEXT "\n\n\"But it must be freshly @cut!\""
+    JUMP L001
+    KEYWORDS "yew,boar"
+    ANSWER
+    TEXT "\""
+    DECL 0 VAR
+    ASSIGN d4:277 d3:0 OBJINPARTY EVAL
+    JUMP L002
+    KEYWORDS "fres,cut"
+    ANSWER
+    JUMP L003
+    KEYWORDS "life,adve"
+    ANSWER
+    TEXT "\"Aye, I'd @join you if ye wish.\""
+    JUMP L001
+    KEYWORDS "join"
+    ANSWER
+    TEXT "\"Join ye? Me?\""
+    WAIT
+    TEXT "\n\n"
+    IF d3:235 1 FLAG EVAL
+    TEXT "\"Aye, and be dumped off in the middle of nowhere again?\""
+    WAIT
+    TEXT "\n\n\"Not likely! Find some other sap to do your bidding!\""
+    JUMP L001
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:235 JOIN EVAL
+    IF 0 VAR d3:0 EQ EVAL
+    TEXT "\"Aye, gladly! Let's be on our way.\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+    ENDIF
+    IF 0 VAR d3:2 EQ EVAL
+    TEXT "\"Ach, I can tell that you say that to everyone ye meet.\""
+    WAIT
+    TEXT "\n\n\"Ask me again when you haven't as many companions.\""
+    JUMP L001
+    ELSE
+    TEXT "\"What are ye, daft? "
+    ENDIF
+    IF 0 VAR d3:1 EQ EVAL
+    TEXT "If I join ye, where are we gonna go?\""
+    WAIT
+    TEXT "\n\n\"Nay, $G. Ask me when we're ashore.\""
+    JUMP L001
+    ELSE
+    TEXT "I'm already in your band!\""
+    WAIT
+    TEXT "\n\n\"Though now I'm not so sure I want to be led by a crazy person...\""
+    JUMP L001
+    ENDIF
+    KEYWORDS "leav"
+    ANSWER
+    IF d3:235 INPARTY d3:0 EQ EVAL
+    TEXT "\"Leave! Nay, 'tis my house. You do the leavin'!\""
+    JUMP L001
+    ENDIF
+    DECL 0 VAR
+    ASSIGN d3:235 LEAVE EVAL
+    IF 0 VAR d3:1 EQ EVAL
+    TEXT "\"Leave?! And jump overboard?!\""
+    WAIT
+    TEXT "\n\n\"Ach, I get it. You're makin' a wee joke!\""
+    JUMP L001
+    ENDIF
+    TEXT "\"What? Oh, I suppose a craftsman isn't warrior enough to suit "
+    IF 16 VAR EVAL
+    TEXT "her lady"
+    ELSE
+    TEXT "his lord"
+    ENDIF
+    TEXT "ship's tastes!\""
+    WAIT
+    TEXT "\n\n\"Well, that's fine and dandy with me!\""
+    WAIT
+    TEXT "\n\n\"A good $T and a good bye to the lot of ye!\""
+    WAIT
+    TEXT "\n\n\"I'm tired of carrying all this junk anyway!\"\n"
+    SETF d3:235 EVAL 1 EVAL
+    BYE
+    KEYWORDS "bye"
+    ANSWER
+    IF d3:235 INPARTY EVAL
+    TEXT "\"Aye, enough chatting. On with our quest!\"\n"
+    BYE
+    ENDIF
+    IF d3:235 1 FLAG d3:0 EQ EVAL
+    TEXT "\"May fortune follow ye on thy way!\"\n"
+    BYE
+    ENDIF
+    TEXT "\"Ach, aye! I wouldna want to hinder "
+    IF 16 VAR EVAL
+    TEXT "her lady"
+    ELSE
+    TEXT "his lord"
+    ENDIF
+    TEXT "ship's journey!\"\n"
+    SETF d3:235 EVAL 0 EVAL
+    BYE
+    KEYWORDS "*"
+    ANSWER
+    IF d3:235 1 FLAG EVAL
+    TEXT "\"Are ye daft? Why would I know anything about $Z?\""
+    ELSE
+    TEXT "\"Nay, $G, I know nothing about $Z.\""
+    ENDIF
+    JUMP L001
+    ENDANSWER
+L002:
+    TEXT "Do ye have a fine yew board for me this $T?\" "
+    ASKC "yn"
+    KEYWORDS "y"
+    ANSWER
+    IF 0 VAR d4:32769 EQ EVAL
+    TEXT "\"Well where is it? I canna see any board on ye!\""
+    JUMP L001
+    ELSE
+    TEXT "\"Ach, aye, and good wood it is, too. A fine set of pipes this will make!\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L004
+    ENDIF
+    KEYWORDS "n"
+    ANSWER
+    TEXT "\"No? What are ye, daft? I canna be makin' pipes without wood!\""
+    WAIT
+    TEXT "\n\n"
+    JUMP L003
+    ENDANSWER
+L003:
+    TEXT "\"Go to Yew where they grow the best wood in Britannia.\""
+    WAIT
+    TEXT "\n\n\"Buy a freshly-cut yew log and take it to a sawmill.\""
+    WAIT
+    TEXT "\n\n\"Have 'em cut it into a board, and bring it back here.\""
+    WAIT
+    TEXT "\n\n\"Then I'll show ye how panpipes are made!\""
+    JUMP L001
+L004:
+    TEXT "Julia sets the wood down on a bench and starts carving."
+    WAIT
+    TEXT "\n\nAs you watch, the rough board slowly turns into smooth wood rods."
+    WAIT
+    TEXT "\nThen she hollows out each rod and pegs them all together."
+    WAIT
+    TEXT "\n\nLastly, she notches each tube and cuts them all to the proper lengths."
+    WAIT
+    TEXT "\n\n\"An' there it is, $G, a set of panpipes fit for any bard in the land!\""
+    WAIT
+    TEXT "\n\nShe hands you the finished pipes."
+    DELETE 0 VAR EVAL d4:277 EVAL d3:0 EVAL d3:1 EVAL
+    NEW d3:1 EVAL d3:153 EVAL d3:0 EVAL d3:1 EVAL
+    JUMP L001

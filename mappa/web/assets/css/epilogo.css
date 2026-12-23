@@ -28,6 +28,10 @@
 .ritratto-epilogo { flex: none; width: calc(56 * var(--px) / 2 * 1.5); height: auto; image-rendering: pixelated;
   border: var(--px) solid var(--orlo); background: var(--c00); }
 .scheda-epilogo > .scena-scheda-epilogo { flex: none; width: calc(100 * var(--px)); }
+/* in una pagina stretta la scena sta sopra il testo: accanto non ci stava, e la pagina scorreva di lato (onda 4) */
+@container pagina (max-width: 499px) {
+  .scheda-epilogo:has(> .scena-scheda-epilogo) { flex-direction: column; }
+}
 .corpo-scheda-epilogo { min-width: 0; font-family: var(--f-lettura); font-size: var(--corpo-lettura); line-height: var(--interlinea-lettura); }
 .corpo-scheda-epilogo h3 { margin: 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
 .corpo-scheda-epilogo p { margin: calc(2 * var(--px)) 0 0; }
@@ -39,6 +43,17 @@
 .voce-epilogo p { margin: 0; }
 .voce-epilogo footer { color: var(--spento); font-style: normal; font-size: .875rem; }
 .voce-epilogo footer::before { content: "— "; }
+/* la compagnia al Codex (onda 4): la scheda prende tutta la riga (e quella del Codex, che le sta
+   prima, anche: accanto le resterebbe un vuoto), i compagni a colonne col ritratto e la battuta */
+.scheda-epilogo.con-compagnia, .scheda-epilogo:has(+ .con-compagnia) { grid-column: 1 / -1; }
+.con-compagnia .corpo-scheda-epilogo { flex: 1 1 auto; }
+.compagnia-epilogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(150 * var(--px))), 1fr));
+  gap: calc(4 * var(--px)) calc(8 * var(--px)); margin: calc(4 * var(--px)) 0 0; padding: 0; list-style: none; }
+.compagnia-epilogo li { display: flex; gap: calc(5 * var(--px)); align-items: flex-start; min-width: 0; break-inside: avoid; }
+.compagnia-epilogo li > div { min-width: 0; }
+.compagnia-epilogo strong { display: block; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.compagnia-epilogo q { font-style: italic; quotes: "«" "»"; }
+.corpo-scheda-epilogo .mancavano-epilogo { color: var(--spento); }
 .strade-non-prese { margin-top: calc(10 * var(--px)); }
 .strade-non-prese > h3 { font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); margin: 0; }
 .chiusura-epilogo { margin: calc(8 * var(--px)) 0 0; font-family: var(--f-narrativa); color: var(--inchiostro-scena); text-align: center; }

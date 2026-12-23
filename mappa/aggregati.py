@@ -2220,7 +2220,7 @@ class Resoconto:
         in Britannia, alla fine), luoghi_nuovi [{en, nome}], incontri [{png, nome}], uccisioni {totale, stima,
         abbandonate (quelle dei tratti poi cancellati da un caricamento), per_membro [{attore, nome, n}], per_specie
         [{specie, nome, n}]}, cadute [{attore, nome, n}], livelli [{attore, nome, livello}], traguardi [{id, titolo}],
-        passi [{quest, passo, titolo}], record [{record, testo}], oro {inizio, fine, speso, pagamenti, ricevuto}, karma
+        passi [{quest, passo, titolo}], capitoli [titolo] (onda 4: i capitoli della storia chiusi, storia.py), record [{record, testo}], oro {inizio, fine, speso, pagamenti, ricevuto}, karma
         {inizio, fine, fascia}, conversazioni {n, png (gli interlocutori: registro.interlocutore(), le guardie e i fuochi
         fatui per script), con (i loro nomi, interlocutore_it(): 'Iolo', "l'altare della Compassione e una guardia")},
         compagno {attore, nome, uccisioni, danni} (onda 2: il compagno della sessione, o null),
@@ -2243,7 +2243,7 @@ class Resoconto:
                 'reale_fine': fine, 'secondi': int(sec or 0), 'gioco_inizio': g0, 'gioco_fine': g1,
                 'minuti_gioco': int(mg or 0), 'giorni': giorni}
         # ----- il diario della sessione
-        luoghi, incontri, cadute, livelli, traguardi, passi, record = [], [], {}, {}, [], [], []
+        luoghi, incontri, cadute, livelli, traguardi, passi, record, capitoli = [], [], {}, {}, [], [], [], []
         finale = 0
         per_en = {l['en']: l for l in getattr(self.cr, 'luoghi', None) or [] if isinstance(l, dict) and 'en' in l}
         # onda 3: non le righe annullate da un caricamento (Cronista.rivedi_annullate()): una persona conosciuta solo in un
@@ -2268,6 +2268,8 @@ class Resoconto:
             elif tipo == 'quest' and GIA not in testo and rif and '/' in rif:
                 q, p = rif.split('/', 1)
                 passi.append({'quest': q, 'passo': p, 'titolo': self.titolo('quest:' + q) or testo.split(':', 1)[0]})
+            elif tipo == 'capitolo' and GIA not in testo and ': ' in testo:
+                capitoli.append(testo.split(': ', 1)[1].rstrip('.'))
             elif tipo == 'record' and testo.startswith(NUOVO_RECORD):
                 record.append({'record': rif, 'testo': testo[len(NUOVO_RECORD):].rstrip('.')})
             elif tipo == 'finale':
@@ -2282,7 +2284,7 @@ class Resoconto:
                 dal_cubo[int(k1)] = dal_cubo.get(int(k1), 0) + n
         for a, n in dal_cubo.items():
             cadute[a] = max(cadute.get(a, 0), n)
-        dati.update(luoghi_nuovi=luoghi, incontri=incontri, traguardi=traguardi, passi=passi, record=record, finale=finale,
+        dati.update(luoghi_nuovi=luoghi, incontri=incontri, traguardi=traguardi, passi=passi, capitoli=capitoli, record=record, finale=finale,
                     cadute=[{'attore': n, 'nome': self.membro_it(n, nomi, avatar), 'n': v} for n, v in sorted(
                         cadute.items(), key=lambda x: (x[0] != 1, x[0])) if v],
                     livelli=[{'attore': n, 'nome': self.membro_it(n, nomi, avatar), 'livello': v}
@@ -2522,6 +2524,10 @@ class Resoconto:
             nomi = ['«%s»' % v['titolo'] for v in d['traguardi']]
             frasi.append(('Un traguardo: %s.' if len(nomi) == 1 else 'Traguardi: %s.')
                          % elenco_it(nomi, MAX_NOMI, ('altro', 'altri')))
+        if d.get('capitoli'):
+            frasi.append('%s della storia: %s.' % ('Si chiude un capitolo' if len(d['capitoli']) == 1 else
+                                                   'Si chiudono %d capitoli' % len(d['capitoli']),
+                                                   elenco_it(['«%s»' % c for c in d['capitoli']])))
         if d['passi']:
             quest = []
             for v in d['passi']:

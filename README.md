@@ -2,9 +2,10 @@
 
 Traduzione italiana completa di **Ultima VI: The False Prophet** (Origin Systems, 1990), che si gioca con una
 ScummVM modificata. Accanto al gioco c'è un **compagno di viaggio**, un sito che segue la partita dal vivo: mappa di
-Britannia con la posizione della compagnia, diario scritto da solo e diviso in capitoli, 38 missioni, 425 traguardi,
-album dei personaggi, il cammino delle virtù con l'epilogo «Che ne è stato di Britannia», la biblioteca dei testi letti,
-manuale e Compendio tradotti, bestiario, incantesimi e statistiche.
+Britannia con la posizione della compagnia e la strada per arrivare dove volete, la storia raccontata in nove capitoli,
+38 missioni, 436 traguardi, una guida per il primo giorno, album dei personaggi, il cammino delle virtù con l'epilogo «Che
+ne è stato di Britannia», la biblioteca dei testi letti, manuale e Compendio tradotti, bestiario, incantesimi e
+statistiche. Si può tenere aperto anche sul telefono, accanto al gioco.
 
 <p align="center">
   <img src="docs/immagini/zingara.png" width="640" alt="La zingara della creazione del personaggio, in italiano">
@@ -22,36 +23,40 @@ manuale e Compendio tradotti, bestiario, incantesimi e statistiche.
   originali restano valide.
 - **Correzioni dei difetti dell'originale** nei dialoghi e nelle missioni, ognuna documentata
   (`traduzione/bug_originali.md`), e dei difetti di Nuvie (il vento che cambiava al salvataggio, cadute all'uscita).
-- **Il mondo si accorge di voi**: 48 battute nuove, dette una volta sola, con cui i personaggi reagiscono alle vostre
-  imprese, dalla prima runa fino alla profezia del Falso Profeta, ai santuari e alle catacombe.
+- **Il mondo si accorge di voi**: 57 battute nuove, dette una volta sola, con cui i personaggi reagiscono alle vostre
+  imprese, dalla prima runa fino alla profezia del Falso Profeta e alle catacombe; ognuno degli otto compagni ha la sua
+  dopo la meditazione al santuario della propria virtù.
 - **Comodità facoltative**, tutte spegnibili con un pulsante («Modalità purista»):
   - dispensa sicura al bivacco (con il nome di chi vi ha prestato il cibo), portachiavi di compagnia, reagenti dai
     compagni, anche contati nel libro di magia, che dice quali reagenti mancano;
-  - carta di Britannia (W) con le pietre lunari spostate e quella a cui portano ora i portali;
-  - diario nel gioco (J) con le missioni aperte, i traguardi quasi fatti e l'ultimo canto del bardo;
+  - carta di Britannia (W) con i nomi delle città, le pietre lunari spostate e quella a cui portano ora i portali; un altro
+    W apre la pianta del luogo in cui siete, con porte e botteghe, senza svelare le stanze segrete;
+  - diario nel gioco (J) con i capitoli della storia, le missioni aperte, i traguardi quasi fatti, l'ultima conversazione, le
+    parole ancora da chiedere a ogni personaggio e l'ultimo canto del bardo; libri e diario si leggono su un foglio largo;
+  - riprendendo una partita, «L'ultima volta…»: dove eravate, che cosa avevate fatto, che cosa fare;
+  - i nomi dei comandi sotto il mouse, un segno accanto ai punti vita di chi è avvelenato o in fin di vita, i salvataggi col
+    nome del luogo e la data del gioco, F11 per salvare subito e F12 per ricaricare;
   - il bardo che al bivacco canta le vostre imprese, la barra del karma, un segno sull'eroe in combattimento e altre;
   - **schermo largo 16:9** (spento di serie): la mappa a tutta altezza, 20 caselle per 17, e la pergamena più lunga.
 - **«Riprendi il viaggio» riprende davvero**: propone l'ultimo salvataggio con nome, giorno e ora, e lascia sceglierne
   un altro o quello originale.
 - **Uno schermo a modo**: il 4:3 di un tempo, nitido e centrato, alla grandezza della finestra o a schermo intero
   (Alt+Invio, o `./gioca.sh --fullscreen`); le Opzioni video restano da una volta all'altra.
-- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 116 file): riconosce la versione italiana, usa le
+- **Gamepad**: la croce cammina, i pulsanti danno i comandi più usati, la levetta muove il puntatore.
+- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 142 file): riconosce la versione italiana, usa le
   tabelle della traduzione, scrive lo stato della partita e un registro degli eventi per il sito, in modo atomico
   anche a disco pieno.
 
 | | |
 |---|---|
-| ![Un dialogo con Dupre](docs/immagini/dialogo.png) | ![Il diario nel gioco, tasto J](docs/immagini/diario.png) |
-| Un dialogo: la parola chiave si scrive in italiano | Il diario nel gioco (tasto J) |
-| ![La carta di Britannia, tasto W](docs/immagini/carta.png) | ![Il menu Comodità](docs/immagini/comodita.png) |
-| La carta di Britannia (tasto W) | Le comodità, spegnibili una per una |
-
-![La carta W con la Pietra dell'Onestà spostata, e il diario J](docs/immagini/gioco-carta-pietre.png)
-
-*La carta W segna la pietra lunare spostata dal suo santuario; accanto, il diario del tasto J.*
-
-| | |
-|---|---|
+| ![Un dialogo con Dupre](docs/immagini/dialogo.png) | ![L'ultima volta, alla ripresa di una partita](docs/immagini/gioco-ultima-volta.png) |
+| Un dialogo: la parola chiave si scrive in italiano | «L'ultima volta…», quando si riprende una partita |
+| ![La carta di Britannia, tasto W](docs/immagini/carta.png) | ![La pianta del castello di Britain](docs/immagini/gioco-pianta.png) |
+| La carta di Britannia (tasto W), con le città e dove siete | La pianta del luogo (ancora W), con le porte |
+| ![Il diario nel gioco, tasto J](docs/immagini/diario.png) | ![Le parole da chiedere a ogni personaggio](docs/immagini/gioco-parole.png) |
+| Il diario nel gioco (tasto J) su un foglio largo | Le parole già chieste e quelle da chiedere |
+| ![Un libro aperto](docs/immagini/gioco-libro.png) | ![Le Comodità](docs/immagini/comodita.png) |
+| Un libro si legge a due colonne | Le Comodità, spegnibili una per una |
 | ![Il bardo canta al bivacco](docs/immagini/gioco-bivacco-canto.png) | ![Il libro di magia dice quali reagenti mancano](docs/immagini/gioco-libro-reagenti.png) |
 | Al bivacco Iolo canta le imprese del giorno | Il libro di magia dice quali reagenti mancano e li prende dai compagni |
 
@@ -64,39 +69,47 @@ valgono per tutto il sito: «Nessuno», «Prudente» (di serie: i passi da compi
 
 | Pagina | Che cosa contiene |
 |---|---|
-| **Mappa** | tutta Britannia, sotterranei compresi, aperta dove sta la compagnia, che si muove dal vivo; chi è vicino adesso secondo le agende, il velo della notte secondo l'ora di gioco, la via dell'ultima sessione, un ankh dove avete preso ogni traguardo; botteghe, orari dei personaggi, libri e cartelli; appunti e disegni sopra la carta |
-| **Diario di viaggio** | la cronaca della partita, scritta dagli eventi del gioco (dialoghi, oggetti, bivacchi, sotterranei) e divisa in capitoli, con il resoconto di ogni sessione e la strofa del bardo; 38 missioni in 192 passi, le strade diverse che avete preso al posto di quelle previste, i traguardi quasi fatti, le missioni ferme, le domande mai fatte ai personaggi e ogni giorno una voce di taverna |
-| **Traguardi** | 425 traguardi in 15 categorie (missioni, viaggi, sotterranei, incontri, virtù, magia, combattimento e bestiario, segreti, sfide…), con i quasi fatti in cima, la ricerca e le otto rune delle virtù |
-| **Virtù** | il cammino delle virtù: i cerchi di Britannia (Verità, Amore, Coraggio e le otto virtù) e dei gargoyle (Controllo, Passione, Diligenza), che si colorano con rune, santuari, mantra, missioni e karma; a finale visto, l'epilogo «Che ne è stato di Britannia», una scheda per ogni filo annodato o lasciato |
+| **Mappa** | tutta Britannia, sotterranei compresi, aperta dove sta la compagnia, che si muove dal vivo; chi è vicino adesso secondo le agende, il velo della notte secondo l'ora di gioco, la via dell'ultima sessione, un ankh dove avete preso ogni traguardo; **«Come ci arrivo»**, la strada a piedi da dove siete a un luogo, una bottega, una persona o il passo del momento, disegnata e raccontata (porte, ponti levatoi, scale, e la barca quando serve); da vicino le porte d'ingresso, le insegne con l'orario e le stanze; ciò che avete raccolto sparisce, e al suo posto si vede il pavimento; orari dei personaggi, libri e cartelli; appunti e disegni sopra la carta |
+| **Diario di viaggio** | la cronaca della partita, scritta dagli eventi del gioco (dialoghi, oggetti, bivacchi, sotterranei) e divisa in capitoli; «La storia», la trama principale in nove capitoli che si chiudono giocando, ognuno con un'epigrafe del gioco e il racconto della strada che avete preso; il resoconto di ogni sessione e la strofa del bardo; 38 missioni in 192 passi, le strade diverse che avete preso al posto di quelle previste, i traguardi quasi fatti, le missioni ferme, le domande mai fatte ai personaggi e ogni giorno una voce di taverna |
+| **Traguardi** | 436 traguardi in 15 categorie (missioni, viaggi, sotterranei, incontri, virtù, magia, combattimento e bestiario, segreti, sfide…), con i quasi fatti in cima, la ricerca e le otto rune delle virtù |
+| **Virtù** | il cammino delle virtù: i cerchi di Britannia (Verità, Amore, Coraggio e le otto virtù) e dei gargoyle (Controllo, Passione, Diligenza), che si colorano con rune, santuari, mantra, missioni e karma, e dicono perché, con le parole del Libro dei Cerchi e di chi quei principi li vive; a finale visto, l'epilogo «Che ne è stato di Britannia», trentaquattro schede, una per ogni filo annodato o lasciato |
 | **Personaggi** | l'album dei 186 abitanti di Britannia, che si svela man mano che li si incontra: per ciascuno agenda, primo incontro, missioni e conversazioni; la scheda di ogni compagno |
+| **Guida** | «Il primo giorno a Britannia» in undici voci senza spoiler (i comandi, la vostra stanza, leva e argano, botteghe, riposo, parole chiave, libro di magia), ognuna col suo punto sulla Mappa; e «Quando vi perdete»: una domanda, poi un indizio, poi la strada |
 | **Manuale** | sei libri su uno scaffale: il Compendio tradotto pagina per pagina con la scansione dell'originale (e l'inglese a fronte, se si vuole), il manuale d'uso, il bestiario, le domande del Compendio, «La ScummVM italiana» e il listino delle 83 botteghe |
 | **Incantesimi** | il libro di magia, un Cerchio per pagina, con sillabe, reagenti ed effetti; l'elenco completo e i reagenti |
-| **Biblioteca** | i libri, le pergamene e le lapidi del gioco, leggibili qui dopo averli letti in gioco (rune e scrittura gargoyle comprese); il taccuino dei mantra e delle parole gargoyle sentite; il canzoniere con le canzoni dei personaggi e le strofe del bardo |
+| **Biblioteca** | i libri, le pergamene e le lapidi del gioco, leggibili qui dopo averli letti in gioco (rune e scrittura gargoyle comprese); il taccuino dei mantra e delle parole gargoyle sentite; il canzoniere con le canzoni dei personaggi e le strofe del bardo; cinque collezioni da completare (le lapidi di Beth, la Galleria, le Cripte, le vie, gli scaffali del Lycaeum); la «Cronologia di Britannia», le ere del mondo nei libri e nelle parole di chi se le ricorda, con le note sugli altri Ultima a parte |
 | **Annali** | statistiche, record e battaglie della partita o di tutta la carriera; per ogni compagno colpi, cadute e la sua nemesi; la curva dell'oro con le compere e le vendite; la «Cronaca dell'Avatar» da stampare, con l'epilogo |
 | **Archivio** | le schermate scattate in gioco (Alt+S) e i salvataggi, con il confronto fra due |
 | **Quaderno** | tutti gli appunti, con tag, ricerca ed esportazione |
+| **Leggio** | una pagina sola per il telefono o il tablet appoggiato accanto allo schermo, che si aggiorna da sé: dove siete con la carta intorno, l'ora e le lune, i punti vita della compagnia, che cosa fare, chi è vicino, le parole da chiedere a chi vi parla, i traguardi appena presi ([come si apre dal telefono](#il-telefono-accanto-al-gioco)) |
 
-![La Mappa del sito, con la scheda di una taverna](docs/immagini/sito-mappa.png)
+![«Come ci arrivo»: la strada da Cove a una bottega di Britain](docs/immagini/sito-strada.png)
+
+*«Come ci arrivo»: la strada da Cove all'emporio di Efram, disegnata sulla Mappa e raccontata tappa per tappa.*
 
 | | |
 |---|---|
-| ![Il Diario diviso in capitoli](docs/immagini/sito-diario-capitoli.png) | ![Chi è vicino sulla Mappa](docs/immagini/sito-mappa-vicini.png) |
-| Diario: un capitolo con la strofa del bardo e il resoconto della sessione | Mappa: chi è vicino adesso, secondo le agende |
+| ![Il Diario di viaggio](docs/immagini/sito-diario.png) | ![La storia in capitoli](docs/immagini/sito-diario-capitoli.png) |
+| Diario: voce di taverna, traguardi quasi fatti, missioni ferme | La storia in nove capitoli, con la strada che avete preso |
+| ![La guida del pellegrino](docs/immagini/sito-guida.png) | ![La Mappa a Britain](docs/immagini/sito-mappa.png) |
+| Guida: il primo giorno a Britannia, senza spoiler | Mappa: la compagnia dal vivo e i luoghi |
 | ![Il cammino delle virtù](docs/immagini/sito-virtu.png) | ![L'epilogo «Che ne è stato di Britannia»](docs/immagini/sito-epilogo.png) |
-| Virtù: i cerchi di Britannia e dei gargoyle | L'epilogo, a finale visto |
-| ![La Biblioteca dei testi letti](docs/immagini/sito-biblioteca.png) | ![Il taccuino dei mantra](docs/immagini/sito-taccuino.png) |
-| Biblioteca: i testi letti, scaffale per luogo | Il taccuino dei mantra sentiti |
-| ![Gli Annali: i compagni e la nemesi](docs/immagini/sito-annali-compagni.png) | ![La pagina Traguardi](docs/immagini/sito-traguardi.png) |
-| Annali: ogni compagno con la sua nemesi | Traguardi: 425 in 15 categorie |
-
-| | |
-|---|---|
-| ![L'album dei Personaggi](docs/immagini/sito-personaggi.png) | ![Il menu di gioco in italiano](docs/immagini/menu.png) |
-| Personaggi: l'album degli abitanti di Britannia | Il menu di gioco (Esc), con le Comodità |
+| Virtù: il secondo cerchio resta coperto finché non lo si incontra | L'epilogo (qui in anteprima, con lo spoiler «Tutto») |
+| ![La Biblioteca e le collezioni](docs/immagini/sito-biblioteca.png) | ![La Cronologia di Britannia](docs/immagini/sito-cronologia.png) |
+| Biblioteca: i testi letti e le collezioni | La Cronologia di Britannia |
+| ![Il taccuino dei mantra](docs/immagini/sito-taccuino.png) | ![Gli Annali: i compagni e la nemesi](docs/immagini/sito-annali-compagni.png) |
+| Il taccuino dei mantra sentiti | Annali: ogni compagno con la sua nemesi |
+| ![La pagina Traguardi](docs/immagini/sito-traguardi.png) | ![L'album dei Personaggi](docs/immagini/sito-personaggi.png) |
+| Traguardi: 436 in 15 categorie | Personaggi: l'album degli abitanti di Britannia |
 | ![Il Compendio tradotto con la scansione](docs/immagini/sito-compendio.png) | ![Il Bestiario](docs/immagini/sito-bestiario.png) |
 | Manuale: il Compendio con la scansione dell'originale | Manuale: il bestiario |
-| ![Il ricettario degli incantesimi](docs/immagini/sito-incantesimi.png) | |
-| Incantesimi: il libro di magia, un Cerchio per pagina | |
+| ![Il ricettario degli incantesimi](docs/immagini/sito-incantesimi.png) | ![Il menu di gioco in italiano](docs/immagini/menu.png) |
+| Incantesimi: il libro di magia, un Cerchio per pagina | Il menu di gioco (Esc), con le Comodità |
+
+<p align="center">
+  <img src="docs/immagini/sito-leggio.png" width="320" alt="Il Leggio, la pagina per il telefono accanto al gioco"><br>
+  <em>Il Leggio, sul telefono accanto allo schermo</em>
+</p>
 
 ## Come si prepara
 
@@ -199,7 +212,7 @@ Poi si gioca (passo 5). I passi da 1 a 4 sono quello che fa lo script, per chi v
 
    Il sito resta acceso anche dopo che il gioco si chiude, per rileggere il diario: si spegne con Ctrl+C nel
    terminale (che chiude anche il gioco, se è ancora aperto, e lascia al cronista il tempo di scrivere tutto).
-   Il sito risponde solo da questo computer (127.0.0.1), e i dati privati della partita non si scaricano. Se la porta è occupata se ne sceglie un'altra (`U6_PORTA=8091 ./avvia.sh`); `U6_BROWSER=no` non apre il
+   Il sito risponde solo da questo computer (127.0.0.1; per il telefono c'è [`--rete`](#il-telefono-accanto-al-gioco)), e i dati privati della partita non si scaricano. Se la porta è occupata se ne sceglie un'altra (`U6_PORTA=8091 ./avvia.sh`); `U6_BROWSER=no` non apre il
    browser. Le parti si possono anche avviare separatamente: `mappa/servi.sh 8090` per il solo sito, `./gioca.sh` per
    il solo gioco (il cronista scrive il diario anche a sito spento).
 
@@ -215,6 +228,34 @@ Poi si gioca (passo 5). I passi da 1 a 4 sono quello che fa lo script, per chi v
 
 I dettagli sono in [`tools/README.md`](tools/README.md) (traduzione, build, ScummVM) e in
 [`mappa/LEGGIMI.md`](mappa/LEGGIMI.md) (sito e cronista).
+
+### Il telefono accanto al gioco
+
+Il **Leggio** è una pagina del sito fatta per restare accesa su un telefono o su un tablet mentre si gioca: non è un'app,
+basta il browser. Di serie il sito non risponde a nessun altro dispositivo; per aprire quella pagina, e solo quella, alla
+rete di casa:
+
+```bash
+./avvia.sh --rete
+```
+
+Il terminale mostra un codice QR, un indirizzo e una chiave: inquadra il codice col telefono, collegato alla stessa rete.
+La chiave è nuova a ogni avvio, si usa una volta per dispositivo e poi sparisce dall'indirizzo della pagina. Dopo cinque
+chiavi sbagliate si aspetta, ma quella giusta entra sempre.
+
+- **Il collegamento è HTTP in chiaro**: chi è nella stessa rete e sa intercettare il traffico può leggere ciò che passa,
+  chiave compresa. Va usato sulla rete di casa propria, non su quella di un bar o di un albergo.
+- Dal telefono **si legge soltanto**: né appunti, né ritratti, né livello di spoiler da cambiare, né richieste alla partita.
+  Gli appunti e i dati privati della partita non escono. Il livello di spoiler scelto sul computer vale anche lì (con
+  «Nessuno» la carta mai vista è coperta, non segreta: chi ha la chiave potrebbe scaricarne i quadri).
+- Si ascolta su un solo indirizzo, quello di casa. Se il computer ne ha più d'uno, `mappa/rete.py --indirizzi` li elenca e
+  `./avvia.sh --rete=192.168.x.y` lo sceglie. Router e firewall non si toccano: se il telefono non si collega, può essere
+  il firewall del computer a fermare la porta (8090, di serie).
+- `mappa/servi.sh --rete` fa lo stesso per il solo sito; se il sito è già acceso apre solo la rete. Ctrl+C richiude tutto.
+- «Schermo sempre acceso», nell'ultimo pannello, chiede al browser di non spegnere lo schermo. Senza HTTPS non tutti lo
+  permettono (Safari no): in quel caso si allunga lo spegnimento nelle impostazioni del telefono.
+
+Come è protetto, e perché davanti al sito c'è un programma in più, sta in [`mappa/LEGGIMI.md`](mappa/LEGGIMI.md), «Sicurezza».
 
 ### Dopo un aggiornamento
 
@@ -265,6 +306,9 @@ quella di prima. `python3 tools/partita.py elenca` mostra le copie, e con un arc
 - **La build dice «è in uso»**: il gioco è aperto. Chiudilo e rilancia `python3 tools/u6it.py build`.
 - **Il sito non parte**: lancia `mappa/servi.sh 8090` da solo e leggi che cosa dice (modulo di PHP mancante, porta
   occupata). Con un'altra porta: `U6_PORTA=8091 ./avvia.sh`.
+- **Il telefono non apre il Leggio**: dev'essere sulla stessa rete (non sui dati mobili, né sulla rete per gli ospiti, che
+  di solito è separata). «La chiave non vale più» vuol dire che il gioco è stato riavviato: inquadra il codice nuovo. Se la
+  pagina non si carica affatto, guarda se il firewall del computer lascia passare la porta 8090.
 - **La Mappa non ha la carta**: mancano le tessere in `mappa/web/tessere/` (`mappa/pubblica.sh` lo dice). Riprendile
   dal repository con `git checkout -- mappa/web/tessere` e rilancia `mappa/pubblica.sh`.
 - **`mappa/pubblica.sh` non vuole pubblicare**: la cartella di destinazione non è vuota e non è un sito nostro.
@@ -311,8 +355,9 @@ tools/collauda.sh
 Controlla, in ordine: sintassi dei `.py`, dei `.json` e degli script di shell; i cataloghi `.po` e la qualità dei
 dialoghi (`tools/qa.py`: segnaposto, parole chiave, nomi che coincidono con le voci del motore, genere dell'Avatar);
 la build finta, l'interprete dei listati, i 200 listati ricostruiti byte per byte e la rilocazione dei testi;
-traguardi, botteghe, biblioteca, virtù ed epilogo; infine il banco del cronista: 135 prove sul cronista vero, su
-siti usa e getta.
+traguardi, botteghe, biblioteca, virtù ed epilogo, i capitoli della storia, la guida e le strade della Mappa; il Leggio
+sulla rete di casa, attaccato da un dispositivo finto; infine il banco del cronista: 153 prove sul cronista vero, su siti
+usa e getta.
 
 `--senza-banco` salta il banco (il pezzo più lungo); `--statici` fa solo i controlli che non vogliono il gioco.
 Gli stessi collaudi uno per uno sono in [`tools/README.md`](tools/README.md), «Collaudi».
@@ -323,15 +368,14 @@ della macchina di chi sviluppa.
 
 ## Stato
 
-La traduzione è completa e il motore compila. A dicembre 2026 un audit di tutte le parti ha portato due giri di
-lavoro, e una prova sul campo il terzo, la 0.10.0 ([`NOVITA.md`](NOVITA.md)): le correzioni (motore, cronista, sito,
-testi, missioni, strumenti) e le aggiunte che danno profondità al viaggio (diario a capitoli, cammino delle virtù ed
-epilogo, biblioteca, mappa viva, reazioni nella seconda metà, aggiunte nel gioco). Tutti i collaudi passano, e il
-gioco è stato provato davvero su uno schermo virtuale: introduzione, creazione del personaggio, dialoghi, carta,
-diario, salvataggi, uscita.
+La versione è la 0.11.0; che cosa è cambiato da una all'altra è in [`NOVITA.md`](NOVITA.md). La traduzione è completa.
+A dicembre 2026 il progetto ha avuto quattro giri di lavoro: le correzioni di un audit di tutte le parti, le prime
+aggiunte al viaggio, una prova sul campo (la 0.10.0) e la profondità (la 0.11.0: storia a capitoli, strade, guida, compagni
+ai santuari, Leggio), riletta prima di uscire da tre revisioni indipendenti: sicurezza della rete, contenuti e una
+seconda prova sul campo. Tutti i collaudi passano, e il gioco è provato davvero su uno schermo virtuale.
 
-Mancano una partita intera giocata dall'inizio alla fine, che vedrà la seconda metà (reazioni nuove, epilogo), e la
-prova a schermo di ciò che solo una persona può giudicare, come il suono
+Mancano una partita intera giocata dall'inizio alla fine, che vedrà la seconda metà (reazioni nuove, epilogo), un telefono
+vero davanti al Leggio, e la prova a schermo di ciò che solo una persona può giudicare, come il suono
 ([`PROVA_A_SCHERMO.md`](PROVA_A_SCHERMO.md)). Le segnalazioni sono benvenute.
 
 ## Licenza e diritti

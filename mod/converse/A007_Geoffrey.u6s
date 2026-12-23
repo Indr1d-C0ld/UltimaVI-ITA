@@ -5,7 +5,7 @@
 ;     src/converse/B094_Compassion.u6s:82-85; si azzera all'ottavo santuario: chi arriva dopo puo' non sentirla);
 ;   bit 2 R05, Beh Lem (164) nella compagnia;
 ;   bit 3 R06, karma sotto 20; il bit si rispegne col karma a 30 o piu' (D14 a). Non nomina una causa.
-;   Bit liberi riverificati il 9/10/2026; restano liberi il 4, il 5 e il 6.
+;   Bit liberi riverificati il 9/10/2026; restano liberi il 4, il 5 e il 6 (il 4 e il 5 poi presi da R36 e R50, sotto).
     SIDENT 7 "Geoffrey"
     SLOOK "a tall, handsome man."
     WAIT
@@ -60,6 +60,14 @@ L001:
     IF d3:33 d3:6 FLAG d3:235 d3:4 FLAG d3:0 EQ LAND EVAL
     TEXT "\"$P, I have heard what that gargoyle book says of thee: that only thy death can save their kind.\"*\n\n\"Let them come. Any gargoyle who wants thy life must deal with me first.\"\n"
     SETF d3:235 EVAL d3:4 EVAL
+    BYE
+    ENDIF
+; Onda 4 dell'analisi del 22/12/2026 (lotto R5): bit 5 R50, ha meditato al Santuario del Valore, la virtu' del guerriero
+;   e di Jhelom (bit 0 di 194, che si azzera all'ottavo santuario). Riprende il suo "I must confess I fear the worst"
+;   del primo incontro (L000); i feriti di Cove sono gia' di R04.
+    IF d3:194 0 FLAG d3:235 d3:5 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"They say in Jhelom that a valiant man knows no fear, $P. Since thou hast meditated at the shrine of Valor, I shall tell thee the truth of it.\"*\n\n\"I told thee once that I feared the worst, and I fear it still. Yet I stand my post, and thou dost walk on. That is all the valor there is.\"\n"
+    SETF d3:235 EVAL d3:5 EVAL
     BYE
     ENDIF
     IF 20 VAR d3:20 LT d3:235 d3:3 FLAG d3:0 EQ LAND EVAL

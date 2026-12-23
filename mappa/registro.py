@@ -199,6 +199,7 @@ CREATE TABLE IF NOT EXISTS telemetria (id INTEGER PRIMARY KEY AUTOINCREMENT, par
     tipo TEXT NOT NULL, dati TEXT NOT NULL DEFAULT '{}', stima INTEGER NOT NULL DEFAULT 0, reale TEXT,
     abbandonato INTEGER NOT NULL DEFAULT 0, UNIQUE (s, n));
 CREATE INDEX IF NOT EXISTS telemetria_partita ON telemetria (partita, tipo);
+CREATE INDEX IF NOT EXISTS telemetria_salvataggi ON telemetria (id) WHERE tipo = 'salvataggio';
 CREATE TABLE IF NOT EXISTS rami (id INTEGER PRIMARY KEY AUTOINCREMENT, partita INTEGER, s TEXT NOT NULL, r INTEGER NOT NULL,
     gm_inizio INTEGER, gm_fine INTEGER, abbandonato INTEGER NOT NULL DEFAULT 0, reale_inizio TEXT, reale_fine TEXT,
     n_primo INTEGER, n_ultimo INTEGER, gm_caricato INTEGER, origine TEXT NOT NULL DEFAULT 'caricamento', padre INTEGER,
@@ -1942,17 +1943,28 @@ def segni_conversazioni(db, partita):
 
 def ricostruisci_parole(db, partita, npc=None):
     """Le righe di parole_png della partita (di un solo interlocutore, con npc: interlocutore()) da capo, dalle sue
-    conversazioni (vedi l'intestazione): le conversazioni con gli attori temporanei vanno con il loro script, cosi' le
-    parole delle guardie non si mescolano a quelle dei fuochi fatui."""
+    conversazioni (parole_contate())."""
     if partita is None or not con_conversazioni(db):
         return
+    db.execute('DELETE FROM parole_png WHERE partita=?' + (' AND npc=?' if npc is not None else ''),
+               (partita,) + ((npc,) if npc is not None else ()))
+    db.executemany('INSERT OR REPLACE INTO parole_png (partita, npc, parola, chiesta, vista, prima_reale) '
+                   'VALUES (?,?,?,?,?,?)', [(partita, n_png, w) + x for n_png, righe in parole_contate(db, partita, npc).items()
+                                            for w, x in righe.items()])
+
+
+def parole_contate(db, partita, npc=None, vive=False):
+    """{interlocutore: {parola: (conversazioni in cui e' chiesta, in cui e' evidenziata, la prima volta)}} delle
+    conversazioni della partita (vedi l'intestazione), di un solo interlocutore con npc: le conversazioni con gli attori
+    temporanei vanno con il loro script, cosi' le parole delle guardie non si mescolano a quelle dei fuochi fatui. Con vive
+    solo quelle che stanno nella storia, senza i tratti abbandonati (onda 4: il taccuino delle parole, storia.py)."""
     chi = sql_interlocutore(db)
-    cond, cond_c, par = 'partita=?', 'partita=?', [partita]
+    cond_c, par = 'partita=?', [partita]
     if npc is not None:
-        cond += ' AND npc=?'
         cond_c += ' AND %s=?' % chi
         par.append(npc)
-    db.execute('DELETE FROM parole_png WHERE %s' % cond, par)
+    if vive:
+        cond_c += ' AND abbandonata=0'
     per_png = {}
     for n_png, reale, ch, ev, kk in db.execute('SELECT %s AS chi, reale_inizio, chieste, evidenziate, chiavi FROM '
                                                'conversazioni WHERE %s ORDER BY chi, reale_inizio, id' % (chi, cond_c),
@@ -1964,7 +1976,7 @@ def ricostruisci_parole(db, partita, npc=None):
     def prima_di(*v):
         v = [x for x in v if isinstance(x, str)]
         return min(v) if v else None
-    valori = []
+    fuori = {}
     for n_png, convs in per_png.items():
         viste = {}           # parola evidenziata -> [conversazioni, prima]
         chieste = []         # per conversazione: (forme chieste, forme piane, liste di parole chiave, reale)
@@ -1999,9 +2011,8 @@ def ricostruisci_parole(db, partita, npc=None):
             w = min(forme, key=lambda a: (-forme[a], a))
             if w not in righe:
                 righe[w] = (nc, 0, prima)
-        valori += [(partita, n_png, w, nc, nv, prima) for w, (nc, nv, prima) in righe.items()]
-    db.executemany('INSERT OR REPLACE INTO parole_png (partita, npc, parola, chiesta, vista, prima_reale) '
-                   'VALUES (?,?,?,?,?,?)', valori)
+        fuori[n_png] = righe
+    return fuori
 
 
 def sposta_fra_scartati(dfd, nome):

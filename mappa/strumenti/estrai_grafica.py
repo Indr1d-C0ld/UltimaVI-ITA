@@ -999,9 +999,13 @@ ICONE = {
     'statistiche': [1785, 603, 605, 384, 527, 892, 592, 704, 408, 890, 402, 362, 614, 630, 373, 861],
     # l'Avatar (segnaposto, 5.5), il libro rosso del Manuale (estetica.md 4.5), i cursori di direzione e bersaglio
     'altre': [1785, 690, 364, 365],
+    # onda 4 (analisi del 22/12/2026), le caselle delle collezioni della Biblioteca (genera_biblioteca.py, COLLEZIONI):
+    # la lapide, il quadro, l'insegna in rune (1240: cripte e vie) e il libro
+    'collezioni': [892, 678, 1240, 690],
 }
 # le tessere di ICONE fuori dalle righe fisse (sopra), nell'ordine in cui sono arrivate
-AGGIUNTE = [697]   # F6.7, il canto del Diario
+AGGIUNTE = [697,    # F6.7, il canto del Diario
+            1240]   # onda 4, l'insegna delle collezioni
 
 
 # La pergamena di fondo delle tessere dell'interfaccia. Nel gioco le tessere 384-415 stanno sempre sulla pergamena

@@ -76,6 +76,13 @@ L001:
     SETF d3:235 EVAL d3:2 EVAL
     BYE
     ENDIF
+; Onda 4 dell'analisi del 22/12/2026 (lotto R5): bit 3 R54, il Cubo del Vortice (62) nella compagnia, con la stessa chiusa. Nystul
+;   non sa che cosa sia ne' a che cosa serva: lo sente prima di vederlo (sta in uno zaino, non importa di chi).
+    IF d3:62 d3:0 OBJINPARTY d4:32769 NE d3:235 d3:3 FLAG d3:0 EQ LAND EVAL
+    TEXT "\"What is it thou hast brought here? Every spell I know is tugging toward it, like boats upon an ebbing tide.\"\n*\n\"A black cube... Whoever made it knew things at which I can but guess. Guard it well, $P. And pray keep it away from my bookshelves.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+    SETF d3:235 EVAL d3:3 EVAL
+    BYE
+    ENDIF
     IF d3:33 d3:7 FLAG d3:33 d3:6 FLAG d3:0 EQ LAND EVAL
     TEXT "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
     SETF d3:235 EVAL d3:1 EVAL

@@ -96,6 +96,7 @@ const MEMORIE_STATISTICHE = ['stat', 'avanzamento', 'uccisioni_stimate', 'profon
 require_once __DIR__ . '/inc/sicurezza.php';
 u6_controlla_host();
 u6_intestazioni(U6_CSP_API);
+u6_controlla_rete();                  // dalla rete di casa si legge solo azione=leggio (mappa/rete.py): niente scritture
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -4287,8 +4288,12 @@ case 'biblioteca':
     require __DIR__ . '/inc/api_biblioteca.php';
     rispondi(500, ['errore' => 'azione senza risposta']);
 
-// onda 2, Mappa viva: l'oro passato di mano nei dialoghi, per i segni sulla curva dell'oro (inc/api_mappa.php)
+// onda 2, Mappa viva: l'oro passato di mano nei dialoghi, per i segni sulla curva dell'oro (inc/api_mappa.php); onda 4: gli
+// oggetti gia' raccolti, che cosa si sa dei passaggi («Come ci arrivo») e «Quando vi perdete» (guida.php)
 case 'oro_eventi':
+case 'oggetti_presi':
+case 'strada_stato':
+case 'smarriti':
     if (!is_file(__DIR__ . '/inc/api_mappa.php')) {
         rispondi(404, ['errore' => 'azione non ancora disponibile']);
     }
@@ -4301,6 +4306,14 @@ case 'diario_extra':
         rispondi(404, ['errore' => 'azione non ancora disponibile']);
     }
     require __DIR__ . '/inc/api_diario.php';
+    rispondi(500, ['errore' => 'azione senza risposta']);
+
+// onda 4: il leggio, tutto cio' che mostra la pagina per il telefono in una risposta sola (inc/api_leggio.php)
+case 'leggio':
+    if (!is_file(__DIR__ . '/inc/api_leggio.php')) {
+        rispondi(404, ['errore' => 'azione non ancora disponibile']);
+    }
+    require __DIR__ . '/inc/api_leggio.php';
     rispondi(500, ['errore' => 'azione senza risposta']);
 
 default:

@@ -3,6 +3,7 @@
  * L'instradatore del server integrato di PHP (mappa/servi.sh: php -S 127.0.0.1:PORTA -t SITO SITO/inc/instrada.php):
  * fa le veci dei .htaccess, che php -S non legge. Per ogni richiesta:
  * - Host non ammesso (DNS rebinding): 421 (inc/sicurezza.php);
+ * - dalla rete di casa (il portiere mappa/rete.py, con X-U6-Rete) solo cio' che serve al leggio: 403 al resto;
  * - le intestazioni di sicurezza (CSP, nosniff, Referrer-Policy) su tutto, file statici compresi; api.php e
  *   condivisa.php poi mettono le loro;
  * - privato/ e inc/ (in qualunque modo scritti: maiuscole, %70rivato, privato%2f, a/../privato, un collegamento
@@ -19,6 +20,7 @@ require_once __DIR__ . '/sicurezza.php';
 
 u6_controlla_host();
 u6_intestazioni();
+u6_controlla_rete();                  // dalla rete di casa (mappa/rete.py) solo il leggio, e solo in lettura
 
 /** Risposta breve in testo semplice, ed esce. */
 function u6_rifiuta(int $codice, string $testo): bool

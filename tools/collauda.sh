@@ -145,9 +145,19 @@ if [ "$STATICI" = no ]; then
         prova "fonti dei dati (fasi)" python3 mappa/strumenti/fasi/tutti.py
         prova "generatori delle fasi" python3 mappa/strumenti/fasi/prova_fasi.py
         prova "traguardi e ingressi" python3 mappa/strumenti/controlla_traguardi.py
+        prova "capitoli della storia" python3 mappa/strumenti/controlla_capitoli.py
         prova "botteghe" python3 mappa/strumenti/genera_botteghe.py --controlla
+        prova "strade e guida (dati)" python3 mappa/strumenti/genera_strade.py --controlla
+        prova "coperture della Mappa" python3 mappa/strumenti/genera_coperture.py --controlla
+        prova "guida e Mappa (prove)" python3 mappa/strumenti/prova_guida.py
+        if command -v node >/dev/null 2>&1; then
+            prova "strade (prove)" node mappa/strumenti/prova_strade.mjs
+        else
+            echo "salto   strade (prove)               vuole Node.js (mappa/strumenti/prova_strade.mjs)"
+        fi
         prova "biblioteca (dati)" python3 mappa/strumenti/genera_biblioteca.py --controlla
         prova "biblioteca (prove)" python3 mappa/strumenti/prova_biblioteca.py
+        prova "rete di casa" python3 mappa/strumenti/prova_rete.py
         prova "virtù ed epilogo" python3 mappa/strumenti/controlla_virtu.py
         if [ "$BANCO" = si ] && [ ! -d scummvm-it/engines/ultima/nuvie ]; then
             echo "salto   banco del cronista           vuole i sorgenti di scummvm-it/ (README, «Come si prepara», passo 2)"

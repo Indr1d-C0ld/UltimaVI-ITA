@@ -4,19 +4,33 @@
 #
 #   ./avvia.sh                  sito su http://127.0.0.1:8090/, browser, gioco
 #   ./avvia.sh -- ARGOMENTI     gli ARGOMENTI vanno a gioca.sh (e quindi a ScummVM)
+#   ./avvia.sh --rete           in piu' apre alla rete di casa, in sola lettura e con una chiave nuova a ogni avvio, la
+#                               pagina del leggio, per il telefono o il tablet accanto allo schermo: il terminale mostra
+#                               l'indirizzo, la chiave e un codice QR. HTTP in chiaro: solo sulla rete di casa vostra
+#   ./avvia.sh --rete=192.168.x.y [-- ARGOMENTI]     lo stesso, scegliendo l'indirizzo di questo computer
 #
 # Variabili: U6_PORTA (di serie 8090; la 8080 su alcune macchine e' gia' presa), U6_BROWSER=no per non aprire il
 # browser, U6_SITO come per gioca.sh e servi.sh.
 #
 # Se sulla porta risponde gia' il nostro sito (un servi.sh lanciato prima) lo si usa e lo si lascia com'e'.
 # Altrimenti il sito parte qui e resta acceso anche dopo che il gioco si chiude, per rileggere il diario: si spegne
-# con Ctrl+C in questo terminale, o chiudendolo. Il registro del sito e' in privato/servi.log del sito.
+# con Ctrl+C in questo terminale, o chiudendolo. Il registro del sito e' in privato/servi.log del sito: avvisi ed errori,
+# non le richieste riuscite; oltre 1 MB si ricomincia, e quello di prima resta in servi.log.1.
 # Ctrl+C mentre si gioca chiede a ScummVM di uscire (come la chiusura della finestra), come in gioca.sh.
 set -u
 QUI="$(cd "$(dirname "$0")" && pwd)"
 SITO="${U6_SITO:-$QUI/sito}"
 PORTA="${U6_PORTA:-8090}"
 URL="http://127.0.0.1:$PORTA/"
+RETE='' INDIRIZZO=''
+while :; do
+    case "${1:-}" in
+        --rete) RETE=si ;;
+        --rete=*) RETE=si; INDIRIZZO="${1#--rete=}" ;;
+        *) break ;;
+    esac
+    shift
+done
 [ "${1:-}" = "--" ] && shift
 
 # risponde il nostro sito? (il titolo di ogni pagina finisce con «· Britannia»). Con curl, o senza (curl non e' sempre
@@ -52,7 +66,9 @@ altra_cartella() {
     echo "$riga" | grep -A1 -x -- '-t' | tail -n 1
 }
 
-SERVER=''
+# alla fine si spegne cio' che si e' acceso qui: il sito (PHP, su 127.0.0.1) e il portiere della rete (mappa/rete.py)
+SERVER='' PORTIERE=''
+trap '[ -n "$PORTIERE" ] && kill "$PORTIERE" 2>/dev/null; [ -n "$SERVER" ] && kill "$SERVER" 2>/dev/null' EXIT
 if nostro; then
     echo "avvia.sh: il sito risponde gia' su $URL"
     if ALTRA="$(altra_cartella)"; then
@@ -67,8 +83,13 @@ else
     REGISTRO="$SITO/privato/servi.log"
     if ! (umask 027 && mkdir -p "$SITO/privato" && : >>"$REGISTRO") 2>/dev/null; then
         REGISTRO="$(mktemp "${TMPDIR:-/tmp}/u6-sito-XXXXXX.log")" || REGISTRO=/dev/null
+    elif [ "$(stat -c %s "$REGISTRO" 2>/dev/null || echo 0)" -gt 1000000 ]; then
+        mv -f "$REGISTRO" "$REGISTRO.1" && (umask 027 && : >>"$REGISTRO")
     fi
-    "$QUI/mappa/servi.sh" "$PORTA" >>"$REGISTRO" 2>&1 &
+    # setpriv: il sito si spegne anche se avvia.sh muore di colpo (kill -9); il gioco no, che perderebbe la partita
+    COLPO=(env)
+    setpriv --pdeathsig TERM true 2>/dev/null && COLPO=(setpriv --pdeathsig TERM)
+    "${COLPO[@]}" "$QUI/mappa/servi.sh" "$PORTA" > >(grep --line-buffered -vE ' (Accepted|Closing|\[[23][0-9]{2}\]: .*)$' >>"$REGISTRO") 2>&1 &
     SERVER=$!
     # al primo avvio servi.sh puo' dover scaricare i moduli di PHP: lo si aspetta finche' e' vivo (al piu' due minuti)
     for i in $(seq 1200); do
@@ -83,7 +104,17 @@ else
         SERVER=''
     else
         echo "avvia.sh: sito acceso su $URL"
-        trap '[ -n "$SERVER" ] && kill "$SERVER" 2>/dev/null' EXIT
+    fi
+fi
+
+# il leggio sulla rete di casa, solo se chiesto: indirizzo, chiave e codice QR escono in questo terminale, non nel registro
+if [ -n "$RETE" ]; then
+    if python3 "$QUI/mappa/rete.py" --controlla --sito "$PORTA" --indirizzo "$INDIRIZZO"; then
+        python3 "$QUI/mappa/rete.py" --sito "$PORTA" --indirizzo "$INDIRIZZO" --padre $$ &
+        PORTIERE=$!
+        sleep 1                                 # il codice QR prima delle righe del gioco
+    else
+        echo "avvia.sh: il leggio resta chiuso alla rete; si gioca lo stesso" >&2
     fi
 fi
 
@@ -108,7 +139,7 @@ GIOCA=''
 trap - INT TERM HUP
 
 if [ -n "$SERVER" ] && [ -z "$FERMA" ]; then
-    echo "avvia.sh: il gioco e' chiuso; il sito resta acceso su $URL. Ctrl+C per spegnerlo."
+    echo "avvia.sh: il gioco e' chiuso; il sito resta acceso su $URL${PORTIERE:+, e il leggio aperto alla rete di casa}. Ctrl+C per spegnere."
     trap 'echo; exit "$ESITO"' INT TERM HUP
     wait "$SERVER"
 fi

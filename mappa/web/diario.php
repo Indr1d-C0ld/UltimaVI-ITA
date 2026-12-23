@@ -10,6 +10,8 @@
 // Onda 2 (audit del 15/12/2026, assets/diario_extra.js): in cima la voce di taverna di oggi, i traguardi quasi fatti e
 // le missioni ferme (api.php?azione=diario_extra); la cronaca in capitoli (per sessione, per giorno di Britannia o senza);
 // nelle missioni i passi chiusi da un'altra strada, barrati col loro ricordo.
+// Onda 4: «La storia», i capitoli della trama che il cronista ha chiuso (mappa/storia.py, dati/capitoli.json), ciascuno con
+// un'epigrafe dal gioco e il racconto di com'e' andata; la cronaca si divide anche per capitoli della storia.
 require __DIR__ . '/inc/comune.php';
 testata('diario');
 ?>
@@ -38,6 +40,13 @@ testata('diario');
         <h2 id="t-ferme"><?= tessera_html(691) ?> Missioni ferme</h2>
         <div id="missioni-ferme"></div>
       </article>
+    </section>
+
+    <!-- onda 4: la storia, dall'ultimo capitolo chiuso; di quelli che mancano la pagina dice solo cio' che il livello di
+         spoiler concede (i titoli non partono nemmeno dal server). Nascosta senza una partita o senza dati/capitoli.json -->
+    <section id="la-storia" class="la-storia vellum" aria-labelledby="t-storia" hidden>
+      <h2 id="t-storia"><?= tessera_html(568) ?> La storia</h2>
+      <div id="capitoli-storia"></div>
     </section>
 
     <details id="pannello-partite" class="scheda pannello-partite">
@@ -72,6 +81,10 @@ testata('diario');
             <li class="caricamento"><span class="ankh-gira" aria-hidden="true"></span> Un momento…</li>
           </ol>
         </div>
+        <!-- onda 4: cio' che il viaggio ha fatto leggere e sentire sta nella Biblioteca -->
+        <p class="nota-grigia alla-biblioteca">Ciò che avete letto e sentito in viaggio sta nella Biblioteca:
+          <a href="biblioteca.php#testi">i testi e le collezioni</a>, <a href="biblioteca.php#taccuino">i mantra</a>,
+          <a href="biblioteca.php#canzoniere">le canzoni</a>, <a href="biblioteca.php#cronologia">la Cronologia di Britannia</a>.</p>
       </section>
 
       <div class="colonna-destra">

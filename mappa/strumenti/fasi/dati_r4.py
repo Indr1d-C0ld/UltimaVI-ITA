@@ -86,8 +86,8 @@ V = [
 ]
 po = {(c, m): e for (c, m), e in u6po.read(R + '/traduzione/dialoghi.po').items()}
 
-def blocco(npc, bit):
-    path = 'mod/converse/%s.u6s' % LIST[npc]
+def blocco(npc, bit, listati=LIST):
+    path = 'mod/converse/%s.u6s' % listati[npc]
     righe = open(R + '/' + path, encoding='latin-1').read().split('\n')
     setf = [i for i, l in enumerate(righe, 1) if re.match(r'\s*SETF d3:235 EVAL d3:%d EVAL\s*$' % bit, l)]
     assert len(setf) == 1, (npc, bit, setf)
@@ -107,14 +107,15 @@ def battuta(it):
     s = re.sub(r'\s*\n\s*\*\s*\n\s*|\*\s*\n\s*\n|\s*\n+\s*', ' ', s.replace('*\n\n', ' ')).replace('*', ' ')
     return ' '.join(s.split())
 
-def voci():
+def voci(piano=V, listati=LIST, nomi=NOMI, lotto='R4'):
+    """Le voci di un lotto coi listati e con dialoghi.po di oggi (dati_r5.py la chiama col suo piano)."""
     fuori = []
-    for v in V:
-        path, a, b, k, msgid, chiude = blocco(v['npc'], v['bit'])
-        ctxt = LIST[v['npc']]
+    for v in piano:
+        path, a, b, k, msgid, chiude = blocco(v['npc'], v['bit'], listati)
+        ctxt = listati[v['npc']]
         it = po[(ctxt, msgid)].msgstr
         assert it, (v['id'], 'non tradotta')
-        r = {'id': v['id'], 'npc': v['npc'], 'nome': NOMI[v['npc']], 'bit': v['bit'], 'lotto': 'R4', 'tipo': v['tipo'],
+        r = {'id': v['id'], 'npc': v['npc'], 'nome': nomi[v['npc']], 'bit': v['bit'], 'lotto': lotto, 'tipo': v['tipo'],
              'stato_di': 'giocatore', 'passo': v['passo']}
         if v.get('missione'):
             r['missione'] = v['missione']

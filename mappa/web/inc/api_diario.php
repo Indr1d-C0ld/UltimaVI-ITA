@@ -4,7 +4,8 @@
  * cio' che il Diario (diario.php, assets/diario_extra.js) mostra in cima e nei capitoli, dall'onda 2 dell'audit del
  * 15/12/2026 (RAPPORTO.md, «Profondità» 4, 5 e 6; il cronista lo prepara in mappa/diario_extra.py). Sola lettura della
  * cronaca, con le funzioni di api.php (rispondi, cronaca, colonne, gruppo, memorie, avanzamenti...). Il livello di
- * spoiler lo applica la pagina, come per i traguardi e le missioni: qui ci sono i campi che servono a deciderlo.
+ * spoiler lo applica la pagina, come per i traguardi e le missioni: qui ci sono i campi che servono a deciderlo. Salvo
+ * che per 'storia' (onda 4): di un capitolo ancora aperto il titolo e che cosa lo chiude partono solo con «Tutto».
  *
  * GET api.php?azione=diario_extra[&partita=N] (senza partita: quella giocata per ultima; una partita unita si legge
  * nella viva in cui e' confluita, che torna come 'partita'):
@@ -18,6 +19,13 @@
  *   ultimi    {missione: {gioco, reale}} dell'ultimo passo di ogni missione (righe 'quest' del diario, rif missione/passo)
  *   parole    {npc: [parole]} delle parole evidenziate viste e mai chieste (tabella parole_png del cronista)
  *   parlato   i numeri delle persone con cui avete parlato (conversazioni o parole registrate)
+ *   storia    i capitoli della storia (dati/capitoli.json, chiusi dal cronista: mappa/storia.py), null senza i dati, o finche' il
+ *             cronista non ha guardato i capitoli di questa partita (memoria 'valutati'):
+ *             {spoiler (il livello salvato, con cui la risposta e' fatta), chiusi: [{id, titolo, epigrafe: {testo, chi, npc?, libro?}, racconto, evento, gioco, reale, gia, traguardo?:
+ *             {id, titolo}}] nell'ordine in cui si sono chiusi (il numero di un capitolo e' il suo posto), continua (ne
+ *             restano), restano (quanti; null con «Nessuno»), aperti: [{titolo, da_fare}] (solo con «Tutto»)}. Di un
+ *             capitolo gia' chiuso prima che il diario lo raccontasse (gia) gioco e reale sono quelli dell'ultimo dei suoi
+ *             passi, se il diario l'ha visto compiere, se no null
  */
 declare(strict_types=1);
 
@@ -49,8 +57,117 @@ function diario_traguardi(): array
     return $t;
 }
 
+/** Il livello di spoiler salvato negli appunti (di serie 1), come bib_spoiler() di api_biblioteca.php. */
+function diario_spoiler(): int
+{
+    $v = leggi_appunti(fn(PDO $pdo): mixed => $pdo->query("SELECT valore FROM impostazioni WHERE chiave = 'spoiler'")->fetchColumn(), null);
+    return in_array($v, ['0', '1', '2'], true) ? (int)$v : SPOILER_DI_SERIE;
+}
+
+/** Gli id dei passi ("missione/passo") che una condizione di capitoli.json guarda; una missione vale tutti i suoi passi. */
+function diario_passi_di(mixed $c, array $missioni): array
+{
+    if (!is_array($c)) {
+        return [];
+    }
+    if (($c['tipo'] ?? null) === 'passo' && is_string($c['id'] ?? null)) {
+        return [$c['id']];
+    }
+    if (($c['tipo'] ?? null) === 'missione' && is_string($c['id'] ?? null)) {
+        return $missioni[$c['id']] ?? [];
+    }
+    $r = [];
+    foreach (is_array($c['di'] ?? null) ? (array_is_list($c['di']) ? $c['di'] : [$c['di']]) : [] as $x) {
+        $r = [...$r, ...diario_passi_di($x, $missioni)];
+    }
+    return $r;
+}
+
+/** I capitoli della storia della partita (vedi 'storia' nell'intestazione). */
+function diario_storia(PDO $cr, array $ids, int $livello): ?array
+{
+    $capitoli = [];
+    foreach (dati_json(__DIR__ . '/../dati/capitoli.json')['capitoli'] ?? [] as $c) {
+        if (is_array($c) && is_string($c['id'] ?? null) && is_string($c['titolo'] ?? null)) {
+            $capitoli[$c['id']] = $c;
+        }
+    }
+    if (!$capitoli) {
+        return null;
+    }
+    $gia = '(già compiuto prima del diario)';      // GIA del cronista
+    $in = segnaposti($ids);
+    $valide = senza_annullate($cr);
+    $presi = [];
+    if (colonne($cr, 'traguardi')) {
+        $st = $cr->prepare("SELECT traguardo FROM traguardi WHERE partita IN ($in)");
+        $st->execute($ids);
+        $presi = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
+    }
+    $titoli = diario_traguardi();
+    $missioni = null;
+    $chiusi = [];
+    $st = $cr->prepare("SELECT id, rif, testo, gioco, reale FROM eventi WHERE partita IN ($in) AND tipo = 'capitolo'$valide ORDER BY id");
+    $st->execute($ids);
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        [$id, $strade] = array_pad(explode('/', (string)$r['rif'], 2), 2, '');
+        if (!isset($capitoli[$id]) || isset($chiusi[$id])) {
+            continue;
+        }
+        $c = $capitoli[$id];
+        $prese = array_flip(explode(',', $strade));
+        $racconto = [];
+        foreach (is_array($c['racconto'] ?? null) ? $c['racconto'] : [] as $pezzo) {
+            if (is_string($pezzo)) {
+                $racconto[] = $pezzo;
+                continue;
+            }
+            foreach (is_array($pezzo) ? $pezzo : [] as $v) {
+                if (is_array($v) && is_string($v['testo'] ?? null) && is_string($v['id'] ?? null) && isset($prese[$v['id']])) {
+                    $racconto[] = $v['testo'];
+                    break;
+                }
+            }
+        }
+        $gioco = $r['gioco'];
+        $reale = $r['reale'];
+        $prima = str_contains((string)$r['testo'], $gia);
+        if ($prima) {
+            if ($missioni === null) {
+                $missioni = [];
+                foreach (dati_json(__DIR__ . '/../dati/catalogo.json')['quest'] ?? [] as $q) {
+                    foreach (is_array($q['passi'] ?? null) ? $q['passi'] : [] as $p) {
+                        $missioni[$q['id']][] = $q['id'] . '/' . $p['id'];
+                    }
+                }
+            }
+            $gioco = $reale = null;
+            if ($passi = diario_passi_di($c['chiude'] ?? null, $missioni)) {
+                $ult = $cr->prepare("SELECT testo, gioco, reale FROM eventi WHERE partita IN ($in) AND tipo = 'quest' AND rif IN ("
+                    . segnaposti($passi) . ")$valide ORDER BY id DESC LIMIT 1");
+                $ult->execute([...$ids, ...$passi]);
+                $u = $ult->fetch(PDO::FETCH_ASSOC);
+                if ($u && !str_contains((string)$u['testo'], $gia)) {
+                    [$gioco, $reale] = [$u['gioco'], $u['reale']];
+                }
+            }
+        }
+        $e = is_array($c['epigrafe'] ?? null) ? $c['epigrafe'] : [];
+        $voce = ['id' => $id, 'titolo' => $c['titolo'], 'epigrafe' => array_intersect_key($e, array_flip(['testo', 'chi', 'npc', 'libro'])),
+            'racconto' => implode(' ', $racconto), 'evento' => (int)$r['id'], 'gioco' => $gioco, 'reale' => $reale, 'gia' => $prima];
+        $t = $c['traguardo'] ?? null;
+        if (is_string($t) && isset($presi[$t], $titoli[$t])) {
+            $voce['traguardo'] = ['id' => $t, 'titolo' => $titoli[$t]['titolo']];
+        }
+        $chiusi[$id] = $voce;
+    }
+    $aperti = array_values(array_diff_key($capitoli, $chiusi));
+    return ['spoiler' => $livello, 'chiusi' => array_values($chiusi), 'continua' => (bool)$aperti, 'restano' => $livello > 0 ? count($aperti) : null,
+        'aperti' => $livello === 2 ? array_map(fn($c) => ['titolo' => $c['titolo'], 'da_fare' => (string)($c['da_fare'] ?? '')], $aperti) : []];
+}
+
 $risposta = ['partita' => 0, 'oggi' => null, 'voci' => [], 'quasi' => [], 'ultimi' => (object)[], 'parole' => (object)[],
-    'parlato' => []];
+    'parlato' => [], 'storia' => null];
 try {
     $cr = cronaca();
     if (!$cr || !colonne($cr, 'partite') || !colonne($cr, 'eventi')) {
@@ -69,7 +186,7 @@ try {
     $in = segnaposti($ids);
 
     // oggi: la data dell'ultimo stato (memoria 'prec'), se no quella dell'ultima riga
-    $m = memorie($cr, array_values(array_unique([0, ...$ids])), ['prec', 'voci', 'avanzamento']);
+    $m = memorie($cr, array_values(array_unique([0, ...$ids])), ['prec', 'voci', 'avanzamento', 'valutati']);
     $data = $m[$viva]['prec']['data'] ?? null;
     if (!is_string($data) || !preg_match('/^\d{1,2}-\d{1,2}-\d{1,4}$/', $data)) {
         $st = $cr->prepare("SELECT gioco FROM eventi WHERE partita IN ($in) AND gioco IS NOT NULL ORDER BY id DESC LIMIT 1");
@@ -167,6 +284,11 @@ try {
         }
     }
     $risposta['ultimi'] = (object)$ultimi;
+    // una partita i cui capitoli il cronista non ha ancora guardato (e' di prima della 0.11.0, e il cronista nuovo non e' ancora
+    // partito) non ha la storia «tutta da scrivere»: non si sa, e non si dice
+    if (!empty($m[$viva]['valutati']['capitoli'])) {
+        $risposta['storia'] = diario_storia($cr, $ids, diario_spoiler());
+    }
 } catch (PDOException $e) {
     guasto_cronaca($e);
 }

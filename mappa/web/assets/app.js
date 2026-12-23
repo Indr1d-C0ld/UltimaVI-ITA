@@ -36,8 +36,9 @@
   };
   var ACCESI_DI_SERIE = { luoghi: true, personaggi: true, botteghe: false, trama: true, leggibili: true, tesori: false,
     armi: false, magia: false, luoghi_ogg: true, cibo: false, uova: false, altro: false, note: true, disegni: true,
-    calore: false, via: true, esplorata: false, traguardi: true, notte: true };
+    calore: false, via: true, esplorata: false, traguardi: true, notte: true, porte: true };
   // calore, via, esplorata e traguardi sono gli strati dalla cronaca (F5.2, F5.4, onda 2); notte il velo della notte.
+  // Onda 4: porte, le porte d'ingresso, i nomi delle botteghe e delle stanze da vicino (assets/strade.js).
   // Onda 2: la via dell'ultima sessione e i traguardi appuntati sono accesi di serie, e cosi' il velo della notte
   var ZOOM_INSEGNE = 4;   // le botteghe (F6.6): fino allo zoom 3 un pallino, da qui l'insegna
   var CONTORNO = '#000000';   // 00, il contorno della via e degli sprite
@@ -282,9 +283,11 @@
       menoMovimento.addEventListener('change', function () { mappa.options.inertia = !menoMovimento.matches; });
     }
   }());
-  // i piani: notte 300, calore 350, oggetti 370, personaggi 380, mappa esplorata 385 (il velo, assets/esplorata.js), via 390,
+  // i piani: coperture 290 (la carta senza gli oggetti raccolti, onda 4), notte 300, calore 350, oggetti 370, personaggi 380, mappa esplorata 385 (il velo, assets/esplorata.js), via 390,
   // disegni 400 (overlayPane), segnaposto 600 (luoghi col loro nome, note, segni della via; l'Avatar e i compagni dal
   // vivo hanno uno scarto che li mette sopra le scritte dei luoghi), suggerimenti 650
+  mappa.createPane('coperture').style.zIndex = 290;
+  mappa.getPane('coperture').style.pointerEvents = 'none';
   mappa.createPane('notte').style.zIndex = 300;   // il velo della notte (onda 2): sopra le tessere, sotto tutto il resto
   mappa.getPane('notte').style.pointerEvents = 'none';
   mappa.createPane('calore').style.zIndex = 350;
@@ -338,7 +341,10 @@
     velo('livello', lv);
     disegnaNotte();
     disegnaTraguardi();
+    if (strade) strade.livello();
+    if (stratoPorte) ridisegna(stratoPorte, false);
     cieloScelto();
+    coprePresi();
     caricaOggetti(lv);
   }
   // gli oggetti di un livello (D17): una volta sola; arrivati, entrano nell'indice della ricerca e nel disegno
@@ -349,6 +355,8 @@
       oggettiInArrivo[lv] = U6.dati('oggetti_' + lv).then(function (o) {
         dati.oggetti[lv] = Array.isArray(o) ? o : [];
         delete blocchiOggetti[lv];
+        togliPresi(lv);
+        coprePresi();
         indiceOggetti(lv);
         rifaiRicerca();
         if (+lv === livello) { ridisegnaStrati(false, true, true); nascondiSotto(); }
@@ -358,6 +366,104 @@
     return oggettiInArrivo[lv];
   }
   function caricaTuttiGliOggetti() { for (var i = 0; i < 6; i++) caricaOggetti(i); }
+  // onda 4: cio' che la compagnia ha raccolto non sta piu' sulla carta (api.php?azione=oggetti_presi: le raccolte meno le
+  // pose, [obj, x, y, z, quanti, dentro, fotogramma]). A ogni oggetto della carta si segna quanti ne mancano (o.via). Un oggetto
+  // preso da terra che sulla carta non c'e' viene dal contenitore di quella casella: frugandolo, il gioco posa li' quel che
+  // contiene. Dove stanno insieme oggetti dello stesso tipo ma diversi (le pozioni: il colore e' il fotogramma) la carta porta il
+  // fotogramma (o.f): prima si toglie quello giusto, e uno qualunque solo se quello non c'e'
+  var presi = { lista: [], firma: '[]', letti: 0 };
+  function quantiDi(o) { return Math.max(0, (o.q || 1) - (o.via || 0)); }
+  function togliPresi(lv) {
+    var per = {};
+    (dati.oggetti[lv] || []).forEach(function (o) {
+      (function azzera(x) { delete x.via; (x.dentro || []).forEach(azzera); }(o));
+      (per[o.x + ',' + o.y] = per[o.x + ',' + o.y] || []).push(o);
+    });
+    function togli(lista, obj, n, fr) {
+      lista.forEach(function (o) {
+        var k = o.o === obj && (fr === null || o.f === undefined || o.f === fr) ? Math.min(n, quantiDi(o)) : 0;
+        if (k) { o.via = (o.via || 0) + k; n -= k; }
+      });
+      return n;
+    }
+    function neiContenitori(lista, obj, n, contenitore, fr) {
+      lista.forEach(function (o) {
+        if (!n || !o.dentro) return;
+        if (!contenitore || o.o === contenitore) n = togli(o.dentro, obj, n, fr);
+        n = neiContenitori(o.dentro, obj, n, contenitore, fr);
+      });
+      return n;
+    }
+    presi.lista.forEach(function (p) {
+      var qui = +p[3] === +lv && per[p[1] + ',' + p[2]];
+      if (!qui) return;
+      var n = p[4];
+      (p[6] === undefined ? [null] : [p[6], null]).forEach(function (fr) {
+        n = p[5] ? neiContenitori(qui, p[0], n, p[5], fr) : neiContenitori(qui, p[0], togli(qui, p[0], n, fr), 0, fr);
+      });
+    });
+  }
+  // Le tessere della carta hanno gli oggetti dipinti al loro posto d'inizio partita: dove uno e' stato raccolto tutto (un
+  // mucchio di cui resta qualcosa si vede ancora) si ridisegna la casella senza, da assets/u6/coperture.png. La casella senza
+  // l'oggetto l'ha composta strumenti/genera_coperture.py dai file del gioco; quel che non torna coi file non c'e', e resta com'e'.
+  // dati/coperture.json: per ogni livello [x, y, [posto in oggetti_N.json, ...], [toppa per ogni insieme di tolti, ...]]
+  var coperture = null, stratoCoperture = null, firmaCoperte = '';
+  function toppe(voci, oggetti) {
+    var fuori = [];
+    (voci || []).forEach(function (v) {
+      var m = v[2].reduce(function (n, i, k) { return oggetti[i] && quantiDi(oggetti[i]) === 0 ? n | (1 << k) : n; }, 0);
+      if (m) fuori.push({ x: v[0], y: v[1], t: v[3][m - 1] });
+    });
+    return fuori;
+  }
+  function coprePresi() {
+    if (!presi.lista.length && !coperture) return;   // chi non ha raccolto niente non scarica nemmeno il foglio
+    if (!coperture) {
+      coperture = { attesa: Promise.all([U6.dati('coperture'), caricaImmagine(U6.immagine('coperture'))]).then(function (r) {
+        if (!r[0] || !r[1]) { coperture = null; return; }
+        coperture = { livelli: r[0].livelli, colonne: r[0].foglio[0], img: r[1] };
+        coprePresi();
+      }, function () { coperture = null; }) };
+    }
+    if (!coperture.livelli) return;
+    var v = toppe(coperture.livelli[livello], dati.oggetti[livello] || []), firma = livello + JSON.stringify(v);
+    if (firma === firmaCoperte) return;
+    firmaCoperte = firma;
+    coperture.blocchi = {};
+    v.forEach(function (c) {
+      var k = (c.x >> 4) + ',' + (c.y >> 4);
+      (coperture.blocchi[k] = coperture.blocchi[k] || []).push(c);
+    });
+    if (stratoCoperture) mappa.removeLayer(stratoCoperture);
+    stratoCoperture = !v.length ? null : new StratoCanvas({ pane: 'coperture', tileSize: 256, minZoom: 0, maxZoom: 8, noWrap: true,
+      keepBuffer: 4, disegna: disegnaCoperture, className: 'strato-canvas' }).addTo(mappa);
+  }
+  function disegnaCoperture(canvas, coords) {
+    var d = densita(), cella = Math.pow(2, coords.z) / 4, n = 256 / cella, x0 = coords.x * n, y0 = coords.y * n;
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = cella * d < 16;   // da lontano si rimpicciolisce, come le tessere della carta
+    ctx.imageSmoothingQuality = 'high';
+    if (!coperture || !coperture.blocchi) return;
+    nelRiquadro(coperture.blocchi, Math.floor(x0), Math.floor(y0), Math.ceil(x0 + n) - 1, Math.ceil(y0 + n) - 1).forEach(function (c) {
+      var x = Math.round((c.x - x0) * cella * d), y = Math.round((c.y - y0) * cella * d);
+      ctx.drawImage(coperture.img, c.t % coperture.colonne * 16, Math.floor(c.t / coperture.colonne) * 16, 16, 16, x, y,
+        Math.round((c.x + 1 - x0) * cella * d) - x, Math.round((c.y + 1 - y0) * cella * d) - y);
+    });
+  }
+  function leggiPresi() {
+    if (Date.now() - presi.letti < 20000) return;
+    presi.letti = Date.now();
+    api('oggetti_presi').then(function (r) {
+      var firma = JSON.stringify((r && r.presi) || []);
+      if (!r || r.errore || firma === presi.firma) return;
+      presi.firma = firma; presi.lista = r.presi;
+      Object.keys(dati.oggetti).forEach(togliPresi);
+      coprePresi();
+      rifaiRicerca();
+      ridisegnaStrati(false, true, true);
+      nascondiSotto();
+    }, function () { /* resta la carta di prima */ });
+  }
 
   // --- contenuti -------------------------------------------------------------------------
   function testoLibro(t) {
@@ -382,8 +488,8 @@
   }
 
   function elencoOggetti(lista) {
-    return '<ul>' + lista.map(function (o) {
-      return '<li>' + esc(maiuscola(o.n)) + (o.q ? ' ×' + o.q : '') + (o.dentro ? elencoOggetti(o.dentro) : '') + '</li>';
+    return '<ul>' + lista.filter(quantiDi).map(function (o) {
+      return '<li>' + esc(maiuscola(o.n)) + (o.q ? ' ×' + quantiDi(o) : '') + (o.dentro ? elencoOggetti(o.dentro) : '') + '</li>';
     }).join('') + '</ul>';
   }
 
@@ -431,9 +537,9 @@
   }
 
   function popupOggetto(o) {
-    var h = '<h3>' + esc(maiuscola(o.n)) + (o.q ? ' ×' + o.q : '') + '</h3>';
+    var h = '<h3>' + esc(maiuscola(o.n)) + (o.q ? ' ×' + quantiDi(o) : '') + '</h3>';
     if (o.libro !== undefined && dati.libri[o.libro]) h += '<div class="testo-libro">' + testoLibro(dati.libri[o.libro]) + '</div>';
-    if (o.dentro) h += '<div>Contiene:</div>' + elencoOggetti(o.dentro);
+    if (o.dentro) h += o.dentro.some(quantiDi) ? '<div>Contiene:</div>' + elencoOggetti(o.dentro) : '<div>È vuoto: avete già preso tutto.</div>';
     return h + rigaPosizione(o.x, o.y, livello);
   }
 
@@ -461,11 +567,11 @@
       if (giorno) h += '<div><small>' + esc(U6.Agenda.spiega(q)) + '</small></div>';
     }
     if (p.porta) h += '<div>Porta con sé:</div>' + elencoOggetti(p.porta);
-    if (p.nome) h += '<p><a href="personaggi.php#png=' + p.id + '">Nell\'album dei personaggi</a></p>';
+    if (p.nome) h += '<p><a href="personaggi.php#png=' + p.id + '">Nell\'album dei personaggi</a></p>' + stradaVerso('png', p.id);
     return h + rigaPosizione(pos.x, pos.y, pos.z);
   }
 
-  function popupLuogo(l) { return '<h3>' + esc(l.nome) + '</h3>' + rigaPosizione(l.x, l.y, l.z); }
+  function popupLuogo(l) { return '<h3>' + esc(l.nome) + '</h3>' + stradaVerso('luogo', l.en) + rigaPosizione(l.x, l.y, l.z); }
 
   // --- l'ora: con «Dal vivo» i personaggi stanno all'ora del gioco finche' non si sposta il cursore (decisione 10) ----
   var oraScelta = null;   // null: segue il gioco (con «Dal vivo» e un'ora nello stato); se no l'ora scelta a mano
@@ -611,8 +717,7 @@
         bott.ctx = U6.Botteghe.contesto(r && !r.errore && Array.isArray(r.partite) ? r : null);
         if (prima.partita !== bott.ctx.partita || JSON.stringify(r && r.conosciuti) !== bott.conosciuti) { bott.firma = ''; vicini.firma = ''; }
         bott.conosciuti = JSON.stringify(r && r.conosciuti);
-        // onda 3 (campo.md 15): chi la partita ha visto morire non si disegna piu' (gli oggetti raccolti restano: il
-        // registro non dice quali sono)
+        // onda 3 (campo.md 15): chi la partita ha visto morire non si disegna piu' (gli oggetti raccolti: togliPresi)
         var morti = {}, firmaMorti = JSON.stringify((r && r.uccisi) || []);
         ((r && r.uccisi) || []).forEach(function (n) { morti[n] = true; });
         if (firmaMorti !== bott.firmaMorti) { bott.firmaMorti = firmaMorti; bott.uccisi = morti; ridisegna(stratoPng, false); }
@@ -674,7 +779,7 @@
       esc((vista !== 'anonima' && b.mestiere ? maiuscola(String(b.mestiere)) : ins.nome) + ' · ' + (qui ? qui.nome : b.citta)) + '</div>';
     if (vista === 'anonima') {
       return h + '<div>' + esc(testoBottega(b, a, q, l)) + '</div><div><small>Non l\'avete ancora incontrato: il listino si vede quando lo conoscete ' +
-        '(livello di spoiler «Nessuno»).</small></div>' + rigaPosizione(d.x, d.y, d.z);
+        '(livello di spoiler «Nessuno»).</small></div>' + stradaVerso('bottega', b.png) + rigaPosizione(d.x, d.y, d.z);
     }
     h += '<div>' + esc(testoBottega(b, a, q, l)) + '</div>';
     if (a) h += '<div><small>Al banco ' + esc(U6.Botteghe.testoOre(a.settimana)) + '.</small></div>';
@@ -688,12 +793,13 @@
       }).join('') + '</ul>';
     }
     if (altre > 0) h += '<div><small>' + (altre === 1 ? 'E un\'altra voce.' : 'E altre ' + altre + ' voci.') + '</small></div>';
-    h += '<p><a href="manuale.php#n' + b.png + '">Il listino nel Manuale</a> · <a href="personaggi.php#png=' + b.png + '">Nell\'album dei personaggi</a></p>';
+    h += '<p><a href="manuale.php#n' + b.png + '">Il listino nel Manuale</a> · <a href="personaggi.php#png=' + b.png + '">Nell\'album dei personaggi</a></p>' + stradaVerso('bottega', b.png);
     return h + rigaPosizione(d.x, d.y, d.z);
   }
   // le insegne del livello all'ora della carta; si rifanno solo se cambia qualcosa (ora, giorno, regola, livello, zoom
   // piccolo o grande, pixel di gioco, spoiler, velo, partita)
   function rifaiBotteghe() {
+    if (strade) strade.rifai();   // onda 4: i nomi delle botteghe accanto alle porte seguono la stessa ora
     if (!accesi.botteghe) {
       if (bott.firma) { stratoBotteghe.clearLayers(); bott.firma = ''; }
       return;
@@ -955,7 +1061,7 @@
     });
     return (blocchiOggetti[lv] = b);
   }
-  function oggettoAcceso(o) { return !!accesi[o.c] && !velato(o.x, o.y); }
+  function oggettoAcceso(o) { return !!accesi[o.c] && quantiDi(o) > 0 && !velato(o.x, o.y); }
   function figuraCarta(o) { var t = tesseraDi(o.o); return t != null && haTessera(t) ? figuraTessera(t) : null; }
   // gli angoli della cornice di una casella: quattro squadre lunghe 4 pixel della tessera, spesse 1, col contorno 00
   function angoli(ctx, x, y, w, h, u, colore) {
@@ -1016,6 +1122,10 @@
   }
   function mostraStrati() {
     var z = mappa.getZoom();
+    if (stratoPorte) {
+      if (accesi.porte && !mappa.hasLayer(stratoPorte)) mappa.addLayer(stratoPorte);
+      if (!accesi.porte && mappa.hasLayer(stratoPorte)) mappa.removeLayer(stratoPorte);
+    }
     mappa.getContainer().classList.toggle('etichette-nascoste', z < 3);
     [[stratoLuoghi, accesi.luoghi], [stratoPng, accesi.personaggi], [stratoOggetti, oggettiAccesi()],
       [stratoNote, accesi.note], [stratoBotteghe, accesi.botteghe]].forEach(function (s) {
@@ -1030,7 +1140,68 @@
     costruisciLuoghi();
     rifaiBotteghe();
     ridisegnaStrati(true, true);
+    if (stratoPorte) ridisegna(stratoPorte, false);
     nascondiSotto();
+  }
+
+  // --- «Come ci arrivo», le porte e le insegne (onda 4, assets/strade.js) -------------------------------------------
+  // Il modulo ha il rotolo, la ricerca delle mete, il disegno della strada e quello delle porte (nel piano degli oggetti,
+  // sotto le loro tessere); qui gli si da' cio' che sa la Mappa: la carta, lo stato dal vivo, chi si conosce, il velo, le
+  // botteghe all'ora della carta
+  var strade = null, stratoPorte = null;
+  function stradaVerso(tipo, chiave) { return strade ? strade.pulsante(tipo, chiave) : ''; }
+  function bottegaPerStrada(b) {
+    if (!bott.dati) return null;
+    var l = livelloSpoiler(), vista = U6.Botteghe.vista(b, l, bott.ctx.noto, bott.ctx.fatto);
+    if (vista === 'nascosta' || bott.uccisi[b.png]) return null;
+    var p = perNumero[b.png] || null, a = U6.Botteghe.adesso(b, p, quandoCarta(oraCorrente()), trovaPersonaggio), dove = a ? a.dove : U6.Botteghe.posto(b, p, null);
+    var viaggia = !!(p && U6.Agenda.conGiorno(p.agenda)), qui = viaggia && dove ? U6.Botteghe.luogoDi(dove, dati.luoghi, true) : null;
+    return { b: b, dove: dove, anonima: vista === 'anonima', viaggia: viaggia, luogo: qui ? qui.nome : b.citta, chiusa: !!(a && !a.aperta),
+      stato: a ? U6.Botteghe.testoStato(a, !!a.compagnia && !(bott.ctx.noto(a.compagnia.con) || l === 2)) : '',
+      insegna: U6.Botteghe.insegna(b, bott.dati).nome + (vista === 'anonima' ? '' : ' di ' + b.nome) };
+  }
+  // quanto della carta copre il rotolo «Come ci arrivo», in px: a destra o, sul telefono, in basso
+  function ingombro() {
+    var p = el('pannello-strada').getBoundingClientRect(), c = mappa.getContainer().getBoundingClientRect(), o = { destra: 0, sotto: 0 };
+    if (!p.width) return o;
+    if (p.width > c.width * 0.6) { if (p.top - c.top > c.height * 0.25) o.sotto = Math.max(0, c.bottom - p.top); }
+    else o.destra = Math.max(0, c.right - p.left);
+    return o;
+  }
+  // «Mostratemelo» della guida del pellegrino: il punto della voce, la strada per arrivarci e il ritorno alla guida
+  function popupGuida(g) {
+    if (g.punto.z !== livello) return;
+    L.popup({ autoPan: false }).setLatLng(ll(g.punto.x, g.punto.y)).setContent('<h3>' + esc(g.titolo) + '</h3><p>' + esc(U6.maiuscola(g.punto.nome)) + '.</p>' +
+      (strade ? '<p><a href="index.php?strada=' + encodeURIComponent('guida:' + g.id) + '">Come ci arrivo</a></p>' : '') +
+      '<p><a href="guida.php#' + esc(g.id) + '">Alla guida</a></p>').openOn(mappa);
+  }
+  var statoIniziale = null;
+  function avviaStrade() {
+    if (!modulo('Strade', 'avvia')) return;
+    strade = U6.Strade.avvia({
+      L: L, mappa: mappa, ll: ll, renderer: rendererVia, livelli: LIVELLI, luoghi: dati.luoghi, luoghiEn: luoghiEn, personaggi: dati.personaggi, perNumero: perNumero,
+      livello: function () { return livello; }, spoiler: livelloSpoiler, stato: function () { return stato || statoIniziale; }, attivo: function () { return attivo; },
+      velata: function (x, y, z) { return sottoIlVelo({ x: x, y: y, lv: z }); },
+      velo: function () { return veloAcceso() && typeof esplorata.velo.carica === 'function' ? esplorata.velo.carica() : Promise.resolve(true); },
+      noto: function (n) { return bott.ctx.noto(n); }, morto: function (n) { return !!bott.uccisi[n]; },
+      inCompagnia: function (n) { return n === 1 || ((stato && stato.compagnia) || []).some(function (m) { return m && m.n === n; }); },
+      dove: function (p) { return oraAttivita(p, oraCorrente()); },
+      caricaBotteghe: caricaBotteghe, botteghePronte: function () { return !!bott.dati; }, botteghe: function () { return bott.dati ? bott.dati.botteghe : []; },
+      bottega: bottegaPerStrada, popupBottega: popupBottega, figura: function (p) { return htmlFigura(figuraPng(p), TESSERA_AVATAR, 1); },
+      figuraBottega: function (b) { return U6.Botteghe.tesseraHtml(b, bott.dati, 1, spriteBotteghe()); },
+      acceso: function () { return !!accesi.porte; }, ridisegna: function () { if (stratoPorte) ridisegna(stratoPorte, false); },
+      apri: function () { if (el('pannello-strada').hidden) strumento('pannello-strada', true); },
+      vai: function (x, y, z, zoom) {
+        var zz = Math.max(mappa.getZoom(), zoom), cella = Math.pow(2, zz) / 4, i = ingombro();
+        x += i.destra / 2 / cella; y += i.sotto / 2 / cella;
+        if (z !== livello) impostaLivello(z, { x: x, y: y, z: zz });
+        else mappa.setView(ll(x, y), zz);
+      },
+      inquadra: function (lv, punti) { inquadraPunti(lv, punti, ingombro()); }, annuncia: annuncia
+    });
+    el('apri-strada').hidden = false;
+    stratoPorte = new StratoCanvas({ pane: 'oggetti', tileSize: 256, minZoom: U6.Strade.ZOOM_PORTE, maxZoom: 8, noWrap: true, zIndex: 0,
+      updateWhenZooming: false, keepBuffer: 2, disegna: strade.porte, className: 'strato-canvas' });
   }
 
   // --- sotto il puntatore: il nome, il bersaglio del gioco, la scheda al clic ---------------------------------------
@@ -1119,6 +1290,7 @@
     if (k === 'disegni') return '<span class="segno-legenda senza-cornice">' + htmlTessera([689], 1) + '</span>';
     if (k === 'luoghi') return '<span class="segno-legenda senza-cornice solo-pallino"><span class="pallino" data-colore="luoghi"></span></span>';
     if (k === 'botteghe') return '<span class="segno-legenda senza-cornice">' + htmlTessera([608], 1) + '</span>';
+    if (k === 'porte') return '<span class="segno-legenda senza-cornice"><span class="punta-porta"></span></span>';
     if (k === 'notte') return '<span class="segno-legenda senza-cornice segno-notte">' + htmlTessera([584], 1) + '</span>';
     var cornice = k !== 'personaggi';
     return '<span class="segno-legenda' + (cornice ? '' : ' senza-cornice') + '"' + (cornice ? ' style="--colore:' + (COLORI_CAT[k] || COLORI_CAT.altro) + '"' : '') +
@@ -1126,13 +1298,16 @@
   }
   function pannelloStrati() {
     var voci = [['luoghi', 'Luoghi'], ['personaggi', 'Personaggi'], ['botteghe', 'Botteghe']].concat(dati.categorie)
-      .concat([['note', 'Le mie note'], ['disegni', 'I miei disegni'], ['notte', 'Il velo della notte']]);
+      .concat([['porte', 'Porte e insegne'], ['note', 'Le mie note'], ['disegni', 'I miei disegni'], ['notte', 'Il velo della notte']]);
     el('strati').innerHTML = voci.map(function (v) {
       return '<label class="interruttore"><input type="checkbox" data-strato="' + v[0] + '"' + (accesi[v[0]] ? ' checked' : '') +
         (v[0] === 'botteghe' ? ' aria-describedby="nota-botteghe"' : '') + '>' + segnoLegenda(v[0]) + '<span class="nome-voce">' + esc(v[1]) + '</span></label>' +
         // F6.6: le botteghe, che cosa dice il segno (sotto la voce, a strato acceso)
         (v[0] === 'botteghe' ? '<p id="nota-botteghe" class="nota-grigia opzioni-strato"' + (accesi.botteghe ? '' : ' hidden') + '>All\'ora della carta, ' +
           'aperte con l\'insegna piena e chiuse sotto il retino (da lontano un pallino verde o grigio). Un clic: quando aprono, e il listino.</p>' : '') +
+        // onda 4: le porte e le insegne si vedono solo da vicino
+        (v[0] === 'porte' ? '<p id="nota-porte" class="nota-grigia opzioni-strato"' + (accesi.porte ? '' : ' hidden') + '>Da vicino: le porte d\'ingresso con la punta d\'oro ' +
+          'dal lato della strada, il nome delle botteghe con l\'orario, le stanze che il gioco nomina.</p>' : '') +
         // onda 2: il velo della notte, a che ora e' e che luce fa (anche a velo spento)
         (v[0] === 'notte' ? '<p id="nota-notte" class="nota-grigia opzioni-strato"></p>' : '');
     }).join('');
@@ -1141,7 +1316,7 @@
       if (!k) return;
       accesi[k] = e.target.checked;
       scrivi('accesi', accesi);
-      if (k === 'botteghe') el('nota-botteghe').hidden = !e.target.checked;
+      if (k === 'botteghe' || k === 'porte') el('nota-' + k).hidden = !e.target.checked;
       if (k === 'notte') { notte.testo = null; disegnaNotte(); }
       nascondiSotto();
       mostraStrati();
@@ -1210,7 +1385,7 @@
   function trova(q) {
     var ordine = { luogo: 0, personaggio: 1, oggetto: 2, scritta: 2, creatura: 3 }, ora = oraCorrente();
     function punti(v) { var i = v.k.indexOf(q); return i === 0 ? 0 : i > 0 ? 1 : 2; }
-    return indice.filter(function (v) { return (v.k.indexOf(q) >= 0 || v.kt.indexOf(q) >= 0) && !sottoIlVelo(v, ora); })
+    return indice.filter(function (v) { return (v.k.indexOf(q) >= 0 || v.kt.indexOf(q) >= 0) && (!v.ogg || quantiDi(v.ogg) > 0) && !sottoIlVelo(v, ora); })
       .sort(function (a, b) { return punti(a) - punti(b) || ordine[a.tipo] - ordine[b.tipo]; })
       .slice(0, 40);
   }
@@ -1566,6 +1741,7 @@
     aggiornaVivo();
     aggiornaModuli();
     disegnaVicini();
+    if (strade) strade.vivo();   // onda 4: la compagnia si e' mossa, la strada si rifa'
     // le botteghe: chi si e' incontrato e i passi della partita si rileggono al piu' una volta al minuto
     if (accesi.botteghe && bott.dati && Date.now() - bott.letta > 60000) caricaBotteghe().then(rifaiBotteghe);
   }
@@ -2010,7 +2186,8 @@
 
   // --- i comandi della colonna: i rotoli accanto («Mostra», «Ora», e quelli dei moduli), «Disegna», la didascalia ---
   var STRUMENTI = { 'pannello-mostra': 'apri-mostra', 'pannello-ora': 'apri-ora', 'pannello-lune': 'apri-lune',
-    'pannello-sfera': 'apri-sfera', 'pannello-provviste': 'apri-provviste', 'pannello-vicini': 'apri-vicini' };
+    'pannello-sfera': 'apri-sfera', 'pannello-provviste': 'apri-provviste', 'pannello-vicini': 'apri-vicini',
+    'pannello-strada': 'apri-strada' };
   function strumento(id, apri) {
     var p = el(id), b = el(STRUMENTI[id]);
     if (apri === undefined) apri = p.hidden;
@@ -2022,6 +2199,7 @@
     if (apri) {
       if (id === 'pannello-ora') { testoOra(); cieloScelto(); }
       if (id === 'pannello-vicini') { disegnaVicini(true); leggiConosciuti().then(function () { disegnaVicini(); }); }
+      else if (id === 'pannello-strada') strade.pannello();
       else if (id !== 'pannello-mostra' && id !== 'pannello-ora') { firmeModuli[id] = null; aggiornaModuli(); }
       var primo = p.querySelector('input:not([disabled]), select, button:not(.chiudi-strumento), a[href]');
       (primo || p.querySelector('.chiudi-strumento')).focus();
@@ -2559,11 +2737,17 @@
       lv = punti[punti.length - 1][2];
       qui = punti.filter(function (p) { return p[2] === lv; });
     }
+    inquadraPunti(lv, qui);
+  }
+  // le caselle date (del livello lv) nella vista, o nella parte che un rotolo non copre: per la via e per «Come ci arrivo»
+  function inquadraPunti(lv, qui, coperto) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, dim = mappa.getSize(), margine = 80;
     qui.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
-    var scala = Math.min(Math.max(dim.x - margine, 1) / (x1 - x0 + 1), Math.max(dim.y - margine, 1) / (y1 - y0 + 1));
+    coperto = coperto || { destra: 0, sotto: 0 };
+    var scala = Math.min(Math.max(dim.x - margine - coperto.destra, 1) / (x1 - x0 + 1), Math.max(dim.y - margine - coperto.sotto, 1) / (y1 - y0 + 1));
     var z = Math.max(lv === 0 ? 1 : 3, Math.min(6, Math.floor(Math.log(4 * scala) / Math.LN2)));
-    var vista = { x: Math.floor((x0 + x1) / 2), y: Math.floor((y0 + y1) / 2), z: z };
+    var cella = Math.pow(2, z) / 4;
+    var vista = { x: Math.floor((x0 + x1) / 2 + coperto.destra / 2 / cella), y: Math.floor((y0 + y1) / 2 + coperto.sotto / 2 / cella), z: z };
     if (lv !== livello) impostaLivello(lv, vista);
     else mappa.setView(ll(vista.x, vista.y), z);
   }
@@ -2675,7 +2859,7 @@
         if (veloAcceso() && (!e || e.carta !== false)) dopoVelo();
       });
       // cio' che il velo copre su un livello qualunque e' cambiato: la ricerca aperta si rifa'
-      esplorata.velo.on('dati', function () { rifaiRicerca(); });
+      esplorata.velo.on('dati', function () { rifaiRicerca(); if (strade) strade.velo(); });
     }
     el('voce-esplorata').hidden = false;
     el('strato-esplorata').addEventListener('change', function () {
@@ -3013,7 +3197,8 @@
       adattaColonna();
       mappa.invalidateSize(); marginiPopup(); costruisciLuoghi(); disegnaNote(); cursoreAnkh(); misuraCassetto(); misuraRotolo();
       disegnaCompagnia(); ridisegnaStrati(true, true, true); aggiornaVivo(true);
-      bott.firma = ''; rifaiBotteghe();
+      bott.firma = ''; if (strade) strade.preferenze(); rifaiBotteghe();
+      if (stratoPorte) ridisegna(stratoPorte, true);
     });
   });
   // F6.6: lo spoiler cambia che cosa si vede delle botteghe
@@ -3043,6 +3228,7 @@
     .then(function (r) {
       dati.luoghi = r[0]; dati.personaggi = r[1]; dati.libri = r[2]; dati.categorie = r[3];
       var primo = r[6] && r[6].stato;   // il primo stato: solo per la vista iniziale (lo mostra accendiVivo)
+      statoIniziale = primo || null;    // onda 4: la strada chiesta dall'indirizzo parte da qui, prima che accendiVivo lo mostri
       var s = r[4];
       SPRITE.tessera = s.tessera || {};
       SPRITE.foglio = s.foglio || {};
@@ -3065,6 +3251,7 @@
       // dai Personaggi, per una voce d'agenda legata a un giorno: il giorno della settimana di quella voce (1-7)
       if ((q = /^[1-7]$/.exec(cerca.get('giorno') || ''))) giornoScelto = +q[0];
       var luogoDaAprire = cerca.get('luogo');   // dal Diario: il luogo di una riga
+      avviaStrade();
       pannelloStrati();
       pannelloCronaca(leggiAnnali());   // prima di impostaLivello, che chiede il calore
       avviaEsplorata();                 // dopo la partita degli Annali, prima del livello
@@ -3072,7 +3259,8 @@
       testoOra();
       oraDisegnata = firmaOra();
       costruisciIndice();
-      var h = leggiHash(), l = luoghiEn[luogoDaAprire], pp = pngDaAprire !== null ? perNumero[pngDaAprire] : null;
+      var g = el('voce-guida') ? JSON.parse(el('voce-guida').textContent) : null;   // onda 4: «Mostratemelo» della guida
+      var h = leggiHash() || (g ? { lv: g.punto.z, z: g.punto.zoom, x: g.punto.x, y: g.punto.y } : null), l = luoghiEn[luogoDaAprire], pp = pngDaAprire !== null ? perNumero[pngDaAprire] : null;
       // ?png=N senza la posizione nell'indirizzo: la carta va dov'e' il personaggio a quest'ora (con «Dal vivo», appena
       // si sa l'ora del gioco: apriPngChiesto)
       var pos = !h && !l && pp ? oraAttivita(pp, oraCorrente()) : null;
@@ -3082,7 +3270,10 @@
       impostaLivello(h ? h.lv : l ? l.z : pos ? pos.z : qui ? qui.z : 0, h ? { x: h.x, y: h.y, z: h.z } : l ? { x: l.x, y: l.y, z: 5 } :
         pos ? { x: pos.x, y: pos.y, z: 6 } : qui ? { x: qui.x, y: qui.y, z: 5 } : { x: 307, y: 352, z: 4 });
       if (l && l.z === livello) setTimeout(function () { L.popup().setLatLng(ll(l.x, l.y)).setContent(popupLuogo(l)).openOn(mappa); }, 400);
+      if (g) setTimeout(function () { popupGuida(g); }, 400);
       zoomPrima = mappa.getZoom();
+      // onda 4: ?strada=<meta> (dal Diario e dalla guida) apre «Come ci arrivo» con la strada gia' chiesta
+      if (strade && /^[a-z]{3,8}:[^<>]{1,80}$/.test(cerca.get('strada') || '')) leggiConosciuti().then(function () { strade.verso(cerca.get('strada')); });
       caricaVia();
       caricaTraguardi();
       leggiConosciuti().then(function () { disegnaVicini(); });
@@ -3091,7 +3282,8 @@
       accendiVivo();
       if (pp && !attesaPng) apriPngChiesto();
       caricaRotolo().then(function () { primoViaggio(!primo && rotolo.partita === 0); });
-      setInterval(function () { if (!document.hidden) caricaRotolo(); }, 15000);
+      leggiPresi();
+      setInterval(function () { if (!document.hidden) { caricaRotolo(); leggiPresi(); } }, 15000);
       cursoreAnkh();
       misuraCassetto();
       misuraRotolo();

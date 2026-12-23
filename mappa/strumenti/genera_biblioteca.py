@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """La Biblioteca dell'Avatar (onda 2, sessione BIBLIOTECA; audit del 15/12/2026, RAPPORTO.md «Profondità» 9 e
-contenuti.md proposte 5, 10, 13): scrive mappa/web/dati/biblioteca.json, i dati fissi della pagina biblioteca.php.
+contenuti.md proposte 5, 10, 13): scrive mappa/web/dati/biblioteca.json, i dati fissi della pagina biblioteca.php, e
+(onda 4, analisi del 22/12/2026, contenuti.md proposte 8 e 9) mappa/web/dati/cronologia.json, quelli della Cronologia di
+Britannia, che la pagina non scarica: li compone l'API secondo lo spoiler.
 
     python3 mappa/strumenti/genera_biblioteca.py            scrive il file (e controlla le voci, vedi sotto)
     python3 mappa/strumenti/genera_biblioteca.py --controlla controlla soltanto: esce con 1 se qualcosa non torna
@@ -16,6 +18,15 @@ Che cosa c'e' nel file:
              un testo letto (libro)
   canzoni    le canzoni e le rime dei personaggi: dove comincia (inizio) e dove finisce (fine) nella conversazione
   strumenti  i numeri degli strumenti del gioco con la tessera (i nomi li da' nomi_oggetti.json)
+  collezioni le raccolte di testi (le lapidi di Beth, la Galleria, le Cripte, le vie, i libri del Lycaeum): id, titolo,
+             sotto (una riga), uno e tanti (come si chiama un pezzo), tessera, testi (i numeri, nell'ordine delle
+             caselle), traguardo (l'id in catalogo.json, che chiede gli stessi testi: lo controlla questo script)
+
+Che cosa c'e' in cronologia.json: ere, nell'ordine della storia; ognuna con id, titolo, testi (i libri che la
+raccontano), voci (chi la ricorda: npc, luogo, inizio e fine della battuta, come le canzoni; nome solo se non e' quello
+dell'album: le statue) e nota (gioco, anno, testo:
+il legame con gli altri Ultima, separato dalle parole del gioco); una nota anche sulle voci e, in note_testi, sui libri
+che ne hanno bisogno. Le fonti delle note sono scritte qui sotto, accanto a ERE.
 
 Come si riconosce una riga (lo fa inc/api_biblioteca.php, sulle conversazioni della partita): il testo della riga (non
 dell'Avatar) reso «piano» (minuscolo, senza accenti) e poi con ogni carattere che non e' lettera o cifra diventato uno
@@ -166,6 +177,129 @@ STRUMENTI = [{'obj': 153, 'tessera': 692}, {'obj': 156, 'tessera': 695}, {'obj':
              {'obj': 158, 'tessera': 697}, {'obj': 296, 'tessera': 1023}]
 
 
+# --- le collezioni (onda 4) -----------------------------------------------------------------------------------------
+# le caselle sono nell'ordine in cui le cose stanno nel mondo; 'dove': il luogo di tutti i testi, che controlla() verifica
+COLLEZIONI = [
+    {'id': 'beth', 'titolo': 'Le cinque nozze di Beth', 'sotto': 'Cinque lapidi in fila e una a parte, in un cimitero di Britain.',
+     'uno': 'lapide', 'tanti': 'lapidi', 'tessera': 892, 'testi': [89, 90, 91, 92, 93, 94], 'traguardo': 'nozze_di_beth',
+     'dove': 'Britain'},
+    {'id': 'galleria', 'titolo': 'La Galleria', 'sotto': 'I dipinti appesi in Britannia, dal regio museo al castello di Lord British.',
+     'uno': 'dipinto', 'tanti': 'dipinti', 'tessera': 678, 'testi': list(range(95, 105)), 'traguardo': 'galleria_di_britannia'},
+    {'id': 'cripte', 'titolo': 'Le Cripte di Moonglow', 'sotto': 'Nove cripte sotto Moonglow, ognuna col suo nome.',
+     'uno': 'cripta', 'tanti': 'cripte', 'tessera': 1240, 'testi': list(range(13, 22)), 'traguardo': 'cripte_di_moonglow',
+     'dove': 'Cripte di Moonglow'},
+    # 41 e 42 (Cordaio e Filatore, a Paws) sono insegne di bottega, non strade: restano fuori
+    {'id': 'vie', 'titolo': 'Le vie di Britannia', 'sotto': 'I nomi delle strade, sulle insegne in rune: cinque a Britain, le altre due più lontano.',
+     'uno': 'via', 'tanti': 'vie', 'tessera': 1240, 'testi': [36, 37, 38, 39, 40, 43, 44], 'traguardo': 'vie_di_britannia'},
+    {'id': 'lycaeum', 'titolo': 'Gli scaffali del Lycaeum', 'sotto': 'I libri della grande biblioteca, sui suoi quattro piani.',
+     'uno': 'libro', 'tanti': 'libri', 'tessera': 690, 'testi': list(range(58, 77)), 'traguardo': 'bibliotecario_del_lycaeum',
+     'dove': 'Biblioteca del Lycaeum'},
+]
+
+# --- la Cronologia di Britannia (onda 4) ------------------------------------------------------------------------------
+# Le ere nell'ordine della storia. Le voci si riconoscono come le canzoni: 'inizio' e 'fine' stanno nelle battute del
+# personaggio. Le note dicono che cosa lega quelle parole agli altri giochi: brevi, mai mescolate al testo del gioco, e
+# coperte dallo spoiler (api_biblioteca.php). Dove l'originale si prende una licenza (Zeke, che combatte' una guerra
+# finita da piu' di cent'anni) la nota lo dice, senza correggerlo.
+# Fonti delle note, lette il 23/12/2026 (niente a memoria):
+#   Ultima I-VI: en.wikipedia.org, le voci dei sei giochi (anni, sottotitoli, trama; Sosaria che diventa Britannia: la
+#     voce di Ultima IV; Ultima II sulla Terra e poi ricondotto a Sosaria: la voce di Ultima II)
+#   Mondain, Minax, Exodus, i Signori delle Ombre, Blackthorn, Zeke, la cronologia: wiki.ultimacodex.com, le voci omonime
+#     e Timeline_of_the_Ultima_universe (Ultima V 137-139, Ultima VI 161-163)
+#   Knights of Legend, Tangled Tales, Windwalker: en.wikipedia.org; Caverns of Freitag e Dr. Cat: wiki.ultimacodex.com
+#     (Easter_egg, Gertan, Dr._Cat_(David_Shapiro))
+ERE = [
+    {'id': 'prima', 'titolo': 'La Prima Era delle Tenebre', 'testi': [62],
+     'nota': {'gioco': 'Ultima I', 'anno': 1981, 'testo': 'Mondain non si poteva uccidere, finché durava la sua Gemma '
+              'dell\'Immortalità: bisognava tornare indietro nel tempo e distruggerla prima che fosse compiuta.'},
+     'voci': [
+         {'id': 'statua_mondain', 'npc': 189, 'nome': 'La statua di Mondain', 'luogo': 'nelle catacombe',
+          'inizio': 'ricordate come fosse ieri la vostra vittoria su mondain', 'fine': 'per frantumare la sua gemma del potere',
+          'nota': {'gioco': 'Ultima I', 'anno': 1981, 'testo': 'Le quattro pietre sono le gemme che muovevano la macchina del tempo.'}},
+         {'id': 'zeke_battaglia', 'npc': 150, 'luogo': 'vicino a Yew',
+          'inizio': 'fu una brutta faccenda ma mondain andava fermato', 'fine': 'fu una brutta faccenda ma mondain andava fermato',
+          'nota': {'gioco': 'Ultima VI', 'anno': 1990, 'testo': 'Nella cronologia della saga Mondain cadde ben più di un '
+                   'secolo prima: Zeke ne parla come di cosa sua, e il gioco non spiega altro.'}},
+         {'id': 'zeke_eta', 'npc': 150, 'luogo': 'vicino a Yew',
+          'inizio': 'si vede che non siete di queste parti', 'fine': 'finche l avatar e vivo'},
+         {'id': 'gideon_sgherri', 'npc': 83, 'luogo': 'a Skara Brae',
+          'inizio': 'quando gli sgherri di mondain uccisero sua moglie', 'fine': 'quando gli sgherri di mondain uccisero sua moglie'},
+         {'id': 'yorl_tempesta', 'npc': 86, 'luogo': 'a Skara Brae',
+          'inizio': 'io dico che fu opera di mondain', 'fine': 'fu allora che persi mio padre'},
+         {'id': 'yorl_scagnozzo', 'npc': 86, 'luogo': 'a Skara Brae',
+          'inizio': 'un tempo era uno degli scagnozzi di mondain', 'fine': 'gli girerei al largo'},
+         {'id': 'ephemerides_sosaria', 'npc': 35, 'luogo': 'a Moonglow',
+          'inizio': 'le maree di britannia dipendono dall azione delle due lune', 'fine': 'sul nostro mondo sosaria',
+          'nota': {'gioco': 'Ultima IV', 'anno': 1985, 'testo': 'Sosaria era il nome del mondo nei primi giochi: diventò '
+                   'Britannia dopo la caduta della Triade del Male.'}},
+     ]},
+    {'id': 'seconda', 'titolo': 'La Seconda Era delle Tenebre', 'testi': [63],
+     'nota': {'gioco': 'Ultima II', 'anno': 1982, 'testo': 'Quella caccia a Minax si svolgeva sulla Terra, attraverso porte '
+              'aperte nel tempo: solo i giochi successivi la raccontarono come una storia di Sosaria.'},
+     'voci': [
+         {'id': 'statua_minax', 'npc': 190, 'nome': 'La statua di Minax', 'luogo': 'nelle catacombe',
+          'inizio': 'ricordate molto bene la vostra vittoria su minax', 'fine': 'distruggeste le sue opere malvagie'},
+     ]},
+    {'id': 'terza', 'titolo': 'La Terza Era delle Tenebre', 'testi': [64],
+     'nota': {'gioco': 'Ultima III: Exodus', 'anno': 1983, 'testo': 'Exodus, figlio di Mondain e Minax, era in parte creatura e '
+              'in parte macchina: lo si fermava con quattro carte, inserite nell\'ordine giusto.'},
+     'voci': [
+         {'id': 'statua_exodus', 'npc': 191, 'nome': 'La statua di Exodus', 'luogo': 'nelle catacombe',
+          'inizio': 'ricordate ancora vividamente la vostra vittoria su exodus', 'fine': 'inducendola a distruggere se stessa'},
+     ]},
+    {'id': 'ricerca', 'titolo': 'La Ricerca dell\'Avatar', 'testi': [65],
+     'nota': {'gioco': 'Ultima IV: Quest of the Avatar', 'anno': 1985, 'testo': 'Non c\'era un nemico da abbattere: si diventava '
+              'Avatar praticando le otto virtù, e il Codex attendeva in fondo al Grande Abisso Stigio.'},
+     'voci': [
+         {'id': 'terri_madre', 'npc': 30, 'luogo': 'a Britain',
+          'inizio': 'mia madre mi raccontava storie su di voi quando ero bambina', 'fine': 'subito dopo che recuperaste il codex'},
+         {'id': 'lord_british_sguardo', 'npc': 5, 'luogo': 'nel suo castello',
+          'inizio': 'ho visto quello sguardo una volta sola', 'fine': 'ovunque vi porti la vostra missione'},
+     ]},
+    {'id': 'guerrieri', 'titolo': 'Guerrieri del Destino', 'testi': [66],
+     'nota': {'gioco': 'Ultima V: Warriors of Destiny', 'anno': 1988, 'testo': 'I tre Signori delle Ombre erano nati dai '
+              'frammenti della Gemma di Mondain. Blackthorn, sconfitto, scelse l\'esilio al processo.'},
+     'voci': [
+         {'id': 'finn_travestito', 'npc': 163, 'luogo': 'a Britain',
+          'inizio': 'anche lui e travestito sapete', 'fine': 'in realta e blackthorn'},
+         {'id': 'finn_giullare', 'npc': 163, 'luogo': 'a Britain',
+          'inizio': 'ho deciso che l esilio era una pena troppo dura per lui', 'fine': 'prendere in giro il mio naso',
+          'nota': {'gioco': 'Ultima V', 'anno': 1988, 'testo': 'L\'esilio di Blackthorn c\'era stato davvero: lo portò via una '
+                   'porta lunare rossa. Il resto lo racconta Finn.'}},
+     ]},
+    {'id': 'falso_profeta', 'titolo': 'Il Falso Profeta', 'testi': [112],
+     'nota': {'gioco': 'Ultima VI: The False Prophet', 'anno': 1990, 'testo': 'Questa storia la state scrivendo voi. Nella saga '
+              'comincia poco più di vent\'anni dopo il ritorno di Lord British.'},
+     'voci': [
+         {'id': 'taynith_abisso', 'npc': 136, 'luogo': 'con gli zingari',
+          'inizio': 'abisso montagne e gorgo', 'fine': 'non riesco a capire che cosa significhi'},
+     ]},
+    {'id': 'altri_mondi', 'titolo': 'Voci da altri mondi', 'testi': [61, 68, 60, 67],
+     'note_testi': {
+         '61': {'gioco': 'Knights of Legend', 'anno': 1989, 'testo': 'Un altro gioco di Origin, la casa di Ultima: liberare '
+                'Seggallion era la grande impresa.'},
+         '68': {'gioco': 'Caverns of Freitag', 'anno': 1982, 'testo': 'Il gioco di David Shapiro, che poi lavorò a Ultima VI e '
+                'ci si ritrovò dentro: il suo alter ego è Dr. Cat, il taverniere di Paws.'},
+         '60': {'gioco': 'Tangled Tales', 'anno': 1989, 'testo': 'Un altro gioco di Origin, sulle disavventure di un '
+                'apprendista mago.'},
+         '67': {'gioco': 'Windwalker', 'anno': 1989, 'testo': 'Un altro gioco di Origin, il seguito di Moebius.'},
+     },
+     'voci': [
+         {'id': 'seggallion_terra', 'npc': 162, 'luogo': 'a Serpent\'s Hold',
+          'inizio': 'una terra a voi sconosciuta ne sono certo', 'fine': 'sconosciuta quanto la vostra lo e per me'},
+         {'id': 'seggallion_pildar', 'npc': 162, 'luogo': 'a Serpent\'s Hold',
+          'inizio': 'non e molto diverso dal vostro mondain', 'fine': 'non e molto diverso dal vostro mondain',
+          'nota': {'gioco': 'Knights of Legend', 'anno': 1989, 'testo': 'Parla di Pildar, il signore oscuro che nel suo gioco lo '
+                   'teneva prigioniero.'}},
+         {'id': 'gertan_freitag', 'npc': 124, 'luogo': 'a Cove',
+          'inizio': 'allora avete sentito della volta che uccisi il grande drago freitag', 'fine': 'e passato tanto tempo',
+          'nota': {'gioco': 'Caverns of Freitag', 'anno': 1982, 'testo': 'La bestia che si affrontava in quel gioco. Il nome '
+                   'veniva da un drago di pezza dell\'autore.'}},
+     ]},
+]
+MAX_NOTA = 220    # caratteri al piu' di una nota
+
+
 def piano(s):
     s = unicodedata.normalize('NFD', s.lower())
     return ''.join(c for c in s if not unicodedata.combining(c))
@@ -242,18 +376,29 @@ def zona(x, y, z, luoghi, ingressi):
     return GARGOYLE if z == 5 else None
 
 
-def testi(libri):
-    luoghi, ingressi = luoghi_e_ingressi()
+def posti_dei_testi():
+    """{numero del testo: [(nome dell'oggetto, x, y, z, numero dell'oggetto)]} dal mondo del gioco."""
     posti = {}
 
     def visita(o, x, y, z):
         if 'libro' in o:
-            posti.setdefault(int(o['libro']), []).append((o['n'], x, y, z))
+            posti.setdefault(int(o['libro']), []).append((o['n'], x, y, z, o['o']))
         for d in o.get('dentro') or []:
             visita(d, x, y, z)
     for z in range(6):
         for o in leggi('oggetti_%d.json' % z):
             visita(o, o['x'], o['y'], z)
+    return posti
+
+
+def oggetti_dei_testi():
+    """{numero del testo: i numeri degli oggetti che lo portano} (la k1 del cubo 'letture')."""
+    return {k: sorted({x[4] for x in p}) for k, p in posti_dei_testi().items()}
+
+
+def testi(libri):
+    luoghi, ingressi = luoghi_e_ingressi()
+    posti = posti_dei_testi()
     r = {}
     for k, t in libri.items():
         n = int(k)
@@ -286,6 +431,8 @@ def battute():
     po = u6po.read(DIALOGHI)
     per_copione = {}
     for (ctx, en), e in po.items():
+        if ctx.endswith('|tabella'):      # le frasi scelte a caso (DPRINT), per esempio le tessere di Taynith
+            ctx = ctx.split('|')[0]
         if '|' in ctx:
             continue
         s = re.sub(r'\$[A-Z0-9]', ' ', (e.msgstr or en)).replace('@', '')
@@ -332,7 +479,10 @@ def controlla(dati):
         for campo in ('inizio', 'fine'):
             if campo in c and not trova({'cerca': c[campo]}, righe):
                 problemi.append('canzone %s: %s %r non e\' nel copione del personaggio %d' % (c['id'], campo, c[campo], c['npc']))
+    controlla_collezioni(dati, problemi)
+    controlla_cronologia(per_npc, libri, problemi)
     ids = [v['id'] for k in ('mantra', 'sillabe', 'parole', 'burle') for v in dati['taccuino'][k]] + [c['id'] for c in dati['canzoni']]
+    ids += [v['id'] for e in ERE for v in e['voci']]
     doppi = sorted({i for i in ids if ids.count(i) > 1})
     if doppi:
         problemi.append('voci con lo stesso id: %s' % ', '.join(doppi))
@@ -343,6 +493,60 @@ def controlla(dati):
         if str(t['tessera']) not in icone:
             problemi.append('tipo %s: la tessera %d non e\' nel foglio ridotto' % (t['id'], t['tessera']))
     return problemi
+
+
+def controlla_collezioni(dati, problemi):
+    """Ogni collezione ha testi del tipo e del luogo che dice, e il suo traguardo in catalogo.json chiede proprio quelli."""
+    icone = leggi('../assets/u6/icone.json').get('tessere', {})
+    tessere = leggi('sprite.json')['tessera']      # la tessera di ogni oggetto, come sulla Mappa
+    traguardi = {t['id']: t for t in leggi('catalogo.json')['traguardi']}
+    oggetti = oggetti_dei_testi()
+    for c in dati['collezioni']:
+        chi = 'collezione %s' % c['id']
+        voci = [dati['testi'].get(str(k)) for k in c['testi']]
+        if None in voci or len(set(c['testi'])) != len(c['testi']):
+            problemi.append('%s: un testo che non c\'e\', o due volte lo stesso' % chi)
+            continue
+        if len({v['tipo'] for v in voci}) != 1:
+            problemi.append('%s: testi di tipi diversi' % chi)
+        if c.get('dove') and [v for v in voci if v.get('luogo') != c['dove']]:
+            problemi.append('%s: un testo non sta in «%s»' % (chi, c['dove']))
+        if c.get('dove') == 'Biblioteca del Lycaeum':
+            tutti = sorted(int(k) for k, v in dati['testi'].items() if v.get('luogo') == c['dove'] and v['tipo'] == 'libro')
+            if tutti != sorted(c['testi']):
+                problemi.append('%s: i libri del Lycaeum sono %s' % (chi, tutti))
+        basi = {tessere.get(str(o)) for k in c['testi'] for o in oggetti[k]}
+        if c['tessera'] not in basi:
+            problemi.append('%s: la tessera %d non e\' quella dei suoi oggetti (%s)' % (chi, c['tessera'], sorted(basi)))
+        if str(c['tessera']) not in icone:
+            problemi.append('%s: la tessera %d non e\' nel foglio ridotto' % (chi, c['tessera']))
+        cond = traguardi.get(c['traguardo'], {}).get('condizione')
+        attesa = {'tipo': 'conteggio', 'metrica': 'letture', 'k1': sorted({o for k in c['testi'] for o in oggetti[k]}),
+                  'k2': c['testi'], 'distinte': True, 'min': len(c['testi'])}
+        if cond != attesa:
+            problemi.append('%s: il traguardo «%s» di catalogo.json deve chiedere %s' % (chi, c['traguardo'], json.dumps(attesa)))
+
+
+def controlla_cronologia(per_npc, libri, problemi):
+    for e in ERE:
+        for k in e['testi']:
+            if str(k) not in libri:
+                problemi.append('era %s: il testo %s non c\'e\' in libri.json' % (e['id'], k))
+        for v in e['voci']:
+            for campo in ('inizio', 'fine'):
+                if not trova({'cerca': v[campo]}, per_npc.get(v['npc'], [])):
+                    problemi.append('voce %s: %s %r non e\' nel copione del personaggio %d' % (v['id'], campo, v[campo], v['npc']))
+        note = [e.get('nota')] + [v.get('nota') for v in e['voci']] + list(e.get('note_testi', {}).values())
+        for n in filter(None, note):
+            if set(n) != {'gioco', 'anno', 'testo'} or not 1981 <= n['anno'] <= 1990 or len(n['testo']) > MAX_NOTA:
+                problemi.append('era %s: nota senza gioco, anno o testo, o piu\' lunga di %d: %s' % (e['id'], MAX_NOTA, n))
+        if set(e.get('note_testi', {})) - {str(k) for k in e['testi']}:
+            problemi.append('era %s: una nota su un testo che non e\' suo' % e['id'])
+
+
+def cronologia():
+    return {'_nota': 'Generato da mappa/strumenti/genera_biblioteca.py (che spiega i campi e dice le fonti delle note): non '
+                     'modificare a mano. Lo legge solo inc/api_biblioteca.php, che applica lo spoiler.', 'ere': ERE}
 
 
 def componi():
@@ -362,6 +566,7 @@ def componi():
         'canzoni': CANZONI,
         'pietre': PIETRE,
         'strumenti': strumenti,
+        'collezioni': COLLEZIONI,
     }
 
 
@@ -374,15 +579,16 @@ def main():
     if problemi:
         sys.exit(1)
     if solo_controllo:
-        print('biblioteca: %d testi, %d voci del taccuino, %d canzoni: tutto torna' % (len(dati['testi']),
-              sum(len(v) for v in dati['taccuino'].values() if isinstance(v, list)), len(dati['canzoni'])))
+        print('biblioteca: %d testi, %d voci del taccuino, %d canzoni, %d collezioni, %d ere con %d voci: tutto torna' % (
+              len(dati['testi']), sum(len(v) for v in dati['taccuino'].values() if isinstance(v, list)), len(dati['canzoni']),
+              len(dati['collezioni']), len(ERE), sum(len(e['voci']) for e in ERE)))
         return
-    out = os.path.join(DATI, 'biblioteca.json')
-    testo = json.dumps(dati, ensure_ascii=False, indent=1) + '\n'
-    with open(out + '.tmp', 'w', encoding='utf-8') as f:
-        f.write(testo)
-    os.replace(out + '.tmp', out)
-    print('scritto %s: %d testi, %d canzoni' % (os.path.relpath(out), len(dati['testi']), len(dati['canzoni'])))
+    for nome, d in (('biblioteca.json', dati), ('cronologia.json', cronologia())):
+        out = os.path.join(DATI, nome)
+        with open(out + '.tmp', 'w', encoding='utf-8') as f:
+            f.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+        os.replace(out + '.tmp', out)
+        print('scritto %s' % os.path.relpath(out))
 
 
 if __name__ == '__main__':

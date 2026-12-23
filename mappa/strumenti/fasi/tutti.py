@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""I cinque generatori delle fasi, uno dopo l'altro (dati_f61.py, dati_f62.py, dati_f64.py, dati_f65.py, dati_r4.py):
-le fonti e le battute che i dati del sito (mappa/web/dati/) prendono dai listati dei dialoghi e da dialoghi.po.
+"""I sei generatori delle fasi, uno dopo l'altro (dati_f61.py, dati_f62.py, dati_f64.py, dati_f65.py, dati_r4.py,
+dati_r5.py): le fonti e le battute che i dati del sito (mappa/web/dati/) prendono dai listati dei dialoghi e da
+dialoghi.po.
 
   tutti.py               controlla: esce con 1 se una citazione non e' piu' quella di oggi (lo lancia collauda.sh)
   tutti.py --scrivi      aggiorna catalogo.json, indizi.json e reazioni.json
@@ -15,7 +16,7 @@ import subprocess
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-GENERATORI = ('dati_f61.py', 'dati_f62.py', 'dati_f64.py', 'dati_f65.py', 'dati_r4.py')
+GENERATORI = ('dati_f61.py', 'dati_f62.py', 'dati_f64.py', 'dati_f65.py', 'dati_r4.py', 'dati_r5.py')
 
 
 def main():

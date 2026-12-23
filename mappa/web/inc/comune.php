@@ -13,6 +13,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/sicurezza.php';
 u6_controlla_host();
 u6_intestazioni(U6_CSP_PAGINE);
+u6_controlla_rete();                  // dalla rete di casa si apre solo il leggio (mappa/rete.py)
 
 /*
  * Le sezioni in tre gruppi, come le famiglie dei pulsanti del gioco (PROGETTO_F5.md 5.4).
@@ -29,6 +30,10 @@ const SEZIONI = [
         'stato' => 'la cronaca del viaggio e le missioni'],
     'quaderno' => ['file' => 'quaderno.php', 'nome' => 'Quaderno', 'tessera' => 689, 'famiglia' => 'salmone', 'gruppo' => 'viaggio',
         'stato' => 'i vostri appunti e i disegni'],
+    // onda 4: il leggio, una pagina sola per il telefono o il tablet accanto allo schermo (leggio.php; dalla rete di casa
+    // con ./avvia.sh --rete, mappa/rete.py). La tessera e' il leggio del gioco
+    'leggio' => ['file' => 'leggio.php', 'nome' => 'Leggio', 'tessera' => 1192, 'famiglia' => 'salmone', 'gruppo' => 'viaggio',
+        'pronta' => false, 'stato' => 'sul telefono, accanto al gioco'],
     'personaggi' => ['file' => 'personaggi.php', 'nome' => 'Personaggi', 'tessera' => 385, 'famiglia' => 'magenta',
         'gruppo' => 'compagnia', 'stato' => 'chi avete incontrato in Britannia'],
     'traguardi' => ['file' => 'traguardi.php', 'nome' => 'Traguardi', 'tessera' => 592, 'famiglia' => 'magenta', 'gruppo' => 'compagnia',
@@ -39,6 +44,9 @@ const SEZIONI = [
     // Runa della Spiritualita', la virtu' che li somma tutti (virtu.php)
     'virtu' => ['file' => 'virtu.php', 'nome' => 'Virtù', 'tessera' => 878, 'famiglia' => 'magenta', 'gruppo' => 'compagnia',
         'pronta' => false, 'stato' => 'il cammino delle virtù e l\'epilogo'],
+    // onda 4: la guida del pellegrino, il primo giorno a Britannia e «Quando vi perdete» (guida.php); la tessera e' il sestante
+    'guida' => ['file' => 'guida.php', 'nome' => 'Guida', 'tessera' => 614, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
+        'pronta' => false, 'stato' => 'il primo giorno, e quando vi perdete'],
     'manuale' => ['file' => 'manuale.php', 'nome' => 'Manuale', 'tessera' => 570, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
         'stato' => 'il Compendio e i comandi del gioco'],
     'incantesimi' => ['file' => 'incantesimi.php', 'nome' => 'Incantesimi', 'tessera' => 568, 'famiglia' => 'blu', 'gruppo' => 'biblioteca',
@@ -81,6 +89,7 @@ const IMMAGINI = [
     // il foglio degli sprite della Mappa (F5.4: PNG, Avatar, veicoli, bersaglio, oggetti non in icone.png), con
     // dati/sprite.json; lo genera mappa/strumenti (contratto F5.4)
     'sprite' => 'assets/u6/sprite.png',
+    'coperture' => 'assets/u6/coperture.png',   // la carta senza gli oggetti raccolti (genera_coperture.py, onda 4)
 ];
 // il livello di spoiler di serie (D19): 0 Nessuno, 1 Prudente, 2 Tutto
 const SPOILER_DI_SERIE = 1;

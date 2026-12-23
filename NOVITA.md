@@ -29,6 +29,64 @@ La 1.0 è la prima versione da consigliare a chiunque. Esce quando sono vere tut
 Dopo la 1.0: una 1.1 quando una partita sarà stata giocata dall'inizio alla fine; una 2.0 con il passaggio a una
 ScummVM più recente (la 2026.x, che sa usare anche SDL3).
 
+## 0.11.0 — onda 4 (dicembre 2026)
+
+La versione della profondità: la storia si racconta, il mondo vi risponde anche nella seconda metà del viaggio, e
+trovare la strada non è più un'impresa a sé.
+
+**Nel gioco**
+
+- **La carta vi dice dove siete.** W mostra i nomi delle città e una freccina d'oro su di voi; un altro W apre la
+  pianta del luogo, con le porte e le insegne delle botteghe. I segreti restano segreti.
+- **«L'ultima volta…»** Quando riprendete una partita, la pergamena vi ricorda dove eravate, che cosa avevate fatto e
+  che cosa vi aspetta.
+- **Il diario ricorda che cosa vi hanno detto.** Il tasto J ha i capitoli della storia, l'ultima conversazione e, per
+  ogni personaggio, le parole già chieste e quelle da chiedere. Mentre parlate con qualcuno, Tab mostra le sue, e un clic su una
+  parola la chiede.
+- **Libri e diario su un foglio largo**, a due colonne (tre sullo schermo largo), invece che a pezzetti nella
+  pergamena.
+- **I compagni parlano dei loro santuari.** Dopo che avete meditato al santuario della loro virtù, anche Mariah,
+  Geoffrey, Jaana, Julia e Katrina hanno qualcosa da dirvi, come già Iolo, Dupre e Shamino. In più, quattro reazioni
+  nuove di Nystul, Shamino, Dupre e Iolo davanti alle meraviglie della seconda metà del viaggio.
+- **Salvare è più comodo.** Il gioco propone un nome, come «Britain, 4 lug 8:42»; F11 salva subito e F12 ricarica.
+- **I comandi si presentano**: passate il mouse su un'icona e ne leggete il nome e il tasto.
+- **Chi sta male si vede**: «V» accanto a chi è avvelenato, «!» accanto a chi ha meno di dieci punti vita, oltre al
+  colore.
+- **Si gioca anche col gamepad**: la croce cammina, i pulsanti danno i comandi più usati.
+- Tutte le aggiunte si spengono dalle Comodità, e la modalità purista le toglie. Il gamepad resta: è solo un altro
+  modo di dare i comandi.
+- **Corretto**: tornando dallo schermo intero la finestra diventava piccola; «Pixel non quadrati» nelle Opzioni video
+  non faceva nulla; uno spazio battuto prima di una parola confondeva chi vi rispondeva; scrivendo in fretta, con più
+  pagine ancora da voltare, si perdevano le prime lettere; punti e virgolette finivano da soli a capo.
+
+**Nel compagno di viaggio**
+
+- **La storia in nove capitoli.** Il Diario racconta la trama principale dal ritorno al Codex: ogni capitolo si apre
+  con una frase del gioco e dice la strada che avete preso voi. Quelli che mancano restano coperti, secondo il livello
+  di spoiler. Li trovate anche nel diario del gioco, e il bardo li canta.
+- **«Come ci arrivo».** La Mappa vi disegna la strada fino a un luogo, una bottega o una persona che conoscete, e ve la
+  racconta tappa per tappa: porte, scale, ponti, e quando serve una barca. Le porte chiuse e i passaggi segreti restano
+  segreti finché non li avete trovati.
+- **La guida del pellegrino.** Una pagina nuova per il primo giorno a Britannia, senza svelare niente: i comandi, la
+  vostra stanza, l'uscita dal castello, le botteghe, il riposo. E «Quando vi perdete»: una domanda, poi un indizio, poi
+  la strada; vi fermate al gradino che vi basta.
+- **Porte e insegne.** Ingrandendo la Mappa si vedono le porte d'ingresso, i nomi delle botteghe con l'orario e quelli
+  delle stanze. Quello che avete già preso sparisce, anche da dentro casse e borse, e al suo posto si vede
+  il pavimento: vale per ciò che raccogliete da questa versione in poi.
+- **Il telefono accanto al gioco.** Il Leggio è una pagina da tenere aperta sul telefono o sul tablet mentre giocate:
+  la carta intorno a voi, l'ora e le lune, i punti vita, che cosa fare, chi è vicino, le parole da chiedere a chi vi
+  parla. Si apre con `./avvia.sh --rete` e il codice che compare nel terminale; dal telefono si legge soltanto, e i
+  vostri appunti non escono. Il collegamento è in chiaro: usatelo sulla rete di casa vostra. Senza `--rete` il sito
+  risponde solo dal vostro computer, come sempre.
+- **Che ne è stato di Britannia: quattordici schede nuove.** Chi era con voi davanti al Codex, le due lenti, Mariah, la
+  giustizia di Yew, le gilde, i ciclopi di Stonegate e altre storie. Il finale dei due re cambia secondo come ci siete
+  arrivati.
+- **La Cronologia di Britannia**, un libro nuovo nella Biblioteca: le ere del mondo raccontate dai libri che avete
+  letto e da chi se le ricorda ancora, con le note sugli altri Ultima a parte. E **cinque collezioni da completare**.
+- **Il cerchio dei gargoyle dice perché**: ogni virtù cita il Libro dei Cerchi, e accanto a ciò che avete fatto c'è la
+  battuta di chi quel principio lo vive.
+- Undici traguardi nuovi: ora sono 436.
+
 ## 0.10.0 — onda 3 (dicembre 2026)
 
 La prima versione con un numero dopo la 0.9. Corregge ciò in cui inciampa chi gioca davvero (la prova sul campo

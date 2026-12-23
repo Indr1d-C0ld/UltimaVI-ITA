@@ -100,7 +100,7 @@ foreach (['oro' => 'oro', 'rosso' => 'rosso', 'verde' => 'verde', 'blu' => 'blu'
 // i moduli delle proposte della F5.4 (U6.Lune, U6.Sfera, U6.Sestante, U6.Esplorata, U6.Provviste): file a se', di
 // altri; la Mappa li usa se ci sono (app.js controlla typeof U6.Lune === 'object'...). Vanno prima di app.js
 $moduli = array_values(array_filter(['assets/lune.js', 'assets/sfera.js', 'assets/sestante.js', 'assets/esplorata.js',
-    'assets/provviste.js'], fn($f) => is_file(__DIR__ . '/' . $f)));
+    'assets/provviste.js', 'assets/strade.js'], fn($f) => is_file(__DIR__ . '/' . $f)));
 // la scheda della compagnia (F5.6B): il modulo e il foglio della pagina Personaggi, se ci sono
 $conCompagno = is_file(__DIR__ . '/assets/personaggi.js') && is_file(__DIR__ . '/assets/css/pagine/personaggi.css');
 testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno ? [con_versione('assets/css/pagine/personaggi.css')] : []));
@@ -156,6 +156,7 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
         <?= comando_mappa('apri-mostra', 'Mostra', [595, 694], 'Mostra: che cosa c\'è sulla carta, e gli strati della cronaca', ' aria-expanded="false" aria-controls="pannello-mostra"') ?>
         <?= comando_mappa('apri-ora', 'Ora', [698, 861], 'Ora: a che ora guardare i personaggi', ' aria-expanded="false" aria-controls="pannello-ora"') ?>
         <?= comando_mappa('apri-vicini', 'Vicini', [402], 'Vicini: chi sta vicino alla compagnia adesso, secondo le agende', ' aria-expanded="false" aria-controls="pannello-vicini"', 'salmone') ?>
+        <?= comando_mappa('apri-strada', 'Strada', [538], 'Strada: come ci arrivate, dalla compagnia a un luogo, una bottega o una persona', ' aria-expanded="false" aria-controls="pannello-strada" hidden') ?>
         <?= comando_mappa('nuova-nota', 'Nota', [689], 'Nota: posate una nota sulla carta', ' aria-pressed="false"') ?>
         <?= comando_mappa('apri-lune', 'Lune', [605], 'Lune: le fasi e dove portano i portali lunari', ' aria-expanded="false" aria-controls="pannello-lune" hidden') ?>
         <?= comando_mappa('disegna', 'Disegna', [678], 'Disegna: tracciate sulla carta (la tavolozza si apre qui sotto)', ' aria-pressed="false" aria-controls="tavolozza-disegno"') ?>
@@ -273,6 +274,30 @@ testata('mappa', $dopo, array_merge(['assets/leaflet/leaflet.css'], $conCompagno
   </div>
 </section>
 
+<!-- onda 4, «Come ci arrivo» (assets/strade.js): la strada dalla compagnia a una meta, disegnata sulla carta e raccontata
+     tappa per tappa; il conto lo fa un Web Worker (data-calcolo), che parte alla prima strada chiesta -->
+<section id="pannello-strada" class="rotolo pannello-strumento" aria-labelledby="titolo-strada" data-calcolo="<?= con_versione('assets/strade_calcolo.js') ?>" hidden>
+  <div class="dentro-strumento">
+    <h2 id="titolo-strada">Come ci arrivo</h2>
+    <button type="button" class="chiudi-strumento come-link" data-chiudi="pannello-strada">chiudi</button>
+    <p id="strada-da" class="nota-grigia"></p>
+    <div id="strada-scelta">
+      <label class="campo-strato" for="strada-cerca">Dove volete andare?</label>
+      <input id="strada-cerca" type="search" autocomplete="off" spellcheck="false" placeholder="un luogo, una bottega, una persona" aria-controls="strada-scelte">
+      <div id="strada-scelte" class="scelte-strada"></div>
+    </div>
+    <div id="strada-esito" class="contenuto-modulo" tabindex="-1"></div>
+  </div>
+</section>
+
+<?php
+// onda 4: «Mostratemelo» della guida del pellegrino (guida.php): index.php?guida=<id> apre la carta sul punto della voce
+foreach (is_string($_GET['guida'] ?? null) ? (json_decode((string)@file_get_contents(__DIR__ . '/dati/guida.json'), true)['voci'] ?? []) : [] as $v) {
+    if ($v['id'] === $_GET['guida']) {
+        echo '<script type="application/json" id="voce-guida">', json_encode(['id' => $v['id'], 'titolo' => $v['titolo'], 'punto' => $v['punto']], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE), "</script>\n";
+    }
+}
+?>
 <!-- i rotoli dei moduli della F5.4: li riempiono U6.Lune.pannello, U6.Sfera.griglia e U6.Provviste.pannello -->
 <section id="pannello-lune" class="rotolo pannello-strumento" aria-labelledby="titolo-lune" hidden>
   <div class="dentro-strumento">

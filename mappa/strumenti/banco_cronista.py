@@ -20,7 +20,8 @@ F6.7 (il canto al bivacco), F6.9 (la discesa riconosciuta dal solo arrivo), F6.1
 passi esclusi, contatori col cronista riavviato, luogo di partenza, vivo.json strano, sospensione del PC, coda
 arretrata, registro spento a meta', evento avvelenato, gioco aperto, portali, schermate, ritratti, salvataggi), diario (voci di
 taverna, quasi fatti, strade diverse, uccisioni prima di cominciare), onda3 (i rami nella cronaca, il finale, il «voi» e
---rivoce, le Fogne, i compagni, i pacifici, le condizioni sulle conversazioni).
+--rivoce, le Fogne, i compagni, i pacifici, le condizioni sulle conversazioni), onda4 (i capitoli della storia, «L'ultima
+volta...» e il taccuino delle parole di storia.py, le reazioni e le collezioni nuove).
 
 uso: banco_cronista.py [GRUPPO_O_PROVA ...] [--elenco] [-v] [--tieni] [--radice DIR] [--cronista FILE] [--web DIR]
   senza nomi fa tutto; un nome e' un gruppo («F6.2») o una prova («reazione_una_volta»)
@@ -30,13 +31,16 @@ uso: banco_cronista.py [GRUPPO_O_PROVA ...] [--elenco] [-v] [--tieni] [--radice 
 Esce con 0 solo se tutte le prove scelte tornano.
 """
 import argparse
+import contextlib
 import fcntl
 import importlib.util
 import json
+import math
 import os
 import re
 import shutil
 import signal
+import socket
 import sqlite3
 import struct
 import subprocess
@@ -44,6 +48,7 @@ import sys
 import tempfile
 import time
 import traceback
+import urllib.request
 import zlib
 
 sys.dont_write_bytecode = True       # caricare il cronista non deve lasciare __pycache__ accanto a lui
@@ -1606,16 +1611,17 @@ def dati_allineati_ai_listati(e):
     e.uguale(difetti, [], 'le righe citate dalle reazioni esistono')
     bit = {(r['npc'], r['bit']) for r in tutte}
     tr = {t['id']: t for t in carica('catalogo.json')['traguardi']}
-    # onda 3: anche il lotto R4 ha i suoi traguardi (la profezia, le virtu' dei compagni, gli altri)
+    # onda 3: anche il lotto R4 ha i suoi traguardi (la profezia, le virtu' dei compagni, gli altri); onda 4: anche R5,
+    # e le tre del lotto R3 rimaste fuori (R25, R26, R33: «E invece parlano»)
     di_reazioni = ('sulla_bocca_di_tutti', 'skara_brae_ricorda', 'le_malelingue', 'un_gargoyle_a_corte',
-                   'la_profezia_di_tutti', 'tre_compagni_tre_virtu', 'da_un_mondo_all_altro')
+                   'la_profezia_di_tutti', 'tre_compagni_tre_virtu', 'da_un_mondo_all_altro',
+                   'ognuno_al_suo_santuario', 'quattro_meraviglie', 'e_invece_parlano')
     for tid in di_reazioni:
         fuori = [b for b in flag_della_condizione(tr[tid]['condizione']) if b not in bit]
         e.uguale(fuori, [], '%s chiede solo bit di reazioni' % tid)
     usati = {b for tid in di_reazioni for b in flag_della_condizione(tr[tid]['condizione'])}
     resto = sorted(r['id'] for r in tutte if (r['npc'], r['bit']) not in usati)
-    e.uguale(resto, ['R25', 'R26', 'R33'], 'le reazioni fuori da ogni traguardo sono le tre del lotto R3 che non sono '
-             'ne\' karma ne\' il gargoyle')
+    e.uguale(resto, [], 'nessuna reazione resta fuori da ogni traguardo')
     passi_legati = sorted({r['passo'] for r in tutte if r['passo']})
     e.vero(len(passi_legati) >= 10, 'le reazioni legate a un passo del catalogo: %d passi' % len(passi_legati))
 
@@ -1640,6 +1646,41 @@ def reazioni_della_seconda_meta(e):
              'Valkadesh: R34 e R46')
     e.uguale(sorted(x[1] for x in righe(c, 'reazione')), sorted([reazione('R34')['diario'], reazione('R46')['diario']]),
              'con le righe del file')
+    sito.chiudi()
+
+
+@prova('onda4')
+def reazioni_dei_santuari(e):
+    """Il lotto R5 (onda 4, analisi del 22/12/2026): i cinque compagni che mancavano al santuario della loro virtu' (R49-
+    R53) e le quattro meraviglie (R54-R57), contro i listati come gli altri lotti. «Ognuno al suo santuario» vuole tutti
+    e otto i compagni, anche i tre del lotto R4, e scatta all'ottavo; «Quattro meraviglie» le quattro."""
+    voci = controlla_reazioni(e, ('R5',), 9)
+    e.uguale([r['id'] for r in voci], ['R%d' % n for n in range(49, 58)], 'gli id vanno da R49 a R57')
+    e.vero(all(r['tipo'] == 'impresa' and not r.get('solo_se') and 'si_rispegne' not in r for r in voci),
+           'tutte imprese, niente «solo_se», niente karma')
+    tr = {t['id']: t for t in carica('catalogo.json')['traguardi']}
+    otto = flag_della_condizione(tr['ognuno_al_suo_santuario']['condizione'])
+    e.uguale(sorted(otto), sorted((reazione(i)['npc'], reazione(i)['bit']) for i in
+             ('R41', 'R42', 'R43', 'R49', 'R50', 'R51', 'R52', 'R53')), 'i tre del lotto R4 e i cinque nuovi')
+    e.uguale(len({reazione(i)['passo'] for i in ('R41', 'R42', 'R43', 'R49', 'R50', 'R51', 'R52', 'R53')}), 8,
+             'un santuario ciascuno')
+    sito = Sito('reazioni_r5')
+    c = sito.cronista()
+    f = {n: 1 for n, _ in otto}
+    f[6] = 1
+    sito.dai(c, ora='10:00', flag=dict(f))
+    e.uguale(righe(c, 'reazione'), [], 'tutti conosciuti, niente reazioni')
+    for i, (n, b) in enumerate(otto):
+        f[n] |= 1 << b
+        sito.dai(c, ora='10:%02d' % (5 + 5 * i), flag=dict(f))
+        e.uguale('ognuno_al_suo_santuario' in traguardi(c), i == 7, '«Ognuno al suo santuario»: %d su 8' % (i + 1))
+    e.uguale(len(righe(c, 'reazione')), 8, 'otto righe di diario')
+    e.uguale(sorted(x[1] for x in righe(c, 'reazione') if x[2] >= 'R49'),
+             sorted(reazione('R%d' % n)['diario'] for n in range(49, 54)), 'le cinque nuove con le righe del file')
+    for i, (n, b) in enumerate(((6, 3), (3, 5), (2, 5), (4, 6))):
+        f[n] |= 1 << b
+        sito.dai(c, ora='11:%02d' % (5 * i), flag=dict(f))
+        e.uguale('quattro_meraviglie' in traguardi(c), i == 3, '«Quattro meraviglie»: %d su 4' % (i + 1))
     sito.chiudi()
 
 
@@ -4721,6 +4762,39 @@ def codex_letto(e):
     sito.chiudi()
 
 
+@prova('onda4')
+def collezioni_della_biblioteca(e):
+    """Le collezioni di dati/biblioteca.json: il traguardo chiede testi diversi, non letture (rileggere la stessa lapide
+    non basta), e scatta con l'ultimo pezzo; ogni collezione ha un traguardo che chiede proprio i suoi testi."""
+    coll = carica('biblioteca.json')['collezioni']
+    tr = {t['id']: t for t in carica('catalogo.json')['traguardi']}
+    e.uguale([c['id'] for c in coll if tr[c['traguardo']]['condizione']['k2'] != c['testi']], [],
+             'ogni traguardo chiede i testi della sua collezione')
+    sito, c, k, gm = con_registro('collezioni')
+    m = [2]
+
+    def leggi(oggetto, *testi):
+        m[0] += 1
+        sito.segmento([{'gm': gm + m[0], 'x': 307, 'y': 352, 'z': 0, 't': 'lettura', 'obj': oggetto, 'a': 1, 'testo': t}
+                       for t in testi])
+        with zitto():
+            sito.dai(c, ora='09:%02d' % m[0], **k)
+    leggi(255, 89, 90, 91, 92, 93)
+    leggi(255, 93)
+    e.vero('nozze_di_beth' not in traguardi(c), 'cinque lapidi, una riletta: niente traguardo')
+    leggi(151, 94)
+    e.vero('nozze_di_beth' not in traguardi(c), 'il testo 94 su un libro non e\' la lapide')
+    leggi(255, 94)
+    e.dentro('nozze_di_beth', traguardi(c), 'la sesta lapide: «Le cinque nozze di Beth»')
+    lycaeum = [x for x in coll if x['id'] == 'lycaeum'][0]['testi']
+    leggi(151, *lycaeum[:-1])
+    e.vero('bibliotecario_del_lycaeum' not in traguardi(c), 'diciotto libri su diciannove: niente')
+    leggi(151, lycaeum[-1])
+    e.dentro('bibliotecario_del_lycaeum', traguardi(c), 'il diciannovesimo: «Il bibliotecario dell\'Avatar»')
+    e.vero(not {'galleria_di_britannia', 'cripte_di_moonglow', 'vie_di_britannia'} & set(traguardi(c)), 'le altre no')
+    sito.chiudi()
+
+
 def modulo_accanto(nome):
     """Un modulo accanto al cronista in prova (ritratti.py, salvataggi.py), come modulo."""
     spec = importlib.util.spec_from_file_location(nome, os.path.join(os.path.dirname(ARGS.cronista), nome + '.py'))
@@ -5348,18 +5422,22 @@ def finale_e_poi_un_salvataggio(e):
     sito.dai(c, ora='09:04', **k)
     e.uguale(memoria(c, 1, 'finale_stato'), None, 'prima del finale non c\'e\'')
     sito.dai(c, ora='09:20', flag={9: 0x01}, inv=rune(244), **k)
-    sito.dai(c, ora='09:30', flag={9: 0x01, 116: 0x10}, inv=rune(244), membri=(1, 2, 4), karma=88, finale=1, **k)
+    sito.dai(c, ora='09:30', flag={9: 0x01, 116: 0x10}, inv=rune(244), membri=(1, 2, 4), caduti=[3], karma=88, finale=1, **k)
     foto = memoria(c, 1, 'finale_stato')
     e.uguale({x: foto[x] for x in ('membri', 'karma', 'data', 'ora')},
              {'membri': [1, 2, 4], 'karma': 88, 'data': '7-04-0161', 'ora': '09:30'}, 'la fotografia del finale')
     e.uguale(foto['flag'], flag_esa({9: 0x01, 116: 0x10}), 'con i flag, come in vivo.json')
+    e.uguale((foto.get('caduti'), foto.get('compagni')), ([3], [2, 3, 4]), 'chi era a terra e chi aveva viaggiato con voi')
     prima = (sorted(passi(c)), sorted(traguardi(c, 1)))
-    carica_da(sito, c, gm + 4, 2, 2, ora='09:04', karma=20)
+    carica_da(sito, c, gm + 4, 2, 2, ora='09:04', karma=20, membri=(1, 2, 3, 4, 97))
+    e.uguale(memoria(c, 1, 'caduti'), [], 'nel salvataggio di prima Shamino e\' in piedi')
     e.uguale(memoria(c, 1, 'finale_stato'), foto, 'un salvataggio caricato dopo non la tocca')
     e.uguale(annullate(c), [], 'e la storia compiuta non si annulla')
     e.vero(set(prima[0]) <= set(passi(c)) and set(prima[1]) <= set(traguardi(c, 1)), 'passi e traguardi restano')
     f = C.fondi_memorie(c.memoria_di(1), C.completa_memoria({}), True, c.abitanti)
     e.uguale(f['finale_stato'], foto, 'unita a un\'altra partita, la fotografia va con lei')
+    f = C.fondi_memorie(C.completa_memoria({'compagni': [66]}), c.memoria_di(1), False, c.abitanti)
+    e.uguale(f['finale_stato']['compagni'], [2, 3, 4, 66], 'con chi ha viaggiato nell\'altra parte della storia')
     sito.chiudi()
 
 
@@ -5641,6 +5719,648 @@ def chiesto_e_detto(e):
     e.uguale(letture, [], 'senza conversazioni nuove la tabella non si rilegge')
     carica_da(sito, c, gm + 1, 2, 2, ora='09:01')
     e.uguale(miei(), [], 'tornati a prima di quelle conversazioni: non contano piu\'')
+    sito.chiudi()
+
+
+# ----- onda 4: la storia (storia.py) -------------------------------------------------------------------------------------
+UDIENZA = {5: 0x80}                              # Lord British ha riconosciuto l'Avatar: «Il ritorno»
+PISTE = {5: 0xa0, 6: 0x80, 7: 0x80, 124: 0x01}   # Nystul, la pietra nera, Geoffrey, i feriti di Cove
+COVE = dict(x=547, y=355)
+OTTO = (242, 243, 244, 245, 246, 247, 248, 249)
+
+
+def capitoli(c, partita=None):
+    """(rif, annullata) delle righe 'capitolo', in ordine."""
+    return [(r, a) for r, a in c.db.execute("SELECT rif, annullata FROM eventi WHERE tipo='capitolo'" +
+                                            (' AND partita=%d' % partita if partita else '') + ' ORDER BY id')]
+
+
+def storia_del_diario(sito):
+    """Le righe della sezione STORIA del diario in gioco, o None."""
+    t = (sito.file(C.DIARIO_GIOCO)[0] or '').split('\n')
+    if 'STORIA' not in t:
+        return None
+    fuori = []
+    for r in t[t.index('STORIA') + 1:]:
+        if r and r == r.upper() and r.isalpha():
+            break
+        fuori.append(r)
+    return ' '.join(x for x in fuori if x)
+
+
+@prova('onda4')
+def capitoli_della_storia(e):
+    """I capitoli si chiudono quando la loro condizione e' vera, una volta sola, con le strade prese nel rif; la riga sta
+    dopo i passi e prima dei traguardi del suo campione; il diario J ne dice numero e titolo, e di quelli che mancano solo
+    cio' che lo spoiler concede; il bardo li canta."""
+    sito, c, k, gm = con_registro('capitoli')
+    e.uguale(capitoli(c), [], 'all\'inizio nessun capitolo')
+    e.uguale(storia_del_diario(sito), '9 capitoli sono ancora da scrivere.', 'il diario J a «Prudente»')
+    sito.dai(c, ora='09:05', flag=UDIENZA, **k)
+    e.uguale(righe(c, 'capitolo'), [('capitolo', 'Si chiude un capitolo: Il ritorno.', 'il_ritorno/tre_amici')],
+             'l\'udienza chiude il primo capitolo, coi tre amici')
+    ordine = [(a, r) for a, _t, r in righe(c) if a in ('quest', 'capitolo', 'traguardo')]
+    i = ordine.index(('capitolo', 'il_ritorno/tre_amici'))
+    e.vero(ordine.index(('quest', 'missione_avatar/udienza')) < i < ordine.index(('traguardo', 'vero_avatar')),
+           'dopo il suo passo, prima del suo traguardo')
+    e.vero(any(x.startswith('capitolo:') for x in chiavi_attive(c)), 'e\' l\'impresa della strofa: %r' % chiavi_attive(c))
+    e.dentro('Il ritorno', ' '.join((strofa_attiva(c) or {}).get('versi', [])), 'che ne dice il titolo')
+    # la strada senza Nystul e senza Geoffrey: prima Mariah e i feriti
+    sito.dai(c, ora='09:10', flag={5: 0xa0, 33: 0x80, 124: 0x01}, membri=(1, 2, 4), **dict(k, **COVE))
+    e.uguale(capitoli(c)[-1][0], 'le_prime_piste/senza_nystul,senza_geoffrey', 'le strade prese stanno nel rif')
+    sito.dai(c, ora='09:12', flag={**PISTE, 33: 0x80}, membri=(1, 2, 4), **dict(k, **COVE))
+    e.uguale(len(capitoli(c)), 2, 'un capitolo chiuso non si riscrive')
+    sito.dai(c, ora='09:20', flag=PISTE, inv=rune(*OTTO), **k)
+    e.uguale(capitoli(c)[-1][0].split('/')[0], 'le_otto_rune', 'le otto rune chiudono il loro')
+    e.uguale(c.capitoli.chiusi, {'il_ritorno', 'le_prime_piste', 'le_otto_rune'}, 'tre in memoria')
+    e.uguale(storia_del_diario(sito), 'I. Il ritorno II. Le prime piste III. Le otto rune 6 capitoli sono ancora da scrivere.',
+             'il diario J li numera')
+    for livello, atteso in ((0, 'Il resto è ancora da scrivere.'), (2, '6 capitoli sono ancora da scrivere.')):
+        sito.spoiler(livello)
+        sito.dai(c, ora='09:2%d' % (livello + 1), flag=PISTE, inv=rune(*OTTO), **k)
+        testo = storia_del_diario(sito) or ''
+        e.vero(testo.endswith(atteso), 'spoiler %d: %r' % (livello, testo))
+        e.vero(not any(x['titolo'] in testo for x in c.capitoli.capitoli if x['id'] not in c.capitoli.chiusi),
+               'e nessun titolo futuro')
+    prima = capitoli(c)
+    sito.chiudi()
+    c = sito.cronista()
+    sito.dai(c, ora='09:30', flag=PISTE, inv=rune(*OTTO), **k)
+    e.uguale(capitoli(c), prima, 'riavviato: gli stessi')
+    sito.chiudi()
+
+
+@prova('onda4')
+def capitoli_gia_chiusi(e):
+    """Un capitolo gia' vero al primo stato, o arrivato con un catalogo nuovo in una cronaca di prima, e' «gia' compiuto»: le
+    strade che guardano la compagnia di allora si tacciono, quelle che guardano i passi no. Senza capitoli.json niente
+    capitoli, e il resto va come prima; un capitolo storto si salta e si dice."""
+    sito = Sito('capitoli_gia')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00', flag=PISTE, **COVE)
+    e.uguale([(gia(t), r) for _a, t, r in righe(c, 'capitolo')],
+             [(True, 'il_ritorno'), (True, 'le_prime_piste/con_nystul,con_geoffrey')], 'al primo stato')
+    sito.chiudi()
+    # una cronaca di prima dell'onda 4: il file dei capitoli non c'era
+    sito = Sito('capitoli_dopo', senza=('capitoli.json',))
+    c = sito.cronista()
+    sito.dai(c, ora='09:00')
+    sito.dai(c, ora='09:05', flag=UDIENZA)
+    e.uguale((capitoli(c), storia_del_diario(sito)), ([], None), 'senza capitoli.json: ne\' righe ne\' sezione nel diario J')
+    e.vero('vero_avatar' in traguardi(c) and 'storia_intera' not in traguardi(c), 'il resto va come prima')
+    sito.chiudi()
+    os.symlink(os.path.join(ARGS.web, 'dati', 'capitoli.json'), os.path.join(sito.cartella, 'dati', 'capitoli.json'))
+    c = sito.cronista()
+    sito.dai(c, ora='09:06', flag=UDIENZA)
+    e.uguale([(gia(t), r) for _a, t, r in righe(c, 'capitolo')], [(True, 'il_ritorno')], 'arrivato il file: «gia\' compiuto»')
+    sito.dai(c, ora='09:08', flag=PISTE, **COVE)
+    e.uguale([gia(t) for _a, t, _r in righe(c, 'capitolo')], [True, False], 'e quello che si chiude dopo no')
+    sito.chiudi()
+    dati = carica('capitoli.json')
+    dati['capitoli'][0] = dict(dati['capitoli'][0], chiude={'tipo': 'non_esiste'})
+    dati['capitoli'][2] = dict(dati['capitoli'][2], id=dati['capitoli'][1]['id'])
+    sito = Sito('capitoli_storti', con={'capitoli.json': dati})
+    with zitto() as z:
+        c = sito.cronista()
+        sito.dai(c, ora='09:00')
+        sito.dai(c, ora='09:05', flag=PISTE, **COVE)
+    e.uguale([x[0].split('/')[0] for x in capitoli(c)], ['le_prime_piste'], 'due capitoli storti si saltano, gli altri no')
+    e.uguale(z.testo.count('un capitolo si salta'), 2, 'e si dice')
+    sito.chiudi()
+
+
+@prova('onda4')
+def capitoli_e_rami(e):
+    """Tornando a un salvataggio di prima un capitolo chiuso si riapre (la riga e' annullata, il diario J non lo ha piu', il
+    bardo non lo canta) e si puo' richiudere per un'altra strada; tornando al salvataggio dopo e' di nuovo chiuso com'era."""
+    for registro_prima in (False, True):
+        sito, c, k, gm = con_registro('capitoli_rami_%d' % registro_prima)
+        qui = dict(x=307, y=352)
+        sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+        salva_in(sito, gm + 4, 2)
+        sito.dai(c, ora='09:04', flag=UDIENZA, **k)
+        sito.dai(c, ora='09:10', flag=PISTE, **dict(k, **COVE))
+        salva_in(sito, gm + 50, 4)
+        sito.dai(c, ora='09:50', flag=PISTE, **dict(k, **COVE))
+        prima = capitoli(c)
+        e.uguale([a for _r, a in prima], [0, 0], 'due capitoli chiusi')
+        carica_da(sito, c, gm + 4, 2, 2, registro_prima, ora='09:04', flag=UDIENZA, **qui)
+        e.uguale([a for _r, a in capitoli(c)], [0, 1], 'tornati a prima: il secondo e\' riaperto')
+        e.uguale(c.capitoli.chiusi, {'il_ritorno'}, 'anche in memoria')
+        e.dentro('8 capitoli', storia_del_diario(sito) or '', 'e nel diario J')
+        e.vero(not any('le_prime_piste' in x for x in chiavi_attive(c) or []), 'il bardo non lo canta')
+        k2 = dict(k, ramo=2, caricamenti=2)
+        sito.dai(c, ora='09:06', flag={5: 0xa0, 33: 0x80, 124: 0x01}, **dict(k2, **COVE))
+        e.uguale(capitoli(c)[-1], ('le_prime_piste/senza_nystul,senza_geoffrey', 0), 'richiuso per un\'altra strada')
+        carica_da(sito, c, gm + 50, 4, 3, registro_prima, ora='09:50', flag=PISTE, **COVE)
+        e.uguale(capitoli(c)[:2], prima, 'tornati a dopo: chiuso com\'era la prima volta')
+        e.uguale([a for r, a in capitoli(c)[2:]], [1], 'e annullata e\' l\'altra strada')
+        e.vero(not any(gia(t) for _a, t, _r in righe(c, 'capitolo')), 'senza doppioni «gia\' compiuto»')
+        sito.chiudi()
+        c = sito.cronista()
+        c.giro()
+        e.uguale(capitoli(c)[:2], prima, 'riavviato: niente cambia')
+        sito.chiudi()
+
+
+@prova('onda4')
+def capitoli_uniti_e_divisi(e):
+    """Le righe dei capitoli seguono la loro partita: divisa, la nuova ha i suoi; unite due partite che hanno chiuso lo stesso
+    capitolo, il capitolo e' uno solo (nei conti, nel diario J e per il traguardo)."""
+    sito, c, k, gm = con_registro('capitoli_divisi')
+    sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+    sito.dai(c, ora='09:10', flag=PISTE, **dict(k, **COVE))
+    taglio = c.db.execute("SELECT id FROM eventi WHERE rif LIKE 'le_prime_piste/%' AND tipo='capitolo'").fetchone()[0]
+    prima = capitoli(c)
+    esito = sito.richiesta(c, 'dividi', 1, evento=taglio)
+    e.uguale(esito[0], 'fatta', 'divisa: %r' % (esito,))
+    nuova = esito[2]
+    e.uguale(([r for r, _ in capitoli(c, 1)], [r for r, _ in capitoli(c, nuova)][:1]),
+             (['il_ritorno/tre_amici'], ['le_prime_piste/con_nystul,con_geoffrey']), 'a ciascuna il suo capitolo')
+    sito.dai(c, ora='09:12', flag=PISTE, **dict(k, **COVE))
+    e.vero('il_ritorno' in [r.split('/')[0] for r, _ in capitoli(c, nuova)], 'nella nuova il primo e\' «gia\' compiuto»')
+    esito = sito.richiesta(c, 'unisci', nuova, altra=1)
+    e.uguale(esito[0], 'fatta', 'riunite: %r' % (esito,))
+    sito.dai(c, ora='09:14', flag=PISTE, **dict(k, **COVE))
+    e.uguale(C.storia.capitoli_chiusi(c, c.partita), [r.split('/')[0] for r, _ in prima], 'due capitoli, ciascuno una volta')
+    e.dentro('7 capitoli', storia_del_diario(sito) or '', 'e il diario J ne conta sette da scrivere')
+    sito.chiudi()
+
+
+@prova('onda4')
+def traguardo_della_storia_intera(e):
+    """Il traguardo che chiede i capitoli (condizione 'capitoli' {min}) arriva col capitolo che lo completa, nello stesso
+    campione, e se ne va se un caricamento riapre un capitolo."""
+    cat = carica('catalogo.json')
+    t = next(x for x in cat['traguardi'] if x['id'] == 'storia_intera')
+    e.uguale(t['condizione'], {'tipo': 'capitoli', 'min': len(carica('capitoli.json')['capitoli'])}, 'li chiede tutti')
+    t['condizione']['min'] = 2
+    cap = carica('capitoli.json')
+    sito = Sito('storia_intera', con={'catalogo.json': cat, 'capitoli.json': cap})
+    c = sito.cronista()
+    gm = C.minuti_di_gioco({'data': '7-04-0161', 'ora': '09:00'})
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    sito.dai(c, ora='09:00', **k)
+    sito.segmento([{'gm': gm, 'x': 307, 'y': 352, 'z': 0, 't': 'caricamento', 'slot': 1}])
+    sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+    salva_in(sito, gm + 4, 2)
+    sito.dai(c, ora='09:04', flag=UDIENZA, **k)
+    e.vero('storia_intera' not in traguardi(c), 'con un capitolo no')
+    sito.dai(c, ora='09:10', flag=PISTE, **dict(k, **COVE))
+    e.vero('storia_intera' in traguardi(c, 1), 'col secondo si\', nello stesso campione')
+    carica_da(sito, c, gm + 4, 2, 2, ora='09:04', flag=UDIENZA)
+    e.vero('storia_intera' not in traguardi(c, 1), 'riaperto il capitolo, il traguardo non c\'e\' piu\'')
+    sito.chiudi()
+
+
+@contextlib.contextmanager
+def servito(sito):
+    """Il sito vero (servi.sh, le pagine e inc/ copiati) sulla cronaca di prova: rende storia(livello, partita=1), il campo
+    'storia' dell'azione diario_extra con quello spoiler."""
+    for f in os.listdir(ARGS.web):
+        if f == 'inc':
+            shutil.copytree(os.path.join(ARGS.web, f), os.path.join(sito.cartella, f))
+        elif f.endswith('.php'):
+            shutil.copy(os.path.join(ARGS.web, f), sito.cartella)
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        porta = s.getsockname()[1]
+    server = subprocess.Popen([os.path.join(MAPPA, 'servi.sh'), str(porta)], env=dict(os.environ, U6_SITO=sito.cartella),
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+    def storia(livello, partita=1):
+        sito.spoiler(livello)
+        with urllib.request.urlopen('http://127.0.0.1:%d/api.php?azione=diario_extra&partita=%d' % (porta, partita),
+                                    timeout=60) as r:
+            return json.load(r).get('storia')
+    try:
+        for _ in range(600):                     # un computer carico ci mette molto
+            try:
+                storia(1)
+                break
+            except OSError:
+                time.sleep(0.1)
+        yield storia
+    finally:
+        os.killpg(server.pid, signal.SIGTERM)
+        server.wait()
+
+
+@prova('onda4')
+def capitoli_nel_sito(e):
+    """Cio' che il sito manda dei capitoli (api.php, azione diario_extra, campo 'storia'), col server vero (servi.sh) sulla
+    cronaca scritta dal cronista: i chiusi in ordine, con l'epigrafe e il racconto della strada presa; di quelli che mancano,
+    con «Nessuno» solo che ce ne sono, con «Prudente» quanti, con «Tutto» titolo e che cosa fare. Una riga annullata non conta."""
+    sito, c, k, gm = con_registro('capitoli_sito')
+    sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+    salva_in(sito, gm + 4, 2)
+    sito.dai(c, ora='09:04', flag=UDIENZA, **k)
+    sito.dai(c, ora='09:10', flag={5: 0xa0, 33: 0x80, 124: 0x01}, **dict(k, **COVE))
+    with servito(sito) as storia:
+        tutti = carica('capitoli.json')['capitoli']
+        futuri = [x for x in tutti if x['id'] not in ('il_ritorno', 'le_prime_piste')]
+        for livello, restano in ((0, None), (1, 7), (2, 7)):
+            s = storia(livello)
+            testo = json.dumps(s, ensure_ascii=False)
+            e.uguale(([x['id'] for x in s['chiusi']], s['continua'], s['restano'], s['spoiler']),
+                     (['il_ritorno', 'le_prime_piste'], True, restano, livello), 'spoiler %d: i chiusi, e quanti restano' % livello)
+            svelati = [x['id'] for x in futuri if x['da_fare'] in testo or x['epigrafe']['testo'] in testo
+                       or '"%s"' % x['titolo'] in testo]
+            e.uguale(svelati, [x['id'] for x in futuri] if livello == 2 else [], 'spoiler %d: i futuri' % livello)
+        piste = s['chiusi'][1]
+        e.vero('senza passare da Nystul' in piste['racconto'] and 'nemmeno Nystul' not in piste['racconto'],
+               'il racconto dice la strada presa: %r' % piste['racconto'])
+        e.uguale(piste['epigrafe']['testo'], next(x for x in tutti if x['id'] == 'le_prime_piste')['epigrafe']['testo'], 'con l\'epigrafe')
+        e.vero('fonte' not in piste['epigrafe'], 'senza la fonte, che e\' nostra')
+        e.uguale((piste.get('traguardo') or {}).get('id'), 'sulle_prime_piste', 'e il suo traguardo')
+        carica_da(sito, c, gm + 4, 2, 2, ora='09:04', flag=UDIENZA, x=307, y=352)
+        s = storia(1)
+        e.uguale(([x['id'] for x in s['chiusi']], s['restano']), (['il_ritorno'], 8), 'tornati a prima: riaperto anche nel sito')
+    sito.chiudi()
+
+
+# ----- la revisione dell'onda 4: un fatto che i dati non provano non si racconta -------------------------------------------
+def partita_prima_dei_capitoli(nome, *stati):
+    """Una partita giocata col cronista di prima dell'onda 4 (senza capitoli.json), a cui poi arrivano i capitoli. Restituisce il sito: il cronista nuovo lo accende la prova."""
+    sito = Sito(nome, senza=('capitoli.json',))
+    c = sito.cronista()
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    sito.dai(c, ora='09:00', **k)
+    for s in stati:
+        sito.dai(c, **dict(k, **s))
+    v = memoria(c, 1, 'valutati')
+    v.pop('capitoli')                            # il cronista di allora non sapeva nemmeno che ci fossero
+    c.db.execute("UPDATE memoria SET valore=? WHERE partita=1 AND chiave='valutati'", (json.dumps(v),))
+    c.db.commit()
+    sito.chiudi()
+    os.symlink(os.path.join(ARGS.web, 'dati', 'capitoli.json'), os.path.join(sito.cartella, 'dati', 'capitoli.json'))
+    return sito
+
+
+@prova('onda4')
+def capitoli_di_una_partita_finita(e):
+    """Una partita finita prima dell'onda 4 non e' tutta da scrivere: finche' il cronista nuovo non l'ha guardata il sito non
+    dice niente, e appena parte, anche se non la si gioca piu', i capitoli chiusi ci sono, nell'ordine in cui si sono chiusi."""
+    fine = {**PISTE, 33: 0xe0}
+    sito = partita_prima_dei_capitoli('capitoli_finita', dict(ora='09:05', flag=PISTE, **COVE), dict(ora='09:10', flag=fine),
+                            dict(ora='09:20', flag=fine, inv=rune(*OTTO)),
+                            dict(ora='09:30', flag=fine, inv=rune(*OTTO), membri=(1, 2, 3, 4, 164), finale=1),
+                            dict(ora='09:31', flag=fine, inv=rune(*OTTO), membri=(1, 2), finale=1))
+    with servito(sito) as storia:
+        e.uguale(storia(1), None, 'il cronista nuovo non l\'ha ancora guardata: il sito tace')
+        c = sito.cronista()
+        attesi = ['il_ritorno', 'le_prime_piste', 'il_falso_profeta', 'le_otto_rune', 'il_codex']
+        e.uguale([r.split('/')[0] for r, _ in capitoli(c, 1)], attesi, 'all\'avvio i cinque capitoli, in ordine')
+        e.vero(all(gia(t) for _a, t, _r in righe(c, 'capitolo')), '«gia\' compiuti»')
+        e.uguale(capitoli(c)[-1][0], 'il_codex/con_beh_lem,tre_amici', 'la compagnia del finale e\' quella della fotografia')
+        c.giro()
+        c.db.commit()
+        e.uguale(storia_del_diario(sito), 'I. Il ritorno II. Le prime piste III. Il Falso Profeta IV. Le otto rune V. Il Codex '
+                 '4 capitoli sono ancora da scrivere.', 'e il diario J li ha')
+        s = storia(1)
+        e.uguale(([x['id'] for x in s['chiusi']], s['restano']), (attesi, 4), 'come il sito')
+        e.uguale([x['gioco'][-5:] for x in s['chiusi']], ['09:05', '09:05', '09:10', '09:20', '09:30'], 'con la loro data')
+    prima = capitoli(c)
+    sito.chiudi()
+    c = sito.cronista()
+    e.uguale(capitoli(c), prima, 'una volta sola')
+    sito.chiudi()
+
+
+@prova('onda4')
+def capitoli_nell_ordine_dei_fatti(e):
+    """Le strade di un capitolo guardano il momento di cui parlano, con le date dei passi: cio' che e' successo dopo non e'
+    raccontato come se fosse successo prima, e di un momento che il diario non ha visto si tace."""
+    def rif(c, quale):
+        return next((r for r, a in capitoli(c) if r.split('/')[0] == quale and not a), None)
+    letta = {5: 0xa0, 33: 0xe0}
+    casi = [('la lingua e Sin\'Vraal dopo la profezia', [dict(flag=letta), dict(flag={**letta, 141: 0x01}),
+                                                         dict(flag={**letta, 141: 0x01}, gargoyle=1)], 'il_falso_profeta'),
+            ('prima della profezia', [dict(flag={5: 0xa0, 33: 0xa0, 141: 0x01}, gargoyle=1),
+                                      dict(flag={**letta, 141: 0x01}, gargoyle=1)], 'il_falso_profeta/lingua_nota,sin_vraal_noto')]
+    for cosa, stati, atteso in casi:
+        sito = partita_prima_dei_capitoli('capitoli_ordine', *[dict(s, ora='1%d:00' % i) for i, s in enumerate(stati)])
+        c = sito.cronista()
+        e.uguale(rif(c, 'il_falso_profeta'), atteso, 'partita di prima, %s' % cosa)
+        sito.dai(c, ora='14:00', sessione=sito.sessione, ramo=1, nuova=0, **stati[-1])
+        e.uguale(rif(c, 'il_falso_profeta'), atteso, 'e giocandola ancora non cambia')
+        sito.chiudi()
+        # la stessa storia col cronista nuovo dall'inizio
+        sito, c, k, gm = con_registro('capitoli_ordine_vivo')
+        for i, s in enumerate(stati):
+            sito.dai(c, ora='1%d:00' % i, **dict(k, **s))
+        e.uguale(rif(c, 'il_falso_profeta'), atteso, 'dal vivo, %s' % cosa)
+        sito.chiudi()
+    # tutto insieme nel primo stato: che cosa sia venuto prima non si sa
+    sito = Sito('capitoli_ordine_ignoto')
+    c = sito.cronista()
+    sito.dai(c, ora='09:00', flag={**letta, 141: 0x01, 13: 0xc0, 64: 0x40, 169: 0x01, 143: 0x05, 200: 0x01}, gargoyle=1,
+             inv=rune(*OTTO) + [(76, 0, 1)])
+    e.uguale([rif(c, x) for x in ('il_falso_profeta', 'le_otto_rune', 'l_altro_popolo')],
+             ['il_falso_profeta', 'le_otto_rune/nella_gilda', 'l_altro_popolo'],
+             'al primo stato: resta solo la gilda, che i flag provano')
+    sito.chiudi()
+    # la strada diversa presa prima, quella di sempre fatta dopo: la runa senza Sherry, l'Amuleto senza Valkadesh
+    sito, c, k, gm = con_registro('capitoli_strade_dopo')
+    sito.dai(c, ora='09:05', inv=rune(244), **dict(k, x=160, y=875))
+    sito.dai(c, ora='09:10', inv=rune(244), membri=(1, 2, 3, 4, 9), **dict(k, x=160, y=875))
+    e.dentro('runa_valore/sherry', passi(c), 'Sherry a Jhelom, ma dopo la runa')
+    sito.dai(c, ora='09:15', inv=rune(*OTTO), **k)
+    e.uguale([x for x in (rif(c, 'le_otto_rune') or '').split('/')[-1].split(',') if 'sherry' in x], ['senza_sherry'],
+             'la runa del Valore resta presa senza di lei')
+    amuleto = rune(*OTTO) + [(76, 0, 1)]
+    sito.dai(c, ora='09:20', inv=amuleto, flag={183: 0x01}, **k)
+    sito.dai(c, ora='09:25', inv=amuleto, flag={183: 0x01, 169: 0x01}, **k)
+    sito.dai(c, ora='09:30', inv=amuleto, flag={183: 0x01, 169: 0x01}, gargoyle=1, **k)
+    e.uguale([x for x in (rif(c, 'l_altro_popolo') or '').split('/')[-1].split(',') if 'valkadesh' in x], ['senza_valkadesh'],
+             'e il consiglio di Valkadesh, sentito dopo la resa, non l\'ha preceduta')
+    sito.chiudi()
+
+
+@prova('onda4')
+def capitoli_di_prima_divisi(e):
+    """Divisa una partita di prima dell'onda 4, le righe «gia' compiuto» dei suoi capitoli stanno in fondo e vanno alla
+    nuova: a quella di prima tornano i capitoli che i suoi passi chiudono."""
+    sito = partita_prima_dei_capitoli('capitoli_prima_divisi', dict(ora='09:05', flag=UDIENZA))
+    c = sito.cronista()
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    time.sleep(1.1)                              # la divisione va per istante reale, al secondo
+    sito.dai(c, ora='09:20', flag=UDIENZA, inv=rune(245), **k)
+    taglio = c.db.execute("SELECT id FROM eventi WHERE rif='runa_giustizia/runa' AND tipo='quest'").fetchone()[0]
+    c.db.execute("UPDATE eventi SET id=id+1000 WHERE tipo='capitolo'")      # scritte all'avvio di dopo: in fondo
+    c.db.commit()
+    esito = sito.richiesta(c, 'dividi', 1, evento=taglio)
+    e.uguale(esito[0], 'fatta', 'divisa: %r' % (esito,))
+    e.uguale([r.split('/')[0] for r, _ in capitoli(c, 1)], ['il_ritorno'], 'alla prima il suo capitolo')
+    sito.chiudi()
+
+
+@prova('onda4')
+def testi_provati_dai_dialoghi(e):
+    """Cio' che capitoli e passi raccontano della gilda degli artigiani e della cantina dei ciclopi e' cio' che i dialoghi
+    fanno (A064_Selganor.u6s:145-166: guarda il flauto e si fa dire le note; B044_Papa.u6s:129-140): non si suona niente, e
+    una chiave presa a Papa' e' pur sempre la sua. Il traguardo dei capitoli non ne dice il numero a «Nessuno»."""
+    cat = carica('catalogo.json')
+    passo = {'%s/%s' % (q['id'], pa['id']): pa for q in cat['quest'] for pa in q['passi']}
+    strada = {v['id']: v['testo'] for x in carica('capitoli.json')['capitoli'] for z in x['racconto'] if isinstance(z, list)
+              for v in z}
+    for testo in (passo['runa_sacrificio/gilda']['testo'], strada['nella_gilda']):
+        e.vero('note di «Pietre»' in testo and 'suonat' not in testo, 'le note si dicono: %r' % testo)
+    for testo in (passo['cubo_ciclopi/chiave']['escluso_testo'], strada['senza_chiave']):
+        e.vero('Papà' in testo and 'chiave di Papà' not in testo, 'Papà non ha dato la chiave: %r' % testo)
+    t = next(x for x in cat['traguardi'] if x['id'] == 'storia_intera')
+    e.vero(t['spoiler'] >= 1, 'con «Nessuno» «La storia intera», e quanti sono i capitoli, non si vedono')
+
+
+@prova('onda4')
+def capitolo_nel_resoconto(e):
+    """Il resoconto di sessione nomina i capitoli chiusi in quella sessione e tace quelli gia' chiusi prima del diario. Gli
+    eventi nuovi del registro ('raccolta' e 'posa') si conservano e non cambiano i conti."""
+    sito = Sito('capitolo_resoconto')
+    c = sito.cronista()
+    k = dict(sessione=sito.sessione, ramo=1, nuova=0)
+    gm = C.minuti_di_gioco({'data': '7-04-0161', 'ora': '09:00'})
+    sito.dai(c, ora='09:00', flag=UDIENZA, **k)                                  # il primo capitolo, gia' chiuso
+    conti = {r[0] for r in c.db.execute('SELECT metrica FROM conteggi')}
+    sito.segmento([dict({'gm': gm + 1, 'x': 307, 'y': 352, 'z': 0, 'a': 1, 'obj': 64, 'q': 3, 'fr': 0, 'qta': 1, 'px': 307,
+                         'py': 352, 'pz': 0}, t=t) for t in ('raccolta', 'posa')])
+    sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+    e.uguale([r[0] for r in c.db.execute("SELECT tipo FROM telemetria WHERE tipo IN ('raccolta', 'posa') ORDER BY n")],
+             ['raccolta', 'posa'], 'gli eventi nuovi sono nel registro')
+    e.uguale({r[0] for r in c.db.execute('SELECT metrica FROM conteggi')} - conti, {'eventi'}, 'e non aggiungono contatori (il solo numero degli eventi)')
+    sito.dai(c, ora='09:10', flag=PISTE, **dict(k, **COVE))
+    sid = c.db.execute('SELECT MAX(id) FROM sessioni').fetchone()[0]
+    c.chiudi_sessione()
+    c.db.commit()
+    r = c.db.execute('SELECT testo, dati FROM resoconti WHERE sessione=?', (sid,)).fetchone()
+    e.vero(r is not None, 'il resoconto c\'e\'')
+    e.uguale(json.loads(r[1]).get('capitoli') if r else None, ['Le prime piste'], 'nei dati il solo capitolo di questa sessione')
+    e.dentro('Si chiude un capitolo della storia: «Le prime piste».', r[0] if r else '', 'e nel testo')
+    sito.chiudi()
+
+
+@prova('onda4')
+def salvataggi_senza_scorrere_il_registro(e):
+    """A ogni giro si chiede al registro se c'e' un salvataggio nuovo: lo dice un indice, senza scorrere una partita lunga."""
+    sito, c, _k, _gm = con_registro('salvataggi_indice')
+    chieste = []
+    c.db.set_trace_callback(lambda q: chieste.append(q) if 'MAX(id)' in q and 'salvataggio' in q else None)
+    c.per_il_motore[0].giro()
+    c.db.set_trace_callback(None)
+    e.vero(len(chieste) == 1, 'la domanda di ogni giro: %r' % chieste)
+    piano = ' '.join(r[3] for q in chieste for r in c.db.execute('EXPLAIN QUERY PLAN ' + q))
+    e.dentro('telemetria_salvataggi', piano, 'la risposta viene dall\'indice dei salvataggi')
+    sito.chiudi()
+
+
+@prova('onda4')
+def ultima_volta_dei_salvataggi(e):
+    """ultima_volta.txt (TELEMETRIA.md §11): un blocco per slot, dal piu' recente, con la testata del suo salvataggio; dice
+    dove si era, che cosa si era appena fatto e che cosa fare com'era ALLORA, non il futuro abbandonato; FARE segue lo
+    spoiler; un cronista riavviato lo ritrova; righe da pergamena, 640, niente provvisori."""
+    def blocchi():
+        t, permessi = sito.file('ultima_volta.txt')
+        fuori = []
+        for b in (t or '').split('\n\n'):
+            r = [x for x in b.split('\n') if x]
+            d, dove = {}, None
+            for x in r[1:]:
+                if x in ('DOVE', 'FATTO', 'FARE'):
+                    dove = x
+                    d[x] = []
+                else:
+                    d[dove].append(x)
+            if r:
+                fuori.append((r[0], {a: ' '.join(b_) for a, b_ in d.items()}, r))
+        return fuori, permessi
+
+    sito, c, k, gm = con_registro('ultima_volta')
+    sito.t = time.time()                 # come nel gioco: i segmenti hanno la data di adesso, la stessa delle righe
+    sito.dai(c, ora='09:02', **k)
+    e.uguale(sito.file('ultima_volta.txt'), (None, None), 'senza salvataggi il file non c\'e\'')
+    sito.dai(c, ora='09:03', flag=UDIENZA, **k)
+    salva_in(sito, gm + 4, 2)
+    sito.dai(c, ora='09:04', flag=UDIENZA, **k)
+    b, permessi = blocchi()
+    e.uguale((len(b), permessi, b[0][0] if b else None), (1, 0o640, 'VOLTA %d 307 352 0' % (gm + 4)), 'un blocco, 640, la sua testata')
+    e.uguale(b[0][1]['DOVE'], 'Eravate a corte, di mattina.', 'il castello, non le Fogne che ha sotto')
+    e.vero(b[0][1].get('FATTO') and b[0][1].get('FARE'), 'FATTO e FARE: %r' % b[0][1])
+    sito.dai(c, ora='09:10', flag=UDIENZA, **dict(k, **COVE))
+    sito.dai(c, ora='09:20', flag=UDIENZA, inv=rune(244), **dict(k, **COVE))
+    sito.segmento([{'gm': gm + 50, 'x': 547, 'y': 355, 'z': 0, 't': 'salvataggio', 'slot': 4}])
+    sito.dai(c, ora='09:50', flag=UDIENZA, inv=rune(244), **dict(k, **COVE))
+    b, _ = blocchi()
+    e.uguale([x[0] for x in b], ['VOLTA %d 547 355 0' % (gm + 50), 'VOLTA %d 307 352 0' % (gm + 4)], 'due, dal piu\' recente')
+    e.dentro('Cove', b[0][1]['DOVE'], 'il secondo a Cove')
+    e.vero('una' in b[0][1]['FATTO'] and b[0][1]['FATTO'] != b[1][1]['FATTO'], 'con la gesta della runa: %r' % (b[0][1],))
+    vecchio = b[1]
+    for _t, _d, r in b:
+        e.vero(len(r) <= 1 + 11 + 3, 'al piu\' undici righe da stampare: %d' % len(r))
+        e.vero(all(len(x) <= C.LARGHEZZA_DIARIO and all(ch in C.CARATTERI_DIARIO for ch in x) for x in r[1:]),
+               'righe da 17 caratteri della pergamena')
+    # caricato il primo: il suo blocco racconta il passato di allora, anche salvando di nuovo in un altro slot
+    carica_da(sito, c, gm + 4, 2, 2, ora='09:04', flag=UDIENZA, x=307, y=352)
+    e.uguale([x for x in blocchi()[0] if x[0] == vecchio[0]], [vecchio], 'dopo il caricamento il blocco e\' lo stesso')
+    salva_in(sito, gm + 5, 5, ramo=2)
+    sito.dai(c, ora='09:05', flag=UDIENZA, **dict(k, ramo=2, caricamenti=2))
+    b, _ = blocchi()
+    e.uguale((len(b), b[0][1].get('FATTO')), (3, vecchio[1]['FATTO']), 'il salvataggio nuovo non sa del futuro abbandonato')
+    # lo slot riscritto ha un blocco solo
+    salva_in(sito, gm + 6, 5, ramo=2)
+    sito.dai(c, ora='09:06', flag=UDIENZA, **dict(k, ramo=2, caricamenti=2))
+    e.uguale([x[0].split()[1] for x in blocchi()[0]], [str(gm + 6), str(gm + 50), str(gm + 4)], 'lo slot riscritto ne ha uno solo')
+    fare = {}
+    for livello in (0, 1, 2):
+        sito.spoiler(livello)
+        sito.dai(c, ora='09:07', flag=UDIENZA, **dict(k, ramo=2, caricamenti=2))
+        fare[livello] = blocchi()[0][0][1].get('FARE', '')
+    e.vero(fare[0].startswith('«') or fare[0].startswith('"'), '«Nessuno» dice solo il titolo della missione: %r' % fare[0])
+    e.vero(len({fare[0], fare[1], fare[2]}) == 3, 'ogni livello il suo: %r' % fare)
+    # nel bosco presso Despise, mai visitata: con «Nessuno» sta sotto il velo della Mappa, e il nome non si dice
+    bosco = dict(k, ramo=2, caricamenti=2, x=395, y=240)
+    sito.segmento([{'gm': gm + 8, 'x': 395, 'y': 240, 'z': 0, 'r': 2, 't': 'salvataggio', 'slot': 6}])
+    dove = {}
+    for livello in (0, 1, 2):
+        sito.spoiler(livello)
+        sito.dai(c, ora='09:08', flag=UDIENZA, **bosco)
+        dove[livello] = next((x[1]['DOVE'] for x in blocchi()[0] if x[0] == 'VOLTA %d 395 240 0' % (gm + 8)), None)
+    e.uguale((dove[1], dove[2]), ('Eravate vicino a Despise.',) * 2, '«vicino a» un luogo della carta')
+    e.vero(dove[0] and 'Despise' not in dove[0], 'con «Nessuno» un luogo mai visitato non si nomina: %r' % dove[0])
+    testo = sito.file('ultima_volta.txt')[0]
+    sito.chiudi()
+    c = sito.cronista()
+    c.giro()
+    e.uguale(sito.file('ultima_volta.txt')[0], testo, 'riavviato: lo stesso file')
+    e.uguale([f for f in os.listdir(sito.privato) if f.endswith('.tmp')], [], 'nessun file provvisorio')
+    sito.chiudi()
+
+
+def luoghi_del_motore():
+    """(rettangoli {nome: (x0, y0, x1, y1)}, il castello, NEAR_TILES) di misc/places.cpp: dai sorgenti o, senza, dalla patch."""
+    radice = os.path.dirname(MAPPA)
+    percorso = os.path.join(radice, 'scummvm-it', 'engines', 'ultima', 'nuvie', 'misc', 'places.cpp')
+    if os.path.exists(percorso):
+        with open(percorso, encoding='utf-8') as f:
+            testo = f.read()
+    else:
+        with open(os.path.join(radice, 'tools', 'scummvm-it.patch'), encoding='utf-8', errors='replace') as f:
+            testo = f.read().split('b/engines/ultima/nuvie/misc/places.cpp', 1)[1].split('\ndiff --git ', 1)[0]
+    rett = r'Common::Rect\((\d+), (\d+), (\d+), (\d+)\)'
+    citta = {r[0]: tuple(map(int, r[1:])) for r in re.findall(r'\{ "([^"]+)", \{ "[^\n]*?' + rett, testo)}
+    castello = re.search(r'CASTLE\((\d+), (\d+), (\d+), (\d+)\)', testo)
+    return citta, tuple(map(int, castello.groups())), int(re.search(r'NEAR_TILES = (\d+)', testo).group(1))
+
+
+@prova('onda4')
+def dove_come_il_salvataggio(e):
+    """«L'ultima volta…» dice dove eravate come il nome che il motore propone per il salvataggio: dentro una citta' «a», entro
+    48 caselle dal suo bordo «vicino a», altrimenti non la nomina. I luoghi visitati restano quelli di prima."""
+    citta, castello, vicino = luoghi_del_motore()
+    s = sys.modules['storia']
+    nostre = {"Buccaneer's Den" if k == "Buc's Den" else k: v for k, v in s.AREE_CITTA.items()}
+    e.uguale((nostre, s.CASTELLO, s.VICINO), (citta, castello, vicino), 'le aree sono quelle del motore')
+    e.uguale(len(citta), 14, 'le quattordici della mappa di stoffa')
+    sito, c, k, gm = con_registro('dove_salvataggio')
+    volta = c.per_il_motore[0]
+
+    def dove(x, y, z=0, visti=None):
+        return ' '.join(volta.dove({'x': x, 'y': y, 'z': z, 'gm': gm}, visti)).split(',')[0].rstrip('.')
+    e.uguale([dove(370, 378), dove(390, 383), dove(410, 304), dove(329, 392), dove(470, 300)],
+             ['Eravate a Britain', 'Eravate a Britain', 'Eravate vicino a Britain', 'Eravate a corte', 'Eravate in viaggio'],
+             'da Cullen, fra le botteghe, appena fuori, a corte, in viaggio')
+    e.uguale([dove(370, 378, visti=[]), dove(410, 304, visti=[])], ['Eravate a Britain', 'Eravate in viaggio'],
+             'con «Nessuno»: la citta\' in cui si e\' si dice, quella vicina e mai vista no')
+    # tutta la carta, ogni sette caselle, contro la regola del motore (place_name())
+    nomi = {('Buccaneer\'s Den' if l['en'] == "Buc's Den" else l['en']): C.luogo_cantato(l)[1] for l in c.luoghi
+            if l['en'] in s.AREE_CITTA}                              # «a Britain», «al Lycaeum»
+    altri = [l for l in c.luoghi if l['z'] == 0 and l['en'] not in s.AREE_CITTA]
+    storti, visti = [], {'dentro': 0, 'vicino': 0, 'fuori': 0}
+    for x in range(0, 1024, 7):
+        for y in range(0, 1024, 7):
+            d = dove(x, y)
+            if castello[0] <= x < castello[2] and castello[1] <= y < castello[3]:
+                giusto = d == 'Eravate a corte'
+            else:
+                bordo = min((max(a[0] - x, x - a[2] + 1, a[1] - y, y - a[3] + 1, 0), n) for n, a in citta.items())
+                altro = min(math.hypot(l['x'] - x, l['y'] - y) for l in altri)
+                nominate = [n for n in citta if d in ('Eravate ' + nomi[n], 'Eravate vicino ' + nomi[n])]
+                dentro = bordo[0] == 0
+                visti['dentro' if dentro else 'vicino' if bordo[0] <= vicino else 'fuori'] += 1
+                if dentro:
+                    giusto = d == 'Eravate ' + nomi[bordo[1]] or altro <= 8 and not nominate
+                elif bordo[0] <= vicino:
+                    giusto = d == 'Eravate vicino ' + nomi[bordo[1]] or altro <= bordo[0] and not nominate or \
+                        len({n for n, a in citta.items() if max(a[0] - x, x - a[2] + 1, a[1] - y, y - a[3] + 1, 0) == bordo[0]}) > 1
+                else:
+                    giusto = not nominate
+            if not giusto:
+                storti.append((x, y, d, bordo))
+    e.uguale(storti[:5], [], 'su tutta la carta le due regole dicono la stessa citta\' (%r)' % visti)
+    e.vero(min(visti.values()) > 100, 'con punti dentro, vicino e fuori: %r' % visti)
+    # entrare nell'area di una citta' non e' diventato «visitarla»
+    sito.dai(c, ora='09:05', **dict(k, x=650, y=70))
+    sito.dai(c, ora='09:06', **dict(k, x=651, y=70))
+    e.uguale((dove(651, 70), 'Minoc' in memoria(c, 1, 'luoghi'), [r for r in righe(c, 'luogo') if r[2] == 'Minoc']),
+             ('Eravate a Minoc', False, []), 'i luoghi visitati seguono ancora il loro disco')
+    sito.dai(c, ora='09:10', **dict(k, x=596, y=99))
+    e.vero('Minoc' in memoria(c, 1, 'luoghi') and [r for r in righe(c, 'luogo') if r[2] == 'Minoc'],
+           'e al centro Minoc si visita, come prima')
+    sito.chiudi()
+
+
+@prova('onda4')
+def taccuino_solo_domande(e):
+    """Nel taccuino «gia' chieste» sono le domande: non le risposte al quiz del Compendio, non il congedo, non un mantra a un
+    santuario; una parola evidenziata c'e' sempre. La stessa cosa appena riavviato, prima che arrivi uno stato."""
+    sito, c, k, gm = con_registro('taccuino_domande')
+    conosciuto = {5: 0x81}
+    sito.dai(c, ora='09:02', flag=conosciuto, **k)
+    parla(sito, gm + 3, 5, [
+        detto('"I mietitori: di che cosa sono i resti?"\n'), chiedi('foresta', 'fore,inca,bosc,anti,anci,ench'),
+        detto('"Risposta esatta."'), detto('"Come si tengono lontani i vermi putridi?"'), chiedi('torcia', 'torc,fuoc,fiam,fire'),
+        detto('"Sir Geoffrey vi aiuterà. Ditemi, vi serve una cura?"', 'geoffrey', 'cura'), chiedi('cura', 'cura,guar,heal'),
+        detto('"Ecco."'), chiedi('gargoyle', 'garg'), detto('"Vengono dal basso."'), chiedi('zabaione', '*'),
+        detto('"Non so."'), chiedi('addio', 'addi,arri,ciao,bye')], 1)
+    sito.dai(c, ora='09:04', flag=conosciuto, **k)
+    parla(sito, gm + 5, 192, [detto('"Pronunciate il Mantra dell\'Onestà."'), chiedi('ahm', 'ahm')], 2)
+    sito.dai(c, ora='09:06', flag=conosciuto, **k)
+    t = sito.file('taccuino_parole.txt')[0] or ''
+    e.uguale(t.split('\n'), ['PNG 5 Lord British', '-Geoffrey', '+cura', '+gargoyle', ''],
+             'le domande, coi nomi propri; niente quiz, «addio» o mantra')
+    e.vero(parole(c, 1, 5).get('foresta') == (1, 0), 'le parole delle conversazioni restano tutte nella loro tabella')
+    sito.chiudi()
+    os.remove(os.path.join(sito.privato, 'taccuino_parole.txt'))
+    c = sito.cronista()
+    for f in c.per_il_motore:
+        f.giro()
+    e.uguale(sito.file('taccuino_parole.txt')[0], t, 'riavviato, senza ancora uno stato: lo stesso')
+    sito.chiudi()
+
+
+@prova('onda4')
+def taccuino_delle_parole(e):
+    """taccuino_parole.txt (TELEMETRIA.md §12): per ogni interlocutore, dall'ultimo, le parole evidenziate da chiedere e poi
+    quelle chieste; il nome solo se conosciuto; una parola di testa propria senza risposta non c'e'; le conversazioni di un
+    tratto abbandonato non contano."""
+    sito, c, k, gm = con_registro('taccuino')
+    UDIENZA = {5: 0x81}                  # Lord British conosciuto
+    sito.dai(c, ora='09:02', flag=UDIENZA, **k)
+    parla(sito, gm + 3, 5, [detto('Cercate le rune e parlate con Nystul.', 'rune', 'nystul'), chiedi('rune', 'rune'),
+                            detto('Otto rune per otto santuari.', 'santuari'), chiedi('zabaione')], 1)
+    sito.dai(c, ora='09:03', flag=UDIENZA, **k)
+    t, permessi = sito.file('taccuino_parole.txt')
+    e.uguale(permessi, 0o640, 'permessi 640')
+    e.uguale((t or '').split('\n'), ['PNG 5 Lord British', '-Nystul', '-santuari', '+rune', ''], 'le da chiedere, poi le chieste')
+    salva_in(sito, gm + 4, 2)
+    sito.dai(c, ora='09:04', flag=UDIENZA, **k)
+    parla(sito, gm + 6, 12, [detto('Un segreto.', 'segreto')], 2)
+    sito.dai(c, ora='09:06', flag=UDIENZA, **k)
+    t = sito.file('taccuino_parole.txt')[0] or ''
+    e.vero(t.startswith('PNG 12\n-segreto\nPNG 5 '), 'l\'ultimo per primo, senza nome perche\' non si conosce')
+    e.uguale(t.count('PNG '), 2, 'e il primo resta')
+    carica_da(sito, c, gm + 4, 2, 2, ora='09:04', flag=UDIENZA)
+    t = sito.file('taccuino_parole.txt')[0] or ''
+    e.vero('segreto' not in t and 'PNG 5 Lord British' in t, 'tornati a prima: quella conversazione non c\'e\' stata')
     sito.chiudi()
 
 

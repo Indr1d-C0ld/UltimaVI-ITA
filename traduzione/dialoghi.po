@@ -30,6 +30,10 @@ msgid "\n\n\"The shrine of Honor... I'm glad you spoke the mantra there. Honor w
 msgstr "\n\n\"Il Santuario dell'Onore... sono contento che lì abbiate pronunciato il mantra. L'onore è stata la prima cosa che mi hanno insegnato, prima ancora di darmi una spada.\"*\n\n\"Certi giorni penso che fosse la lezione più difficile.\""
 
 msgctxt "A002_Dupre"
+msgid "\n\n\"An amulet like that? I'd have sworn it was a trap. And I'd have been wrong.\"*\n\n\"I've fought dragons in my time, but I've never looked an enemy in the eye and said 'I yield.' I don't know that I'd have the courage.\""
+msgstr "\n\n\"Un amuleto così? Avrei giurato che fosse una trappola. E avrei avuto torto.\"*\n\n\"In vita mia ho combattuto draghi, ma non ho mai guardato negli occhi un nemico per dirgli 'mi arrendo'. Non so se ne avrei il coraggio.\""
+
+msgctxt "A002_Dupre"
 msgid "\n\n\"I don't like the way folk have been looking at us lately. Whatever we've been doing, maybe we should stop.\""
 msgstr "\n\n\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\""
 
@@ -193,6 +197,10 @@ msgstr "\n\n\"Continuo a pensare a quella profezia. Per loro, chi è venuto a ru
 msgctxt "A003_Shamino"
 msgid "\n\n\"Since you spoke the mantra at the shrine of Spirituality, I've slept better than I have in years.\"*\n\n\"Strange. I've never cared much for shrines. I always found the spirit more easily under the trees.\""
 msgstr "\n\n\"Da quando avete pronunciato il mantra al Santuario della Spiritualità, dormo come non dormivo da anni.\"*\n\n\"Strano. I santuari non mi hanno mai detto molto: lo spirito l'ho sempre trovato più facilmente sotto gli alberi.\""
+
+msgctxt "A003_Shamino"
+msgid "\n\n\"Two lenses: one made by their hands, and one by ours. And for what you have to do, you need them both.\"*\n\n\"I wonder how many would still be alive, had someone told that to Lord British and to their leader before all this began.\""
+msgstr "\n\n\"Due lenti: una fatta dalle loro mani, una dalle nostre. E per ciò che dovete fare vi servono tutte e due.\"*\n\n\"Mi chiedo quanti sarebbero ancora vivi, se qualcuno l'avesse detto a Lord British e al loro capo prima che cominciasse tutto questo.\""
 
 msgctxt "A003_Shamino"
 msgid "\n\n\"The beasts of the forest shy away from us now. They know, my friend, even when we pretend not to.\""
@@ -400,12 +408,16 @@ msgid "\n\n\"A prophecy that casts you as the villain! I've sung a hundred balla
 msgstr "\n\n\"Una profezia che vi dà la parte del cattivo! Ho cantato cento ballate con dentro un falso profeta, e non avrei mai pensato di viaggiarci insieme.\"*\n\n\"Non preoccupatevi: la versione vera la scriverò io. Qualcuno dovrà pur farlo.\""
 
 msgctxt "A004_Iolo"
-msgid "\n\n\"So you've meditated at the shrine of Compassion. Of all the virtues, that's the one I've tried hardest to live by.\"*\n\n\"A bard who sings only for those who can pay isn't much of a bard, you know.\""
-msgstr "\n\n\"Dunque avete meditato al Santuario della Compassione. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\"*\n\n\"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\""
+msgid "\n\n\"So the shrine of Compassion is silent no more. Of all the virtues, that's the one I've tried hardest to live by.\"*\n\n\"A bard who sings only for those who can pay isn't much of a bard, you know.\""
+msgstr "\n\n\"Dunque il Santuario della Compassione non tace più. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\"*\n\n\"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\""
 
 msgctxt "A004_Iolo"
 msgid "\n\n\"Mondain, Minax and Exodus. I've spent my whole life singing about how wicked they were.\"*\n\n\"And now, down in those catacombs, they speak like old teachers. I'll have to rewrite half my songs.\""
 msgstr "\n\n\"Mondain, Minax ed Exodus. Ho passato la vita intera a cantare quanto fossero malvagi.\"*\n\n\"E ora, giù in quelle catacombe, parlano come vecchi maestri. Mi toccherà riscrivere metà delle mie canzoni.\""
+
+msgctxt "A004_Iolo"
+msgid "\n\n\"A balloon, no less! I know a song or two about ballooning, and not one of them says how the fellow got down again.\"*\n\n\"If you want me along up there, I'm the one holding on to something.\""
+msgstr "\n\n\"Una mongolfiera, nientemeno! Conosco un paio di canzoni sul volare in mongolfiera, e nemmeno una dice come abbia fatto quel tale a tornare giù.\"*\n\n\"Se mi volete con voi, lassù, io sono quello che si tiene a qualcosa.\""
 
 msgctxt "A004_Iolo"
 msgid "\n\n\"I heard a minstrel in the last town singing about us, and it was not a flattering song. That has never happened to me before.\""
@@ -1635,6 +1647,11 @@ msgstr "\"Dunque Mariah ha letto il libro, finalmente. Una profezia sulla fine d
 
 #. risposta a: n
 msgctxt "A006_Nystul"
+msgid "\"What is it thou hast brought here? Every spell I know is tugging toward it, like boats upon an ebbing tide.\"\n*\n\"A black cube... Whoever made it knew things at which I can but guess. Guard it well, $P. And pray keep it away from my bookshelves.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
+msgstr "\"Che cosa avete portato qui? Ogni incantesimo che conosco ne è attirato, come una barca dalla marea che scende.\"\n*\n\"Un cubo nero... Chi l'ha fatto sapeva cose che io posso solo immaginare. Custoditelo bene, $P. E, vi prego, tenetelo lontano dai miei scaffali.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
+
+#. risposta a: n
+msgctxt "A006_Nystul"
 msgid "\"Mariah hath sent word that thou didst bring her the book. If any can unravel that strange tongue, 'tis she.\"\n*\n\"There is naught else I can help thee with at this time.\"\n"
 msgstr "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\"\n*\n\"Per ora non c'è altro in cui possa aiutarvi.\"\n"
 
@@ -1717,6 +1734,10 @@ msgstr "Alla vista di Beh Lem porta di scatto la mano alla spada.*\n\n\"Un gargo
 msgctxt "A007_Geoffrey"
 msgid "\"$P, I have heard what that gargoyle book says of thee: that only thy death can save their kind.\"*\n\n\"Let them come. Any gargoyle who wants thy life must deal with me first.\"\n"
 msgstr "\"$P, ho saputo che cosa dice di voi quel libro dei gargoyle: che solo la vostra morte può salvare la loro razza.\"*\n\n\"Che vengano pure. Qualunque gargoyle voglia la vostra vita dovrà prima vedersela con me.\"\n"
+
+msgctxt "A007_Geoffrey"
+msgid "\"They say in Jhelom that a valiant man knows no fear, $P. Since thou hast meditated at the shrine of Valor, I shall tell thee the truth of it.\"*\n\n\"I told thee once that I feared the worst, and I fear it still. Yet I stand my post, and thou dost walk on. That is all the valor there is.\"\n"
+msgstr "\"A Jhelom dicono che il valoroso non conosce la paura, $P. Ora che avete meditato al Santuario del Valore, vi dirò come stanno le cose.\"*\n\n\"Una volta vi confessai che temevo il peggio, e lo temo ancora. Eppure io resto al mio posto, e voi andate avanti. Il valore è tutto qui.\"\n"
 
 msgctxt "A007_Geoffrey"
 msgid "\"$P, I have served this crown too long to look away. Whatever thou hast been about, mend it.\"\n"
@@ -8165,12 +8186,16 @@ msgid "a freckled young lady with an enchanting smile.\n*"
 msgstr "una giovane dama lentigginosa dal sorriso incantevole.\n*"
 
 msgctxt "A033_Mariah"
-msgid "She looks up from her books, her eyes shining.*\n\n\"Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!\"*\n\n"
-msgstr "Alza gli occhi dai libri, raggiante.*\n\n\"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"*\n\n"
+msgid "She turns to you, her eyes shining.*\n\n\"Is it true? Thou canst speak the gargoyles' tongue? I would give a year in the library for a single lesson!\"*\n\n"
+msgstr "Si volta verso di voi, raggiante.*\n\n\"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"*\n\n"
 
 msgctxt "A033_Mariah"
 msgid "She leans forward eagerly.*\n\n\"Thou didst find Sin'Vraal in the desert! I have thought of little else since I read thee that prophecy.\"*\n\n\"If ever he wishes to visit the Lycaeum, he shall have a chair beside mine, gargoyle or no.\"*\n\n"
 msgstr "Si sporge verso di voi, impaziente.*\n\n\"Avete trovato Sin'Vraal, nel deserto! Da quando vi ho letto quella profezia non ho pensato quasi ad altro.\"*\n\n\"Se mai volesse venire al Lycaeum, avrà una sedia accanto alla mia, gargoyle o no.\"*\n\n"
+
+msgctxt "A033_Mariah"
+msgid "She gives you a warm smile.*\n\n\"Word hath reached the Lycaeum that thou didst meditate at the shrine of Honesty.\"*\n\n\"Dost thou know the hardest honesty for a scholar? 'Tis to say 'I know not.' I must say it a dozen times a day, and each time I learn something.\"*\n\n"
+msgstr "Vi rivolge un sorriso caloroso.*\n\n\"Al Lycaeum è giunta voce che avete meditato al Santuario dell'Onestà.\"*\n\n\"Sapete qual è l'onestà più difficile, per chi studia? Dire 'non lo so'. A me tocca dirlo una dozzina di volte al giorno, e ogni volta imparo qualcosa.\"*\n\n"
 
 msgctxt "A033_Mariah"
 msgid "\"Good $T, $G, can I help thee?\""
@@ -16710,6 +16735,11 @@ msgctxt "A062_Jaana"
 msgid "\n\n\"Thou needst but ask and I will gladly @join, $G.\""
 msgstr "\n\n\"Non avete che da chiedere, e mi @unirò a voi con gioia, $G.\""
 
+#. risposta a: n
+msgctxt "A062_Jaana"
+msgid "\n\n\"'Tis a joy to me that the mantra was spoken at the shrine of Justice, $G. The courts of Yew need a great many laws to say what justice is.\"*\n\n\"I have but one: when they are hurt, the wolf and the lamb get the same care from me.\""
+msgstr "\n\n\"Che gioia, per me, che il mantra sia risuonato al Santuario della Giustizia, $G. Ai tribunali di Yew servono leggi a non finire per dire che cosa sia la giustizia.\"*\n\n\"A me ne basta una: quando sono feriti, il lupo e l'agnello ricevono da me le stesse cure.\""
+
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A062_Jaana|parole"
 msgid "name"
@@ -18193,6 +18223,10 @@ msgstr "\"Salute a voi, Avatar. "
 msgctxt "A067_Julia"
 msgid "An' what can I be doin' for ye this $T?\""
 msgstr "E che cosa posso fare per voi, oggi?\""
+
+msgctxt "A067_Julia"
+msgid "\n\n\"So the altar of Sacrifice has had its mantra at last. Ach, I'll tell ye what I know of sacrifice.\"*\n\n\"Of all the instruments I made, the best I've never kept. They're always the hardest to let go, an' they're the very ones some poor bard needs most.\""
+msgstr "\n\n\"E così l'altare del Sacrificio ha riavuto il suo mantra. Ah, ve lo dico io che cosa ne so, del sacrificio.\"*\n\n\"Di tutti gli strumenti che ho fatto, i migliori non me li sono mai tenuti. Sono sempre i più duri da lasciar andare, e sono proprio quelli che servono di più a qualche povero bardo.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A067_Julia|parole"
@@ -28188,6 +28222,11 @@ msgstr "\"Allora forse la crisi non è così grave come dicono le voci.\""
 msgctxt "A097_Katrina"
 msgid "\n\n\"If there is aught a humble peasant might do to aid thy quest, $G, I am yours to command.\""
 msgstr "\n\n\"Se un'umile contadina può fare qualcosa per aiutarvi nella vostra impresa, $G, sono ai vostri ordini.\""
+
+#. risposta a: n
+msgctxt "A097_Katrina"
+msgid "\n\n\"The shrine of Humility hath heard its mantra again, $G! In years past I twice set out to go there alone.\"*\n\n\"Both times I caught myself thinking how very humble I must be, and so I turned back home.\""
+msgstr "\n\n\"Il Santuario dell'Umiltà ha sentito di nuovo il suo mantra, $G! Anni fa mi misi in viaggio due volte per andarci da sola.\"*\n\n\"Tutte e due le volte mi sorpresi a pensare quanto dovevo essere umile, e così tornai a casa.\""
 
 #. Parole chiave: separate da virgole, contano solo le prime 4 lettere
 msgctxt "A097_Katrina|parole"

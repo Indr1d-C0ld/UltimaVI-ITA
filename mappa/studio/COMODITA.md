@@ -19,6 +19,9 @@ incantesimi conta anche i reagenti dei compagni accanto quando `reagenti_compagn
 compagno ammaliato non presta più reagenti né chiavi.
 Onda 3 (22-23/12/2026, sessione MOTORE): la dodicesima e la tredicesima, `segno_avatar` e `schermo_largo`
 (l'unica spenta di serie), e la finestra a pagine con la spiegazione di ogni voce (§ «Onda 3 del motore»).
+Onda 4 (23/12/2026, sessione GIOCO): dalla quattordicesima alla diciassettesima, `pannello_lettura`, `nomi_comandi`,
+`salute_leggibile` e `salvataggi_comodi`; la carta W ha i nomi delle città e la vista da vicino, il J l'ultimo colloquio e
+le parole da chiedere, e riprendendo una partita la pergamena dice «L'ultima volta…» (§ «Onda 4 del motore»).
 
 Solo ScummVM (la nostra, `scummvm-it`) e solo Ultima VI. Nel menu di gioco (Esc) c'è un
 pulsante nuovo, **Comodità**, fra «Opzioni di gioco» e «Trucchi». Apre una finestra con una
@@ -60,6 +63,10 @@ Lua e in questo documento.
 | `barra_karma` | Barra del karma | `Karma bar:` | `kComfortKarmaBar` | sì | no | la barra a cinque tacche del karma nel margine dello schermo (nello stile nuovo sopra la mappa) e le righe «Il tuo spirito si fa più leggero…» / «Un'ombra scende sul tuo spirito…» quando cambia fascia. Spenta: niente barra e niente righe, come l'originale e Nuvie; riaccesa, la fascia di quel momento non viene annunciata. Dall'onda 2 un clic sulla barra o sul ritratto dell'Avatar nella sua vista scrive la fascia («Il vostro karma: Viandante onesto.») | audit 15/12/2026, rilievo 7 | **fatta** (`gui/widgets/karma_bar.cpp`; onda 2: `views/actor_view.cpp`) |
 | `segno_avatar` | Segno sull'eroe in lotta | `Mark the Avatar in combat:` | `kComfortAvatarMark` | sì | no | in modo combattimento una freccina d'oro sta sopra il personaggio che si comanda, fra i compagni che si muovono da soli. Spenta: nessun segno, come nell'originale | prova sul campo, 29 | **fatta** (`gui/widgets/map_window.cpp`, `drawAvatarMark`) |
 | `schermo_largo` | Schermo largo 16:9 | `16:9 wide screen:` | `kComfortWideScreen` | **no** | no | 480×270 invece di 320×200: la mappa a tutta altezza (20 per 17 caselle) e a destra il pannello dell'originale, allungato, con quattro righe di pergamena in più. Vale dal prossimo avvio | G2, scelta dell'utente | **fatta** (`nuvie.cpp`, `gui/widgets/background.cpp`; § «Onda 3 del motore») |
+| `pannello_lettura` | Leggere su un libro aperto | `Read on an open book:` | `kComfortReadingPanel` | sì | no | libri, pergamene, il Codice e il diario del J si aprono su un foglio largo, a due colonne (tre sullo schermo largo), invece che in 14 paginette della pergamena; i testi corti stanno in un foglietto sopra la mappa. Spenta: nella pergamena, come nell'originale | onda 4 | **fatta** (`gui/widgets/book_panel.cpp`, `paper.cpp`; § «Onda 4 del motore») |
+| `nomi_comandi` | Nomi dei comandi | `Names of the commands:` | `kComfortCommandNames` | sì | no | col mouse su un'icona dei comandi, al posto della data si legge il nome col suo tasto: «Parla (T)» | onda 4 | **fatta** (`gui/widgets/command_bar.cpp`) |
+| `salute_leggibile` | Segni di cattiva salute | `Signs of ill health:` | `kComfortHealthSigns` | sì | no | accanto ai punti vita «V» per chi è avvelenato e «!» per chi ne ha meno di dieci: prima lo diceva soltanto il colore, verde o rosso | onda 4 | **fatta** (`health_sign` in `misc/comforts.cpp`; `views/party_view.cpp`, `actor_view.cpp`) |
+| `salvataggi_comodi` | Salvataggi comodi | `Easy saves:` | `kComfortEasySaves` | sì | no | la finestra dei salvataggi propone un nome, «Britain, 4 lug 8:42», e F11 salva subito e F12 ricarica, in un posto loro (il 99). Spenta: nessun nome, F11 e F12 sono tasti sconosciuti | onda 4 | **fatta** (`nuvie.cpp`, `metaengine.cpp`, `keybinding/key_actions.cpp`, `gui/saveload*.cpp`) |
 
 Il pulsante del menu è `Comforts` → «Comodità»; i due pulsanti sono `Purist mode` →
 «Modalità purista» e `All on` → «Tutte accese».
@@ -93,10 +100,10 @@ l'aglio. Tipi nuovi vanno prima concordati con il cronista; campi nuovi, facolta
 ci sono già passano così come sono (`registro.py`, `evento()`): si documentano in `TELEMETRIA.md`.
 
 Anche `vivo.json` le porta, nel campo **`comodita`**: `{"dispensa_sicura":1,"portachiavi":0,…,
-"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi tredici) nel suo ordine e in fondo
+"purista":1}`, 1 accesa e 0 spenta, le chiavi di questa tabella (oggi diciassette) nel suo ordine e in fondo
 **`purista`**: 1 se `comforts_purist_mode()`, cioè se tutte stanno al valore della purista
 (`portachiavi`, `reagenti_mancanti`, `reagenti_compagnia`, `ora_lune`, `portali_combattimento`,
-`diario_gioco`, `mappa_mondo`, `canto_bardo`, `barra_karma`, `segno_avatar` e `schermo_largo` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
+`diario_gioco`, `mappa_mondo`, `canto_bardo`, `barra_karma`, `segno_avatar`, `schermo_largo`, `pannello_lettura`, `nomi_comandi`, `salute_leggibile` e `salvataggi_comodi` spente; `dispensa_sicura` e `parole_accentate` come sono). `purista` non è una comodità: chi
 scorre le chiavi la salta. Il campo si aggiorna a ogni scrittura, cioè anche subito dopo «Salva».
 Al sito serve, per esempio, per sapere se in ScummVM al bivacco aglio, uovo e bevande restano
 nello zaino, come nell'originale (`dispensa_sicura` a 1), e se i portali in combattimento fanno come
@@ -152,6 +159,10 @@ Esempio:
     barra_karma=no
     segno_avatar=no
     schermo_largo=no
+    pannello_lettura=no
+    nomi_comandi=no
+    salute_leggibile=no
+    salvataggi_comodi=no
     posizione_mappa_web=si
 
 (questa è la modalità purista con la dispensa e le parole accentate accese, come la dà il
@@ -444,6 +455,9 @@ Strumenti delle prove: `prepara.py` e `giro.sh` nella cartella scratch dell'agen
 
 ## Diario nel gioco (`diario_gioco`, proposta 28)
 
+*Dall'onda 4 il J si legge su un foglio largo, a parti, con l'ultimo colloquio e le parole: § «Onda 4 del motore». Quanto
+segue descrive la pergamena, che resta con `pannello_lettura` spenta.*
+
 F5.7, agente MOTORE-2, 7 ottobre 2026. Il file lo scrive il cronista (`mappa/cronista.py`,
 `DiarioGioco`); il formato è il contratto di `TELEMETRIA.md` §9. Codice: `N:misc/journal.cpp`
 (nuovo), `N:keybinding/key_actions.cpp` (`ActionJournal`), `N:keybinding/keys.cpp` e
@@ -568,6 +582,9 @@ con `u6it.py build --out <scratch>` (cambiavano solo le due tabelle) e copiate.
 Strumenti delle prove nella cartella scratch dell'agente (`f57/diario`): `s.sh`, `gump.ini`.
 
 ## Carta di Britannia (`mappa_mondo`, proposta 32)
+
+*Dall'onda 4 la carta ha i nomi delle città, il segno d'oro della compagnia e, con un secondo W, la vista da vicino: § «Onda 4
+del motore».*
 
 F6.7, lavoro motore 2, 14 ottobre 2026 (`PROGETTO_F6.md` §3.9, decisioni D42-D45 a, D51 a; la ricerca è in
 `_lavoro/f6/motore.md` §1). Codice: `N:gui/widgets/world_map.h` e `world_map.cpp` (nuovi), `N:keybinding/key_actions.cpp`
@@ -903,3 +920,66 @@ un dialogo ha contato l'oro dell'Avatar e non è passata una moneta, alla fine u
 più («Shamino ha più oro di voi: 65 monete.», `Converse::tell_companions_gold`); una parola scritta quando il
 personaggio ha già chiuso il dialogo non diventa più una fila di comandi («La conversazione è finita.»,
 `Events::drop_word_after_talk`). Le ultime due non hanno una voce loro: valgono fuori dalla purista.
+
+## Onda 4 del motore (23 dicembre 2026)
+
+Sessione GIOCO. Resoconto, prove e schermate: `analisi-2026-12-22/onda4/gioco.md`. Nessun Lua: `ultima.dat` non cambia.
+
+**La carta W che orienta** (`mappa_mondo`; `N:gui/widgets/world_map.cpp`, `town_map.cpp`, `N:misc/places.cpp`,
+`N:fonts/tiny_font.cpp`). Sulla carta ci sono i nomi delle città, quelli della carta di stoffa della scatola, e una freccina
+d'oro dice dove siete (se coprirebbe un nome si mette sotto e punta in su: dal castello copriva «Empath Abbey»). Se siete in una città, o vicino, la riga in basso dice «W: Britain da vicino»: un altro W (o un clic
+sulla riga) apre la pianta del luogo, con le porte segnate, le botteghe con la loro insegna e «Siete qui». Frecce o
+trascinamento la muovono, Tab torna a Britannia, W o Esc chiudono.
+- **Niente segreti.** La pianta mostra solo ciò che dalle strade e dalle stanze si raggiunge: le stanze chiuse da muri senza
+  porta restano coperte, e così le porte segrete e la valle nascosta di Buccaneer's Den (`hide_unseen`, `find_mountains`). I
+  nomi sono quelli stampati nel 1990: nessun sotterraneo, nessun santuario.
+- Il carattere piccolo (`TinyFont`, 5 pixel) è disegnato per questa carta coi colori del gioco.
+
+**Il foglio largo** (`pannello_lettura`; `N:gui/widgets/book_panel.cpp`, `paper.cpp`). Libri, pergamene, i piani del pallone, il
+libro dei cerchi, il Codice e il J. Frecce, PagSu e PagGiù, rotella e clic sfogliano; Spazio e Invio vanno avanti e alla fine
+chiudono; Esc chiude. Un testo che sta in una pagina sola è un foglietto sopra la mappa. Cartelli e lapidi restano nella
+pergamena. Le righe sono di 17 lettere come nella pergamena, quindi gli a capo dei libri non cambiano.
+- Un clic vale solo se comincia e finisce sul foglio (`pressed`): il foglio si apre alla pressione, e il rilascio dello stesso
+  clic lo richiudeva. Per un foglio nuovo va provato **col mouse**, dalla mappa e dall'inventario, oltre che con la tastiera.
+
+**Il J a parti** (`diario_gioco`; `N:misc/journal.cpp`, `talk_notes.cpp`). Linguette Diario, Cronaca, Missioni, Colloquio,
+Parole, Canto (Tab passa alla prossima; compaiono solo quelle che hanno qualcosa).
+- **Colloquio**: l'ultima conversazione, con le vostre domande. Si ricorda finché il gioco resta aperto e si dimentica
+  caricando una partita.
+- **Parole**: per ogni personaggio, «Da chiedere» e «Già chieste», solo fra le parole viste evidenziate. Le scrive il cronista
+  in `privato/taccuino_parole.txt` (`TELEMETRIA.md` §12) e il motore ci unisce quelle dell'ultima conversazione. Mentre
+  parlate con qualcuno, **Tab** mostra le sue: un clic su una di quelle da chiedere la chiede (`MsgScroll::ask_word`), una
+  lettera chiude il foglio e comincia la domanda. I nomi propri hanno la maiuscola se l'aveva il testo (`is_a_name`).
+- Con `pannello_lettura` spenta le parti vengono una dopo l'altra nella pergamena, ed Esc salta alla prossima.
+
+**«L'ultima volta…»** (`diario_gioco`; `journal_tell_last_time`). Al primo caricamento dopo l'avvio la pergamena dice dove
+eravate, che cosa avevate fatto e che cosa fare. Il testo è del cronista (`privato/ultima_volta.txt`, `TELEMETRIA.md` §11): se
+manca, o non parla del salvataggio caricato (minuti di gioco e posizione), silenzio. Se con il titolo riempie la pergamena, si
+ferma a fine pagina e un tasto va avanti.
+
+**Nomi dei comandi** (`nomi_comandi`). Il tasto fra parentesi è quello in vigore: se lo avete cambiato, cambia anche lì.
+
+**Segni di cattiva salute** (`salute_leggibile`). «V» veleno, «!» meno di dieci punti vita, «V!» tutti e due; nell'elenco della
+compagnia e nella scheda del personaggio, a sinistra del numero. I colori restano.
+
+**Salvataggi comodi** (`salvataggi_comodi`; `NuvieEngine::proposeSaveName`, `quickSaveUltima6`; `Engine::proposeSaveName`).
+- Il nome proposto è luogo, data e ora del gioco, «Britain, 4 lug 8:42», pronto da cambiare. Un nome scritto da voi non si
+  tocca, neanche se somiglia («Da Cullen, ore 9»): su un posto già usato si propone quello nuovo solo se il vecchio era nato
+  così, cioè è un luogo e una data nella forma di oggi o in quella dei primi giorni (`is_place_and_date`).
+- Il nome si legge intero sotto la figurina della griglia: `name_that_fits` misura la scritta e, se è lunga, toglie prima l'ora,
+  poi accorcia il luogo (`place_name(…, brief)`: «Castello», «Sotterraneo 3»), poi toglie la data. Il luogo resta sempre.
+- **F11** salva e **F12** carica, nel posto 99 («Rapido: …»). Prima di caricare il gioco fa l'autosalvataggio (se in ScummVM è
+  acceso): chi sbaglia tasto ritrova la partita nel posto 0. Si era provato Ctrl+F11 per caricare, ma quando il gioco è
+  occupato ScummVM legge Ctrl in ritardo, e il caricamento diventava un salvataggio sopra quello da riprendere.
+- Dalla carta, dalla pianta e da un foglio F11 e F12 chiudono e poi agiscono. Dove non si può lo dicono sulla mappa
+  (`tellNoQuickSave`): «Non si salva mentre parlate.», «Finite prima quello che state facendo.».
+
+**Gamepad** (senza comodità: chi non lo collega non vede nulla). ScummVM dava già il puntatore alla levetta sinistra, i clic ad A
+e B e il menu a Start. In più, solo per Ultima VI (`U6MoreInputs` in `N:metaengine.cpp`): la croce cammina, anche tenuta premuta
+(`KeyBinder::repeat_pad_walk`), X usa, Y parla, il dorsale sinistro guarda, il grilletto sinistro prende, il destro apre e
+chiude il combattimento, la pressione della levetta sinistra annulla e quella della destra conferma. Tutto si cambia dai «Tasti» di
+ScummVM. Per scrivere nelle conversazioni serve la tastiera, o le parole cliccabili.
+
+**Difetti corretti** (`traduzione/bug_originali.md`): la finestra che diventava 640×480, «Pixel non quadrati» che non faceva nulla,
+i due comandi rapidi scambiati nella barra dei comandi nuova, lo spazio in testa a una domanda, le lettere perse scrivendo con più
+pagine in attesa, i segni di interpunzione da soli a capo. Gli ultimi due e lo spazio restano com'erano nella purista.

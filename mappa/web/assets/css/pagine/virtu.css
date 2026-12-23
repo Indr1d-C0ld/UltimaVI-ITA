@@ -57,6 +57,11 @@
 .virtu-scheda .titolo-virtu strong { font-weight: normal; color: var(--inchiostro-scena); font-family: var(--f-narrativa); }
 .virtu-scheda .conto-scheda { font-family: var(--f-lettura); font-size: .875rem; color: var(--spento); }
 .virtu-scheda .barra-virtu { width: 100%; }
+/* in una pagina stretta la barra va sotto il titolo: accanto, i nomi lunghi (Perseveranza) le finivano sopra (onda 4) */
+@container pagina (max-width: 499px) {
+  .virtu-scheda > summary { grid-template-columns: auto 1fr auto; row-gap: var(--px); }
+  .virtu-scheda .barra-virtu { grid-row: 2; grid-column: 2 / -1; }
+}
 /* la runa spenta finche' non e' stata nello zaino, col retino del gioco, come nella sala dei Traguardi */
 .runa-spenta, .runa-accesa { position: relative; display: inline-block; line-height: 0; }
 .runa-spenta::after { content: ""; position: absolute; inset: 0;
@@ -68,6 +73,12 @@
   padding-top: calc(3 * var(--px)); }
 .corpo-virtu h4 { margin: calc(4 * var(--px)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
 .corpo-virtu .perche-virtu { margin: 0 0 calc(2 * var(--px)); color: var(--spento); font-style: italic; }
+.corpo-virtu .perche-virtu cite { font-style: normal; font-size: .875rem; white-space: nowrap; }
+.corpo-virtu .perche-virtu cite::before { content: "— "; }
+/* perche' una voce sta in quel nodo (onda 4, il cerchio dei gargoyle): sotto la voce, col filo a sinistra come le citazioni */
+.legame-virtu { display: block; margin: 0 0 calc(2 * var(--px)); padding-left: calc(4 * var(--px)); border-left: var(--px) solid var(--filo);
+  text-indent: 0; font-size: .875rem; font-style: italic; color: var(--spento); }
+.legame-missione { margin: 0; }
 .fatti-virtu { display: grid; grid-template-columns: auto 1fr; gap: 0 calc(6 * var(--px)); margin: 0; }
 .fatti-virtu dt { color: var(--spento); }
 .fatti-virtu dd { margin: 0; }

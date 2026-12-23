@@ -1,0 +1,275 @@
+{
+ "_nota": "Generato da mappa/strumenti/genera_biblioteca.py (che spiega i campi e dice le fonti delle note): non modificare a mano. Lo legge solo inc/api_biblioteca.php, che applica lo spoiler.",
+ "ere": [
+  {
+   "id": "prima",
+   "titolo": "La Prima Era delle Tenebre",
+   "testi": [
+    62
+   ],
+   "nota": {
+    "gioco": "Ultima I",
+    "anno": 1981,
+    "testo": "Mondain non si poteva uccidere, finché durava la sua Gemma dell'Immortalità: bisognava tornare indietro nel tempo e distruggerla prima che fosse compiuta."
+   },
+   "voci": [
+    {
+     "id": "statua_mondain",
+     "npc": 189,
+     "nome": "La statua di Mondain",
+     "luogo": "nelle catacombe",
+     "inizio": "ricordate come fosse ieri la vostra vittoria su mondain",
+     "fine": "per frantumare la sua gemma del potere",
+     "nota": {
+      "gioco": "Ultima I",
+      "anno": 1981,
+      "testo": "Le quattro pietre sono le gemme che muovevano la macchina del tempo."
+     }
+    },
+    {
+     "id": "zeke_battaglia",
+     "npc": 150,
+     "luogo": "vicino a Yew",
+     "inizio": "fu una brutta faccenda ma mondain andava fermato",
+     "fine": "fu una brutta faccenda ma mondain andava fermato",
+     "nota": {
+      "gioco": "Ultima VI",
+      "anno": 1990,
+      "testo": "Nella cronologia della saga Mondain cadde ben più di un secolo prima: Zeke ne parla come di cosa sua, e il gioco non spiega altro."
+     }
+    },
+    {
+     "id": "zeke_eta",
+     "npc": 150,
+     "luogo": "vicino a Yew",
+     "inizio": "si vede che non siete di queste parti",
+     "fine": "finche l avatar e vivo"
+    },
+    {
+     "id": "gideon_sgherri",
+     "npc": 83,
+     "luogo": "a Skara Brae",
+     "inizio": "quando gli sgherri di mondain uccisero sua moglie",
+     "fine": "quando gli sgherri di mondain uccisero sua moglie"
+    },
+    {
+     "id": "yorl_tempesta",
+     "npc": 86,
+     "luogo": "a Skara Brae",
+     "inizio": "io dico che fu opera di mondain",
+     "fine": "fu allora che persi mio padre"
+    },
+    {
+     "id": "yorl_scagnozzo",
+     "npc": 86,
+     "luogo": "a Skara Brae",
+     "inizio": "un tempo era uno degli scagnozzi di mondain",
+     "fine": "gli girerei al largo"
+    },
+    {
+     "id": "ephemerides_sosaria",
+     "npc": 35,
+     "luogo": "a Moonglow",
+     "inizio": "le maree di britannia dipendono dall azione delle due lune",
+     "fine": "sul nostro mondo sosaria",
+     "nota": {
+      "gioco": "Ultima IV",
+      "anno": 1985,
+      "testo": "Sosaria era il nome del mondo nei primi giochi: diventò Britannia dopo la caduta della Triade del Male."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seconda",
+   "titolo": "La Seconda Era delle Tenebre",
+   "testi": [
+    63
+   ],
+   "nota": {
+    "gioco": "Ultima II",
+    "anno": 1982,
+    "testo": "Quella caccia a Minax si svolgeva sulla Terra, attraverso porte aperte nel tempo: solo i giochi successivi la raccontarono come una storia di Sosaria."
+   },
+   "voci": [
+    {
+     "id": "statua_minax",
+     "npc": 190,
+     "nome": "La statua di Minax",
+     "luogo": "nelle catacombe",
+     "inizio": "ricordate molto bene la vostra vittoria su minax",
+     "fine": "distruggeste le sue opere malvagie"
+    }
+   ]
+  },
+  {
+   "id": "terza",
+   "titolo": "La Terza Era delle Tenebre",
+   "testi": [
+    64
+   ],
+   "nota": {
+    "gioco": "Ultima III: Exodus",
+    "anno": 1983,
+    "testo": "Exodus, figlio di Mondain e Minax, era in parte creatura e in parte macchina: lo si fermava con quattro carte, inserite nell'ordine giusto."
+   },
+   "voci": [
+    {
+     "id": "statua_exodus",
+     "npc": 191,
+     "nome": "La statua di Exodus",
+     "luogo": "nelle catacombe",
+     "inizio": "ricordate ancora vividamente la vostra vittoria su exodus",
+     "fine": "inducendola a distruggere se stessa"
+    }
+   ]
+  },
+  {
+   "id": "ricerca",
+   "titolo": "La Ricerca dell'Avatar",
+   "testi": [
+    65
+   ],
+   "nota": {
+    "gioco": "Ultima IV: Quest of the Avatar",
+    "anno": 1985,
+    "testo": "Non c'era un nemico da abbattere: si diventava Avatar praticando le otto virtù, e il Codex attendeva in fondo al Grande Abisso Stigio."
+   },
+   "voci": [
+    {
+     "id": "terri_madre",
+     "npc": 30,
+     "luogo": "a Britain",
+     "inizio": "mia madre mi raccontava storie su di voi quando ero bambina",
+     "fine": "subito dopo che recuperaste il codex"
+    },
+    {
+     "id": "lord_british_sguardo",
+     "npc": 5,
+     "luogo": "nel suo castello",
+     "inizio": "ho visto quello sguardo una volta sola",
+     "fine": "ovunque vi porti la vostra missione"
+    }
+   ]
+  },
+  {
+   "id": "guerrieri",
+   "titolo": "Guerrieri del Destino",
+   "testi": [
+    66
+   ],
+   "nota": {
+    "gioco": "Ultima V: Warriors of Destiny",
+    "anno": 1988,
+    "testo": "I tre Signori delle Ombre erano nati dai frammenti della Gemma di Mondain. Blackthorn, sconfitto, scelse l'esilio al processo."
+   },
+   "voci": [
+    {
+     "id": "finn_travestito",
+     "npc": 163,
+     "luogo": "a Britain",
+     "inizio": "anche lui e travestito sapete",
+     "fine": "in realta e blackthorn"
+    },
+    {
+     "id": "finn_giullare",
+     "npc": 163,
+     "luogo": "a Britain",
+     "inizio": "ho deciso che l esilio era una pena troppo dura per lui",
+     "fine": "prendere in giro il mio naso",
+     "nota": {
+      "gioco": "Ultima V",
+      "anno": 1988,
+      "testo": "L'esilio di Blackthorn c'era stato davvero: lo portò via una porta lunare rossa. Il resto lo racconta Finn."
+     }
+    }
+   ]
+  },
+  {
+   "id": "falso_profeta",
+   "titolo": "Il Falso Profeta",
+   "testi": [
+    112
+   ],
+   "nota": {
+    "gioco": "Ultima VI: The False Prophet",
+    "anno": 1990,
+    "testo": "Questa storia la state scrivendo voi. Nella saga comincia poco più di vent'anni dopo il ritorno di Lord British."
+   },
+   "voci": [
+    {
+     "id": "taynith_abisso",
+     "npc": 136,
+     "luogo": "con gli zingari",
+     "inizio": "abisso montagne e gorgo",
+     "fine": "non riesco a capire che cosa significhi"
+    }
+   ]
+  },
+  {
+   "id": "altri_mondi",
+   "titolo": "Voci da altri mondi",
+   "testi": [
+    61,
+    68,
+    60,
+    67
+   ],
+   "note_testi": {
+    "61": {
+     "gioco": "Knights of Legend",
+     "anno": 1989,
+     "testo": "Un altro gioco di Origin, la casa di Ultima: liberare Seggallion era la grande impresa."
+    },
+    "68": {
+     "gioco": "Caverns of Freitag",
+     "anno": 1982,
+     "testo": "Il gioco di David Shapiro, che poi lavorò a Ultima VI e ci si ritrovò dentro: il suo alter ego è Dr. Cat, il taverniere di Paws."
+    },
+    "60": {
+     "gioco": "Tangled Tales",
+     "anno": 1989,
+     "testo": "Un altro gioco di Origin, sulle disavventure di un apprendista mago."
+    },
+    "67": {
+     "gioco": "Windwalker",
+     "anno": 1989,
+     "testo": "Un altro gioco di Origin, il seguito di Moebius."
+    }
+   },
+   "voci": [
+    {
+     "id": "seggallion_terra",
+     "npc": 162,
+     "luogo": "a Serpent's Hold",
+     "inizio": "una terra a voi sconosciuta ne sono certo",
+     "fine": "sconosciuta quanto la vostra lo e per me"
+    },
+    {
+     "id": "seggallion_pildar",
+     "npc": 162,
+     "luogo": "a Serpent's Hold",
+     "inizio": "non e molto diverso dal vostro mondain",
+     "fine": "non e molto diverso dal vostro mondain",
+     "nota": {
+      "gioco": "Knights of Legend",
+      "anno": 1989,
+      "testo": "Parla di Pildar, il signore oscuro che nel suo gioco lo teneva prigioniero."
+     }
+    },
+    {
+     "id": "gertan_freitag",
+     "npc": 124,
+     "luogo": "a Cove",
+     "inizio": "allora avete sentito della volta che uccisi il grande drago freitag",
+     "fine": "e passato tanto tempo",
+     "nota": {
+      "gioco": "Caverns of Freitag",
+      "anno": 1982,
+      "testo": "La bestia che si affrontava in quel gioco. Il nome veniva da un drago di pezza dell'autore."
+     }
+    }
+   ]
+  }
+ ]
+}

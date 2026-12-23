@@ -70,6 +70,9 @@
      passi, i passi sciolti, i traguardi e le ombre, il karma, e il conto per accenderla (fatti / totale). */
   function bilancio(v) {
     var liv = U6.spoiler(), tutto = liv >= 2;
+    // onda 4: perche' una voce sta in questo nodo (virtu.json 'legami', il cerchio dei gargoyle): e' una battuta di chi
+    // s'incontra piu' avanti, quindi solo accanto a cio' che e' compiuto, o con «Tutto»
+    var legame = function (k, compiuto) { var l = (v.legami || {})[k]; return l && (compiuto || tutto) ? l.testo : null; };
     var visti = {}, fatti = 0, totale = 0, coperti = { missioni: 0, passi: 0, traguardi: 0 };
     var missioni = (v.missioni || []).map(function (id) {
       var q = missione(id);
@@ -85,7 +88,7 @@
       var vediEsclusi = esclusoVisibile(q, liv);
       var mostrati = passi.filter(function (p) { return p.stato === 'fatto' || (p.stato === 'escluso' ? vediEsclusi : tutto); });
       var nascosti = passi.filter(function (p) { return p.stato === 'manca' && !tutto; }).length;
-      return { titolo: q.titolo, n: n, di: passi.length - esclusi, esclusi: vediEsclusi ? esclusi : 0, passi: mostrati, coperti: nascosti };
+      return { legame: legame(id, n > 0 && n === passi.length - esclusi), titolo: q.titolo, n: n, di: passi.length - esclusi, esclusi: vediEsclusi ? esclusi : 0, passi: mostrati, coperti: nascosti };
     }).filter(Boolean);
     var sciolti = [];
     (v.passi || []).forEach(function (k) {
@@ -101,7 +104,8 @@
       }
       totale++;
       if (s === 'fatto') fatti++;
-      if (s === 'fatto' || tutto) sciolti.push({ k: k, testo: p.testo, fare: p.da_fare || p.testo, stato: s }); else coperti.passi++;
+      if (s === 'fatto' || tutto) sciolti.push({ k: k, testo: p.testo, fare: p.da_fare || p.testo, stato: s,
+        legame: legame(k, s === 'fatto') }); else coperti.passi++;
     });
     var traguardi = [];
     (v.traguardi || []).forEach(function (id) {
@@ -113,7 +117,8 @@
       var sp = typeof t.spoiler === 'number' ? t.spoiler : 0;
       var titoloVisibile = preso || tutto || (liv === 1 && !t.segreto && sp <= 1);
       var descr = preso || tutto || (!t.segreto && sp === 0);
-      if (titoloVisibile) traguardi.push({ id: id, titolo: t.titolo, descrizione: descr ? t.descrizione : null, preso: preso });
+      if (titoloVisibile) traguardi.push({ id: id, titolo: t.titolo, descrizione: descr ? t.descrizione : null, preso: preso,
+        legame: legame(id, preso) });
       else coperti.traguardi++;
     });
     // le ombre: i traguardi che offendono la virtù, solo quelli sbloccati (con «Tutto» anche le ombre evitate)
@@ -277,6 +282,7 @@
   function voceStato(s) { return s === 'fatto' ? 'compiuto' : s === 'escluso' ? 'un\'altra strada' : 'da fare'; }
   // un passo da fare all'imperativo (da_fare del catalogo), uno fatto al passato; un passo escluso (onda 3): barrato, poi «Un'altra strada:» e il ricordo di cio' che e' successo, come nel Diario; la
   // dicitura si legge una volta sola (codice-onda2.md 18)
+  function rigaLegame(t) { return t ? '<span class="legame-virtu">' + esc(t) + '</span>' : ''; }
   function elencoPassi(passi) {
     return '<ul class="passi-virtu">' + passi.map(function (p) {
       if (p.stato === 'escluso') {
@@ -284,7 +290,7 @@
           '<span class="etichetta-strada">Un\'altra strada' + (p.ricordo ? ':</span> ' + esc(p.ricordo) : '.</span>') + '</li>';
       }
       return '<li class="passo-' + p.stato + '"><span class="segno-passo" aria-hidden="true">' + (p.stato === 'manca' ? '○' : '●') +
-        '</span> ' + esc(p.stato === 'manca' ? p.fare : p.testo) + ' <span class="nascosto">(' + voceStato(p.stato) + ')</span></li>';
+        '</span> ' + esc(p.stato === 'manca' ? p.fare : p.testo) + ' <span class="nascosto">(' + voceStato(p.stato) + ')</span>' + rigaLegame(p.legame) + '</li>';
     }).join('') + '</ul>';
   }
   function coperti(c) {
@@ -303,7 +309,8 @@
       '<span class="barra-avanzamento piccola barra-virtu" role="img" aria-label="' + Math.round(b.parte * 100) + ' per cento"><span style="width:' + (b.parte * 100).toFixed(1) + '%"></span></span>' +
       '<span class="numero conto-scheda">' + b.fatti + '/' + b.totale + '</span></summary>';
     var c = '<div class="corpo-virtu">';
-    if (v.perche) c += '<p class="perche-virtu">' + esc(v.perche) + '</p>';
+    // il perche' del cerchio dei gargoyle e' una citazione: il libro da cui viene ('perche_da', onda 4)
+    if (v.perche) c += '<p class="perche-virtu">' + esc(v.perche) + (v.perche_da ? ' <cite>' + esc(v.perche_da) + '</cite>' : '') + '</p>';
     var fatti = [];
     if (v.citta) fatti.push('<dt>Città</dt><dd>' + esc(v.citta) + '</dd>');
     if (b.runa !== null) fatti.push('<dt>Runa</dt><dd>' + (b.runa ? 'avuta' : 'non ancora') + '</dd>');
@@ -314,14 +321,14 @@
     if (fatti.length) c += '<dl class="fatti-virtu">' + fatti.join('') + '</dl>';
     b.missioni.forEach(function (m) {
       c += '<h4>' + esc(m.titolo) + ' <span class="nota-grigia">' + m.n + '/' + m.di +
-        (m.esclusi ? ' · ' + esc(plurale(m.esclusi, 'passo', 'passi')) + ' per un\'altra strada' : '') + '</span></h4>' + elencoPassi(m.passi) +
+        (m.esclusi ? ' · ' + esc(plurale(m.esclusi, 'passo', 'passi')) + ' per un\'altra strada' : '') + '</span></h4>' + (m.legame ? '<p class="legame-missione">' + rigaLegame(m.legame) + '</p>' : '') + elencoPassi(m.passi) +
         (m.coperti ? '<p class="nota-grigia">' + esc(plurale(m.coperti, 'passo ancora coperto', 'passi ancora coperti')) + '.</p>' : '');
     });
     if (b.sciolti.length) c += '<h4>Sul cammino</h4>' + elencoPassi(b.sciolti);
     if (b.traguardi.length) {
       c += '<h4>Traguardi</h4><ul class="traguardi-virtu">' + b.traguardi.map(function (t) {
         return '<li class="' + (t.preso ? 'preso' : 'da-prendere') + '"' + (t.descrizione ? ' title="' + esc(t.descrizione) + '"' : '') + '>' +
-          '<span aria-hidden="true">' + (t.preso ? '☥' : '○') + '</span> ' + esc(t.titolo) + (t.preso ? '' : ' <span class="nascosto">(da sbloccare)</span>') + '</li>';
+          '<span aria-hidden="true">' + (t.preso ? '☥' : '○') + '</span> ' + esc(t.titolo) + (t.preso ? '' : ' <span class="nascosto">(da sbloccare)</span>') + rigaLegame(t.legame) + '</li>';
       }).join('') + '</ul>';
     }
     if (b.ombre.length) {
@@ -370,13 +377,14 @@
         var schede = ce.virtu.map(function (v) { return scheda(v, ce); }).join('');
         var principi = ce.principi.filter(function (p) { return (p.missioni || []).length || (p.passi || []).length || (p.traguardi || []).length; })
           .map(function (p) { return scheda({ id: p.id, nome: p.nome, principi: [p.id], colore: p.colore, missioni: p.missioni, passi: p.passi,
-            traguardi: p.traguardi, ombre: [], perche: p.perche,
+            traguardi: p.traguardi, ombre: [], perche: p.perche, perche_da: p.perche_da, legami: p.legami,
             // la statua e la sillaba di un principio gargoyle: a passo compiuto (l'avete ascoltata) o con «Tutto»
             statua: p.statua && (liv >= 2 || statoPasso('sacra_missione/' + p.id) !== 'manca') ? p.statua : null,
             mantra: p.sillaba && (liv >= 2 || statoPasso('sacra_missione/' + p.id) !== 'manca') ? p.sillaba : null, mantraNoto: true, etichettaMantra: 'Sillaba',
             sotto: p.fiamma || '' }, ce); }).join('');
         var centro = ce.centro ? scheda({ id: ce.id + '-centro', nome: ce.centro.nome, principi: [], colore: '#868686', missioni: ce.centro.missioni,
-          passi: [], traguardi: ce.centro.traguardi, ombre: ce.centro.ombre, sotto: '' }, ce) : '';
+          passi: [], traguardi: ce.centro.traguardi, ombre: ce.centro.ombre, perche: ce.centro.perche, perche_da: ce.centro.perche_da,
+          legami: ce.centro.legami, sotto: '' }, ce) : '';
         fig.insertAdjacentHTML('beforeend', '<div class="schede-virtu">' + schede + '</div>' +
           (principi ? '<h4 class="sotto-cerchio">I principi</h4><div class="schede-virtu">' + principi + '</div>' : '') +
           (centro ? '<h4 class="sotto-cerchio">Al centro</h4><div class="schede-virtu">' + centro + '</div>' : ''));

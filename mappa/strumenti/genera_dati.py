@@ -178,6 +178,29 @@ def leggi_oggetti(buf, pos):
     return objs, pos
 
 
+def senza_fotogrammi(lista):
+    for v in lista:
+        v.pop('f', None)
+        senza_fotogrammi(v.get('dentro', []))
+
+
+def solo_i_fotogrammi_che_servono(lista):
+    """Il fotogramma (f) resta solo dove, nella stessa casella e nei suoi contenitori, ci sono oggetti dello stesso tipo con
+    nomi diversi (le pozioni di un armadietto, ognuna col suo colore): serve alla Mappa per togliere quella raccolta."""
+    def tutti(v):
+        yield v
+        for x in v.get('dentro', []):
+            yield from tutti(x)
+    per = {}
+    for v in lista:
+        for x in tutti(v):
+            per.setdefault((v['x'], v['y'], x['o']), []).append(x)
+    for gruppo in per.values():
+        if len({x['n'] for x in gruppo}) == 1:
+            for x in gruppo:
+                x.pop('f', None)
+
+
 def stackable(obj_n):
     return obj_n in {55, 56, 63, 88, 89, 90, 77, 83, 128, 129} | rng(65, 72)
 
@@ -584,7 +607,7 @@ def main():
                 # porte, navi, contenitori, uova: il byte non e' una quantita' (robustezza dello
                 # scafo, probabilita' di schiusa...)
                 qty = 1
-            v = dict(o=o['obj'], n=nome(o, qty), q=qty if qty > 1 else None)
+            v = dict(o=o['obj'], n=nome(o, qty), q=qty if qty > 1 else None, f=o['frame'])
             if o['obj'] in {332, 333, 151, 152, 143, 255, 254, 59, 61, 60}:
                 # come U6UseCode::look_sign: qualita' 0 e' muta, tranne il libro (151) che apre il 126
                 if o['qual']:
@@ -603,8 +626,11 @@ def main():
             else:                                        # inventario di un attore
                 inventari.setdefault(o['x'], []).append(v)
 
+    for v in inventari.values():
+        senza_fotogrammi(v)                              # quello che le persone hanno addosso non sta sulla carta
     # i contenitori vuoti non sono tesori
     for lv in oggetti:
+        solo_i_fotogrammi_che_servono(oggetti[lv])
         for v in oggetti[lv]:
             if v['c'] == 'tesori' and v['o'] in {98, 99, 176, 186, 188, 191, 192} and not v.get('dentro'):
                 v['c'] = 'altro'

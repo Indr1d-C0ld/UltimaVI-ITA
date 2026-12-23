@@ -106,6 +106,11 @@ da sé se mancano).
     python3 tools/test_partita.py               # esportare e importare la partita, archivi guasti compresi
     python3 mappa/strumenti/fasi/tutti.py       # le righe dei listati citate dai dati del sito sono quelle di oggi?
     python3 mappa/strumenti/fasi/prova_fasi.py  # i generatori che le scrivono
+    python3 mappa/strumenti/genera_strade.py --controlla   # la griglia delle strade, le porte e la guida tornano coi file del gioco?
+    python3 mappa/strumenti/genera_coperture.py --controlla   # il pavimento sotto gli oggetti raccolti torna con le tessere?
+    node mappa/strumenti/prova_strade.mjs       # «Come ci arrivo»: sedici mete ripercorse passo per passo (senza Node si salta)
+    python3 mappa/strumenti/prova_guida.py      # la guida del pellegrino, gli oggetti raccolti e «Quando vi perdete» su un sito finto
+    python3 mappa/strumenti/prova_rete.py       # il leggio sulla rete di casa, attaccato da dispositivi finti (loopback)
     tools/controlla_patch.sh [--clona]          # la patch si applica a v2.9.0? con --clona da GitHub, come la CI
 
 La CI (`.github/workflows/collaudi.yml`) lancia `collauda.sh --statici`, `controlla_patch.sh --clona` e
@@ -203,7 +208,8 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   sicura, portachiavi di compagnia, quali reagenti mancano, reagenti dai compagni,
   parole accentate cliccabili, data e lune dagli orologi, portali in combattimento,
   diario nel gioco, carta di Britannia, canto del bardo, barra del karma, segno sull'eroe in
-  combattimento, schermo largo 16:9), tutte accese di serie tranne lo schermo largo, in due pagine con la
+  combattimento, schermo largo 16:9, lettura su un libro aperto, nomi dei comandi, segni di cattiva
+  salute, salvataggi comodi), tutte accese di serie tranne lo schermo largo, in tre pagine con la
   spiegazione di ognuna, e la **modalità purista** che le spegne tutte tranne la dispensa sicura e le parole accentate (correggono
   difetti di Nuvie e della traduzione, non aggiungono comodità). Chi gioca già nella purista
   trova spente anche le comodità nuove, senza riscrivere il file `preferenze` (F6.7, D51 a:
@@ -336,8 +342,15 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   `core/egg_manager.cpp`); il libro di magia anche dalla tastiera; le parole scritte a dialogo finito non sono comandi;
   Alt+S (la schermata) anche dove Nuvie spegne la mappa dei tasti: dialoghi, menu, diario, scene (`core/events.cpp`,
   `Events::pollEvent`).
+- **Onda 4** (dicembre 2026; `mappa/studio/COMODITA.md`, «Onda 4 del motore»): i nomi delle città sulla carta W e la pianta
+  del luogo (`gui/widgets/world_map.cpp`, `town_map.cpp`, `misc/places.cpp`, `fonts/tiny_font.cpp`); il foglio largo per libri
+  e diario (`gui/widgets/book_panel.cpp`, `paper.cpp`); l'ultima conversazione e le parole (`misc/talk_notes.cpp`,
+  `taccuino_parole.txt`) e «L'ultima volta…» (`misc/journal.cpp`, `ultima_volta.txt`); gli eventi `raccolta` e `posa`
+  (`misc/obj_log.cpp`; `TELEMETRIA.md` §3); nomi dei comandi, segni della salute, nome proposto e tasti rapidi dei
+  salvataggi (`Engine::proposeSaveName`), gamepad (`metaengine.cpp`, `U6MoreInputs`); la finestra dopo lo schermo intero
+  (`backends/graphics/openglsdl/openglsdl-graphics.cpp`) e «Pixel non quadrati» (`screen/screen.cpp`).
 
-La patch tocca 116 file (107 all'onda 2 e 103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
+La patch tocca 142 file (116 all'onda 3, 107 all'onda 2 e 103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
 `engines/ultima/metaengine.cpp`); i file nuovi entrano in `git diff` con `git add -N`. Tutti i
 cambi del motore che valgono solo per Ultima VI controllano il gioco: dalla F6.8 anche quelli della
 finestra di testo, dell'aiuto dei tasti e dei modificatori da soli della F6.7 (D47:
@@ -755,6 +768,16 @@ Correzioni fatte:
   ScummVM (`mappa/studio/_lavoro/f6/prove/f68/fentrissa/LEGGIMI.txt`); il listino delle botteghe dice
   «corretto nella versione italiana». Con la stessa F6.8 la nostra ScummVM non crea più la moneta
   di `NEW` di 0 (sezione «ScummVM»).
+- **Onda 4, i compagni ai loro santuari e quattro meraviglie** (lotto R5, analisi del 22/12/2026). Nove battute nuove,
+  una volta sola, con lo schema della F6.2: Mariah (`A033_Mariah`, bit 3), Geoffrey (`A007_Geoffrey`, bit 5), Jaana
+  (`A062_Jaana`, bit 1), Julia (`A067_Julia`, bit 2) e Katrina (`A097_Katrina`, bit 1) dopo la meditazione al santuario
+  della loro virtù (bit 0 di 192, 194, 195, 196, 199); Nystul (`A006_Nystul`, bit 3) col Cubo del Vortice nella
+  compagnia, Shamino (`A003_Shamino`, bit 5) con la Lente di Britannia e quella gargoyle riparata, Dupre (`A002_Dupre`,
+  bit 5) con l'Amuleto della Sottomissione addosso all'Avatar, Iolo (`A004_Iolo`, bit 6) con la mongolfiera montata
+  (420, che si porta ripiegata). Le battute reggono anche se chi parla non era nella compagnia, o se a meditare è stato
+  un compagno («Who will meditate?»), e non nominano ciò che chi gioca può non avere davanti.
+  Niente karma, oggetti o parole nuove; una reazione per conversazione, anche con quelle di prima. In `mod/converse` ora
+  i listati sono 76. Provate con l'interprete, ramo per ramo; non ancora viste in ScummVM.
 - Script e testi: vedi `traduzione/bug_originali.md`.
 
 ## Copie della partita

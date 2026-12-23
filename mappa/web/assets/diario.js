@@ -44,7 +44,9 @@
     canto: ['Canti', 697, 'magenta'],
     // onda 3 (dal cronista, campo.md 4): «Tornate al salvataggio delle 9:04 del 4 luglio 161.», a ogni caricamento che
     // riporta indietro; la tessera dei «Tratti annullati» degli Annali (879)
-    ramo: ['Rami', 879, 'grigio']
+    ramo: ['Rami', 879, 'grigio'],
+    // onda 4 (mappa/storia.py): «Si chiude un capitolo: Le otto rune.», rif 'capitolo/strade'; il libro nero col segnalibro
+    capitolo: ['Capitoli', 568, 'blu']
   };
   var TESSERA_IGNOTA = 691;       // un tipo che il diario non conosce ancora: la pergamena
   var PORTALE_ROSSO = 603;        // il portale rosso della Sfera (il lunare, blu, e' la 605 di TIPI)
@@ -303,6 +305,11 @@
       if (i >= 0) metti(i, i + nome.length, hrefPersona(chi, p, e), nome);
     }
     // "Conosci Nystul a Britain.": anche il luogo in coda (la zona in cui l'Avatar si trovava)
+    // onda 4: il titolo del capitolo porta al suo racconto, nel pannello «La storia» in cima
+    if (e.tipo === 'capitolo' && !annullateNote[e.id]) {
+      r = /^Si chiude un capitolo: (.+?)(?: \(già compiuto prima del diario\))?\.?$/.exec(t);
+      if (r) voci.push([t.indexOf(r[1]), t.indexOf(r[1]) + r[1].length, '#storia-' + String(e.rif).split('/')[0], 'Il racconto di questo capitolo']);
+    }
     if (e.tipo === 'incontro') {
       luoghi.some(function (l) {
         var coda = ' ' + (l.arrivo || 'a ' + l.nome) + '.';
@@ -1046,6 +1053,11 @@
     }).join('') + '</ul>';
   }
 
+  // onda 4: «Come ci arrivo», la strada dalla compagnia al posto del passo (index.php?strada=..., assets/strade.js)
+  function stradaPasso(chiave) {
+    return ' · <a href="index.php?strada=passo:' + esc(chiave) + '" data-chiave="strada-passo:' + esc(chiave) + '">Come ci arrivo</a>';
+  }
+
   // il posto del passo, a parole (grado 2 e 3): luogo, coordinate, persona con l'orario e dove sta adesso
   function htmlDove(v, x) {
     var d = x && x.dove;
@@ -1067,7 +1079,7 @@
     var href = hrefPasso({ d: d, persona: adesso, luogo: l });
     if (!parti.length && !href) return '';
     return '<p class="dove-cosa nota-grigia"><span class="nascosto">Dove: </span>' + esc(parti.join('. ')) + (parti.length ? '.' : '') +
-      (href ? ' <a href="' + esc(href) + '" data-chiave="mappa-passo:' + esc(v.chiave) + '">Sulla Mappa</a>' : '') + '</p>';
+      (href ? ' <a href="' + esc(href) + '" data-chiave="mappa-passo:' + esc(v.chiave) + '">Sulla Mappa</a>' + stradaPasso(v.chiave) : '') + '</p>';
   }
 
   // il prossimo passo di una missione, al grado dell'indizio
@@ -1114,6 +1126,8 @@
     if (livello > 0 && statoIndizi === 'assenti') {
       html += '<p class="nota-grigia">Gli indizi non si sono potuti leggere (<code>dati/indizi.json</code>): restano i passi, senza indizi.</p>';
     }
+    // onda 4: chi non sa piu' che cosa fare trova i tre gradini della guida
+    html += '<p class="nota-grigia">Non sapete da che parte cominciare? <a href="guida.php#perdete" data-chiave="perdete">Quando vi perdete</a>, nella guida.</p>';
     riscrivi('adesso', html);
   }
 

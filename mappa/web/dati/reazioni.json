@@ -1,7 +1,7 @@
 {
  "versione": 1,
- "nota": "Il mondo si accorge di voi (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Fonti e battute le scrive mappa/strumenti/fasi/dati_f62.py dai listati di mod/converse. Il lotto R4 (la seconda metà del gioco: la profezia, la sacra missione, i santuari dei compagni, le catacombe, Sin'Vraal, Beh Lem dal padre, la Lente di Britannia, la pietra lunare) dall'onda 2 dell'audit del 15/12/2026, che le scrive con mappa/strumenti/fasi/dati_r4.py.",
- "voci": 47,
+ "nota": "Il mondo si accorge di voi (mappa/studio/PROGETTO_F6.md §3.3, D12-D19): il lotto R1 dalla F6.2, R2 e R3 dalla F6.3. Una reazione e' sentita quando il suo bit «già detto» si accende (il cronista la scrive nel diario); 'solo_se' distingue due reazioni sullo stesso bit; 'si_rispegne' e' il karma a cui il bit si spegne di nuovo. Fonti e battute le scrive mappa/strumenti/fasi/dati_f62.py dai listati di mod/converse. Il lotto R4 (la seconda metà del gioco: la profezia, la sacra missione, i santuari dei compagni, le catacombe, Sin'Vraal, Beh Lem dal padre, la Lente di Britannia, la pietra lunare) dall'onda 2 dell'audit del 15/12/2026, che le scrive con mappa/strumenti/fasi/dati_r4.py. Il lotto R5 (gli altri cinque compagni ai santuari delle loro virtù, il Cubo del Vortice, le due lenti, l'Amuleto della Sottomissione, la mongolfiera) dall'onda 4 dell'analisi del 22/12/2026, che le scrive con mappa/strumenti/fasi/dati_r5.py.",
+ "voci": 56,
  "reazioni": [
   {
    "id": "R01",
@@ -95,7 +95,7 @@
    "battuta": "\"Avatar, servo questa corona da troppo tempo per voltarmi dall'altra parte. Qualunque cosa abbiate fatto, rimediate.\"",
    "soglia": 20,
    "si_rispegne": 30,
-   "fonte": "mod/converse/A007_Geoffrey.u6s:65-69 (IF condizione e guardia «già detto»; SETF 3 a :67; BYE); :46-47 CLEARF 3 col karma a 30 o piu'"
+   "fonte": "mod/converse/A007_Geoffrey.u6s:73-77 (IF condizione e guardia «già detto»; SETF 3 a :75; BYE); :46-47 CLEARF 3 col karma a 30 o piu'"
   },
   {
    "id": "R07",
@@ -111,7 +111,7 @@
    "diario": "Nystul sa che avete portato il libro a Mariah.",
    "battuta": "\"Mariah mi ha fatto sapere che le avete portato il libro. Se qualcuno può sciogliere quella lingua misteriosa, è lei.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
    "sempre": true,
-   "fonte": "mod/converse/A006_Nystul.u6s:79-83 (IF condizione, detta sempre; SETF 1 a :81; BYE)"
+   "fonte": "mod/converse/A006_Nystul.u6s:86-90 (IF condizione, detta sempre; SETF 1 a :88; BYE)"
   },
   {
    "id": "R08",
@@ -125,7 +125,7 @@
    "argomento": "della lingua dei gargoyle",
    "riassunto": "Mariah, che studia le lingue antiche, viene a sapere che parlate la lingua dei gargoyle.",
    "diario": "Mariah vorrebbe imparare da voi la lingua dei gargoyle.",
-   "battuta": "Alza gli occhi dai libri, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
+   "battuta": "Si volta verso di voi, raggiante. \"Dunque è vero? Sapete parlare la lingua dei gargoyle? Darei un anno di biblioteca per una sola lezione!\"",
    "fonte": "mod/converse/A033_Mariah.u6s:11-15 (IF condizione e guardia «già detto»; SETF 1 a :13; JUMP L900)"
   },
   {
@@ -430,7 +430,7 @@
    "battuta": "\"Non mi piace come ci guarda la gente, ultimamente. Qualunque cosa stiamo facendo, forse dovremmo smettere.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A002_Dupre.u6s:41-45 (IF condizione e guardia «già detto»; SETF 2 a :44); :16-17 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A002_Dupre.u6s:49-53 (IF condizione e guardia «già detto»; SETF 2 a :52); :16-17 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R26",
@@ -463,7 +463,7 @@
    "battuta": "\"Ora le bestie della foresta ci evitano. Loro capiscono, credetemi, anche quando noi facciamo finta di niente.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A003_Shamino.u6s:43-47 (IF condizione e guardia «già detto»; SETF 2 a :46); :18-19 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A003_Shamino.u6s:51-55 (IF condizione e guardia «già detto»; SETF 2 a :54); :18-19 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R25",
@@ -495,7 +495,7 @@
    "battuta": "\"Nell'ultima città ho sentito un menestrello cantare di noi, e non era una canzone lusinghiera. Non mi era mai capitato.\"",
    "soglia": 40,
    "si_rispegne": 50,
-   "fonte": "mod/converse/A004_Iolo.u6s:48-52 (IF condizione e guardia «già detto»; SETF 2 a :51); :16-17 CLEARF 2 col karma a 50 o piu'"
+   "fonte": "mod/converse/A004_Iolo.u6s:56-60 (IF condizione e guardia «già detto»; SETF 2 a :59); :16-17 CLEARF 2 col karma a 50 o piu'"
   },
   {
    "id": "R33",
@@ -616,7 +616,7 @@
    "argomento": "del Santuario della Compassione",
    "riassunto": "Iolo, il bardo, parla della Compassione dopo la vostra meditazione al suo santuario.",
    "diario": "Iolo parla della Compassione, la virtù del bardo.",
-   "battuta": "\"Dunque avete meditato al Santuario della Compassione. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\" \"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\"",
+   "battuta": "\"Dunque il Santuario della Compassione non tace più. Di tutte le virtù, è quella che ho cercato più di tutte di mettere in pratica.\" \"Un bardo che canta solo per chi può pagare non vale granché come bardo, sapete.\"",
    "fonte": "mod/converse/A004_Iolo.u6s:36-41 (IF condizione e guardia «già detto»; SETF 4 a :39; JUMP L000)"
   },
   {
@@ -707,7 +707,7 @@
    "riassunto": "Mariah viene a sapere che avete trovato Sin'Vraal, il gargoyle del deserto.",
    "diario": "Mariah offrirebbe a Sin'Vraal una sedia accanto alla sua, al Lycaeum.",
    "battuta": "Si sporge verso di voi, impaziente. \"Avete trovato Sin'Vraal, nel deserto! Da quando vi ho letto quella profezia non ho pensato quasi ad altro.\" \"Se mai volesse venire al Lycaeum, avrà una sedia accanto alla mia, gargoyle o no.\"",
-   "fonte": "mod/converse/A033_Mariah.u6s:18-21 (IF condizione e guardia «già detto»; SETF 2 a :20)"
+   "fonte": "mod/converse/A033_Mariah.u6s:18-22 (IF condizione e guardia «già detto»; SETF 2 a :20; JUMP L900)"
   },
   {
    "id": "R46",
@@ -754,6 +754,141 @@
    "diario": "Gertan vede la pietra lunare che non riuscì a raggiungere.",
    "battuta": "Nota la pietra lunare fra le vostre cose. \"Una pietra lunare! Ce n'era una sul santuario, in quel bagliore viola. Non riuscii nemmeno ad avvicinarmi.\" \"E voi ve la portate dietro come un sassolino. Siete di una tempra più dura della mia.\"",
    "fonte": "mod/converse/B025_Gertan.u6s:30-34 (IF condizione e guardia «già detto»; SETF 2 a :33)"
+  },
+  {
+   "id": "R49",
+   "npc": 33,
+   "nome": "Mariah",
+   "bit": 3,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_0",
+   "argomento": "del Santuario dell'Onestà",
+   "riassunto": "Mariah, la studiosa, parla dell'Onestà dopo la vostra meditazione al suo santuario.",
+   "diario": "Mariah parla dell'Onestà: per chi studia, è saper dire «non lo so».",
+   "battuta": "Vi rivolge un sorriso caloroso. \"Al Lycaeum è giunta voce che avete meditato al Santuario dell'Onestà.\" \"Sapete qual è l'onestà più difficile, per chi studia? Dire 'non lo so'. A me tocca dirlo una dozzina di volte al giorno, e ogni volta imparo qualcosa.\"",
+   "fonte": "mod/converse/A033_Mariah.u6s:27-30 (IF condizione e guardia «già detto»; SETF 3 a :29)"
+  },
+  {
+   "id": "R50",
+   "npc": 7,
+   "nome": "Geoffrey",
+   "bit": 5,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_2",
+   "argomento": "del Santuario del Valore",
+   "riassunto": "Geoffrey, il guerriero, parla del Valore dopo la vostra meditazione al suo santuario.",
+   "diario": "Geoffrey parla del Valore, e della paura che non gli è mai passata.",
+   "battuta": "\"A Jhelom dicono che il valoroso non conosce la paura, Avatar. Ora che avete meditato al Santuario del Valore, vi dirò come stanno le cose.\" \"Una volta vi confessai che temevo il peggio, e lo temo ancora. Eppure io resto al mio posto, e voi andate avanti. Il valore è tutto qui.\"",
+   "fonte": "mod/converse/A007_Geoffrey.u6s:68-72 (IF condizione e guardia «già detto»; SETF 5 a :70; BYE)"
+  },
+  {
+   "id": "R51",
+   "npc": 62,
+   "nome": "Jaana",
+   "bit": 1,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_3",
+   "argomento": "del Santuario della Giustizia",
+   "riassunto": "Jaana, la guaritrice, parla della Giustizia dopo la vostra meditazione al suo santuario.",
+   "diario": "Jaana parla della Giustizia: le stesse cure per il lupo e per l'agnello.",
+   "battuta": "\"Che gioia, per me, che il mantra sia risuonato al Santuario della Giustizia. Ai tribunali di Yew servono leggi a non finire per dire che cosa sia la giustizia.\" \"A me ne basta una: quando sono feriti, il lupo e l'agnello ricevono da me le stesse cure.\"",
+   "fonte": "mod/converse/A062_Jaana.u6s:57-61 (IF condizione e guardia «già detto»; SETF 1 a :60)"
+  },
+  {
+   "id": "R52",
+   "npc": 67,
+   "nome": "Julia",
+   "bit": 2,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_4",
+   "argomento": "del Santuario del Sacrificio",
+   "riassunto": "Julia, l'artigiana, parla del Sacrificio dopo la vostra meditazione al suo santuario.",
+   "diario": "Julia parla del Sacrificio: gli strumenti migliori non se li è mai tenuti.",
+   "battuta": "\"E così l'altare del Sacrificio ha riavuto il suo mantra. Ah, ve lo dico io che cosa ne so, del sacrificio.\" \"Di tutti gli strumenti che ho fatto, i migliori non me li sono mai tenuti. Sono sempre i più duri da lasciar andare, e sono proprio quelli che servono di più a qualche povero bardo.\"",
+   "fonte": "mod/converse/A067_Julia.u6s:49-53 (IF condizione e guardia «già detto»; SETF 2 a :52)"
+  },
+  {
+   "id": "R53",
+   "npc": 97,
+   "nome": "Katrina",
+   "bit": 1,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "santuari/santuario_7",
+   "argomento": "del Santuario dell'Umiltà",
+   "riassunto": "Katrina, la pastora, parla dell'Umiltà dopo la vostra meditazione al suo santuario.",
+   "diario": "Katrina racconta le due volte in cui non arrivò al Santuario dell'Umiltà.",
+   "battuta": "\"Il Santuario dell'Umiltà ha sentito di nuovo il suo mantra! Anni fa mi misi in viaggio due volte per andarci da sola.\" \"Tutte e due le volte mi sorpresi a pensare quanto dovevo essere umile, e così tornai a casa.\"",
+   "fonte": "mod/converse/A097_Katrina.u6s:59-63 (IF condizione e guardia «già detto»; SETF 1 a :62)"
+  },
+  {
+   "id": "R54",
+   "npc": 6,
+   "nome": "Nystul",
+   "bit": 3,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "cubo_ciclopi/cubo",
+   "argomento": "del Cubo del Vortice",
+   "riassunto": "Nystul si accorge del Cubo del Vortice che la compagnia porta con sé.",
+   "diario": "Nystul sente i suoi incantesimi attirati dal Cubo del Vortice.",
+   "battuta": "\"Che cosa avete portato qui? Ogni incantesimo che conosco ne è attirato, come una barca dalla marea che scende.\" \"Un cubo nero... Chi l'ha fatto sapeva cose che io posso solo immaginare. Custoditelo bene, Avatar. E, vi prego, tenetelo lontano dai miei scaffali.\" \"Per ora non c'è altro in cui possa aiutarvi.\"",
+   "fonte": "mod/converse/A006_Nystul.u6s:81-85 (IF condizione e guardia «già detto»; SETF 3 a :83; BYE)"
+  },
+  {
+   "id": "R55",
+   "npc": 3,
+   "nome": "Shamino",
+   "bit": 5,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "lenti/lente_britannia",
+   "argomento": "delle due lenti",
+   "riassunto": "Shamino guarda insieme la lente dei gargoyle e quella degli umani.",
+   "diario": "Shamino vede nelle due lenti ciò che i due popoli potevano dirsi prima.",
+   "battuta": "\"Due lenti: una fatta dalle loro mani, una dalle nostre. E per ciò che dovete fare vi servono tutte e due.\" \"Mi chiedo quanti sarebbero ancora vivi, se qualcuno l'avesse detto a Lord British e al loro capo prima che cominciasse tutto questo.\"",
+   "fonte": "mod/converse/A003_Shamino.u6s:45-50 (IF condizione e guardia «già detto»; SETF 5 a :48; JUMP L000)"
+  },
+  {
+   "id": "R56",
+   "npc": 2,
+   "nome": "Dupre",
+   "bit": 5,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "terra_gargoyle/amuleto",
+   "argomento": "dell'Amuleto della Sottomissione",
+   "riassunto": "Dupre dice la sua sull'Amuleto della Sottomissione, che avrebbe creduto una trappola.",
+   "diario": "Dupre ha combattuto draghi, ma non sa se avrebbe il coraggio di arrendersi.",
+   "battuta": "\"Un amuleto così? Avrei giurato che fosse una trappola. E avrei avuto torto.\" \"In vita mia ho combattuto draghi, ma non ho mai guardato negli occhi un nemico per dirgli 'mi arrendo'. Non so se ne avrei il coraggio.\"",
+   "fonte": "mod/converse/A002_Dupre.u6s:43-48 (IF condizione e guardia «già detto»; SETF 5 a :46; JUMP L000)"
+  },
+  {
+   "id": "R57",
+   "npc": 4,
+   "nome": "Iolo",
+   "bit": 6,
+   "lotto": "R5",
+   "tipo": "impresa",
+   "stato_di": "giocatore",
+   "passo": "mongolfiera/montata",
+   "argomento": "della mongolfiera",
+   "riassunto": "Iolo dice la sua sulla mongolfiera, e pensa a come si torna giù.",
+   "diario": "Iolo conosce canzoni sulle mongolfiere, ma lassù preferisce tenersi a qualcosa.",
+   "battuta": "\"Una mongolfiera, nientemeno! Conosco un paio di canzoni sul volare in mongolfiera, e nemmeno una dice come abbia fatto quel tale a tornare giù.\" \"Se mi volete con voi, lassù, io sono quello che si tiene a qualcosa.\"",
+   "fonte": "mod/converse/A004_Iolo.u6s:50-55 (IF condizione e guardia «già detto»; SETF 6 a :53; JUMP L000)"
   }
  ]
 }

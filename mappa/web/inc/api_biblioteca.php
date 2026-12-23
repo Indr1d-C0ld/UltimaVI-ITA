@@ -27,6 +27,15 @@
  *               che «Pietre» e' stata suonata fino in fondo (METRICHE.md)
  *   strofe      [{reale, gioco, luogo, cantore, versi}] le strofe del bardo al bivacco (righe 'canto' del diario,
  *               «Al bivacco Iolo canta: «v1 / v2 / v3»»), dalla piu' recente, al piu' BIB_STROFE
+ *   cronologia  onda 4 (analisi del 22/12/2026): la Cronologia di Britannia (dati/cronologia.json, che la pagina non
+ *               scarica), gia' passata per lo spoiler salvato negli appunti:
+ *               {spoiler, ere: [{id, titolo, testi: [k], note_testi: {k: nota}, nota, voci: [{id, npc, nome, luogo,
+ *               volte, prima, righe, nota}], mancano}], nascoste: {ere, voci}}.
+ *               Con «Nessuno» e «Prudente» solo le ere di cui si e' letto un testo o sentita una voce, e di quelle solo
+ *               i testi letti e le voci sentite; mancano (quante cose restano in quell'era) solo da «Prudente». Con
+ *               «Tutto» ogni era, e le voci non sentite senza la battuta (volte 0, righe vuote).
+ *               nota e' {gioco, anno, testo}, il legame con gli altri Ultima: null con «Nessuno» (nascoste.note: true
+ *               se per questo se ne sono taciute)
  */
 declare(strict_types=1);
 
@@ -82,9 +91,63 @@ function bib_luogo(mixed $x, mixed $y, mixed $z): ?string
     return is_int($x) && is_int($y) && is_int($z) ? luogo_vicino($x, $y, $z, $luoghi) : null;
 }
 
+/** Il livello di spoiler salvato negli appunti (come l'azione 'impostazioni' di api.php). */
+function bib_spoiler(): int
+{
+    $v = leggi_appunti(fn(PDO $pdo): mixed => $pdo->query("SELECT valore FROM impostazioni WHERE chiave = 'spoiler'")->fetchColumn(), null);
+    return in_array($v, ['0', '1', '2'], true) ? (int)$v : SPOILER_DI_SERIE;
+}
+
+/** Le ere di dati/cronologia.json, nell'ordine della storia (vuoto se manca il file). */
+function bib_ere(): array
+{
+    $d = dati_json(__DIR__ . '/../dati/cronologia.json');
+    return is_array($d['ere'] ?? null) ? $d['ere'] : [];
+}
+
+/** La Cronologia al livello di spoiler dato: $letture testo => ..., $sentite id della voce => {volte, prima, righe}. */
+function bib_cronologia(array $letture, array $sentite, int $livello): array
+{
+    $r = ['spoiler' => $livello, 'ere' => [], 'nascoste' => ['ere' => 0, 'voci' => 0, 'note' => false]];
+    foreach (bib_ere() as $e) {
+        $testi = array_map('intval', $e['testi'] ?? []);
+        $letti = array_values(array_filter($testi, fn($k) => isset($letture[(string)$k])));
+        $voci = [];
+        $dette = 0;
+        foreach ($e['voci'] ?? [] as $v) {
+            $s = $sentite[$v['id']] ?? null;
+            $dette += $s ? 1 : 0;
+            if ($s || $livello === 2) {
+                $voci[] = ['id' => $v['id'], 'npc' => (int)$v['npc'], 'nome' => $v['nome'] ?? nome_png((int)$v['npc']), 'luogo' => $v['luogo'] ?? null,
+                    'volte' => $s['volte'] ?? 0, 'prima' => $s['prima'] ?? null, 'righe' => $s['righe'] ?? [], 'nota' => $v['nota'] ?? null];
+            }
+        }
+        if (!$letti && !$dette && $livello < 2) {
+            $r['nascoste']['ere']++;
+            continue;
+        }
+        $mancano = count($testi) - count($letti) + count($e['voci'] ?? []) - $dette;
+        $mostrati = $livello === 2 ? $testi : $letti;
+        $note = array_intersect_key($e['note_testi'] ?? [], array_flip($mostrati));
+        $nota = $e['nota'] ?? null;
+        if ($livello === 0) {
+            $r['nascoste']['voci'] += $mancano;
+            $r['nascoste']['note'] = $r['nascoste']['note'] || $nota || $note || array_filter(array_column($voci, 'nota'));
+            $nota = null;
+            $note = [];
+            $voci = array_map(fn($v) => ['nota' => null] + $v, $voci);
+        }
+        $r['ere'][] = ['id' => $e['id'], 'titolo' => $e['titolo'], 'testi' => $mostrati, 'note_testi' => (object)$note,
+            'nota' => $nota, 'voci' => $voci, 'mancano' => $livello === 0 ? null : $mancano];
+    }
+    return $r;
+}
+
 $vuota = ['partita' => 0, 'tabelle' => ['cubo' => false, 'telemetria' => false, 'conversazioni' => false, 'eventi' => false],
     'letture' => (object)[], 'sentite' => (object)[], 'meditati' => [], 'campi' => [], 'singolarita' => false,
-    'strumenti' => [], 'note' => 0, 'pietre' => 0, 'strofe' => []];
+    'strumenti' => [], 'note' => 0, 'pietre' => 0, 'strofe' => [], 'cronologia' => null];
+$livello = bib_spoiler();
+$vuota['cronologia'] = bib_cronologia([], [], $livello);
 try {
     $cr = cronaca();
     [$partita, $ids] = ambito($cr, partita_chiesta($cr));
@@ -190,6 +253,13 @@ try {
             $voci[(int)$c['npc']][] = [(string)$c['id'], 'canzone', $c];
         }
     }
+    $delle_ere = [];   // le voci della Cronologia: si riconoscono come le canzoni, ma vanno in 'cronologia'
+    foreach (bib_ere() as $e) {
+        foreach ($e['voci'] ?? [] as $v) {
+            $voci[(int)$v['npc']][] = [(string)$v['id'], 'canzone', $v];
+            $delle_ere[$v['id']] = true;
+        }
+    }
     $sel = campi_conversazioni($cr);
     $sentite = [];
     if ($sel && $voci) {
@@ -253,7 +323,8 @@ try {
             }
         }
     }
-    $r['sentite'] = (object)$sentite;
+    $r['sentite'] = (object)array_diff_key($sentite, $delle_ere);
+    $r['cronologia'] = bib_cronologia($letture, array_intersect_key($sentite, $delle_ere), $livello);
 
     // --- le strofe del bardo ---------------------------------------------------------------------------------
     if ($r['tabelle']['eventi']) {

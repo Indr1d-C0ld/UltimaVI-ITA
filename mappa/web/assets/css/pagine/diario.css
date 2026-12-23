@@ -432,6 +432,36 @@
 .etichetta-voce { display: block; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
 .capitolo + .giorno-reale { margin-top: calc(2 * var(--px)); }
 
+/* Onda 4, «La storia»: i capitoli della trama chiusi, uno per riga col numero romano e il titolo; aperto, l'epigrafe dal
+   gioco e il racconto. Nella cronaca divisa per capitoli della storia, le sessioni sono una riga dentro il capitolo */
+.la-storia { margin: 0 0 calc(8 * var(--px)); }
+.la-storia[hidden] { display: none; }
+.la-storia h2 { display: flex; align-items: center; gap: calc(4 * var(--px)); margin: 0 0 calc(4 * var(--px)); color: var(--inchiostro-scena); }
+.elenco-storia { list-style: none; margin: 0; padding: 0; }
+.elenco-storia > li + li { background: linear-gradient(var(--filo), var(--filo)) 0 0 / 100% var(--px) no-repeat; }
+.capitolo-storia > summary { display: grid; grid-template-columns: auto calc(33 * var(--px)) minmax(0, 1fr); align-items: baseline;
+  column-gap: calc(3 * var(--px)); list-style: none; padding: calc(3 * var(--px)) 0; min-height: 2.75rem; align-content: center; }
+.capitolo-storia > summary::-webkit-details-marker { display: none; }
+.capitolo-storia > summary::before { content: "\2192"; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--inchiostro); }
+.capitolo-storia[open] > summary::before { content: "\2193"; }
+.capitolo-storia > summary:hover .titolo-storia { color: var(--parola-chiave); }
+.numero-storia { font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); text-align: right; }
+.titolo-storia { margin: 0; color: var(--inchiostro-scena); overflow-wrap: anywhere; }
+.corpo-storia { max-width: 46rem; padding: 0 0 calc(6 * var(--px)); }
+.corpo-storia .epigrafe { margin-top: 0; }
+.racconto-storia { margin: calc(4 * var(--px)) 0; color: var(--inchiostro); }
+.date-storia { margin: 0; }
+.resto-storia { margin: calc(4 * var(--px)) 0 0; color: var(--inchiostro-scena); }
+p.resto-storia { font-style: italic; }
+.titolo-resto { margin: 0 0 calc(2 * var(--px)); color: var(--inchiostro-scena); }
+.capitoli-aperti { margin: 0; padding: 0 0 0 calc(9 * var(--px)); }
+.capitoli-aperti > li { margin: 0 0 calc(2 * var(--px)); }
+.sessione-dentro { list-style: none; margin: calc(6 * var(--px)) 0 0; font: var(--corpo)/var(--interlinea) var(--f-pergamena); color: var(--spento); }
+.titolo-sessione { color: var(--inchiostro-scena); }
+
+/* sotto la cronaca, i collegamenti alla Biblioteca (diario.php) */
+.alla-biblioteca { margin: calc(4 * var(--px)) 0 0; }
+
 /* un passo chiuso da un'altra strada: barrato, col ricordo di cio' che e' successo; la freccia che gira al posto
    dell'ankh */
 .passi > li.altra-strada { color: var(--inchiostro-scena); }

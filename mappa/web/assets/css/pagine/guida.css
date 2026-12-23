@@ -1,0 +1,48 @@
+/* La guida del pellegrino (guida.php, assets/guida.js; onda 4): le voci del primo giorno, ognuna con la sua tessera e i
+   collegamenti alla Mappa, e i tre gradini di «Quando vi perdete». Solo i token di base.css, misure in pixel di gioco. */
+
+.pagina { container: guida / inline-size; }
+.epigrafe-guida { font-style: italic; }
+.epigrafe-guida cite { display: block; font-style: normal; color: var(--spento); }
+.epigrafe-guida cite::before { content: "\2014\0020"; }
+.salto-perdete { margin: calc(6 * var(--px)) 0; }
+
+.voci-guida, .gradini, .domande, .missioni-guida { list-style: none; margin: 0; padding: 0; }
+.voce-guida { display: grid; grid-template-columns: var(--tessera) minmax(0, 1fr); column-gap: calc(6 * var(--px)); margin: 0;
+  padding: calc(8 * var(--px)) 0; background: linear-gradient(90deg, var(--filo) 50%, transparent 0) 0 100% / calc(2 * var(--px)) var(--px) repeat-x; }
+.voce-guida:last-child { background: none; }
+.voce-guida:target > .corpo-guida > h3, .perdete:target > h2 { color: var(--parola-chiave); }
+.segno-guida { line-height: 0; }
+.corpo-guida > h3 { margin: 0 0 calc(3 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.numero-guida { color: var(--spento); }
+.azioni-guida { display: flex; flex-wrap: wrap; gap: var(--px) calc(10 * var(--px)); margin: calc(3 * var(--px)) 0 0; }
+.mostratemelo { font: var(--corpo)/var(--interlinea) var(--f-narrativa); }
+
+.perdete { margin-top: calc(14 * var(--px)); }
+.perdete:focus { outline: none; }
+/* i gradini: ognuno rientra un poco di piu' del precedente, col filo di fiamma a sinistra */
+.gradino { margin: 0 0 calc(8 * var(--px)); padding: 0 0 calc(2 * var(--px)) calc(7 * var(--px));
+  background: linear-gradient(var(--filo), var(--filo)) 0 0 / calc(2 * var(--px)) 100% no-repeat; }
+.gradino:nth-child(2) { margin-left: calc(8 * var(--px)); }
+.gradino:nth-child(3) { margin-left: calc(16 * var(--px)); }
+.gradino > h3 { margin: 0 0 calc(2 * var(--px)); font: var(--corpo)/var(--interlinea) var(--f-narrativa); color: var(--inchiostro-scena); }
+.domande > li, .missioni-guida > li { margin: 0 0 calc(3 * var(--px)); }
+.ci-arrivo { margin-left: calc(4 * var(--px)); white-space: nowrap; }
+.domande .ci-arrivo, .domande .nota-grigia { display: block; width: fit-content; margin-left: 0; }
+.missioni-guida .come-link[aria-pressed="true"] { text-decoration-thickness: 2px; }
+.indizio-guida { margin: calc(2 * var(--px)) 0 0; padding-left: calc(6 * var(--px)); }
+.etichetta-fare { font-family: var(--f-narrativa); font-size: var(--corpo); color: var(--inchiostro-scena); }
+#esito-strada:focus { outline: none; }
+
+/* dove c'e' posto le voci stanno su due colonne, e i gradini uno accanto all'altro, ognuno un po' piu' in basso */
+@container guida (min-width: 1000px) {
+  .voci-guida { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(16 * var(--px)); }
+  .epigrafe-guida { max-width: calc(400 * var(--px)); }
+  .gradini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(12 * var(--px)); align-items: start; }
+  .gradino:nth-child(2) { margin: calc(8 * var(--px)) 0 0; }
+  .gradino:nth-child(3) { margin: calc(16 * var(--px)) 0 0; }
+}
+@media (max-width: 640px) {
+  .gradino:nth-child(2) { margin-left: calc(4 * var(--px)); }
+  .gradino:nth-child(3) { margin-left: calc(8 * var(--px)); }
+}

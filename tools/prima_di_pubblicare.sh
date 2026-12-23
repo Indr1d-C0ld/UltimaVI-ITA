@@ -22,6 +22,7 @@ LOCALE=tools/prima_di_pubblicare.locale
 VIETATI='x11vnc|htpasswd|balthasar|/data/html|/home/randolph|/media/randolph'
 SOSPETTI='\brandolph\b|/tmp/claude|/data/claude'
 EMAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'
+EMAIL_BREVE="${EMAIL/+@/@}"          # lo stesso, con un solo carattere prima della chiocciola
 LOCALI=(ul6/ build/ src/ sito/ post_x/ scummvm-it/ scummvm-dipendenze/ mappa/studio/_lavoro/
         mappa/studio/PROGETTO_F7.md mappa/web/.htaccess.locale "$LOCALE")
 
@@ -56,7 +57,14 @@ if [ -n "$trovati" ]; then
 fi
 
 # 2. indirizzi email che non sono noreply, nei file
-trovati="$(git grep -I -n -o -E "$EMAIL" "$ALBERO" -- . ":(exclude)$QUESTO" 2>/dev/null | grep -v -i 'noreply')"
+# (prima i file che hanno un carattere, una chiocciola e un dominio: l'espressione intera, che comincia con un «+», su
+# una riga lunghissima senza spazi come la griglia di dati/strade.json costa minuti)
+trovati=''
+mapfile -d '' -t CON_CHIOCCIOLA < <(git grep -I -l -z -E "$EMAIL_BREVE" "$ALBERO" -- . ":(exclude)$QUESTO" 2>/dev/null)
+if [ "${#CON_CHIOCCIOLA[@]}" -gt 0 ]; then
+    trovati="$(git --literal-pathspecs grep -I -n -o -E "$EMAIL" "$ALBERO" -- "${CON_CHIOCCIOLA[@]#"$ALBERO:"}" 2>/dev/null \
+        | grep -v -i 'noreply')"
+fi
 if [ -n "$trovati" ]; then
     problema "indirizzi email nei file:"
     printf '%s\n' "$trovati" | head -n 40 | sed 's/^/       /'

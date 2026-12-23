@@ -1306,5 +1306,116 @@
    "nome": "xilofono",
    "tessera": 1023
   }
+ ],
+ "collezioni": [
+  {
+   "id": "beth",
+   "titolo": "Le cinque nozze di Beth",
+   "sotto": "Cinque lapidi in fila e una a parte, in un cimitero di Britain.",
+   "uno": "lapide",
+   "tanti": "lapidi",
+   "tessera": 892,
+   "testi": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "traguardo": "nozze_di_beth",
+   "dove": "Britain"
+  },
+  {
+   "id": "galleria",
+   "titolo": "La Galleria",
+   "sotto": "I dipinti appesi in Britannia, dal regio museo al castello di Lord British.",
+   "uno": "dipinto",
+   "tanti": "dipinti",
+   "tessera": 678,
+   "testi": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
+   ],
+   "traguardo": "galleria_di_britannia"
+  },
+  {
+   "id": "cripte",
+   "titolo": "Le Cripte di Moonglow",
+   "sotto": "Nove cripte sotto Moonglow, ognuna col suo nome.",
+   "uno": "cripta",
+   "tanti": "cripte",
+   "tessera": 1240,
+   "testi": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "traguardo": "cripte_di_moonglow",
+   "dove": "Cripte di Moonglow"
+  },
+  {
+   "id": "vie",
+   "titolo": "Le vie di Britannia",
+   "sotto": "I nomi delle strade, sulle insegne in rune: cinque a Britain, le altre due più lontano.",
+   "uno": "via",
+   "tanti": "vie",
+   "tessera": 1240,
+   "testi": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    43,
+    44
+   ],
+   "traguardo": "vie_di_britannia"
+  },
+  {
+   "id": "lycaeum",
+   "titolo": "Gli scaffali del Lycaeum",
+   "sotto": "I libri della grande biblioteca, sui suoi quattro piani.",
+   "uno": "libro",
+   "tanti": "libri",
+   "tessera": 690,
+   "testi": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "traguardo": "bibliotecario_del_lycaeum",
+   "dove": "Biblioteca del Lycaeum"
+  }
  ]
 }

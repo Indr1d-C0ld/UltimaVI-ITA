@@ -1,6 +1,6 @@
 {
   "versione": 1,
-  "nota": "Il cammino delle virtù (onda 2 dell'audit del 15/12/2026): per ogni virtù di Britannia e dei gargoyle, le missioni, i passi, i traguardi e le voci di karma che la riguardano. Lo legge assets/virtu.js; lo controlla strumenti/controlla_virtu.py. Le missioni, i passi e i traguardi sono quelli di catalogo.json, traguardi_generali.json e traguardi_nuovi.json; 'ombre' sono i traguardi che la offendono (non contano per accenderla). Il karma: 'cause' del registro (furto, borseggio, guardie, caduto, specchio) e 'png' (le variazioni di karma dei dialoghi di quel personaggio; ogni personaggio il cui listato cambia il karma sta in una virtù e una sola, salvo Iolo, il cui karma è quello del menu dei bari). Le attribuzioni che non vengono dal gioco ma da una lettura (il karma dei compagni caduti alla Compassione, Glen e Mole all'Amore...) sono scelte nostre; 'perche' le spiega senza svelare niente (si legge a ogni livello di spoiler). 'statua' e 'sillaba' dei principi gargoyle si mostrano solo a passo compiuto (sacra_missione/<id>) o con «Tutto»; 'svela' è la condizione che scopre il cerchio dei gargoyle.",
+  "nota": "Il cammino delle virtù (onda 2 dell'audit del 15/12/2026): per ogni virtù di Britannia e dei gargoyle, le missioni, i passi, i traguardi e le voci di karma che la riguardano. Lo legge assets/virtu.js; lo controlla strumenti/controlla_virtu.py. Le missioni, i passi e i traguardi sono quelli di catalogo.json, traguardi_generali.json e traguardi_nuovi.json; 'ombre' sono i traguardi che la offendono (non contano per accenderla). Il karma: 'cause' del registro (furto, borseggio, guardie, caduto, specchio) e 'png' (le variazioni di karma dei dialoghi di quel personaggio; ogni personaggio il cui listato cambia il karma sta in una virtù e una sola, salvo Iolo, il cui karma è quello del menu dei bari). Le attribuzioni che non vengono dal gioco ma da una lettura (il karma dei compagni caduti alla Compassione, Glen e Mole all'Amore...) sono scelte nostre; 'perche' le spiega senza svelare niente (si legge a ogni livello di spoiler). 'statua' e 'sillaba' dei principi gargoyle si mostrano solo a passo compiuto (sacra_missione/<id>) o con «Tutto»; 'svela' è la condizione che scopre il cerchio dei gargoyle. Onda 4 (22/12/2026), il cerchio dei gargoyle: in ogni nodo 'perche' cita alla lettera Il Libro dei Cerchi ('perche_da'; dati/libri.json, testo 110) e 'legami' dice, per ogni missione, passo o traguardo agganciato, perché sta lì: {id: {testo, fonte}}, una battuta vera di chi quel principio lo incarna o lo vive. Un legame si legge solo accanto a una voce compiuta, o con «Tutto». Il cerchio di Britannia non li ha: lì i 'perche' in prosa bastano, e nessun libro del gioco dà la stessa regola in una frase per virtù.",
   "cerchi": [
     {
       "id": "britannia",
@@ -464,8 +464,21 @@
           "passi": [
             "sacra_missione/controllo"
           ],
-          "traguardi": [],
-          "perche": "Il primo dei tre principi dei gargoyle."
+          "traguardi": [
+            "la_mano_tesa"
+          ],
+          "perche": "Il primo dei tre principi. Da solo dà la Direzione, con la Passione l'Equilibrio, con la Diligenza la Precisione. «Tutto comincia con i tre principi: Controllo, Passione e Diligenza.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/controllo": {
+              "testo": "La statua di Mondain: «Il controllo deve partire da se stessi ed espandersi verso l'esterno.»",
+              "fonte": "dialoghi.po:51960 (B090_Mondain)"
+            },
+            "la_mano_tesa": {
+              "testo": "La statua di Mondain: «Ma più di tutto, per esserne all'altezza, vi servirà il controllo di sé.»",
+              "fonte": "dialoghi.po:52065 (B090_Mondain)"
+            }
+          }
         },
         {
           "id": "passione",
@@ -478,7 +491,14 @@
             "sacra_missione/passione"
           ],
           "traguardi": [],
-          "perche": "Il secondo dei tre principi dei gargoyle."
+          "perche": "Il secondo dei tre principi. Da sola dà il Sentimento, con il Controllo l'Equilibrio, con la Diligenza la Realizzazione. «Tutto comincia con i tre principi: Controllo, Passione e Diligenza.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/passione": {
+              "testo": "La statua di Minax: «La passione dev'essere diretta, concentrata.»",
+              "fonte": "dialoghi.po:52178 (B091_Minax)"
+            }
+          }
         },
         {
           "id": "diligenza",
@@ -493,7 +513,18 @@
             "sacra_missione/diligenza"
           ],
           "traguardi": [],
-          "perche": "Il terzo dei tre principi dei gargoyle."
+          "perche": "Il terzo dei tre principi. Da sola dà la Perseveranza, con la Passione la Realizzazione, con il Controllo la Precisione. «Tutto comincia con i tre principi: Controllo, Passione e Diligenza.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/diligenza": {
+              "testo": "La statua di Exodus: «La diligenza senza uno scopo non vale nulla, così come uno scopo senza diligenza.»",
+              "fonte": "dialoghi.po:52391 (B092_Exodus)"
+            },
+            "troppo_tardi": {
+              "testo": "All'artigiano raccontate le parole delle statue: «che il Controllo comincia da se stessi, che la Passione va diretta, che la Diligenza ha bisogno di una meta».",
+              "fonte": "dialoghi.po:47754 (B073_Goodscrafter)"
+            }
+          }
         }
       ],
       "virtu": [
@@ -511,7 +542,18 @@
           ],
           "traguardi": [],
           "ombre": [],
-          "perche": "«Dal Controllo nasce la Direzione.»"
+          "perche": "«Dal Controllo nasce la Direzione.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/controllo": {
+              "testo": "La statua di Mondain: «I forti devono guidare. Ma per essere forti bisogna prima controllare se stessi.»",
+              "fonte": "dialoghi.po:51965 (B090_Mondain)"
+            },
+            "terra_gargoyle/valkadesh": {
+              "testo": "Valkadesh: «Suggerirvi di andare là e chiedergli del sacrificio.»",
+              "fonte": "dialoghi.po:47010 (B070_Valkadesh)"
+            }
+          }
         },
         {
           "id": "sentimento",
@@ -528,7 +570,18 @@
             "piccolo_amico"
           ],
           "ombre": [],
-          "perche": "«Dalla Passione nasce il Sentimento.»"
+          "perche": "«Dalla Passione nasce il Sentimento.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/passione": {
+              "testo": "La statua di Minax: «La passione era l'essenza della mia anima.»",
+              "fonte": "dialoghi.po:52163 (B091_Minax)"
+            },
+            "piccolo_amico": {
+              "testo": "Beh Lem: «Volere restare con voi!»",
+              "fonte": "dialoghi.po:45473 (B065_Beh_Lem)"
+            }
+          }
         },
         {
           "id": "perseveranza",
@@ -547,12 +600,27 @@
             "terza_pozione"
           ],
           "ombre": [],
-          "perche": "«Dalla Diligenza nasce la Perseveranza.»",
           "karma": {
             "cause": [],
             "png": [
               172
             ]
+          },
+          "perche": "«Dalla Diligenza nasce la Perseveranza.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/diligenza": {
+              "testo": "La statua di Exodus: «Che la vostra diligenza vi sostenga nella vostra missione.»",
+              "fonte": "dialoghi.po:52486 (B092_Exodus)"
+            },
+            "troppo_tardi": {
+              "testo": "L'artigiano, di nuovo al lavoro: «Avere creduto che per me fosse troppo tardi. Essermi sbagliato.»",
+              "fonte": "dialoghi.po:47629 (B073_Goodscrafter)"
+            },
+            "terza_pozione": {
+              "testo": "Il guaritore: «Ma portare avanti con diligenza la lotta per la vita!»",
+              "fonte": "dialoghi.po:47952 (B074_Healer)"
+            }
           }
         },
         {
@@ -572,7 +640,22 @@
             "due_contadini"
           ],
           "ombre": [],
-          "perche": "«Il Controllo si unisce alla Passione per dare l'Equilibrio.»"
+          "perche": "«Il Controllo si unisce alla Passione per dare l'Equilibrio.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/controllo": {
+              "testo": "La statua di Mondain: «Ma il desiderio di un controllo sempre maggiore mi sopraffece.»",
+              "fonte": "dialoghi.po:51950 (B090_Mondain)"
+            },
+            "sacra_missione/passione": {
+              "testo": "La statua di Minax: «Ma dovrete porre un limite alla vostra passione, perché non vadano perduti l'equilibrio e l'ordine.»",
+              "fonte": "dialoghi.po:52283 (B091_Minax)"
+            },
+            "due_contadini": {
+              "testo": "Krill, il contadino del controllo, parla di Nash: «Essere sconvolto dal suo cuore senza controllo e dalla sua mente senza direzione.»",
+              "fonte": "dialoghi.po:49259 (B078_Farmer_Krill)"
+            }
+          }
         },
         {
           "id": "realizzazione",
@@ -591,7 +674,22 @@
             "boomerang"
           ],
           "ombre": [],
-          "perche": "«La Passione si unisce alla Diligenza per generare la Realizzazione.»"
+          "perche": "«La Passione si unisce alla Diligenza per generare la Realizzazione.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione/passione": {
+              "testo": "La statua di Minax: «Che la vostra passione spinga la vostra missione verso il successo.»",
+              "fonte": "dialoghi.po:52273 (B091_Minax)"
+            },
+            "sacra_missione/diligenza": {
+              "testo": "La statua di Exodus: «Il mezzo non può sostituire il fine, e la diligenza non può essere lo scopo.»",
+              "fonte": "dialoghi.po:52396 (B092_Exodus)"
+            },
+            "boomerang": {
+              "testo": "L'armaiolo: «Ah, vedervi ammirare questi boomerang, opera del mio maestro.»",
+              "fonte": "dialoghi.po:48494 (B075_Weaponsmith)"
+            }
+          }
         },
         {
           "id": "precisione",
@@ -610,7 +708,22 @@
           ],
           "traguardi": [],
           "ombre": [],
-          "perche": "«La Diligenza si congiunge al Controllo per produrre la Precisione.»"
+          "perche": "«E la Diligenza si congiunge al Controllo per produrre la Precisione.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "lenti": {
+              "testo": "Il Fabbricante di lenti, davanti alla lente degli umani: «Trovare il lavoro rozzo... ma preciso.»",
+              "fonte": "dialoghi.po:47230 (B071_Lensmaker)"
+            },
+            "sacra_missione/diligenza": {
+              "testo": "La statua di Exodus: «La diligenza era l'essenza della mia anima: una diligenza fredda e incrollabile sulla mia via di conquista.»",
+              "fonte": "dialoghi.po:52381 (B092_Exodus)"
+            },
+            "sacra_missione/controllo": {
+              "testo": "La statua di Mondain: «Il controllo era l'essenza della mia anima: controllo di sé e controllo degli altri.»",
+              "fonte": "dialoghi.po:51945 (B090_Mondain)"
+            }
+          }
         },
         {
           "id": "singolarita",
@@ -641,7 +754,30 @@
               200
             ]
           },
-          "perche": "«I tre principi si fondono a formare la Singolarità. Questa è l'ottava virtù, ma è anche la prima.»"
+          "perche": "«I tre principi si fondono a formare la Singolarità. Questa è l'ottava virtù, ma è anche la prima, perché nella Singolarità si trovano tutti i principi, e dunque tutte le virtù.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "sacra_missione": {
+              "testo": "L'Altare: «Allora raggiungerete davvero l'unità di spirito e la singolarità d'intenti necessarie per riuscire in ogni impresa.»",
+              "fonte": "dialoghi.po:53711 (B101_Singularity)"
+            },
+            "vecchi_nemici": {
+              "testo": "L'Altare: «Andate nelle Catacombe di Controllo, Passione e Diligenza.»",
+              "fonte": "dialoghi.po:53776 (B101_Singularity)"
+            },
+            "principi_gargoyle": {
+              "testo": "L'Altare: «I tre principi di Controllo, Passione e Diligenza sono il fondamento del modo di vivere dei gargoyle.»",
+              "fonte": "dialoghi.po:53641 (B101_Singularity)"
+            },
+            "in_sacra_missione": {
+              "testo": "L'Altare: «Che il principio del controllo guidi la vostra missione.»",
+              "fonte": "dialoghi.po:53696 (B101_Singularity)"
+            },
+            "sopra_le_montagne": {
+              "testo": "Il Custode: «Non potersi raggiungere a piedi il Tempio della Singolarità, chiuso fra le montagne.»",
+              "fonte": "dialoghi.po:45938 (B067_Caretaker)"
+            }
+          }
         },
         {
           "id": "ordine",
@@ -656,7 +792,8 @@
             "g_lingua",
             "resa_onorevole",
             "senza_nome",
-            "codici_dei_gargoyle"
+            "codici_dei_gargoyle",
+            "il_custode"
           ],
           "ombre": [
             "gargoyle_20"
@@ -667,7 +804,34 @@
               167
             ]
           },
-          "perche": "«L'assenza dei principi indica la settima virtù, l'Ordine.»"
+          "perche": "«L'assenza di Controllo, Passione e Diligenza è il Caos. Perciò l'assenza dei principi indica la settima virtù, l'Ordine.»",
+          "perche_da": "Il Libro dei Cerchi",
+          "legami": {
+            "terra_gargoyle": {
+              "testo": "Il Capitano John: «I gargoyle vivono con onore, secondo il loro credo.»",
+              "fonte": "dialoghi.po:50883 (B084_Captain_John)"
+            },
+            "g_lingua": {
+              "testo": "Il Capitano John: «Non avrete alcuna speranza di salvare i gargoyle se non conoscete la loro lingua!»",
+              "fonte": "dialoghi.po:51123 (B084_Captain_John)"
+            },
+            "resa_onorevole": {
+              "testo": "Draxinusom: «Sorprendermi con la nobiltà del vostro gesto. Non essere più una minaccia per il mio popolo.»",
+              "fonte": "dialoghi.po:46271 (B068_Draxinusom)"
+            },
+            "senza_nome": {
+              "testo": "Valkadesh: «Essere usanza, fra il mio popolo, dare nomi solo ai più meritevoli.»",
+              "fonte": "dialoghi.po:46910 (B070_Valkadesh)"
+            },
+            "codici_dei_gargoyle": {
+              "testo": "Il Custode: «Conservare i libri preziosi nella Camera Librum, a ovest.»",
+              "fonte": "dialoghi.po:46073 (B067_Caretaker)"
+            },
+            "il_custode": {
+              "testo": "Il Custode: «Essere chiamato il Custode, in luogo di un nome.»",
+              "fonte": "dialoghi.po:46028 (B067_Caretaker)"
+            }
+          }
         }
       ],
       "centro": {
@@ -678,10 +842,46 @@
         ],
         "traguardi": [
           "codex_restituito",
-          "g_codex"
+          "g_codex",
+          "gli_occhi_del_codex",
+          "pace_tra_i_popoli",
+          "libro_dei_cerchi"
         ],
-        "ombre": []
-      }
+        "ombre": [],
+        "perche": "«Un cerchio non ha fine. Continua in eterno, e ogni sua parte è ugualmente importante per il successo dell'insieme.»",
+        "perche_da": "Il Libro dei Cerchi",
+        "legami": {
+          "sacra_missione": {
+            "testo": "Bolesh: «Ricordare che solo chi era impegnato in sacre missioni in cerca di saggezza poteva passare.»",
+            "fonte": "dialoghi.po:45789 (B066_Bolesh)"
+          },
+          "lenti": {
+            "testo": "Naxatilor: «Occorrere una lente fabbricata dagli umani, perché anche il vostro popolo possa vedere il Codex.»",
+            "fonte": "dialoghi.po:46733 (B069_Naxatilor)"
+          },
+          "gli_occhi_del_codex": {
+            "testo": "Naxatilor: «Allora essere a disposizione di entrambi i nostri popoli!»",
+            "fonte": "dialoghi.po:46758 (B069_Naxatilor)"
+          },
+          "codex_restituito": {
+            "testo": "Naxatilor: «Giovare a entrambe le razze in egual misura, se il Codex vi viene restituito!»",
+            "fonte": "dialoghi.po:46543 (B069_Naxatilor)"
+          },
+          "g_codex": {
+            "testo": "Naxatilor: «Ma sapere che il Codex stesso dirà come riportarlo nel Vortice.»",
+            "fonte": "dialoghi.po:46723 (B069_Naxatilor)"
+          },
+          "pace_tra_i_popoli": {
+            "testo": "Beh Lem: «Non andarmene finché non ci sarà pace fra le nostre razze!»",
+            "fonte": "dialoghi.po:45473 (B065_Beh_Lem)"
+          },
+          "libro_dei_cerchi": {
+            "testo": "Le ultime righe del libro: «Anch'essa continua in eterno, e tutti i suoi membri (e tutte le virtù) sono parti uguali dell'insieme unificato.»",
+            "fonte": "traduzione/libri.po:563 (libro 110)"
+          }
+        }
+      },
+      "fonte": "mappa/web/dati/libri.json (testo 110); traduzione/libri.po:563 (libro 110)"
     }
   ]
 }

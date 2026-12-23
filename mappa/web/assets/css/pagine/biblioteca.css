@@ -1,10 +1,14 @@
 /* Biblioteca dell'Avatar (biblioteca.php, assets/biblioteca.js; onda 2 dell'audit del 15/12/2026).
-   - Tre libri visti di dorso, come nel Manuale (manuale.css: la pelle, i nervi, l'etichetta di pergamena, il libro
+   - Quattro libri visti di dorso, come nel Manuale (manuale.css: la pelle, i nervi, l'etichetta di pergamena, il libro
      scelto sfilato). Le regole dei dorsi sono copiate qui (non caricate da manuale.css): le due pagine restano libere
      di cambiare ognuna per conto suo.
    - I testi letti: una riga per testo (tessera del tipo a mezza misura, titolo, dove e quando), che si apre sul testo;
      le scritte del gioco in U6 Rune (.testo-rune di base.css), la traduzione gargoyle sotto, in corsivo.
    - Il taccuino: le otto virtu' in carte con la runa; le sillabe, il glossario gargoyle e le burle in elenchi.
+   - Le collezioni (onda 4): carte in griglia, una casella per pezzo; la casella vuota e' scavata come quelle del Diario e
+     tiene la sagoma nera di cio' che manca sotto il retino (un pixel si', uno no).
+   - La cronologia (onda 4): le ere lungo un filo con un nodo a ogni era; le battute in corsivo, le note sulla saga chiuse
+     sotto una linguetta loro, con un filo a sinistra: mai confuse con le parole del gioco.
    - Il canzoniere: le canzoni coi versi come la partita li ha registrati, gli strumenti con la loro tessera, le strofe.
    - Cio' che non si e' ancora letto o sentito (solo con lo spoiler «Tutto») e' spento: colore --spento e la scritta
      «non ancora…» (mai il solo colore).
@@ -47,8 +51,10 @@
 .dorso::first-letter { color: inherit; }
 .dorso[data-pelle="rosso"] { --pelle: #7d0000; --luce-pelle: var(--c04); --buio-pelle: #410000; }            /* 2c 04 2f */
 .dorso[data-pelle="blu"] { --pelle: #003c71; --luce-pelle: #0059b6; --buio-pelle: #002441; }             /* 7d 7a 7f */
+.dorso[data-pelle="verde"] { --pelle: #045900; --luce-pelle: #088600; --buio-pelle: #044100; }           /* 6e 6c 6f */
 .dorso:nth-child(2) { --corto: calc(7 * var(--px)); }
 .dorso:nth-child(3) { --corto: calc(3 * var(--px)); }
+.dorso:nth-child(4) { --corto: calc(5 * var(--px)); }
 .dorso .titolo-dorso { display: block; padding: var(--px) 0; text-wrap: balance; overflow-wrap: anywhere; }
 .etichetta-dorso { display: block; line-height: 0; padding: var(--px); background: var(--c31); box-shadow: 0 0 0 var(--px) var(--c00); }
 .dorso:hover { --oro: var(--c31); }
@@ -102,10 +108,46 @@
   padding: calc(4 * var(--px)) calc(6 * var(--px)); background: var(--carta-2); font-family: var(--f-lettura); max-width: 46rem;
   overflow-wrap: anywhere; }
 
+/* le collezioni: una carta per raccolta, le caselle in fila */
+.sezione-collezioni > h2 { margin-top: calc(8 * var(--px)); }
+.collezioni { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(6 * var(--px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.collezioni + p { margin-top: calc(4 * var(--px)); }
+.collezione { padding: calc(4 * var(--px)) calc(5 * var(--px)); background: var(--carta-2); }
+.collezione h3 { margin: 0; color: var(--inchiostro-scena); }
+.collezione > p { margin: var(--px) 0 0; }
+.conto-collezione { font-size: .9375rem; line-height: 1.375rem; }
+.collezione.completa .conto-collezione { color: var(--parola-chiave); }
+.caselle { list-style: none; margin: calc(3 * var(--px)) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: calc(2 * var(--px)); }
+.caselle > li { margin: 0; line-height: 0; }
+.casella { position: relative; display: block; padding: var(--px); background: var(--c31); box-shadow: inset 0 0 0 var(--px) var(--c39); }
+a.casella:hover, a.casella:focus-visible { box-shadow: inset 0 0 0 var(--px) var(--c09); }                /* 09 la scelta */
+.casella.vuota { background: var(--c32);
+  box-shadow: inset 0 var(--px) 0 var(--c3e), inset calc(-1 * var(--px)) 0 0 var(--c3e), inset 0 calc(-1 * var(--px)) 0 var(--c39), inset var(--px) 0 0 var(--c39); }
+.casella.vuota .tessera { filter: brightness(0); }
+.casella.vuota::after { content: ""; position: absolute; inset: var(--px);
+  background: repeating-conic-gradient(var(--c32) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)); }
+
+/* la cronologia: il filo delle ere, con un nodo accanto a ogni titolo */
+.era { position: relative; margin: 0; padding: 0 0 calc(10 * var(--px)) calc(12 * var(--px));
+  background: linear-gradient(var(--c39), var(--c39)) calc(3 * var(--px)) 0 / var(--px) 100% no-repeat; }
+.era > h2 { margin-top: 0; }
+.era::before { content: ""; position: absolute; left: var(--px); top: calc(5 * var(--px)); width: calc(5 * var(--px)); height: calc(5 * var(--px));
+  background: var(--c36); box-shadow: 0 0 0 var(--px) var(--c00); }
+.era.non-noto::before { background: var(--c32); }
+.era.non-noto > h2 { color: var(--spento); }
+.voci-era { list-style: none; margin: calc(4 * var(--px)) 0 0; padding: 0; }
+.voce-era { margin: 0 0 calc(6 * var(--px)); }
+.nota-saga { margin: calc(2 * var(--px)) 0 calc(2 * var(--px)); padding: 0 0 0 calc(5 * var(--px)); font-size: .9375rem; line-height: 1.375rem;
+  background: linear-gradient(var(--filo), var(--filo)) 0 0 / var(--px) 100% no-repeat; }
+.nota-saga > summary { color: var(--spento); cursor: pointer; }
+.nota-saga > summary:hover { color: var(--parola-chiave); }
+.nota-saga > p { margin: var(--px) 0 0; }
+
 /* il taccuino: le carte dei mantra in griglia, la runa a sinistra */
 .sezione-taccuino > h2, .sezione-canzoni > h2 { margin-top: calc(12 * var(--px)); }
 .mantra-griglia { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(6 * var(--px));
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 .carta-mantra { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(6 * var(--px)); align-items: start;
   padding: calc(4 * var(--px)) calc(5 * var(--px)); background: var(--carta-2); }
 .carta-mantra h3 { margin: 0; color: var(--inchiostro-scena); }

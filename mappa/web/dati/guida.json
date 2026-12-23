@@ -1,0 +1,136 @@
+{
+ "_commento": "La guida del pellegrino (guida.php, onda 4). Scritta a mano. Ogni voce: id (anche l'ancora e index.php?guida=<id>), tessera, titolo, testo (capoversi; [U] e' un tasto, {nome} una parola da scrivere nei dialoghi), punto (dove porta «Mostratemelo», col nome del posto), meta (facoltativa: la chiave di «Come ci arrivo»), rimandi (altre pagine del sito). Nessuna voce svela piu' di cio' che il gioco dice nella prima ora. Le chiavi con _ il sito non le mostra: _fonte dice da dove viene la voce, _cose sono gli oggetti [obj, x, y, z] che la voce nomina e _orari le ore [png, da, a, da, a...] che scrive: li ricontrolla mappa/strumenti/genera_strade.py --controlla sui file del gioco e su dati/botteghe.json.",
+ "versione": 1,
+ "epigrafe": {
+  "testo": "Se non doveste più sapere con certezza dove vi trovate, seguite uno dei molti sentieri o fiumi, sapendo che prima o poi ritroverete un punto di riferimento conosciuto.",
+  "chi": "dal Commiato del Compendio",
+  "_fonte": "mappa/manuale/compendio_2.json, pagina 16, «Commiato»"
+ },
+ "voci": [
+  {
+   "id": "comandi", "tessera": 402, "titolo": "I comandi che servono subito",
+   "testo": [
+    "Vi svegliate nella sala del trono, con Dupre, Shamino e Iolo accanto. Se c'è da battersi, loro sanno farlo: finito lo scontro, [B] cessa la lotta e la compagnia torna a seguirvi.",
+    "Ogni comando è una lettera: [T] parla, [L] guarda, [G] prende, [U] usa, [M] sposta, o passa una cosa a un compagno, [D] posa, [A] attacca, [C] lancia un incantesimo, [R] fa riposare. Poi si indica dove, con un clic o con le frecce: a [U], [G] e [M] la freccia basta, a [T], [L], [A] e [D] serve anche Invio.",
+    "[F1] apre il vostro inventario, [F2] e i seguenti quelli dei compagni, [F10] torna all'elenco. [Esc] annulla o apre il menu di gioco, [H] mostra tutti i tasti.",
+    "Questa versione ne aggiunge altri, che la modalità purista spegne. [W] apre la carta di Britannia e, premuto ancora, la pianta della città; [J] apre il diario; [Tab], mentre parlate con qualcuno, mostra le parole da chiedere; [F11] salva subito e [F12] ricarica."
+   ],
+   "punto": {"x": 307, "y": 352, "z": 0, "zoom": 6, "nome": "la sala del trono"},
+   "rimandi": [{"testo": "Tutti i comandi, nel Manuale", "href": "manuale.php#u3"}],
+   "_fonte": "scummvm-it/devtools/create_ultima/files/ultima6/defaultkeys.txt e u6keys.txt; mappa/manuale/manuale_uso.json, «Le icone dei comandi»; dati/personaggi.json (1-4 nella sala del trono); mappa/manuale/scummvm.json (W, J, Tab, F11, F12 e la modalita' purista); campo.md, 21:41; tutti provati nel gioco il 23/12/2026 (analisi-2026-12-22/onda4/guida.md, «I comandi, uno per uno»)"
+  },
+  {
+   "id": "udienza", "tessera": 385, "titolo": "Il sovrano vuole una prova",
+   "testo": [
+    "Parlate con Lord British, sul trono. Per essere certo che siate voi, vi fa tre domande sul Compendio: le risposte sono nelle sue pagine, che il Manuale di questo sito riporta per intero. Se sbagliate, vi lascia riprovare.",
+    "Poi vi consegna una chiave: tenetela, è quella che vi farà uscire dal castello. E ricordatevi di lui quando siete malconci: {cura}, e guarisce tutta la compagnia, anche dal veleno."
+   ],
+   "punto": {"x": 307, "y": 348, "z": 0, "zoom": 6, "nome": "il trono di Lord British"},
+   "rimandi": [{"testo": "Le domande del Compendio", "href": "manuale.php#q-lord-british"}],
+   "_fonte": "src/converse/A005_Lord_British.u6s: L000-L005 (tre domande, la chiave), L013-L014 (HEAL e CURE per ogni membro); traduzione/dialoghi.po, A005 «cura,guar,heal»"
+  },
+  {
+   "id": "parole", "tessera": 691, "titolo": "Come si parla con la gente",
+   "testo": [
+    "Si parla con [T], scrivendo una parola e Invio. Cominciate sempre da {nome} e {lavoro}. Poi chiedete le parole che la risposta mette in evidenza: basta un clic su una di quelle, e si scrive da sola. {addio} chiude il discorso.",
+    "Bastano le prime quattro lettere, senza accenti: virtù diventa {virt}. Alcuni rispondono anche a parole che non hanno detto loro, ma qualcun altro: vale la pena di riprovarle in giro.",
+    "Cominciate dai compagni, che di cose da dire ne hanno. Le parole che avete visto e non ancora chiesto le mostra [Tab], quando tocca a voi parlare. Le ricorda anche il sito: stanno in fondo a questa pagina, e nella scheda di ogni persona."
+   ],
+   "punto": {"x": 307, "y": 354, "z": 0, "zoom": 6, "nome": "Iolo, accanto a voi"},
+   "rimandi": [{"testo": "Chi avete incontrato", "href": "personaggi.php"}, {"testo": "Quando vi perdete", "href": "#perdete"}],
+   "_fonte": "mappa/manuale/manuale_uso.json, «T - Parla» e «Dialoghi e parole chiave»; campo.md, 21:44 (il clic sulla parola); azione=parole di inc/api_personaggi.php; Tab: gui/widgets/msg_scroll.cpp, visto nel gioco il 23/12/2026"
+  },
+  {
+   "id": "stanza", "tessera": 619, "titolo": "La vostra stanza",
+   "testo": [
+    "Lord British ha fatto preparare una stanza per voi: è nell'ala ovest del castello, appena a sud dei suoi appartamenti, e ci si entra da nord.",
+    "Ci trovate un libro di magia sulla scrivania, una borsa con tutti gli otto reagenti e un forziere con torce, cibo e altro ancora. Usate [U] sul forziere: vi dice che cosa contiene e lo posa lì, tutto in un mucchio. [G] lo raccoglie, una cosa alla volta. [L] lo guarda e basta, e di ciò che ha dentro non dice niente.",
+    "Quello che è nella stanza è vostro. Altrove no: la roba d'altri è un furto, il karma scende, e chi vi vede chiama le guardie."
+   ],
+   "punto": {"x": 298, "y": 364, "z": 0, "zoom": 6, "nome": "la stanza dell'Avatar"},
+   "meta": "stanza:avatar",
+   "_cose": [[57, 300, 367, 0], [188, 297, 367, 0], [98, 298, 367, 0]],
+   "_fonte": "src/converse/A005_Lord_British.u6s:78-84; dati/oggetti_0.json; LZOBJBLK (il bit «si puo' prendere» di libro, borsa e forziere); scripts/u6/actor.lua, il furto (karma -1, solo in superficie, «Stop Thief!!!» a meno di sei caselle da qualcuno); la porta: dati/porte.json e strade_calcolo.js; [U] elenca e posa, [L] «trovate: nulla»: visti nel gioco il 23/12/2026"
+  },
+  {
+   "id": "libro", "tessera": 568, "titolo": "Il libro di magia va tenuto in mano",
+   "testo": [
+    "Un libro nello zaino non serve a niente, e usarlo non basta a impugnarlo. Aprite l'inventario di chi lo porta e trascinate il libro sulla mano della figura; se le mani sono piene, liberatene prima una.",
+    "Ora [C] lo apre. Accanto a ogni incantesimo c'è quante volte lo potete lanciare con i reagenti che avete addosso: devono averli le stesse mani che tengono il libro. Un incantesimo comprato va prima spostato nel libro, con [M]."
+   ],
+   "punto": {"x": 300, "y": 367, "z": 0, "zoom": 7, "nome": "il libro, sulla scrivania"},
+   "meta": "stanza:avatar",
+   "rimandi": [{"testo": "Gli incantesimi e i loro reagenti", "href": "incantesimi.php"}],
+   "_cose": [[57, 300, 367, 0]],
+   "_fonte": "scummvm-it/engines/ultima/nuvie/core/magic.cpp, book_equipped (il libro in ACTOR_ARM o ACTOR_ARM_2) e il messaggio «trascinatelo dallo zaino a una mano»; views/spell_view.cpp (i reagenti di chi lancia); manuale_uso.json, «M - Sposta»; campo.md, rilievo 16"
+  },
+  {
+   "id": "oro", "tessera": 608, "titolo": "L'oro ce l'hanno i compagni",
+   "testo": [
+    "Voi partite senza una moneta, ma la compagnia ne ha centodieci: sessantacinque Shamino, trenta Dupre, in una borsa, e quindici Iolo. Una borsa nell'inventario si apre con un clic.",
+    "Nelle botteghe vi si chiede chi paga: indicate chi ha le monete. Un'offerta, invece, la fate voi di tasca vostra. Per farvele passare: [M], poi le monete nell'inventario del compagno, poi un clic su di voi, sulla mappa.",
+    "Nella stessa borsa Dupre ha dodici pepite: alla Zecca di Britain ne danno dieci monete l'una."
+   ],
+   "punto": {"x": 330, "y": 395, "z": 0, "zoom": 6, "nome": "la Zecca di Britain", "a": "alla Zecca"},
+   "meta": "punto:327,399,0",
+   "_fonte": "dati/personaggi.json, «porta» di 1-4 (LZOBJBLK); dati/botteghe.json: «paga» membro o avatar, Terri compra le pepite a 10; manuale_uso.json, «M - Sposta»; campo.md, rilievo 13"
+  },
+  {
+   "id": "uscita", "tessera": 575, "titolo": "Uscire dal castello: leva e argano",
+   "testo": [
+    "L'uscita è a sud, ma la saracinesca è calata e il ponte levatoio è alzato. Accanto all'ingresso, a ovest, c'è la porta d'acciaio del corpo di guardia: la apre la chiave di Lord British. Usatela sulla porta e poi usate la porta.",
+    "Dentro ci sono una leva e, sotto, un argano. [U] sulla leva alza la saracinesca, [U] sull'argano cala il ponte.",
+    "Si passa proprio nel mezzo, dove prima c'era la grata."
+   ],
+   "punto": {"x": 304, "y": 382, "z": 0, "zoom": 6, "nome": "la porta del corpo di guardia"},
+   "meta": "stanza:guardia",
+   "_cose": [[300, 304, 382, 0], [268, 303, 383, 0], [288, 303, 384, 0], [310, 307, 384, 0]],
+   "_fonte": "src/converse/A005_Lord_British.u6s:57; dati/strade.json: leva 303,383, argano 303,384, saracinesca 307,384; scummvm.json, «Porte chiuse a chiave»; campo.md, 22:27 e rilievo 14"
+  },
+  {
+   "id": "salvare", "tessera": 409, "titolo": "Salvate prima di allontanarvi",
+   "testo": [
+    "[S] apre la finestra dei salvataggi. [F11] salva subito, sempre nello stesso posto, e [F12] ricarica da lì; durante un dialogo, però, non salva: prima {addio}. Salvate spesso, e ogni tanto con [S] in un posto nuovo: un salvataggio vecchio, a volte, è la via più corta per tornare sui propri passi.",
+    "Le missioni aperte le trovate con [J], nel diario del gioco: [Tab] passa da una parte all'altra. Il Diario di questo sito tiene il resto della storia, da solo, mentre giocate."
+   ],
+   "punto": {"x": 307, "y": 389, "z": 0, "zoom": 6, "nome": "il ponte del castello"},
+   "rimandi": [{"testo": "Il Diario", "href": "diario.php"}],
+   "_cose": [[269, 307, 385, 0]],
+   "_fonte": "defaultkeys.txt (s save_menu); mappa/manuale/scummvm.json, «Salvare, caricare e uscire» e il diario; F11 e F12, e F11 che in un dialogo non salva: visti nel gioco il 23/12/2026"
+  },
+  {
+   "id": "botteghe", "tessera": 1240, "titolo": "Dove si compra e si vende",
+   "testo": [
+    "Britain comincia appena fuori dal ponte, verso est. Entrate in una bottega quando è aperta, parlate con chi sta al banco e dite {compra} o {vendi}.",
+    "L'emporio di Efram, con torce, olio, borse e pale, è aperto dalle 6 alle 20: la porta è sul lato est della casa. Max vende armi e armature, e ricompra le vostre, dalle 6 alle 12 e dalle 14 alle 17. Il pane lo fa Cullen, dalle 7 alle 19.",
+    "Sulla Mappa, ingrandendo, si vedono le porte d'ingresso, i nomi delle botteghe e a che ora aprono."
+   ],
+   "punto": {"x": 357, "y": 409, "z": 0, "zoom": 6, "nome": "la porta di Efram", "a": "alla porta di Efram"},
+   "meta": "bottega:22",
+   "rimandi": [{"testo": "Tutte le botteghe, coi prezzi", "href": "manuale.php#n-dove"}],
+   "_orari": [[22, 6, 20], [18, 6, 12, 14, 17], [25, 7, 19]],
+   "_fonte": "dati/botteghe.json (Efram 22, Max 18, Cullen 25: merci e orari); dati/porte.json: la porta di Efram a 357,409 guarda a est; traduzione/dialoghi.po, le parole «comp» e «vend»; campo.md, rilievo 14"
+  },
+  {
+   "id": "riposo", "tessera": 704, "titolo": "Dove si riposa",
+   "testo": [
+    "[R] fa accampare la compagnia, ma solo lontano dai muri: nel castello, in città e sotto terra vi si risponde «Solo in terre selvagge!». Portate da mangiare per tutti: chi resta digiuno non guarisce, e nemmeno chi fa la guardia. Accampandosi si guarisce una volta ogni dodici ore.",
+    "In città si dorme alla locanda. A Britain è quella del Viandante, da Peyton, aperta dalle 7 a mezzanotte: otto monete a testa, colazione compresa. Chiedete una {stanza}.",
+    "Di notte si vede poco: una torcia si accende con [U], se chi la porta ha una mano libera. Iolo ne ha sei, ma tiene la balestra con tutte e due: passatele a un altro con [M]. Altre sei sono nel forziere della vostra stanza."
+   ],
+   "punto": {"x": 331, "y": 427, "z": 0, "zoom": 6, "nome": "la Locanda del Viandante", "a": "alla Locanda del Viandante"},
+   "meta": "bottega:17",
+   "_orari": [[17, 7, 0]],
+   "_fonte": "core/party.cpp, can_rest, e gui/widgets/map_window.cpp, in_town (un muro a cinque caselle o meno); core/timed_event.cpp, ~TimedRest (cura chi dorme e ha mangiato, ogni 12 ore); dati/botteghe.json (Peyton 17, 8 monete a persona); campo.md, 22:23 e 22:31; la torcia: «Non avete una mano libera» con Iolo, accesa da chi ha una mano libera, visto nel gioco il 23/12/2026"
+  },
+  {
+   "id": "sfera", "tessera": 605, "titolo": "La pietra nera che avete con voi",
+   "testo": [
+    "È la Sfera delle Lune, quella che vi ha riportato in Britannia. Per saperla usare chiedete della {pietra} a Lord British.",
+    "Poi [U] sulla Sfera, e indicate una casella a pochi passi da voi: si apre un portale, e dove porta dipende dalla casella. Quando il sovrano ve l'ha spiegata, sulla Mappa compare il comando «Sfera», che lo dice casella per casella."
+   ],
+   "punto": {"x": 307, "y": 348, "z": 0, "zoom": 6, "nome": "il trono di Lord British"},
+   "_fonte": "src/converse/A005_Lord_British.u6s:143-155; usecode/u6_usecode.cpp, use_orb (il bit 0x20 di Lord British); assets/sfera.js, disponibile"
+  }
+ ]
+}

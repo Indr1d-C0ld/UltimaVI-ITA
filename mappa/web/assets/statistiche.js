@@ -1833,7 +1833,8 @@
         (tutto && mancano ? '<p class="nota-grigia">' + (mancano === 1 ? 'Spento, l\'abitante non ancora conosciuto.' : 'Spenti, i ' + mancano + ' abitanti non ancora conosciuti.') + '</p>' : '');
       // i testi letti, ognuno con il suo testo (letto: lo si e' visto)
       if (conCubo() && !periodoNonMisurato()) {
-        html += '<h3>I testi letti</h3>';
+        html += '<h3>I testi letti</h3>' +
+          '<p class="nota-grigia">Per luogo, con le collezioni da completare, stanno <a href="biblioteca.php#testi">nella Biblioteca</a>, insieme ai mantra, alle canzoni e alla <a href="biblioteca.php#cronologia">Cronologia di Britannia</a>.</p>';
         if (idLetti.length) {
           html += '<ol class="testi-letti">' + idLetti.sort(function (a, b) { return letti[b].n - letti[a].n || +a - +b; }).map(function (k) {
             return '<li><details><summary><span class="titolo-testo">' + esc(titoloTesto(libri[k])) + '</span> <span class="numero spento">' +
