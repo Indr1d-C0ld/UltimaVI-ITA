@@ -1090,22 +1090,164 @@ index db487332..a2bbea50 100644
  
  function explode_surrounding_objects(x, y, z)
 diff --git a/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua b/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua
-index 5b280edb..4c6c02df 100644
+index 5b280edb..73f2fe90 100644
 --- a/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua
 +++ b/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua
-@@ -1738,6 +1738,11 @@ local function create_character()
- 			elseif input == 13 and len > 0 then --return
+@@ -1705,6 +1705,80 @@ g_keycode_tbl =
+ [121]="y",
+ [122]="z",
+ }
++-- A key while a name is being written (the creation of a character, and the transfer): changes name.text and returns
++-- the letter that the up and down arrows start from
++local function type_name(name, char_index, input)
++	local name_text = name.text
++	local len = string.len(name_text)
++	if (input == 8 or input == SDLK_LEFT) and len > 0 then
++		name.text = string.sub(name_text, 1, len - 1)
++		if len == 1 then -- old len
++			char_index = 0
++		else
++			char_index = string.byte(name_text, len -1)
++		end
++	elseif g_keycode_tbl[input] ~= nil and len < 13 then
++		-- onda 3 (campo.md 8): a name begins with a capital letter: the game writes it at the start of
++		-- the sentences too ("ardito! What joy..."). The arrows still choose any letter
++		if len == 0 and input >= 97 and input <= 122 then
++			input = input - 32
++		end
++		char_index = input
++		name.text = name_text..g_keycode_tbl[input]
++	elseif input == SDLK_UP then --up
++		if char_index == 0 then
++			if len > 0 then
++				char_index = 97 --a
++			else
++				char_index = 65 --A
++			end
++		elseif char_index <= 32 then --gap in characters
++			char_index = 48
++		elseif char_index >= 57 and  char_index < 65 then --gap in characters
++			char_index = 65
++		elseif char_index >= 90 and char_index < 97 then --gap in characters
++			char_index = 97
++		elseif char_index >= 122 then --last char
++			char_index = 32
++		else
++			char_index = char_index + 1
++		end
++
++		if len > 0 then -- erase char
++			name_text = string.sub(name_text, 1, len - 1)
++		end
++		name.text = name_text..g_keycode_tbl[char_index]
++	elseif input == SDLK_DOWN then --down
++		if char_index == 0 then
++			if len > 0 then
++				char_index = 122 --z
++			else
++				char_index = 90 --Z
++			end
++		elseif char_index == 65 then --gap in characters
++			char_index = 57
++		elseif char_index == 97 then --gap in characters
++			char_index = 90
++		elseif char_index <= 32 then --first char
++			char_index = 122
++		elseif char_index <= 48 then --gap in characters
++			char_index = 32
++		else
++			char_index = char_index - 1
++		end
++
++		if len > 0 then -- erase char
++			name_text = string.sub(name_text, 1, len - 1)
++		end
++		name.text = name_text..g_keycode_tbl[char_index]
++	elseif input == SDLK_RIGHT and len < 13 then --right
++		char_index = 97 --a
++		name.text = name_text.."a"
++	end
++
++	return char_index
++end
++
+ local function create_character()
+ 	music_play("create.m")
+ 
+@@ -1726,70 +1800,10 @@ local function create_character()
+ 				name.visible = false
+ 				return false
+ 			end
+-			local name_text = name.text
+-			local len = string.len(name_text)
+-			if (input == 8 or input == SDLK_LEFT) and len > 0 then
+-				name.text = string.sub(name_text, 1, len - 1)
+-				if len == 1 then -- old len
+-					char_index = 0
+-				else
+-					char_index = string.byte(name_text, len -1)
+-				end
+-			elseif input == 13 and len > 0 then --return
++			if input == 13 and string.len(name.text) > 0 then --return
  				break;
- 			elseif g_keycode_tbl[input] ~= nil and len < 13 then
-+				-- onda 3 (campo.md 8): a name begins with a capital letter: the game writes it at the start of
-+				-- the sentences too ("ardito! What joy..."). The arrows still choose any letter
-+				if len == 0 and input >= 97 and input <= 122 then
-+					input = input - 32
-+				end
- 				char_index = input
- 				name.text = name_text..g_keycode_tbl[input]
- 			elseif input == SDLK_UP then --up
-@@ -2123,7 +2128,12 @@ local function create_character()
+-			elseif g_keycode_tbl[input] ~= nil and len < 13 then
+-				char_index = input
+-				name.text = name_text..g_keycode_tbl[input]
+-			elseif input == SDLK_UP then --up
+-				if char_index == 0 then
+-					if len > 0 then
+-						char_index = 97 --a
+-					else
+-						char_index = 65 --A
+-					end
+-				elseif char_index <= 32 then --gap in characters
+-					char_index = 48
+-				elseif char_index >= 57 and  char_index < 65 then --gap in characters
+-					char_index = 65
+-				elseif char_index >= 90 and char_index < 97 then --gap in characters
+-					char_index = 97
+-				elseif char_index >= 122 then --last char
+-					char_index = 32
+-				else
+-					char_index = char_index + 1
+-				end
+-
+-				if len > 0 then -- erase char
+-					name_text = string.sub(name_text, 1, len - 1)
+-				end
+-				name.text = name_text..g_keycode_tbl[char_index]
+-			elseif input == SDLK_DOWN then --down
+-				if char_index == 0 then
+-					if len > 0 then
+-						char_index = 122 --z
+-					else
+-						char_index = 90 --Z
+-					end
+-				elseif char_index == 65 then --gap in characters
+-					char_index = 57
+-				elseif char_index == 97 then --gap in characters
+-					char_index = 90
+-				elseif char_index <= 32 then --first char
+-					char_index = 122
+-				elseif char_index <= 48 then --gap in characters
+-					char_index = 32
+-				else
+-					char_index = char_index - 1
+-				end
+-
+-				if len > 0 then -- erase char
+-					name_text = string.sub(name_text, 1, len - 1)
+-				end
+-				name.text = name_text..g_keycode_tbl[char_index]
+-			elseif input == SDLK_RIGHT and len < 13 then --right
+-				char_index = 97 --a
+-				name.text = name_text.."a"
+ 			end
++			char_index = type_name(name, char_index, input)
+ 			input = nil
+ 		end
+ 	end
+@@ -2123,7 +2137,12 @@ local function create_character()
  
  	scroll_img = image_load("blocks.shp", 3)
  	scroll.image = scroll_img
@@ -1119,8 +1261,321 @@ index 5b280edb..4c6c02df 100644
  
  	-- wait_for_input()
  
-@@ -3078,7 +3088,7 @@ local function main_menu()
- 				--transfer a character
+@@ -2222,6 +2241,7 @@ local function create_character()
+ 	config_set("config/newgamedata/str", g_str)
+ 	config_set("config/newgamedata/dex", g_dex)
+ 	config_set("config/newgamedata/int", g_int)
++	config_set("config/newgamedata/level", 0) -- not a hero of transfer_character(): experience and level as always
+ 
+ 	g_gypsy_img_tbl = nil
+ 	g_gypsy_tbl = nil
+@@ -2229,6 +2249,277 @@ local function create_character()
+ 	return true
+ end
+ 
++-- Fan addition: "Transfer a character", that Nuvie left empty. It follows the DOS game (U.EXE): the saved game, the old
++-- hero beside the one of Ultima VI, the portrait; ESC goes back one step. The rules are in
++-- engines/ultima/nuvie/save/hero_transfer_rules.h; transfer_find() and transfer_choose() give a hero as a table
++
++-- A button of vellum1.shp with the key of its letter and the green line of the button chosen with the arrows
++local function vellum_button(img, x, y, key)
++	local button = {key = string.byte(key), x = x, y = y, w = img.w, h = img.h}
++
++	button.sprite = sprite_new(img, x, y, true)
++	button.line = sprite_new(image_new(img.w, 2), x, y + 14, false)
++	image_draw_line(button.line.image, 0, 0, img.w + 1, 0, 248)
++	image_draw_line(button.line.image, 0, 1, img.w + 1, 1, 248)
++
++	return button
++end
++
++-- The button pressed, with its letter, the mouse, or the arrows and Enter that begin from index. The last one is ESC
++local function vellum_wait(buttons, index)
++	local pressed = nil
++
++	while pressed == nil do
++		for i, button in ipairs(buttons) do
++			button.line.visible = (i == index)
++		end
++		canvas_update()
++
++		local input = input_poll()
++		if should_exit(input) == true then
++			pressed = #buttons
++		elseif input == 13 then
++			pressed = index
++		elseif input == SDLK_UP or input == SDLK_LEFT then
++			index = math.max(index - 1, 1)
++		elseif input == SDLK_DOWN or input == SDLK_RIGHT then
++			index = math.min(index + 1, #buttons)
++		elseif input ~= nil then
++			local x, y = get_mouse_x(), get_mouse_y()
++			for i, button in ipairs(buttons) do
++				if input == 0 then --mouse click
++					if x >= button.x and x < button.x + button.w and y >= button.y and y < button.y + button.h then
++						pressed = i
++					end
++				elseif input == button.key or input == button.key - 32 then
++					pressed = i
++				end
++			end
++		end
++	end
++
++	return pressed
++end
++
++local function vellum_hide(sprites, buttons)
++	for _, sprite in ipairs(sprites) do
++		sprite.visible = false
++	end
++	for _, button in ipairs(buttons) do
++		button.sprite.visible = false
++		button.line.visible = false
++	end
++end
++
++local function print_centred(img, text, y, colour)
++	text = translate(text, true)
++	image_print(img, text, 7, 303, math.floor((img.w - canvas_string_length(text)) / 2), y, colour, true)
++end
++
++local g_class_names = {[0]="Mage", "Bard", "Fighter", "Druid", "Tinker", "Paladin", "Ranger", "Shepherd", "Avatar"}
++
++-- The saved game: the heroes found in those of ScummVM, or a file. A hero, or nil if the player gives up
++local function transfer_pick(heroes)
++	local no_hero = false
++
++	while true do
++		local bg = sprite_new(image_load("vellum1.shp", 0), 0x10, 0x50, true)
++		local buttons = {}
++
++		print_centred(bg.image, "TRANSFER A CHARACTER", 9, 0xC)
++		if no_hero == true then
++			image_print(bg.image, "There is no hero in that file.", 14, 256, 14, 23, 0x48)
++		elseif #heroes > 0 then
++			image_print(bg.image, "Which hero shall return to Britannia?", 14, 256, 14, 23, 0x48)
++		else
++			image_print(bg.image, "Choose the saved game of thy hero.", 14, 256, 14, 23, 0x48)
++		end
++
++		for i, hero in ipairs(heroes) do
++			local y = 0x72 + (i - 1) * 18
++			buttons[i] = vellum_button(g_img_tbl[4 + i], 0x1f, y, string.char(96 + i))
++			local x = image_print(bg.image, hero.name, 38, 240, 38, y - 0x50 + 4, 0x48, true)
++			image_print(bg.image, string.format(translate(", Ultima IV, level %d", true), hero.level), 38, 240, x, y - 0x50 + 4, 0x48, true)
++		end
++		if #heroes == 0 then
++			image_print(bg.image, "PARTY.SAV is the saved game of Ultima IV, SAVED.GAM the one of Ultima V. The saved games of Ultima IV made with ScummVM will do as well.", 14, 256, 14, 47, 0x48)
++		end
++
++		local file = #heroes + 1
++		buttons[file] = vellum_button(g_img_tbl[4 + file], 0x1f, 0xae, string.char(96 + file))
++		image_print(bg.image, "A file...", 38, 240, 38, 0xae - 0x50 + 4, 0x48)
++		buttons[file + 1] = vellum_button(g_img_tbl[4], 0xdd, 0xae, "\27")
++
++		local pressed = vellum_wait(buttons, 1)
++		local hero = heroes[pressed]
++		if pressed == file then
++			hero = transfer_choose()
++		end
++		vellum_hide({bg}, buttons)
++
++		if pressed > file then
++			return nil
++		elseif hero then
++			return hero
++		elseif hero == false then
++			no_hero = true
++		end
++	end
++end
++
++-- The old hero beside the one of Ultima VI, whose name and sex can be changed. True to go on
++local function transfer_compare(hero)
++	local bg = sprite_new(nil, 0x10, 0x50, true)
++	local buttons = {
++		vellum_button(g_img_tbl[2], 0x1c, 0xae, "n"),
++		vellum_button(g_img_tbl[3], 0x5f, 0xae, "s"),
++		vellum_button(g_img_tbl[0x10], 0x9a, 0xae, "c"),
++		vellum_button(g_img_tbl[4], 0xdd, 0xae, "\27")
++	}
++	local done = sprite_new(g_img_tbl[0x11], 0x1c, 0xae, false)
++	local sexes = {[0]="Female", "Male"}
++	local index = 3
++
++	local function draw(name_colour)
++		local img = image_load("vellum1.shp", 0)
++		local y = 20
++
++		local function row(label, old, new, colour)
++			image_print(img, label, 14, 256, 14, y, 0x48)
++			-- sexes and classes go through the table of the translation, names and numbers do not
++			local as_it_is = label ~= "Sex" and label ~= "Class"
++			image_print(img, tostring(old), 62, 208, 62, y, 0x48, as_it_is)
++			image_print(img, tostring(new), 168, 102, 168, y, colour or 0x48, as_it_is)
++			y = y + 8
++		end
++
++		image_print(img, hero.game == 4 and "Ultima IV" or "Ultima V", 62, 208, 62, 8, 0xC, true)
++		image_print(img, "Ultima VI", 168, 102, 168, 8, 0xC, true)
++		image_draw_line(img, 14, 17, 269, 17, 0x48)
++		row("Name", hero.name, hero.new_name, name_colour)
++		row("Sex", sexes[hero.gender], sexes[hero.new_gender])
++		row("Class", g_class_names[hero.class], g_class_names[8])
++		row("Str", hero.str, hero.new_str)
++		row("Dex", hero.dex, hero.new_dex)
++		row("Int", hero.int, hero.new_int)
++		row("Magic", hero.magic, hero.new_magic)
++		row("Exp", hero.exp, hero.new_exp)
++		row("Level", hero.level, hero.new_level)
++		bg.image = img
++	end
++
++	-- as in the creation of a character; Enter keeps the name, ESC gives the old one back
++	local function new_name()
++		local name = {text = ""}
++		local char_index = 0
++
++		buttons[1].sprite.visible = false
++		buttons[1].line.visible = false
++		done.visible = true
++		while true do
++			hero.new_name = name.text
++			draw(0xC)
++			local input = wait_for_input()
++			if should_exit(input) == true then
++				hero.new_name = hero.name
++				break
++			elseif input == 13 or input == 0 then --return, mouse click
++				if string.len(name.text) > 0 then
++					break
++				end
++			else
++				char_index = type_name(name, char_index, input)
++			end
++		end
++		done.visible = false
++		buttons[1].sprite.visible = true
++	end
++
++	while true do
++		draw()
++		index = vellum_wait(buttons, index)
++		if index == 1 then
++			new_name()
++		elseif index == 2 then
++			hero.new_gender = 1 - hero.new_gender
++		else
++			break
++		end
++	end
++	vellum_hide({bg, done}, buttons)
++
++	return index == 3
++end
++
++-- The portrait, as in the creation of a character. True to transfer the hero
++local function transfer_portrait(hero)
++	local montage_img_tbl = image_load_all("montage.shp")
++	local bg = sprite_new(image_load("vellum1.shp", 0), 0x10, 0x50, true)
++	local avatar = sprite_new(nil, 0xc3, 0x76, true)
++	local transfer = g_img_tbl[1]
++	local buttons = {
++		vellum_button(g_img_tbl[3], 0x5e, 0x70, "s"),
++		vellum_button(g_img_tbl[0x12], 0x3e, 0x81, "p"),
++		vellum_button(transfer, 0x98 - transfer.w, 0x92, "t"),
++		vellum_button(g_img_tbl[4], 0x50, 0xa3, "\27")
++	}
++	local index = 1
++
++	image_print(bg.image, hero.new_name, 7, 303, math.floor((284 - canvas_string_length(hero.new_name)) / 2), 9, 0x48, true)
++	image_draw_line(bg.image, 14, 19, 277, 19, 0x48)
++
++	while true do
++		avatar.image = montage_img_tbl[hero.new_gender * 6 + hero.portrait]
++		index = vellum_wait(buttons, index)
++		if index == 1 then
++			hero.new_gender = 1 - hero.new_gender
++		elseif index == 2 then
++			hero.portrait = (hero.portrait + 1) % 6
++		else
++			break
++		end
++	end
++	vellum_hide({bg, avatar}, buttons)
++
++	return index == 3
++end
++
++local function transfer_character()
++	music_play("create.m")
++	load_images("vellum1.shp")
++
++	local heroes = transfer_find(3)
++	local hero = transfer_pick(heroes)
++	while hero ~= nil do
++		hero.new_name = hero.new_name or hero.name
++		hero.new_gender = hero.new_gender or hero.gender
++		hero.portrait = hero.portrait or 0
++
++		while transfer_compare(hero) == true do
++			if transfer_portrait(hero) == true then
++				mouse_cursor_visible(false)
++				fade_out()
++				canvas_hide_all_sprites()
++
++				config_set("config/newgame", true)
++				config_set("config/newgamedata/name", hero.new_name)
++				config_set("config/newgamedata/gender", hero.new_gender)
++				config_set("config/newgamedata/portrait", hero.portrait)
++				config_set("config/newgamedata/str", hero.new_str)
++				config_set("config/newgamedata/dex", hero.new_dex)
++				config_set("config/newgamedata/int", hero.new_int)
++				config_set("config/newgamedata/exp", hero.new_exp)
++				config_set("config/newgamedata/level", hero.new_level)
++				config_set("config/newgamedata/hp", hero.new_hp)
++				return true
++			end
++		end
++		hero = transfer_pick(heroes)
++	end
++
++	return false
++end
++
+ local function ack_header(scroll_img)
+ 	image_print(scroll_img, "Ultima VI", 7, 303, 115, 9, 0x3d)
+ 	image_print(scroll_img, "A Lord British Production", 7, 303, 63, 17, 0x3d)
+@@ -3038,6 +3329,20 @@ local function selected_create_character()
+ 	return false
+ end
+ 
++local function selected_transfer_character()
++	main_menu_set_pal(2)
++	fade_out_sprite(g_menu["menu"],6)
++	if transfer_character() == true then
++		return true
++	end
++	canvas_set_palette("palettes.int", 0)
++	g_menu_idx=0
++	main_menu_set_pal(g_menu_idx)
++	music_play("ultima.m")
++	fade_in_sprite(g_menu["menu"])
++	return false
++end
++
+ local function selected_acknowledgments()
+ 	main_menu_set_pal(3)
+ 	fade_out_sprite(g_menu["menu"],6)
+@@ -3075,10 +3380,12 @@ local function main_menu()
+ 					return "J"
+ 				end
+ 			elseif input == 116 or input == 13 and g_menu_idx == 2 then --t
+-				--transfer a character
++				if selected_transfer_character() == true then
++					return "J"
++				end
  			elseif input == 97 or input == 13 and g_menu_idx == 3 then  --a
  				selected_acknowledgments()
 -			elseif input == 106 or input == 13 and g_menu_idx == 4 then --j
@@ -1128,6 +1583,17 @@ index 5b280edb..4c6c02df 100644
  				main_menu_set_pal(4)
  				fade_out()
  				return "J"
+@@ -3129,7 +3436,9 @@ local function main_menu()
+ 							return "J"
+ 						end
+ 					elseif y > 127 and y < 149 then
+-						--transfer a character
++						if selected_transfer_character() == true then
++							return "J"
++						end
+ 					elseif y > 148 and y < 170 then
+ 						selected_acknowledgments()
+ 					elseif y > 169 and y < 196 then
 diff --git a/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua b/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua
 index 7cca98bc..eb86b72c 100644
 --- a/devtools/create_ultima/files/ultima6/scripts/u6/magic.lua
@@ -1475,7 +1941,7 @@ index bb6d7599..51703ed5 100644
  }
  
 diff --git a/engines/ultima/module.mk b/engines/ultima/module.mk
-index 5d17e4ef..8fa47651 100644
+index 5d17e4ef..279a6882 100644
 --- a/engines/ultima/module.mk
 +++ b/engines/ultima/module.mk
 @@ -280,6 +280,7 @@ MODULE_OBJS += \
@@ -1528,6 +1994,14 @@ index 5d17e4ef..8fa47651 100644
  	nuvie/misc/u6_misc.o \
  	nuvie/pathfinder/actor_path_finder.o \
  	nuvie/pathfinder/astar_path.o \
+@@ -335,6 +351,7 @@ MODULE_OBJS += \
+ 	nuvie/portraits/portrait_md.o \
+ 	nuvie/portraits/portrait_se.o \
+ 	nuvie/portraits/portrait_u6.o \
++	nuvie/save/hero_transfer.o \
+ 	nuvie/save/save_game.o \
+ 	nuvie/screen/dither.o \
+ 	nuvie/screen/game_palette.o \
 diff --git a/engines/ultima/nuvie/actors/actor.cpp b/engines/ultima/nuvie/actors/actor.cpp
 index 1bf52280..45e3a7b4 100644
 --- a/engines/ultima/nuvie/actors/actor.cpp
@@ -14743,6 +15217,377 @@ index ea074619..04b8fc4b 100644
  
  	/**
  	 * Return a reference to the sound manager
+diff --git a/engines/ultima/nuvie/save/hero_transfer.cpp b/engines/ultima/nuvie/save/hero_transfer.cpp
+new file mode 100644
+index 00000000..a6636038
+--- /dev/null
++++ b/engines/ultima/nuvie/save/hero_transfer.cpp
+@@ -0,0 +1,135 @@
++/* ScummVM - Graphic Adventure Engine
++ *
++ * ScummVM is the legal property of its developers, whose names
++ * are too numerous to list here. Please refer to the COPYRIGHT
++ * file distributed with this source distribution.
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ */
++
++#define FORBIDDEN_SYMBOL_EXCEPTION_getenv
++
++#include "ultima/nuvie/core/nuvie_defs.h"
++#include "ultima/nuvie/save/hero_transfer.h"
++#include "ultima/nuvie/misc/translation.h"
++#include "common/compression/deflate.h"
++#include "common/config-manager.h"
++#include "common/fs.h"
++#include "common/ptr.h"
++#include "common/savefile.h"
++#include "common/system.h"
++#include "engines/metaengine.h"
++#include "gui/browser.h"
++
++namespace Ultima {
++namespace Nuvie {
++
++// A hero and when its game was saved: the greater, the later
++struct FoundHero {
++	TransferHero hero;
++	uint64 when;
++};
++
++static bool readHero(Common::SeekableReadStream *stream, TransferHero &hero) {
++	byte data[kTransferHeroBytes];
++	const uint32 size = stream->read(data, sizeof(data));
++	return !stream->err() && readTransferHero(data, size, hero);
++}
++
++static bool savedLater(const FoundHero &a, const FoundHero &b) {
++	return a.when > b.when;
++}
++
++// stream, a saved game of ScummVM of any engine, is deleted here
++static void addHero(Common::SeekableReadStream *stream, Common::Array<FoundHero> &found) {
++	Common::ScopedPtr<Common::SeekableReadStream> owned(stream);
++	FoundHero one;
++	if (!stream || !readHero(stream, one.hero))
++		return;
++
++	one.when = 0;
++	ExtendedSavegameHeader header;
++	if (MetaEngine::readSavegameHeader(stream, &header)) // day, month and year in 8, 8 and 16 bits; hour and minute
++		one.when = ((uint64)(header.date & 0xffff) << 32) | ((header.date >> 16 & 0xff) << 24)
++			| ((header.date >> 24) << 16) | header.time;
++
++	for (FoundHero &other : found) {
++		if (!strcmp(other.hero.name, one.hero.name)) {
++			if (savedLater(one, other))
++				other = one;
++			return;
++		}
++	}
++	found.push_back(one);
++}
++
++Common::Array<TransferHero> findTransferHeroes(uint max) {
++	Common::Array<FoundHero> found;
++	Common::SaveFileManager *saves = g_system->getSavefileManager();
++	for (const Common::String &name : saves->listSavefiles("*.###"))
++		addHero(saves->openForLoading(name), found);
++
++#ifdef POSIX
++	// the saved games of Ultima VI have a folder of their own (gioca.sh): those of Ultima IV are in the folder
++	// that ScummVM uses when nobody says otherwise
++	const char *home = getenv("HOME");
++	const char *data = getenv("XDG_DATA_HOME");
++	Common::Array<Common::String> folders;
++	if (data && *data)
++		folders.push_back(Common::String(data) + "/scummvm/saves");
++	if (home && *home) {
++		folders.push_back(Common::String(home) + "/.local/share/scummvm/saves");
++		folders.push_back(Common::String(home) + "/.var/app/org.scummvm.ScummVM/data/scummvm/saves");
++		folders.push_back(Common::String(home) + "/.scummvm");
++	}
++	for (const Common::String &folder : folders) {
++		Common::FSNode node(Common::Path(folder, Common::Path::kNativeSeparator));
++		Common::FSList files;
++		if (!node.isDirectory() || !node.getChildren(files, Common::FSNode::kListFilesOnly))
++			continue;
++		for (const Common::FSNode &file : files) {
++			if (file.getName().matchString("*.###"))
++				addHero(Common::wrapCompressedReadStream(file.createReadStream()), found);
++		}
++	}
++#endif
++
++	Common::sort(found.begin(), found.end(), savedLater);
++	Common::Array<TransferHero> heroes;
++	for (uint i = 0; i < found.size() && i < max; ++i)
++		heroes.push_back(found[i].hero);
++	return heroes;
++}
++
++TransferChoice chooseTransferHero(TransferHero &hero) {
++#ifdef POSIX
++	// the first time begin from the home folder, not from the one the program was started in
++	const char *home = getenv("HOME");
++	if (home && *home && !ConfMan.hasKey("browser_lastpath"))
++		ConfMan.setPath("browser_lastpath", Common::Path(home, Common::Path::kNativeSeparator));
++#endif
++
++	::GUI::BrowserDialog dialog(Common::U32String(translate("Saved game of Ultima IV or Ultima V", kTranslationGui),
++		Common::kISO8859_1), false);
++	if (dialog.runModal() <= 0)
++		return kTransferCancelled;
++
++	Common::ScopedPtr<Common::SeekableReadStream> stream(
++		Common::wrapCompressedReadStream(dialog.getResult().createReadStream()));
++	return stream && readHero(stream.get(), hero) ? kTransferHero : kTransferNoHero;
++}
++
++} // End of namespace Nuvie
++} // End of namespace Ultima
+diff --git a/engines/ultima/nuvie/save/hero_transfer.h b/engines/ultima/nuvie/save/hero_transfer.h
+new file mode 100644
+index 00000000..b7df644c
+--- /dev/null
++++ b/engines/ultima/nuvie/save/hero_transfer.h
+@@ -0,0 +1,54 @@
++/* ScummVM - Graphic Adventure Engine
++ *
++ * ScummVM is the legal property of its developers, whose names
++ * are too numerous to list here. Please refer to the COPYRIGHT
++ * file distributed with this source distribution.
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ */
++
++#ifndef NUVIE_SAVE_HERO_TRANSFER_H
++#define NUVIE_SAVE_HERO_TRANSFER_H
++
++#include "common/array.h"
++#include "ultima/nuvie/save/hero_transfer_rules.h"
++
++namespace Ultima {
++namespace Nuvie {
++
++/*
++ * Fan addition (Ultima VI only): where the heroes of "Transfer a character" come from. The rules are in
++ * hero_transfer_rules.h, the scene in u6/intro.lua. The DOS game asked for the letter of a drive and
++ * looked there, and in its folder \ULTIMA, for PARTY.SAV and SAVED.GAM; here the player picks the file, and the
++ * saved games of Ultima IV made with ScummVM are found without asking.
++ */
++
++// The heroes in the saved games of Ultima IV of ScummVM (in the folder of the saved games in use and in the usual
++// ones), the last saved first; of a hero with several saved games, the last. At most max
++Common::Array<TransferHero> findTransferHeroes(uint max);
++
++enum TransferChoice {
++	kTransferCancelled,
++	kTransferNoHero, // the file is not a saved game of Ultima IV or Ultima V, or cannot be read
++	kTransferHero
++};
++
++// Opens the window of ScummVM that picks a file
++TransferChoice chooseTransferHero(TransferHero &hero);
++
++} // End of namespace Nuvie
++} // End of namespace Ultima
++
++#endif
+diff --git a/engines/ultima/nuvie/save/hero_transfer_rules.h b/engines/ultima/nuvie/save/hero_transfer_rules.h
+new file mode 100644
+index 00000000..ff0f0fcb
+--- /dev/null
++++ b/engines/ultima/nuvie/save/hero_transfer_rules.h
+@@ -0,0 +1,164 @@
++/* ScummVM - Graphic Adventure Engine
++ *
++ * ScummVM is the legal property of its developers, whose names
++ * are too numerous to list here. Please refer to the COPYRIGHT
++ * file distributed with this source distribution.
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ */
++
++#ifndef NUVIE_SAVE_HERO_TRANSFER_RULES_H
++#define NUVIE_SAVE_HERO_TRANSFER_RULES_H
++
++namespace Ultima {
++namespace Nuvie {
++
++/*
++ * Fan addition (Ultima VI only): "Transfer a character" of the main menu, which Nuvie left empty.
++ *
++ * How a hero of Ultima IV or Ultima V is read and what becomes of it in Ultima VI: the rules of the DOS
++ * game (U.EXE, segment 1263 of the program: 0000 reads Ultima IV, 013d Ultima V, 01fd the attributes, 0233 and
++ * 02d4 the hero of Ultima VI; 1406:0006 writes it into the saved game). Only bytes and numbers here, nothing of
++ * ScummVM, so that tools/test_trasferimento.py compiles this file alone.
++ *
++ * What differs from the DOS game, which took whatever it found in the file:
++ * - a file is a saved game only if its numbers are those of a hero (the DOS game works them out, then
++ *   ignores the answer) and if the hero has a name;
++ * - in Ultima IV the eight virtues are read where they are (0x146-0x155). The DOS game starts eight
++ *   bytes further on, so it looks at the last four virtues, the torches, the gems, the keys and the sextants, and
++ *   hardly ever recognizes an Avatar. It only changes the class shown next to the old hero;
++ * - the name may have up to 13 letters, as many as Ultima VI gives to a new hero; the DOS game stops at 8;
++ * - the magic points shown are those that the hero will have, twice the intelligence: the DOS game writes these in
++ *   the saved game, but shows the intelligence.
++ */
++struct TransferHero {
++	enum { kNameSize = 14, kClassAvatar = 8 };
++
++	int game;                       // 4 or 5, the Ultima the hero comes from
++	char name[kNameSize];
++	bool male;
++	int heroClass;                  // 0 Mage, Bard, Fighter, Druid, Tinker, Paladin, Ranger, 7 Shepherd, 8 Avatar
++	int str, dex, intel, magic, exp, level;                  // in the old game
++	int newStr, newDex, newInt, newMagic, newExp, newLevel, newHp; // in Ultima VI
++};
++
++// the bytes of the file that the rules look at: all the readers need no more than these
++static const unsigned int kTransferHeroBytes = 0x158;
++
++inline int transferWord(const unsigned char *data, unsigned int offset) {
++	return data[offset] | (data[offset + 1] << 8);
++}
++
++// Letters, digits, spaces and a few marks: with the tables of the translation the other signs of the font are
++// accented letters. The first letter is a capital, as in the creation of a character
++inline bool transferName(const unsigned char *from, int size, char *name) {
++	int len = 0;
++	for (int i = 0; i < size && from[i] != 0 && len < TransferHero::kNameSize - 1; ++i) {
++		const unsigned char c = from[i];
++		const bool letter = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
++		if (c < 32 || c > 126)
++			return false; // not a name: this is not a saved game
++		if (letter || (c >= '0' && c <= '9') || c == '-' || c == '\'' || c == '.' || (c == ' ' && len > 0))
++			name[len++] = c;
++	}
++	while (len > 0 && name[len - 1] == ' ')
++		--len;
++	name[len] = '\0';
++	if (name[0] >= 'a' && name[0] <= 'z')
++		name[0] -= 32;
++	return len > 0;
++}
++
++// PARTY.SAV, and the saved games of Ultima IV in ScummVM, which begin with the same bytes
++inline bool readHeroOfUltima4(const unsigned char *data, unsigned int size, TransferHero &hero) {
++	if (size < kTransferHeroBytes)
++		return false;
++	hero.game = 4;
++	const int sex = data[0x2c], hp = transferWord(data, 0x08), hpMax = transferWord(data, 0x0a);
++	hero.exp = transferWord(data, 0x0c);
++	hero.str = transferWord(data, 0x0e);
++	hero.dex = transferWord(data, 0x10);
++	hero.intel = transferWord(data, 0x12);
++	hero.magic = transferWord(data, 0x14);
++	hero.heroClass = data[0x2d];
++	hero.male = sex == 0x0b;
++	hero.level = hpMax / 100;
++	if ((sex != 0x0b && sex != 0x0c) || hero.heroClass >= 8 || hero.str >= 100 || hero.dex >= 100 || hero.intel >= 100
++			|| hero.str == 0 || hero.dex == 0 || hero.intel == 0
++			|| hp >= 10000 || hpMax >= 10000 || hpMax == 0 || hero.exp >= 10000 || hero.magic >= 1000
++			|| !transferName(data + 0x1c, 16, hero.name))
++		return false;
++
++	bool avatar = true; // a virtue at 0 is a virtue mastered
++	for (int i = 0; i < 8; ++i)
++		if (transferWord(data, 0x146 + i * 2) != 0)
++			avatar = false;
++	if (avatar)
++		hero.heroClass = TransferHero::kClassAvatar;
++	return true;
++}
++
++// SAVED.GAM: the first of its characters is the Avatar
++inline bool readHeroOfUltima5(const unsigned char *data, unsigned int size, TransferHero &hero) {
++	if (size < kTransferHeroBytes)
++		return false;
++	hero.game = 5;
++	const int sex = data[0x0b], hp = transferWord(data, 0x12), hpMax = transferWord(data, 0x14);
++	hero.str = data[0x0e];
++	hero.dex = data[0x0f];
++	hero.intel = data[0x10];
++	hero.magic = data[0x11];
++	hero.exp = transferWord(data, 0x16);
++	hero.level = data[0x18];
++	hero.heroClass = TransferHero::kClassAvatar;
++	hero.male = sex == 0x0b;
++	return (sex == 0x0b || sex == 0x0c) && hero.str < 31 && hero.dex < 31 && hero.intel < 31
++			&& hero.str != 0 && hero.dex != 0 && hero.intel != 0
++			&& hp < 10000 && hpMax < 10000 && hpMax != 0 && hero.exp < 10000
++			&& transferName(data + 0x02, 9, hero.name);
++}
++
++// The attributes of Ultima IV go up to 50, those of Ultima VI to 30; those of Ultima V stay as they are
++inline int transferAttribute(int value) {
++	if (value <= 9)
++		return value;
++	return value < 30 ? (value - 9) / 2 + 10 : (value - 30) / 4 + 20;
++}
++
++inline void heroOfUltima6(TransferHero &hero) {
++	const bool four = hero.game == 4;
++	hero.newStr = four ? transferAttribute(hero.str) : hero.str;
++	hero.newDex = four ? transferAttribute(hero.dex) : hero.dex;
++	hero.newInt = four ? transferAttribute(hero.intel) : hero.intel;
++	hero.newExp = hero.exp / 10;
++	hero.newLevel = 1;
++	for (int i = hero.exp / 1000; i > 0; i >>= 1)
++		++hero.newLevel;
++	hero.newHp = hero.newLevel * 30;
++	hero.newMagic = hero.newInt * 2; // the points of an Avatar in Ultima VI, as SaveGame writes them
++}
++
++// False when the bytes are not a saved game of Ultima IV or Ultima V
++inline bool readTransferHero(const unsigned char *data, unsigned int size, TransferHero &hero) {
++	if (!readHeroOfUltima4(data, size, hero) && !readHeroOfUltima5(data, size, hero))
++		return false;
++	heroOfUltima6(hero);
++	return true;
++}
++
++} // End of namespace Nuvie
++} // End of namespace Ultima
++
++#endif
 diff --git a/engines/ultima/nuvie/save/obj_list.h b/engines/ultima/nuvie/save/obj_list.h
 index d728da58..23687a5d 100644
 --- a/engines/ultima/nuvie/save/obj_list.h
@@ -14759,7 +15604,7 @@ index d728da58..23687a5d 100644
  #define OBJLIST_OFFSET_U6_COMBAT_MODE  0x1c69
  #define OBJLIST_OFFSET_U6_SOLO_MODE    0x1c6a
 diff --git a/engines/ultima/nuvie/save/save_game.cpp b/engines/ultima/nuvie/save/save_game.cpp
-index 617d2126..41e71fb8 100644
+index 617d2126..9a6e79c5 100644
 --- a/engines/ultima/nuvie/save/save_game.cpp
 +++ b/engines/ultima/nuvie/save/save_game.cpp
 @@ -27,6 +27,7 @@
@@ -14770,7 +15615,7 @@ index 617d2126..41e71fb8 100644
  #include "ultima/nuvie/conf/configuration.h"
  #include "ultima/nuvie/core/game.h"
  #include "ultima/nuvie/core/obj_manager.h"
-@@ -42,10 +43,16 @@
+@@ -42,20 +43,36 @@
  #include "ultima/nuvie/portraits/portrait.h"
  #include "ultima/nuvie/core/game_clock.h"
  #include "ultima/nuvie/gui/widgets/command_bar.h"
@@ -14787,7 +15632,8 @@ index 617d2126..41e71fb8 100644
  #include "common/system.h"
  #include "common/savefile.h"
  #include "common/translation.h"
-@@ -54,8 +61,19 @@
+-#include "gui/browser.h"
+ 
  namespace Ultima {
  namespace Nuvie {
  
@@ -14809,7 +15655,7 @@ index 617d2126..41e71fb8 100644
  #define GAME_ID(GT) ((GT == GAME_SAVAGE_EMPIRE) ? MKTAG16('S', 'E') : \
  	((GT == GAME_MARTIAN_DREAMS) ? MKTAG16('M', 'D') : MKTAG16('U', '6')))
  
-@@ -89,7 +107,9 @@ bool SaveGame::load_new() {
+@@ -89,7 +106,9 @@ bool SaveGame::load_new() {
  
  	ObjManager *obj_manager = Game::get_game()->get_obj_manager();
  
@@ -14819,7 +15665,7 @@ index 617d2126..41e71fb8 100644
  
  	// Load surface chunks
  	config_get_path(config, "lzobjblk", filename);
-@@ -124,81 +144,135 @@ bool SaveGame::load_new() {
+@@ -124,99 +143,140 @@ bool SaveGame::load_new() {
  
  	update_objlist_for_new_game();
  
@@ -15002,16 +15848,26 @@ index 617d2126..41e71fb8 100644
  
  	return true;
  }
-@@ -216,7 +290,7 @@ bool SaveGame::transfer_character() {
- 	return false;
- }
  
+-bool SaveGame::transfer_character() {
+-	::GUI::BrowserDialog dialog(_("Transfer Character"), true);
+-	if (!dialog.runModal())
+-		return false;
+-
+-	Common::FSNode folder = dialog.getResult();
+-
+-	// TODO: Load in character data from given folder and start new game
+-	g_engine->GUIError(Common::String::format("Load party file from folder - %s", folder.getPath().toString(Common::Path::kNativeSeparator).c_str()));
+-
+-	return false;
+-}
+-
 -bool SaveGame::load_objlist() {
 +bool SaveGame::load_objlist(bool announce) {
  	Game *game;
  	GameClock *clock;
  	ActorManager *actor_manager;
-@@ -255,6 +329,9 @@ bool SaveGame::load_objlist() {
+@@ -255,6 +315,9 @@ bool SaveGame::load_objlist() {
  
  	party->load(&objlist);
  	player->load(&objlist);
@@ -15021,7 +15877,7 @@ index 617d2126..41e71fb8 100644
  
  	weather->load(&objlist);
  
-@@ -271,9 +348,12 @@ bool SaveGame::load_objlist() {
+@@ -271,9 +334,12 @@ bool SaveGame::load_objlist() {
  
  	map_window->centerMapOnActor(player->get_actor());
  
@@ -15035,7 +15891,7 @@ index 617d2126..41e71fb8 100644
  
  	scroll->display_prompt();
  
-@@ -319,7 +399,9 @@ bool SaveGame::load(const Common::String &filename) {
+@@ -319,7 +385,9 @@ bool SaveGame::load(const Common::String &filename) {
  		return false;
  	}
  
@@ -15045,7 +15901,7 @@ index 617d2126..41e71fb8 100644
  
  	// Load actor inventories
  	obj_manager->load_super_chunk(&loadFile, 0, 0);
-@@ -347,6 +429,7 @@ bool SaveGame::load(const Common::String &filename) {
+@@ -347,6 +415,7 @@ bool SaveGame::load(const Common::String &filename) {
  	loadFile.close();
  
  	load_objlist();
@@ -15053,7 +15909,7 @@ index 617d2126..41e71fb8 100644
  
  	delete saveFile;
  	return true;
-@@ -388,6 +471,7 @@ bool SaveGame::save(const Common::String &filename, const Common::String &save_d
+@@ -388,6 +457,7 @@ bool SaveGame::save(const Common::String &filename, const Common::String &save_d
  
  	saveFile.writeDesc(save_description);
  	saveFile.close();
@@ -15061,8 +15917,37 @@ index 617d2126..41e71fb8 100644
  
  	return true;
  }
+@@ -471,14 +541,26 @@ void SaveGame::update_objlist_for_new_game_u6() {
+ 	objlist.seek(0xb01);
+ 	objlist.write1(stat);
+ 
++	// fan addition: a hero of Ultima IV or Ultima V brings experience, level and hit points along
++	// (hero_transfer_rules.h); level 0 is a hero just created, as before
++	int level, exp, hp;
++	config->value("config/newgamedata/level", level, 0);
++	config->value("config/newgamedata/exp", exp, 0);
++	config->value("config/newgamedata/hp", hp, 0);
++
+ 	objlist.seek(0xc02);
+-	objlist.write2(0x172); // experience
++	objlist.write2(level > 0 ? exp : 0x172); // experience
+ 
+ 	objlist.seek(0x13f2);
+ 	objlist.write1(stat * 2); // magic
+ 
+ 	objlist.seek(0xff2);
+-	objlist.write1(3); //level
++	objlist.write1(level > 0 ? level : 3); //level
++
++	if (level > 0) {
++		objlist.seek(0xe01);
++		objlist.write1(MIN(hp, 255));
++	}
+ }
+ 
+ void SaveGame::update_objlist_for_new_game_se() {
 diff --git a/engines/ultima/nuvie/save/save_game.h b/engines/ultima/nuvie/save/save_game.h
-index 173620b8..3531bd6d 100644
+index 173620b8..01805bf6 100644
 --- a/engines/ultima/nuvie/save/save_game.h
 +++ b/engines/ultima/nuvie/save/save_game.h
 @@ -28,6 +28,7 @@
@@ -15083,7 +15968,7 @@ index 173620b8..3531bd6d 100644
  	bool save_objlist();
  
  	void update_objlist_for_new_game();
-@@ -65,8 +67,11 @@ public:
+@@ -65,13 +67,11 @@ public:
  
  	/**
  	 * Loads in the savegame created by the original Ultima 6
@@ -15092,10 +15977,15 @@ index 173620b8..3531bd6d 100644
 +	 * names the file)
  	 */
 -	bool load_original();
+-
+-	/**
+-	 * Transfers in a character from a previous Ultima game
+-	 */
+-	bool transfer_character();
 +	bool load_original(Common::Error *error = nullptr);
  
  	/**
- 	 * Transfers in a character from a previous Ultima game
+ 	 * Loads the savegame with the given name
 diff --git a/engines/ultima/nuvie/screen/screen.cpp b/engines/ultima/nuvie/screen/screen.cpp
 index 5e8cb875..36a0fce7 100644
 --- a/engines/ultima/nuvie/screen/screen.cpp
@@ -15877,20 +16767,44 @@ index 209b9960..019129a2 100644
  	if (toss) {
  		ActorManager *actor_manager = Game::get_game()->get_actor_manager();
 diff --git a/engines/ultima/nuvie/script/script_cutscene.cpp b/engines/ultima/nuvie/script/script_cutscene.cpp
-index 075ae343..a591b147 100644
+index 075ae343..2e91ec8b 100644
 --- a/engines/ultima/nuvie/script/script_cutscene.cpp
 +++ b/engines/ultima/nuvie/script/script_cutscene.cpp
-@@ -34,7 +34,9 @@
+@@ -34,7 +34,10 @@
  #include "ultima/nuvie/fonts/wou_font.h"
  #include "ultima/nuvie/core/cursor.h"
  #include "ultima/nuvie/keybinding/keys.h"
 +#include "ultima/nuvie/script/script.h"
  #include "ultima/nuvie/script/script_cutscene.h"
 +#include "ultima/nuvie/misc/translation.h"
++#include "ultima/nuvie/save/hero_transfer.h"
  #include "common/system.h"
  
  namespace Ultima {
-@@ -464,8 +466,11 @@ static int nscript_image_print(lua_State *L) {
+@@ -122,6 +125,9 @@ static int nscript_input_poll(lua_State *L);
+ 
+ static int nscript_config_set(lua_State *L);
+ 
++static int nscript_transfer_find(lua_State *L);
++static int nscript_transfer_choose(lua_State *L);
++
+ static int nscript_engine_should_quit(lua_State *L);
+ 
+ void nscript_init_cutscene(lua_State *L, Configuration *cfg, GUI *gui, SoundManager *sm) {
+@@ -241,6 +247,12 @@ void nscript_init_cutscene(lua_State *L, Configuration *cfg, GUI *gui, SoundMana
+ 	lua_pushcfunction(L, nscript_config_set);
+ 	lua_setglobal(L, "config_set");
+ 
++	lua_pushcfunction(L, nscript_transfer_find);
++	lua_setglobal(L, "transfer_find");
++
++	lua_pushcfunction(L, nscript_transfer_choose);
++	lua_setglobal(L, "transfer_choose");
++
+ 	lua_pushcfunction(L, nscript_engine_should_quit);
+ 	lua_setglobal(L, "engine_should_quit");
+ }
+@@ -464,8 +476,11 @@ static int nscript_image_print(lua_State *L) {
  	uint16 x = lua_tointeger(L, 5);
  	uint16 y = lua_tointeger(L, 6);
  	uint8 color = lua_tointeger(L, 7);
@@ -15903,7 +16817,7 @@ index 075ae343..a591b147 100644
  
  	lua_pushinteger(L, x);
  	lua_pushinteger(L, y);
-@@ -757,7 +762,8 @@ static int nscript_sprite_gc(lua_State *L) {
+@@ -757,7 +772,8 @@ static int nscript_sprite_gc(lua_State *L) {
  			if (nscript_dec_image_ref_count(sprite->image) == 0)
  				delete sprite->image;
  		}
@@ -15913,7 +16827,7 @@ index 075ae343..a591b147 100644
  		delete sprite;
  	}
  
-@@ -917,7 +923,27 @@ static int nscript_canvas_set_opacity(lua_State *L) {
+@@ -917,7 +933,27 @@ static int nscript_canvas_set_opacity(lua_State *L) {
  	return 0;
  }
  
@@ -15941,7 +16855,7 @@ index 075ae343..a591b147 100644
  	cutScene->update();
  	return 0;
  }
-@@ -986,7 +1012,14 @@ static int nscript_get_mouse_y(lua_State *L) {
+@@ -986,7 +1022,14 @@ static int nscript_get_mouse_y(lua_State *L) {
  	return 1;
  }
  
@@ -15956,7 +16870,7 @@ index 075ae343..a591b147 100644
  	Common::Event event;
  	bool poll_mouse_motion;
  	if (lua_isnil(L, 1))
-@@ -1038,6 +1071,17 @@ static int nscript_input_poll(lua_State *L) {
+@@ -1038,6 +1081,17 @@ static int nscript_input_poll(lua_State *L) {
  				case DO_ACTION_KEY:
  					key.keycode = Common::KEYCODE_RETURN;
  					break;
@@ -15974,7 +16888,67 @@ index 075ae343..a591b147 100644
  				default:
  					if (keybinder->handle_always_available_keys(a)) continue;
  					break;
-@@ -1151,6 +1195,11 @@ ScriptCutscene::ScriptCutscene(GUI *g, Configuration *cfg, SoundManager *sm) : G
+@@ -1078,6 +1132,59 @@ static int nscript_config_set(lua_State *L) {
+ 	return 0;
+ }
+ 
++// A hero of Ultima IV or Ultima V for u6/intro.lua, a table at the top of the stack
++static void nscript_push_hero(lua_State *L, const TransferHero &hero) {
++	const struct {
++		const char *key;
++		int value;
++	} fields[] = {
++		{ "game", hero.game }, { "gender", hero.male ? 1 : 0 }, { "class", hero.heroClass },
++		{ "str", hero.str }, { "dex", hero.dex }, { "int", hero.intel }, { "magic", hero.magic },
++		{ "exp", hero.exp }, { "level", hero.level },
++		{ "new_str", hero.newStr }, { "new_dex", hero.newDex }, { "new_int", hero.newInt },
++		{ "new_magic", hero.newMagic }, { "new_exp", hero.newExp }, { "new_level", hero.newLevel },
++		{ "new_hp", hero.newHp }
++	};
++
++	lua_newtable(L);
++	lua_pushstring(L, hero.name);
++	lua_setfield(L, -2, "name");
++	for (const auto &field : fields) {
++		lua_pushinteger(L, field.value);
++		lua_setfield(L, -2, field.key);
++	}
++}
++
++// transfer_find(max): the heroes in the saved games of Ultima IV of ScummVM, a table from 1
++static int nscript_transfer_find(lua_State *L) {
++	const Common::Array<TransferHero> heroes = findTransferHeroes(lua_tointeger(L, 1));
++
++	lua_newtable(L);
++	for (uint i = 0; i < heroes.size(); i++) {
++		nscript_push_hero(L, heroes[i]);
++		lua_rawseti(L, -2, i + 1);
++	}
++	return 1;
++}
++
++// transfer_choose(): the player picks a file. The hero in it, false if there is none, nil if the player gives up
++static int nscript_transfer_choose(lua_State *L) {
++	TransferHero hero;
++
++	switch (chooseTransferHero(hero)) {
++	case kTransferHero:
++		nscript_push_hero(L, hero);
++		break;
++	case kTransferNoHero:
++		lua_pushboolean(L, false);
++		break;
++	default:
++		lua_pushnil(L);
++		break;
++	}
++	return 1;
++}
++
+ static int nscript_engine_should_quit(lua_State *L) {
+ 	int x = g_engine->shouldQuit();
+ 	lua_pushinteger(L, x);
+@@ -1151,6 +1258,11 @@ ScriptCutscene::ScriptCutscene(GUI *g, Configuration *cfg, SoundManager *sm) : G
  
  ScriptCutscene::~ScriptCutscene() {
  	delete font;

@@ -10,8 +10,8 @@ FILL, KEY, SHADOW, BG = 54, 12, 61, 64
 # pulsante: (testo originale, testo italiano); la prima lettera maiuscola rossa resta il tasto
 BUTTONS = {1: ('Transfer', 'Trasferisci'), 2: ('New Name', 'Nome'), 3: ('New Sex', 'Sesso'), 4: ('ESC-Abort', 'ESC-Esci'),
            16: ('Continue', 'Continua'), 17: ('<-Done', '<-Fatto'), 18: ('New Portrait', 'Prossimo')}
-# pulsanti allargati, in pixel: «Trasferisci» non entrava nei 66 di «Transfer». Si puo' perche' la ScummVM questo pulsante
-# non lo disegna mai (la voce «Trasferisci un eroe» del menu non fa nulla)
+# pulsanti allargati, in pixel: «Trasferisci» non entrava nei 66 di «Transfer». Si puo' perche' la scena (u6/intro.lua,
+# transfer_portrait) lo allinea a destra con gli altri, qualunque larghezza abbia
 WIDTH = {1: 84}
 # tasto evidenziato in rosso nella scritta italiana: indici dei caratteri
 HOTKEY = {1: [0], 2: [0], 3: [0], 4: [0, 1, 2], 16: [0], 17: [0], 18: [0]}

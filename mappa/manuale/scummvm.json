@@ -263,6 +263,14 @@
       "_prove": "(provato il 14 e il 15 ottobre 2026 con cinque salvataggi scritti dal gioco originale)"
     },
     {
+      "id": "trasferimento",
+      "voce": "Portare un eroe da Ultima IV o da Ultima V",
+      "originale": "«Transfer a Character» chiede la lettera di un'unità e vi cerca la partita, anche nella cartella ULTIMA: PARTY.SAV per Ultima IV, SAVED.GAM per Ultima V. Passano nome, sesso e caratteristiche; quelle di Ultima IV, che arrivano a 50, si riducono. L'esperienza si divide per dieci, e da quella di prima dipendono il livello, da 1 a 5, e i punti vita, trenta per livello. Il gioco non controlla che il file sia davvero una partita, e legge solo le prime otto lettere del nome.",
+      "scummvm": "Le regole sono le stesse. «Trasferisci un eroe» elenca fino a tre eroi, i più recenti fra i vostri salvataggi di Ultima IV fatti con ScummVM; con «Un file...» scegliete voi la partita. La pergamena mette a confronto l'eroe di prima e quello di Ultima VI, a cui potete cambiare nome, sesso e ritratto. Con Trasferisci la partita comincia subito, senza le domande della zingara. Un eroe con poca esperienza può essere più debole di uno appena creato, che parte dal livello 3. Se nel file non c'è un eroe, il gioco lo dice; del nome si leggono fino a tredici lettere. In Nuvie, cioè ScummVM senza le nostre correzioni, la voce non fa nulla.",
+      "_fonte": "24/12/2026. Originale: U.EXE, segmento 1263 (0000 legge Ultima IV, 013d Ultima V, 01fd le caratteristiche, 0233 e 02d4 l'eroe di Ultima VI, 0592 il confronto, 0987 il ritratto, 0e40 la scelta dell'unita', 13d6 il giro) e 1406:0006 (la scrittura nel salvataggio), letto con Ghidra, non provato. Nostra: scummvm-it/engines/ultima/nuvie/save/hero_transfer_rules.h, hero_transfer.cpp, save_game.cpp (update_objlist_for_new_game_u6), scummvm-it/devtools/create_ultima/files/ultima6/scripts/u6/intro.lua (transfer_character); prove: tools/test_trasferimento.py. Provato a schermo il 24/12/2026 con salvataggi finti, scritti da quello strumento: di veri su questa macchina non ce ne sono.",
+      "da_verificare": "Con una partita vera di Ultima IV e una di Ultima V."
+    },
+    {
       "id": "attori-temporanei",
       "voce": "Numeri delle creature che compaiono e spariscono",
       "originale": "Ogni personaggio ha un numero, da 0 a 255, con cui il gioco e i dialoghi lo riconoscono. Le creature che compaiono da un generatore (nei dati del gioco un «uovo»), e spariscono quando la compagnia si allontana, prendono i numeri dal 224 in su. Quando la compagnia si allontana i loro numeri si liberano, e le creature seguenti prendono gli stessi.",

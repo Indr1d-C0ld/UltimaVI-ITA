@@ -4,8 +4,9 @@
 #   tools/collauda.sh                 tutto: controlli dei file, cataloghi, build, interprete, listati, banco
 #   tools/collauda.sh --senza-banco   salta il banco del cronista (il pezzo più lungo)
 #   tools/collauda.sh --statici       solo ciò che non vuole il gioco: versione, sintassi dei .py, .php, .json,
-#                                     script di shell, lettura dei .po, QA dei dialoghi (va bene anche senza ul6/:
-#                                     è ciò che fa la CI, .github/workflows/collaudi.yml)
+#                                     script di shell, lettura dei .po, QA dei dialoghi, regole del trasferimento
+#                                     di un eroe (va bene anche senza ul6/: è ciò che fa la CI,
+#                                     .github/workflows/collaudi.yml)
 #
 # Su un clone appena fatto mancano i listati di src/converse/: se mancano li scrive «u6it.py extract» (che non
 # cambia i cataloghi, li riscrive uguali). Non tocca build/ul6, il sito né la configurazione di ScummVM.
@@ -20,7 +21,7 @@ for a in "$@"; do
     case "$a" in
         --senza-banco) BANCO=no ;;
         --statici) STATICI=si; BANCO=no ;;
-        -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "collauda.sh: opzione sconosciuta: $a (vedi --help)" >&2; exit 2 ;;
     esac
 done
@@ -125,6 +126,7 @@ prova "script di shell" shell_validi
 prova "bit di esecuzione" eseguibili
 prova "cataloghi .po" po_leggibili
 prova "QA dei dialoghi" python3 tools/qa.py traduzione/dialoghi.po
+prova "eroe trasferito" python3 tools/test_trasferimento.py
 
 # --- collaudi che vogliono il gioco (ul6/) ----------------------------------------------------------------------
 if [ "$STATICI" = no ]; then

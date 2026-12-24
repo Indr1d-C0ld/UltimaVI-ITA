@@ -34,12 +34,16 @@ ScummVM più recente (la 2026.x, che sa usare anche SDL3).
 
 ## Nella prossima versione
 
+- **«Trasferisci un eroe» funziona**: la voce del menu principale porta in Ultima VI l'eroe di una partita di Ultima IV o di
+  Ultima V, come nel gioco del 1990. Trova da sola i salvataggi di Ultima IV fatti con ScummVM; per gli altri si sceglie il
+  file, `PARTY.SAV` o `SAVED.GAM`. Una pergamena mette a confronto l'eroe di prima e quello di Ultima VI, a cui si possono
+  cambiare nome, sesso e ritratto; poi la partita comincia, senza le domande della zingara. Le regole sono quelle
+  dell'originale, che ScummVM non aveva mai ripreso. Provato con salvataggi costruiti apposta: chi ha una partita vera di
+  Ultima IV o V ci dica com'è andata.
 - **«Ranger» è «ramingo»**: nel Manuale e negli Annali del sito, anche fra le «Voci su di voi», e nel traguardo che ora si
   chiama «La guida del ramingo». Chi l'ha già preso lo conserva.
-- Tradotti anche la classe «Ranger» e i nomi dei dischetti («Program», «Conversation»…) nel catalogo dei testi dell'eseguibile
-  originale. La ScummVM non li mostra: servono a non lasciare voci vuote.
-- Il pulsante «Transfer», per portare un personaggio da Ultima IV o V, è «Trasferisci». Nemmeno questo si vede nella ScummVM,
-  dove la voce «Trasferisci un eroe» del menu non fa nulla; il Manuale non lo dà più per rimasto in inglese.
+- Tradotti anche la classe «Ranger», che si legge trasferendo un eroe, e i nomi dei dischetti («Program», «Conversation»…) nel
+  catalogo dei testi dell'eseguibile originale: questi la ScummVM non li mostra, servono a non lasciare voci vuote.
 
 ## 0.11.1 — l'installazione da zero (dicembre 2026)
 

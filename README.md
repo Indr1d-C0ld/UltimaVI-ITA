@@ -40,10 +40,13 @@ statistiche. Si può tenere aperto anche sul telefono, accanto al gioco.
   - **schermo largo 16:9** (spento di serie): la mappa a tutta altezza, 20 caselle per 17, e la pergamena più lunga.
 - **«Riprendi il viaggio» riprende davvero**: propone l'ultimo salvataggio con nome, giorno e ora, e lascia sceglierne
   un altro o quello originale.
+- **Il vostro eroe di Ultima IV o di Ultima V**: «Trasferisci un eroe», una voce che in ScummVM non faceva nulla, porta in
+  Ultima VI il personaggio di una vecchia partita con le regole dell'originale. I salvataggi di Ultima IV fatti con ScummVM
+  li trova da sola; per gli altri si sceglie il file (`PARTY.SAV`, `SAVED.GAM`).
 - **Uno schermo a modo**: il 4:3 di un tempo, nitido e centrato, alla grandezza della finestra o a schermo intero
   (Alt+Invio, o `./gioca.sh --fullscreen`); le Opzioni video restano da una volta all'altra.
 - **Gamepad**: la croce cammina, i pulsanti danno i comandi più usati, la levetta muove il puntatore.
-- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 142 file): riconosce la versione italiana, usa le
+- **ScummVM 2.9.0 modificata** (`tools/scummvm-it.patch`, 145 file): riconosce la versione italiana, usa le
   tabelle della traduzione, scrive lo stato della partita e un registro degli eventi per il sito, in modo atomico
   anche a disco pieno.
 
@@ -59,6 +62,8 @@ statistiche. Si può tenere aperto anche sul telefono, accanto al gioco.
 | Un libro si legge a due colonne | Le Comodità, spegnibili una per una |
 | ![Il bardo canta al bivacco](docs/immagini/gioco-bivacco-canto.png) | ![Il libro di magia dice quali reagenti mancano](docs/immagini/gioco-libro-reagenti.png) |
 | Al bivacco Iolo canta le imprese del giorno | Il libro di magia dice quali reagenti mancano e li prende dai compagni |
+| ![Trasferisci un eroe: la scelta della partita](docs/immagini/trasferisci-scelta.png) | ![Trasferisci un eroe: il confronto](docs/immagini/trasferisci-confronto.png) |
+| «Trasferisci un eroe»: le partite di Ultima IV trovate, o un file | L'eroe di prima accanto a quello di Ultima VI |
 
 ## Il compagno di viaggio
 
@@ -354,6 +359,7 @@ tools/collauda.sh
 
 Controlla, in ordine: sintassi dei `.py`, dei `.json` e degli script di shell; i cataloghi `.po` e la qualità dei
 dialoghi (`tools/qa.py`: segnaposto, parole chiave, nomi che coincidono con le voci del motore, genere dell'Avatar);
+le regole con cui un eroe di Ultima IV o V entra in Ultima VI, su migliaia di salvataggi finti;
 la build finta, l'interprete dei listati, i 200 listati ricostruiti byte per byte e la rilocazione dei testi;
 traguardi, botteghe, biblioteca, virtù ed epilogo, i capitoli della storia, la guida e le strade della Mappa; il Leggio
 sulla rete di casa, attaccato da un dispositivo finto; infine il banco del cronista: 153 prove sul cronista vero, su siti

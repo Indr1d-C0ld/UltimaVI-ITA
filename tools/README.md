@@ -104,6 +104,7 @@ da sé se mancano).
     python3 tools/test_u6interp.py  # l'interprete dei listati: regole del motore, dialoghi della F5.7 e della F6
     python3 mappa/strumenti/banco_cronista.py   # il cronista su siti usa e getta (vuole anche scummvm-it/)
     python3 tools/test_partita.py               # esportare e importare la partita, archivi guasti compresi
+    python3 tools/test_trasferimento.py         # «Trasferisci un eroe»: le regole del motore su salvataggi finti (--scrivi DIR li scrive)
     python3 mappa/strumenti/fasi/tutti.py       # le righe dei listati citate dai dati del sito sono quelle di oggi?
     python3 mappa/strumenti/fasi/prova_fasi.py  # i generatori che le scrivono
     python3 mappa/strumenti/genera_strade.py --controlla   # la griglia delle strade, le porte e la guida tornano coi file del gioco?
@@ -350,7 +351,14 @@ non avvia la build tradotta. `scummvm-it/` è ScummVM 2.9.0 con
   salvataggi (`Engine::proposeSaveName`), gamepad (`metaengine.cpp`, `U6MoreInputs`); la finestra dopo lo schermo intero
   (`backends/graphics/openglsdl/openglsdl-graphics.cpp`) e «Pixel non quadrati» (`screen/screen.cpp`).
 
-La patch tocca 142 file (116 all'onda 3, 107 all'onda 2 e 103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
+- **«Trasferisci un eroe»** (24 dicembre 2026), la voce del menu che Nuvie lasciava vuota: le regole dell'originale (`U.EXE`,
+  segmento 1263, letto con Ghidra) in `save/hero_transfer_rules.h`, che non dipende dal resto di ScummVM e si prova da solo
+  (`tools/test_trasferimento.py`); la ricerca dei salvataggi di Ultima IV e la finestra che sceglie il file in
+  `save/hero_transfer.cpp`; le schermate in `u6/intro.lua` (`transfer_character`), con le funzioni Lua `transfer_find(quanti)`
+  e `transfer_choose()`; esperienza, livello e punti vita nella partita nuova in `save/save_game.cpp`
+  (`update_objlist_for_new_game_u6`, chiavi `config/newgamedata/exp`, `level`, `hp`; `level` 0 è un eroe creato da zero).
+
+La patch tocca 145 file (142 all'onda 4, 116 all'onda 3, 107 all'onda 2 e 103 fino all'onda 1 del dicembre 2026; dalla F6.9 anche
 `engines/ultima/metaengine.cpp`); i file nuovi entrano in `git diff` con `git add -N`. Tutti i
 cambi del motore che valgono solo per Ultima VI controllano il gioco: dalla F6.8 anche quelli della
 finestra di testo, dell'aiuto dei tasti e dei modificatori da soli della F6.7 (D47:
@@ -392,8 +400,8 @@ Rifare la patch dopo una modifica al motore (i file nuovi vanno prima segnati co
   è R: una riga nel Lua di ScummVM.
 - `VELLUM1.SHP`: pulsanti della creazione del personaggio (`tools/pulsanti.py`),
   con le stesse iniziali dei tasti originali. "Trasferisci" ha un pulsante più
-  largo dell'originale (84 pixel invece di 66): si può, perché la ScummVM non lo
-  disegna mai.
+  largo dell'originale (84 pixel invece di 66): la scena lo allinea a destra con
+  gli altri, qualunque larghezza abbia (`u6/intro.lua`, `transfer_portrait`).
 - `U6.SET`: il font proporzionale di introduzione e finale riceve le lettere
   accentate nelle posizioni 0x80-0x85 (i glifi ASCII restano intatti).
 - `tools/u6shp.py` legge e scrive le immagini `.SHP`.

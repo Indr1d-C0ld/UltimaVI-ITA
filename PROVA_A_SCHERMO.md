@@ -12,6 +12,8 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 - [ ] L'introduzione scorre in italiano, con le accentate (à è é ì ò ù) disegnate bene.
 - [ ] La creazione del personaggio: i pulsanti, le domande della zingara, le virgolette al posto giusto,
       il congedo col nome del personaggio.
+- [ ] «Trasferisci un eroe» con una partita **vera** di Ultima IV (anche fatta con ScummVM) o di Ultima V: nome, sesso, classe
+      e numeri della prima colonna sono quelli della vecchia partita. (Provato solo con salvataggi finti.)
 
 ## 2. Salvataggi
 
