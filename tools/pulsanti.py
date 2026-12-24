@@ -8,10 +8,13 @@ import u6shp
 VELLUM = '../ul6/VELLUM1.SHP'
 FILL, KEY, SHADOW, BG = 54, 12, 61, 64
 # pulsante: (testo originale, testo italiano); la prima lettera maiuscola rossa resta il tasto
-BUTTONS = {2: ('New Name', 'Nome'), 3: ('New Sex', 'Sesso'), 4: ('ESC-Abort', 'ESC-Esci'),
+BUTTONS = {1: ('Transfer', 'Trasferisci'), 2: ('New Name', 'Nome'), 3: ('New Sex', 'Sesso'), 4: ('ESC-Abort', 'ESC-Esci'),
            16: ('Continue', 'Continua'), 17: ('<-Done', '<-Fatto'), 18: ('New Portrait', 'Prossimo')}
+# pulsanti allargati, in pixel: «Trasferisci» non entrava nei 66 di «Transfer». Si puo' perche' la ScummVM questo pulsante
+# non lo disegna mai (la voce «Trasferisci un eroe» del menu non fa nulla)
+WIDTH = {1: 84}
 # tasto evidenziato in rosso nella scritta italiana: indici dei caratteri
-HOTKEY = {2: [0], 3: [0], 4: [0, 1, 2], 16: [0], 17: [0], 18: [0]}
+HOTKEY = {1: [0], 2: [0], 3: [0], 4: [0, 1, 2], 16: [0], 17: [0], 18: [0]}
 
 
 def load(i):
@@ -87,6 +90,13 @@ def glyph_set():
     return g
 
 
+def widen(w, h, raw, nw):
+    """Il pulsante gia' senza scritta, largo nw: si ripete la colonna di mezzo."""
+    m = w // 2
+    return b''.join(raw[y * w:y * w + m] + raw[y * w + m:y * w + m + 1] * (nw - w) + raw[y * w + m:(y + 1) * w]
+                    for y in range(h))
+
+
 def render(i, gl):
     w, h, hx, hy, raw = load(i)
     out = bytearray(raw)
@@ -96,6 +106,9 @@ def render(i, gl):
         for x in range(2, w - 2):
             if out[y * w + x] in (FILL, KEY, SHADOW, 55):
                 out[y * w + x] = BG
+    if i in WIDTH:
+        out = bytearray(widen(w, h, bytes(out), WIDTH[i]))
+        w = WIDTH[i]
     text = BUTTONS[i][1]
     fill = {}
     x = x0

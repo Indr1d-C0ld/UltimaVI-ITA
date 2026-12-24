@@ -391,8 +391,9 @@ Rifare la patch dopo una modifica al motore (i file nuovi vanno prima segnati co
   ruotata, *v* e *R* sono disegnate a mano). Il tasto di "Riprendi il viaggio"
   è R: una riga nel Lua di ScummVM.
 - `VELLUM1.SHP`: pulsanti della creazione del personaggio (`tools/pulsanti.py`),
-  con le stesse iniziali dei tasti originali. "Transfer" resta in inglese:
-  "Trasferisci" non entra nel pulsante.
+  con le stesse iniziali dei tasti originali. "Trasferisci" ha un pulsante più
+  largo dell'originale (84 pixel invece di 66): si può, perché la ScummVM non lo
+  disegna mai.
 - `U6.SET`: il font proporzionale di introduzione e finale riceve le lettere
   accentate nelle posizioni 0x80-0x85 (i glifi ASCII restano intatti).
 - `tools/u6shp.py` legge e scrive le immagini `.SHP`.
