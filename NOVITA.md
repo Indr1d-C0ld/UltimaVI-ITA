@@ -19,15 +19,31 @@ La 1.0 è la prima versione da consigliare a chiunque. Esce quando sono vere tut
    o ha la sua correzione;
 2. `tools/collauda.sh` intero dice «tutto ok» sulla macchina di chi pubblica, e la CI di GitHub è verde sullo stesso
    commit;
-3. `tools/prepara.sh` ha preparato tutto su una Debian 13 pulita, dal clone al primo avvio;
-4. una partita salvata con la 0.10 si carica nella 1.0, e la cronaca della partita resta intera;
+3. `tools/prepara.sh` ha preparato tutto su una Debian 13 pulita, dal clone al primo avvio (provato il 24 dicembre 2026
+   con la 0.11.1: si arriva in gioco e il sito risponde);
+4. una partita salvata con la 0.10 si carica nella 1.0, e la cronaca della partita resta intera (provato lo stesso giorno
+   con la 0.11.0, sia aggiornando con `tools/aggiorna.sh --pull` sia portando la partita su un'altra installazione con
+   `tools/partita.py`; si ripete sulla 1.0);
 5. i numeri di questo file, del README e di `VERSIONE` dicono la stessa cosa (lo controlla `tools/versione.py
    --controlla`, dentro i collaudi);
 6. la release su GitHub ha la patch di ScummVM di quella versione e `SHA256SUMS`, e la vecchia v0.9 è segnata come
-   superata.
+   superata (la v0.9 lo è dal 24 dicembre 2026).
 
 Dopo la 1.0: una 1.1 quando una partita sarà stata giocata dall'inizio alla fine; una 2.0 con il passaggio a una
 ScummVM più recente (la 2026.x, che sa usare anche SDL3).
+
+## 0.11.1 — l'installazione da zero (dicembre 2026)
+
+Una correzione per chi installa il progetto adesso. Chi lo ha già installato non deve fare niente: il gioco, il sito e la
+partita sono gli stessi della 0.11.0.
+
+**Per installare e aggiornare**
+
+- Nell'elenco dei pacchetti da installare mancava `libsdl2-2.0-0`. Su una Debian appena installata `tools/prepara.sh` si
+  fermava alla compilazione di ScummVM, dopo averne scaricato i sorgenti. Ora il pacchetto è nell'elenco del README, e lo
+  script controlla le librerie prima di scaricare: se ne manca una, lo dice subito.
+- L'installazione è stata provata per intero su una Debian 13 pulita, e così il passaggio di una partita dalla 0.10 alla
+  0.11: i salvataggi si caricano e la cronaca resta intera.
 
 ## 0.11.0 — onda 4 (dicembre 2026)
 

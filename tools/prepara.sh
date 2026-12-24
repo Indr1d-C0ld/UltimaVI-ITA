@@ -22,7 +22,7 @@ BASE_TAG=v2.9.0
 SCUMMVM_GIT=https://github.com/scummvm/scummvm.git
 # l'impronta di CONVERSE.A della versione 4.5 inglese per DOS (la copia di GOG): le altre le controlla u6it.py
 MD5_CONVERSE=cf65b2931d1bc89abcd06bce614aa495
-PACCHETTI_APT="git build-essential python3 python3-pil php-cli php-mbstring php-sqlite3 php-gd rsync curl"
+PACCHETTI_APT="git build-essential python3 python3-pil php-cli php-mbstring php-sqlite3 php-gd libsdl2-2.0-0 rsync curl"
 
 GIOCO='' COLLEGAMENTO=no
 while [ $# -gt 0 ]; do
@@ -51,6 +51,14 @@ for c in git g++ make python3 php rsync sha256sum flock md5sum apt-get dpkg; do
     command -v "$c" >/dev/null || MANCANO+=("$c")
 done
 command -v python3 >/dev/null && ! python3 -c 'import PIL' 2>/dev/null && MANCANO+=("Pillow (python3-pil)")
+# le librerie di sistema con cui si collega ScummVM: gli header li scarica tools/compila_scummvm.sh, queste no. SDL2 non la
+# porta nessuno degli altri pacchetti: senza, ci si fermava solo alla compilazione, dopo aver scaricato i sorgenti
+if command -v dpkg >/dev/null; then
+    LIBRERIE="/usr/lib/$(gcc -dumpmachine 2>/dev/null || echo x86_64-linux-gnu)"
+    for l in libSDL2-2.0.so.0:libsdl2-2.0-0 libfreetype.so.6:libfreetype6 libpng16.so.16:libpng16-16 libX11.so.6:libx11-6; do
+        [ -e "$LIBRERIE/${l%%:*}" ] || MANCANO+=("${l%%:*} (${l#*:})")
+    done
+fi
 if [ ${#MANCANO[@]} -gt 0 ]; then
     echo "prepara.sh: mancano: ${MANCANO[*]}." >&2
     if [[ " ${MANCANO[*]} " == *" apt-get "* ]] || [[ " ${MANCANO[*]} " == *" dpkg "* ]]; then
@@ -59,7 +67,7 @@ if [ ${#MANCANO[@]} -gt 0 ]; then
     echo "  Su Debian, con i permessi di amministratore: sudo apt install $PACCHETTI_APT" >&2
     exit 1
 fi
-echo "ci sono tutti (git, g++, make, Python 3 con Pillow, PHP, rsync)"
+echo "ci sono tutti (git, g++, make, Python 3 con Pillow, PHP, SDL2, rsync)"
 if [ ! -d scummvm-it ]; then
     LIBERI="$(df -Pk . | awk 'NR == 2 { print int($4 / 1024) }')"
     [ "${LIBERI:-0}" -ge 1500 ] || errore "servono circa 1,5 GB liberi per ScummVM (qui ce ne sono ${LIBERI:-?} MB)"

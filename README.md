@@ -120,7 +120,7 @@ Serve Linux su x86_64: Debian 13 (dove è provato) o una sua derivata, perché l
 0. **I pacchetti**, una volta sola, con i permessi di amministratore:
 
    ```bash
-   sudo apt install git build-essential python3 python3-pil php-cli php-mbstring php-sqlite3 php-gd rsync curl
+   sudo apt install git build-essential python3 python3-pil php-cli php-mbstring php-sqlite3 php-gd libsdl2-2.0-0 rsync curl
    ```
 
    Facoltativi: `innoextract` (per tirare fuori il gioco dall'installatore di GOG, passo 1), `xdg-utils` (apre il
@@ -368,11 +368,13 @@ della macchina di chi sviluppa.
 
 ## Stato
 
-La versione è la 0.11.0; che cosa è cambiato da una all'altra è in [`NOVITA.md`](NOVITA.md). La traduzione è completa.
+La versione è la 0.11.1; che cosa è cambiato da una all'altra è in [`NOVITA.md`](NOVITA.md). La traduzione è completa.
 A dicembre 2026 il progetto ha avuto quattro giri di lavoro: le correzioni di un audit di tutte le parti, le prime
 aggiunte al viaggio, una prova sul campo (la 0.10.0) e la profondità (la 0.11.0: storia a capitoli, strade, guida, compagni
 ai santuari, Leggio), riletta prima di uscire da tre revisioni indipendenti: sicurezza della rete, contenuti e una
-seconda prova sul campo. Tutti i collaudi passano, e il gioco è provato davvero su uno schermo virtuale.
+seconda prova sul campo. Tutti i collaudi passano, e il gioco è provato davvero su uno schermo virtuale. L'installazione è
+provata da zero su una Debian 13 pulita, e una partita della 0.10 passa alla versione nuova con i salvataggi e la cronaca
+interi (la 0.11.1 corregge il pacchetto che mancava nell'elenco).
 
 Mancano una partita intera giocata dall'inizio alla fine, che vedrà la seconda metà (reazioni nuove, epilogo), un telefono
 vero davanti al Leggio, e la prova a schermo di ciò che solo una persona può giudicare, come il suono

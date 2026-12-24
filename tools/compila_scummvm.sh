@@ -53,7 +53,8 @@ done
 if [ ${#MANCANO[@]} -gt 0 ]; then
     errore "mancano nel sistema le librerie ${MANCANO[*]} (o sono di un'altra versione rispetto ai pacchetti -dev" \
            "scaricati): installa i pacchetti senza -dev, per esempio «sudo apt install libsdl2-2.0-0 libfreetype6" \
-           "libpng16-16 zlib1g libx11-6 libbz2-1.0 libbrotli1», poi cancella scummvm-dipendenze/ e rilancia"
+           "libpng16-16 zlib1g libx11-6 libbz2-1.0 libbrotli1», poi rilancia; se non basta, cancella" \
+           "scummvm-dipendenze/ e rilancia ancora"
 fi
 # pkg-config e sdl2-config che rispondono con i percorsi di scummvm-dipendenze/
 mkdir -p "$DIP/bin"
