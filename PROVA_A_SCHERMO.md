@@ -12,8 +12,6 @@ che cosa hai visto (Alt+S salva una schermata, che finisce nell'Archivio del sit
 - [ ] L'introduzione scorre in italiano, con le accentate (à è é ì ò ù) disegnate bene.
 - [ ] La creazione del personaggio: i pulsanti, le domande della zingara, le virgolette al posto giusto,
       il congedo col nome del personaggio.
-- [ ] Nei titoli dell'introduzione restano in inglese le intestazioni («Program», «Conversation»…)?
-      E la classe «Ranger»? Nel catalogo sono vuote: va deciso se tradurle.
 
 ## 2. Salvataggi
 

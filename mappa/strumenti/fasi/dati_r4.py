@@ -57,7 +57,7 @@ V = [
       diario='Shamino vorrebbe capire i gargoyle prima di doverli combattere.'),
  dict(id='R43', npc=3, bit=4, tipo='impresa', passo='santuari/santuario_6',
       argomento='del Santuario della Spiritualità',
-      riassunto='Shamino, il ranger, parla della Spiritualità dopo la tua meditazione al suo santuario.',
+      riassunto='Shamino, il ramingo, parla della Spiritualità dopo la tua meditazione al suo santuario.',
       diario='Shamino dorme meglio da quando hai meditato al Santuario della Spiritualità.'),
  dict(id='R39', npc=2, bit=3, tipo='impresa', passo='libro_profezie/traduzione',
       argomento='del sacrificio del falso profeta',

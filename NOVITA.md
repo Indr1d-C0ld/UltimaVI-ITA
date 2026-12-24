@@ -32,6 +32,13 @@ La 1.0 è la prima versione da consigliare a chiunque. Esce quando sono vere tut
 Dopo la 1.0: una 1.1 quando una partita sarà stata giocata dall'inizio alla fine; una 2.0 con il passaggio a una
 ScummVM più recente (la 2026.x, che sa usare anche SDL3).
 
+## Nella prossima versione
+
+- **«Ranger» è «ramingo»**: nel Manuale e negli Annali del sito, anche fra le «Voci su di voi», e nel traguardo che ora si
+  chiama «La guida del ramingo». Chi l'ha già preso lo conserva.
+- Tradotti anche la classe «Ranger» e i nomi dei dischetti («Program», «Conversation»…) nel catalogo dei testi dell'eseguibile
+  originale. La ScummVM non li mostra: servono a non lasciare voci vuote.
+
 ## 0.11.1 — l'installazione da zero (dicembre 2026)
 
 Una correzione per chi installa il progetto adesso. Chi lo ha già installato non deve fare niente: il gioco, il sito e la

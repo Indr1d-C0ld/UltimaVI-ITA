@@ -211,6 +211,8 @@ prima di imparare, Valkadesh prima dell'incontro) usa un pidgin più rozzo:
 | egg (generatore di creature) | generatore | nel motore e nel sito; «uovo» è solo quello da mangiare o di drago |
 | wizard eye, sleep field (oggetti) | un occhio del mago, un campo del sonno | come gli incantesimi |
 | fighter | guerriero | come in oggetti.po |
+| ranger | ramingo | la classe di Ultima IV e Shamino, anche nel manuale e nel sito; plurale «raminghi» |
+| Program, Endgame, Game, Map, Conversation, Portrait, Player (disk) | Programma, Finale, Gioco, Mappa, Conversazioni, Ritratti, Giocatore | i nomi dei dischetti in `U.EXE` («Please insert the … disk»): la ScummVM non li mostra |
 | my friend detto all'Avatar | niente «amico mio» fuori dai rami di genere | riformulare («credetemi», «parola mia»): `tools/qa.py` lo segnala |
 | Well, ... | Be', ... | mai «Beh» (resta il nome Beh Lem) |
 

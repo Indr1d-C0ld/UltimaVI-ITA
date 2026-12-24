@@ -1144,7 +1144,7 @@
         { nome: 'Sotto terra', tessera: 1134, valore: valoreONd(stat('minuti_sotto'), tempoDiGioco), nota: 'di gioco' },
         { nome: 'Naufragi', tessera: 688, valore: valoreONd(stat('naufragi')), nota: 'la nave persa, la zattera' },
         { nome: 'Sotterranei con Shamino', tessera: 630, valore: stat('discese_con_shamino') === null ? nd() : numero(stat('discese_con_shamino')) + '/7',
-          nota: 'la guida del ranger' },
+          nota: 'la guida del ramingo' },
         { nome: 'Al bordo del mondo', tessera: 693, valore: valoreONd(stat('bordo_mondo')) },
         { nome: 'Giri del mondo', tessera: 614, valore: valoreONd(stat('giro_mondo')) }
       ].filter(function (v) { return v && (v.nome !== 'Luoghi' || luoghi.length); }));

@@ -365,7 +365,7 @@ Il karma iniziale è 81 nel salvataggio fornito e 75 nella partita nuova di Nuvi
 | visioni_dolorose | Visioni dolorose | Fatevi ferire da una sfera di cristallo. | curiosita | sì | cont curiosita/sfera_ferita ≥ 1 | C | 1471 |
 | frittata_di_drago | Frittata di drago | Mangiate un uovo di drago. | curiosita | sì | cont pasti/417 ≥ 1 | C | |
 | alito_da_non_morto | Alito da non morto | Mangiate una testa d'aglio cruda. | curiosita | sì | cont pasti/67 ≥ 1 | C | |
-| la_guida_del_ranger | La guida del ranger | Entrate nei sette grandi sotterranei con Shamino nella compagnia: ogni volta vi dirà dove siete. | curiosita | no | stat discese_con_shamino ≥ 7 | C | `u6_usecode.cpp:2542-2551` |
+| la_guida_del_ranger | La guida del ramingo | Entrate nei sette grandi sotterranei con Shamino nella compagnia: ogni volta vi dirà dove siete. | curiosita | no | stat discese_con_shamino ≥ 7 | C | `u6_usecode.cpp:2542-2551` |
 | naufragio | Naufragio | Perdete la nave in mare e ritrovatevi su una zattera. | segreti | sì | stat naufragi ≥ 1 | C\* | funziona (`actor.h:478-481`) |
 | le_ere_delle_tenebre | Le Ere delle Tenebre | Portate via dagli scaffali del Lycaeum i tre volumi sulle Ere delle Tenebre. | curiosita | no | tutte[ogg 151/63, 151/64, 151/65] | C | |
 | cronache_di_britannia | Cronache di Britannia | Riunite le cinque cronache: le tre Ere delle Tenebre, La Ricerca dell'Avatar e Guerrieri del Destino. | curiosita | no | tutte[ogg 151/63 … 151/67] | C | |
